@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConvertRank | Embedded Technical SEO & AI Search (GEO) Growth Engine</title>
+  <meta name="description" content="Rank Where Buyers Search. Get Cited Where AI Answers. Skip the 90-day hiring drag and plug in an embedded Senior Technical SEO & GEO growth engine on Day 1." />
+  <link rel="canonical" href="https://convrank.com/" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090D16',
+            surface: '#111827',
+            emeraldBrand: '#10B981',
+            cobaltBrand: '#3B82F6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://convrank.com/#organization",
+        "name": "ConvertRank",
+        "url": "https://convrank.com/",
+        "founder": {
+          "@type": "Person",
+          "name": "Carlo Garcia Sebugero",
+          "jobTitle": "Founder & Principal Technical SEO Architect"
+        },
+        "description": "Embedded Technical SEO, Dynamic GTM JSON-LD Schema, and Generative Engine Optimization (GEO) consultancy and diagnostic suite."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://convrank.com/#website",
+        "url": "https://convrank.com/",
+        "name": "ConvertRank",
+        "publisher": { "@id": "https://convrank.com/#organization" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is ConvertRank different from a traditional SEO agency?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unlike agencies that pitch with a senior founder and hand your account to junior managers, ConvertRank embeds senior technical SEO and GEO execution directly into your Slack and tech stack on Day 1 with zero 12-month lock-in contracts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do we need engineering sprints to deploy your technical schema and fixes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ConvertRank deploys dynamic JSON-LD entity graphs and technical metadata governance directly through Google Tag Manager (GTM) without blocking your core product engineering roadmap."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    body {
+      background-color: #090D16;
+      color: #F8FAFC;
+      font-family: 'Inter', sans-serif;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+      backdrop-filter: blur(12px);
+    }
+    .gradient-border {
+      position: relative;
+      background: #111827;
+      border-radius: 1rem;
+    }
+    .gradient-border::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 1rem;
+      padding: 1px;
+      background: linear-gradient(135deg, #10B981, #3B82F6);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    input[type=range] {
+      accent-color: #10B981;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#090D16]/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2.5 group">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="34" height="34" fill="none">
+            <defs>
+              <linearGradient id="cr-grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#10B981"/>
+                <stop offset="100%" stop-color="#3B82F6"/>
+              </linearGradient>
+            </defs>
+            <rect x="1" y="1" width="34" height="34" rx="9" fill="#111827" stroke="url(#cr-grad)" stroke-width="1.8"/>
+            <path d="M17.5 11.5C16.2 10.6 14.7 10.1 13.1 10.1C9.1 10.1 6.2 13.2 6.2 18C6.2 22.8 9.1 25.9 13.1 25.9C14.7 25.9 16.2 25.4 17.5 24.5" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+            <path d="M20 25.9V10.4H25.1C27.9 10.4 29.8 12.1 29.8 14.7C29.8 17.3 27.9 19 25.1 19H20" stroke="#F8FAFC" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24.2 19.1L30.1 25.9" stroke="#3B82F6" stroke-width="2.9" stroke-linecap="round"/>
+          </svg>
+          <span class="font-extrabold tracking-tight text-lg text-white">Convert<span class="text-emerald-400">Rank</span></span>
+        </a>
+        <span class="hidden lg:inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          1 Embedded Partner Slot Open
+        </span>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-300">
+        <a href="#dilemma" class="hover:text-white transition">Why ConvertRank</a>
+        <a href="#blueprint" class="hover:text-white transition">90-Day System</a>
+        <a href="#case-studies" class="hover:text-white transition">Proof</a>
+        <a href="#pricing" class="hover:text-white transition">ROI & Pricing</a>
+        <a href="/tools" class="text-emerald-400 hover:text-emerald-300 font-semibold transition">Diagnostic Tools</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="/tools" class="md:hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-emerald-300 border border-slate-700">
+          Tools
+        </a>
+        <a href="https://cal.com/convrank" target="_blank" rel="noopener"
+           class="px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-lg shadow-emerald-500/15">
+          Book 15-Min Call
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden border-b border-slate-800/80">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(16,185,129,0.12),_transparent_60%)] pointer-events-none"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 relative z-10 space-y-10">
+
+        <div class="max-w-4xl mx-auto text-center space-y-5">
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-emerald-500/30 text-emerald-300 text-xs font-mono">
+            <span>RANK WHERE BUYERS SEARCH. GET CITED WHERE AI ANSWERS.</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-white leading-[1.12]">
+            Skip the 90-Day Hiring Drag. Plug In a <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-blue-400">Turnkey SEO & GEO Engine</span> on Day 1.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            Get senior technical SEO, dev-free GTM schema architecture, and Generative Engine Optimization embedded directly into your Slack—at nearly <strong class="text-white">half the loaded cost of a W-2 hire</strong>.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
+            <a href="https://cal.com/convrank" target="_blank" rel="noopener"
+               class="w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-bold bg-gradient-to-r from-emerald-500 to-blue-600 hover:opacity-95 text-white shadow-xl shadow-emerald-500/20 transition">
+              Book a 15-Min Bottleneck Diagnostic →
+            </a>
+            <a href="/tools"
+               class="w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 transition">
+              Run Free AI & SEO Diagnostic Scan
+            </a>
+          </div>
+        </div>
+
+        <!-- Day-1 Tech & Execution Stack Strip -->
+        <div class="glass-card rounded-xl p-4 max-w-4xl mx-auto">
+          <div class="text-center text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-3">
+            Day-1 Proprietary Execution Stack Included (Zero Extra Seat Fees)
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 text-center text-xs font-mono text-slate-200">
+            <div class="px-2.5 py-2 rounded bg-[#090D16] border border-slate-800">GSC + GA4</div>
+            <div class="px-2.5 py-2 rounded bg-[#090D16] border border-slate-800">GTM JSON-LD</div>
+            <div class="px-2.5 py-2 rounded bg-[#090D16] border border-slate-800">Screaming Frog</div>
+            <div class="px-2.5 py-2 rounded bg-[#090D16] border border-slate-800">Semrush / AI</div>
+            <div class="px-2.5 py-2 rounded bg-[#090D16] border border-slate-800">ChatGPT / GEO</div>
+            <div class="px-2.5 py-2 rounded bg-[#090D16] border border-slate-800">Make.com Ops</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- THE HIRING DILEMMA MATRIX -->
+    <section id="dilemma" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-mono text-emerald-400">TALENT-AS-A-PRODUCT VS. LEGACY HIRING</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Why Growth Leaders Plug In ConvertRank</h2>
+        <p class="text-sm text-slate-400">Compare the true cost, ramp time, and execution depth before opening another job requisition.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- W-2 Hire -->
+        <div class="glass-card rounded-xl p-6 space-y-4 opacity-90">
+          <div class="border-b border-slate-800 pb-3">
+            <span class="text-[11px] font-mono text-rose-400">OPTION A</span>
+            <h3 class="text-lg font-bold text-white mt-0.5">Traditional W-2 SEO Hire</h3>
+            <p class="text-xs text-slate-400 mt-1">$112k–$135k+ loaded annual cost</p>
+          </div>
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span><span>60–90 days lost recruiting, interviewing, and onboarding</span></li>
+            <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span><span>+25% payroll taxes, healthcare, PTO, and software licenses</span></li>
+            <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span><span>Requires you to build SOPs and manage daily priorities</span></li>
+            <li class="flex items-start gap-2"><span class="text-rose-400 font-bold">✕</span><span>High severance and replacement cost if they underperform</span></li>
+          </ul>
+        </div>
+
+        <!-- Bloated Agency -->
+        <div class="glass-card rounded-xl p-6 space-y-4 opacity-90">
+          <div class="border-b border-slate-800 pb-3">
+            <span class="text-[11px] font-mono text-amber-400">OPTION B</span>
+            <h3 class="text-lg font-bold text-white mt-0.5">Traditional SEO Agency</h3>
+            <p class="text-xs text-slate-400 mt-1">$4k–$8k/mo + 12-month lock-in</p>
+          </div>
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            <li class="flex items-start gap-2"><span class="text-amber-400 font-bold">✕</span><span>Pitched by senior partners, handed off to junior coordinators</span></li>
+            <li class="flex items-start gap-2"><span class="text-amber-400 font-bold">✕</span><span>Cookie-cutter PDF audits with zero implementation support</span></li>
+            <li class="flex items-start gap-2"><span class="text-amber-400 font-bold">✕</span><span>Slow ticket queues that stall behind your dev team</span></li>
+            <li class="flex items-start gap-2"><span class="text-amber-400 font-bold">✕</span><span>Ignores AI Overview & LLM citation share metrics</span></li>
+          </ul>
+        </div>
+
+        <!-- ConvertRank -->
+        <div class="gradient-border p-6 space-y-4 shadow-2xl shadow-emerald-500/10">
+          <div class="border-b border-slate-800 pb-3">
+            <span class="text-[11px] font-mono text-emerald-400 font-semibold">RECOMMENDED</span>
+            <h3 class="text-lg font-bold text-white mt-0.5">ConvertRank Embedded Lead</h3>
+            <p class="text-xs text-emerald-300 mt-1">Flat B2B invoice • Save ~48% vs. W-2</p>
+          </div>
+          <ul class="space-y-2.5 text-xs text-slate-200">
+            <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span><strong>Day-1 Execution:</strong> Embedded directly in your Slack & PM tools</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span><strong>Dev-Free Schema:</strong> Dynamic JSON-LD deployed via GTM</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span><strong>Search + GEO Ready:</strong> Wins Google SERPs & AI citations</span></li>
+            <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span><strong>Zero HR Overhead:</strong> Cancel or scale with 30-day notice</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 30-60-90 DAY DEPLOYMENT BLUEPRINT -->
+    <section id="blueprint" class="border-y border-slate-800/80 bg-[#0B1120] py-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="text-xs font-mono text-blue-400">TURNKEY EXECUTION ROADMAP</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">The 30-60-90 Day Deployment Blueprint</h2>
+          <p class="text-sm text-slate-400">Every engagement runs on a documented 90-day sprint engineered to capture fast revenue wins first.</p>
+        </div>
+
+        <!-- Phase Selector Tabs -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-2xl mx-auto">
+          <button type="button" onclick="selectPhase(1)" id="phaseTab1"
+            class="px-3 py-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 text-slate-950 transition">
+            Days 1–30: Quick Wins
+          </button>
+          <button type="button" onclick="selectPhase(2)" id="phaseTab2"
+            class="px-3 py-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition">
+            Days 31–60: Content Engine
+          </button>
+          <button type="button" onclick="selectPhase(3)" id="phaseTab3"
+            class="px-3 py-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition">
+            Days 61–90: Scale & GEO
+          </button>
+        </div>
+
+        <!-- Phase Content Panel -->
+        <div id="phaseContentCard" class="glass-card rounded-2xl p-6 sm:p-8 border border-emerald-500/30"></div>
+      </div>
+    </section>
+
+    <!-- CASE STUDIES & DIAGNOSTIC SUITE SHOWCASE -->
+    <section id="case-studies" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <span class="text-xs font-mono text-emerald-400">VERIFIED FIELD PROOF</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Hard Numbers. Technical Architecture. Zero Fluff.</h2>
+        </div>
+        <a href="/tools" class="text-xs font-mono text-emerald-400 hover:text-emerald-300 underline">
+          Explore All Live Diagnostic Web Apps →
+        </a>
+      </div>
+
+      <!-- Case Study Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="glass-card rounded-xl p-6 space-y-3">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="text-emerald-400 font-bold">B2B ENTERPRISE & AGTECH</span>
+            <span class="text-slate-400">GTM JSON-LD</span>
+          </div>
+          <div class="text-3xl font-extrabold text-white">+415,301</div>
+          <p class="text-xs font-mono text-emerald-300">Organic Impressions & 39,794+ Users via Dynamic GTM Schema</p>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Deployed automated <code class="text-slate-200">Product</code>, <code class="text-slate-200">Organization</code>, and <code class="text-slate-200">FAQPage</code> schema graphs via Google Tag Manager—bypassing engineering backlogs across global product lines.
+          </p>
+        </article>
+
+        <article class="glass-card rounded-xl p-6 space-y-3">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="text-blue-400 font-bold">B2B SAAS PIPELINE</span>
+            <span class="text-slate-400">ARCHITECTURE</span>
+          </div>
+          <div class="text-3xl font-extrabold text-white">+140%</div>
+          <p class="text-xs font-mono text-blue-300">Non-Branded Organic Traffic & 3-Click Site Architecture</p>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Eliminated index bloat, rescued starved solution pages with hub-and-spoke internal linking, and launched high-intent bottom-of-funnel comparison pages.
+          </p>
+        </article>
+
+        <article class="glass-card rounded-xl p-6 space-y-3">
+          <div class="flex items-center justify-between text-xs font-mono">
+            <span class="text-purple-400 font-bold">REGULATED iGAMING & LOCAL</span>
+            <span class="text-slate-400">MULTI-GEO</span>
+          </div>
+          <div class="text-3xl font-extrabold text-white">86.2%</div>
+          <p class="text-xs font-mono text-purple-300">Local Share of Voice & 97.1% Technical Health Score</p>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Engineered multi-market compliance gates, hreflang reciprocity, and high-converting service clusters across competitive iGaming and US local portfolios.
+          </p>
+        </article>
+      </div>
+
+      <!-- Diagnostic Tools Routing Grid -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-5 border border-slate-700/80">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-mono text-blue-400">PROPRIETARY DIAGNOSTIC SUITE</span>
+            <h3 class="text-xl font-bold text-white">Test Your Domain With Our Free In-House Web Apps</h3>
+          </div>
+          <a href="/tools" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition text-center">
+            Open Full Tools Hub →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="/tools/igaming" class="p-4 rounded-xl bg-[#090D16] border border-slate-800 hover:border-emerald-500/50 transition block space-y-1.5">
+            <span class="text-[10px] font-mono text-emerald-400">iGAMING SUITE</span>
+            <h4 class="text-sm font-bold text-white">iGaming Compliance & GEO Studio</h4>
+            <p class="text-xs text-slate-400">UKGC, AGCO, ACMA, PAGCOR & AI citation diagnostics.</p>
+          </a>
+          <a href="/tools/local-seo" class="p-4 rounded-xl bg-[#090D16] border border-slate-800 hover:border-blue-500/50 transition block space-y-1.5">
+            <span class="text-[10px] font-mono text-blue-400">LOCAL & SERVICE</span>
+            <h4 class="text-sm font-bold text-white">Service Page & 5-Blog Cluster Engine</h4>
+            <p class="text-xs text-slate-400">Turn 1 service URL into a 6-page local authority hub.</p>
+          </a>
+          <a href="/tools/b2b-seo" class="p-4 rounded-xl bg-[#090D16] border border-slate-800 hover:border-emerald-500/50 transition block space-y-1.5">
+            <span class="text-[10px] font-mono text-emerald-400">B2B & SAAS</span>
+            <h4 class="text-sm font-bold text-white">BoFu & Entity Readiness Hub</h4>
+            <p class="text-xs text-slate-400">Rescue orphan product pages & win LLM comparisons.</p>
+          </a>
+          <a href="/tools/general-seo" class="p-4 rounded-xl bg-[#090D16] border border-slate-800 hover:border-blue-500/50 transition block space-y-1.5">
+            <span class="text-[10px] font-mono text-blue-400">TECHNICAL / GTM</span>
+            <h4 class="text-sm font-bold text-white">Schema & Internal Link Utilities</h4>
+            <p class="text-xs text-slate-400">Cross-industry crawl, anchor & JSON-LD generators.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CFO ROI CALCULATOR & PRODUCTIZED PRICING -->
+    <section id="pricing" class="border-t border-slate-800/80 bg-[#0B1120] py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
+
+        <!-- Interactive CFO Calculator -->
+        <div class="gradient-border p-6 sm:p-8 max-w-4xl mx-auto space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-mono text-emerald-400">CFO-READY ROI CALCULATOR</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white">W-2 Senior SEO Hire vs. ConvertRank Embedded Lead</h2>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              Includes +25% Tax/Benefits & $6k Tool Stack
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-7 space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span class="text-slate-300">Target W-2 Base Salary:</span>
+                  <span id="w2SalaryDisplay" class="text-white font-bold">$85,000 / yr</span>
+                </div>
+                <input id="w2Slider" type="range" min="65000" max="140000" step="5000" value="85000" oninput="recalcROI()" class="w-full cursor-pointer" />
+              </div>
+
+              <div class="flex flex-wrap gap-2 text-xs">
+                <button type="button" onclick="setCalcTier(3000)" id="calcTier3000"
+                  class="px-3 py-1.5 rounded-lg font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+                  Compare Fractional ($3,000/mo)
+                </button>
+                <button type="button" onclick="setCalcTier(5000)" id="calcTier5000"
+                  class="px-3 py-1.5 rounded-lg font-semibold bg-emerald-500 text-slate-950">
+                  Compare Embedded Partner ($5,000/mo)
+                </button>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 bg-[#090D16] border border-slate-800 rounded-xl p-5 space-y-3">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-400">True Loaded W-2 Cost:</span>
+                <span id="loadedW2Cost" class="font-mono text-rose-400 font-bold">$112,250 / yr</span>
+              </div>
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-400">ConvertRank Annual Flat Fee:</span>
+                <span id="crAnnualCost" class="font-mono text-white font-bold">$60,000 / yr</span>
+              </div>
+              <div class="border-t border-slate-800 pt-3 flex items-baseline justify-between">
+                <span class="text-xs font-mono text-emerald-400">NET ANNUAL SAVINGS:</span>
+                <div class="text-right">
+                  <div id="netSavingsAmt" class="text-2xl font-extrabold text-emerald-400">$52,250</div>
+                  <div id="netSavingsPct" class="text-[11px] font-mono text-emerald-300">46.5% Saved + Day-1 Ramp</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Column Productized Pricing Tiers -->
+        <div class="space-y-4">
+          <div class="text-center max-w-2xl mx-auto">
+            <h3 class="text-2xl font-extrabold text-white">Productized Sprints & Embedded Retainers</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">ConvertRank caps active embedded partners at 3 maximum to guarantee direct founder execution.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Tier 1: $750 Sprint -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-6">
+              <div class="space-y-3">
+                <span class="text-xs font-mono text-blue-400">FIXED-SCOPE ENTRY</span>
+                <h4 class="text-lg font-bold text-white">5-Day AI Search & Entity Sprint</h4>
+                <div class="text-3xl font-extrabold text-white">$750 <span class="text-xs font-normal text-slate-400">one-time</span></div>
+                <p class="text-xs text-slate-400">Rapid diagnostic + live GTM schema injection in 5 business days.</p>
+                <ul class="space-y-2 text-xs text-slate-300 pt-2 border-t border-slate-800">
+                  <li>✓ Full technical crawl & index bloat audit</li>
+                  <li>✓ ChatGPT, Perplexity & AI Overview benchmark</li>
+                  <li>✓ Custom JSON-LD schema deployed via GTM</li>
+                  <li>✓ 90-day striking-distance & internal link map</li>
+                </ul>
+              </div>
+              <a href="https://cal.com/convrank" target="_blank" rel="noopener"
+                 class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 text-center transition">
+                Book 5-Day Sprint →
+              </a>
+            </div>
+
+            <!-- Tier 2: $3,000/mo Fractional Lead -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-6 border border-emerald-500/40">
+              <div class="space-y-3">
+                <span class="text-xs font-mono text-emerald-400">MOST POPULAR FOR SERIES A / SME</span>
+                <h4 class="text-lg font-bold text-white">Fractional SEO & GEO Lead</h4>
+                <div class="text-3xl font-extrabold text-white">$3,000 <span class="text-xs font-normal text-slate-400">/ month</span></div>
+                <p class="text-xs text-slate-400">Dedicated strategy, technical governance, and BoFu content velocity.</p>
+                <ul class="space-y-2 text-xs text-slate-200 pt-2 border-t border-slate-800">
+                  <li>✓ ~10–12 hrs/wk direct senior founder execution</li>
+                  <li>✓ Weekly async Loom pulse & sprint board</li>
+                  <li>✓ Continuous GTM schema & internal link wiring</li>
+                  <li>✓ BoFu comparison & topic cluster production</li>
+                </ul>
+              </div>
+              <a href="https://cal.com/convrank" target="_blank" rel="noopener"
+                 class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-center transition">
+                Book Diagnostic Call →
+              </a>
+            </div>
+
+            <!-- Tier 3: $5,000/mo Embedded Core Partner -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-6">
+              <div class="space-y-3">
+                <span class="text-xs font-mono text-purple-400">FULL W-2 REPLACEMENT (MAX 3)</span>
+                <h4 class="text-lg font-bold text-white">Embedded Core Growth Partner</h4>
+                <div class="text-3xl font-extrabold text-white">$5,000 <span class="text-xs font-normal text-slate-400">/ month</span></div>
+                <p class="text-xs text-slate-400">End-to-end organic & AI search ownership embedded inside your team.</p>
+                <ul class="space-y-2 text-xs text-slate-300 pt-2 border-t border-slate-800">
+                  <li>✓ Full Slack, Notion & dev standup integration</li>
+                  <li>✓ Multi-market / programmatic SEO & GEO scaling</li>
+                  <li>✓ Custom Make.com / n8n content & reporting ops</li>
+                  <li>✓ Executive pipeline & revenue attribution readout</li>
+                </ul>
+              </div>
+              <a href="https://cal.com/convrank" target="_blank" rel="noopener"
+                 class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-500 to-blue-600 hover:opacity-95 text-white text-center transition">
+                Check Slot Availability →
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FAQ ACCORDION & FREE AUDIT INTAKE -->
+    <section id="audit" class="max-w-5xl mx-auto px-4 sm:px-6 py-16 space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- Left: Hiring Manager FAQs -->
+        <div class="lg:col-span-6 space-y-4">
+          <span class="text-xs font-mono text-blue-400">EXECUTIVE FAQ</span>
+          <h2 class="text-2xl font-extrabold text-white">Common Questions From Founders & VPs</h2>
+
+          <div class="space-y-2.5" id="faqList">
+            <details class="glass-card rounded-xl p-4 group" open>
+              <summary class="text-xs sm:text-sm font-bold text-white cursor-pointer list-none flex justify-between items-center">
+                <span>Who actually does the work on our account?</span>
+                <span class="text-emerald-400 font-mono">+</span>
+              </summary>
+              <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+                100% of strategy, technical audits, GTM JSON-LD engineering, and roadmap decisions are executed directly by founder Carlo Garcia Sebugero—never outsourced to junior account managers.
+              </p>
+            </details>
+
+            <details class="glass-card rounded-xl p-4 group">
+              <summary class="text-xs sm:text-sm font-bold text-white cursor-pointer list-none flex justify-between items-center">
+                <span>How do you deploy schema without our developers?</span>
+                <span class="text-emerald-400 font-mono">+</span>
+              </summary>
+              <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+                Using Google Tag Manager Custom HTML triggers and lookup variables, we inject validated JSON-LD (<code class="text-emerald-300">Organization</code>, <code class="text-emerald-300">Service</code>, <code class="text-emerald-300">Product</code>, <code class="text-emerald-300">FAQPage</code>) cleanly across templates without waiting for dev sprints.
+              </p>
+            </details>
+
+            <details class="glass-card rounded-xl p-4 group">
+              <summary class="text-xs sm:text-sm font-bold text-white cursor-pointer list-none flex justify-between items-center">
+                <span>Are there long-term lock-in contracts?</span>
+                <span class="text-emerald-400 font-mono">+</span>
+              </summary>
+              <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+                No. Start with a $750 5-Day Sprint or a month-to-month retainer with 30-day cancellation flexibility. Every deliverable, GTM tag, and content asset belongs 100% to your company.
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <!-- Right: Quick Bottleneck Diagnostic Intake -->
+        <div class="lg:col-span-6">
+          <div class="gradient-border p-6 space-y-4">
+            <span class="text-xs font-mono text-emerald-400">FREE TEARDOWN</span>
+            <h3 class="text-xl font-bold text-white">Request a Custom 3-Minute Loom Audit</h3>
+            <p class="text-xs text-slate-300">Drop your domain below and we will send a custom video teardown covering your striking-distance keywords, schema gaps, and AI citation share.</p>
+
+            <form onsubmit="submitQuickLead(event)" class="space-y-3">
+              <div>
+                <label class="block text-[11px] font-mono text-slate-400 mb-1">WORK EMAIL *</label>
+                <input id="leadEmail" type="email" required placeholder="you@company.com"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#090D16] border border-slate-700 text-xs text-white focus:outline-none focus:border-emerald-400" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono text-slate-400 mb-1">WEBSITE DOMAIN *</label>
+                <input id="leadDomain" type="text" required placeholder="https://yourcompany.com"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#090D16] border border-slate-700 text-xs text-white focus:outline-none focus:border-emerald-400" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono text-slate-400 mb-1">PRIMARY GOAL</label>
+                <select id="leadGoal" class="w-full px-3.5 py-2.5 rounded-lg bg-[#090D16] border border-slate-700 text-xs text-white focus:outline-none focus:border-emerald-400">
+                  <option>Replace / Supplement a W-2 SEO Hire</option>
+                  <option>$750 5-Day AI Search & GTM Schema Sprint</option>
+                  <option>iGaming / Affiliate SEO & Regional Compliance</option>
+                  <option>Local Service SEO & Topic Cluster Scale</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-lg">
+                Send My Free Loom Audit →
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="border-t border-slate-800/80 bg-[#090D16] py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div>© 2026 <strong class="text-slate-200">ConvertRank</strong> (convrank.com) • Technical SEO & Generative Engine Optimization</div>
+      <div class="flex flex-wrap items-center gap-4 font-mono">
+        <a href="/tools" class="hover:text-emerald-400 transition">Tools Hub</a>
+        <a href="/tools/igaming" class="hover:text-emerald-400 transition">iGaming</a>
+        <a href="/tools/local-seo" class="hover:text-emerald-400 transition">Local SEO</a>
+        <a href="/tools/b2b-seo" class="hover:text-emerald-400 transition">B2B SEO</a>
+        <a href="/tools/general-seo" class="hover:text-emerald-400 transition">General SEO</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 30-60-90 Day Blueprint Tabs
+    const phases = {
+      1: {
+        badge: 'DAYS 1–30 // FOUNDATION & QUICK WINS',
+        title: 'Technical Crawl Hygiene, GTM Schema & Striking-Distance Capture',
+        items: [
+          'Full technical crawl & index bloat purge to consolidate crawl budget onto revenue URLs',
+          'Dev-free JSON-LD entity graph injection (Organization, Service/Product, FAQPage) via GTM',
+          'Striking-Distance Push: Optimize existing keywords ranking in positions #4–#15 into Top 3',
+          'Orphan Money-Page Rescue: Wire high-authority internal links into starved commercial pages'
+        ]
+      },
+      2: {
+        badge: 'DAYS 31–60 // CONTENT ENGINE & BOFU VELOCITY',
+        title: 'Competitor Gap Matrix, BoFu Comparison Pages & Topic Clusters',
+        items: [
+          'Competitor keyword & AI citation gap mapping across top 3 direct SERP/LLM rivals',
+          'High-intent Bottom-of-Funnel (BoFu) "[Brand] vs. [Competitor]" & alternative landing pages',
+          'Hub-and-spoke topic clusters engineered with direct 45-word AI Overview answer blocks',
+          'Keyword cannibalization cleanup & canonical consolidation across overlapping posts'
+        ]
+      },
+      3: {
+        badge: 'DAYS 61–90 // SCALE, CRO & AI AUTHORITY',
+        title: 'Entry-Page CRO, Digital PR Citations & Executive Pipeline Attribution',
+        items: [
+          'Organic entry-page Conversion Rate Optimization (CRO) on top-trafficked landing pages',
+          'High-authority third-party listicle & entity placement to boost ChatGPT/Perplexity citations',
+          'Automated Make.com + GSC/GA4 executive reporting dashboard tied to pipeline & demos',
+          'Quarter-2 programmatic & multi-GEO expansion roadmap'
+        ]
+      }
+    };
+
+    function selectPhase(num) {
+      [1, 2, 3].forEach(n => {
+        const btn = document.getElementById('phaseTab' + n);
+        if (n === num) {
+          btn.className = 'px-3 py-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 text-slate-950 transition';
+        } else {
+          btn.className = 'px-3 py-3 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition';
+        }
+      });
+
+      const p = phases[num];
+      document.getElementById('phaseContentCard').innerHTML = `
+        <div class="space-y-4">
+          <span class="text-xs font-mono text-emerald-400 font-semibold">${p.badge}</span>
+          <h3 class="text-xl font-bold text-white">${p.title}</h3>
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+            ${p.items.map(item => `
+              <li class="p-3.5 rounded-xl bg-[#090D16] border border-slate-800 text-xs sm:text-sm text-slate-200 flex items-start gap-2.5">
+                <span class="text-emerald-400 font-bold mt-0.5">✓</span>
+                <span>${item}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    // CFO ROI Calculator
+    let activeMonthlyRate = 5000;
+
+    function setCalcTier(rate) {
+      activeMonthlyRate = rate;
+      document.getElementById('calcTier3000').className = rate === 3000
+        ? 'px-3 py-1.5 rounded-lg font-semibold bg-emerald-500 text-slate-950'
+        : 'px-3 py-1.5 rounded-lg font-semibold bg-slate-800 text-slate-300 border border-slate-700';
+      document.getElementById('calcTier5000').className = rate === 5000
+        ? 'px-3 py-1.5 rounded-lg font-semibold bg-emerald-500 text-slate-950'
+        : 'px-3 py-1.5 rounded-lg font-semibold bg-slate-800 text-slate-300 border border-slate-700';
+      recalcROI();
+    }
+
+    function recalcROI() {
+      const base = parseInt(document.getElementById('w2Slider').value, 10);
+      const loaded = Math.round(base * 1.25 + 6000);
+      const crAnnual = activeMonthlyRate * 12;
+      const savings = loaded - crAnnual;
+      const pct = ((savings / loaded) * 100).toFixed(1);
+
+      document.getElementById('w2SalaryDisplay').textContent = '$' + base.toLocaleString() + ' / yr';
+      document.getElementById('loadedW2Cost').textContent = '$' + loaded.toLocaleString() + ' / yr';
+      document.getElementById('crAnnualCost').textContent = '$' + crAnnual.toLocaleString() + ' / yr';
+      document.getElementById('netSavingsAmt').textContent = (savings >= 0 ? '$' : '-$') + Math.abs(savings).toLocaleString();
+      document.getElementById('netSavingsPct').textContent = savings >= 0
+        ? `${pct}% Saved + Day-1 Ramp`
+        : 'Enterprise Full-Time Equivalent';
+    }
+
+    // Quick Lead Mailto Trigger
+    function submitQuickLead(e) {
+      e.preventDefault();
+      const email = document.getElementById('leadEmail').value.trim();
+      const domain = document.getElementById('leadDomain').value.trim();
+      const goal = document.getElementById('leadGoal').value;
+      const subject = encodeURIComponent(`ConvertRank Free Loom Audit Request: ${domain}`);
+      const body = encodeURIComponent(`Domain: ${domain}\nWork Email: ${email}\nPrimary Goal: ${goal}\n\nPlease send my 3-minute SEO & AI Search (GEO) teardown.`);
+      window.location.href = `mailto:sebugero@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    // Initialize default tab & ROI
+    selectPhase(1);
+    recalcROI();
+  </script>
+</body>
+</html>
