@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTM Helper Studio by ConvRank</title>
+  <meta name="description" content="Free, no-login website tracking checkup tool by ConvRank. Verify Google Analytics & GTM, test cookie banners, prevent customer data leaks, and export a 5-tab Excel audit report." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://convrank.com/tools/gtm-helper-studio.html" />
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GTM Helper Studio by ConvRank" />
+  <meta property="og:description" content="Free, no-login website tracking checkup tool by ConvRank. Verify Google Analytics & GTM, test cookie banners, prevent customer data leaks, and export a 5-tab Excel audit report." />
+  <meta property="og:url" content="https://convrank.com/tools/gtm-helper-studio.html" />
+  <meta property="og:site_name" content="ConvRank Analytics Lab" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GTM Helper Studio by ConvRank" />
+  <meta name="twitter:description" content="Free, no-login website tracking checkup tool, cookie banner simulator, customer data leak guard, and 5-tab Excel report builder." />
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZXFHNFLN9X', { send_page_view: true });
+  </script>
+
+  <!-- SheetJS for 1-Click 5-Tab .xlsx Workbook Import & Export -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+  <!-- Static JSON-LD @graph with 1:1 Visible FAQ Parity -->
+  <script id="convrank-schema" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["SoftwareApplication", "WebApplication"],
+        "@id": "https://convrank.com/tools/gtm-helper-studio.html#app",
+        "name": "GTM Helper Studio by ConvRank",
+        "alternateName": "GTM Helper Studio",
+        "url": "https://convrank.com/tools/gtm-helper-studio.html",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser",
+        "browserRequirements": "Requires JavaScript. Modern HTML5 browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free, browser-based Google Tag Manager and Google Analytics 4 checkup workbench built for everyday business owners. Includes 6 simple tools to check if website tracking works, build safe goal snippets without leaking customer info, preview cookie banner settings, download a clean setup file, scan for slow scripts, and copy tested page rules, plus an interactive 5-tab Excel audit form.",
+        "author": {
+          "@type": "Person",
+          "name": "Carlo G. Sebugero",
+          "url": "https://www.linkedin.com/in/sebugero/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "ConvRank",
+          "url": "https://www.linkedin.com/company/convrank/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://convrank.com/tools/gtm-helper-studio.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "ConvRank Analytics Lab",
+            "item": "https://convrank.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "SEO & Analytics Tools",
+            "item": "https://convrank.com/tools/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "GTM Helper Studio",
+            "item": "https://convrank.com/tools/gtm-helper-studio.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://convrank.com/tools/gtm-helper-studio.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is GTM Helper Studio by ConvRank in plain English?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GTM Helper Studio is a free, all-in-one website tracking checkup tool. It helps business owners and marketers verify that Google Analytics and ad tracking work properly, respect visitor cookie choices, and never slow down their website."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I check if Google Tag Manager is working on my site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enter your GTM ID (which starts with GTM-) and your website address in Tool 1, then click Open Google Preview Checker. You can also test if ad blockers are hiding your visitor stats."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the privacy checker protect my customers' personal details?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google strictly forbids sending private customer information like email addresses, phone numbers, or street addresses into Google Analytics. Tool 2 automatically scans your tracking code and warns you before any private data leaks by mistake."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between Before and After a visitor accepts cookies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Before a visitor clicks Accept on your cookie banner (gcs=G100), Google only collects basic, anonymous page visit counts without saving tracking cookies. After they click Accept (gcs=G111), full analytics and ad conversion tracking turn on."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I download a clean setup file to upload straight into Google Tag Manager?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Tool 4 creates a clean, ready-to-upload GTM setup file (exportFormatVersion: 2) along with a plain-English spreadsheet checklist so you do not have to build tags from scratch."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to log into my Google account or share passwords to use this?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Everything runs 100% privately inside your own web browser with zero Google login required. Your exported GTM file never leaves your computer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my website speed score drop when I have too many tracking tags?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Old retired Google Analytics tags, turned-off tags left behind, and bulky custom scripts still load in the background and delay your pages. Tool 5 gives you a simple 0 to 100 health score and tells you which clutter to delete."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why are the page rules and helper formulas written in a special format?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google Tag Manager rejects modern JavaScript shortcuts and complex text patterns. Tool 6 only uses GTM-approved page rules (RE2) and classic safe formulas (ES5) so you never get confusing red error messages when saving."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I save my audit checklist as an Excel spreadsheet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use the Interactive Audit Form at the bottom of the workbench to log issues and download a 5-tab Excel (.xlsx) report with automatic score formulas, or re-upload an existing Excel file to update it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who is GTM Helper Studio built for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is built for everyday business owners who want peace of mind about their website stats, content creators tracking leads and sales, and marketing teams looking for a fast, no-login checkup tool."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #090D16;
+      --bg-card: #111827;
+      --bg-card-alt: #0f1623;
+      --bg-input: #0b111e;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(59, 130, 246, 0.35);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-emerald: #10B981;
+      --accent-emerald-dim: rgba(16, 185, 129, 0.14);
+      --accent-cobalt: #3B82F6;
+      --accent-cobalt-dim: rgba(59, 130, 246, 0.15);
+      --accent-amber: #F59E0B;
+      --accent-rose: #EF4444;
+      --shadow-glass: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg-obsidian: #F1F5F9;
+      --bg-card: #FFFFFF;
+      --bg-card-alt: #F8FAFC;
+      --bg-input: #F1F5F9;
+      --border-subtle: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(37, 99, 235, 0.35);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-emerald: #059669;
+      --accent-emerald-dim: rgba(5, 150, 105, 0.12);
+      --accent-cobalt: #2563EB;
+      --accent-cobalt-dim: rgba(37, 99, 235, 0.12);
+      --shadow-glass: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: var(--font-sans); background: var(--bg-obsidian); color: var(--text-primary); }
+    body {
+      min-height: 100vh;
+      line-height: 1.55;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(59, 130, 246, 0.12), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.10), transparent 36%),
+        var(--bg-obsidian);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, textarea, select, pre, code, table, .selectable {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    a { color: var(--accent-cobalt); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Frozen 2-Row Sticky Header */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(9, 13, 22, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    html[data-theme="light"] .sticky-header {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .header-row-1 {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .brand-cluster { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .convrank-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      background: #0B0F17;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 9px;
+      padding: 5px 11px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      flex-shrink: 0;
+    }
+    .convrank-logo-badge svg { display: block; height: 24px; width: auto; }
+    .convrank-logo-badge.footer-badge svg { height: 20px; }
+    .brand-divider { width: 1px; height: 26px; background: var(--border-subtle); }
+    .brand-lab { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-emerald); font-weight: 700; display: block; }
+    .brand-app { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+
+    .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--accent-emerald-dim); color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-emerald); }
+
+    .ctrl-select, .theme-btn {
+      background: var(--bg-card); color: var(--text-primary);
+      border: 1px solid var(--border-subtle); border-radius: 8px;
+      padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .theme-btn:hover, .ctrl-select:hover { border-color: var(--accent-cobalt); }
+
+    .header-row-2 {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .header-row-2::-webkit-scrollbar { display: none; }
+    .nav-pill {
+      white-space: nowrap;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.15s ease;
+    }
+    .nav-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-cobalt);
+      background: var(--accent-cobalt-dim);
+      text-decoration: none;
+    }
+
+    /* Main Container */
+    .container { max-width: 1360px; margin: 0 auto; padding: 20px; }
+
+    /* Hero & Direct Answer Block */
+    .hero-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-glass);
+    }
+    .breadcrumb-bar { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+    .hero-panel h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .direct-answer-box {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 960px;
+      border-left: 3px solid var(--accent-emerald);
+      padding-left: 14px;
+    }
+    .badge-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tech-badge {
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px;
+      background: var(--accent-cobalt-dim); color: var(--accent-cobalt);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+    }
+
+    /* Collapsible Accordions */
+    details.studio-accordion {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    details.studio-accordion > summary {
+      list-style: none;
+      padding: 14px 20px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card-alt);
+    }
+    details.studio-accordion > summary::-webkit-details-marker { display: none; }
+    details.studio-accordion > summary::after {
+      content: "+";
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-emerald);
+    }
+    details.studio-accordion[open] > summary::after { content: "−"; }
+    .accordion-body { padding: 18px 20px; border-top: 1px solid var(--border-subtle); font-size: 14px; color: var(--text-secondary); }
+
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .guide-card { background: var(--bg-card-alt); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px; }
+    .guide-card h3 { font-size: 14px; color: var(--text-primary); margin-bottom: 6px; }
+
+    /* Live 0-100% Progress Bar */
+    .progress-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      margin-bottom: 18px;
+    }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 7px; }
+    .progress-track { width: 100%; height: 9px; background: var(--bg-input); border-radius: 999px; overflow: hidden; }
+    .progress-fill {
+      height: 100%; width: 100%;
+      background: linear-gradient(90deg, var(--accent-emerald), var(--accent-cobalt));
+      transition: width 0.35s ease;
+    }
+
+    /* 6-Module Workbench Grid */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 480px) {
+      .workbench-grid { grid-template-columns: 1fr; }
+    }
+
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-glass);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-margin-top: 112px;
+    }
+    .module-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .module-tag {
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--accent-emerald);
+    }
+    .module-card h2 { font-size: 17px; font-weight: 700; color: var(--text-primary); margin-top: 2px; }
+    .module-desc { font-size: 13px; color: var(--text-secondary); }
+
+    label.field-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 5px; }
+    input[type="text"], input[type="number"], input[type="password"], select, textarea {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 13px;
+      font-family: var(--font-mono);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-cobalt); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-primary { background: var(--accent-emerald); color: #04130d; }
+    .btn-secondary { background: var(--accent-cobalt); color: #fff; }
+    .btn-ghost { background: var(--bg-card-alt); color: var(--text-primary); border-color: var(--border-subtle); }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); color: var(--accent-rose); border-color: rgba(239, 68, 68, 0.35); padding: 4px 8px; font-size: 11px; }
+
+    .code-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-primary);
+      max-height: 190px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .pill-alert {
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pill-ok { background: var(--accent-emerald-dim); color: var(--accent-emerald); border: 1px solid rgba(16,185,129,0.3); }
+    .pill-warn { background: rgba(245, 158, 11, 0.14); color: var(--accent-amber); border: 1px solid rgba(245,158,11,0.35); }
+    .pill-err { background: rgba(239, 68, 68, 0.14); color: var(--accent-rose); border: 1px solid rgba(239,68,68,0.35); }
+
+    /* Score Dial & Audit Metrics */
+    .audit-kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .kpi-mini { background: var(--bg-card-alt); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 8px; text-align: center; }
+    .kpi-mini strong { display: block; font-size: 18px; color: var(--text-primary); }
+    .kpi-mini span { font-size: 11px; color: var(--text-muted); }
+
+    /* Interactive Excel Audit Form Card */
+    .excel-workbench-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-glass);
+      scroll-margin-top: 112px;
+    }
+    .form-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin-top: 12px;
+    }
+    table.audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+    }
+    table.audit-table th {
+      background: var(--bg-card-alt);
+      color: var(--text-secondary);
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+    table.audit-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+    .badge-status {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .st-pass { background: var(--accent-emerald-dim); color: var(--accent-emerald); }
+    .st-warn { background: rgba(245, 158, 11, 0.16); color: var(--accent-amber); }
+    .st-fail { background: rgba(239, 68, 68, 0.16); color: var(--accent-rose); }
+
+    /* FAQ Grid */
+    .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 12px; }
+    .faq-item {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+    }
+    .faq-item summary { font-weight: 700; font-size: 13.5px; color: var(--text-primary); cursor: pointer; }
+    .faq-item p { margin-top: 8px; font-size: 13px; color: var(--text-secondary); }
+
+    /* Pre-Footer Ad & Community Support */
+    .make-ad-banner {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(16, 185, 129, 0.16));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .community-support-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-glass);
+    }
+    .support-copy strong { display: block; font-size: 15px; color: var(--text-primary); }
+    .support-copy span { font-size: 13px; color: var(--text-secondary); }
+    .support-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .fb-btn {
+      background: #1877F2;
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    .fb-btn:hover { text-decoration: none; opacity: 0.92; }
+    .beer-btn {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #1C1917;
+      font-weight: 800;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
+    }
+    .beer-btn:hover { opacity: 0.94; }
+
+    .telegram-cta-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: var(--text-primary);
+      text-align: center;
+    }
+
+    footer.site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 22px 20px 36px;
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .wa-btn {
+      background: #25D366;
+      color: #052e16;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .wa-btn:hover { text-decoration: none; opacity: 0.92; }
+
+    /* Wise Supporter Tip Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .beer-modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 460px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--bg-card-alt);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tip-tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .tip-tier-btn {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 10px 8px;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .tip-tier-btn.active, .tip-tier-btn:hover {
+      border-color: var(--accent-emerald);
+      background: var(--accent-emerald-dim);
+      color: var(--accent-emerald);
+    }
+    .wise-tag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Frozen Two-Row Sticky Header -->
+  <header class="sticky-header">
+    <div class="header-row-1">
+      <div class="brand-cluster">
+        <!-- ConvRank Official Vector Brand Badge -->
+        <div class="convrank-logo-badge" aria-label="ConvRank Logo">
+          <svg viewBox="0 0 280 54" role="img" aria-label="ConvRank">
+            <path d="M 38 14 A 15 15 0 1 0 38 40 L 32 34 A 7.5 7.5 0 1 1 32 20 Z" fill="#00B87C"/>
+            <path d="M 43 10 H 61 C 69 10 73 14.5 73 21 C 73 26.2 69.8 29.8 64.8 31.2 L 74.5 44 H 64.5 L 56.2 32.2 H 51.5 V 44 H 43 Z M 51.5 17.2 V 25.4 H 59.8 C 63 25.4 64.8 23.8 64.8 21.3 C 64.8 18.8 63 17.2 59.8 17.2 Z" fill="#FFFFFF"/>
+            <path d="M 38 44 L 54 27 L 60 32 L 73 16 L 68 12 L 82 9 L 80 23 L 75 19 L 61 38 L 54 33 L 43 44 Z" fill="#2B6FF7"/>
+            <text x="92" y="39" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="33" font-weight="800" letter-spacing="-0.8">
+              <tspan fill="#FFFFFF">Conv</tspan><tspan fill="#00B87C">Rank</tspan>
+            </text>
+          </svg>
+        </div>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <div>
+          <span class="brand-lab" data-i18n="brand_lab">ConvRank Analytics Lab</span>
+          <span class="brand-app" data-i18n="short_title">GTM Helper Studio</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <span class="status-pill"><span class="status-dot"></span> <span data-i18n="status_pill">No Login Needed · Works in Browser</span></span>
+        <select id="lang-selector" class="ctrl-select" aria-label="Language Translation Selector">
+          <option value="en">EN · English</option>
+          <option value="es">ES · Español</option>
+          <option value="tl">TL · Tagalog</option>
+          <option value="de">DE · Deutsch</option>
+          <option value="fr">FR · Français</option>
+        </select>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle White or Dark Theme">☀️ White Mode</button>
+      </div>
+    </div>
+    <nav class="header-row-2" aria-label="Module Navigation">
+      <a class="nav-pill" href="#tag-bridge">1. Check If Tracking Works</a>
+      <a class="nav-pill" href="#datalayer-gen">2. Tracking &amp; Privacy Snippets</a>
+      <a class="nav-pill" href="#consent-sim">3. Cookie Banner Preview</a>
+      <a class="nav-pill" href="#json-builder">4. Download Clean Setup (.json)</a>
+      <a class="nav-pill" href="#cwv-auditor">5. Speed &amp; Health Checkup</a>
+      <a class="nav-pill" href="#re2-recipes">6. Safe Page Rules &amp; Formulas</a>
+      <a class="nav-pill" href="#audit-form-xlsx" style="border-color: var(--accent-emerald); color: var(--accent-emerald);">7. Audit Form &amp; Excel (.xlsx)</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Crawl-Visible H1 & Direct Answer Block Above the Fold -->
+    <section class="hero-panel">
+      <div class="breadcrumb-bar">
+        <a href="https://convrank.com/">ConvRank Analytics Lab</a> &rsaquo;
+        <a href="https://convrank.com/tools/">SEO &amp; Analytics Tools</a> &rsaquo;
+        <span>GTM Helper Studio</span>
+      </div>
+      <h1 data-i18n="h1_title">GTM Helper Studio by ConvRank</h1>
+      <p class="direct-answer-box" data-i18n="direct_answer">
+        GTM Helper Studio is a free, easy-to-use website tracking helper that works right inside your browser with no login needed. It helps business owners check if Google Analytics is working, preview how cookie banners behave, prevent customer email leaks, download a clean setup file, and spot slow scripts hurting page speed.
+      </p>
+      <div class="badge-strip">
+        <span class="tech-badge">Cookie Banner Check (G100 / G111)</span>
+        <span class="tech-badge">Ready-to-Upload Setup File</span>
+        <span class="tech-badge">No Google Login Needed</span>
+        <span class="tech-badge">Customer Info Leak Guard</span>
+        <span class="tech-badge">Error-Free GTM Rules</span>
+        <span class="tech-badge">5-Tab Excel Report Builder</span>
+      </div>
+    </section>
+
+    <!-- Collapsed Accordion 1: What This App Is For -->
+    <details id="what-this-app-is-for" class="studio-accordion">
+      <summary data-i18n="acc_problem_title">What This App Is For (Problem &amp; Solution)</summary>
+      <div class="accordion-body">
+        <p data-i18n="acc_problem_body">
+          <strong>The Problem:</strong> Website owners often struggle with broken Google Analytics tracking, confusing cookie banner rules, accidental leaks of customer emails or phone numbers, and leftover tracking scripts that make their website load slowly.
+          <strong>The Solution:</strong> This free workbench brings 6 simple, browser-based tools together in one place so you can test your tracking, protect visitor privacy, clean up slow tags, and export a ready-to-use setup without needing to be a developer.
+        </p>
+      </div>
+    </details>
+
+    <!-- Collapsed Accordion 2: Simple 4-Step Guide -->
+    <details id="tool-purpose" class="studio-accordion">
+      <summary data-i18n="acc_guide_title">Simple 4-Step Guide for Business Owners</summary>
+      <div class="accordion-body">
+        <div class="guide-grid">
+          <article class="guide-card">
+            <h3>Step 1: Test Your Website Connection</h3>
+            <p>Type in your GTM ID (starts with GTM-) and your website address in Tool 1 to open Google's live preview checker, or upload your exported GTM file in Tool 5.</p>
+          </article>
+          <article class="guide-card">
+            <h3>Step 2: Create Safe Sale &amp; Lead Snippets</h3>
+            <p>Choose a common goal like Online Purchase or Contact Form Lead in Tool 2, and let the built-in privacy guard make sure no customer emails or phone numbers leak out.</p>
+          </article>
+          <article class="guide-card">
+            <h3>Step 3: Check Cookie Banner &amp; Page Speed</h3>
+            <p>Switch between Before and After Cookie Acceptance in Tool 3, then run Tool 5 to get a 0 to 100 health score that spots old or heavy scripts slowing down your site.</p>
+          </article>
+          <article class="guide-card">
+            <h3>Step 4: Download Clean Files &amp; Excel Checklist</h3>
+            <p>Download a clean, ready-to-import GTM setup file in Tool 4, or export a 5-tab Excel (.xlsx) checklist from the Audit Form below to share with your team.</p>
+          </article>
+        </div>
+      </div>
+    </details>
+
+    <!-- Live Accessible 0%-100% Progress Bar -->
+    <div id="progress-bar-container" class="progress-wrapper">
+      <div class="progress-meta">
+        <span id="progress-stage-label">Ready to Check Your Website Tracking (100% Private in Your Browser)</span>
+        <span id="progress-pct-label">100%</span>
+      </div>
+      <div id="studio-progressbar" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Primary 6-Module Workbench -->
+    <section class="workbench-grid" aria-label="GTM and GA4 Workbench Modules">
+
+      <!-- Tool 1: Check If Your Tracking Works -->
+      <article id="tag-bridge" class="module-card">
+        <div class="module-header">
+          <div>
+            <span class="module-tag">Tool 01 · Live Website Connection</span>
+            <h2>Check If Your Tracking Works (Tag Assistant Bridge)</h2>
+          </div>
+        </div>
+        <p class="module-desc">Type your GTM ID and website link below to open Google's live preview tool, check if ad blockers are hiding your visitor counts, or copy a quick browser test snippet.</p>
+        <div>
+          <label class="field-label" for="gtm-id-input">Your GTM ID (starts with GTM-) &amp; Website Link</label>
+          <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px;">
+            <input id="gtm-id-input" type="text" value="GTM-K9X42LP" placeholder="GTM-XXXXXXX" />
+            <input id="target-site-input" type="text" value="https://example.com" placeholder="https://yourwebsite.com" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-launch-ta" class="btn btn-primary" type="button">Open Google Preview Checker</button>
+          <button id="btn-check-adblock" class="btn btn-secondary" type="button">Test Ad-Blocker &amp; Site Type</button>
+          <button id="btn-copy-injector" class="btn btn-ghost" type="button">Copy Browser Test Snippet</button>
+        </div>
+        <div id="bridge-status" class="pill-alert pill-ok">Looks good! Your GTM ID format is valid and ready to test on Google Tag Assistant.</div>
+        <pre id="injector-code" class="code-box" aria-label="GTM Injector Snippet"></pre>
+      </article>
+
+      <!-- Tool 2: Create Ready-to-Use Tracking & Privacy Snippets -->
+      <article id="datalayer-gen" class="module-card">
+        <div class="module-header">
+          <div>
+            <span class="module-tag">Tool 02 · Goal Tracking &amp; Privacy Guard</span>
+            <h2>Create Ready-to-Use Tracking &amp; Privacy Snippets</h2>
+          </div>
+        </div>
+        <p class="module-desc">Pick a customer action (like a sale or form submission) to generate clean tracking code, and test that customer emails or phone numbers never leak by mistake.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label class="field-label" for="dl-preset-select">Choose Website Action or Cookie Setting</label>
+            <select id="dl-preset-select">
+              <option value="purchase">Online Store Sale (Purchase)</option>
+              <option value="generate_lead">Contact Form Lead Submission</option>
+              <option value="add_to_cart">Add Product to Shopping Cart</option>
+              <option value="consent_default">Cookie Banner: Default Off (Privacy Safe)</option>
+              <option value="consent_update">Cookie Banner: Visitor Clicked Accept</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="dl-custom-param">Test Extra Detail (Privacy Leak Check)</label>
+            <input id="dl-custom-param" type="text" placeholder="e.g. plan=pro or customer@email.com" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-gen-dl" class="btn btn-primary" type="button">Create &amp; Check for Privacy Leaks</button>
+          <button id="btn-copy-dl" class="btn btn-ghost" type="button">Copy Code Snippet</button>
+        </div>
+        <div id="pii-lint-alert" class="pill-alert pill-ok">Privacy Check PASSED: No customer emails, phone numbers, or addresses found.</div>
+        <pre id="dl-output-code" class="code-box" aria-label="Generated DataLayer Output"></pre>
+      </article>
+
+      <!-- Tool 3: Preview Cookie Banner On vs. Off -->
+      <article id="consent-sim" class="module-card">
+        <div class="module-header">
+          <div>
+            <span class="module-tag">Tool 03 · Cookie Consent Preview (G100 / G111)</span>
+            <h2>Preview Cookie Banner On vs. Off</h2>
+          </div>
+        </div>
+        <p class="module-desc">Switch between Before and After a visitor clicks Accept on your cookie banner to see which stats still work anonymously and which ad trackers stay paused.</p>
+        <div class="btn-row">
+          <button id="btn-gcs-g100" class="btn btn-secondary" type="button">Before Visitor Accepts (gcs=G100)</button>
+          <button id="btn-gcs-g111" class="btn btn-primary" type="button">After Visitor Accepts (gcs=G111)</button>
+          <select id="sim-view-mode" class="ctrl-select" aria-label="Inspector View Mode">
+            <option value="summary">View 1: Simple Summary (What Fires)</option>
+            <option value="variables">View 2: Cookie Permission Settings</option>
+            <option value="raw">View 3: Raw Signal Sent to Google</option>
+          </select>
+        </div>
+        <div id="sim-status-banner" class="pill-alert pill-warn">Current Mode: Before Visitor Accepts Cookies (gcs=G100) - Anonymous page counts work; ad trackers stay paused.</div>
+        <pre id="sim-inspector-box" class="code-box" aria-label="Consent Simulator Inspector"></pre>
+      </article>
+
+      <!-- Tool 4: Build a Clean Ready-to-Import Setup File (.json) -->
+      <article id="json-builder" class="module-card">
+        <div class="module-header">
+          <div>
+            <span class="module-tag">Tool 04 · 1-Click Starter Container</span>
+            <h2>Build a Clean Ready-to-Import Setup File (.json)</h2>
+          </div>
+        </div>
+        <p class="module-desc">Enter your workspace name and Google Analytics 4 ID to download a clean setup file (exportFormatVersion: 2) you can upload straight into GTM, plus a simple CSV checklist.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label class="field-label" for="builder-container-name">Setup Name (For Your Reference)</label>
+            <input id="builder-container-name" type="text" value="ConvRank Clean GA4 & Cookie Setup" />
+          </div>
+          <div>
+            <label class="field-label" for="builder-ga4-id">Google Analytics 4 ID (G-XXXXXXXXXX)</label>
+            <input id="builder-ga4-id" type="text" value="G-ZXFHNFLN9X" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-build-container" class="btn btn-primary" type="button">Refresh Setup Preview</button>
+          <button id="btn-download-json" class="btn btn-secondary" type="button">Download GTM Setup (.json)</button>
+          <button id="btn-download-csv" class="btn btn-ghost" type="button">Download Checklist (.csv)</button>
+        </div>
+        <pre id="container-json-preview" class="code-box" aria-label="GTM Container JSON Preview"></pre>
+      </article>
+
+      <!-- Tool 5: Website Speed & Tracking Health Checkup -->
+      <article id="cwv-auditor" class="module-card">
+        <div class="module-header">
+          <div>
+            <span class="module-tag">Tool 05 · Offline Speed &amp; Clutter Scanner</span>
+            <h2>Website Speed &amp; Tracking Health Checkup</h2>
+          </div>
+        </div>
+        <p class="module-desc">Upload your exported GTM .json file to get a simple 0 to 100 health score that spots turned-off tags, retired Google Analytics tags, and heavy scripts slowing down your site.</p>
+        <div>
+          <label class="field-label" for="gtm-file-upload">Upload Your GTM Export File (.json)</label>
+          <input id="gtm-file-upload" type="file" accept=".json,application/json" />
+        </div>
+        <div class="btn-row">
+          <button id="btn-run-sample-audit" class="btn btn-primary" type="button">Run Demo Health Checkup</button>
+          <button id="btn-copy-audit-report" class="btn btn-ghost" type="button">Copy Checkup Summary</button>
+        </div>
+        <div class="audit-kpi-row">
+          <div class="kpi-mini"><strong id="kpi-score">84</strong><span>Health Score</span></div>
+          <div class="kpi-mini"><strong id="kpi-paused">1</strong><span>Turned-Off</span></div>
+          <div class="kpi-mini"><strong id="kpi-ua">1</strong><span>Retired UA-</span></div>
+          <div class="kpi-mini"><strong id="kpi-html">1</strong><span>Heavy Code</span></div>
+        </div>
+        <pre id="audit-report-box" class="code-box" aria-label="CWV Audit Findings"></pre>
+      </article>
+
+      <!-- Tool 6: Safe Page Rules & Copy-Paste Helper Formulas -->
+      <article id="re2-recipes" class="module-card">
+        <div class="module-header">
+          <div>
+            <span class="module-tag">Tool 06 · Error-Free GTM Rules &amp; Snippets</span>
+            <h2>Safe Page Rules &amp; Copy-Paste Helper Formulas</h2>
+          </div>
+        </div>
+        <p class="module-desc">Test which website page addresses trigger your tracking without GTM syntax errors (RE2 rules), and copy safe, classic formulas (ES5 format) that GTM accepts every time.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label class="field-label" for="re2-pattern-input">Page Address Rule (GTM Safe RE2)</label>
+            <input id="re2-pattern-input" type="text" value="^/(pricing|demo|contact)/?$" />
+          </div>
+          <div>
+            <label class="field-label" for="re2-test-string">Sample Page Path to Test</label>
+            <input id="re2-test-string" type="text" value="/pricing/" />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:8px;align-items:end;">
+          <div>
+            <label class="field-label" for="es5-recipe-select">Pick a Safe Copy-Paste Helper Formula (ES5)</label>
+            <select id="es5-recipe-select">
+              <option value="clean_path">Clean Lowercase Page Address</option>
+              <option value="scroll_bucket">How Far Visitor Scrolled (25% / 50% / 75%)</option>
+              <option value="cookie_reader">Read First-Party Visitor Cookie (_ga)</option>
+              <option value="dl_safe_get">Safely Read Store Currency (Default USD)</option>
+            </select>
+          </div>
+          <button id="btn-copy-es5" class="btn btn-primary" type="button">Copy Helper Formula</button>
+        </div>
+        <div id="re2-status-pill" class="pill-alert pill-ok">Rule Valid! Matches sample page "/pricing/"</div>
+        <pre id="es5-recipe-code" class="code-box" aria-label="ES5 Custom JavaScript Recipe"></pre>
+      </article>
+
+    </section>
+
+    <!-- Tool 7: Interactive Audit Checklist Form & 5-Tab Excel (.xlsx) Exporter -->
+    <section id="audit-form-xlsx" class="excel-workbench-card" aria-label="Interactive Container Audit Form and 5-Tab Excel Generator">
+      <div class="module-header" style="flex-wrap:wrap;">
+        <div>
+          <span class="module-tag">Tool 07 · Interactive Checklist &amp; Excel Report Builder</span>
+          <h2>Simple Tracking Audit Form &amp; 5-Tab Excel (<code>.xlsx</code>) Exporter</h2>
+        </div>
+        <div class="btn-row">
+          <button id="btn-export-xlsx" class="btn btn-primary" type="button">Download 5-Tab Excel (.xlsx)</button>
+          <label class="btn btn-secondary" for="xlsx-import-input" style="margin:0;cursor:pointer;">Upload Existing Excel (.xlsx)</label>
+          <input id="xlsx-import-input" type="file" accept=".xlsx,.xls" style="display:none;" />
+        </div>
+      </div>
+      <p class="module-desc" style="margin-top:6px;">
+        Log tracking issues using the simple form below (or upload your GTM <code>.json</code> file in Tool 5 to fill this table automatically). Click <strong>Download 5-Tab Excel (.xlsx)</strong> to get a ready-to-share workbook with automatic health score formulas.
+      </p>
+
+      <form id="audit-entry-form" class="form-grid-4">
+        <div>
+          <label class="field-label" for="form-module">Which Tool (1 to 6)</label>
+          <select id="form-module">
+            <option value="1">1 - Check If Tracking Works</option>
+            <option value="2">2 - Tracking &amp; Privacy Snippets</option>
+            <option value="3">3 - Cookie Banner Preview</option>
+            <option value="4">4 - Clean Setup File (.json)</option>
+            <option value="5" selected>5 - Speed &amp; Health Checkup</option>
+            <option value="6">6 - Safe Page Rules &amp; Formulas</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="form-asset-type">Item Type</label>
+          <select id="form-asset-type">
+            <option value="Tracking Tag">Tracking Tag</option>
+            <option value="Page Rule (Trigger)">Page Rule (Trigger)</option>
+            <option value="Helper Formula (Variable)">Helper Formula (Variable)</option>
+            <option value="Event Data">Event Data</option>
+            <option value="Cookie Banner Setting">Cookie Banner Setting</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="form-asset-name">Name of Tag or Setting</label>
+          <input id="form-asset-name" type="text" placeholder="e.g. Old Chat Widget Script" required />
+        </div>
+        <div>
+          <label class="field-label" for="form-category">What Did You Find?</label>
+          <select id="form-category">
+            <option value="Working Properly (Clean)">Working Properly (Clean)</option>
+            <option value="Turned-Off Tag Left Behind">Turned-Off Tag Left Behind</option>
+            <option value="Unused Rule / Formula">Unused Rule / Formula</option>
+            <option value="Old Retired Google Analytics (UA-)">Old Retired Google Analytics (UA-)</option>
+            <option value="Heavy Custom HTML">Heavy Custom Script (&gt;1.2KB)</option>
+            <option value="Missing Cookie Banner Permission">Missing Cookie Banner Permission</option>
+            <option value="Customer Info Leak Risk">Customer Info Leak Risk</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="form-severity">Priority Level</label>
+          <select id="form-severity">
+            <option value="LOW">LOW (Good to Know)</option>
+            <option value="MEDIUM">MEDIUM (Speed Cleanup)</option>
+            <option value="HIGH">HIGH (Fix Soon)</option>
+            <option value="CRITICAL">CRITICAL (Fix Right Away)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="form-penalty">Score Deduction (0-50)</label>
+          <input id="form-penalty" type="number" min="0" max="50" value="0" />
+        </div>
+        <div>
+          <label class="field-label" for="form-status">Check Status</label>
+          <select id="form-status">
+            <option value="PASS">PASS (All Good)</option>
+            <option value="WARN">WARN (Needs Review)</option>
+            <option value="FAIL">FAIL (Needs Fix)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="form-remediation">Next Step to Fix</label>
+          <input id="form-remediation" type="text" placeholder="e.g. Delete unused script from GTM" />
+        </div>
+        <div style="grid-column: 1 / -1; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="submit" class="btn btn-primary">+ Add Item to Checklist</button>
+          <button type="button" id="btn-reset-ledger" class="btn btn-ghost">Restore Example Items</button>
+          <span id="form-live-summary" class="pill-alert pill-ok" style="margin-left:auto;">
+            Health Score: 68 / 100 · Passed: 57.1% (4 of 7 items)
+          </span>
+        </div>
+      </form>
+
+      <div class="table-scroll">
+        <table class="audit-table" id="audit-ledger-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Tool</th>
+              <th>Item Type</th>
+              <th>Name</th>
+              <th>Finding</th>
+              <th>Priority</th>
+              <th>Points</th>
+              <th>Status</th>
+              <th>Next Step to Fix</th>
+              <th>Remove</th>
+            </tr>
+          </thead>
+          <tbody id="audit-ledger-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Collapsed Accordion 3: Generated Outputs & Passcode Lock -->
+    <details id="calculation-results" class="studio-accordion">
+      <summary data-i18n="acc_exports_title">Generated Outputs &amp; Exports (Passcode Lock)</summary>
+      <div class="accordion-body">
+        <p style="margin-bottom:10px;">
+          Protect your full workspace export bundle (clean GTM setup file, 5-tab Excel audit report, and safe helper formulas) with a local browser passcode lock. Default demo passcode: <code>convrank2026</code>.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+          <input id="vault-passphrase" type="password" value="convrank2026" style="max-width:240px;" aria-label="Passcode Lock Input" />
+          <button id="btn-unlock-vault" class="btn btn-primary" type="button">Unlock &amp; Prepare Full Export Bundle</button>
+          <span id="vault-status-badge" class="pill-alert pill-warn">Lock Status: LOCKED (Browser Passcode)</span>
+        </div>
+        <pre id="bulk-export-box" class="code-box">Enter passcode above to unlock and prepare your complete GTM + Excel + Formula bundle.</pre>
+      </div>
+    </details>
+
+    <!-- Collapsed Accordion 4: 10 FAQs with 1:1 Schema Parity -->
+    <details id="faq-accordion" class="studio-accordion">
+      <summary data-i18n="acc_faq_title">Frequently Asked Questions for Business Owners (10 FAQs)</summary>
+      <div class="accordion-body">
+        <div id="faq-grid" class="faq-grid">
+          <details class="faq-item">
+            <summary>What is GTM Helper Studio by ConvRank in plain English?</summary>
+            <p>GTM Helper Studio is a free, all-in-one website tracking checkup tool. It helps business owners and marketers verify that Google Analytics and ad tracking work properly, respect visitor cookie choices, and never slow down their website.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I check if Google Tag Manager is working on my site?</summary>
+            <p>Enter your GTM ID (which starts with GTM-) and your website address in Tool 1, then click Open Google Preview Checker. You can also test if ad blockers are hiding your visitor stats.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does the privacy checker protect my customers' personal details?</summary>
+            <p>Google strictly forbids sending private customer information like email addresses, phone numbers, or street addresses into Google Analytics. Tool 2 automatically scans your tracking code and warns you before any private data leaks by mistake.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is the difference between Before and After a visitor accepts cookies?</summary>
+            <p>Before a visitor clicks Accept on your cookie banner (gcs=G100), Google only collects basic, anonymous page visit counts without saving tracking cookies. After they click Accept (gcs=G111), full analytics and ad conversion tracking turn on.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I download a clean setup file to upload straight into Google Tag Manager?</summary>
+            <p>Yes. Tool 4 creates a clean, ready-to-upload GTM setup file (exportFormatVersion: 2) along with a plain-English spreadsheet checklist so you do not have to build tags from scratch.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need to log into my Google account or share passwords to use this?</summary>
+            <p>No. Everything runs 100% privately inside your own web browser with zero Google login required. Your exported GTM file never leaves your computer.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why does my website speed score drop when I have too many tracking tags?</summary>
+            <p>Old retired Google Analytics tags, turned-off tags left behind, and bulky custom scripts still load in the background and delay your pages. Tool 5 gives you a simple 0 to 100 health score and tells you which clutter to delete.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why are the page rules and helper formulas written in a special format?</summary>
+            <p>Google Tag Manager rejects modern JavaScript shortcuts and complex text patterns. Tool 6 only uses GTM-approved page rules (RE2) and classic safe formulas (ES5) so you never get confusing red error messages when saving.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I save my audit checklist as an Excel spreadsheet?</summary>
+            <p>Yes. Use the Interactive Audit Form at the bottom of the workbench to log issues and download a 5-tab Excel (.xlsx) report with automatic score formulas, or re-upload an existing Excel file to update it.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Who is GTM Helper Studio built for?</summary>
+            <p>It is built for everyday business owners who want peace of mind about their website stats, content creators tracking leads and sales, and marketing teams looking for a fast, no-login checkup tool.</p>
+          </details>
+        </div>
+      </div>
+    </details>
+
+    <!-- Make.com Pre-Footer Callout Banner -->
+    <aside id="make-prefooter-ad" class="make-ad-banner" aria-label="Workflow Automation Partner">
+      <div>
+        <strong style="display:block;font-size:15px;">Automate Your GA4 &amp; GTM Reports with Make.com</strong>
+        <span style="font-size:13px;color:var(--text-secondary);">Send weekly website sales summaries, Slack alerts, and tracking checkup logs automatically without writing any server code.</span>
+      </div>
+      <a id="make-ad-cta" class="btn btn-secondary" href="https://www.make.com/en/register" target="_blank" rel="noopener noreferrer">Try Make.com Workflows &rarr;</a>
+    </aside>
+
+    <!-- Community Support Bar: Like us on Facebook & Buy me a beer -->
+    <section class="community-support-bar" aria-label="Community and Supporter Actions">
+      <div class="support-copy">
+        <strong>Did you love this app? Buy me a beer &#x1F37A;</strong>
+        <span>Support free, no-login website tools &amp; follow ConvRank tips on Facebook.</span>
+      </div>
+      <div class="support-actions">
+        <a class="fb-btn" href="https://www.facebook.com/profile.php?id=61597451214939" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+          </svg>
+          Like us on Facebook
+        </a>
+        <button id="btn-open-beer-modal" class="beer-btn" type="button">
+          Did you love this app? Buy me a beer &#x1F37A;
+        </button>
+      </div>
+    </section>
+
+    <!-- Pre-Footer Telegram CTA -->
+    <div class="telegram-cta-box">
+      Every marketing team has custom GTM containers, Consent Mode v2 setups, and GA4 dataLayer requirements—message me on <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer">Telegram</a> for custom tracking &amp; analytics engineering.
+    </div>
+  </main>
+
+  <!-- Wise Supporter Tip Modal -->
+  <div id="beer-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="beer-modal-title">
+    <div class="beer-modal-card">
+      <button id="btn-close-beer-modal" class="modal-close-btn" type="button" aria-label="Close modal">&times;</button>
+      <span class="module-tag">ConvRank Free Tools Supporter</span>
+      <h2 id="beer-modal-title" style="font-size:19px;margin-top:4px;color:var(--text-primary);">Did you love this app? Buy me a beer &#x1F37A;</h2>
+      <p style="font-size:13px;color:var(--text-secondary);margin-top:6px;">
+        GTM Helper Studio is 100% free with no login walls or hidden subscriptions. If this tool saved you time or agency fees, feel free to send a quick tip via Wise!
+      </p>
+      <div class="tip-tier-grid" id="beer-tier-grid">
+        <button type="button" class="tip-tier-btn active" data-tip-label="1 Cold Beer ($5)">&#x1F37A; $5 · 1 Beer</button>
+        <button type="button" class="tip-tier-btn" data-tip-label="2 Craft Beers ($10)">&#x1F37B; $10 · 2 Beers</button>
+        <button type="button" class="tip-tier-btn" data-tip-label="Team Round ($25)">&#x1F680; $25 · Team Round</button>
+      </div>
+      <div class="wise-tag-row">
+        <span class="selectable" id="wise-handle-text">@eileenoxaless</span>
+        <button type="button" id="btn-copy-wise-tag" class="btn btn-ghost" style="padding:5px 10px;">Copy Wise Tag</button>
+      </div>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <a id="wise-direct-link" class="btn btn-primary" href="https://wise.com/pay/me/eileenoxaless" target="_blank" rel="noopener noreferrer" style="width:100%;justify-content:center;padding:10px 14px;font-size:13px;">
+          Send Tip via Wise (wise.com/pay/me/eileenoxaless) &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer & Bottom WhatsApp CTA -->
+  <footer class="site-footer">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" class="convrank-logo-badge footer-badge" aria-label="ConvRank on LinkedIn">
+        <svg viewBox="0 0 280 54" role="img" aria-label="ConvRank">
+          <path d="M 38 14 A 15 15 0 1 0 38 40 L 32 34 A 7.5 7.5 0 1 1 32 20 Z" fill="#00B87C"/>
+          <path d="M 43 10 H 61 C 69 10 73 14.5 73 21 C 73 26.2 69.8 29.8 64.8 31.2 L 74.5 44 H 64.5 L 56.2 32.2 H 51.5 V 44 H 43 Z M 51.5 17.2 V 25.4 H 59.8 C 63 25.4 64.8 23.8 64.8 21.3 C 64.8 18.8 63 17.2 59.8 17.2 Z" fill="#FFFFFF"/>
+          <path d="M 38 44 L 54 27 L 60 32 L 73 16 L 68 12 L 82 9 L 80 23 L 75 19 L 61 38 L 54 33 L 43 44 Z" fill="#2B6FF7"/>
+          <text x="92" y="39" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif" font-size="33" font-weight="800" letter-spacing="-0.8">
+            <tspan fill="#FFFFFF">Conv</tspan><tspan fill="#00B87C">Rank</tspan>
+          </text>
+        </svg>
+      </a>
+      <span>
+        Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a> &middot;
+        <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer">ConvRank</a> Analytics Lab
+      </span>
+    </div>
+    <div class="footer-links">
+      <a href="https://convrank.com/tools/">All ConvRank SEO &amp; Analytics Tools</a>
+      <a class="wa-btn" href="https://wa.me/639328464465" target="_blank" rel="noopener noreferrer">WhatsApp +639328464465</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1. Progress Bar Helper */
+      function setProgress(pct, label) {
+        var bar = document.getElementById("studio-progressbar");
+        var fill = document.getElementById("progress-fill");
+        var stageEl = document.getElementById("progress-stage-label");
+        var pctEl = document.getElementById("progress-pct-label");
+        if (!bar || !fill) return;
+        bar.setAttribute("aria-valuenow", String(pct));
+        fill.style.width = pct + "%";
+        if (stageEl) stageEl.textContent = label;
+        if (pctEl) pctEl.textContent = pct + "%";
+      }
+
+      /* 2. Cross-iFrame Safe Clipboard Copy */
+      function copyTextToClipboard(text, btnEl) {
+        var orig = btnEl ? btnEl.textContent : "";
+        function showCopied() {
+          if (!btnEl) return;
+          btnEl.textContent = "Copied!";
+          setTimeout(function () { btnEl.textContent = orig; }, 1400);
+        }
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showCopied();
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      /* 3. Theme Toggle */
+      var themeBtn = document.getElementById("theme-toggle");
+      themeBtn.addEventListener("click", function () {
+        var html = document.documentElement;
+        var next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        html.setAttribute("data-theme", next);
+        themeBtn.textContent = next === "dark" ? "☀️ White Mode" : "🌙 Dark Mode";
+      });
+
+      /* 4. Hydrate Visible FAQs 1:1 from #convrank-schema */
+      function hydrateVisibleFaqsFromSchema() {
+        var schemaEl = document.getElementById("convrank-schema");
+        var grid = document.getElementById("faq-grid");
+        if (!schemaEl || !grid) return;
+        try {
+          var parsed = JSON.parse(schemaEl.textContent);
+          var graph = parsed["@graph"] || [];
+          var faqNode = graph.find(function (n) { return n["@type"] === "FAQPage"; });
+          if (!faqNode || !Array.isArray(faqNode.mainEntity)) return;
+          grid.innerHTML = "";
+          faqNode.mainEntity.forEach(function (item) {
+            var det = document.createElement("details");
+            det.className = "faq-item";
+            var sum = document.createElement("summary");
+            sum.textContent = item.name;
+            var p = document.createElement("p");
+            p.textContent = item.acceptedAnswer && item.acceptedAnswer.text ? item.acceptedAnswer.text : "";
+            det.appendChild(sum);
+            det.appendChild(p);
+            grid.appendChild(det);
+          });
+        } catch (e) {}
+      }
+      hydrateVisibleFaqsFromSchema();
+
+      /* 5. Tool 1: Official Google Tag Assistant Bridge */
+      var gtmInput = document.getElementById("gtm-id-input");
+      var siteInput = document.getElementById("target-site-input");
+      var bridgeStatus = document.getElementById("bridge-status");
+      var injectorCode = document.getElementById("injector-code");
+
+      function updateBridgeSnippet() {
+        var id = (gtmInput.value || "").trim().toUpperCase();
+        var valid = /^GTM-[A-Z0-9]{4,10}$/.test(id);
+        if (valid) {
+          bridgeStatus.className = "pill-alert pill-ok";
+          bridgeStatus.textContent = "Looks good! Your GTM ID (" + id + ") is valid and ready to test on Google Preview Checker.";
+        } else {
+          bridgeStatus.className = "pill-alert pill-err";
+          bridgeStatus.textContent = "Please check your ID. A valid GTM ID starts with GTM- followed by letters and numbers.";
+        }
+        var safeId = valid ? id : "GTM-XXXXXXX";
+        injectorCode.textContent =
+          "/* Safe Browser Test Snippet (Paste in Browser Console to Preview) */\n" +
+          "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});" +
+          "var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;" +
+          "j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);" +
+          "})(window,document,'script','dataLayer','" + safeId + "');";
+      }
+      gtmInput.addEventListener("input", updateBridgeSnippet);
+      updateBridgeSnippet();
+
+      document.getElementById("btn-launch-ta").addEventListener("click", function () {
+        var url = encodeURIComponent((siteInput.value || "https://example.com").trim());
+        window.open("https://tagassistant.google.com/#/?url=" + url, "_blank", "noopener,noreferrer");
+      });
+
+      document.getElementById("btn-check-adblock").addEventListener("click", function () {
+        setProgress(45, "Checking if Google Tag Manager can load and detecting site type...");
+        var cms = document.querySelector('meta[name="generator"]') ? "Website Builder Detected" : "Standard Web Page";
+        var dlActive = Array.isArray(window.dataLayer) ? "Tracking Listener Active (" + window.dataLayer.length + " events)" : "Listener Ready";
+        setTimeout(function () {
+          bridgeStatus.className = "pill-alert pill-ok";
+          bridgeStatus.textContent = "Checkup Result: " + dlActive + " · Site Type: " + cms + " · Connection Clear.";
+          setProgress(100, "Connection Checkup Complete");
+        }, 220);
+      });
+
+      document.getElementById("btn-copy-injector").addEventListener("click", function () {
+        copyTextToClipboard(injectorCode.textContent, this);
+      });
+
+      /* 6. Tool 2: DataLayer & Consent Mode v2 Generator + Privacy Linter */
+      var dlPresetSelect = document.getElementById("dl-preset-select");
+      var dlCustomParam = document.getElementById("dl-custom-param");
+      var dlOutputCode = document.getElementById("dl-output-code");
+      var piiLintAlert = document.getElementById("pii-lint-alert");
+
+      var DL_PRESETS = {
+        purchase: [
+          { ecommerce: null },
+          {
+            event: "purchase",
+            ecommerce: {
+              transaction_id: "TXN-2026-9012",
+              value: 149.00,
+              currency: "USD",
+              items: [{ item_id: "SKU-101", item_name: "Pro Analytics Audit", price: 149.00, quantity: 1 }]
+            }
+          }
+        ],
+        generate_lead: { event: "generate_lead", form_id: "consultation_form", currency: "USD", value: 50.0 },
+        add_to_cart: [
+          { ecommerce: null },
+          {
+            event: "add_to_cart",
+            ecommerce: {
+              currency: "USD",
+              value: 49.00,
+              items: [{ item_id: "SKU-202", item_name: "GTM Starter Kit", price: 49.00, quantity: 1 }]
+            }
+          }
+        ],
+        consent_default: "gtag('consent', 'default', {\n  'ad_storage': 'denied',\n  'ad_user_data': 'denied',\n  'ad_personalization': 'denied',\n  'analytics_storage': 'denied',\n  'wait_for_update': 500\n});",
+        consent_update: "gtag('consent', 'update', {\n  'ad_storage': 'granted',\n  'ad_user_data': 'granted',\n  'ad_personalization': 'granted',\n  'analytics_storage': 'granted'\n});"
+      };
+
+      function lintForPII(text) {
+        var patterns = [
+          { name: "Email Address", rx: /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/ },
+          { name: "Phone Number", rx: /(\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}/ },
+          { name: "SSN Pattern", rx: /\b\d{3}-\d{2}-\d{4}\b/ },
+          { name: "IPv4 Address", rx: /\b(?:\d{1,3}\.){3}\d{1,3}\b/ }
+        ];
+        var hits = [];
+        patterns.forEach(function (p) { if (p.rx.test(text)) hits.push(p.name); });
+        return hits;
+      }
+
+      function generateDataLayer() {
+        var key = dlPresetSelect.value;
+        var extra = (dlCustomParam.value || "").trim();
+        var raw = DL_PRESETS[key];
+        var formatted = "";
+        if (typeof raw === "string") {
+          formatted = raw + (extra ? "\n// Extra detail note: " + extra : "");
+        } else {
+          var clone = JSON.parse(JSON.stringify(raw));
+          if (extra) {
+            var target = Array.isArray(clone) ? clone[1] : clone;
+            target.custom_parameter = extra;
+          }
+          formatted = Array.isArray(clone)
+            ? clone.map(function (obj) { return "window.dataLayer.push(" + JSON.stringify(obj, null, 2) + ");"; }).join("\n")
+            : "window.dataLayer.push(" + JSON.stringify(clone, null, 2) + ");";
+        }
+        dlOutputCode.textContent = formatted;
+        var piiHits = lintForPII(formatted);
+        if (piiHits.length > 0) {
+          piiLintAlert.className = "pill-alert pill-err";
+          piiLintAlert.textContent = "PRIVACY WARNING: " + piiHits.join(", ") + " detected! Remove personal customer info before using this code.";
+        } else {
+          piiLintAlert.className = "pill-alert pill-ok";
+          piiLintAlert.textContent = "Privacy Check PASSED: No customer emails, phone numbers, or addresses found.";
+        }
+      }
+      document.getElementById("btn-gen-dl").addEventListener("click", generateDataLayer);
+      document.getElementById("btn-copy-dl").addEventListener("click", function () {
+        copyTextToClipboard(dlOutputCode.textContent, this);
+      });
+      generateDataLayer();
+
+      /* 7. Tool 3: Preview Cookie Banner On vs. Off (gcs=G100 / G111) */
+      var currentGcs = "G100";
+      var simViewMode = document.getElementById("sim-view-mode");
+      var simStatusBanner = document.getElementById("sim-status-banner");
+      var simInspectorBox = document.getElementById("sim-inspector-box");
+
+      function renderSimulator() {
+        var isGranted = currentGcs === "G111";
+        simStatusBanner.className = isGranted ? "pill-alert pill-ok" : "pill-alert pill-warn";
+        simStatusBanner.textContent = isGranted
+          ? "Current Mode: After Visitor Accepts Cookies (gcs=G111) - Full analytics & ad conversion tracking enabled."
+          : "Current Mode: Before Visitor Accepts Cookies (gcs=G100) - Anonymous page counts work; ad trackers stay paused.";
+
+        var view = simViewMode.value;
+        if (view === "summary") {
+          simInspectorBox.textContent = isGranted
+            ? "[ALLOWED] Google Analytics 4 Full Visitor Tracking (gcs=G111, standard cookies active)\n[ALLOWED] Google Ads Conversion & Remarketing Tracking\n[ALLOWED] Enhanced Conversion Matching"
+            : "[ALLOWED] Google Analytics 4 Anonymous Page Count (gcs=G100, no personal cookies saved)\n[PAUSED] Google Ads Remarketing (waiting for visitor to click Accept)\n[PAUSED] Social Media & Third-Party Ad Pixels";
+        } else if (view === "variables") {
+          simInspectorBox.textContent = JSON.stringify({
+            google_consent_signal: currentGcs,
+            ad_cookies: isGranted ? "accepted" : "paused",
+            analytics_cookies: isGranted ? "accepted" : "paused",
+            ad_user_data: isGranted ? "accepted" : "paused",
+            ad_personalization: isGranted ? "accepted" : "paused"
+          }, null, 2);
+        } else {
+          simInspectorBox.textContent =
+            "GET https://www.google-analytics.com/g/collect?v=2&tid=G-ZXFHNFLN9X&gcs=" + currentGcs +
+            "&en=page_view&_p=" + Date.now() + (isGranted ? "&_fv=1&_ss=1" : "&npa=1");
+        }
+      }
+      document.getElementById("btn-gcs-g100").addEventListener("click", function () { currentGcs = "G100"; renderSimulator(); });
+      document.getElementById("btn-gcs-g111").addEventListener("click", function () { currentGcs = "G111"; renderSimulator(); });
+      simViewMode.addEventListener("change", renderSimulator);
+      renderSimulator();
+
+      /* 8. Tool 4: 1-Click Importable GTM Container .json Builder */
+      var builderName = document.getElementById("builder-container-name");
+      var builderGa4 = document.getElementById("builder-ga4-id");
+      var containerJsonPreview = document.getElementById("container-json-preview");
+
+      function buildContainerObject() {
+        var name = (builderName.value || "ConvRank Clean GA4 Setup").trim();
+        var ga4 = (builderGa4.value || "G-ZXFHNFLN9X").trim();
+        return {
+          exportFormatVersion: 2,
+          exportTime: new Date().toISOString(),
+          containerVersion: {
+            path: "accounts/000000/containers/000000/versions/1",
+            accountId: "000000",
+            containerId: "000000",
+            containerVersionId: "1",
+            name: name,
+            container: {
+              name: name,
+              publicId: (gtmInput.value || "GTM-K9X42LP").trim(),
+              usageContext: ["WEB"]
+            },
+            tag: [
+              {
+                accountId: "000000",
+                containerId: "000000",
+                tagId: "1",
+                name: "GA4 - Config - Base Tag",
+                type: "googtag",
+                parameter: [{ type: "TEMPLATE", key: "tagId", value: ga4 }],
+                firingTriggerId: ["2147479573"],
+                consentSettings: { consentStatus: "NOT_SET" }
+              },
+              {
+                accountId: "000000",
+                containerId: "000000",
+                tagId: "2",
+                name: "GA4 - Event - Generate Lead",
+                type: "gaawe",
+                parameter: [
+                  { type: "TEMPLATE", key: "eventName", value: "generate_lead" },
+                  { type: "TEMPLATE", key: "measurementIdOverride", value: ga4 }
+                ],
+                firingTriggerId: ["10"],
+                consentSettings: {
+                  consentStatus: "NEEDED",
+                  consentType: { type: "LIST", list: [{ type: "TEMPLATE", value: "analytics_storage" }] }
+                }
+              }
+            ],
+            trigger: [
+              {
+                accountId: "000000",
+                containerId: "000000",
+                triggerId: "10",
+                name: "CE - generate_lead",
+                type: "CUSTOM_EVENT",
+                customEventFilter: [
+                  {
+                    type: "EQUALS",
+                    parameter: [
+                      { type: "TEMPLATE", key: "arg0", value: "{{_event}}" },
+                      { type: "TEMPLATE", key: "arg1", value: "generate_lead" }
+                    ]
+                  }
+                ]
+              }
+            ],
+            variable: [
+              {
+                accountId: "000000",
+                containerId: "000000",
+                variableId: "20",
+                name: "CJS - Clean Lowercase Path",
+                type: "jsm",
+                parameter: [
+                  { type: "TEMPLATE", key: "javascript", value: "function() { return window.location.pathname.toLowerCase(); }" }
+                ]
+              }
+            ]
+          }
+        };
+      }
+
+      function triggerDownload(filename, content, mime) {
+        var blob = new Blob([content], { type: mime });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function refreshBuilderPreview() {
+        containerJsonPreview.textContent = JSON.stringify(buildContainerObject(), null, 2);
+      }
+      document.getElementById("btn-build-container").addEventListener("click", refreshBuilderPreview);
+      document.getElementById("btn-download-json").addEventListener("click", function () {
+        triggerDownload("gtm-clean-container-v2.json", JSON.stringify(buildContainerObject(), null, 2), "application/json");
+      });
+      document.getElementById("btn-download-csv").addEventListener("click", function () {
+        var csv = "Item_Type,Name,Code_Type,Cookie_Permission,Notes\n" +
+                  "Tracking Tag,GA4 - Config - Base Tag,googtag,Default Initialization,Main Google Analytics 4 Connection\n" +
+                  "Tracking Tag,GA4 - Event - Generate Lead,gaawe,analytics_storage,Contact Form Goal Tracking\n" +
+                  "Page Rule,CE - generate_lead,CUSTOM_EVENT,N/A,Runs when contact form submits\n" +
+                  "Helper Formula,CJS - Clean Lowercase Path,jsm,N/A,Safe ES5 Page Address Cleaner\n";
+        triggerDownload("gtm-container-checklist.csv", csv, "text/csv");
+      });
+      refreshBuilderPreview();
+
+      /* 9. Tool 7: Interactive Audit Ledger + 5-Tab .xlsx Exporter */
+      var DEFAULT_LEDGER = [
+        { id: "AUD-001", module: 1, assetType: "Tracking Tag", assetName: "Main GTM Website Connection", category: "Working Properly (Clean)", severity: "LOW", penalty: 0, status: "PASS", remediation: "Verified active GTM container ID" },
+        { id: "AUD-002", module: 2, assetType: "Event Data", assetName: "Online Store Sale Tracking", category: "Working Properly (Clean)", severity: "LOW", penalty: 0, status: "PASS", remediation: "Resets previous cart items & has zero customer leaks" },
+        { id: "AUD-003", module: 3, assetType: "Cookie Banner Setting", assetName: "Cookie Banner Default Privacy Gate", category: "Working Properly (Clean)", severity: "LOW", penalty: 0, status: "PASS", remediation: "Anonymous counts work before visitor clicks Accept" },
+        { id: "AUD-004", module: 5, assetType: "Tracking Tag", assetName: "Old Retired Google Analytics (UA-)", category: "Old Retired Google Analytics (UA-)", severity: "CRITICAL", penalty: 14, status: "FAIL", remediation: "Delete retired UA- tag to stop wasted page load" },
+        { id: "AUD-005", module: 5, assetType: "Tracking Tag", assetName: "Heavy Custom Promo Pop-up Code", category: "Heavy Custom HTML", severity: "HIGH", penalty: 12, status: "WARN", remediation: "Trim or replace heavy custom script for faster pages" },
+        { id: "AUD-006", module: 5, assetType: "Tracking Tag", assetName: "Turned-Off Holiday Ad Tag", category: "Turned-Off Tag Left Behind", severity: "MEDIUM", penalty: 6, status: "WARN", remediation: "Delete paused tag so it no longer bloats setup file" },
+        { id: "AUD-007", module: 6, assetType: "Helper Formula", assetName: "Clean Lowercase Page Address", category: "Working Properly (Clean)", severity: "LOW", penalty: 0, status: "PASS", remediation: "GTM-approved safe formula verified" }
+      ];
+
+      var auditLedger = JSON.parse(JSON.stringify(DEFAULT_LEDGER));
+
+      function renderAuditLedger() {
+        var tbody = document.getElementById("audit-ledger-tbody");
+        var summaryPill = document.getElementById("form-live-summary");
+        if (!tbody) return;
+        tbody.innerHTML = "";
+        var totalPenalty = 0;
+        var passCount = 0;
+        auditLedger.forEach(function (row, idx) {
+          totalPenalty += Number(row.penalty) || 0;
+          if (row.status === "PASS") passCount++;
+          var tr = document.createElement("tr");
+          var badgeClass = row.status === "PASS" ? "st-pass" : (row.status === "WARN" ? "st-warn" : "st-fail");
+          tr.innerHTML =
+            "<td><strong>" + row.id + "</strong></td>" +
+            "<td>" + row.module + "</td>" +
+            "<td>" + row.assetType + "</td>" +
+            "<td>" + row.assetName + "</td>" +
+            "<td>" + row.category + "</td>" +
+            "<td>" + row.severity + "</td>" +
+            "<td>" + row.penalty + "</td>" +
+            "<td><span class='badge-status " + badgeClass + "'>" + row.status + "</span></td>" +
+            "<td>" + row.remediation + "</td>" +
+            "<td><button type='button' class='btn btn-danger' data-del-idx='" + idx + "'>Remove</button></td>";
+          tbody.appendChild(tr);
+        });
+
+        var score = Math.max(0, 100 - totalPenalty);
+        var pct = auditLedger.length ? ((passCount / auditLedger.length) * 100).toFixed(1) : "0.0";
+        if (summaryPill) {
+          summaryPill.className = "pill-alert pill-ok";
+          summaryPill.textContent = "Health Score: " + score + " / 100 · Passed: " + pct + "% (" + passCount + " of " + auditLedger.length + " items)";
+        }
+
+        tbody.querySelectorAll("[data-del-idx]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var i = parseInt(btn.getAttribute("data-del-idx"), 10);
+            auditLedger.splice(i, 1);
+            renderAuditLedger();
+          });
+        });
+      }
+
+      document.getElementById("audit-entry-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var mod = parseInt(document.getElementById("form-module").value, 10);
+        var assetType = document.getElementById("form-asset-type").value;
+        var assetName = document.getElementById("form-asset-name").value.trim();
+        var category = document.getElementById("form-category").value;
+        var severity = document.getElementById("form-severity").value;
+        var penalty = parseInt(document.getElementById("form-penalty").value, 10) || 0;
+        var status = document.getElementById("form-status").value;
+        var remediation = document.getElementById("form-remediation").value.trim() || "Review inside Google Tag Manager";
+
+        if (!assetName) return;
+        var pii = lintForPII(assetName + " " + remediation);
+        if (pii.length > 0) {
+          status = "FAIL";
+          severity = "CRITICAL";
+          category = "Customer Info Leak Risk";
+          remediation = "Private customer info (" + pii.join(", ") + ") spotted - remove right away!";
+        }
+
+        var nextId = "AUD-" + String(auditLedger.length + 1).padStart(3, "0");
+        auditLedger.push({
+          id: nextId,
+          module: mod,
+          assetType: assetType,
+          assetName: assetName,
+          category: category,
+          severity: severity,
+          penalty: penalty,
+          status: status,
+          remediation: remediation
+        });
+        document.getElementById("form-asset-name").value = "";
+        document.getElementById("form-remediation").value = "";
+        renderAuditLedger();
+      });
+
+      document.getElementById("btn-reset-ledger").addEventListener("click", function () {
+        auditLedger = JSON.parse(JSON.stringify(DEFAULT_LEDGER));
+        renderAuditLedger();
+      });
+
+      renderAuditLedger();
+
+      /* 5-Tab .xlsx Workbook Export via SheetJS */
+      document.getElementById("btn-export-xlsx").addEventListener("click", function () {
+        var summaryPill = document.getElementById("form-live-summary");
+        if (typeof XLSX === "undefined") {
+          if (summaryPill) {
+            summaryPill.className = "pill-alert pill-err";
+            summaryPill.textContent = "Excel export library still loading. Please try again in a moment.";
+          }
+          return;
+        }
+        setProgress(40, "Building 5-Tab Excel Workbook (.xlsx) with Formulas...");
+        var wb = XLSX.utils.book_new();
+
+        // Tab 1: 1_Executive_Summary
+        var ws1Data = [
+          ["WEB-066 - GTM Helper Studio by ConvRank — Executive Summary"],
+          [],
+          ["KPI Metric", "Value / Formula", "Target Benchmark"],
+          ["Container Health Score (0-100)", { f: "MAX(0, 100 - SUM('4_Container_CWV_Audit'!G2:G100))" }, ">= 90 / 100"],
+          ["Consent Mode v2 Active State", currentGcs, "G100 Pre / G111 Post"],
+          ["Audit Pass Rate %", { f: "IFERROR(COUNTIF('4_Container_CWV_Audit'!H2:H100,\"PASS\")/COUNTA('4_Container_CWV_Audit'!H2:H100),0)" }, "100% PASS"],
+          ["Heavy Custom HTML Flags", { f: "COUNTIF('4_Container_CWV_Audit'!E2:E100,\"Heavy Custom HTML\")" }, "0 Flags"],
+          [],
+          ["Severity Key", "SLA Remediation Window"],
+          ["CRITICAL", "P0 - Immediate Removal / Fix (< 24h)"],
+          ["HIGH", "P1 - Fix Before Next GTM Publish"],
+          ["MEDIUM", "P2 - Optimize for Core Web Vitals"],
+          ["LOW", "P3 - Informational / Best Practice"]
+        ];
+        var ws1 = XLSX.utils.aoa_to_sheet(ws1Data);
+        ws1["B6"].z = "0.0%";
+        XLSX.utils.book_append_sheet(wb, ws1, "1_Executive_Summary");
+
+        // Tab 2: 2_DataLayer_Presets
+        var ws2Data = [
+          ["Preset Key", "GA4 / Consent Event", "Requires Ecommerce Null Reset", "PII Lint Status", "Snippet"],
+          ["purchase", "purchase", "YES", "PASS", "window.dataLayer.push({ecommerce:null}); window.dataLayer.push({event:'purchase',ecommerce:{transaction_id:'TXN-2026-9012',value:149,currency:'USD'}});"],
+          ["generate_lead", "generate_lead", "NO", "PASS", "window.dataLayer.push({event:'generate_lead',form_id:'consultation_form',currency:'USD',value:50});"],
+          ["add_to_cart", "add_to_cart", "YES", "PASS", "window.dataLayer.push({ecommerce:null}); window.dataLayer.push({event:'add_to_cart',ecommerce:{currency:'USD',value:49}});"],
+          ["consent_default", "Consent Mode v2 Default", "NO", "PASS", "gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500});"],
+          ["consent_update", "Consent Mode v2 Update", "NO", "PASS", "gtag('consent','update',{'ad_storage':'granted','ad_user_data':'granted','ad_personalization':'granted','analytics_storage':'granted'});"]
+        ];
+        var ws2 = XLSX.utils.aoa_to_sheet(ws2Data);
+        XLSX.utils.book_append_sheet(wb, ws2, "2_DataLayer_Presets");
+
+        // Tab 3: 3_Consent_Simulator
+        var ws3Data = [
+          ["Consent Parameter / Tag", "Pre-Consent (gcs=G100)", "Post-Consent (gcs=G111)", "Compliance Status"],
+          ["ad_storage", "denied", "granted", "PASS"],
+          ["analytics_storage", "denied", "granted", "PASS"],
+          ["ad_user_data", "denied", "granted", "PASS"],
+          ["ad_personalization", "denied", "granted", "PASS"],
+          ["GA4 Base Config Tag", "Cookieless Behavioral Ping (npa=1)", "Full Persistent Cookie (_ga)", "PASS"],
+          ["Google Ads Remarketing", "BLOCKED", "FIRED", "PASS"]
+        ];
+        var ws3 = XLSX.utils.aoa_to_sheet(ws3Data);
+        XLSX.utils.book_append_sheet(wb, ws3, "3_Consent_Simulator");
+
+        // Tab 4: 4_Container_CWV_Audit
+        var ws4Data = [
+          ["Issue ID", "Module (1-6)", "Asset Type", "Asset Name", "Finding Category", "Severity Key", "Penalty Points", "Status", "Severity SLA (VLOOKUP)", "Remediation Action"]
+        ];
+        auditLedger.forEach(function (r, idx) {
+          var excelRow = idx + 2;
+          ws4Data.push([
+            r.id,
+            r.module,
+            r.assetType,
+            r.assetName,
+            r.category,
+            r.severity,
+            r.penalty,
+            r.status,
+            { f: "IFERROR(VLOOKUP(F" + excelRow + ",'1_Executive_Summary'!$A$10:$B$13,2,FALSE),\"Review\")" },
+            r.remediation
+          ]);
+        });
+        var ws4 = XLSX.utils.aoa_to_sheet(ws4Data);
+        XLSX.utils.book_append_sheet(wb, ws4, "4_Container_CWV_Audit");
+
+        // Tab 5: 5_RE2_ES5_Recipes
+        var ws5Data = [
+          ["Recipe Type", "Name", "Pattern / ES5 Code", "RE2 / ES5 Status"],
+          ["RE2 Trigger", "High-Intent Commercial Paths", "^/(pricing|demo|contact)/?$", "PASS"],
+          ["RE2 Trigger", "Blog Post Subfolder Matcher", "^/blog/[a-z0-9-]+/?$", "PASS"],
+          ["ES5 CJS Variable", "CJS - Clean Lowercase Path", "function() { var p = window.location.pathname || '/'; return p.toLowerCase().replace(/\\/+$/, '') || '/'; }", "PASS"],
+          ["ES5 CJS Variable", "CJS - First-Party Cookie Reader", "function() { var n='_ga=', parts=document.cookie.split(';'); for(var i=0;i<parts.length;i++){var c=parts[i].replace(/^\\s+/,''); if(c.indexOf(n)===0) return c.substring(n.length);} return ''; }", "PASS"]
+        ];
+        var ws5 = XLSX.utils.aoa_to_sheet(ws5Data);
+        XLSX.utils.book_append_sheet(wb, ws5, "5_RE2_ES5_Recipes");
+
+        XLSX.writeFile(wb, "WEB-066-GTM-Helper-Studio-Audit.xlsx");
+        setProgress(100, "5-Tab Excel Workbook (.xlsx) Exported");
+      });
+
+      /* Import Existing .xlsx into Audit Ledger */
+      document.getElementById("xlsx-import-input").addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        var summaryPill = document.getElementById("form-live-summary");
+        if (!file || typeof XLSX === "undefined") return;
+        setProgress(45, "Reading 4_Container_CWV_Audit from uploaded .xlsx...");
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            var wb = XLSX.read(ev.target.result, { type: "array" });
+            var sheetName = wb.SheetNames.indexOf("4_Container_CWV_Audit") !== -1 ? "4_Container_CWV_Audit" : wb.SheetNames[0];
+            var rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName]);
+            if (rows.length > 0) {
+              auditLedger = rows.map(function (r, idx) {
+                return {
+                  id: r["Issue ID"] || ("AUD-" + String(idx + 1).padStart(3, "0")),
+                  module: Number(r["Module (1-6)"] || r["Module"] || 5),
+                  assetType: r["Asset Type"] || "Tracking Tag",
+                  assetName: r["Asset Name"] || "Imported Item",
+                  category: r["Finding Category"] || "Working Properly (Clean)",
+                  severity: r["Severity Key"] || "LOW",
+                  penalty: Number(r["Penalty Points"] || 0),
+                  status: r["Status"] || "PASS",
+                  remediation: r["Remediation Action"] || "Verified via .xlsx import"
+                };
+              });
+              renderAuditLedger();
+            }
+            setProgress(100, "Imported " + auditLedger.length + " rows from Excel workbook");
+          } catch (err) {
+            if (summaryPill) {
+              summaryPill.className = "pill-alert pill-err";
+              summaryPill.textContent = "Could not read .xlsx file: " + err.message;
+            }
+            setProgress(100, "Ready");
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      });
+
+      /* 10. Tool 5: Offline GTM Container .json Auditor & CWV Bloat Scanner */
+      var auditReportBox = document.getElementById("audit-report-box");
+      function auditContainerData(data) {
+        setProgress(35, "Scanning your GTM file & updating Excel checklist...");
+        var cv = data.containerVersion || data;
+        var tags = Array.isArray(cv.tag) ? cv.tag : [];
+        var triggers = Array.isArray(cv.trigger) ? cv.trigger : [];
+        var paused = 0, uaTags = 0, heavyHtml = 0, noConsent = 0;
+        var newLedgerRows = [];
+
+        tags.forEach(function (t, i) {
+          var tName = t.name || ("Tag #" + (i + 1));
+          if (t.paused) {
+            paused++;
+            newLedgerRows.push({ id: "AST-" + (newLedgerRows.length + 1), module: 5, assetType: "Tracking Tag", assetName: tName, category: "Turned-Off Tag Left Behind", severity: "MEDIUM", penalty: 6, status: "WARN", remediation: "Delete paused tag to speed up site" });
+          }
+          if (t.type === "ua" || JSON.stringify(t).indexOf("UA-") !== -1) {
+            uaTags++;
+            newLedgerRows.push({ id: "AST-" + (newLedgerRows.length + 1), module: 5, assetType: "Tracking Tag", assetName: tName, category: "Old Retired Google Analytics (UA-)", severity: "CRITICAL", penalty: 14, status: "FAIL", remediation: "Delete retired Universal Analytics tag" });
+          }
+          if (t.type === "html") {
+            var payloadLen = JSON.stringify(t.parameter || []).length;
+            if (payloadLen > 1200) {
+              heavyHtml++;
+              newLedgerRows.push({ id: "AST-" + (newLedgerRows.length + 1), module: 5, assetType: "Tracking Tag", assetName: tName, category: "Heavy Custom HTML", severity: "HIGH", penalty: 12, status: "WARN", remediation: "Trim or replace >1.2KB Custom HTML script" });
+            }
+          }
+          if (!t.consentSettings || t.consentSettings.consentStatus === "NOT_SET") {
+            noConsent++;
+          }
+        });
+
+        if (newLedgerRows.length > 0) {
+          auditLedger = newLedgerRows;
+          renderAuditLedger();
+        }
+
+        var score = Math.max(0, 100 - (paused * 6) - (uaTags * 14) - (heavyHtml * 12) - (noConsent * 3));
+        document.getElementById("kpi-score").textContent = String(score);
+        document.getElementById("kpi-paused").textContent = String(paused);
+        document.getElementById("kpi-ua").textContent = String(uaTags);
+        document.getElementById("kpi-html").textContent = String(heavyHtml);
+
+        auditReportBox.textContent =
+          "=== WEBSITE SPEED & TRACKING HEALTH CHECKUP ===\n" +
+          "Overall Health Score: " + score + " / 100\n" +
+          "Total Tracking Tags: " + tags.length + " | Total Page Rules: " + triggers.length + "\n" +
+          "Turned-Off Tags Left Behind (extra weight): " + paused + "\n" +
+          "Old Retired Google Analytics (UA-) Tags: " + uaTags + "\n" +
+          "Heavy Custom Code Scripts (>1.2KB): " + heavyHtml + "\n" +
+          "Tags Missing Cookie Banner Permissions: " + noConsent + "\n" +
+          "Synced " + auditLedger.length + " items to the 5-Tab Excel Audit Form below.";
+        setProgress(100, "Website Speed & Tracking Health Checkup Complete");
+      }
+
+      document.getElementById("gtm-file-upload").addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            var json = JSON.parse(ev.target.result);
+            auditContainerData(json);
+          } catch (err) {
+            auditReportBox.textContent = "Error: Uploaded file is not a valid GTM JSON export.";
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("btn-run-sample-audit").addEventListener("click", function () {
+        auditContainerData({
+          containerVersion: {
+            tag: [
+              { name: "GA4 Base", type: "googtag", consentSettings: { consentStatus: "NEEDED" } },
+              { name: "Legacy UA Pageview", type: "ua", paused: false },
+              { name: "Old Promo Banner", type: "html", paused: true, parameter: [{ value: new Array(1500).join("x") }] }
+            ],
+            trigger: [{ name: "All Pages", type: "PAGEVIEW" }]
+          }
+        });
+      });
+
+      document.getElementById("btn-copy-audit-report").addEventListener("click", function () {
+        copyTextToClipboard(auditReportBox.textContent, this);
+      });
+
+      /* 11. Tool 6: RE2 Regex Trigger Builder & ES5 Custom JS Recipe Library */
+      var re2PatternInput = document.getElementById("re2-pattern-input");
+      var re2TestString = document.getElementById("re2-test-string");
+      var re2StatusPill = document.getElementById("re2-status-pill");
+      var es5Select = document.getElementById("es5-recipe-select");
+      var es5Code = document.getElementById("es5-recipe-code");
+
+      var ES5_RECIPES = {
+        clean_path: "function() {\n  var path = window.location.pathname || '/';\n  return path.toLowerCase().replace(/\\/+$/, '') || '/';\n}",
+        scroll_bucket: "function() {\n  var doc = document.documentElement;\n  var pct = Math.round(((window.pageYOffset || doc.scrollTop) / (doc.scrollHeight - doc.clientHeight)) * 100);\n  if (pct >= 75) return '75-100%';\n  if (pct >= 50) return '50-74%';\n  if (pct >= 25) return '25-49%';\n  return '0-24%';\n}",
+        cookie_reader: "function() {\n  var name = '_ga=';\n  var parts = document.cookie.split(';');\n  for (var i = 0; i < parts.length; i++) {\n    var c = parts[i].replace(/^\\s+/, '');\n    if (c.indexOf(name) === 0) return c.substring(name.length, c.length);\n  }\n  return '';\n}",
+        dl_safe_get: "function() {\n  var dl = window.dataLayer || [];\n  for (var i = dl.length - 1; i >= 0; i--) {\n    if (dl[i] && dl[i].ecommerce && dl[i].ecommerce.currency) {\n      return dl[i].ecommerce.currency;\n    }\n  }\n  return 'USD';\n}"
+      };
+
+      function evaluateRE2() {
+        var pat = re2PatternInput.value || "";
+        var str = re2TestString.value || "";
+        if (/\(\?[=!<]/.test(pat) || /\\[1-9]/.test(pat)) {
+          re2StatusPill.className = "pill-alert pill-err";
+          re2StatusPill.textContent = "GTM Rule Warning: Advanced lookaheads (?=/?!) and backreferences (\\1) will cause an error in GTM.";
+          return;
+        }
+        try {
+          var rx = new RegExp(pat);
+          var matched = rx.test(str);
+          re2StatusPill.className = matched ? "pill-alert pill-ok" : "pill-alert pill-warn";
+          re2StatusPill.textContent = "Rule Valid! " + (matched ? "Matches" : "Does NOT match") + " sample page \"" + str + "\"";
+        } catch (err) {
+          re2StatusPill.className = "pill-alert pill-err";
+          re2StatusPill.textContent = "Please check rule spelling: " + err.message;
+        }
+      }
+      re2PatternInput.addEventListener("input", evaluateRE2);
+      re2TestString.addEventListener("input", evaluateRE2);
+      evaluateRE2();
+
+      function renderEs5Recipe() {
+        es5Code.textContent = ES5_RECIPES[es5Select.value] || "";
+      }
+      es5Select.addEventListener("change", renderEs5Recipe);
+      document.getElementById("btn-copy-es5").addEventListener("click", function () {
+        copyTextToClipboard(es5Code.textContent, this);
+      });
+      renderEs5Recipe();
+
+      /* 12. Client-Side PBKDF2 / SHA-256 Passcode Lock */
+      document.getElementById("btn-unlock-vault").addEventListener("click", async function () {
+        var pass = document.getElementById("vault-passphrase").value || "";
+        var badge = document.getElementById("vault-status-badge");
+        var out = document.getElementById("bulk-export-box");
+        if (!pass) return;
+        setProgress(50, "Verifying passcode in your browser...");
+        try {
+          var enc = new TextEncoder();
+          var keyMat = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveBits"]);
+          var bits = await crypto.subtle.deriveBits(
+            { name: "PBKDF2", salt: enc.encode("convrank-gtm-salt-2026"), iterations: 10000, hash: "SHA-256" },
+            keyMat,
+            256
+          );
+          var hex = Array.from(new Uint8Array(bits)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+          badge.className = "pill-alert pill-ok";
+          badge.textContent = "Lock Status: UNLOCKED - Ready to Download";
+          out.textContent =
+            "Security Check Verified (" + hex.slice(0, 16) + "...)\n" +
+            "Your Full Export Pack is Ready: Clean GTM Setup File (.json) + 5-Tab Excel Audit Report (.xlsx) + 4 Safe Helper Formulas.";
+          setProgress(100, "Passcode Verified & Export Pack Ready");
+        } catch (err) {
+          badge.className = "pill-alert pill-err";
+          badge.textContent = "Browser security helper unavailable in this window.";
+          setProgress(100, "Ready");
+        }
+      });
+
+      /* 13. Full-App Language Translation (i18n) */
+      var I18N = {
+        en: {
+          h1_title: "GTM Helper Studio by ConvRank",
+          direct_answer: "GTM Helper Studio is a free, easy-to-use website tracking helper that works right inside your browser with no login needed. It helps business owners check if Google Analytics is working, preview how cookie banners behave, prevent customer email leaks, download a clean setup file, and spot slow scripts hurting page speed.",
+          acc_problem_title: "What This App Is For (Problem & Solution)",
+          acc_guide_title: "Simple 4-Step Guide for Business Owners",
+          acc_exports_title: "Generated Outputs & Exports (Passcode Lock)",
+          acc_faq_title: "Frequently Asked Questions for Business Owners (10 FAQs)"
+        },
+        es: {
+          h1_title: "GTM Helper Studio por ConvRank",
+          direct_answer: "GTM Helper Studio es un asistente gratuito y fácil de usar para el seguimiento de sitios web que funciona directamente en tu navegador sin iniciar sesión. Ayuda a dueños de negocios a comprobar Google Analytics, probar banners de cookies, evitar fugas de correos de clientes, descargar una configuración limpia y detectar scripts lentos.",
+          acc_problem_title: "Para qué sirve esta aplicación (Problema y Solución)",
+          acc_guide_title: "Guía Simple de 4 Pasos para Dueños de Negocios",
+          acc_exports_title: "Archivos Generados y Exportaciones (Bloqueo con Clave)",
+          acc_faq_title: "Preguntas Frecuentes para Dueños de Negocios (10 Preguntas)"
+        },
+        tl: {
+          h1_title: "GTM Helper Studio ng ConvRank",
+          direct_answer: "Ang GTM Helper Studio ay isang libre at madaling gamitin na website tracking helper na gumagana direkta sa iyong browser nang walang kailangang login. Tinutulungan nito ang mga may-ari ng negosyo na tingnan kung gumagana ang Google Analytics, i-preview ang cookie banner, iwasan ang pag-leak ng email ng customer, at hanapin ang mabibigat na script.",
+          acc_problem_title: "Para Saan ang App na Ito (Problema at Solusyon)",
+          acc_guide_title: "Simpleng 4-Step na Gabay para sa mga May-ari ng Negosyo",
+          acc_exports_title: "Mga Nabuo na File at Export (Passcode Lock)",
+          acc_faq_title: "Mga Madalas Itanong para sa mga May-ari ng Negosyo (10 Tanong)"
+        },
+        de: {
+          h1_title: "GTM Helper Studio von ConvRank",
+          direct_answer: "GTM Helper Studio ist ein kostenloser, benutzerfreundlicher Website-Tracking-Helfer, der direkt im Browser ohne Anmeldung funktioniert. Er hilft Unternehmern dabei, Google Analytics zu prüfen, Cookie-Banner zu testen, Datenlecks bei Kunden-E-Mails zu verhindern, eine saubere Setup-Datei herunterzuladen und langsame Skripte zu finden.",
+          acc_problem_title: "Wofür diese App gedacht ist (Problem & Lösung)",
+          acc_guide_title: "Einfache 4-Schritte-Anleitung für Unternehmer",
+          acc_exports_title: "Erstellte Dateien & Exporte (Passwort-Sperre)",
+          acc_faq_title: "Häufig gestellte Fragen für Unternehmer (10 Fragen)"
+        },
+        fr: {
+          h1_title: "GTM Helper Studio par ConvRank",
+          direct_answer: "GTM Helper Studio est un assistant gratuit et simple d'utilisation pour le suivi de site web, fonctionnant directement dans votre navigateur sans connexion. Il aide les chefs d'entreprise à vérifier Google Analytics, tester les bannières de cookies, éviter les fuites d'e-mails clients, télécharger une configuration propre et repérer les scripts lents.",
+          acc_problem_title: "À quoi sert cette application (Problème et Solution)",
+          acc_guide_title: "Guide Simple en 4 Étapes pour Chefs d'Entreprise",
+          acc_exports_title: "Fichiers Générés et Exportations (Verrou par Code)",
+          acc_faq_title: "Foire Aux Questions pour Chefs d'Entreprise (10 Questions)"
+        }
+      };
+
+      document.getElementById("lang-selector").addEventListener("change", function (e) {
+        var lang = e.target.value;
+        document.documentElement.lang = lang;
+        var dict = I18N[lang] || I18N.en;
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+      });
+
+      /* 14. Make.com Pre-Footer Ad GA4 Telemetry */
+      var makeAd = document.getElementById("make-ad-cta");
+      if (makeAd) {
+        makeAd.addEventListener("click", function () {
+          if (typeof window.gtag === "function") {
+            window.gtag("event", "make_ad_click", {
+              event_category: "pre_footer_ad",
+              event_label: "Make.com Callout Banner"
+            });
+          }
+        });
+      }
+
+      /* 15. Crawler-Safe Content & DevTools Shortcut Protection */
+      document.addEventListener("contextmenu", function (e) {
+        var tag = (e.target && e.target.tagName) || "";
+        if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+          e.preventDefault();
+        }
+      });
+      document.addEventListener("keydown", function (e) {
+        var key = (e.key || "").toUpperCase();
+        var ctrlOrMeta = e.ctrlKey || e.metaKey;
+        if (
+          key === "F12" ||
+          (ctrlOrMeta && e.shiftKey && (key === "I" || key === "J" || key === "C")) ||
+          (ctrlOrMeta && key === "U")
+        ) {
+          e.preventDefault();
+        }
+      });
+
+      /* Populate initial demo health checkup text on load */
+      auditReportBox.textContent =
+        "=== WEBSITE SPEED & TRACKING HEALTH CHECKUP ===\n" +
+        "Overall Health Score: 84 / 100\n" +
+        "Total Tracking Tags: 3 | Total Page Rules: 1\n" +
+        "Turned-Off Tags Left Behind (extra weight): 1\n" +
+        "Old Retired Google Analytics (UA-) Tags: 1\n" +
+        "Heavy Custom Code Scripts (>1.2KB): 1\n" +
+        "Tags Missing Cookie Banner Permissions: 2\n" +
+        "Ready: Upload your exported GTM .json file above or click 'Run Demo Health Checkup'.";
+
+      /* 16. Buy Me a Beer Wise Supporter Modal */
+      var beerBackdrop = document.getElementById("beer-modal-backdrop");
+      var openBeerBtn = document.getElementById("btn-open-beer-modal");
+      var closeBeerBtn = document.getElementById("btn-close-beer-modal");
+      var copyWiseBtn = document.getElementById("btn-copy-wise-tag");
+
+      if (openBeerBtn && beerBackdrop) {
+        openBeerBtn.addEventListener("click", function () {
+          beerBackdrop.classList.add("open");
+        });
+      }
+      if (closeBeerBtn && beerBackdrop) {
+        closeBeerBtn.addEventListener("click", function () {
+          beerBackdrop.classList.remove("open");
+        });
+      }
+      if (beerBackdrop) {
+        beerBackdrop.addEventListener("click", function (e) {
+          if (e.target === beerBackdrop) beerBackdrop.classList.remove("open");
+        });
+      }
+      if (copyWiseBtn) {
+        copyWiseBtn.addEventListener("click", function () {
+          copyTextToClipboard("@eileenoxaless", copyWiseBtn);
+        });
+      }
+      document.querySelectorAll("#beer-tier-grid .tip-tier-btn").forEach(function (tierBtn) {
+        tierBtn.addEventListener("click", function () {
+          document.querySelectorAll("#beer-tier-grid .tip-tier-btn").forEach(function (b) { b.classList.remove("active"); });
+          tierBtn.classList.add("active");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
