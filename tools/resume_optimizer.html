@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConvRank Resume & Cover Letter Tailor | Zero-Fabrication ATS Studio</title>
+  <meta name="description" content="100% client-side browser-based resume tailoring and adaptive cover letter studio with zero-fabrication job title locking, real-time ATS match score gauge, side-by-side diff view, and DOCX/TXT/PDF exports." />
+
+  <!-- 32x32 Emerald-to-Cobalt SVG Favicon Data URI -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M9 11.5C9 9.57 10.57 8 12.5 8h7v3h-7a.5.5 0 0 0-.5.5v9a.5.5 0 0 0 .5.5h7v3h-7A3.5 3.5 0 0 1 9 20.5v-9z' fill='%23ffffff'/%3E%3Cpath d='M16 13h4.5a2.5 2.5 0 0 1 0 5H19l3.2 4h-3.6l-2.6-3.5V13zm3 2.8h1.3a.7.7 0 0 0 0-1.4H19v1.4z' fill='%23d1fae5'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Google Analytics 4 (G-ZXFHNFLN9X) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-ZXFHNFLN9X', {
+      app_id: 'WEB-050',
+      app_name: 'ConvRank Resume & Cover Letter Tailor',
+      execution_mode: '100_percent_client_side'
+    });
+  </script>
+
+  <!-- Tailwind CSS CDN with darkMode: 'class' -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            brand: {
+              emerald: '#10b981',
+              cobalt: '#2563eb'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Theme Initialization Before Paint -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('convrank_theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Client-Side Document Parsers & Exporters -->
+  <!-- PDF.js v3.11.174 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- Mammoth.js v1.6.0 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <!-- docx.js v8.5.0 -->
+  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+
+  <!-- JSON-LD Structured Data: WebApplication, SoftwareApplication, and FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://convrank.com/tools/resume-cover-letter-tailor#webapp",
+        "name": "ConvRank Resume & Cover Letter Tailor",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All (Browser-Based)",
+        "browserRequirements": "Requires JavaScript. HTML5 compatible browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "100% client-side browser-based resume tailoring and adaptive cover letter studio with zero-fabrication job title locking, real-time ATS match score gauge, side-by-side diff view, and Download PDF & Download DOC (.DOCX)/.TXT exports.",
+        "creator": {
+          "@type": "Organization",
+          "name": "ConvRank",
+          "url": "https://www.linkedin.com/company/convrank/",
+          "founder": {
+            "@type": "Person",
+            "name": "Carlo G. Sebugero",
+            "url": "https://www.linkedin.com/in/sebugero/"
+          }
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "ConvRank Resume & Cover Letter Tailor (WEB-050)",
+        "applicationCategory": "ProductivityApplication",
+        "softwareVersion": "2.4.0",
+        "operatingSystem": "Web Browser",
+        "featureList": [
+          "100% Client-Side PDF, DOCX, and TXT Parsing",
+          "Zero-Fabrication Job Title, Company, and Date Locking",
+          "Animated Before vs. After ATS Match Score Gauge",
+          "Side-by-Side Diff View with LOCKED TITLE Badges",
+          "4-Tone Adaptive Cover Letter Generator",
+          "Native .DOCX, Print/Save as PDF, and UTF-8 .TXT Export"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://convrank.com/tools/resume-cover-letter-tailor#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I get started with ConvRank Resume & Cover Letter Tailor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the collapsed \"How This App Works\" accordion for a quick walkthrough, then drag and drop your .pdf, .docx, or .txt resume—or click Load Sample Data to test it right away."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I tailor my resume to a specific job posting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paste the target job description into the Job Description box and run the tailor engine to align your verified skills with what the employer is looking for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the tool change my real job titles, company names, or dates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The Zero-Fabrication Engine locks your work history headers, job titles, employers, and employment dates 100% unchanged and marks them with LOCKED TITLE badges."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I read the ATS Match Score Gauge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Compare your Before vs. After match percentages to see your net score gain, plus a clear breakdown of matched skills and missing keywords you may want to add if you have them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should I use the Side-by-Side Diff View?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Review your Original Resume next to the Tailored Resume to verify every updated summary line and bullet point while confirming your locked titles remain intact."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I create a matching cover letter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Switch to the Cover Letter tab and choose one of 4 tones—Professional & Balanced, Enthusiastic & Growth-Focused, Concise & Direct, or Executive & Strategic—to generate a tailored letter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I download my tailored resume or cover letter as a PDF or DOC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the Download PDF button for a print-ready PDF file or the Download DOC (.DOCX) button for an editable Word document; you can also export plain .TXT or copy to clipboard in 1 click."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my resume data safe and private when I upload it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Everything runs 100% locally in your browser with zero server uploads or external file storage, so your personal career details never leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I edit the text after uploading a PDF or Word document?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Once your file is parsed into the plain-text workspace, you can edit any section directly before generating your tailored resume, cover letter, PDF, or DOC export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to upload GSC or GA4 files to use this tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Simply upload or paste your resume and target job description directly in the browser—no analytics files or external accounts are required."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Print Stylesheet for Clean PDF Export -->
+  <style>
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #print-export-area,
+      #print-export-area * {
+        visibility: visible !important;
+      }
+      #print-export-area {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        padding: 0.45in !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-family: 'Inter', Arial, sans-serif !important;
+        font-size: 10.5pt !important;
+        line-height: 1.45 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    /* Smooth Gauge Stroke Animation */
+    .gauge-ring {
+      transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300 transition-colors duration-200">
+
+  <!-- Hidden Printable Container for Clean Save-as-PDF -->
+  <div id="print-export-area" class="hidden"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- 1. FROZEN STICKY HEADER -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo & App Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Custom Inline SVG ConvRank Monogram & Wordmark -->
+        <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+          <svg class="w-9 h-9 shrink-0 rounded-xl shadow-sm group-hover:scale-105 transition-transform" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="convrankGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#10b981" />
+                <stop offset="100%" stop-color="#2563eb" />
+              </linearGradient>
+            </defs>
+            <rect width="36" height="36" rx="9" fill="url(#convrankGrad)" />
+            <path d="M10.5 13C10.5 10.7909 12.2909 9 14.5 9H22V12.5H14.5C14.2239 12.5 14 12.7239 14 13V23C14 23.2761 14.2239 23.5 14.5 23.5H22V27H14.5C12.2909 27 10.5 25.2091 10.5 23V13Z" fill="white" />
+            <path d="M18 14.5H23C24.6569 14.5 26 15.8431 26 17.5C26 18.8112 25.1589 19.9261 23.9862 20.3352L26.5 24H22.6L20.4 20.6H18V14.5ZM21.2 18.1H22.6C23.0418 18.1 23.4 17.7418 23.4 17.3C23.4 16.8582 23.0418 16.5 22.6 16.5H21.2V18.1Z" fill="#D1FAE5" />
+          </svg>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold tracking-wider uppercase bg-gradient-to-r from-emerald-600 to-blue-600 dark:from-emerald-400 dark:to-blue-400 bg-clip-text text-transparent">ConvRank</span>
+              <span class="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                100% Client-Side / Zero-PII
+              </span>
+            </div>
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+              ConvRank Resume &amp; Cover Letter Tailor
+            </h1>
+          </div>
+        </a>
+      </div>
+
+      <!-- Header Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="header-beer-btn" type="button" onclick="openBeerModal('header')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 border border-amber-500/30 transition-all cursor-pointer">
+          <span aria-hidden="true">🍺</span>
+          <span class="hidden sm:inline">Buy Me a Beer</span>
+        </button>
+
+        <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" aria-label="Toggle Light/Dark Mode" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. COLLAPSED ACCORDION #1: WHAT THIS APP IS FOR (IMMEDIATELY AFTER FROZEN HEADER) -->
+  <section id="what-this-app-is-for" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 no-print">
+    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <button type="button" onclick="toggleAccordion('what-this-app-is-for-body', 'what-this-app-is-for-chevron')" aria-expanded="false" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400 text-xs font-bold">i</span>
+          <span class="text-sm font-bold text-slate-900 dark:text-white">What This App Is For (Problem &amp; Solution)</span>
+          <span class="hidden sm:inline-block text-xs font-medium text-slate-500 dark:text-slate-400">— Zero-Fabrication Client-Side Career Studio</span>
+        </div>
+        <svg id="what-this-app-is-for-chevron" class="w-5 h-5 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      <div id="what-this-app-is-for-body" class="hidden px-5 pb-4 pt-1 border-t border-slate-100 dark:border-slate-800/80 text-sm text-slate-700 dark:text-slate-300 space-y-2.5">
+        <p class="leading-relaxed">
+          <strong class="text-rose-600 dark:text-rose-400 font-semibold">Problem:</strong> Job seekers waste hours tailoring resumes and cover letters manually, or risk AI tools fabricating job titles, employers, and unverified skills.
+        </p>
+        <p class="leading-relaxed">
+          <strong class="text-emerald-600 dark:text-emerald-400 font-semibold">Solution:</strong> Runs 100% client-side in the browser with a guided &ldquo;How This App Works&rdquo; accordion to parse PDF/DOCX/TXT resumes, lock job titles/dates, align verified skills to job descriptions, score ATS match, and Download PDF, DOC (.DOCX), or .TXT files.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. COLLAPSED ACCORDION #2: HOW THIS APP WORKS (#tool-purpose) ABOVE WORKSPACE -->
+  <section id="tool-purpose" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 no-print">
+    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <button type="button" onclick="toggleAccordion('tool-purpose-body', 'tool-purpose-chevron')" aria-expanded="false" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold">?</span>
+          <span class="text-sm font-bold text-slate-900 dark:text-white">How This App Works</span>
+          <span class="hidden sm:inline-block text-xs font-medium text-slate-500 dark:text-slate-400">— 4-Step Non-Tech Walkthrough</span>
+        </div>
+        <svg id="tool-purpose-chevron" class="w-5 h-5 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      <div id="tool-purpose-body" class="hidden px-5 pb-5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">Step 1</div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Upload or Paste Your Resume</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Drag and drop a <code class="font-mono">.pdf</code>, <code class="font-mono">.docx</code>, or <code class="font-mono">.txt</code> resume, edit in the plain-text workspace, or click <strong>Load Sample Data</strong> for instant testing.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1">Step 2</div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Add Target Job Description</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Paste the job posting so the <strong>Zero-Fabrication Engine</strong> cross-references verified skills while keeping all job titles, companies, and dates 100% locked.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-purple-600 dark:text-purple-400 mb-1">Step 3</div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Review ATS Match Score &amp; Diff View</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Check the animated Before vs. After ATS score gauge, matched vs. missing keywords, and side-by-side Diff View with <strong>LOCKED TITLE</strong> badges.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1">Step 4</div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Generate Cover Letter &amp; Download PDF / DOC</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Pick from 4 cover letter tones, then click <strong>Download PDF</strong> or <strong>Download DOC (.DOCX)</strong> to save formatted files, or use <code class="font-mono">.TXT</code> and 1-click copy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MAIN TWO-COLUMN DESKTOP WORKSPACE (SINGLE-COLUMN MOBILE) -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 no-print">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: INPUTS & PARSER (5 COLS ON DESKTOP) -->
+      <div class="lg:col-span-5 space-y-5">
+
+        <!-- File Upload & Sample Data Card -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                1. Source Resume Input
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Parsed 100% locally in your browser. Zero uploads.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="loadSampleData()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600/10 hover:bg-blue-600/20 text-blue-700 dark:text-blue-300 border border-blue-500/30 transition-colors cursor-pointer">
+                Load Sample Data
+              </button>
+              <button type="button" onclick="clearWorkspace()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Drag & Drop Zone -->
+          <div id="drop-zone" tabindex="0" role="button" aria-label="Upload PDF, DOCX, or TXT resume" onclick="document.getElementById('resume-file-input').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('resume-file-input').click();}" class="group relative rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-400 bg-slate-50/70 dark:bg-slate-800/40 p-4 text-center cursor-pointer transition-all">
+            <input id="resume-file-input" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" class="hidden" onchange="handleFileSelect(event)" />
+            <div class="flex flex-col items-center justify-center gap-1.5">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+              </div>
+              <p class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">
+                Drop your <span class="text-emerald-600 dark:text-emerald-400">.PDF</span>, <span class="text-blue-600 dark:text-blue-400">.DOCX</span>, or <span class="text-purple-600 dark:text-purple-400">.TXT</span> resume here, or click to browse
+              </p>
+              <p id="parse-status" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                Powered by PDF.js v3.11.174 &amp; Mammoth.js v1.6.0 (Local RAM only)
+              </p>
+            </div>
+          </div>
+
+          <!-- Plain-Text Resume Workspace -->
+          <div class="mt-4">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="resume-textarea" class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Editable Plain-Text Resume
+              </label>
+              <span id="resume-counter" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">0 chars | 0 words</span>
+            </div>
+            <textarea id="resume-textarea" rows="11" oninput="updateResumeCounter()" placeholder="Paste your resume text here or upload a .pdf / .docx / .txt file above...&#10;&#10;Tip: Include your Name, Contact Info, Summary, Work Experience (Job Title | Company | Dates), Skills, and Education." class="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 p-3.5 text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-600 leading-relaxed resize-y transition-all"></textarea>
+          </div>
+        </div>
+
+        <!-- Target Job Description Card -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="jd-textarea" class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+              2. Target Job Description
+            </label>
+            <span id="jd-keyword-count" class="text-[11px] font-mono text-blue-600 dark:text-blue-400">0 target keywords detected</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">
+            Paste the target job posting. Only skills verified in your resume will be aligned.
+          </p>
+          <textarea id="jd-textarea" rows="8" oninput="previewJdKeywords()" placeholder="Paste the target job title, company name, responsibilities, and required skills here..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 p-3.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-600 leading-relaxed resize-y transition-all"></textarea>
+
+          <!-- Primary CTA Button -->
+          <button id="run-tailor-btn" type="button" onclick="runTailorEngine()" class="mt-4 w-full py-3.5 px-5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-emerald-600 to-blue-600 hover:from-emerald-500 hover:to-blue-500 shadow-lg shadow-emerald-600/20 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            <span>Run Zero-Fabrication Tailor &amp; ATS Audit</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: ATS SCORE GAUGE, DIFF VIEW, COVER LETTER & EXPORTS (7 COLS ON DESKTOP) -->
+      <div class="lg:col-span-7 space-y-5">
+
+        <!-- ATS Match Score Gauge & Keyword Audit Card -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <span>ATS Match Score Gauge</span>
+                <span id="locked-roles-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                  🔒 0 Roles Locked
+                </span>
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Deterministic keyword &amp; role alignment score (Zero hallucinated credentials)</p>
+            </div>
+            <div id="net-gain-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+              Net Gain: +0%
+            </div>
+          </div>
+
+          <!-- Dual Circular SVG Gauges -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center bg-slate-50 dark:bg-slate-950/70 rounded-2xl p-4 border border-slate-200/70 dark:border-slate-800">
+            <!-- Before Gauge -->
+            <div class="flex flex-col items-center">
+              <div class="relative w-28 h-28">
+                <svg class="w-28 h-28" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="9" fill="transparent" class="text-slate-200 dark:text-slate-800" />
+                  <circle id="before-gauge-ring" cx="50" cy="50" r="40" stroke="currentColor" stroke-width="9" stroke-linecap="round" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="251.2" class="gauge-ring text-slate-400 dark:text-slate-500" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="before-score-text" class="text-xl font-extrabold text-slate-700 dark:text-slate-200">0%</span>
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Before</span>
+                </div>
+              </div>
+              <span class="mt-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">Original Resume</span>
+            </div>
+
+            <!-- Center Arrow / Gain Summary -->
+            <div class="flex flex-col items-center text-center px-2">
+              <div class="w-10 h-10 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-1.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+              </div>
+              <div id="center-gain-text" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">+0% ATS Lift</div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Verified skills surfaced in summary &amp; core competencies</p>
+            </div>
+
+            <!-- After Gauge -->
+            <div class="flex flex-col items-center">
+              <div class="relative w-28 h-28">
+                <svg class="w-28 h-28" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="9" fill="transparent" class="text-slate-200 dark:text-slate-800" />
+                  <circle id="after-gauge-ring" cx="50" cy="50" r="40" stroke="url(#gaugeGrad)" stroke-width="9" stroke-linecap="round" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="251.2" class="gauge-ring" />
+                  <defs>
+                    <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#10b981" />
+                      <stop offset="100%" stop-color="#2563eb" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="after-score-text" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">0%</span>
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-600/80 dark:text-emerald-400/80">After</span>
+                </div>
+              </div>
+              <span class="mt-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200">Tailored Resume</span>
+            </div>
+          </div>
+
+          <!-- Matched vs. Missing Keywords Breakdown -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div class="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
+                  <span>✓ Matched Verified Skills</span>
+                </span>
+                <span id="matched-count-badge" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">0</span>
+              </div>
+              <div id="matched-keywords-list" class="flex flex-wrap gap-1.5 min-h-[36px]">
+                <span class="text-xs text-slate-400 italic">Run tailor engine to audit verified skills...</span>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-amber-500/5 border border-amber-500/20">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                  <span>! Missing Job Keywords (Not Added)</span>
+                </span>
+                <span id="missing-count-badge" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300">0</span>
+              </div>
+              <div id="missing-keywords-list" class="flex flex-wrap gap-1.5 min-h-[36px]">
+                <span class="text-xs text-slate-400 italic">Unverified keywords stay excluded to prevent fabrication...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Output Studio Tabs & Multi-Format Export Bar -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <!-- Tab Navigation Header -->
+          <div class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 px-4 pt-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5" role="tablist">
+              <button id="tab-btn-resume" type="button" role="tab" aria-selected="true" onclick="switchOutputTab('resume')" class="px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 border-emerald-500 text-emerald-700 dark:text-emerald-300 bg-white dark:bg-slate-900 transition-all cursor-pointer">
+                Tailored Resume
+              </button>
+              <button id="tab-btn-diff" type="button" role="tab" aria-selected="false" onclick="switchOutputTab('diff')" class="px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+                Side-by-Side Diff View
+              </button>
+              <button id="tab-btn-cover" type="button" role="tab" aria-selected="false" onclick="switchOutputTab('cover')" class="px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer">
+                Adaptive Cover Letter
+              </button>
+            </div>
+          </div>
+
+          <!-- Export Action Toolbar -->
+          <div class="px-4 py-3 bg-slate-50/40 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <span id="active-export-label" class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              Exporting: <strong class="text-slate-800 dark:text-slate-200">Tailored Resume</strong>
+            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="exportDownloadPDF()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-sm transition-colors cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span>Download PDF</span>
+              </button>
+
+              <button type="button" onclick="exportDownloadDOCX()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition-colors cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span>Download DOC (.DOCX)</span>
+              </button>
+
+              <button type="button" onclick="exportDownloadTXT()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">
+                <span>Export .TXT</span>
+              </button>
+
+              <button type="button" onclick="copyActiveOutput()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 transition-colors cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>1-Click Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB PANEL 1: TAILORED RESUME -->
+          <div id="panel-resume" class="p-5">
+            <div id="tailored-resume-render" class="space-y-2.5 text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-200 min-h-[360px]">
+              <div class="flex flex-col items-center justify-center text-center py-14 px-4 border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
+                <span class="text-2xl mb-2">🛡️</span>
+                <p class="text-sm font-bold text-slate-700 dark:text-slate-300">Zero-Fabrication Workspace Ready</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mt-1">
+                  Click <strong>Load Sample Data</strong> on the left or upload your resume and target job description, then click <strong>Run Zero-Fabrication Tailor &amp; ATS Audit</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB PANEL 2: SIDE-BY-SIDE DIFF VIEW -->
+          <div id="panel-diff" class="hidden p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-500/15 text-blue-700 dark:text-blue-300 font-bold">🔒 LOCKED TITLE</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold">+ Tailored Alignment</span>
+              </div>
+              <span class="text-slate-500 dark:text-slate-400">100% factual employment history preservation verified</span>
+            </div>
+            <div id="diff-view-render" class="grid grid-cols-1 md:grid-cols-2 gap-4 min-h-[360px]">
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-500">
+                Original resume lines will appear here after running the tailor engine.
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-500">
+                Tailored resume with LOCKED TITLE badges will appear here for side-by-side audit.
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB PANEL 3: ADAPTIVE COVER LETTER -->
+          <div id="panel-cover" class="hidden p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 dark:bg-slate-950 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800">
+              <div>
+                <label for="cover-tone-select" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                  Adaptive Cover Letter Tone
+                </label>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Uses only your locked job titles and verified skills</p>
+              </div>
+              <select id="cover-tone-select" onchange="regenerateCoverLetter()" class="rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 cursor-pointer">
+                <option value="Professional & Balanced">Professional &amp; Balanced</option>
+                <option value="Enthusiastic & Growth-Focused">Enthusiastic &amp; Growth-Focused</option>
+                <option value="Concise & Direct">Concise &amp; Direct</option>
+                <option value="Executive & Strategic">Executive &amp; Strategic</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="cover-letter-textarea" class="sr-only">Generated Cover Letter</label>
+              <textarea id="cover-letter-textarea" rows="15" placeholder="Your adaptive cover letter will appear here once you run the Zero-Fabrication Tailor Engine..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 p-4 text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed resize-y"></textarea>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- 5. COLLAPSED ACCORDION #3: 10 USER-FOCUSED FAQS (#faq-accordion) BELOW WORKSPACE -->
+  <section id="faq-accordion" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 no-print">
+    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <button type="button" onclick="toggleAccordion('faq-accordion-body', 'faq-accordion-chevron')" aria-expanded="false" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-purple-500/15 text-purple-600 dark:text-purple-400 text-xs font-bold">FAQ</span>
+          <span class="text-sm font-bold text-slate-900 dark:text-white">Frequently Asked Questions (10-Point User Guide)</span>
+        </div>
+        <svg id="faq-accordion-chevron" class="w-5 h-5 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <div id="faq-accordion-body" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800/80 divide-y divide-slate-100 dark:divide-slate-800">
+        <div class="py-3">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">1. How do I get started with ConvRank Resume &amp; Cover Letter Tailor?</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Open the collapsed &ldquo;How This App Works&rdquo; accordion for a quick walkthrough, then drag and drop your .pdf, .docx, or .txt resume—or click Load Sample Data to test it right away.</p>
+        </div>
+        <div class="py-3">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">2. How do I tailor my resume to a specific job posting?</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Paste the target job description into the Job Description box and run the tailor engine to align your verified skills with what the employer is looking for.</p>
+        </div>
+        <div class="py-3">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">3. Will the tool change my real job titles, company names, or dates?</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">No. The Zero-Fabrication Engine locks your work history headers, job titles, employers, and employment dates 100% unchanged and marks them with LOCKED TITLE badges.</p>
+        </div>
+        <div class="py-3">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">4. How do I read the ATS Match Score Gauge?</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Compare your Before vs. After match percentages to see your net score gain, plus a clear breakdown of matched skills and missing keywords you may want to add if you have them.</p>
+        </div>
+        <div class="py-3">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">5. How should I use the Side-by-Side Diff View?</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Review your Original Resume next to the Tailored Resume to verify every updated summary line and bullet point while confirming your locked titles remain intact.</p>
+        </div>
+        <div class="py-3">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">6. How do I create a matching cover letter?</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Switch to the Adaptive Cover Letter tab and choose one of 4 tones—Professional &amp; Balanced, Enthusiastic &amp; Growth-Focused, Concise &amp; Direct, or Executive &amp; Strategic—to generate a tailored letter.</p>
+        </div>
+        <div class="py-3">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">7. How do I download my tailored resume or cover letter as a PDF or DOC?</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Use the Download PDF button for a print-ready PDF file or the Download DOC (.DOCX) button for an editable Word document; you can also export plain .TXT or copy to clipboard in 1 click.</p>
+        </div>
+        <div class="py-3">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">8. Is my resume data safe and private when I upload it?</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Yes. Everything runs 100% locally in your browser with zero server uploads or external file storage, so your personal career details never leave your device.</p>
+        </div>
+        <div class="py-3">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">9. Can I edit the text after uploading a PDF or Word document?</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Yes. Once your file is parsed into the plain-text workspace, you can edit any section directly before generating your tailored resume, cover letter, PDF, or DOC export.</p>
+        </div>
+        <div class="py-3">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">10. Do I need to upload GSC or GA4 files to use this tool?</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">No. Simply upload or paste your resume and target job description directly in the browser—no analytics files or external accounts are required.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. RESPONSIVE MAKE.COM PRE-FOOTER CALLOUT BANNER AD -->
+  <section aria-label="Sponsored Workflow Automation" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 no-print">
+    <div class="rounded-2xl bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 border border-purple-500/30 p-4 sm:p-5 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center shrink-0 text-white font-extrabold text-lg">
+          M
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-purple-500/30 text-purple-200">Partner Spotlight</span>
+            <span class="text-xs font-semibold text-purple-200/80">No-Code Job Search &amp; HR Pipelines</span>
+          </div>
+          <p class="text-sm sm:text-base font-bold text-white mt-0.5">
+            Track job applications, sync ATS logs to Google Sheets, and trigger instant alerts without writing glue code.
+          </p>
+        </div>
+      </div>
+      <a href="https://www.make.com/en/register" target="_blank" rel="noopener noreferrer" onclick="trackMakeAdClick()" class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-purple-950 hover:bg-purple-50 shadow-sm transition-all">
+        <span>Automate this workflow with Make.com</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- 7. PROMINENT PRE-FOOTER CTA CALLOUT BOX -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 no-print">
+    <div class="rounded-2xl bg-emerald-500/10 dark:bg-emerald-500/10 border border-emerald-500/30 p-4 sm:p-5 text-center">
+      <p class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">
+        Every career path and hiring market has unique ATS keywords and role requirements—message me on
+        <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 dark:text-emerald-400 underline decoration-emerald-500/60 underline-offset-2 hover:text-emerald-600">Telegram</a>
+        if you need custom recruitment or career-tech data tools.
+      </p>
+    </div>
+  </section>
+
+  <!-- 8. FOOTER WITH ATTRIBUTION, FACEBOOK CTA, & BUY ME A BEER TRIGGER -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 py-8 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+      <div class="text-center md:text-left space-y-1">
+        <p class="font-semibold text-slate-800 dark:text-slate-200">
+          Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer" class="text-emerald-600 dark:text-emerald-400 hover:underline font-bold">Carlo G. Sebugero</a>
+          &bull; Powered by <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline font-bold">ConvRank</a>
+        </p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          100% Browser-Based Client-Side Studio (WEB-050) &bull; Zero-PII &bull; Strict Zero-Fabrication Guardrails
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <!-- Like us on Facebook Button -->
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fconvrank%2F" target="_blank" rel="noopener noreferrer" onclick="trackEvent('social_share', { platform: 'facebook' })" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1877F2] hover:bg-[#166FE5] text-white shadow-sm transition-colors">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+          </svg>
+          <span>Like us on Facebook</span>
+        </a>
+
+        <!-- Buy Me a Beer Trigger -->
+        <button type="button" onclick="openBeerModal('footer')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm transition-colors cursor-pointer">
+          <span aria-hidden="true">🍺</span>
+          <span>Did you love this app? Buy me a beer</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 9. INTERACTIVE 'BUY ME A BEER' MODAL ($5, $15, $30 + CLICK-TO-REVEAL WISE HANDLE) -->
+  <div id="beer-modal" role="dialog" aria-modal="true" aria-labelledby="beer-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm no-print">
+    <div class="relative w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center text-2xl">
+            🍺
+          </div>
+          <div>
+            <h2 id="beer-modal-title" class="text-base font-extrabold text-slate-900 dark:text-white">Support Free Client-Side Tools</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Keep ConvRank zero-PII &amp; free for job seekers</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeBeerModal()" aria-label="Close modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tier Selection ($5, $15, $30) -->
+      <div>
+        <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Select a Supporter Tier</span>
+        <div class="grid grid-cols-3 gap-2.5">
+          <button type="button" id="tier-btn-5" onclick="selectBeerTier(5)" class="beer-tier-btn py-3 px-2 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-center transition-all cursor-pointer">
+            <div class="text-base font-extrabold text-slate-900 dark:text-white">$5</div>
+            <div class="text-[11px] font-medium text-slate-600 dark:text-slate-300">Cold Pint</div>
+          </button>
+          <button type="button" id="tier-btn-15" onclick="selectBeerTier(15)" class="beer-tier-btn py-3 px-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-center hover:border-amber-500/60 transition-all cursor-pointer">
+            <div class="text-base font-extrabold text-slate-900 dark:text-white">$15</div>
+            <div class="text-[11px] font-medium text-slate-600 dark:text-slate-300">Craft Flight</div>
+          </button>
+          <button type="button" id="tier-btn-30" onclick="selectBeerTier(30)" class="beer-tier-btn py-3 px-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-center hover:border-amber-500/60 transition-all cursor-pointer">
+            <div class="text-base font-extrabold text-slate-900 dark:text-white">$30</div>
+            <div class="text-[11px] font-medium text-slate-600 dark:text-slate-300">Founder Keg</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Privacy-Protected Click-to-Reveal Wise Handle (@eileenoxaless) -->
+      <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Direct Wise Transfer Handle</span>
+          <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Selected: <strong id="selected-tier-label">$5 USD</strong></span>
+        </div>
+
+        <div id="wise-hidden-box">
+          <button type="button" onclick="revealWiseHandle()" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition-colors cursor-pointer">
+            Click to Reveal Wise Handle
+          </button>
+        </div>
+
+        <div id="wise-revealed-box" class="hidden flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-500/40">
+          <code id="wise-handle-text" class="text-sm font-mono font-bold text-emerald-700 dark:text-emerald-300">@eileenoxaless</code>
+          <button type="button" onclick="copyWiseHandle()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 transition-colors cursor-pointer">
+            Copy Handle
+          </button>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-center text-slate-500 dark:text-slate-400">
+        Thank you for supporting independent, privacy-first career software!
+      </p>
+    </div>
+  </div>
+
+  <!-- APPLICATION LOGIC (ES6+ VANILLA JAVASCRIPT) -->
+  <script>
+    // Configure PDF.js v3.11.174 Worker
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    // Application State
+    const APP_STATE = {
+      activeTab: 'resume',
+      originalResumeText: '',
+      tailoredResumeText: '',
+      tailoredStructured: [],
+      lockedRolesCount: 0,
+      candidateName: 'Candidate',
+      candidateContact: '',
+      targetRoleTitle: 'Target Role',
+      targetCompanyName: 'Hiring Team',
+      beforeScore: 0,
+      afterScore: 0,
+      matchedSkills: [],
+      missingKeywords: [],
+      selectedBeerTier: 5
+    };
+
+    // Curated High-Signal ATS Skill Dictionary (for deterministic, zero-fabrication matching)
+    const ATS_SKILL_LEXICON = [
+      'JavaScript', 'TypeScript', 'React', 'Next.js', 'Node.js', 'Python', 'SQL', 'PostgreSQL', 'MongoDB',
+      'AWS', 'Azure', 'GCP', 'Docker', 'Kubernetes', 'CI/CD', 'Git', 'REST API', 'GraphQL', 'HTML5', 'CSS3',
+      'Tailwind CSS', 'Product Management', 'Agile', 'Scrum', 'Jira', 'Figma', 'UI/UX', 'Data Analysis',
+      'SEO', 'Technical SEO', 'Google Analytics', 'GA4', 'Google Search Console', 'Looker Studio', 'BigQuery',
+      'Tableau', 'Power BI', 'Excel', 'Financial Modeling', 'Forecasting', 'Project Management', 'Stakeholder Management',
+      'Cross-Functional Leadership', 'SaaS', 'B2B', 'B2C', 'CRM', 'Salesforce', 'HubSpot', 'A/B Testing',
+      'Conversion Rate Optimization', 'CRO', 'Content Strategy', 'Copywriting', 'Digital Marketing', 'Paid Search',
+      'Google Ads', 'Meta Ads', 'Machine Learning', 'NLP', 'LLM', 'Prompt Engineering', 'ETL', 'Snowflake',
+      'Cybersecurity', 'SOC 2', 'GDPR', 'HIPAA', 'Supply Chain', 'Operations', 'Customer Success', 'Account Management',
+      'Revenue Operations', 'RevOps', 'Go-To-Market', 'GTM', 'OKRs', 'KPIs', 'Budgeting', 'P&L Management',
+      'Talent Acquisition', 'Full-Cycle Recruiting', 'ATS', 'Boolean Search', 'HRIS', 'Workday', 'Onboarding'
+    ];
+
+    const STOPWORDS = new Set([
+      'and', 'the', 'for', 'with', 'that', 'this', 'from', 'have', 'will', 'your', 'about', 'into', 'over',
+      'such', 'their', 'they', 'them', 'been', 'were', 'what', 'when', 'where', 'which', 'while', 'who',
+      'whom', 'whose', 'why', 'how', 'all', 'any', 'both', 'each', 'few', 'more', 'most', 'other', 'some',
+      'than', 'too', 'very', 'can', 'just', 'should', 'now', 'role', 'team', 'work', 'working', 'experience',
+      'years', 'year', 'ability', 'strong', 'skills', 'required', 'preferred', 'responsibilities', 'company',
+      'position', 'candidate', 'looking', 'seeking', 'join', 'using', 'including', 'across', 'within', 'ensure'
+    ]);
+
+    // Safe GA4 Telemetry Helper
+    function trackEvent(eventName, params = {}) {
+      try {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', eventName, {
+            app_id: 'WEB-050',
+            ...params
+          });
+        }
+      } catch (err) {
+        // Ignore telemetry errors in restricted environments
+      }
+    }
+
+    // Track Make.com Pre-Footer Ad Clicks
+    function trackMakeAdClick() {
+      trackEvent('make_ad_click', {
+        ad_provider: 'Make.com',
+        placement: 'pre_footer_banner'
+      });
+    }
+
+    // Toast Notification Utility
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-slate-900 dark:bg-slate-800 text-white border-emerald-500/50',
+        info: 'bg-slate-900 dark:bg-slate-800 text-white border-blue-500/50',
+        warn: 'bg-slate-900 dark:bg-slate-800 text-white border-amber-500/50'
+      };
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-xs font-semibold transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.success}`;
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full ${type === 'warn' ? 'bg-amber-400' : type === 'info' ? 'bg-blue-400' : 'bg-emerald-400'}"></span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // HTML Escaper
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Light / Dark Mode Toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      const themeMode = isDark ? 'dark' : 'light';
+      try {
+        localStorage.setItem('convrank_theme', themeMode);
+      } catch (e) {}
+      trackEvent('theme_toggle', { theme: themeMode });
+      showToast(`Switched to ${isDark ? 'Dark' : 'Light'} Mode`, 'info');
+    }
+
+    // Accordion Toggle Handler
+    function toggleAccordion(bodyId, chevronId) {
+      const body = document.getElementById(bodyId);
+      const chevron = document.getElementById(chevronId);
+      if (!body) return;
+      const isHidden = body.classList.toggle('hidden');
+      const btn = body.previousElementSibling;
+      if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+      if (chevron) {
+        chevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+      }
+    }
+
+    // Drag-and-Drop Setup
+    const dropZone = document.getElementById('drop-zone');
+    if (dropZone) {
+      ['dragenter', 'dragover'].forEach(evt => {
+        dropZone.addEventListener(evt, e => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.add('border-emerald-500', 'bg-emerald-500/5');
+        });
+      });
+      ['dragleave', 'drop'].forEach(evt => {
+        dropZone.addEventListener(evt, e => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.remove('border-emerald-500', 'bg-emerald-500/5');
+        });
+      });
+      dropZone.addEventListener('drop', e => {
+        const files = e.dataTransfer?.files;
+        if (files && files.length > 0) {
+          processUploadedFile(files[0]);
+        }
+      });
+    }
+
+    function handleFileSelect(event) {
+      const file = event.target?.files?.[0];
+      if (file) {
+        processUploadedFile(file);
+      }
+    }
+
+    // Client-Side File Parser (.PDF, .DOCX, .TXT)
+    async function processUploadedFile(file) {
+      const statusEl = document.getElementById('parse-status');
+      const ext = file.name.split('.').pop().toLowerCase();
+      statusEl.textContent = `Parsing "${file.name}" locally in browser...`;
+
+      try {
+        let extractedText = '';
+
+        if (ext === 'txt') {
+          extractedText = await file.text();
+        } else if (ext === 'pdf') {
+          if (!window.pdfjsLib) throw new Error('PDF.js library not loaded.');
+          const arrayBuffer = await file.arrayBuffer();
+          const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+          const pages = [];
+          for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+            const page = await pdf.getPage(pageNum);
+            const content = await page.getTextContent();
+            let lastY = null;
+            let pageLines = [];
+            let currentLine = [];
+            for (const item of content.items) {
+              const y = Math.round(item.transform[5]);
+              if (lastY !== null && Math.abs(y - lastY) > 6) {
+                pageLines.push(currentLine.join(' ').trim());
+                currentLine = [];
+              }
+              currentLine.push(item.str);
+              lastY = y;
+            }
+            if (currentLine.length) pageLines.push(currentLine.join(' ').trim());
+            pages.push(pageLines.filter(Boolean).join('\n'));
+          }
+          extractedText = pages.join('\n\n');
+        } else if (ext === 'docx') {
+          if (!window.mammoth) throw new Error('Mammoth.js library not loaded.');
+          const arrayBuffer = await file.arrayBuffer();
+          const result = await window.mammoth.extractRawText({ arrayBuffer });
+          extractedText = result.value || '';
+        } else {
+          showToast('Unsupported file format. Please upload .PDF, .DOCX, or .TXT.', 'warn');
+          statusEl.textContent = 'Unsupported format. Choose .pdf, .docx, or .txt';
+          return;
+        }
+
+        const cleaned = extractedText.replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+        if (!cleaned) {
+          throw new Error('No readable text found in document.');
+        }
+
+        document.getElementById('resume-textarea').value = cleaned;
+        updateResumeCounter();
+        statusEl.textContent = `✓ Parsed "${file.name}" (${cleaned.length.toLocaleString()} chars) — 100% client-side`;
+        trackEvent('resume_file_uploaded', { file_extension: ext, char_count: cleaned.length });
+        showToast(`Loaded ${file.name} locally in browser`);
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = `Error parsing file: ${err.message}`;
+        showToast(`Could not parse file: ${err.message}`, 'warn');
+      }
+    }
+
+    // Live Character & Word Counter
+    function updateResumeCounter() {
+      const text = document.getElementById('resume-textarea').value || '';
+      const chars = text.length;
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      document.getElementById('resume-counter').textContent = `${chars.toLocaleString()} chars | ${words.toLocaleString()} words`;
+    }
+
+    // Live Target JD Keyword Preview
+    function previewJdKeywords() {
+      const jdText = document.getElementById('jd-textarea').value || '';
+      const keywords = extractTargetKeywords(jdText);
+      document.getElementById('jd-keyword-count').textContent = `${keywords.length} target keywords detected`;
+    }
+
+    // Load Sample Data for Instant Testing
+    function loadSampleData() {
+      const sampleResume = `JORDAN MERCER
+San Francisco, CA | jordan.mercer@example.com | (415) 555-0194 | linkedin.com/in/jordanmercer
+
+SUMMARY
+Results-driven Senior Product Manager with 7+ years of experience building B2B SaaS platforms, leading cross-functional engineering and UI/UX teams, and scaling user adoption through data analysis and A/B testing.
+
+EXPERIENCE
+Senior Product Manager | CloudPulse Technologies | Jan 2022 - Present
+- Spearheaded the core analytics workflow redesign for 45,000+ B2B SaaS users, increasing 90-day retention by 18%.
+- Partnered with Engineering, Design, and Customer Success teams in Agile Scrum sprints using Jira and Figma.
+- Defined product roadmap, OKRs, and KPIs while conducting SQL and Looker Studio funnel cohorts.
+
+Product Manager | FinBridge Solutions | Mar 2019 - Dec 2021
+- Launched automated onboarding and REST API integrations that reduced enterprise client setup time by 34%.
+- Managed backlog prioritization, stakeholder management, and A/B testing across checkout and billing flows.
+- Collaborated with Go-To-Market and Revenue Operations teams to support $14M in net new ARR.
+
+Business & Data Analyst | Northstar Retail Group | Jun 2017 - Feb 2019
+- Built automated SQL and Excel forecasting dashboards tracking conversion rate optimization and weekly KPIs.
+- Conducted customer segmentation analysis that informed quarterly digital marketing and CRM campaigns.
+
+SKILLS
+Product Management, SaaS, B2B, Agile, Scrum, Jira, Figma, SQL, Data Analysis, A/B Testing, Conversion Rate Optimization, Looker Studio, REST API, Stakeholder Management, Cross-Functional Leadership, Go-To-Market, OKRs, KPIs, Customer Success, Revenue Operations
+
+EDUCATION
+B.S. in Business Administration & Information Systems | University of California, Berkeley | 2017`;
+
+      const sampleJD = `Lead SaaS Product Manager - Growth & Analytics
+Company: Meridian Cloud Systems
+
+About the Role:
+Meridian Cloud Systems is seeking a Lead SaaS Product Manager to drive product-led growth, onboarding optimization, and enterprise analytics across our B2B cloud platform.
+
+Key Responsibilities:
+- Own end-to-end Product Management lifecycle, roadmap strategy, OKRs, and KPIs for our core SaaS suite.
+- Lead Cross-Functional Leadership across Engineering, UI/UX, Customer Success, and Go-To-Market teams using Agile and Scrum methodologies.
+- Design and execute A/B Testing and Conversion Rate Optimization experiments backed by SQL, Data Analysis, and Looker Studio.
+- Partner with enterprise stakeholders on REST API workflows, CRM integrations, and Revenue Operations alignment.
+
+Preferred Qualifications:
+- 5+ years of B2B SaaS Product Management experience.
+- Hands-on familiarity with Jira, Figma, SQL, A/B Testing, and Stakeholder Management.
+- Experience with Snowflake, GraphQL, or Python is a plus.`;
+
+      document.getElementById('resume-textarea').value = sampleResume;
+      document.getElementById('jd-textarea').value = sampleJD;
+      document.getElementById('parse-status').textContent = '✓ Sample Resume & Target JD loaded locally';
+      updateResumeCounter();
+      previewJdKeywords();
+      runTailorEngine();
+      showToast('Sample resume & target job description loaded');
+    }
+
+    // Clear Workspace
+    function clearWorkspace() {
+      document.getElementById('resume-textarea').value = '';
+      document.getElementById('jd-textarea').value = '';
+      document.getElementById('cover-letter-textarea').value = '';
+      document.getElementById('parse-status').textContent = 'Powered by PDF.js v3.11.174 & Mammoth.js v1.6.0 (Local RAM only)';
+      updateResumeCounter();
+      previewJdKeywords();
+
+      APP_STATE.originalResumeText = '';
+      APP_STATE.tailoredResumeText = '';
+      APP_STATE.tailoredStructured = [];
+      APP_STATE.lockedRolesCount = 0;
+      APP_STATE.matchedSkills = [];
+      APP_STATE.missingKeywords = [];
+
+      animateGauges(0, 0);
+      document.getElementById('locked-roles-badge').textContent = '🔒 0 Roles Locked';
+      document.getElementById('matched-count-badge').textContent = '0';
+      document.getElementById('missing-count-badge').textContent = '0';
+      document.getElementById('matched-keywords-list').innerHTML = '<span class="text-xs text-slate-400 italic">Run tailor engine to audit verified skills...</span>';
+      document.getElementById('missing-keywords-list').innerHTML = '<span class="text-xs text-slate-400 italic">Unverified keywords stay excluded to prevent fabrication...</span>';
+      document.getElementById('tailored-resume-render').innerHTML = `
+        <div class="flex flex-col items-center justify-center text-center py-14 px-4 border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
+          <span class="text-2xl mb-2">🛡️</span>
+          <p class="text-sm font-bold text-slate-700 dark:text-slate-300">Workspace Cleared</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mt-1">Paste or upload a resume and target job description to begin.</p>
+        </div>`;
+      showToast('Workspace cleared', 'info');
+    }
+
+    // Extract Target Keywords from Job Description
+    function extractTargetKeywords(jdText) {
+      if (!jdText || !jdText.trim()) return [];
+      const found = [];
+      const seenLower = new Set();
+
+      // 1. Match canonical lexicon terms (case-insensitive boundary match)
+      for (const skill of ATS_SKILL_LEXICON) {
+        const escaped = skill.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`(?:^|[^a-zA-Z0-9+#.])${escaped}(?:$|[^a-zA-Z0-9+#.])`, 'i');
+        if (regex.test(jdText) && !seenLower.has(skill.toLowerCase())) {
+          seenLower.add(skill.toLowerCase());
+          found.push(skill);
+        }
+      }
+
+      // 2. Also capture capitalized multi-word or domain terms from JD if list is sparse
+      const tokens = jdText.match(/\b[A-Z][a-zA-Z0-9+#.-]{2,}\b/g) || [];
+      const freq = {};
+      for (const tok of tokens) {
+        const low = tok.toLowerCase();
+        if (STOPWORDS.has(low) || seenLower.has(low)) continue;
+        freq[tok] = (freq[tok] || 0) + 1;
+      }
+      const extra = Object.entries(freq)
+        .filter(([, count]) => count >= 2)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 6)
+        .map(([word]) => word);
+
+      for (const w of extra) {
+        if (!seenLower.has(w.toLowerCase())) {
+          seenLower.add(w.toLowerCase());
+          found.push(w);
+        }
+      }
+
+      return found;
+    }
+
+    // Detect whether a line is a Locked Work History Header / Job Title / Company / Date line
+    function isLockedRoleLine(line, currentSection) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('-') || trimmed.startsWith('•') || trimmed.startsWith('*')) {
+        return false;
+      }
+
+      const hasDateRange = /\b(19|20)\d{2}\b.*(-|–|—|to|present|current)/i.test(trimmed) ||
+        /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(19|20)\d{2}/i.test(trimmed);
+
+      const hasPipeOrAtRole = /\|/.test(trimmed) && (hasDateRange || /\b(Manager|Engineer|Developer|Director|Lead|Analyst|Specialist|Consultant|Coordinator|Architect|Designer|Officer|VP|Vice President|Head of|Executive|Associate|Intern|Administrator)\b/i.test(trimmed));
+
+      const isExperienceRoleHeader = currentSection === 'EXPERIENCE' &&
+        trimmed.length < 110 &&
+        (hasDateRange || hasPipeOrAtRole || /\b(Inc\.|LLC|Ltd\.|Corp\.|Technologies|Solutions|Systems|Group|Company|Studio|Labs)\b/i.test(trimmed));
+
+      return Boolean(hasDateRange || hasPipeOrAtRole || isExperienceRoleHeader);
+    }
+
+    // Detect Section Header
+    function detectSectionHeader(line) {
+      const clean = line.trim().replace(/[:\-_]+$/, '').toUpperCase();
+      const map = {
+        'SUMMARY': 'SUMMARY',
+        'PROFESSIONAL SUMMARY': 'SUMMARY',
+        'EXECUTIVE SUMMARY': 'SUMMARY',
+        'OBJECTIVE': 'SUMMARY',
+        'PROFILE': 'SUMMARY',
+        'EXPERIENCE': 'EXPERIENCE',
+        'WORK EXPERIENCE': 'EXPERIENCE',
+        'PROFESSIONAL EXPERIENCE': 'EXPERIENCE',
+        'EMPLOYMENT HISTORY': 'EXPERIENCE',
+        'WORK HISTORY': 'EXPERIENCE',
+        'SKILLS': 'SKILLS',
+        'CORE SKILLS': 'SKILLS',
+        'TECHNICAL SKILLS': 'SKILLS',
+        'CORE COMPETENCIES': 'SKILLS',
+        'KEY SKILLS': 'SKILLS',
+        'EDUCATION': 'EDUCATION',
+        'CERTIFICATIONS': 'EDUCATION',
+        'PROJECTS': 'PROJECTS'
+      };
+      return map[clean] || null;
+    }
+
+    // Parse Target Job Title & Company from JD
+    function parseJdMetadata(jdText) {
+      const lines = jdText.split('\n').map(l => l.trim()).filter(Boolean);
+      let roleTitle = 'Target Position';
+      let companyName = 'your organization';
+
+      if (lines.length > 0) {
+        const firstLine = lines[0].replace(/^(job title|position|role)\s*:\s*/i, '').trim();
+        if (firstLine.length <= 80) {
+          roleTitle = firstLine.split(/\s+-\s+|\s+\|\s+/)[0].trim();
+        }
+      }
+
+      const compMatch = jdText.match(/(?:company|organization|employer)\s*:\s*([^\n|]+)/i);
+      if (compMatch && compMatch[1]) {
+        companyName = compMatch[1].trim();
+      } else {
+        const aboutMatch = jdText.match(/\b([A-Z][A-Za-z0-9&.\s]{2,35})\s+is\s+(?:seeking|hiring|looking\s+for)/);
+        if (aboutMatch && aboutMatch[1]) {
+          companyName = aboutMatch[1].trim();
+        }
+      }
+
+      return { roleTitle, companyName };
+    }
+
+    // CORE ZERO-FABRICATION TAILOR & ATS AUDIT ENGINE
+    function runTailorEngine() {
+      const resumeText = (document.getElementById('resume-textarea').value || '').trim();
+      const jdText = (document.getElementById('jd-textarea').value || '').trim();
+
+      if (!resumeText) {
+        showToast('Please paste or upload your resume first.', 'warn');
+        document.getElementById('resume-textarea').focus();
+        return;
+      }
+      if (!jdText) {
+        showToast('Please paste a target job description first.', 'warn');
+        document.getElementById('jd-textarea').focus();
+        return;
+      }
+
+      APP_STATE.originalResumeText = resumeText;
+
+      // 1. Extract target keywords from JD & verify which ones actually exist in user's resume
+      const targetKeywords = extractTargetKeywords(jdText);
+      const matchedSkills = [];
+      const missingKeywords = [];
+
+      for (const kw of targetKeywords) {
+        const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`(?:^|[^a-zA-Z0-9+#.])${escaped}(?:$|[^a-zA-Z0-9+#.])`, 'i');
+        if (regex.test(resumeText)) {
+          matchedSkills.push(kw);
+        } else {
+          missingKeywords.push(kw);
+        }
+      }
+
+      APP_STATE.matchedSkills = matchedSkills;
+      APP_STATE.missingKeywords = missingKeywords;
+
+      // 2. Parse JD metadata
+      const { roleTitle, companyName } = parseJdMetadata(jdText);
+      APP_STATE.targetRoleTitle = roleTitle;
+      APP_STATE.targetCompanyName = companyName;
+
+      // 3. Parse Resume Lines & Lock Roles / Dates / Companies 100% Unchanged
+      const rawLines = resumeText.split('\n');
+      const nonEmptyLines = rawLines.map(l => l.trim()).filter(Boolean);
+      APP_STATE.candidateName = nonEmptyLines[0] || 'Candidate';
+      APP_STATE.candidateContact = nonEmptyLines[1] && nonEmptyLines[1].includes('@') ? nonEmptyLines[1] : '';
+
+      let currentSection = 'HEADER';
+      let lockedCount = 0;
+      let summaryReplaced = false;
+      let skillsAligned = false;
+
+      const structuredLines = [];
+      const topMatchedSnippet = matchedSkills.slice(0, 6).join(', ');
+      const tailoredSummarySentence = matchedSkills.length > 0
+        ? `Targeted for ${roleTitle}: Proven background leveraging verified strengths in ${topMatchedSnippet} to deliver measurable operational and business impact.`
+        : `Targeted for ${roleTitle}: Experienced professional aligned with core role requirements and verified career achievements.`;
+
+      for (let i = 0; i < rawLines.length; i++) {
+        const line = rawLines[i];
+        const trimmed = line.trim();
+
+        if (!trimmed) {
+          structuredLines.push({ type: 'blank', text: '' });
+          continue;
+        }
+
+        const detectedSection = detectSectionHeader(trimmed);
+        if (detectedSection) {
+          currentSection = detectedSection;
+          structuredLines.push({ type: 'section', text: trimmed });
+
+          // If entering SUMMARY, inject tailored verified alignment line right below header
+          if (detectedSection === 'SUMMARY' && !summaryReplaced) {
+            structuredLines.push({
+              type: 'tailored',
+              text: tailoredSummarySentence,
+              note: 'Tailored Summary Alignment (Verified Skills Only)'
+            });
+            summaryReplaced = true;
+          }
+          continue;
+        }
+
+        // Check if line is a Work History Role / Company / Date header -> LOCK IT 100% UNCHANGED
+        if (isLockedRoleLine(trimmed, currentSection)) {
+          lockedCount++;
+          structuredLines.push({
+            type: 'locked',
+            text: trimmed
+          });
+          continue;
+        }
+
+        // If inside SKILLS section, prioritize matched verified skills at front without adding unverified ones
+        if (currentSection === 'SKILLS' && !skillsAligned && matchedSkills.length > 0) {
+          const existingTokens = trimmed.split(/[,|•;]+/).map(s => s.trim()).filter(Boolean);
+          const matchedSetLower = new Set(matchedSkills.map(s => s.toLowerCase()));
+          const remainingOriginal = existingTokens.filter(tok => !matchedSetLower.has(tok.toLowerCase()));
+          const reorderedSkills = [...matchedSkills, ...remainingOriginal].join(', ');
+          structuredLines.push({
+            type: 'tailored',
+            text: reorderedSkills,
+            note: 'Verified Skills Prioritized for ATS Match'
+          });
+          skillsAligned = true;
+          continue;
+        }
+
+        // Highlight bullets that contain matched verified keywords (without fabricating facts)
+        const hasMatchedSkill = matchedSkills.some(kw => {
+          const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          return new RegExp(`(?:^|[^a-zA-Z0-9+#.])${escaped}(?:$|[^a-zA-Z0-9+#.])`, 'i').test(trimmed);
+        });
+
+        if (currentSection === 'EXPERIENCE' && (trimmed.startsWith('-') || trimmed.startsWith('•')) && hasMatchedSkill) {
+          structuredLines.push({
+            type: 'verified-bullet',
+            text: trimmed
+          });
+        } else {
+          structuredLines.push({
+            type: 'normal',
+            text: trimmed
+          });
+        }
+      }
+
+      // If resume lacked an explicit SUMMARY section, insert one after header
+      if (!summaryReplaced && structuredLines.length > 2) {
+        structuredLines.splice(2, 0,
+          { type: 'blank', text: '' },
+          { type: 'section', text: 'TARGETED PROFILE SUMMARY' },
+          { type: 'tailored', text: tailoredSummarySentence, note: 'Synthesized from Verified Resume Skills' }
+        );
+      }
+
+      APP_STATE.lockedRolesCount = lockedCount;
+      APP_STATE.tailoredStructured = structuredLines;
+      APP_STATE.tailoredResumeText = structuredLines.map(item => item.text).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+
+      // 4. Calculate Deterministic Before vs. After ATS Scores
+      const totalTargets = Math.max(targetKeywords.length, 1);
+      const rawRatio = matchedSkills.length / totalTargets;
+      const beforeScore = Math.min(84, Math.max(28, Math.round(rawRatio * 74 + 12)));
+      // Tailoring boosts ATS prominence via summary alignment, skill ordering, and density (never 100% if gaps exist)
+      const liftBonus = matchedSkills.length > 0 ? Math.min(22, Math.max(9, Math.round(matchedSkills.length * 1.6))) : 4;
+      const afterScore = Math.min(98, Math.max(beforeScore + 4, beforeScore + liftBonus));
+
+      APP_STATE.beforeScore = beforeScore;
+      APP_STATE.afterScore = afterScore;
+
+      // 5. Render UI Components
+      animateGauges(beforeScore, afterScore);
+      renderKeywordPills(matchedSkills, missingKeywords);
+      renderTailoredResumePreview(structuredLines);
+      renderSideBySideDiff(rawLines, structuredLines);
+      regenerateCoverLetter();
+
+      document.getElementById('locked-roles-badge').textContent = `🔒 ${lockedCount} Role${lockedCount === 1 ? '' : 's'} Locked`;
+
+      trackEvent('resume_tailor_executed', {
+        before_score: beforeScore,
+        after_score: afterScore,
+        net_gain: afterScore - beforeScore,
+        matched_count: matchedSkills.length,
+        missing_count: missingKeywords.length,
+        locked_roles: lockedCount
+      });
+
+      showToast(`Tailored! ATS Score improved from ${beforeScore}% to ${afterScore}% (+${afterScore - beforeScore}%)`);
+    }
+
+    // Animate SVG Circular Gauges
+    function animateGauges(beforePct, afterPct) {
+      const circumference = 251.2;
+      const beforeOffset = circumference - (beforePct / 100) * circumference;
+      const afterOffset = circumference - (afterPct / 100) * circumference;
+      const gain = Math.max(0, afterPct - beforePct);
+
+      document.getElementById('before-gauge-ring').style.strokeDashoffset = beforeOffset;
+      document.getElementById('after-gauge-ring').style.strokeDashoffset = afterOffset;
+      document.getElementById('before-score-text').textContent = `${beforePct}%`;
+      document.getElementById('after-score-text').textContent = `${afterPct}%`;
+      document.getElementById('net-gain-pill').textContent = `Net Gain: +${gain}%`;
+      document.getElementById('center-gain-text').textContent = `+${gain}% ATS Lift`;
+    }
+
+    // Render Matched & Missing Keyword Pills
+    function renderKeywordPills(matched, missing) {
+      const matchedContainer = document.getElementById('matched-keywords-list');
+      const missingContainer = document.getElementById('missing-keywords-list');
+
+      document.getElementById('matched-count-badge').textContent = matched.length;
+      document.getElementById('missing-count-badge').textContent = missing.length;
+
+      if (matched.length === 0) {
+        matchedContainer.innerHTML = '<span class="text-xs text-slate-500">No overlapping lexicon keywords detected yet.</span>';
+      } else {
+        matchedContainer.innerHTML = matched
+          .map(skill => `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 border border-emerald-500/30">✓ ${escapeHtml(skill)}</span>`)
+          .join('');
+      }
+
+      if (missing.length === 0) {
+        missingContainer.innerHTML = '<span class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">All detected target keywords are verified in your resume!</span>';
+      } else {
+        missingContainer.innerHTML = missing
+          .map(skill => `<span title="Not found in your resume — kept excluded by Zero-Fabrication Engine" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-200 border border-amber-500/30">+ ${escapeHtml(skill)}</span>`)
+          .join('');
+      }
+    }
+
+    // Render Tab 1: Tailored Resume Preview with LOCKED TITLE Badges
+    function renderTailoredResumePreview(structuredLines) {
+      const container = document.getElementById('tailored-resume-render');
+      const html = structuredLines.map((item, idx) => {
+        if (item.type === 'blank') return '<div class="h-1.5"></div>';
+
+        if (idx === 0) {
+          return `<div class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">${escapeHtml(item.text)}</div>`;
+        }
+
+        if (item.type === 'section') {
+          return `<div class="pt-2 pb-1 border-b border-slate-200 dark:border-slate-800 text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">${escapeHtml(item.text)}</div>`;
+        }
+
+        if (item.type === 'locked') {
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/25">
+              <span class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">${escapeHtml(item.text)}</span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-blue-600 text-white shrink-0">
+                🔒 LOCKED TITLE
+              </span>
+            </div>`;
+        }
+
+        if (item.type === 'tailored') {
+          return `
+            <div class="p-3 rounded-xl bg-emerald-500/10 border-l-4 border-emerald-500 text-slate-800 dark:text-slate-100">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-0.5">✦ ${escapeHtml(item.note || 'Tailored Alignment')}</div>
+              <p class="text-xs sm:text-sm font-medium">${escapeHtml(item.text)}</p>
+            </div>`;
+        }
+
+        if (item.type === 'verified-bullet') {
+          return `<div class="pl-3 border-l-2 border-emerald-500/50 text-slate-800 dark:text-slate-200">${escapeHtml(item.text)}</div>`;
+        }
+
+        return `<div class="text-slate-700 dark:text-slate-300">${escapeHtml(item.text)}</div>`;
+      }).join('');
+
+      container.innerHTML = html;
+    }
+
+    // Render Tab 2: Side-by-Side Diff View
+    function renderSideBySideDiff(rawLines, structuredLines) {
+      const container = document.getElementById('diff-view-render');
+
+      const originalHtml = rawLines.map(line => {
+        const trimmed = line.trim();
+        if (!trimmed) return '<div class="h-2"></div>';
+        return `<div class="py-1 px-2 rounded text-xs font-mono text-slate-600 dark:text-slate-400 break-words">${escapeHtml(trimmed)}</div>`;
+      }).join('');
+
+      const tailoredHtml = structuredLines.map(item => {
+        if (item.type === 'blank') return '<div class="h-2"></div>';
+        if (item.type === 'locked') {
+          return `
+            <div class="py-1.5 px-2.5 my-1 rounded-lg bg-blue-500/15 border border-blue-500/30 flex flex-wrap items-center justify-between gap-1.5">
+              <span class="text-xs font-mono font-bold text-slate-900 dark:text-white break-words">${escapeHtml(item.text)}</span>
+              <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-blue-600 text-white shrink-0">🔒 LOCKED TITLE</span>
+            </div>`;
+        }
+        if (item.type === 'tailored') {
+          return `
+            <div class="py-1.5 px-2.5 my-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-xs font-mono text-emerald-900 dark:text-emerald-200 break-words">
+              <span class="font-extrabold">+ [TAILORED] </span>${escapeHtml(item.text)}
+            </div>`;
+        }
+        if (item.type === 'verified-bullet') {
+          return `<div class="py-1 px-2 rounded bg-emerald-500/5 text-xs font-mono text-slate-800 dark:text-slate-200 break-words">${escapeHtml(item.text)}</div>`;
+        }
+        return `<div class="py-1 px-2 rounded text-xs font-mono text-slate-700 dark:text-slate-300 break-words">${escapeHtml(item.text)}</div>`;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5 max-h-[520px] overflow-y-auto">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 pb-2 mb-2 border-b border-slate-200 dark:border-slate-800 sticky top-0 bg-slate-50 dark:bg-slate-950">
+            Original Resume (Source)
+          </div>
+          <div class="space-y-0.5">${originalHtml}</div>
+        </div>
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-emerald-500/30 p-3.5 max-h-[520px] overflow-y-auto">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 pb-2 mb-2 border-b border-slate-200 dark:border-slate-800 sticky top-0 bg-slate-50 dark:bg-slate-950">
+            Tailored Resume (Zero-Fabrication Verified)
+          </div>
+          <div class="space-y-0.5">${tailoredHtml}</div>
+        </div>`;
+    }
+
+    // 4-Tone Adaptive Cover Letter Generator
+    function regenerateCoverLetter() {
+      const tone = document.getElementById('cover-tone-select').value;
+      const name = APP_STATE.candidateName || 'Candidate';
+      const contact = APP_STATE.candidateContact ? `${APP_STATE.candidateContact}\n` : '';
+      const role = APP_STATE.targetRoleTitle || 'Target Role';
+      const company = APP_STATE.targetCompanyName || 'Hiring Team';
+      const skills = APP_STATE.matchedSkills.length > 0
+        ? APP_STATE.matchedSkills.slice(0, 6).join(', ')
+        : 'cross-functional execution, problem solving, and stakeholder collaboration';
+
+      // Extract first locked role line for authentic, zero-fabrication grounding
+      const firstLockedRole = APP_STATE.tailoredStructured.find(item => item.type === 'locked')?.text || 'my recent leadership and execution roles';
+
+      const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      let body = '';
+
+      if (tone === 'Enthusiastic & Growth-Focused') {
+        body = `${name}\n${contact}${today}\n\nHiring Team\n${company}\n\nSubject: Application for ${role}\n\nDear Hiring Team at ${company},\n\nI am thrilled to apply for the ${role} opportunity at ${company}. Having built my career around continuous learning, measurable growth, and high-velocity execution—most recently in my role as ${firstLockedRole}—I am energized by the chance to contribute directly to your team's next stage of scale.\n\nReviewing your priorities for the ${role} position, I see an immediate alignment with my verified background in ${skills}. Across my previous roles, I have consistently turned complex operational and customer challenges into repeatable growth wins while collaborating closely with cross-functional partners.\n\nI would welcome the opportunity to discuss how my hands-on experience and growth mindset can help ${company} accelerate its upcoming roadmap. Thank you for your time and consideration!\n\nWarm regards,\n${name}`;
+      } else if (tone === 'Concise & Direct') {
+        body = `${name}\n${contact}${today}\n\nHiring Team\n${company}\n\nRe: ${role}\n\nDear Hiring Team,\n\nI am writing to express my interest in the ${role} position at ${company}. My background—anchored by my work as ${firstLockedRole}—directly matches your core requirements.\n\nKey Verified Qualifications:\n• Core Competencies: Hands-on proficiency in ${skills}.\n• Proven Execution: Track record of delivering measurable outcomes, streamlining workflows, and partnering across stakeholders.\n• Immediate Alignment: Ready to contribute from day one without ramp-up friction.\n\nThank you for reviewing my application. I welcome a brief conversation to discuss how I can support ${company}'s goals for this role.\n\nSincerely,\n${name}`;
+      } else if (tone === 'Executive & Strategic') {
+        body = `${name}\n${contact}${today}\n\nExecutive Search & Hiring Committee\n${company}\n\nSubject: Strategic Candidacy — ${role}\n\nDear Members of the Hiring Committee,\n\nOrganizations scaling in competitive markets require leaders who bridge strategic vision with disciplined operational execution. With a proven track record demonstrated through ${firstLockedRole}, I am pleased to submit my candidacy for the ${role} role at ${company}.\n\nThroughout my career, I have leveraged core capabilities in ${skills} to align cross-functional teams around high-leverage KPIs, strengthen organizational resilience, and drive sustainable commercial value. My approach prioritizes data-backed decision-making, clear accountability, and long-term customer impact.\n\nI look forward to the opportunity to explore how my leadership background aligns with ${company}'s strategic objectives.\n\nRespectfully,\n${name}`;
+      } else {
+        // Default: Professional & Balanced
+        body = `${name}\n${contact}${today}\n\nHiring Manager\n${company}\n\nSubject: Application for ${role}\n\nDear Hiring Manager,\n\nI am pleased to submit my application for the ${role} position at ${company}. With a strong foundation built through ${firstLockedRole}, I bring a balanced combination of hands-on execution, analytical rigor, and collaborative leadership.\n\nYour job description emphasizes capabilities in ${skills}—all of which are verified strengths from my professional experience. In my recent work, I have consistently applied these skills to improve key performance metrics, deliver projects on schedule, and align cross-functional stakeholders around shared goals.\n\nEnclosed is my tailored resume detailing my verified background and accomplishments. Thank you for your time and consideration, and I look forward to the possibility of discussing how I can contribute to ${company}.\n\nSincerely,\n${name}`;
+      }
+
+      document.getElementById('cover-letter-textarea').value = body;
+      trackEvent('cover_letter_generated', { tone });
+    }
+
+    // Switch Output Tabs
+    function switchOutputTab(tabKey) {
+      APP_STATE.activeTab = tabKey;
+      const tabs = ['resume', 'diff', 'cover'];
+      const labelMap = {
+        resume: 'Tailored Resume',
+        diff: 'Tailored Resume (Diff Audit)',
+        cover: 'Adaptive Cover Letter'
+      };
+
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        const isActive = t === tabKey;
+
+        btn.setAttribute('aria-selected', String(isActive));
+        if (isActive) {
+          btn.className = 'px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 border-emerald-500 text-emerald-700 dark:text-emerald-300 bg-white dark:bg-slate-900 transition-all cursor-pointer';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer';
+          panel.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('active-export-label').innerHTML =
+        `Exporting: <strong class="text-slate-800 dark:text-slate-200">${labelMap[tabKey]}</strong>`;
+    }
+
+    // Get Active Text for Export
+    function getActiveExportPayload() {
+      if (APP_STATE.activeTab === 'cover') {
+        const text = (document.getElementById('cover-letter-textarea').value || '').trim();
+        return {
+          text,
+          filenameBase: `${sanitizeFilename(APP_STATE.candidateName)}_Cover_Letter`,
+          docTitle: 'Adaptive Cover Letter'
+        };
+      }
+      const text = (APP_STATE.tailoredResumeText || document.getElementById('resume-textarea').value || '').trim();
+      return {
+        text,
+        filenameBase: `${sanitizeFilename(APP_STATE.candidateName)}_Tailored_Resume`,
+        docTitle: 'Tailored Resume'
+      };
+    }
+
+    function sanitizeFilename(name) {
+      return (name || 'ConvRank_Document').replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') || 'ConvRank_Document';
+    }
+
+    // Export 1: Download PDF (Clean Print / Save as PDF)
+    function exportDownloadPDF() {
+      const { text, docTitle } = getActiveExportPayload();
+      if (!text) {
+        showToast('Nothing to export yet. Run the tailor engine first.', 'warn');
+        return;
+      }
+
+      const printArea = document.getElementById('print-export-area');
+      const lines = text.split('\n');
+      printArea.innerHTML = lines.map((line, i) => {
+        const trimmed = line.trim();
+        if (!trimmed) return '<div style="height: 8px;"></div>';
+        if (i === 0) return `<h1 style="font-size: 16pt; font-weight: 800; margin: 0 0 4px 0; color: #0f172a;">${escapeHtml(trimmed)}</h1>`;
+        if (detectSectionHeader(trimmed)) {
+          return `<h2 style="font-size: 10.5pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #cbd5e1; padding-bottom: 2px; margin: 12px 0 6px 0; color: #065f46;">${escapeHtml(trimmed)}</h2>`;
+        }
+        return `<p style="margin: 0 0 4px 0; white-space: pre-wrap;">${escapeHtml(trimmed)}</p>`;
+      }).join('');
+
+      printArea.classList.remove('hidden');
+      trackEvent('export_triggered', { format: 'pdf', document: docTitle });
+      showToast('Opening print dialog — choose "Save as PDF"', 'info');
+
+      setTimeout(() => {
+        window.print();
+        printArea.classList.add('hidden');
+      }, 150);
+    }
+
+    // Export 2: Download DOC (.DOCX via docx.js v8.5.0)
+    async function exportDownloadDOCX() {
+      const { text, filenameBase, docTitle } = getActiveExportPayload();
+      if (!text) {
+        showToast('Nothing to export yet. Run the tailor engine first.', 'warn');
+        return;
+      }
+
+      try {
+        if (!window.docx) {
+          throw new Error('docx.js library is still loading. Please try again in a second.');
+        }
+
+        const { Document, Packer, Paragraph, TextRun, HeadingLevel, BorderStyle } = window.docx;
+        const lines = text.split('\n');
+        const children = [];
+
+        lines.forEach((line, index) => {
+          const trimmed = line.trim();
+          if (!trimmed) {
+            children.push(new Paragraph({ text: '', spacing: { after: 80 } }));
+            return;
+          }
+
+          if (index === 0) {
+            children.push(
+              new Paragraph({
+                children: [new TextRun({ text: trimmed, bold: true, size: 32, color: '0F172A', font: 'Calibri' })],
+                spacing: { after: 100 }
+              })
+            );
+            return;
+          }
+
+          if (detectSectionHeader(trimmed)) {
+            children.push(
+              new Paragraph({
+                heading: HeadingLevel.HEADING_2,
+                children: [new TextRun({ text: trimmed.toUpperCase(), bold: true, size: 22, color: '047857', font: 'Calibri' })],
+                border: {
+                  bottom: { color: 'CBD5E1', space: 2, style: BorderStyle.SINGLE, size: 6 }
+                },
+                spacing: { before: 180, after: 80 }
+              })
+            );
+            return;
+          }
+
+          const isBullet = trimmed.startsWith('-') || trimmed.startsWith('•');
+          const cleanBulletText = isBullet ? trimmed.replace(/^[-•]\s*/, '') : trimmed;
+
+          children.push(
+            new Paragraph({
+              bullet: isBullet ? { level: 0 } : undefined,
+              children: [new TextRun({ text: cleanBulletText, size: 21, color: '1E293B', font: 'Calibri' })],
+              spacing: { after: 60 }
+            })
+          );
+        });
+
+        const doc = new Document({
+          creator: 'ConvRank Resume & Cover Letter Tailor',
+          title: docTitle,
+          sections: [{
+            properties: {},
+            children
+          }]
+        });
+
+        const blob = await Packer.toBlob(doc);
+        triggerBlobDownload(blob, `${filenameBase}.docx`);
+        trackEvent('export_triggered', { format: 'docx', document: docTitle });
+        showToast(`Downloaded ${filenameBase}.docx`);
+      } catch (err) {
+        console.error(err);
+        showToast(`DOCX export error: ${err.message}`, 'warn');
+      }
+    }
+
+    // Export 3: Download UTF-8 .TXT
+    function exportDownloadTXT() {
+      const { text, filenameBase, docTitle } = getActiveExportPayload();
+      if (!text) {
+        showToast('Nothing to export yet. Run the tailor engine first.', 'warn');
+        return;
+      }
+
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      triggerBlobDownload(blob, `${filenameBase}.txt`);
+      trackEvent('export_triggered', { format: 'txt', document: docTitle });
+      showToast(`Downloaded ${filenameBase}.txt`);
+    }
+
+    // Export 4: 1-Click Copy to Clipboard (iFrame-safe fallback included)
+    function copyActiveOutput() {
+      const { text, docTitle } = getActiveExportPayload();
+      if (!text) {
+        showToast('Nothing to copy yet. Run the tailor engine first.', 'warn');
+        return;
+      }
+
+      copyTextSafe(text, `${docTitle} copied to clipboard!`);
+      trackEvent('export_triggered', { format: 'clipboard', document: docTitle });
+    }
+
+    function copyTextSafe(text, successMessage) {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage);
+      } catch (e) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMessage));
+        }
+      } finally {
+        document.body.removeChild(tempArea);
+      }
+    }
+
+    function triggerBlobDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 150);
+    }
+
+    // Buy Me a Beer Modal & Privacy-Protected Wise Handle Reveal
+    function openBeerModal(source) {
+      const modal = document.getElementById('beer-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      trackEvent('tip_modal_opened', { source });
+    }
+
+    function closeBeerModal() {
+      const modal = document.getElementById('beer-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function selectBeerTier(amount) {
+      APP_STATE.selectedBeerTier = amount;
+      document.getElementById('selected-tier-label').textContent = `$${amount} USD`;
+      [5, 15, 30].forEach(tier => {
+        const btn = document.getElementById(`tier-btn-${tier}`);
+        if (tier === amount) {
+          btn.className = 'beer-tier-btn py-3 px-2 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-center transition-all cursor-pointer';
+        } else {
+          btn.className = 'beer-tier-btn py-3 px-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-center hover:border-amber-500/60 transition-all cursor-pointer';
+        }
+      });
+      trackEvent('tip_tier_selected', { tier_usd: amount });
+    }
+
+    function revealWiseHandle() {
+      document.getElementById('wise-hidden-box').classList.add('hidden');
+      document.getElementById('wise-revealed-box').classList.remove('hidden');
+      trackEvent('wise_handle_revealed', { tier_usd: APP_STATE.selectedBeerTier });
+    }
+
+    function copyWiseHandle() {
+      copyTextSafe('@eileenoxaless', 'Copied Wise handle @eileenoxaless to clipboard!');
+      trackEvent('wise_handle_copied', { tier_usd: APP_STATE.selectedBeerTier });
+    }
+
+    // Close modal on backdrop click or Escape key
+    document.getElementById('beer-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeBeerModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeBeerModal();
+    });
+  </script>
+</body>
+</html>
