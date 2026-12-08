@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phonics &amp; Storybook Studio v2.2.0 | ConvRank</title>
+  <meta
+    name="description"
+    content="Phonics & Storybook Studio v2.2.0 by ConvRank. 100% free, offline-ready early reading studio with 8 phonics stages, EN and Taglish guidance, storybooks, mastery heatmap, and parental math gate."
+  />
+  <style>
+    :root {
+      --bg: #eff6ff;
+      --surface: #ffffff;
+      --surface-alt: #dbeafe;
+      --text: #1f2328;
+      --muted: #57606a;
+      --border: #bfdbfe;
+      --primary: #0969da;
+      --primary-dark: #0550ae;
+      --accent: #e0f2fe;
+      --accent-border: #7dd3fc;
+      --success: #1f883d;
+      --success-bg: #dafbe1;
+      --warn: #9a6700;
+      --warn-bg: #fff8c5;
+      --danger: #cf222e;
+      --danger-bg: #ffebe9;
+    }
+
+    body[data-kid-theme="girl"] {
+      --bg: #fdf2f8;
+      --surface-alt: #fce7f3;
+      --border: #fbcfe8;
+      --primary: #be185d;
+      --primary-dark: #9d174d;
+      --accent: #fce7f3;
+      --accent-border: #f9a8d4;
+    }
+
+    body[data-theme="dark"] {
+      --bg: #0b1324;
+      --surface: #131f38;
+      --surface-alt: #1d3258;
+      --text: #e6edf3;
+      --muted: #93a4bd;
+      --primary: #3b82f6;
+      --primary-dark: #93c5fd;
+      --border: #253d6b;
+      --accent: #172b4d;
+      --accent-border: #2b4c7e;
+      --success: #3fb950;
+      --success-bg: #12261e;
+      --warn: #d29922;
+      --warn-bg: #29210d;
+      --danger: #f85149;
+      --danger-bg: #331318;
+    }
+
+    body[data-theme="dark"][data-kid-theme="girl"] {
+      --bg: #1c0b18;
+      --surface: #2b1125;
+      --surface-alt: #3d1834;
+      --border: #5c244e;
+      --primary: #ec4899;
+      --primary-dark: #f9a8d4;
+      --accent: #3b1531;
+      --accent-border: #831843;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 14px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-block h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button,
+    select,
+    input {
+      font-family: inherit;
+      font-size: 14px;
+      min-height: 48px;
+      border-radius: 12px;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    button.active-pill {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    select,
+    input[type="text"],
+    input[type="number"] {
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .voice-status-badge.native {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .voice-status-badge.fallback {
+      background: var(--warn-bg);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+
+    .profile-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--accent);
+      border: 1.5px solid var(--accent-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+    }
+
+    .stage-btn {
+      width: 100%;
+      flex-direction: column;
+      padding: 8px;
+      gap: 2px;
+      font-size: 13px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tiles-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .sound-tile {
+      min-width: 74px;
+      min-height: 64px;
+      padding: 10px 16px;
+      font-size: 22px;
+      font-weight: 800;
+      background: var(--surface-alt);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .choice-btn {
+      min-height: 54px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1.5px solid var(--success);
+    }
+
+    .feedback-box.err {
+      display: block;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1.5px solid var(--danger);
+    }
+
+    .story-scene {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .hotspots-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .heat-cell {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      background: var(--surface-alt);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 19, 36, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: var(--primary-dark);
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 6px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+      .brand-block h1 {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+<body data-theme="light" data-kid-theme="boy">
+  <div class="app-shell">
+    <header class="card topbar">
+      <div class="brand-block">
+        <h1>Phonics &amp; Storybook Studio v2.2.0</h1>
+        <p class="brand-sub" id="app-subtitle">100% Free, Offline-First Early Reading Studio by ConvRank</p>
+      </div>
+      <div class="controls-row">
+        <button type="button" id="lang-toggle-btn" class="active-pill">EN / Taglish: EN</button>
+        <button type="button" id="kid-theme-btn">Theme: Boy</button>
+        <button type="button" id="color-mode-btn">Dark</button>
+        <span id="voice-badge" class="badge voice-status-badge fallback">Voice: Fallback</span>
+        <button type="button" id="parent-gate-btn" class="primary">Parent Settings</button>
+      </div>
+    </header>
+
+    <section class="card profile-banner" aria-label="Active Child Profile">
+      <div>
+        <strong id="profile-greeting">Reader: Leo &middot; Pet: Cookie (Dog)</strong>
+        <div class="brand-sub" id="profile-status-line">Offline-ready local storage active &middot; All 8 stages unlocked</div>
+      </div>
+      <div class="controls-row">
+        <select id="profile-select" aria-label="Select Child Profile"></select>
+        <button type="button" id="read-prompt-btn">Read Prompt</button>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Phonics Stages 1 to 8">
+      <div class="stage-grid" id="stage-grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="mode-tabs" style="margin-bottom: 12px;">
+        <button type="button" id="tab-drill-btn" class="active-pill">Phonics Drill</button>
+        <button type="button" id="tab-story-btn">Personalized Storybook</button>
+        <button type="button" id="tab-heatmap-btn">Mastery Heatmap</button>
+      </div>
+
+      <div id="panel-drill">
+        <h2 id="drill-heading" style="margin: 0 0 6px;">Stage 1: Tap &amp; Blend Sounds</h2>
+        <p id="drill-prompt" class="brand-sub" style="font-size: 14.5px; margin-bottom: 8px;">
+          Tap each sound tile to hear it, then pick the matching word.
+        </p>
+        <div class="tiles-row" id="sound-tiles-row"></div>
+        <div class="choices-grid" id="choices-grid"></div>
+        <div id="drill-feedback" class="feedback-box" role="status"></div>
+        <div style="margin-top: 12px;">
+          <button type="button" id="next-drill-btn">Next Word</button>
+        </div>
+      </div>
+
+      <div id="panel-story" style="display: none;">
+        <h2 id="story-title" style="margin: 0 0 6px;">Storybook</h2>
+        <p id="story-body" style="margin: 0;"></p>
+        <div class="story-scene">
+          <strong id="story-scene-label">Scene Hotspots (Tap to Explore &amp; Listen)</strong>
+          <div class="hotspots-row" id="story-hotspots"></div>
+          <div style="margin-top: 10px;">
+            <button type="button" id="read-story-btn" class="primary">Read Story Aloud</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-heatmap" style="display: none;">
+        <h2 style="margin: 0 0 6px;">Stage Mastery Heatmap (Stages 1 to 8)</h2>
+        <p class="brand-sub" style="margin-bottom: 8px;">
+          Tracked locally per child profile with zero external data upload.
+        </p>
+        <div class="heatmap-grid" id="heatmap-grid"></div>
+      </div>
+    </section>
+
+    <footer class="card footer-card">
+      <div>
+        <strong>ConvRank</strong> by Carlo G. Sebugero &middot; 100% Free &middot; Local-Only Storage
+      </div>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy (EN)</a>
+        <a href="./privacy-tl.html">Patakaran sa Privacy (TL)</a>
+        <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.facebook.com/convrank" target="_blank" rel="noopener">Facebook</a>
+        <button type="button" id="share-app-btn">Share App</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Parental Math Gate & Settings Modal -->
+  <div id="parent-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="parent-modal-title">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 id="parent-modal-title" style="margin:0;">Parental Math Gate</h2>
+        <button type="button" id="close-parent-modal-btn">Close</button>
+      </div>
+
+      <div id="math-gate-step">
+        <p id="math-question-text" style="font-weight:700;"></p>
+        <div class="field-group">
+          <label for="math-answer-input">Enter Answer</label>
+          <input type="number" id="math-answer-input" placeholder="Answer" />
+        </div>
+        <div id="math-gate-error" class="feedback-box err" style="margin-top:6px;"></div>
+        <div style="margin-top:10px;">
+          <button type="button" id="verify-math-btn" class="primary">Unlock Parent Settings</button>
+        </div>
+      </div>
+
+      <div id="parent-settings-step" style="display:none;">
+        <div class="field-group">
+          <label for="child-name-input">Child Name</label>
+          <input type="text" id="child-name-input" maxlength="24" />
+        </div>
+        <div class="field-group" style="margin-top:8px;">
+          <label for="child-pet-input">Favorite Pet</label>
+          <input type="text" id="child-pet-input" maxlength="24" />
+        </div>
+        <div class="controls-row" style="margin-top:12px;">
+          <button type="button" id="save-profile-btn" class="primary">Save Profile</button>
+          <button type="button" id="add-profile-btn">Add New Child</button>
+          <button type="button" id="reset-progress-btn">Reset Progress</button>
+        </div>
+        <div id="settings-saved-msg" class="feedback-box ok" style="margin-top:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'convrank_phonics_studio_v220';
+      const THEME_KEY = 'convrank_phonics_theme_v1';
+
+      const STAGES = [
+        {
+          stage: 1,
+          label: 'Stage 1',
+          topicEN: 'Short A & M/S/T',
+          topicTL: 'Maikling A at M/S/T',
+          tiles: ['m', 'a', 't'],
+          word: 'mat',
+          choices: ['mat', 'sat', 'map', 'tam'],
+          hintEN: 'Blend m - a - t together into mat.',
+          hintTL: 'Pagsamahin ang m - a - t para mabuo ang mat.',
+          storyTitleEN: 'Leo and Cookie on the Mat',
+          storyTitleTL: 'Si Leo at si Cookie sa Banig',
+          storyBodyEN: '{name} sits on a soft mat while {pet} wags a happy tail in the morning sun.',
+          storyBodyTL: 'Nakaupo si {name} sa malambot na banig habang kumakawag ang buntot ni {pet} sa umaga.',
+          hotspots: [
+            { label: 'Mat', speech: 'Mat! M - a - t, mat.' },
+            { label: 'Pet', speech: '{pet} is right beside {name}!' },
+            { label: 'Sun', speech: 'Warm morning sun helps us read.' }
+          ]
+        },
+        {
+          stage: 2,
+          label: 'Stage 2',
+          topicEN: 'Short E & P/N/D',
+          topicTL: 'Maikling E at P/N/D',
+          tiles: ['p', 'e', 'n'],
+          word: 'pen',
+          choices: ['pen', 'den', 'pet', 'net'],
+          hintEN: 'Tap p - e - n and blend to make pen.',
+          hintTL: 'I-tap ang p - e - n at pagdugtungin para sa pen.',
+          storyTitleEN: 'A Helpful Pen for Notes',
+          storyTitleTL: 'Panulat para sa Bagong Kwento',
+          storyBodyEN: '{name} picks up a blue pen to draw a picture for {pet}.',
+          storyBodyTL: 'Hinawakan ni {name} ang asul na pen upang iguhit ang paboritong laro ni {pet}.',
+          hotspots: [
+            { label: 'Pen', speech: 'Pen! P - e - n, pen.' },
+            { label: 'Drawing', speech: '{name} draws a happy star.' },
+            { label: 'Pet', speech: '{pet} watches quietly.' }
+          ]
+        },
+        {
+          stage: 3,
+          label: 'Stage 3',
+          topicEN: 'Short I & S/I/P',
+          topicTL: 'Maikling I at S/I/P',
+          tiles: ['s', 'i', 'p'],
+          word: 'sip',
+          choices: ['sip', 'tip', 'dip', 'lip'],
+          hintEN: 'Listen to s - i - p and tap sip.',
+          hintTL: 'Pakinggan ang s - i - p at piliin ang sip.',
+          storyTitleEN: 'Cool Water Sip',
+          storyTitleTL: 'Lagok ng Malamig na Tubig',
+          storyBodyEN: 'After playing outside, {name} takes a cool sip of water while {pet} rests.',
+          storyBodyTL: 'Pagkatapos maglaro sa labas, uminom ng konting sip ng tubig si {name} habang nagpapahinga si {pet}.',
+          hotspots: [
+            { label: 'Cup', speech: 'Sip! S - i - p, sip.' },
+            { label: 'Rest', speech: 'Take a calm breath and rest.' },
+            { label: 'Pet', speech: '{pet} is calm and cozy.' }
+          ]
+        },
+        {
+          stage: 4,
+          label: 'Stage 4',
+          topicEN: 'Short O & H/O/P',
+          topicTL: 'Maikling O at H/O/P',
+          tiles: ['h', 'o', 'p'],
+          word: 'hop',
+          choices: ['hop', 'mop', 'top', 'pop'],
+          hintEN: 'Blend h - o - p to read hop.',
+          hintTL: 'Pagsamahin ang h - o - p upang basahin ang hop.',
+          storyTitleEN: 'Hop Along the Path',
+          storyTitleTL: 'Lukso sa Daanan',
+          storyBodyEN: '{name} does a gentle hop and smiles as {pet} trots alongside.',
+          storyBodyTL: 'Nag-hop nang marahan si {name} habang sumasabay si {pet}.',
+          hotspots: [
+            { label: 'Hop', speech: 'Hop! H - o - p, hop.' },
+            { label: 'Path', speech: 'Follow the clear path step by step.' },
+            { label: 'Pet', speech: '{pet} loves spending time with {name}.' }
+          ]
+        },
+        {
+          stage: 5,
+          label: 'Stage 5',
+          topicEN: 'Short U & S/U/N',
+          topicTL: 'Maikling U at S/U/N',
+          tiles: ['s', 'u', 'n'],
+          word: 'sun',
+          choices: ['sun', 'run', 'fun', 'bun'],
+          hintEN: 'Tap s - u - n and find the word sun.',
+          hintTL: 'I-tap ang s - u - n at hanapin ang salitang sun.',
+          storyTitleEN: 'Bright Sun Above',
+          storyTitleTL: 'Maliwanag na Araw',
+          storyBodyEN: 'Bright yellow sun shines over the yard where {name} and {pet} read together.',
+          storyBodyTL: 'Sumisikat ang araw sa bakuran kung saan nagbabasa nang magkasama sina {name} at {pet}.',
+          hotspots: [
+            { label: 'Sun', speech: 'Sun! S - u - n, sun.' },
+            { label: 'Yard', speech: 'A quiet corner is great for reading.' },
+            { label: 'Pet', speech: '{pet} listens closely.' }
+          ]
+        },
+        {
+          stage: 6,
+          label: 'Stage 6',
+          topicEN: 'Consonant Blends (FL / ST)',
+          topicTL: 'Blends (FL at ST)',
+          tiles: ['st', 'a', 'r'],
+          word: 'star',
+          choices: ['star', 'stop', 'flag', 'step'],
+          hintEN: 'Blend st - a - r into star.',
+          hintTL: 'Pagdugtungin ang st - a - r para sa star.',
+          storyTitleEN: 'Drawing a Shining Star',
+          storyTitleTL: 'Pagguhit ng Bituin',
+          storyBodyEN: '{name} traces a bright star and shares the story with {pet}.',
+          storyBodyTL: 'Iginuhit ni {name} ang makinang na star at ikinuwento kay {pet}.',
+          hotspots: [
+            { label: 'Star', speech: 'Star! St - a - r, star.' },
+            { label: 'Blend', speech: 'St is a two-letter blend.' },
+            { label: 'Pet', speech: '{pet} cheers for {name}.' }
+          ]
+        },
+        {
+          stage: 7,
+          label: 'Stage 7',
+          topicEN: 'Digraphs (SH / CH)',
+          topicTL: 'Digraphs (SH at CH)',
+          tiles: ['sh', 'i', 'p'],
+          word: 'ship',
+          choices: ['ship', 'chip', 'shop', 'shed'],
+          hintEN: 'Start with sh, add i - p to read ship.',
+          hintTL: 'Simulan sa sh, idagdag ang i - p upang mabasa ang ship.',
+          storyTitleEN: 'Paper Ship Sail',
+          storyTitleTL: 'Layag ng Bangkang Papel',
+          storyBodyEN: '{name} folds a little paper ship while {pet} watches near the table.',
+          storyBodyTL: 'Tiniklop ni {name} ang maliit na ship habang nagmamasid si {pet}.',
+          hotspots: [
+            { label: 'Ship', speech: 'Ship! Sh - i - p, ship.' },
+            { label: 'Sh Sound', speech: 'Sh makes a soft hush sound.' },
+            { label: 'Pet', speech: '{pet} stays right by {name}.' }
+          ]
+        },
+        {
+          stage: 8,
+          label: 'Stage 8',
+          topicEN: 'Long Vowels & Fluency',
+          topicTL: 'Mahabang Patinig at Pagbasa',
+          tiles: ['r', 'ea', 'd'],
+          word: 'read',
+          choices: ['read', 'seed', 'boat', 'rain'],
+          hintEN: 'Blend r - ea - d to form read.',
+          hintTL: 'Pagsamahin ang r - ea - d para mabuo ang read.',
+          storyTitleEN: 'Proud to Read Every Day',
+          storyBodyEN: 'Step by step, {name} can read new words with confidence alongside {pet}.',
+          storyBodyTL: 'Unti-unti, kaya nang magbasa nang may kumpiyansa si {name} kasama si {pet}.',
+          hotspots: [
+            { label: 'Read', speech: 'Read! R - ea - d, read.' },
+            { label: 'Progress', speech: 'Every practice session builds reading confidence.' },
+            { label: 'Pet', speech: '{pet} is proud of {name}!' }
+          ]
+        }
+      ];
+
+      function defaultState() {
+        return {
+          lang: 'EN',
+          kidTheme: 'boy',
+          activeStage: 1,
+          activeTab: 'drill',
+          activeProfileId: 'p1',
+          profiles: [
+            {
+              id: 'p1',
+              name: 'Leo',
+              pet: 'Cookie (Dog)',
+              stats: Object.fromEntries(
+                STAGES.map((s) => [s.stage, { attempts: 0, correct: 0 }])
+              )
+            }
+          ]
+        };
+      }
+
+      let state = defaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
+            state = Object.assign(defaultState(), parsed);
+          }
+        }
+      } catch (_) {}
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      function getCurrentProfile() {
+        return state.profiles.find((p) => p.id === state.activeProfileId) || state.profiles[0];
+      }
+
+      function formatPersonalText(text) {
+        const prof = getCurrentProfile();
+        return text.replace(/\{name\}/g, prof.name).replace(/\{pet\}/g, prof.pet);
+      }
+
+      function updateVoiceBadge() {
+        const badge = document.getElementById('voice-badge');
+        if (!('speechSynthesis' in window)) {
+          badge.textContent = 'Voice: Fallback';
+          badge.className = 'badge voice-status-badge fallback';
+          return;
+        }
+        const voices = window.speechSynthesis.getVoices() || [];
+        const hasFil = voices.some((v) => /fil|tl|ph/i.test(v.lang || ''));
+        if (hasFil) {
+          badge.textContent = 'Voice: fil-PH Native';
+          badge.className = 'badge voice-status-badge native';
+        } else {
+          badge.textContent = 'Voice: Fallback';
+          badge.className = 'badge voice-status-badge fallback';
+        }
+      }
+
+      function speakText(text) {
+        const clean = formatPersonalText(text);
+        if (!('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(clean);
+          const voices = window.speechSynthesis.getVoices() || [];
+          const filVoice = voices.find((v) => /fil|tl|ph/i.test(v.lang || ''));
+          if (state.lang === 'TL' && filVoice) {
+            utter.voice = filVoice;
+            utter.lang = filVoice.lang;
+          } else {
+            utter.lang = 'en-US';
+          }
+          utter.rate = 0.92;
+          window.speechSynthesis.speak(utter);
+        } catch (_) {}
+      }
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = updateVoiceBadge;
+      }
+
+      let mathAnswerExpected = 12;
+      function prepareMathGate() {
+        const a = Math.floor(Math.random() * 6) + 3;
+        const b = Math.floor(Math.random() * 5) + 2;
+        mathAnswerExpected = a + b;
+        document.getElementById('math-question-text').textContent =
+          `Parent Check: What is ${a} + ${b}?`;
+        document.getElementById('math-answer-input').value = '';
+        document.getElementById('math-gate-error').style.display = 'none';
+        document.getElementById('math-gate-step').style.display = 'block';
+        document.getElementById('parent-settings-step').style.display = 'none';
+      }
+
+      function renderAll() {
+        const isTL = state.lang === 'TL';
+        const prof = getCurrentProfile();
+        const stageObj = STAGES.find((s) => s.stage === state.activeStage) || STAGES[0];
+
+        document.body.setAttribute('data-kid-theme', state.kidTheme);
+
+        document.getElementById('lang-toggle-btn').textContent = `EN / Taglish: ${state.lang}`;
+        document.getElementById('kid-theme-btn').textContent =
+          `Theme: ${state.kidTheme === 'girl' ? 'Girl' : 'Boy'}`;
+
+        document.getElementById('profile-greeting').textContent =
+          `Reader: ${prof.name} · Pet: ${prof.pet}`;
+        document.getElementById('profile-status-line').textContent = isTL
+          ? '100% Libre · Naka-save lamang sa device · Bukas lahat ng 8 stages'
+          : '100% Free · Local-only device storage · All 8 stages unlocked';
+
+        const select = document.getElementById('profile-select');
+        select.innerHTML = '';
+        state.profiles.forEach((p) => {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = `${p.name} (${p.pet})`;
+          if (p.id === prof.id) opt.selected = true;
+          select.appendChild(opt);
+        });
+
+        const stageGrid = document.getElementById('stage-grid');
+        stageGrid.innerHTML = '';
+        STAGES.forEach((s) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'stage-btn' + (s.stage === state.activeStage ? ' active-pill' : '');
+          btn.innerHTML = `<span>${s.label}</span><small>${isTL ? s.topicTL : s.topicEN}</small>`;
+          btn.addEventListener('click', () => {
+            state.activeStage = s.stage;
+            document.getElementById('drill-feedback').className = 'feedback-box';
+            document.getElementById('drill-feedback').style.display = 'none';
+            saveState();
+            renderAll();
+          });
+          stageGrid.appendChild(btn);
+        });
+
+        document.getElementById('tab-drill-btn').className =
+          state.activeTab === 'drill' ? 'active-pill' : '';
+        document.getElementById('tab-story-btn').className =
+          state.activeTab === 'story' ? 'active-pill' : '';
+        document.getElementById('tab-heatmap-btn').className =
+          state.activeTab === 'heatmap' ? 'active-pill' : '';
+
+        document.getElementById('panel-drill').style.display =
+          state.activeTab === 'drill' ? 'block' : 'none';
+        document.getElementById('panel-story').style.display =
+          state.activeTab === 'story' ? 'block' : 'none';
+        document.getElementById('panel-heatmap').style.display =
+          state.activeTab === 'heatmap' ? 'block' : 'none';
+
+        document.getElementById('drill-heading').textContent = isTL
+          ? `${stageObj.label}: I-tap at Pagsamahin ang Tunog`
+          : `${stageObj.label}: Tap & Blend Sounds`;
+        document.getElementById('drill-prompt').textContent = isTL
+          ? stageObj.hintTL
+          : stageObj.hintEN;
+
+        const tilesRow = document.getElementById('sound-tiles-row');
+        tilesRow.innerHTML = '';
+        stageObj.tiles.forEach((tile) => {
+          const tBtn = document.createElement('button');
+          tBtn.type = 'button';
+          tBtn.className = 'sound-tile';
+          tBtn.textContent = tile;
+          tBtn.addEventListener('click', () => {
+            speakText(isTL ? `Tunog na ${tile}` : `Sound ${tile}`);
+          });
+          tilesRow.appendChild(tBtn);
+        });
+
+        const choicesGrid = document.getElementById('choices-grid');
+        choicesGrid.innerHTML = '';
+        const feedback = document.getElementById('drill-feedback');
+        stageObj.choices.forEach((choice) => {
+          const cBtn = document.createElement('button');
+          cBtn.type = 'button';
+          cBtn.className = 'choice-btn';
+          cBtn.textContent = choice;
+          cBtn.addEventListener('click', () => {
+            const st = prof.stats[stageObj.stage] || { attempts: 0, correct: 0 };
+            st.attempts += 1;
+            if (choice === stageObj.word) {
+              st.correct += 1;
+              feedback.className = 'feedback-box ok';
+              feedback.style.display = 'block';
+              feedback.textContent = isTL
+                ? `Mahusay, ${prof.name}! Tama ang "${choice}".`
+                : `Great job, ${prof.name}! "${choice}" matches the sounds.`;
+              speakText(choice);
+            } else {
+              feedback.className = 'feedback-box err';
+              feedback.style.display = 'block';
+              feedback.textContent = isTL
+                ? `Subukan muli ang "${choice}". Pakinggan ang bawat sound tile.`
+                : `Try again instead of "${choice}". Tap each sound tile to blend.`;
+            }
+            prof.stats[stageObj.stage] = st;
+            saveState();
+            renderHeatmap();
+          });
+          choicesGrid.appendChild(cBtn);
+        });
+
+        document.getElementById('story-title').textContent =
+          formatPersonalText(isTL ? stageObj.storyTitleTL : stageObj.storyTitleEN);
+        document.getElementById('story-body').textContent =
+          formatPersonalText(isTL ? stageObj.storyBodyTL : stageObj.storyBodyEN);
+
+        const hotspotsBox = document.getElementById('story-hotspots');
+        hotspotsBox.innerHTML = '';
+        stageObj.hotspots.forEach((hs) => {
+          const hBtn = document.createElement('button');
+          hBtn.type = 'button';
+          hBtn.textContent = hs.label;
+          hBtn.addEventListener('click', () => speakText(hs.speech));
+          hotspotsBox.appendChild(hBtn);
+        });
+
+        renderHeatmap();
+        updateVoiceBadge();
+      }
+
+      function renderHeatmap() {
+        const prof = getCurrentProfile();
+        const grid = document.getElementById('heatmap-grid');
+        grid.innerHTML = '';
+        STAGES.forEach((s) => {
+          const st = prof.stats[s.stage] || { attempts: 0, correct: 0 };
+          const pct = st.attempts > 0 ? Math.round((st.correct / st.attempts) * 100) : 0;
+          const cell = document.createElement('div');
+          cell.className = 'heat-cell';
+          cell.innerHTML = `<strong>${s.label}</strong><div>${pct}% mastery</div><small>${st.correct}/${st.attempts} tries</small>`;
+          grid.appendChild(cell);
+        });
+      }
+
+      document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+        state.lang = state.lang === 'EN' ? 'TL' : 'EN';
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('kid-theme-btn').addEventListener('click', () => {
+        state.kidTheme = state.kidTheme === 'boy' ? 'girl' : 'boy';
+        saveState();
+        renderAll();
+      });
+
+      const colorBtn = document.getElementById('color-mode-btn');
+      function applyColorMode(mode) {
+        const isDark = mode === 'dark';
+        document.body.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        colorBtn.textContent = isDark ? 'Light' : 'Dark';
+        try {
+          localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+        } catch (_) {}
+      }
+      try {
+        applyColorMode(localStorage.getItem(THEME_KEY) || 'light');
+      } catch (_) {
+        applyColorMode('light');
+      }
+      colorBtn.addEventListener('click', () => {
+        const curr = document.body.getAttribute('data-theme') || 'light';
+        applyColorMode(curr === 'dark' ? 'light' : 'dark');
+      });
+
+      document.getElementById('profile-select').addEventListener('change', (e) => {
+        state.activeProfileId = e.target.value;
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('read-prompt-btn').addEventListener('click', () => {
+        const s = STAGES.find((x) => x.stage === state.activeStage) || STAGES[0];
+        speakText(state.lang === 'TL' ? s.hintTL : s.hintEN);
+      });
+
+      document.getElementById('next-drill-btn').addEventListener('click', () => {
+        state.activeStage = state.activeStage < 8 ? state.activeStage + 1 : 1;
+        document.getElementById('drill-feedback').style.display = 'none';
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('read-story-btn').addEventListener('click', () => {
+        const s = STAGES.find((x) => x.stage === state.activeStage) || STAGES[0];
+        const body = state.lang === 'TL' ? s.storyBodyTL : s.storyBodyEN;
+        speakText(body);
+      });
+
+      document.getElementById('tab-drill-btn').addEventListener('click', () => {
+        state.activeTab = 'drill';
+        saveState();
+        renderAll();
+      });
+      document.getElementById('tab-story-btn').addEventListener('click', () => {
+        state.activeTab = 'story';
+        saveState();
+        renderAll();
+      });
+      document.getElementById('tab-heatmap-btn').addEventListener('click', () => {
+        state.activeTab = 'heatmap';
+        saveState();
+        renderAll();
+      });
+
+      const parentModal = document.getElementById('parent-modal');
+      document.getElementById('parent-gate-btn').addEventListener('click', () => {
+        prepareMathGate();
+        parentModal.classList.add('open');
+      });
+      document.getElementById('close-parent-modal-btn').addEventListener('click', () => {
+        parentModal.classList.remove('open');
+      });
+
+      document.getElementById('verify-math-btn').addEventListener('click', () => {
+        const val = parseInt(document.getElementById('math-answer-input').value, 10);
+        const errBox = document.getElementById('math-gate-error');
+        if (val === mathAnswerExpected) {
+          errBox.style.display = 'none';
+          document.getElementById('math-gate-step').style.display = 'none';
+          document.getElementById('parent-settings-step').style.display = 'block';
+          const prof = getCurrentProfile();
+          document.getElementById('child-name-input').value = prof.name;
+          document.getElementById('child-pet-input').value = prof.pet;
+          document.getElementById('settings-saved-msg').style.display = 'none';
+        } else {
+          errBox.style.display = 'block';
+          errBox.textContent = 'Incorrect math answer. Please try again.';
+        }
+      });
+
+      document.getElementById('save-profile-btn').addEventListener('click', () => {
+        const prof = getCurrentProfile();
+        const newName = document.getElementById('child-name-input').value.trim();
+        const newPet = document.getElementById('child-pet-input').value.trim();
+        if (newName) prof.name = newName;
+        if (newPet) prof.pet = newPet;
+        saveState();
+        renderAll();
+        const msg = document.getElementById('settings-saved-msg');
+        msg.style.display = 'block';
+        msg.textContent = 'Profile saved locally on this device.';
+      });
+
+      document.getElementById('add-profile-btn').addEventListener('click', () => {
+        const idx = state.profiles.length + 1;
+        const newId = 'p' + Date.now();
+        state.profiles.push({
+          id: newId,
+          name: `Reader ${idx}`,
+          pet: 'Puppy',
+          stats: Object.fromEntries(
+            STAGES.map((s) => [s.stage, { attempts: 0, correct: 0 }])
+          )
+        });
+        state.activeProfileId = newId;
+        saveState();
+        renderAll();
+        const prof = getCurrentProfile();
+        document.getElementById('child-name-input').value = prof.name;
+        document.getElementById('child-pet-input').value = prof.pet;
+      });
+
+      document.getElementById('reset-progress-btn').addEventListener('click', () => {
+        const prof = getCurrentProfile();
+        prof.stats = Object.fromEntries(
+          STAGES.map((s) => [s.stage, { attempts: 0, correct: 0 }])
+        );
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('share-app-btn').addEventListener('click', () => {
+        const shareUrl = 'https://convrank-site.pages.dev/phonics-studio/';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).catch(() => {});
+        }
+        alert('Phonics & Storybook Studio link copied: ' + shareUrl);
+      });
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
