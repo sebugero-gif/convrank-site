@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConvertRank Tools Hub | Free Browser-Only SEO &amp; AI Search (GEO) Utilities</title>
+  <meta name="description" content="Explore 100% free, browser-only Technical SEO, AI Search (GEO), Regex, Schema, and Backlink Gap diagnostic tools by ConvertRank. No login, no uploads, 1-click copy." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://convrank-site.pages.dev/" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="ConvertRank Tools Hub | Free SEO &amp; AI Search (GEO) Diagnostic Suite" />
+  <meta property="og:description" content="Browser-only tools for Screaming Frog/GA4/GSC Regex, iGaming Compliance, Local SEO Clusters, Internal Linking, and Backlink Gap Analysis." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://convrank-site.pages.dev/" />
+
+  <!-- Static @graph JSON-LD for Googlebot & AI Search Engines -->
+  <script id="convrank-schema" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://convrank.com/#organization",
+        "name": "ConvertRank",
+        "url": "https://convrank.com/",
+        "sameAs": [
+          "https://www.linkedin.com/company/convrank/",
+          "https://www.linkedin.com/in/sebugero/"
+        ],
+        "founder": {
+          "@type": "Person",
+          "name": "Carlo Garcia Sebugero",
+          "url": "https://www.linkedin.com/in/sebugero/"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://convrank-site.pages.dev/#website",
+        "url": "https://convrank-site.pages.dev/",
+        "name": "ConvertRank Diagnostic Tools Hub",
+        "publisher": { "@id": "https://convrank.com/#organization" }
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://convrank-site.pages.dev/#webpage",
+        "url": "https://convrank-site.pages.dev/",
+        "name": "ConvertRank Free SEO & AI Search (GEO) Tools Directory",
+        "description": "Curated suite of 100% browser-only diagnostic web applications for Technical SEO, AI Search visibility, Regex generation, iGaming compliance, Local SEO, and Backlink Gap auditing.",
+        "isPartOf": { "@id": "https://convrank-site.pages.dev/#website" },
+        "about": { "@id": "https://convrank.com/#organization" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://convrank-site.pages.dev/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "1. Are ConvertRank diagnostic tools completely free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every core diagnostic utility on the ConvertRank Tools Hub runs free in your web browser with no account signup, no credit card, and instant 1-click copy or CSV export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "2. Is my website URL or crawl data uploaded to a remote server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All regex validation, schema generation, internal link simulations, and gap matrices execute 100% locally inside your browser using client-side HTML5 and ES6 JavaScript."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "3. Which tools are included in the ConvertRank suite?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The suite covers Regex Studios for Screaming Frog, GA4, and Google Search Console, plus iGaming Regional Compliance, Local SEO 5-Blog Cluster generation, B2B Internal Linking rescue, AI Search readiness, and Backlink Gap analysis."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "4. How can I connect tool outputs to Google Sheets or Make.com?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the 1-click Copy or CSV Export buttons inside each tool to paste directly into Google Sheets, or configure your Make.com, n8n, or Google Apps Script webhook URL where supported."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #090D16;
+      --surface: #111827;
+      --surface-hover: #162033;
+      --border: #1E293B;
+      --border-bright: #334155;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --emerald: #10B981;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --cobalt: #3B82F6;
+      --cobalt-dim: rgba(59, 130, 246, 0.14);
+      --amber: #F59E0B;
+      --purple: #A855F7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      padding-bottom: 72px;
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(16, 185, 129, 0.08), transparent 42%),
+        radial-gradient(circle at 82% 8%, rgba(59, 130, 246, 0.08), transparent 42%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Top Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(9, 13, 22, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--emerald), var(--cobalt));
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      color: #041019;
+    }
+
+    .brand span.accent { color: var(--emerald); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6EE7B7;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--emerald);
+      color: #05130D;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 52px 0 36px;
+      text-align: center;
+    }
+
+    .pill-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-bright);
+      color: #A7F3D0;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .dot-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 860px;
+      margin: 0 auto 16px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #34D399, #60A5FA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-answer {
+      max-width: 740px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    /* Search & Category Filter Controls */
+    .filter-bar {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border-bright);
+      border-radius: 12px;
+      padding: 14px 18px 14px 44px;
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--emerald);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 16px;
+      pointer-events: none;
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cat-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--border-bright);
+      color: var(--text);
+    }
+
+    .cat-btn.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(59, 130, 246, 0.2));
+      border-color: var(--emerald);
+      color: #ECFDF5;
+    }
+
+    /* Quick Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 28px 0 36px;
+    }
+
+    .stat-box {
+      background: rgba(17, 24, 39, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    /* Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--emerald);
+      background: var(--surface-hover);
+    }
+
+    .tool-card.hidden { display: none; }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .tag-regex { background: rgba(59, 130, 246, 0.16); color: #93C5FD; }
+    .tag-igaming { background: rgba(168, 85, 247, 0.16); color: #D8B4FE; }
+    .tag-local { background: rgba(16, 185, 129, 0.16); color: #6EE7B7; }
+    .tag-b2b { background: rgba(245, 158, 11, 0.16); color: #FCD34D; }
+    .tag-geo { background: rgba(20, 184, 166, 0.16); color: #5EEAD4; }
+
+    .status-live {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #6EE7B7;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .status-hub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #93C5FD;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tool-card h3 {
+      font-size: 17.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .tool-card p {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .fpill {
+      font-size: 11.5px;
+      color: #CBD5E1;
+      background: rgba(9, 13, 22, 0.75);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .route-slug {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--emerald);
+      color: #04130C;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .launch-btn:hover { opacity: 0.9; }
+
+    /* Vertical Hubs Strip */
+    .hubs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .hub-card {
+      background: linear-gradient(180deg, #111827 0%, #0D1320 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .hub-card:hover { border-color: var(--cobalt); }
+
+    .hub-card h3 { font-size: 15.5px; font-weight: 700; }
+    .hub-card p { font-size: 13px; color: var(--text-muted); }
+
+    .hub-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: #60A5FA;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      margin-bottom: 44px;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+
+    summary {
+      font-weight: 600;
+      font-size: 14.5px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: '+';
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--emerald);
+      font-size: 18px;
+    }
+
+    details[open] summary::after { content: '−'; }
+
+    details p {
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 18px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-bright);
+      border-radius: 12px;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-badge">CR</span>
+        <span>Convert<span class="accent">Rank</span> <span style="font-weight:500;color:#94A3B8;font-size:13px;">// Tools</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Tool Categories">
+        <a href="#featured-tools">All Tools</a>
+        <a href="/tools/regex">Regex Suite</a>
+        <a href="/tools/igaming">iGaming</a>
+        <a href="/tools/local-seo">Local SEO</a>
+        <a href="/tools/b2b-seo">B2B &amp; Links</a>
+        <a href="/tools/general-seo">AI Search &amp; Schema</a>
+      </nav>
+
+      <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener" class="nav-cta">
+        ConvertRank HQ &nearr;
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Focused 100% on Tools -->
+    <section class="hero">
+      <div class="pill-eyebrow">
+        <span class="dot-pulse"></span>
+        <span>100% Browser-Only Technical SEO &amp; AI Search (GEO) Utilities</span>
+      </div>
+
+      <h1>Free <span class="gradient-text">SEO &amp; AI Search (GEO)</span> Diagnostic Tools</h1>
+
+      <p class="hero-answer">
+        Build and validate regex filters for Screaming Frog, GA4, and Google Search Console, audit regional iGaming compliance, generate local 5-blog clusters, and uncover backlink or orphan-page gaps—all locally in your browser with zero login and 1-click export.
+      </p>
+
+      <!-- Live Search & Category Filter -->
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <span class="search-icon">&#128269;</span>
+          <input
+            type="search"
+            id="toolSearch"
+            class="search-input"
+            placeholder="Search tools by task (e.g., Screaming Frog, GA4 regex, iGaming, backlinks, schema, local SEO)..."
+            aria-label="Search ConvertRank tools"
+          />
+        </div>
+
+        <div class="category-tabs" role="tablist" aria-label="Filter tools by category">
+          <button type="button" class="cat-btn active" data-filter="all">All Tools</button>
+          <button type="button" class="cat-btn" data-filter="regex">Regex Studios</button>
+          <button type="button" class="cat-btn" data-filter="igaming">iGaming &amp; Compliance</button>
+          <button type="button" class="cat-btn" data-filter="local">Local SEO</button>
+          <button type="button" class="cat-btn" data-filter="b2b">Links &amp; B2B Architecture</button>
+          <button type="button" class="cat-btn" data-filter="geo">AI Search &amp; Schema</button>
+        </div>
+      </div>
+
+      <!-- Quick Value Strip -->
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-num">100% Client-Side</div>
+          <div class="stat-label">Zero server uploads or data storage</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">No Login</div>
+          <div class="stat-label">Instant browser execution</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">1-Click Export</div>
+          <div class="stat-label">Copy rules, JSON-LD &amp; CSVs</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">GEO + SEO Ready</div>
+          <div class="stat-label">Built for Google &amp; AI citations</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Tools Directory -->
+    <section id="featured-tools">
+      <div class="section-head">
+        <div>
+          <h2>Interactive Diagnostic Web Apps</h2>
+          <p class="section-sub">Launch any standalone utility directly in your browser.</p>
+        </div>
+        <a href="/tools" class="hub-link">View Full Directory Index (/tools) &rarr;</a>
+      </div>
+
+      <div id="noResults" class="no-results">
+        No matching tools found. Try clearing your search filter or selecting <strong>All Tools</strong>.
+      </div>
+
+      <div class="tools-grid" id="toolsGrid">
+
+        <!-- 1. Screaming Frog Regex Studio -->
+        <article class="tool-card" data-category="regex" data-keywords="screaming frog regex custom extraction search include exclude capture group java re2">
+          <div>
+            <div class="card-top">
+              <span class="tag tag-regex">Regex Studio</span>
+              <span class="status-live">Live App</span>
+            </div>
+            <h3>Screaming Frog Regex Studio</h3>
+            <p>Build and validate regex patterns for Custom Extraction ($1 capture group preview), Custom Search, and Include/Exclude URL crawl rules with 12 SEO presets.</p>
+            <div class="feature-pills">
+              <span class="fpill">$1 Capture Preview</span>
+              <span class="fpill">Java &amp; RE2 Check</span>
+              <span class="fpill">12 Crawl Presets</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <span class="route-slug">/tools/regex/screaming-frog-regex</span>
+            <a href="/tools/regex/screaming-frog-regex" class="launch-btn">Open Tool &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 2. GSC Regex Studio -->
+        <article class="tool-card" data-category="regex" data-keywords="google search console gsc regex query url filter looker studio case formula re2">
+          <div>
+            <div class="card-top">
+              <span class="tag tag-regex">Regex Studio</span>
+              <span class="status-live">Live App</span>
+            </div>
+            <h3>GSC Query &amp; URL Regex Studio</h3>
+            <p>Compile RE2-compliant Google Search Console query and page filters, test live CSV query exports, and generate Looker Studio CASE grouping formulas.</p>
+            <div class="feature-pills">
+              <span class="fpill">RE2 Syntax Guard</span>
+              <span class="fpill">Intent Filters</span>
+              <span class="fpill">Looker CASE Builder</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <span class="route-slug">/tools/regex/gsc_regex_studio</span>
+            <a href="/tools/regex/gsc_regex_studio" class="launch-btn">Open Tool &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 3. GA4 Regex Studio -->
+        <article class="tool-card" data-category="regex" data-keywords="ga4 google analytics 4 regex custom channel grouping explore report event filter re2">
+          <div>
+            <div class="card-top">
+              <span class="tag tag-regex">Regex Studio</span>
+              <span class="status-live">Live App</span>
+            </div>
+            <h3>GA4 Regex &amp; Channel Studio</h3>
+            <p>Generate and test RE2 expressions for GA4 Custom Channel Groupings, Explore report filters, and event/page path matching without syntax errors.</p>
+            <div class="feature-pills">
+              <span class="fpill">Channel Grouping</span>
+              <span class="fpill">Explore Filters</span>
+              <span class="fpill">Live Match Tester</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <span class="route-slug">/tools/regex/ga4-regex-studio</span>
+            <a href="/tools/regex/ga4-regex-studio" class="launch-btn">Open Tool &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 4. iGaming Regional Compliance Studio -->
+        <article class="tool-card" data-category="igaming" data-keywords="igaming casino sportsbook affiliate regional compliance ukgc acma pagcor agco geoip hreflang">
+          <div>
+            <div class="card-top">
+              <span class="tag tag-igaming">iGaming &amp; Compliance</span>
+              <span class="status-live">Live App</span>
+            </div>
+            <h3>iGaming Regional Compliance Studio</h3>
+            <p>Audit regulated casino, sportsbook, and affiliate pages for regional rules (UKGC, ACMA, PAGCOR, AGCO), age gates, safer-play disclosures, and AI visibility.</p>
+            <div class="feature-pills">
+              <span class="fpill">UKGC / ACMA / PAGCOR</span>
+              <span class="fpill">GeoIP &amp; Hreflang</span>
+              <span class="fpill">Affiliate Hygiene</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <span class="route-slug">/tools/igaming/regional_compliance_studio</span>
+            <a href="/tools/igaming/regional_compliance_studio" class="launch-btn">Open Tool &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 5. Local SEO Service Page & 5-Blog Cluster Engine -->
+        <article class="tool-card" data-category="local" data-keywords="local seo service page optimizer 5 blog cluster engine areaserved schema gtm keywords">
+          <div>
+            <div class="card-top">
+              <span class="tag tag-local">Local SEO</span>
+              <span class="status-hub">Vertical Tool</span>
+            </div>
+            <h3>Service Page &amp; 5-Blog Cluster Engine</h3>
+            <p>Optimize local service landing pages for target cities, map 5 commercial and long-tail keywords, and generate supporting blog outlines plus areaServed JSON-LD.</p>
+            <div class="feature-pills">
+              <span class="fpill">5-Blog Cluster Map</span>
+              <span class="fpill">areaServed Schema</span>
+              <span class="fpill">Local Anchor Rules</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <span class="route-slug">/tools/local-seo</span>
+            <a href="/tools/local-seo" class="launch-btn">Open Tool &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 6. Internal Linking & Orphan Page Rescue Simulator -->
+        <article class="tool-card" data-category="b2b" data-keywords="b2b seo internal linking orphan page rescue simulator anchor text hub spoke gtm json-ld">
+          <div>
+            <div class="card-top">
+              <span class="tag tag-b2b">Links &amp; B2B</span>
+              <span class="status-hub">Vertical Tool</span>
+            </div>
+            <h3>Internal Linking &amp; Orphan Rescue</h3>
+            <p>Identify starved commercial money pages, map contextual hub-and-spoke internal anchor text, and generate GTM-ready structured data snippets.</p>
+            <div class="feature-pills">
+              <span class="fpill">Orphan Page Triage</span>
+              <span class="fpill">Hub-Spoke Anchors</span>
+              <span class="fpill">GTM JSON-LD</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <span class="route-slug">/tools/b2b-seo</span>
+            <a href="/tools/b2b-seo" class="launch-btn">Open Tool &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 7. AI Search (GEO) & Entity Readiness Checker -->
+        <article class="tool-card" data-category="geo" data-keywords="ai search geo entity readiness checker chatgpt perplexity google ai overviews schema audit">
+          <div>
+            <div class="card-top">
+              <span class="tag tag-geo">AI Search &amp; Schema</span>
+              <span class="status-hub">Vertical Tool</span>
+            </div>
+            <h3>AI Search (GEO) &amp; Entity Checker</h3>
+            <p>Evaluate Google Search readiness, AI citation share across LLM prompt simulations, and JSON-LD entity graph completeness for modern answer engines.</p>
+            <div class="feature-pills">
+              <span class="fpill">LLM Prompt Audit</span>
+              <span class="fpill">Entity Graph Check</span>
+              <span class="fpill">Competitor Gap</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <span class="route-slug">/tools/general-seo</span>
+            <a href="/tools/general-seo" class="launch-btn">Open Tool &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 8. Backlink Gap, DA/RA & Link Attribute Studio -->
+        <article class="tool-card" data-category="b2b" data-keywords="backlink gap analyzer da ra follow nofollow sponsored ugc toxicity score competitor links">
+          <div>
+            <div class="card-top">
+              <span class="tag tag-b2b">Links &amp; B2B</span>
+              <span class="status-hub">Link Suite</span>
+            </div>
+            <h3>Backlink Gap, DA/RA &amp; Attribute Studio</h3>
+            <p>Benchmark editable local or niche competitors with separated DA vs. RA scoring, Follow/Nofollow/Sponsored isolation, toxicity filtering, and outreach playbooks.</p>
+            <div class="feature-pills">
+              <span class="fpill">Separated DA &amp; RA</span>
+              <span class="fpill">Follow vs Nofollow</span>
+              <span class="fpill">Toxicity Filter</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <span class="route-slug">/tools/b2b-seo</span>
+            <a href="/tools/b2b-seo" class="launch-btn">Open Tool &rarr;</a>
+          </div>
+        </article>
+
+        <!-- 9. Regex Studio Suite Hub -->
+        <article class="tool-card" data-category="regex" data-keywords="regex studio suite hub ga4 gsc screaming frog re2 guide comparison">
+          <div>
+            <div class="card-top">
+              <span class="tag tag-regex">Regex Hub</span>
+              <span class="status-hub">Category Hub</span>
+            </div>
+            <h3>Regex Studio Suite &amp; RE2 Guide</h3>
+            <p>Unified hub comparing RE2 vs. Java regex syntax across GA4, Google Search Console, and Screaming Frog with copy-ready recipes for technical audits.</p>
+            <div class="feature-pills">
+              <span class="fpill">All 3 Regex Apps</span>
+              <span class="fpill">RE2 vs Java Guide</span>
+              <span class="fpill">Copy Recipes</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <span class="route-slug">/tools/regex</span>
+            <a href="/tools/regex" class="launch-btn">Open Hub &rarr;</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Category Hubs Navigation -->
+    <section aria-label="Tool Category Hubs">
+      <div class="section-head">
+        <div>
+          <h2>Browse by Vertical Hub</h2>
+          <p class="section-sub">Dedicated category hubs with tailored diagnostic workflows.</p>
+        </div>
+      </div>
+
+      <div class="hubs-grid">
+        <a href="/tools/regex" class="hub-card">
+          <div>
+            <h3>Regex Studio Suite</h3>
+            <p>Screaming Frog, Google Search Console, and GA4 regular expression builders.</p>
+          </div>
+          <span class="hub-link">/tools/regex &rarr;</span>
+        </a>
+
+        <a href="/tools/igaming" class="hub-card">
+          <div>
+            <h3>iGaming SEO &amp; Compliance</h3>
+            <p>Jurisdiction checks, GeoIP/hreflang diagnostics, and affiliate link governance.</p>
+          </div>
+          <span class="hub-link">/tools/igaming &rarr;</span>
+        </a>
+
+        <a href="/tools/local-seo" class="hub-card">
+          <div>
+            <h3>Local SEO &amp; Service Clusters</h3>
+            <p>City landing page blueprints, 5-blog topic clusters, and LocalBusiness schema.</p>
+          </div>
+          <span class="hub-link">/tools/local-seo &rarr;</span>
+        </a>
+
+        <a href="/tools/b2b-seo" class="hub-card">
+          <div>
+            <h3>B2B Architecture &amp; Links</h3>
+            <p>Orphan commercial page rescue, internal anchor mapping, and backlink gap triage.</p>
+          </div>
+          <span class="hub-link">/tools/b2b-seo &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Crawl-Visible FAQs (1:1 Parity with JSON-LD) -->
+    <section class="faq-section" id="faq">
+      <div class="section-head">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p class="section-sub">How ConvertRank browser tools work and handle your data.</p>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details open>
+          <summary>1. Are ConvertRank diagnostic tools completely free to use?</summary>
+          <p>Yes. Every core diagnostic utility on the ConvertRank Tools Hub runs free in your web browser with no account signup, no credit card, and instant 1-click copy or CSV export.</p>
+        </details>
+
+        <details>
+          <summary>2. Is my website URL or crawl data uploaded to a remote server?</summary>
+          <p>No. All regex validation, schema generation, internal link simulations, and gap matrices execute 100% locally inside your browser using client-side HTML5 and ES6 JavaScript.</p>
+        </details>
+
+        <details>
+          <summary>3. Which tools are included in the ConvertRank suite?</summary>
+          <p>The suite covers Regex Studios for Screaming Frog, GA4, and Google Search Console, plus iGaming Regional Compliance, Local SEO 5-Blog Cluster generation, B2B Internal Linking rescue, AI Search readiness, and Backlink Gap analysis.</p>
+        </details>
+
+        <details>
+          <summary>4. How can I connect tool outputs to Google Sheets or Make.com?</summary>
+          <p>Use the 1-click Copy or CSV Export buttons inside each tool to paste directly into Google Sheets, or configure your Make.com, n8n, or Google Apps Script webhook URL where supported.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>ConvertRank</strong> &bull; Built by
+        <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener" style="color:#E2E8F0;text-decoration:underline;">Carlo Garcia Sebugero</a>
+      </div>
+
+      <div class="footer-links">
+        <a href="/">Tools Home</a>
+        <a href="/tools">All Tools</a>
+        <a href="/tools/regex">Regex Suite</a>
+        <a href="/tools/igaming">iGaming Hub</a>
+        <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ConvertRank Pinned Bottom Sponsor Banner (Monetag Direct Link) -->
+  <div id="convrank-footer-ad" style="position:fixed;bottom:0;left:0;width:100%;height:56px;background:#0f172a;border-top:1px solid #1e293b;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 16px;z-index:9999;font-family:Inter,system-ui,-apple-system,sans-serif;">
+    <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;background:#1e293b;padding:2px 6px;border-radius:4px;flex-shrink:0;">Sponsored</span>
+    <a href="https://uplcm.com/4/12455248" target="_blank" rel="nofollow sponsored noopener" style="color:#f8fafc;font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+      Explore Recommended SEO &amp; Growth Tools &rarr;
+    </a>
+    <button type="button" onclick="document.getElementById('convrank-footer-ad').style.display='none';document.body.style.paddingBottom='0';" aria-label="Close banner" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;padding:4px 8px;line-height:1;flex-shrink:0;">&times;</button>
+  </div>
+
+  <!-- Client-Side Search & Category Filter Script -->
+  <script>
+    (function () {
+      const searchInput = document.getElementById('toolSearch');
+      const filterButtons = document.querySelectorAll('.cat-btn');
+      const cards = document.querySelectorAll('.tool-card');
+      const noResults = document.getElementById('noResults');
+      let activeCategory = 'all';
+
+      function filterTools() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const category = card.getAttribute('data-category') || '';
+          const keywords = (card.getAttribute('data-keywords') || '') + ' ' + card.textContent.toLowerCase();
+          const matchesCat = activeCategory === 'all' || category === activeCategory;
+          const matchesSearch = !query || keywords.includes(query);
+
+          if (matchesCat && matchesSearch) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCategory = btn.getAttribute('data-filter') || 'all';
+          filterTools();
+        });
+      });
+
+      searchInput.addEventListener('input', filterTools);
+    })();
+  </script>
+</body>
+</html>
