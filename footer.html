@@ -1,99 +1,498 @@
-<footer class="cr-footer" id="siteFooterEl" data-partial="SITE-FOOTER">
-  <div class="cr-footer-inner">
+<style>
+  :root {
+    --bg: #0F172A;
+    --surface: #1E293B;
+    --card: #182234;
+    --border: #334155;
+    --blue: #38BDF8;
+    --cta: #2563EB;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --brand-green: #10B981;
+  }
+
+  /* Body padding when Monetag Free-Mode bar is active */
+  body.convrank-free-mode {
+    padding-bottom: 68px;
+  }
+
+  body.convrank-unlocked,
+  body[data-unlocked="true"] {
+    padding-bottom: 0;
+  }
+
+  /* Universal Site Footer Fragment */
+  .cr-site-footer {
+    background-color: var(--bg);
+    color: var(--text);
+    border-top: 1px solid var(--border);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .cr-footer-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 2.5rem;
+  }
+
+  .cr-footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  @media (max-width: 1024px) {
+    .cr-footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cr-footer-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  /* Col 1: Brand & Mission */
+  .cr-footer-brand-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    margin-bottom: 1rem;
+  }
+
+  .cr-footer-wordmark {
+    display: block;
+    height: 36px;
+    width: auto;
+  }
+
+  .cr-footer-mission {
+    color: var(--muted);
+    font-size: 0.925rem;
+    margin: 0 0 1.25rem;
+    max-width: 34ch;
+  }
+
+  .cr-footer-meta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+    color: var(--text);
+  }
+
+  .cr-footer-app-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  /* Footer Columns 2-4 */
+  .cr-footer-heading {
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 0 0 1rem;
+  }
+
+  .cr-footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .cr-footer-link {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.15s ease;
+  }
+
+  .cr-footer-link:hover,
+  .cr-footer-link:focus-visible {
+    color: var(--blue);
+    text-decoration: underline;
+    outline: none;
+  }
+
+  /* Bottom Copyright & Status Row */
+  .cr-footer-bottom {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.825rem;
+    color: var(--muted);
+  }
+
+  .cr-footer-bottom-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  /* Pinned 56px Monetag Sponsor Bar (Free Mode Only) */
+  .cr-monetag-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 56px;
+    z-index: 9999;
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Suppress Monetag bar when unlocked */
+  body.convrank-unlocked .cr-monetag-bar,
+  body[data-unlocked="true"] .cr-monetag-bar,
+  .cr-monetag-bar[hidden] {
+    display: none;
+  }
+
+  .cr-monetag-inner {
+    max-width: 1280px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .cr-monetag-copy {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+  }
+
+  .cr-monetag-tag {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    color: var(--blue);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .cr-monetag-text {
+    color: var(--text);
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cr-monetag-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--cta);
+    color: var(--text);
+    font-size: 0.825rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.4rem 0.9rem;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease;
+  }
+
+  .cr-monetag-cta:hover,
+  .cr-monetag-cta:focus-visible {
+    background-color: #1D4ED8;
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  /* Suppress Sponsor Bar & Adjust Spacing on Print */
+  @media print {
+    body,
+    body.convrank-free-mode {
+      padding-bottom: 0 !important;
+    }
+
+    .cr-monetag-bar {
+      display: none !important;
+    }
+  }
+</style>
+
+<footer class="cr-site-footer" id="convrank-universal-footer" role="contentinfo" data-template-id="SITE-FOOTER" data-partial-path="/partials/footer.html">
+  <div class="cr-footer-container">
     <div class="cr-footer-grid">
-      <section class="cr-footer-col" id="footerColBrand" aria-label="Brand and Mission">
-        <a class="cr-footer-brand" href="/">
-          <img
-            class="cr-footer-logo"
-            src="/assets/convrank-logo-horizontal.jpg"
-            data-app-icon="/assets/convrank-icon-square.jpg"
-            alt="ConvRank"
-            width="172"
-            height="36"
-            loading="lazy"
-            decoding="async"
-          />
+      <!-- Column 1: Brand & Mission -->
+      <div class="cr-footer-col cr-footer-brand">
+        <a href="/" class="cr-footer-brand-link" aria-label="ConvRank Home">
+          <!-- Official Horizontal ConvRank Wordmark Logo (from Convrank logo (2).jpg) -->
+          <svg class="cr-footer-wordmark" viewBox="0 0 430 92" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ConvRank Logo">
+            <g transform="translate(4, 6)">
+              <!-- Green C Arc -->
+              <path d="M52 16.5A32 32 0 1 0 52 65.5" stroke="#10B981" stroke-width="13" stroke-linecap="butt" />
+              <!-- White R Stem & Bowl -->
+              <path d="M36 14H55C65.5 14 73 20.5 73 30.5C73 38.5 68 44.2 60.5 46.2L74 68H58.5L47 48.5H49V68H36V14ZM49 25V38H54.5C58.8 38 61.2 35.3 61.2 31.5C61.2 27.7 58.8 25 54.5 25H49Z" fill="#F8FAFC" />
+              <!-- Blue Upward Growth Chart Arrow -->
+              <path d="M27 68L48 44L59 53L79 27" stroke="#2563EB" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter" />
+              <polygon points="86,16 64,21 82,36" fill="#2563EB" />
+            </g>
+            <!-- ConvRank Wordmark -->
+            <text x="106" y="65" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="52" letter-spacing="-0.03em">
+              <tspan fill="#F8FAFC">Conv</tspan><tspan fill="#10B981">Rank</tspan>
+            </text>
+          </svg>
         </a>
         <p class="cr-footer-mission">
-          Browser-first SEO, GEO/AEO, analytics, and iGaming compliance utilities engineered by Carlo G. Sebugero for fast, client-side workflows.
+          Conversion intelligence, technical SEO utilities, and AI search citation readiness tools built for high-velocity digital publishers and operators.
         </p>
-        <div class="cr-footer-social">
-          <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer">ConvRank LinkedIn</a>
-          <a href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer">ConvRank Facebook</a>
-          <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a>
+        <div class="cr-footer-meta-badge">
+          <!-- Official Square ConvRank App Icon (from Convrank logo (1).jpg) -->
+          <svg class="cr-footer-app-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="cr-icon-border" x1="0" y1="100" x2="100" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#10B981" />
+                <stop offset="100%" stop-color="#2563EB" />
+              </linearGradient>
+              <linearGradient id="cr-icon-arrow" x1="40" y1="80" x2="80" y2="25" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2563EB" />
+                <stop offset="100%" stop-color="#10B981" />
+              </linearGradient>
+            </defs>
+            <rect x="3" y="3" width="94" height="94" rx="22" fill="#0B1120" stroke="url(#cr-icon-border)" stroke-width="5" />
+            <path d="M64 29A26 26 0 1 0 64 71" stroke="#10B981" stroke-width="8" stroke-linecap="round" />
+            <path d="M40 31H54C61.5 31 67 36 67 43.5C67 51 61.5 56 54 56H48V71H40V31ZM48 38.5V48.5H53.5C57 48.5 59 46.5 59 43.5C59 40.5 57 38.5 53.5 38.5H48Z" fill="#F8FAFC" />
+            <path d="M45 73L73 36" stroke="url(#cr-icon-arrow)" stroke-width="7.5" stroke-linecap="square" />
+            <path d="M56 58L67 74" stroke="#2563EB" stroke-width="7.5" stroke-linecap="square" />
+            <polygon points="78,29 63,34 75,44" fill="#10B981" />
+          </svg>
+          <span>25 Core Guides &bull; 125 Free Web Apps</span>
         </div>
-      </section>
+      </div>
 
-      <section class="cr-footer-col" id="footerColCategories" aria-label="8 Category Hubs">
+      <!-- Column 2: All 8 Category Hubs (Hydrated via /nav-config.json) -->
+      <div class="cr-footer-col">
         <h2 class="cr-footer-heading">Category Hubs</h2>
-        <ul class="cr-footer-links" id="footerCategoryList">
-          <li><a href="/tools/igaming/">iGaming Compliance</a></li>
-          <li><a href="/tools/seo-software/">SEO Software</a></li>
-          <li><a href="/tools/business-finance/">Business Finance</a></li>
-          <li><a href="/tools/ai-software/">AI Software</a></li>
-          <li><a href="/tools/business-tools/">Business Tools</a></li>
-          <li><a href="/tools/ecommerce/">Ecommerce</a></li>
-          <li><a href="/tools/analytics-tools/">Analytics Tools</a></li>
-          <li><a href="/tools/career-tools/">Career Tools</a></li>
+        <ul class="cr-footer-list" data-nav-section="categories">
+          <li><a class="cr-footer-link" href="/categories/technical-seo/">Technical SEO &amp; Crawling</a></li>
+          <li><a class="cr-footer-link" href="/categories/ai-search-geo/">AI Search &amp; GEO Readiness</a></li>
+          <li><a class="cr-footer-link" href="/categories/conversion-cro/">Conversion Rate Optimization</a></li>
+          <li><a class="cr-footer-link" href="/categories/schema-structured-data/">Schema &amp; Structured Data</a></li>
+          <li><a class="cr-footer-link" href="/categories/content-eeat/">Content Quality &amp; E-E-A-T</a></li>
+          <li><a class="cr-footer-link" href="/categories/site-architecture/">Site Architecture &amp; Linking</a></li>
+          <li><a class="cr-footer-link" href="/categories/performance-cwv/">Core Web Vitals &amp; Speed</a></li>
+          <li><a class="cr-footer-link" href="/categories/compliance-trust/">Compliance &amp; YMYL Trust</a></li>
         </ul>
-      </section>
+      </div>
 
-      <section class="cr-footer-col" id="footerColCore" aria-label="Core Pages">
-        <h2 class="cr-footer-heading">Core Pages</h2>
-        <ul class="cr-footer-links" id="footerCoreList">
-          <li><a href="/about/">About ConvRank</a></li>
-          <li><a href="/methodology/">Methodology &amp; Verification</a></li>
-          <li><a href="/glossary/">SEO, AI &amp; iGaming Glossary</a></li>
-          <li><a href="/faq/">Master FAQ Hub</a></li>
-          <li><a href="/use-cases/">Industry Use Cases &amp; Workflows</a></li>
-          <li><a href="/alternatives/">Compare &amp; SaaS Alternatives</a></li>
-          <li><a href="/changelog/">Release Notes &amp; Changelog</a></li>
-          <li><a href="/services/">Custom Builds &amp; Compliance Consulting</a></li>
+      <!-- Column 3: Core Pages (Hydrated via /nav-config.json) -->
+      <div class="cr-footer-col">
+        <h2 class="cr-footer-heading">Platform &amp; Resources</h2>
+        <ul class="cr-footer-list" data-nav-section="core">
+          <li><a class="cr-footer-link" href="/about/">About</a></li>
+          <li><a class="cr-footer-link" href="/methodology/">Methodology</a></li>
+          <li><a class="cr-footer-link" href="/glossary/">Glossary</a></li>
+          <li><a class="cr-footer-link" href="/faq/">FAQ</a></li>
+          <li><a class="cr-footer-link" href="/use-cases/">Use Cases</a></li>
+          <li><a class="cr-footer-link" href="/alternatives/">Alternatives</a></li>
+          <li><a class="cr-footer-link" href="/changelog/">Changelog</a></li>
+          <li><a class="cr-footer-link" href="/services/">Services</a></li>
         </ul>
-      </section>
+      </div>
 
-      <section class="cr-footer-col" id="footerColLegal" aria-label="Legal and Compliance">
+      <!-- Column 4: Legal & Compliance (Hydrated via /nav-config.json) -->
+      <div class="cr-footer-col">
         <h2 class="cr-footer-heading">Legal &amp; Compliance</h2>
-        <ul class="cr-footer-links" id="footerLegalList">
-          <li><a href="/privacy-policy/">Privacy Policy</a></li>
-          <li><a href="/terms/">Terms of Service</a></li>
-          <li><a href="/disclaimer/">Disclaimer &amp; Compliance Notice</a></li>
-          <li><a href="/security/">Security &amp; Client-Side Architecture</a></li>
-          <li><a href="/responsible-gaming/">Responsible Gaming &amp; Regional Rules</a></li>
-          <li><a href="/contact/">Contact &amp; Support</a></li>
-          <li><a href="/sitemap.html">HTML Sitemap</a></li>
+        <ul class="cr-footer-list" data-nav-section="legal">
+          <li><a class="cr-footer-link" href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a class="cr-footer-link" href="/terms/">Terms</a></li>
+          <li><a class="cr-footer-link" href="/disclaimer/">Disclaimer</a></li>
+          <li><a class="cr-footer-link" href="/security/">Security</a></li>
+          <li><a class="cr-footer-link" href="/responsible-gaming/">Responsible Gaming</a></li>
+          <li><a class="cr-footer-link" href="/contact/">Contact</a></li>
+          <li><a class="cr-footer-link" href="/sitemap/">HTML Sitemap</a></li>
         </ul>
-      </section>
+      </div>
     </div>
 
     <div class="cr-footer-bottom">
-      <p class="cr-copyright">&copy; <span id="crYear">2026</span> ConvRank. All rights reserved.</p>
-      <p class="cr-footer-meta">Client-side execution &bull; Centralized AI index at <a href="/llms.txt">/llms.txt</a></p>
+      <span>&copy; <span data-cr-year>2026</span> ConvRank. All rights reserved.</span>
+      <div class="cr-footer-bottom-links">
+        <a class="cr-footer-link" href="/llms.txt">llms.txt</a>
+        <a class="cr-footer-link" href="/sitemap.xml">XML Sitemap</a>
+      </div>
     </div>
   </div>
 
-  <aside
-    class="cr-monetag-bar"
-    id="crMonetagBar"
-    aria-label="Sponsor Bar"
-    data-monetag-mode="free"
-  >
+  <!-- Free-Mode Pinned 56px Monetag Sponsor Bar -->
+  <aside class="cr-monetag-bar" id="cr-monetag-sponsor-bar" aria-label="Sponsored Partner Bar">
     <div class="cr-monetag-inner">
-      <span class="cr-monetag-badge">Sponsor</span>
+      <div class="cr-monetag-copy">
+        <span class="cr-monetag-tag">Sponsor</span>
+        <span class="cr-monetag-text">Keep all 125 ConvRank SEO &amp; conversion tools free — explore our featured partner offer.</span>
+      </div>
       <a
-        class="cr-monetag-link"
+        class="cr-monetag-cta"
         href="https://uplcm.com/4/12455248"
         target="_blank"
         rel="nofollow sponsored noopener"
       >
-        Explore Featured Partner Offers &amp; Tools on ConvRank
+        Visit Partner &rarr;
       </a>
-      <button
-        type="button"
-        class="cr-monetag-dismiss"
-        id="crMonetagDismiss"
-        aria-label="Hide sponsor bar for this session"
-      >&times;</button>
     </div>
   </aside>
 </footer>
+
+<script>
+  (function () {
+    var yearEl = document.querySelector("[data-cr-year]");
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
+    }
+
+    // 1. Free-Mode vs. Unlocked State Management for 56px Monetag Sponsor Bar
+    function syncMonetagVisibility() {
+      var bar = document.getElementById("cr-monetag-sponsor-bar");
+      var isUnlocked =
+        document.body.classList.contains("convrank-unlocked") ||
+        document.body.getAttribute("data-unlocked") === "true" ||
+        localStorage.getItem("convrank_unlocked") === "true";
+
+      if (isUnlocked) {
+        document.body.classList.remove("convrank-free-mode");
+        document.body.classList.add("convrank-unlocked");
+        if (bar) bar.setAttribute("hidden", "");
+      } else {
+        document.body.classList.add("convrank-free-mode");
+        document.body.classList.remove("convrank-unlocked");
+        if (bar) bar.removeAttribute("hidden");
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", syncMonetagVisibility);
+    } else {
+      syncMonetagVisibility();
+    }
+
+    window.addEventListener("convrank:unlock-change", syncMonetagVisibility);
+    window.addEventListener("storage", function (e) {
+      if (e.key === "convrank_unlocked") syncMonetagVisibility();
+    });
+
+    // 2. Hydrate Footer Columns from /nav-config.json
+    function renderLinks(containerSelector, items) {
+      var ul = document.querySelector(containerSelector);
+      if (!ul || !Array.isArray(items) || items.length === 0) return;
+      ul.innerHTML = "";
+      items.forEach(function (item) {
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.className = "cr-footer-link";
+        a.href = item.href || item.url || "#";
+        a.textContent = item.label || item.title || "";
+        if (item.rel) a.rel = item.rel;
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+    }
+
+    fetch("/nav-config.json", { credentials: "same-origin" })
+      .then(function (res) {
+        return res.ok ? res.json() : null;
+      })
+      .then(function (cfg) {
+        if (!cfg) return;
+        var footerCfg = cfg.footer || cfg;
+        if (footerCfg.categories || cfg.categories) {
+          renderLinks('[data-nav-section="categories"]', footerCfg.categories || cfg.categories);
+        }
+        if (footerCfg.core || cfg.core_pages) {
+          renderLinks('[data-nav-section="core"]', footerCfg.core || cfg.core_pages);
+        }
+        if (footerCfg.legal || cfg.legal_pages) {
+          renderLinks('[data-nav-section="legal"]', footerCfg.legal || cfg.legal_pages);
+        }
+      })
+      .catch(function () {
+        // Fallback static links remain intact if /nav-config.json is unavailable
+      });
+
+    // 3. Anti-Copy & DevTools Protection (Preserving Inputs & 1-Click Copy Buttons)
+    if (!window.__convrankProtectionBound) {
+      window.__convrankProtectionBound = true;
+
+      function isInteractiveCopyTarget(el) {
+        if (!el || !el.closest) return false;
+        return Boolean(
+          el.closest(
+            'input, textarea, select, [contenteditable="true"], [data-copy-btn], .copy-btn, button[data-clipboard-text]'
+          )
+        );
+      }
+
+      document.addEventListener("contextmenu", function (e) {
+        if (!isInteractiveCopyTarget(e.target)) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener("copy", function (e) {
+        if (!isInteractiveCopyTarget(e.target) && !isInteractiveCopyTarget(document.activeElement)) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        var key = (e.key || "").toUpperCase();
+        var ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+        // Block F12
+        if (e.key === "F12" || e.keyCode === 123) {
+          e.preventDefault();
+          return;
+        }
+
+        // Block Ctrl/Cmd + Shift + I / J / C
+        if (ctrlOrMeta && e.shiftKey && (key === "I" || key === "J" || key === "C")) {
+          e.preventDefault();
+          return;
+        }
+
+        // Block Ctrl/Cmd + U (View Source)
+        if (ctrlOrMeta && !e.shiftKey && key === "U") {
+          e.preventDefault();
+          return;
+        }
+      });
+    }
+  })();
+</script>
