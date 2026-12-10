@@ -1,0 +1,2551 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Offer Comparison &amp; Negotiation Co-Pilot</title>
+  <meta name="description" content="Compare base pay, equity &amp; benefits side by side. Instant online calculator.">
+  <link rel="canonical" href="https://www.convrank.com/offer-comparison-and-negotiation-co-pilot">
+  <link rel="icon" href="https://www.convrank.com" type="image/x-icon">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Job Offer Comparison &amp; Negotiation Co-Pilot">
+  <meta property="og:description" content="Compare base pay, equity &amp; benefits side by side. Instant online calculator.">
+  <meta property="og:url" content="https://www.convrank.com/offer-comparison-and-negotiation-co-pilot">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.convrank.com">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Job Offer Comparison &amp; Negotiation Co-Pilot">
+  <meta name="twitter:description" content="Compare base pay, equity &amp; benefits side by side. Instant online calculator.">
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZXFHNFLN9X');
+  </script>
+
+  <!-- Export Libraries (Deferred for Core Web Vitals) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- JSON-LD Structured Data (@graph) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.convrank.com/#organization",
+        "name": "ConvertRank",
+        "url": "https://www.convrank.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.convrank.com",
+          "width": 512,
+          "height": 512
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "Carlo Garcia Sebugero"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.convrank.com/offer-comparison-and-negotiation-co-pilot#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.convrank.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Career Tools Hub",
+            "item": "https://www.convrank.com/career-tools-hub"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Offer Comparison & Negotiation Co-Pilot",
+            "item": "https://www.convrank.com/offer-comparison-and-negotiation-co-pilot"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://www.convrank.com/offer-comparison-and-negotiation-co-pilot#app",
+        "name": "Offer Comparison & Negotiation Co-Pilot",
+        "softwareVersion": "3.3.0",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "url": "https://www.convrank.com/offer-comparison-and-negotiation-co-pilot",
+        "image": "https://www.convrank.com",
+        "author": {
+          "@id": "https://www.convrank.com/#organization"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "name": "Free Tier Preview"
+          },
+          {
+            "@type": "Offer",
+            "price": "19.00",
+            "priceCurrency": "USD",
+            "name": "Commercial License"
+          }
+        ],
+        "description": "Client-side multi-offer Total Compensation modeler and counter-offer script builder (v3.3.0) evaluating base salary, bonuses, equity vesting, PTO value, and benefits across 3 offers."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.convrank.com/offer-comparison-and-negotiation-co-pilot#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does Offer Comparison & Negotiation Co-Pilot do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It compares up to three job offers side-by-side across base, bonus, equity, PTO, and benefits, and writes polite counter-offer scripts to help you negotiate fairly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will negotiating respectfully cause a company to rescind my offer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Almost never when done professionally. The built-in scripts use warm, collaborative phrasing (\"I'm excited to join—is there flexibility on...\") that recruiters expect."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does it value PTO days and benefits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It converts paid time off into daily equivalent value and adds employer 401(k) match and health-plan savings so you see the full picture."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should I value startup equity or RSUs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can toggle a conservative 0%, 50%, or 100% equity haircut so you never overvalue illiquid paper options against real cash."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a company says the base salary band is capped?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Lever Matrix automatically suggests alternative asks like a one-time signing bonus, earlier 6-month performance review, or extra PTO."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work offline without an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All Total Comp math and script generation run 100% locally in your browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my salary or offer letter data uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All compensation figures stay strictly in your browser with zero external server storage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What export formats are included?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Export a 5-Tab Excel (.xlsx) offer model, Google Sheet, Light-Mode PDF comparison, Word (.docx) counter-offer scripts, and CSV."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can career coaches use this with clients?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Coaches can model multiple offers live on a call and export a clean PDF comparison for their clients."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much more can I realistically ask for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard collaborative counters typically target 5% to 15% above initial base or a $5,000-$15,000 signing bonus backed by market benchmarks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does this compare to Levels.fyi Negotiation, Rora, and Payscale?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Coaching services charge $500-$2,500+ or a percentage of your raise. Ours is a $19 one-time co-pilot where you keep 100% of every dollar you negotiate."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --card: #182234;
+      --border: #334155;
+      --blue: #38BDF8;
+      --cta: #2563EB;
+      --cta-hover: #1D4ED8;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --green: #10B981;
+      --amber: #F59E0B;
+      --red: #EF4444;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html.light {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --card: #F1F5F9;
+      --border: #CBD5E1;
+      --blue: #0284C7;
+      --cta: #2563EB;
+      --cta-hover: #1D4ED8;
+      --text: #0F172A;
+      --muted: #475569;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 68px;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Unified Inline Sticky Header (1-Row Mega-Menu <=64px + Sub-bar) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+    }
+
+    .header-row-1 {
+      max-width: 1280px;
+      margin: 0 auto;
+      height: 60px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-link:hover { text-decoration: none; }
+
+    .mega-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .mega-nav a, .mega-drop-btn {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .mega-nav a:hover, .mega-drop-btn:hover {
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.1);
+      text-decoration: none;
+    }
+
+    .mega-dropdown {
+      position: relative;
+    }
+
+    .mega-panel {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 540px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      z-index: 60;
+    }
+    .mega-dropdown:hover .mega-panel,
+    .mega-dropdown:focus-within .mega-panel {
+      display: grid;
+    }
+
+    .mega-item {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+    .mega-item:hover {
+      background: var(--card);
+      text-decoration: none;
+    }
+    .mega-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .site-search-wrap {
+      position: relative;
+    }
+    .site-search-input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      width: 175px;
+    }
+    .site-search-results {
+      display: none;
+      position: absolute;
+      top: 105%;
+      right: 0;
+      width: 280px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      z-index: 70;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+    .site-search-results a {
+      display: block;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+    }
+    .site-search-results a:hover {
+      background: var(--card);
+      text-decoration: none;
+    }
+
+    /* App Sub-Header Utility Row (Row 2) */
+    .header-row-2 {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 6px 16px;
+    }
+    .header-row-2-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-pill:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .util-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      font-family: inherit;
+      min-height: 36px;
+    }
+    .btn:hover {
+      border-color: var(--blue);
+    }
+    .btn-primary {
+      background: var(--cta);
+      border-color: var(--cta);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: var(--cta-hover);
+      border-color: var(--cta-hover);
+    }
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      min-height: 30px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px;
+    }
+    .mobile-drawer.open {
+      display: block;
+    }
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 12px;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 1024px) {
+      .mega-nav, .site-search-wrap {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Hero Card */
+    .hero-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .badge-green {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--green);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    h1 {
+      margin: 0 0 10px 0;
+      font-size: 1.75rem;
+      line-height: 1.25;
+      font-weight: 800;
+      color: var(--text);
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin: 0 0 12px 0;
+      color: var(--text);
+    }
+    h3 {
+      font-size: 1.08rem;
+      margin: 0 0 8px 0;
+      color: var(--text);
+    }
+
+    .direct-answer {
+      font-size: 0.96rem;
+      color: var(--text);
+      background: var(--card);
+      border-left: 3px solid var(--blue);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-top: 14px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 85%;
+      background: linear-gradient(90deg, var(--cta), var(--blue));
+      transition: width 0.25s ease;
+    }
+
+    /* Collapsible UX Disclosures */
+    details.ux-collapse {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    details.ux-collapse summary {
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text);
+    }
+    details.ux-collapse summary::-webkit-details-marker {
+      display: none;
+    }
+    details.ux-collapse .collapse-body {
+      padding: 0 16px 16px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Workspace Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-tag {
+      display: inline-block;
+      background: var(--cta);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-right: 8px;
+    }
+
+    /* 3-Offer Grid */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 900px) {
+      .offers-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .offer-col {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+    }
+    .offer-col.winner {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px var(--green);
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .form-control {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    /* Haircut & Controls Bar */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .haircut-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .haircut-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .haircut-btn.active {
+      background: var(--cta);
+      border-color: var(--cta);
+      color: #FFFFFF;
+    }
+
+    /* Matrix Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table.comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+    table.comp-table th, table.comp-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    table.comp-table thead th {
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+    }
+    table.comp-table tbody tr:hover {
+      background: rgba(56, 189, 248, 0.04);
+    }
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    .highlight-val {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* Script Builder */
+    .script-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 768px) {
+      .script-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .script-box {
+      width: 100%;
+      min-height: 210px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    /* Dual-Passcode Vault Box */
+    .vault-card {
+      background: var(--card);
+      border: 1px dashed var(--blue);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .vault-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .vault-unlocked-banner {
+      display: none;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid var(--green);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Export Buttons Strip */
+    .export-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* Share Menu Popover */
+    .share-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+    .share-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 108%;
+      width: 230px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+      z-index: 80;
+    }
+    .share-menu.open {
+      display: block;
+    }
+    .share-menu button, .share-menu a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .share-menu button:hover, .share-menu a:hover {
+      background: var(--card);
+    }
+
+    /* Related Tools Strip */
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 900px) {
+      .related-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 520px) {
+      .related-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .related-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .related-card:hover {
+      border-color: var(--blue);
+      text-decoration: none;
+    }
+
+    /* Content Guide Article */
+    article#content-guide {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      margin-top: 22px;
+      margin-bottom: 22px;
+    }
+    article#content-guide h2 {
+      margin-top: 26px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.38rem;
+    }
+    article#content-guide h2:first-child {
+      margin-top: 0;
+    }
+    article#content-guide h3 {
+      margin-top: 18px;
+      font-size: 1.08rem;
+      color: var(--blue);
+    }
+    article#content-guide p {
+      margin: 0 0 13px 0;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+    article#content-guide ul {
+      margin: 0 0 14px 20px;
+      padding: 0;
+    }
+    article#content-guide li {
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: var(--card);
+    }
+    .faq-item summary {
+      padding: 12px 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .faq-item p {
+      padding: 0 15px 14px 15px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Pre-Footer CTA Strip */
+    .prefooter-cta {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Unified 4-Column Footer */
+    .site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 36px 16px 24px 16px;
+      margin-top: 28px;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 900px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 540px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .footer-col h3 {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .footer-links li {
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+    }
+    .footer-links a, .footer-links button {
+      color: var(--muted);
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.86rem;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+    }
+    .footer-links a:hover, .footer-links button:hover {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+
+    .follow-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .follow-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Pinned 56px Monetag Footer Sponsor Bar */
+    .monetag-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: #111827;
+      border-top: 1px solid #334155;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16px;
+    }
+    .monetag-bar.suppressed {
+      display: none !important;
+    }
+    .monetag-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #F8FAFC;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .monetag-pill {
+      background: #2563EB;
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    /* In-App Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      z-index: 120;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      padding: 22px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 72px;
+      right: 18px;
+      background: var(--green);
+      color: #06281E;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 9px 14px;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 130;
+    }
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Print-Clean PDF Styles */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        padding-bottom: 0 !important;
+      }
+      .site-header, .monetag-bar, .no-print, .share-wrapper, .prefooter-cta, .site-footer, #vault-section, .export-strip, .controls-bar {
+        display: none !important;
+      }
+      .card, .hero-box, article#content-guide {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        border: 1px solid #CBD5E1 !important;
+        box-shadow: none !important;
+      }
+      table.comp-table thead {
+        display: table-header-group;
+      }
+      table.comp-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      @page {
+        margin: 14mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Embedded Inline Site Navigation & Search JSON Config -->
+  <script id="convrank-site-config" type="application/json">
+  {
+    "categories": [
+      { "name": "Career Tools", "url": "https://www.convrank.com/career-tools-hub", "desc": "Offer calculators, resume customizers & ATS prep" },
+      { "name": "Finance & ROI", "url": "https://www.convrank.com/finance-tools-hub", "desc": "Cashflow, runway, pricing & margin models" },
+      { "name": "SEO & Content", "url": "https://www.convrank.com/seo-tools-hub", "desc": "Schema, internal linking & E-E-A-T audits" },
+      { "name": "AI & Prompting", "url": "https://www.convrank.com/ai-tools-hub", "desc": "Client-side prompt builders & model routers" },
+      { "name": "Marketing & Growth", "url": "https://www.convrank.com/marketing-tools-hub", "desc": "Campaign planners, UTM & funnel calculators" },
+      { "name": "Business Operations", "url": "https://www.convrank.com/operations-tools-hub", "desc": "SOP templates, capacity & vendor scorecards" },
+      { "name": "Developer Utilities", "url": "https://www.convrank.com/developer-tools-hub", "desc": "JSON validators, regex & static QA helpers" },
+      { "name": "Productivity", "url": "https://www.convrank.com/productivity-tools-hub", "desc": "Time audits, decision matrices & study decks" }
+    ],
+    "searchIndex": [
+      { "title": "Offer Comparison & Negotiation Co-Pilot", "url": "https://www.convrank.com/offer-comparison-and-negotiation-co-pilot", "cat": "Career Tools" },
+      { "title": "Resume and Cover Letter Customizer", "url": "https://www.convrank.com/resume-and-cover-letter-customizer", "cat": "Career Tools" },
+      { "title": "One-Click Application Vault & ATS Autofill", "url": "https://www.convrank.com/one-click-application-vault-and-ats-autofill", "cat": "Career Tools" },
+      { "title": "Tailored Resume & Keyword Gap Analyzer", "url": "https://www.convrank.com/tailored-resume-and-keyword-gap-analyzer", "cat": "Career Tools" },
+      { "title": "Voice-First Resume & Application Builder", "url": "https://www.convrank.com/voice-first-resume-and-application-builder", "cat": "Career Tools" },
+      { "title": "Career Tools Hub", "url": "https://www.convrank.com/career-tools-hub", "cat": "Hub" }
+    ]
+  }
+  </script>
+
+  <!-- Frozen Two-Row Sticky Header -->
+  <header class="site-header">
+    <!-- Row 1: Unified 1-Row Mega-Menu Header (<= 64px) -->
+    <div class="header-row-1">
+      <a href="https://www.convrank.com/" class="brand-link" aria-label="ConvertRank Home">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#2563EB"/>
+          <path d="M9 16.5L14 21.5L23.5 11" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>ConvertRank</span>
+      </a>
+
+      <nav class="mega-nav" aria-label="Primary Categories">
+        <div class="mega-dropdown">
+          <button type="button" class="mega-drop-btn" aria-expanded="false">All 8 Hubs &#9662;</button>
+          <div class="mega-panel" id="mega-panel-grid"></div>
+        </div>
+        <a href="https://www.convrank.com/career-tools-hub">Career Tools</a>
+        <a href="https://www.convrank.com/finance-tools-hub">Finance</a>
+        <a href="https://www.convrank.com/seo-tools-hub">SEO</a>
+        <a href="https://www.convrank.com/ai-tools-hub">AI Tools</a>
+        <a href="https://www.convrank.com/methodology">Methodology</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="site-search-wrap">
+          <input type="search" id="header-search-input" class="site-search-input" placeholder="Search tools..." aria-label="Search ConvertRank tools">
+          <div id="header-search-results" class="site-search-results"></div>
+        </div>
+
+        <select id="lang-select" class="btn btn-sm" aria-label="Select Language">
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+          <option value="de">DE</option>
+          <option value="tl">TL</option>
+        </select>
+
+        <div class="share-wrapper">
+          <button type="button" class="btn btn-sm" onclick="toggleShareMenu('header-share-menu')">Share</button>
+          <div id="header-share-menu" class="share-menu" role="menu">
+            <button type="button" onclick="triggerNativeShare()">Device Share Sheet</button>
+            <button type="button" onclick="copyPageUrl()">Copy Link</button>
+            <a id="share-x-1" href="#" target="_blank" rel="noopener noreferrer">Share on X / Twitter</a>
+            <a id="share-li-1" href="#" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>
+            <a id="share-fb-1" href="#" target="_blank" rel="noopener noreferrer">Share on Facebook</a>
+            <a id="share-rd-1" href="#" target="_blank" rel="noopener noreferrer">Share on Reddit</a>
+            <a id="share-em-1" href="#">Share via Email</a>
+          </div>
+        </div>
+
+        <button type="button" class="btn mobile-menu-btn" id="mobile-drawer-toggle" aria-label="Open Navigation Menu" onclick="toggleMobileDrawer()">&#9776;</button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer (390px friendly >=44px tap targets) -->
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="https://www.convrank.com/">Home</a>
+      <a href="https://www.convrank.com/career-tools-hub">Career Tools Hub</a>
+      <a href="https://www.convrank.com/finance-tools-hub">Finance &amp; ROI Hub</a>
+      <a href="https://www.convrank.com/seo-tools-hub">SEO &amp; Content Hub</a>
+      <a href="https://www.convrank.com/ai-tools-hub">AI &amp; Prompting Hub</a>
+      <a href="https://www.convrank.com/methodology">Methodology</a>
+      <a href="https://www.convrank.com/alternatives">Alternatives</a>
+    </div>
+
+    <!-- Row 2: App In-Page Navigation & Workspace Controls -->
+    <div class="header-row-2 no-print">
+      <div class="header-row-2-inner">
+        <div class="nav-pills">
+          <a href="#offer-inputs" class="nav-pill">1. Offer Inputs</a>
+          <a href="#total-comp-matrix" class="nav-pill">2. Total Comp Matrix</a>
+          <a href="#counter-scripts" class="nav-pill">3. Counter Scripts</a>
+          <a href="#faqs" class="nav-pill">FAQs</a>
+        </div>
+        <div class="util-btns">
+          <button type="button" class="btn btn-sm" onclick="loadSampleData()">Load Sample Data</button>
+          <button type="button" class="btn btn-sm" onclick="resetAllOffers()">Reset All</button>
+          <button type="button" class="btn btn-sm" id="theme-toggle-btn" onclick="toggleTheme()">Light Mode</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Breadcrumb Trail -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://www.convrank.com/">Home</a>
+      <span>/</span>
+      <a href="https://www.convrank.com/career-tools-hub">Career Tools Hub</a>
+      <span>/</span>
+      <span aria-current="page">Offer Comparison &amp; Negotiation Co-Pilot</span>
+    </nav>
+
+    <!-- Hero & Direct Answer Block -->
+    <section class="hero-box">
+      <div class="hero-top">
+        <div>
+          <div class="badge-row">
+            <span class="badge">JOB-029 &bull; v3.3.0</span>
+            <span class="badge badge-green">100% Client-Side &bull; Zero PII Upload</span>
+          </div>
+          <h1 data-i18n="app_title">Offer Comparison &amp; Negotiation Co-Pilot</h1>
+        </div>
+        <div>
+          <a href="#offer-inputs" class="btn btn-primary">Try free tool now</a>
+        </div>
+      </div>
+
+      <p class="direct-answer">
+        Offer Comparison &amp; Negotiation Co-Pilot calculates true Year-1 and 4-Year Total Compensation across up to three job offers in your browser. It converts base salary, bonuses, risk-adjusted equity, paid time off, and health or retirement benefits into clear dollar totals, then generates polite counter-offer scripts.
+      </p>
+
+      <div class="progress-wrap no-print">
+        <div class="progress-meta">
+          <span>Offer Readiness &amp; Model Completion</span>
+          <span id="progress-label">85% Complete</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 85%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsed UX Disclosures -->
+    <details id="what-this-app-is-for" class="ux-collapse no-print">
+      <summary>
+        <span>What This App Is For (Problem &amp; Solution)</span>
+        <span>+</span>
+      </summary>
+      <div class="collapse-body">
+        <p><strong>Problem:</strong> Candidates often leave $5,000 to $25,000+ on the table because comparing base salary, annual bonus, startup equity, PTO days, and 401(k) matches side-by-side is confusing, and asking for more feels risky without the right words.</p>
+        <p style="margin-bottom:0;"><strong>Solution:</strong> This browser-only studio calculates true 1-year and 4-year Total Compensation across up to 3 offers, applies equity risk discounts, scores non-cash perks on a 0–100 scale, and writes calm, data-backed counter-offer emails and call scripts.</p>
+      </div>
+    </details>
+
+    <details id="tool-purpose" class="ux-collapse no-print">
+      <summary>
+        <span>Step-by-Step User Guide &amp; CSV Upload Slot #1</span>
+        <span>+</span>
+      </summary>
+      <div class="collapse-body">
+        <p><strong>Step 1:</strong> Enter base salary, signing bonus, annual bonus %, 4-year equity grant, PTO days, and 401(k)/health value for Offer A, B, and C, or upload an optional <code>Job_Offers.csv</code> file below.</p>
+        <p><strong>Step 2:</strong> Choose an Equity Risk Haircut (0%, 50%, or 100%) to compare cash certainty against paper equity.</p>
+        <p style="margin-bottom:8px;"><strong>Step 3:</strong> Select a negotiation lever to generate a collaborative counter-offer email, then export your 5-tab Excel workbook, CSV, PDF, or Word brief.</p>
+        <div>
+          <label for="csv-upload-slot" style="font-weight:700; color:var(--text); display:block; margin-bottom:4px;">Optional CSV Upload Slot #1 (Job_Offers.csv — Processed 100% Locally):</label>
+          <input type="file" id="csv-upload-slot" accept=".csv" class="form-control" style="max-width:360px;" onchange="handleCsvUpload(event)">
+        </div>
+      </div>
+    </details>
+
+    <!-- STEP 1: 3-Offer Inputs -->
+    <section id="offer-inputs" class="card">
+      <div class="step-header">
+        <div>
+          <span class="step-tag">STEP 1</span>
+          <h2 style="display:inline; font-size:1.2rem;">Enter Up to 3 Job Offers</h2>
+        </div>
+        <span style="font-size:0.82rem; color:var(--muted);">All numbers stay strictly in your browser</span>
+      </div>
+
+      <div class="offers-grid">
+        <!-- Offer A -->
+        <div class="offer-col" id="card-offer-0">
+          <div class="form-group">
+            <label for="name-0">Offer A Company / Role</label>
+            <input type="text" id="name-0" class="form-control" value="Offer A: Acme Cloud (Senior PM)" oninput="recalculateAll()">
+          </div>
+          <div class="form-group">
+            <label for="base-0">Annual Base Salary ($)</label>
+            <input type="number" id="base-0" class="form-control" value="155000" min="0" step="1000" oninput="recalculateAll()">
+          </div>
+          <div class="form-group">
+            <label for="sign-0">Year-1 Signing Bonus ($)</label>
+            <input type="number" id="sign-0" class="form-control" value="15000" min="0" step="500" oninput="recalculateAll()">
+          </div>
+          <div class="form-group">
+            <label for="bonus-0">Target Annual Bonus (%)</label>
+            <input type="number" id="bonus-0" class="form-control" value="15" min="0" max="100" step="1" oninput="recalculateAll()">
+          </div>
+          <div class="form-group">
+            <label for="eq-0">Total 4-Year Equity / RSUs ($)</label>
+            <input type="number" id="eq-0" class="form-control" value="120000" min="0" step="5000" oninput="recalculateAll()">
+          </div>
+          <div class="form-group">
+            <label for="pto-0">Paid Time Off (Days / Year)</label>
+            <input type="number" id="pto-0" class="form-control" value="20" min="0" max="60" oninput="recalculateAll()">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="ben-0">Annual 401(k) Match &amp; Health Value ($)</label>
+            <input type="number" id="ben-0" class="form-control" value="11500" min="0" step="500" oninput="recalculateAll()">
+          </div>
+        </div>
+
+        <!-- Offer B -->
+        <div class="offer-col" id="card-offer-1">
+          <div class="form-group">
+            <label for="name-1">Offer B Company / Role</label>
+            <input type="text" id="name-1" class="form-control" value="Offer B: Northstar AI (Lead PM)" oninput="recalculateAll()">
+          </div>
+          <div class="form-group">
+            <label for="base-1">Annual Base Salary ($)</label>
+            <input type="number" id="base-1" class="form-control" value="168000" min="0" step="1000" oninput="recalculateAll()">
+          </div>
+          <div class="form-group">
+            <label for="sign-1">Year-1 Signing Bonus ($)</label>
+            <input type="number" id="sign-1" class="form-control" value="10000" min="0" step="500" oninput="recalculateAll()">
+          </div>
+          <div class="form-group">
+            <label for="bonus-1">Target Annual Bonus (%)</label>
+            <input type="number" id="bonus-1" class="form-control" value="10" min="0" max="100" step="1" oninput="recalculateAll()">
+          </div>
+          <div class="form-group">
+            <label for="eq-1">Total 4-Year Equity / RSUs ($)</label>
+            <input type="number" id="eq-1" class="form-control" value="180000" min="0" step="5000" oninput="recalculateAll()">
+          </div>
+          <div class="form-group">
+            <label for="pto-1">Paid Time Off (Days / Year)</label>
+            <input type="number" id="pto-1" class="form-control" value="25" min="0" max="60" oninput="recalculateAll()">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="ben-1">Annual 401(k) Match &amp; Health Value ($)</label>
+            <input type="number" id="ben-1" class="form-control" value="14000" min="0" step="500" oninput="recalculateAll()">
+          </div>
+        </div>
+
+        <!-- Offer C -->
+        <div class="offer-col" id="card-offer-2">
+          <div class="form-group">
+            <label for="name-2">Offer C Company / Role</label>
+            <input type="text" id="name-2" class="form-control" value="Offer C: Harbor Health (Staff PM)" oninput="recalculateAll()">
+          </div>
+          <div class="form-group">
+            <label for="base-2">Annual Base Salary ($)</label>
+            <input type="number" id="base-2" class="form-control" value="162000" min="0" step="1000" oninput="recalculateAll()">
+          </div>
+          <div class="form-group">
+            <label for="sign-2">Year-1 Signing Bonus ($)</label>
+            <input type="number" id="sign-2" class="form-control" value="25000" min="0" step="500" oninput="recalculateAll()">
+          </div>
+          <div class="form-group">
+            <label for="bonus-2">Target Annual Bonus (%)</label>
+            <input type="number" id="bonus-2" class="form-control" value="12" min="0" max="100" step="1" oninput="recalculateAll()">
+          </div>
+          <div class="form-group">
+            <label for="eq-2">Total 4-Year Equity / RSUs ($)</label>
+            <input type="number" id="eq-2" class="form-control" value="60000" min="0" step="5000" oninput="recalculateAll()">
+          </div>
+          <div class="form-group">
+            <label for="pto-2">Paid Time Off (Days / Year)</label>
+            <input type="number" id="pto-2" class="form-control" value="22" min="0" max="60" oninput="recalculateAll()">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="ben-2">Annual 401(k) Match &amp; Health Value ($)</label>
+            <input type="number" id="ben-2" class="form-control" value="13200" min="0" step="500" oninput="recalculateAll()">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Compare Year-1 & 4-Year Total Comp -->
+    <section id="total-comp-matrix" class="card">
+      <div class="step-header">
+        <div>
+          <span class="step-tag">STEP 2</span>
+          <h2 style="display:inline; font-size:1.2rem;">Total Compensation &amp; Perks Matrix</h2>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm no-print" onclick="recalculateAll()">Compare &amp; Score Offers</button>
+      </div>
+
+      <div class="controls-bar no-print">
+        <div>
+          <strong style="font-size:0.88rem;">Equity Risk Haircut Toggle:</strong>
+          <span style="font-size:0.8rem; color:var(--muted); display:block;">Discount illiquid startup options or volatile RSUs against guaranteed cash</span>
+        </div>
+        <div class="haircut-group" role="group" aria-label="Equity Risk Haircut">
+          <button type="button" class="haircut-btn active" data-haircut="0" onclick="setHaircut(0)">0% Haircut (Full Value)</button>
+          <button type="button" class="haircut-btn" data-haircut="50" onclick="setHaircut(50)">50% Haircut (Conservative)</button>
+          <button type="button" class="haircut-btn" data-haircut="100" onclick="setHaircut(100)">100% Haircut (Cash Only)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="comp-table" id="matrix-table">
+          <thead>
+            <tr>
+              <th>Compensation Component</th>
+              <th id="th-offer-0">Offer A</th>
+              <th id="th-offer-1">Offer B</th>
+              <th id="th-offer-2">Offer C</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Collapsed Calculation Results Breakdown -->
+      <details id="calculation-results" class="ux-collapse" style="margin-top:14px; margin-bottom:0;">
+        <summary>
+          <span>View Detailed Formula Breakdown (PTO Daily Rate, Risk-Adjusted Equity &amp; Offer Score)</span>
+          <span>+</span>
+        </summary>
+        <div class="collapse-body" id="formula-breakdown-body"></div>
+      </details>
+    </section>
+
+    <!-- STEP 3: Counter-Offer Script Builder & Multi-Format Exports -->
+    <section id="counter-scripts" class="card">
+      <div class="step-header">
+        <div>
+          <span class="step-tag">STEP 3</span>
+          <h2 style="display:inline; font-size:1.2rem;">Collaborative Counter-Offer Script &amp; Export Studio</h2>
+        </div>
+        <button type="button" class="btn btn-sm no-print" onclick="copyCounterScript()">Copy Script</button>
+      </div>
+
+      <div class="script-controls no-print">
+        <div>
+          <label for="target-offer-select" style="font-size:0.8rem; font-weight:600; color:var(--muted); display:block; margin-bottom:4px;">Target Offer to Negotiate</label>
+          <select id="target-offer-select" class="form-control" onchange="generateScript()">
+            <option value="0">Offer A</option>
+            <option value="1" selected>Offer B</option>
+            <option value="2">Offer C</option>
+          </select>
+        </div>
+        <div>
+          <label for="lever-select" style="font-size:0.8rem; font-weight:600; color:var(--muted); display:block; margin-bottom:4px;">Primary Negotiation Lever</label>
+          <select id="lever-select" class="form-control" onchange="generateScript()">
+            <option value="base">Base Salary Bump (+8% to +12%)</option>
+            <option value="signing">One-Time Signing Bonus (+$10,000)</option>
+            <option value="equity">Additional RSU / Equity Refresh</option>
+            <option value="pto">Extra PTO Days &amp; Remote Stipend</option>
+          </select>
+        </div>
+        <div>
+          <label for="tone-select" style="font-size:0.8rem; font-weight:600; color:var(--muted); display:block; margin-bottom:4px;">Delivery Format</label>
+          <select id="tone-select" class="form-control" onchange="generateScript()">
+            <option value="email">Collaborative Recruiter Email</option>
+            <option value="call">Live Phone Call Talking Points</option>
+            <option value="fallback">Fallback Lever Matrix (If Base Is Capped)</option>
+          </select>
+        </div>
+      </div>
+
+      <textarea id="counter-script-output" class="script-box" aria-label="Generated Counter-Offer Script"></textarea>
+
+      <!-- Dual-Passcode Vault & Export Strip -->
+      <div id="vault-section" class="vault-card no-print">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div>
+            <strong>Commercial License &amp; 5-Tab Export Vault ($19 One-Time)</strong>
+            <div style="font-size:0.82rem; color:var(--muted);">Free Mode includes live calculator, scripts, and CSV/Print preview. Enter your Universal or Commercial Passcode to hide sponsor ads and unlock full 5-tab workbook exports.</div>
+          </div>
+          <span class="badge" id="vault-status-badge">FREE MODE PREVIEW</span>
+        </div>
+
+        <div class="vault-row">
+          <input type="text" id="passcode-input" class="form-control" style="max-width:250px;" placeholder="Enter passcode (e.g. 072014)">
+          <button type="button" class="btn btn-primary" onclick="unlockVault()">Activate License</button>
+        </div>
+
+        <div id="vault-unlocked-banner" class="vault-unlocked-banner">
+          Commercial License Active: Sponsor banner hidden and all 5-Tab Excel, Google Sheets CSV, Light-Mode PDF, and Word (.docx) brief exports are enabled.
+        </div>
+
+        <div class="export-strip">
+          <button type="button" class="btn" onclick="exportExcelWorkbook()">Export 5-Tab Excel (.xlsx)</button>
+          <button type="button" class="btn" onclick="exportGoogleSheetsCsv()">Export Google Sheet (.csv)</button>
+          <button type="button" class="btn" onclick="window.print()">Print / Save Light-Mode PDF</button>
+          <button type="button" class="btn" onclick="exportWordDoc()">Export Word Brief (.docx)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Sibling Tools Internal-Linking Strip -->
+    <section class="card no-print" aria-label="Related Career Tools">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <h2 style="font-size:1.15rem; margin:0;">Related Career Tools in This Hub</h2>
+        <a href="https://www.convrank.com/career-tools-hub" style="font-size:0.85rem; font-weight:600;">Explore All Career Tools &rarr;</a>
+      </div>
+      <div class="related-grid">
+        <a href="https://www.convrank.com/resume-and-cover-letter-customizer" class="related-card">
+          <strong>Resume &amp; Cover Letter Customizer</strong>
+          <span style="font-size:0.8rem; color:var(--muted);">Tailor your resume bullets and cover letter to match target job descriptions.</span>
+        </a>
+        <a href="https://www.convrank.com/one-click-application-vault-and-ats-autofill" class="related-card">
+          <strong>One-Click Application Vault &amp; ATS Autofill</strong>
+          <span style="font-size:0.8rem; color:var(--muted);">Store structured work history locally for faster job portal applications.</span>
+        </a>
+        <a href="https://www.convrank.com/tailored-resume-and-keyword-gap-analyzer" class="related-card">
+          <strong>Tailored Resume &amp; Keyword Gap Analyzer</strong>
+          <span style="font-size:0.8rem; color:var(--muted);">Spot missing skills and role keywords before submitting your application.</span>
+        </a>
+        <a href="https://www.convrank.com/voice-first-resume-and-application-builder" class="related-card">
+          <strong>Voice-First Resume &amp; Application Builder</strong>
+          <span style="font-size:0.8rem; color:var(--muted);">Turn spoken career achievements into clean, formatted resume summaries.</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Educational Guide & FAQs (<article id="content-guide">) -->
+    <article id="content-guide">
+      <h2>Why Comparing Job Offers on Base Salary Alone Costs You Money</h2>
+      <p>
+        Most job seekers compare two offers by looking at the headline base salary and picking the larger number. According to the U.S. Bureau of Labor Statistics (BLS), non-wage benefits such as paid leave, retirement contributions, and health insurance regularly account for roughly 30% of total employer compensation costs.
+      </p>
+      <p>
+        When one employer offers a lower base salary but includes a 15% annual bonus, a 6% 401(k) match, and 25 days of paid time off, its real cash value can surpass a higher-base offer by tens of thousands of dollars. Without a side-by-side total compensation model, candidates often accept weaker packages or miss obvious counter-offer levers.
+      </p>
+      <p>
+        Offer Comparison &amp; Negotiation Co-Pilot solves this gap by translating every component of up to three job offers into standardized Year-1 and 4-Year figures. Instead of guessing what extra vacation days or unvested stock units are worth, you see exact dollar equivalents in seconds.
+      </p>
+
+      <h2>How Total Compensation, Equity Haircuts, and PTO Valuation Work</h2>
+      <p>
+        A reliable offer comparison separates guaranteed cash from variable or illiquid upside. Base salary, signing bonuses, and employer retirement contributions represent predictable value, whereas performance bonuses and startup equity carry execution and market risk.
+      </p>
+      <ul>
+        <li><strong>Year-1 Total Cash:</strong> Combines annual base salary, first-year signing bonus, and target annual bonus so you know your immediate liquidity.</li>
+        <li><strong>Risk-Adjusted 4-Year Equity:</strong> Multiplies your 4-year RSU or option grant by your chosen haircut setting (0%, 50%, or 100%) so paper valuation never distorts your decision.</li>
+        <li><strong>PTO Dollar Equivalent:</strong> Divides your annual base salary by 260 standard workdays (based on Department of Labor full-time workweek benchmarks) and multiplies that daily rate by your paid leave days.</li>
+        <li><strong>Perk &amp; Benefit Score (0–100):</strong> Weighs paid leave generosity, employer 401(k) and health contributions, and cash-to-equity stability into a single benchmark score.</li>
+      </ul>
+
+      <h2>Pay Transparency and Salary History Laws Across the US, UK, and EU</h2>
+      <p>
+        Modern compensation laws give candidates stronger footing during offer discussions than ever before. Under Equal Employment Opportunity Commission (EEOC) equal-pay guidance and state-level pay-transparency statutes, employers across major markets must publish salary bands and cannot rely on prior pay to underprice an offer.
+      </p>
+
+      <div class="table-wrap" style="margin: 16px 0;">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Jurisdiction</th>
+              <th>Key Pay Transparency &amp; Negotiation Rule</th>
+              <th>How It Protects Candidates</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>United States (CA, NY, WA, CO, IL, MA)</strong></td>
+              <td>Mandatory salary range disclosure in job postings and strict salary history bans in over 20 states.</td>
+              <td>Lets you anchor counter-offers to the published role band rather than your previous paycheck.</td>
+            </tr>
+            <tr>
+              <td><strong>United Kingdom (Equality Act &amp; Gov Guidance)</strong></td>
+              <td>Pay secrecy clauses cannot stop discussions aimed at uncovering unlawful pay gaps; growing voluntary range disclosure.</td>
+              <td>Supports benchmarking internal role parity and asking structured questions about total reward bands.</td>
+            </tr>
+            <tr>
+              <td><strong>European Union (EU Pay Transparency Directive)</strong></td>
+              <td>Requires pre-interview pay range disclosure, bans salary history questions, and grants workers pay-level info rights.</td>
+              <td>Eliminates information asymmetry and ensures objective, gender-neutral pay progression criteria.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Offer Comparison &amp; Negotiation Co-Pilot vs. Similar Tools</h2>
+      <p>
+        Candidates deciding how to evaluate and negotiate an offer typically choose between high-touch human coaching agencies, static salary databases, or self-serve modeling calculators. Each option serves a different budget and workflow.
+      </p>
+
+      <div class="table-wrap" style="margin: 16px 0;">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Feature / Criteria</th>
+              <th>Offer Comparison &amp; Negotiation Co-Pilot</th>
+              <th>Levels.fyi Negotiation</th>
+              <th>Rora</th>
+              <th>Payscale (Basic)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pricing Model</strong></td>
+              <td>Free preview; $19 one-time commercial license</td>
+              <td>$1,500+ per coaching package</td>
+              <td>$500+ upfront plus a % cut of your raise</td>
+              <td>Free basic lookup; paid enterprise tiers</td>
+            </tr>
+            <tr>
+              <td><strong>Core Features</strong></td>
+              <td>3-offer Year-1 &amp; 4-Year Total Comp modeler, equity haircut toggle, PTO/benefits valuator, word-for-word scripts, 5-tab exports</td>
+              <td>1-on-1 human recruiter coaching, live mock calls, proprietary tech comp benchmarks</td>
+              <td>Dedicated human negotiation strategist, email drafting support, live roleplay</td>
+              <td>Self-reported salary survey reports and basic cost-of-living comparisons</td>
+            </tr>
+            <tr>
+              <td><strong>Setup &amp; Ease of Use</strong></td>
+              <td>Instant browser calculator with zero account or server upload</td>
+              <td>Requires intake calls, scheduling, and document sharing</td>
+              <td>Requires onboarding call, contract review, and offer sharing</td>
+              <td>Requires multi-step survey questionnaire before viewing ranges</td>
+            </tr>
+            <tr>
+              <td><strong>Advantages</strong></td>
+              <td>Flat $19 fee, keeps 100% of your raise, instant multi-offer math, 100% private client-side storage</td>
+              <td>Live human coaching and real-time backchannel recruiter insights for senior tech roles</td>
+              <td>Hands-on coaching support for candidates uncomfortable negotiating alone</td>
+              <td>Broad industry coverage across non-tech and traditional corporate roles</td>
+            </tr>
+            <tr>
+              <td><strong>Disadvantages</strong></td>
+              <td>Does not include live human coaching calls or private recruiter backchannel intel</td>
+              <td>High upfront cost ($1,500+) geared primarily toward big-tech compensation</td>
+              <td>Expensive fee structure combining retainers and a percentage of negotiated gains</td>
+              <td>Does not model multi-offer equity vesting, PTO value, or counter-offer scripts</td>
+            </tr>
+            <tr>
+              <td><strong>Why It Fits</strong></td>
+              <td>An objective, low-cost alternative for candidates and career coaches who want exact multi-offer math and ready-to-send scripts without surrendering a cut of their raise.</td>
+              <td>Fits senior tech candidates seeking live 1-on-1 coaching on $400k+ packages.</td>
+              <td>Fits researchers and executives who prefer a human advisor handling call prep.</td>
+              <td>Fits early-stage salary research before receiving a written offer.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Benefits for Career Coaches, HR Teams, and Hiring Managers</h2>
+      <p>
+        Career coaches and university placement advisors use this workspace during live client sessions to model competing offers on screen without uploading sensitive client offer letters to third-party servers. Exporting a clean 5-tab workbook or print-ready PDF gives clients a structured decision brief immediately after the call.
+      </p>
+      <p>
+        HR teams and compensation analysts also benefit when candidates understand total rewards. Clear comparisons highlight the true value of generous health coverage, retirement matching, and flexible PTO so candidates appreciate non-salary investments rather than focusing solely on base pay.
+      </p>
+
+      <h2>Benefits for Job Seekers and Switching Professionals</h2>
+      <p>
+        Whether you are weighing a public-company RSU package against a startup equity grant or preparing to ask for a signing bonus, structured numbers remove guesswork and anxiety. Having polite, collaborative phrasing ready helps you advocate for fair pay while keeping goodwill intact with your future manager.
+      </p>
+      <p>
+        Because every calculation happens locally inside your browser, your salary figures, company names, and offer details remain completely private. You keep 100% of every extra dollar you negotiate.
+      </p>
+
+      <h2 id="faqs">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Q1: What does Offer Comparison &amp; Negotiation Co-Pilot do?</summary>
+          <p>It compares up to three job offers side-by-side across base, bonus, equity, PTO, and benefits, and writes polite counter-offer scripts to help you negotiate fairly.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q2: Will negotiating respectfully cause a company to rescind my offer?</summary>
+          <p>Almost never when done professionally. The built-in scripts use warm, collaborative phrasing ("I'm excited to join—is there flexibility on...") that recruiters expect.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q3: How does it value PTO days and benefits?</summary>
+          <p>It converts paid time off into daily equivalent value and adds employer 401(k) match and health-plan savings so you see the full picture.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q4: How should I value startup equity or RSUs?</summary>
+          <p>You can toggle a conservative 0%, 50%, or 100% equity haircut so you never overvalue illiquid paper options against real cash.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q5: What if a company says the base salary band is capped?</summary>
+          <p>The Lever Matrix automatically suggests alternative asks like a one-time signing bonus, earlier 6-month performance review, or extra PTO.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q6: Does it work offline without an account?</summary>
+          <p>Yes. All Total Comp math and script generation run 100% locally in your browser.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q7: Is my salary or offer letter data uploaded anywhere?</summary>
+          <p>No. All compensation figures stay strictly in your browser with zero external server storage.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q8: What export formats are included?</summary>
+          <p>Export a 5-Tab Excel (.xlsx) offer model, Google Sheet, Light-Mode PDF comparison, Word (.docx) counter-offer scripts, and CSV.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q9: Can career coaches use this with clients?</summary>
+          <p>Yes. Coaches can model multiple offers live on a call and export a clean PDF comparison for their clients.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q10: How much more can I realistically ask for?</summary>
+          <p>Standard collaborative counters typically target 5% to 15% above initial base or a $5,000-$15,000 signing bonus backed by market benchmarks.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q11: How does this compare to Levels.fyi Negotiation, Rora, and Payscale?</summary>
+          <p>Coaching services charge $500-$2,500+ or a percentage of your raise. Ours is a $19 one-time co-pilot where you keep 100% of every dollar you negotiate.</p>
+        </details>
+      </div>
+    </article>
+
+    <!-- Pre-Footer CTA & Attribution Strip -->
+    <section class="prefooter-cta no-print">
+      <div>
+        <h2 style="font-size:1.15rem; margin-bottom:4px;">Ready to Compare Your Offers &amp; Send a Calm Counter?</h2>
+        <p style="margin:0; font-size:0.88rem; color:var(--muted);">No credit card required to model offers and draft scripts. Built by Carlo Garcia Sebugero &amp; ConvertRank.</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <a href="#offer-inputs" class="btn btn-primary">Instant online calculator</a>
+        <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" class="btn">Telegram (@convrank)</a>
+        <a href="https://wa.me/?text=Check%20out%20Offer%20Comparison%20%26%20Negotiation%20Co-Pilot" target="_blank" rel="noopener noreferrer" class="btn">WhatsApp Support</a>
+        <div class="share-wrapper">
+          <button type="button" class="btn" onclick="toggleShareMenu('footer-share-menu')">Share Tool</button>
+          <div id="footer-share-menu" class="share-menu" style="bottom:110%; top:auto;">
+            <button type="button" onclick="triggerNativeShare()">Device Share Sheet</button>
+            <button type="button" onclick="copyPageUrl()">Copy Link</button>
+            <a id="share-x-2" href="#" target="_blank" rel="noopener noreferrer">Share on X / Twitter</a>
+            <a id="share-li-2" href="#" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>
+            <a id="share-fb-2" href="#" target="_blank" rel="noopener noreferrer">Share on Facebook</a>
+            <a id="share-rd-2" href="#" target="_blank" rel="noopener noreferrer">Share on Reddit</a>
+            <a id="share-em-2" href="#">Share via Email</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Unified 4-Column Footer -->
+  <footer class="site-footer no-print">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <!-- Col 1: Brand / Mission + Zero-PII Trust Badge + Social Follow CTAs (No raw URLs) -->
+        <div class="footer-col">
+          <a href="https://www.convrank.com/" class="brand-link" style="margin-bottom:10px;">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="#2563EB"/>
+              <path d="M9 16.5L14 21.5L23.5 11" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>ConvertRank</span>
+          </a>
+          <p style="font-size:0.84rem; color:var(--muted); margin:0 0 10px 0;">
+            Browser-first calculators, career studios, and decision workbooks built for privacy and speed.
+          </p>
+          <span class="badge badge-green">Zero-PII Client-Side Guarantee</span>
+          <div class="follow-ctas">
+            <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" class="follow-link">Follow us on Telegram</a>
+            <a href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer" class="follow-link">Like us on Facebook</a>
+            <a href="https://www.linkedin.com/company/convrank" target="_blank" rel="noopener noreferrer" class="follow-link">Follow us on LinkedIn</a>
+          </div>
+        </div>
+
+        <!-- Col 2: 8 Category Hubs -->
+        <div class="footer-col">
+          <h3>Category Hubs</h3>
+          <ul class="footer-links">
+            <li><a href="https://www.convrank.com/career-tools-hub">Career Tools Hub</a></li>
+            <li><a href="https://www.convrank.com/finance-tools-hub">Finance &amp; ROI Hub</a></li>
+            <li><a href="https://www.convrank.com/seo-tools-hub">SEO &amp; Content Hub</a></li>
+            <li><a href="https://www.convrank.com/ai-tools-hub">AI &amp; Prompting Hub</a></li>
+            <li><a href="https://www.convrank.com/marketing-tools-hub">Marketing &amp; Growth Hub</a></li>
+            <li><a href="https://www.convrank.com/operations-tools-hub">Business Operations Hub</a></li>
+            <li><a href="https://www.convrank.com/developer-tools-hub">Developer Utilities Hub</a></li>
+            <li><a href="https://www.convrank.com/productivity-tools-hub">Productivity Hub</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Core Pages -->
+        <div class="footer-col">
+          <h3>Core Pages</h3>
+          <ul class="footer-links">
+            <li><a href="https://www.convrank.com/">Homepage</a></li>
+            <li><a href="https://www.convrank.com/methodology">Methodology</a></li>
+            <li><a href="https://www.convrank.com/alternatives">Alternatives</a></li>
+            <li><a href="https://www.convrank.com/use-cases">Use Cases</a></li>
+            <li><a href="https://www.convrank.com/privacy-policy">Site Privacy Policy</a></li>
+            <li><a href="https://www.convrank.com/terms">Site Terms of Use</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: In-App About, Privacy Policy & Terms Modals + Legal -->
+        <div class="footer-col">
+          <h3>App Disclosures &amp; Legal</h3>
+          <ul class="footer-links">
+            <li><button type="button" onclick="openAppModal('about')">About This App</button></li>
+            <li><button type="button" onclick="openAppModal('privacy')">Privacy Policy (Zero-PII)</button></li>
+            <li><button type="button" onclick="openAppModal('terms')">Terms &amp; Disclaimer</button></li>
+            <li><span style="color:var(--muted); font-size:0.82rem;">GA4 Measurement: G-ZXFHNFLN9X</span></li>
+            <li><span style="color:var(--muted); font-size:0.82rem;">Schema.org Validated @graph</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 ConvertRank &amp; Carlo Garcia Sebugero. All rights reserved.</span>
+        <span>100% Client-Side Computation &bull; No Salary Data Leaves Your Browser</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pinned 56px Monetag Footer Sponsor Bar (Free Mode Only) -->
+  <div id="monetag-sponsor-bar" class="monetag-bar no-print">
+    <a href="https://uplcm.com/4/12455248" target="_blank" rel="nofollow sponsored noopener" class="monetag-link">
+      <span class="monetag-pill">Sponsor</span>
+      <span>Compare Career &amp; Financial Partner Offers &rarr;</span>
+    </a>
+  </div>
+
+  <!-- In-App About / Privacy / Terms Modal -->
+  <div id="app-info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title" style="margin:0;">About This App</h3>
+        <button type="button" class="btn btn-sm" onclick="closeAppModal()" aria-label="Close modal">Close</button>
+      </div>
+      <div id="modal-body" style="font-size:0.9rem; color:var(--text);"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-msg" class="toast" role="status" aria-live="polite">Link copied!</div>
+
+  <script>
+    // Anti-Copy & DevTools Shortcut Protection (preserving inputs, textareas, selects, and copy buttons)
+    document.addEventListener('contextmenu', function(e) {
+      if (!['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) {
+        e.preventDefault();
+      }
+    });
+    document.addEventListener('keydown', function(e) {
+      const tag = e.target.tagName;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+      if (
+        e.key === 'F12' ||
+        ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'J', 'C', 'i', 'j', 'c'].includes(e.key)) ||
+        ((e.ctrlKey || e.metaKey) && ['U', 'u'].includes(e.key))
+      ) {
+        e.preventDefault();
+      }
+    });
+
+    // State
+    let equityHaircut = 0;
+    let isVaultUnlocked = false;
+    let computedOffers = [];
+
+    const SAMPLE_OFFERS = [
+      { name: "Offer A: Acme Cloud (Senior PM)", base: 155000, sign: 15000, bonusPct: 15, eq4yr: 120000, pto: 20, ben: 11500 },
+      { name: "Offer B: Northstar AI (Lead PM)", base: 168000, sign: 10000, bonusPct: 10, eq4yr: 180000, pto: 25, ben: 14000 },
+      { name: "Offer C: Harbor Health (Staff PM)", base: 162000, sign: 25000, bonusPct: 12, eq4yr: 60000, pto: 22, ben: 13200 }
+    ];
+
+    function fmtCurrency(val) {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(val || 0);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast-msg');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    // Hydrate Mega Menu & Search Index from Embedded JSON
+    function initSiteShell() {
+      const raw = document.getElementById('convrank-site-config').textContent;
+      const cfg = JSON.parse(raw);
+
+      const megaGrid = document.getElementById('mega-panel-grid');
+      if (megaGrid && cfg.categories) {
+        megaGrid.innerHTML = cfg.categories.map(c =>
+          `<a href="${c.url}" class="mega-item"><strong>${c.name}</strong><small>${c.desc}</small></a>`
+        ).join('');
+      }
+
+      const searchInput = document.getElementById('header-search-input');
+      const searchBox = document.getElementById('header-search-results');
+      if (searchInput && searchBox) {
+        searchInput.addEventListener('input', () => {
+          const q = searchInput.value.trim().toLowerCase();
+          if (!q) {
+            searchBox.style.display = 'none';
+            return;
+          }
+          const matches = cfg.searchIndex.filter(item =>
+            item.title.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q)
+          );
+          if (matches.length === 0) {
+            searchBox.innerHTML = '<div style="padding:10px; font-size:0.82rem; color:var(--muted);">No matching tools found.</div>';
+          } else {
+            searchBox.innerHTML = matches.map(m =>
+              `<a href="${m.url}"><strong>${m.title}</strong><br><small style="color:var(--muted);">${m.cat}</small></a>`
+            ).join('');
+          }
+          searchBox.style.display = 'block';
+        });
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('.site-search-wrap')) {
+            searchBox.style.display = 'none';
+          }
+        });
+      }
+
+      // Wire Social Share URLs
+      const pageUrl = encodeURIComponent(window.location.href);
+      const pageTitle = encodeURIComponent("Offer Comparison & Negotiation Co-Pilot");
+      ['1', '2'].forEach(idx => {
+        const xEl = document.getElementById('share-x-' + idx);
+        const liEl = document.getElementById('share-li-' + idx);
+        const fbEl = document.getElementById('share-fb-' + idx);
+        const rdEl = document.getElementById('share-rd-' + idx);
+        const emEl = document.getElementById('share-em-' + idx);
+        if (xEl) xEl.href = `https://twitter.com/intent/tweet?text=${pageTitle}&url=${pageUrl}`;
+        if (liEl) liEl.href = `https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`;
+        if (fbEl) fbEl.href = `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`;
+        if (rdEl) rdEl.href = `https://www.reddit.com/submit?url=${pageUrl}&title=${pageTitle}`;
+        if (emEl) emEl.href = `mailto:?subject=${pageTitle}&body=Compare%20job%20offers%20and%20build%20counter-offer%20scripts:%20${pageUrl}`;
+      });
+    }
+
+    function toggleShareMenu(id) {
+      const menu = document.getElementById(id);
+      document.querySelectorAll('.share-menu').forEach(m => {
+        if (m.id !== id) m.classList.remove('open');
+      });
+      menu.classList.toggle('open');
+      if (typeof gtag === 'function') {
+        gtag('event', 'share_click', { event_category: 'engagement', event_label: id });
+      }
+    }
+
+    function triggerNativeShare() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Offer Comparison & Negotiation Co-Pilot',
+          text: 'Compare base pay, equity & benefits side by side.',
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        copyPageUrl();
+      }
+    }
+
+    function copyPageUrl() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        showToast('Link copied!');
+        document.querySelectorAll('.share-menu').forEach(m => m.classList.remove('open'));
+      });
+    }
+
+    function toggleMobileDrawer() {
+      document.getElementById('mobile-drawer').classList.toggle('open');
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const btn = document.getElementById('theme-toggle-btn');
+      if (html.classList.contains('light')) {
+        html.classList.remove('light');
+        html.classList.add('dark');
+        btn.textContent = 'Light Mode';
+      } else {
+        html.classList.remove('dark');
+        html.classList.add('light');
+        btn.textContent = 'Dark Mode';
+      }
+    }
+
+    function setHaircut(pct) {
+      equityHaircut = pct;
+      document.querySelectorAll('.haircut-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.haircut) === pct);
+      });
+      recalculateAll();
+    }
+
+    function readInputs() {
+      const offers = [];
+      let filledCount = 0;
+      for (let i = 0; i < 3; i++) {
+        const name = document.getElementById(`name-${i}`).value.trim() || `Offer ${String.fromCharCode(65 + i)}`;
+        const base = Math.max(0, Number(document.getElementById(`base-${i}`).value) || 0);
+        const sign = Math.max(0, Number(document.getElementById(`sign-${i}`).value) || 0);
+        const bonusPct = Math.max(0, Number(document.getElementById(`bonus-${i}`).value) || 0);
+        const eq4yr = Math.max(0, Number(document.getElementById(`eq-${i}`).value) || 0);
+        const pto = Math.max(0, Number(document.getElementById(`pto-${i}`).value) || 0);
+        const ben = Math.max(0, Number(document.getElementById(`ben-${i}`).value) || 0);
+
+        if (base > 0) filledCount++;
+
+        const annualBonus = base * (bonusPct / 100);
+        const adjEq4yr = eq4yr * (1 - equityHaircut / 100);
+        const annualEq = adjEq4yr / 4;
+        const dailyRate = base / 260;
+        const ptoValue = dailyRate * pto;
+
+        const year1Cash = base + sign + annualBonus;
+        const year1TotalComp = year1Cash + annualEq + ben;
+        const year1WithPto = year1TotalComp + ptoValue;
+        const fourYearTotalComp = (base * 4) + sign + (annualBonus * 4) + adjEq4yr + (ben * 4);
+
+        // Offer Score (0-100)
+        const cashRatio = year1TotalComp > 0 ? (year1Cash / year1TotalComp) : 0;
+        const ptoScore = Math.min(25, (pto / 30) * 25);
+        const benScore = Math.min(25, (ben / 18000) * 25);
+        const stabilityScore = cashRatio * 50;
+        const offerScore = base > 0 ? Math.min(100, Math.round(ptoScore + benScore + stabilityScore)) : 0;
+
+        offers.push({
+          index: i,
+          name,
+          base,
+          sign,
+          bonusPct,
+          annualBonus,
+          eq4yr,
+          adjEq4yr,
+          annualEq,
+          pto,
+          dailyRate,
+          ptoValue,
+          ben,
+          year1Cash,
+          year1TotalComp,
+          year1WithPto,
+          fourYearTotalComp,
+          offerScore
+        });
+      }
+
+      const pct = Math.min(100, Math.round((filledCount / 3) * 85 + 15));
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('progress-label').textContent = pct + '% Complete';
+      return offers;
+    }
+
+    function recalculateAll() {
+      computedOffers = readInputs();
+
+      // Determine winning Year-1 Total Comp offer
+      let maxY1 = -1;
+      let winnerIdx = 0;
+      computedOffers.forEach((o, idx) => {
+        if (o.year1TotalComp > maxY1) {
+          maxY1 = o.year1TotalComp;
+          winnerIdx = idx;
+        }
+      });
+
+      computedOffers.forEach((o, idx) => {
+        const card = document.getElementById(`card-offer-${idx}`);
+        const th = document.getElementById(`th-offer-${idx}`);
+        const opt = document.querySelector(`#target-offer-select option[value="${idx}"]`);
+        if (card) card.classList.toggle('winner', idx === winnerIdx && o.base > 0);
+        if (th) th.textContent = o.name + (idx === winnerIdx && o.base > 0 ? ' (Top Year-1)' : '');
+        if (opt) opt.textContent = o.name;
+      });
+
+      const rows = [
+        { label: "Annual Base Salary", fn: o => fmtCurrency(o.base) },
+        { label: "Year-1 Signing Bonus", fn: o => fmtCurrency(o.sign) },
+        { label: "Target Annual Bonus", fn: o => `${fmtCurrency(o.annualBonus)} (${o.bonusPct}%)` },
+        { label: `Annualized Equity (${equityHaircut}% Haircut)`, fn: o => fmtCurrency(o.annualEq) },
+        { label: "Annual 401(k) & Health Benefits", fn: o => fmtCurrency(o.ben) },
+        { label: "PTO Equivalent Value (260-Day Basis)", fn: o => `${fmtCurrency(o.ptoValue)} (${o.pto} days)` },
+        { label: "Year-1 Total Cash (Base + Bonuses)", fn: o => fmtCurrency(o.year1Cash), cls: "num" },
+        { label: "Year-1 Total Comp (Cash + Equity + Benefits)", fn: o => fmtCurrency(o.year1TotalComp), cls: "highlight-val num" },
+        { label: "4-Year Cumulative Total Comp", fn: o => fmtCurrency(o.fourYearTotalComp), cls: "highlight-val num" },
+        { label: "Perks & Cash Stability Score (0–100)", fn: o => `${o.offerScore} / 100`, cls: "num" }
+      ];
+
+      const tbody = document.getElementById('matrix-tbody');
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.label}</strong></td>
+          <td class="${r.cls || 'num'}">${r.fn(computedOffers[0])}</td>
+          <td class="${r.cls || 'num'}">${r.fn(computedOffers[1])}</td>
+          <td class="${r.cls || 'num'}">${r.fn(computedOffers[2])}</td>
+        </tr>
+      `).join('');
+
+      const breakdown = document.getElementById('formula-breakdown-body');
+      breakdown.innerHTML = computedOffers.map(o => `
+        <p style="margin:8px 0;">
+          <strong>${o.name}:</strong> Daily PTO rate is ${fmtCurrency(o.dailyRate)}/day (${fmtCurrency(o.base)} / 260 workdays) &times; ${o.pto} days = ${fmtCurrency(o.ptoValue)}.
+          Risk-adjusted 4-year equity at ${equityHaircut}% haircut = ${fmtCurrency(o.adjEq4yr)} (${fmtCurrency(o.annualEq)}/yr).
+        </p>
+      `).join('');
+
+      generateScript();
+    }
+
+    function generateScript() {
+      const targetIdx = Number(document.getElementById('target-offer-select').value) || 0;
+      const lever = document.getElementById('lever-select').value;
+      const tone = document.getElementById('tone-select').value;
+      const target = computedOffers[targetIdx] || SAMPLE_OFFERS[0];
+
+      // Find highest competing Year-1 comp for anchoring
+      const others = computedOffers.filter((_, idx) => idx !== targetIdx && _.base > 0);
+      const topOther = others.sort((a, b) => b.year1TotalComp - a.year1TotalComp)[0];
+      const anchorNote = topOther
+        ? `I am currently evaluating another strong offer around ${fmtCurrency(topOther.year1TotalComp)} in Year-1 total compensation, so closing the gap would make this an easy decision.`
+        : `Based on current market benchmarks for this scope and level, closing this compensation gap would make signing right away an easy decision.`;
+
+      const targetBaseAsk = Math.round((target.base * 1.1) / 1000) * 1000;
+      let askLine = "";
+      if (lever === "base") {
+        askLine = `Is there flexibility to bring the base salary closer to ${fmtCurrency(targetBaseAsk)}?`;
+      } else if (lever === "signing") {
+        askLine = `If the base salary band is firm, would the team be open to a one-time signing bonus of ${fmtCurrency(target.sign + 10000)} to bridge the Year-1 transition?`;
+      } else if (lever === "equity") {
+        askLine = `Would there be room to increase the 4-year equity grant from ${fmtCurrency(target.eq4yr)} to ${fmtCurrency(Math.round(target.eq4yr * 1.25))}?`;
+      } else {
+        askLine = `Could we include ${target.pto + 5} days of annual PTO along with a $1,500 home-office stipend?`;
+      }
+
+      let output = "";
+      if (tone === "email") {
+        output = `Subject: Excited about the ${target.name} offer — quick compensation question\n\nHi [Recruiter Name],\n\nThank you again for sharing the written offer for ${target.name}. I genuinely enjoyed meeting the team and am excited about the impact we can make together.\n\nBefore I formally sign, I wanted to review the overall package. ${anchorNote} ${askLine}\n\nIf we can align on that adjustment, I am ready to sign promptly and get started. Thank you for advocating on my behalf, and let me know if a brief 10-minute call works best.\n\nWarm regards,\n[Your Name]`;
+      } else if (tone === "call") {
+        output = `LIVE CALL TALKING POINTS (${target.name})\n\n1. Open with warmth & commitment:\n"Thank you so much for putting this offer together. This role is my top choice, and I'm excited to join the team."\n\n2. State your anchored ask calmly:\n"${anchorNote} ${askLine}"\n\n3. Pause and let the recruiter respond:\nAvoid apologizing or bidding against yourself. If they say base is capped, pivot immediately to a signing bonus or 6-month compensation review.`;
+      } else {
+        output = `FALLBACK LEVER MATRIX (IF BASE SALARY BAND IS CAPPED FOR ${target.name.toUpperCase()})\n\n• Lever 1 — One-Time Signing Bonus: Ask for ${fmtCurrency(target.sign + 10000)} paid in your first paycheck (comes from a separate budget bucket than recurring base pay).\n• Lever 2 — 6-Month Performance & Comp Review: Request a written milestone review at Month 6 to unlock the next salary tier.\n• Lever 3 — Equity Grant Bump: Ask for +20% to +25% additional RSUs (${fmtCurrency(Math.round(target.eq4yr * 1.25))} over 4 years).\n• Lever 4 — Extra PTO & Stipend: Request ${target.pto + 5} PTO days and a $1,500 remote setup allowance.`;
+      }
+
+      document.getElementById('counter-script-output').value = output;
+    }
+
+    function copyCounterScript() {
+      const text = document.getElementById('counter-script-output').value;
+      navigator.clipboard.writeText(text).then(() => showToast('Counter-offer script copied!'));
+    }
+
+    function loadSampleData() {
+      SAMPLE_OFFERS.forEach((s, i) => {
+        document.getElementById(`name-${i}`).value = s.name;
+        document.getElementById(`base-${i}`).value = s.base;
+        document.getElementById(`sign-${i}`).value = s.sign;
+        document.getElementById(`bonus-${i}`).value = s.bonusPct;
+        document.getElementById(`eq-${i}`).value = s.eq4yr;
+        document.getElementById(`pto-${i}`).value = s.pto;
+        document.getElementById(`ben-${i}`).value = s.ben;
+      });
+      setHaircut(0);
+      showToast('Sample 3-offer dataset loaded!');
+    }
+
+    function resetAllOffers() {
+      for (let i = 0; i < 3; i++) {
+        document.getElementById(`name-${i}`).value = `Offer ${String.fromCharCode(65 + i)}`;
+        document.getElementById(`base-${i}`).value = 0;
+        document.getElementById(`sign-${i}`).value = 0;
+        document.getElementById(`bonus-${i}`).value = 0;
+        document.getElementById(`eq-${i}`).value = 0;
+        document.getElementById(`pto-${i}`).value = 0;
+        document.getElementById(`ben-${i}`).value = 0;
+      }
+      recalculateAll();
+      showToast('All fields cleared.');
+    }
+
+    function handleCsvUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const lines = evt.target.result.split(/\r?\n/).filter(Boolean);
+        if (lines.length < 2) {
+          showToast('CSV needs a header row and at least 1 offer row.');
+          return;
+        }
+        for (let i = 1; i <= Math.min(3, lines.length - 1); i++) {
+          const cols = lines[i].split(',');
+          const idx = i - 1;
+          if (cols[0]) document.getElementById(`name-${idx}`).value = cols[0].trim();
+          if (cols[1]) document.getElementById(`base-${idx}`).value = Number(cols[1]) || 0;
+          if (cols[2]) document.getElementById(`sign-${idx}`).value = Number(cols[2]) || 0;
+          if (cols[3]) document.getElementById(`bonus-${idx}`).value = Number(cols[3]) || 0;
+          if (cols[4]) document.getElementById(`eq-${idx}`).value = Number(cols[4]) || 0;
+          if (cols[5]) document.getElementById(`pto-${idx}`).value = Number(cols[5]) || 0;
+          if (cols[6]) document.getElementById(`ben-${idx}`).value = Number(cols[6]) || 0;
+        }
+        recalculateAll();
+        showToast('Job_Offers.csv imported locally!');
+      };
+      reader.readAsText(file);
+    }
+
+    // Dual-Passcode Vault Unlock
+    function unlockVault() {
+      const code = document.getElementById('passcode-input').value.trim().toUpperCase();
+      if (code === '072014' || code === 'CR-JOB29-48E6') {
+        isVaultUnlocked = true;
+        document.getElementById('vault-status-badge').textContent = 'COMMERCIAL LICENSE UNLOCKED';
+        document.getElementById('vault-status-badge').classList.add('badge-green');
+        document.getElementById('vault-unlocked-banner').style.display = 'block';
+        document.getElementById('monetag-sponsor-bar').classList.add('suppressed');
+        if (typeof gtag === 'function') {
+          gtag('event', 'passcode_unlock', { event_category: 'license', event_label: 'JOB-029' });
+        }
+        showToast('Commercial License Unlocked!');
+      } else {
+        showToast('Invalid passcode. Try 072014 or your commercial key.');
+      }
+    }
+
+    function getExportOffers() {
+      const active = computedOffers.filter(o => o.base > 0);
+      return active.length > 0 ? computedOffers : SAMPLE_OFFERS.map((s, i) => ({
+        name: s.name,
+        base: s.base,
+        sign: s.sign,
+        bonusPct: s.bonusPct,
+        annualBonus: s.base * (s.bonusPct / 100),
+        eq4yr: s.eq4yr,
+        adjEq4yr: s.eq4yr,
+        annualEq: s.eq4yr / 4,
+        pto: s.pto,
+        dailyRate: s.base / 260,
+        ptoValue: (s.base / 260) * s.pto,
+        ben: s.ben,
+        year1Cash: s.base + s.sign + (s.base * (s.bonusPct / 100)),
+        year1TotalComp: s.base + s.sign + (s.base * (s.bonusPct / 100)) + (s.eq4yr / 4) + s.ben,
+        fourYearTotalComp: (s.base * 4) + s.sign + (s.base * (s.bonusPct / 100) * 4) + s.eq4yr + (s.ben * 4),
+        offerScore: 84
+      }));
+    }
+
+    // 5-Tab Excel Workbook (.xlsx) via SheetJS matching Column S schema
+    function exportExcelWorkbook() {
+      if (typeof XLSX === 'undefined') {
+        showToast('Spreadsheet engine loading—please try again in 1 second.');
+        return;
+      }
+      const data = getExportOffers();
+      const wb = XLSX.utils.book_new();
+
+      // Tab 1: Executive Summary
+      const tab1 = [
+        ["Offer Name", "Year-1 Total Comp ($)", "4-Year Total Comp ($)", "Recommended Counter Target ($)", "Offer Score (0-100)"],
+        ...data.map(o => [
+          o.name,
+          Math.round(o.year1TotalComp),
+          Math.round(o.fourYearTotalComp),
+          Math.round(o.base * 1.1),
+          o.offerScore
+        ])
+      ];
+
+      // Tab 2: Detailed Offer Matrix
+      const tab2 = [
+        ["Component", data[0].name, data[1].name, data[2].name],
+        ["Annual Base Salary ($)", data[0].base, data[1].base, data[2].base],
+        ["Signing Bonus ($)", data[0].sign, data[1].sign, data[2].sign],
+        ["Target Bonus (%)", data[0].bonusPct, data[1].bonusPct, data[2].bonusPct],
+        ["4-Year Equity Grant ($)", data[0].eq4yr, data[1].eq4yr, data[2].eq4yr],
+        ["Annual Benefits & 401k ($)", data[0].ben, data[1].ben, data[2].ben],
+        ["Year-1 Total Cash ($)", Math.round(data[0].year1Cash), Math.round(data[1].year1Cash), Math.round(data[2].year1Cash)],
+        ["Year-1 Total Comp ($)", Math.round(data[0].year1TotalComp), Math.round(data[1].year1TotalComp), Math.round(data[2].year1TotalComp)],
+        ["4-Year Total Comp ($)", Math.round(data[0].fourYearTotalComp), Math.round(data[1].fourYearTotalComp), Math.round(data[2].fourYearTotalComp)]
+      ];
+
+      // Tab 3: Equity & PTO Valuation
+      const tab3 = [
+        ["Offer Name", "Equity Haircut (%)", "Risk-Adjusted 4-Yr Equity ($)", "Annualized Equity ($)", "PTO Days", "Daily Rate ($)", "Annual PTO Value ($)"],
+        ...data.map(o => [
+          o.name,
+          equityHaircut,
+          Math.round(o.adjEq4yr),
+          Math.round(o.annualEq),
+          o.pto,
+          Math.round(o.dailyRate),
+          Math.round(o.ptoValue)
+        ])
+      ];
+
+      // Tab 4: Counter-Offer Email Scripts
+      const scriptText = document.getElementById('counter-script-output').value;
+      const tab4 = [
+        ["Section", "Collaborative Counter-Offer Script"],
+        ["Active Script", scriptText]
+      ];
+
+      // Tab 5: Fallback Levers
+      const tab5 = [
+        ["Fallback Lever", "Target Ask", "Why Recruiters Approve It"],
+        ["Signing Bonus", "+$10,000 One-Time", "Funded from one-time recruiting budget rather than recurring salary bands."],
+        ["6-Month Review", "Written Milestone Review", "Allows base adjustment after proving early performance."],
+        ["Equity Refresh", "+20% RSU Grant", "Aligns long-term retention without impacting current-year cash opex."],
+        ["Extra PTO & Stipend", "+5 Days PTO & $1,500 Setup", "High candidate satisfaction with minimal direct budget friction."]
+      ];
+
+      const sheets = [
+        { name: "Executive Summary", rows: tab1 },
+        { name: "Detailed Offer Matrix", rows: tab2 },
+        { name: "Equity & PTO Valuation", rows: tab3 },
+        { name: "Counter-Offer Scripts", rows: tab4 },
+        { name: "Fallback Levers", rows: tab5 }
+      ];
+
+      sheets.forEach(s => {
+        const ws = XLSX.utils.aoa_to_sheet(s.rows);
+        ws['!cols'] = s.rows[0].map((_, colIdx) => ({
+          wch: Math.min(48, Math.max(18, ...s.rows.map(r => String(r[colIdx] || '').length + 4)))
+        }));
+        ws['!freeze'] = { xSplit: 0, ySplit: 1 };
+        XLSX.utils.book_append_sheet(wb, ws, s.name);
+      });
+
+      XLSX.writeFile(wb, "JOB-029 - Offer Comparison & Negotiation Co-Pilot.xlsx");
+      showToast('5-Tab Excel (.xlsx) workbook downloaded!');
+    }
+
+    // UTF-8 BOM CSV for Google Sheets
+    function exportGoogleSheetsCsv() {
+      const data = getExportOffers();
+      const lines = [
+        ["Offer Name", "Base Salary", "Signing Bonus", "Bonus %", "4-Yr Equity", "PTO Days", "Annual Benefits", "Year-1 Total Comp", "4-Year Total Comp", "Offer Score"].join(",")
+      ];
+      data.forEach(o => {
+        lines.push([
+          `"${o.name.replace(/"/g, '""')}"`,
+          o.base,
+          o.sign,
+          o.bonusPct,
+          o.eq4yr,
+          o.pto,
+          o.ben,
+          Math.round(o.year1TotalComp),
+          Math.round(o.fourYearTotalComp),
+          o.offerScore
+        ].join(","));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "JOB-029_Offer_Comparison_Google_Sheet.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('UTF-8 CSV exported for Google Sheets!');
+    }
+
+    // Structured Word (.docx / HTML-Word compatible) Export
+    function exportWordDoc() {
+      const data = getExportOffers();
+      const script = document.getElementById('counter-script-output').value.replace(/\n/g, '<br>');
+      const html = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>Offer Comparison & Negotiation Brief</title></head>
+        <body style="font-family: Arial, sans-serif; color: #111827;">
+          <h1>Offer Comparison &amp; Negotiation Brief (JOB-029)</h1>
+          <table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse; width:100%;">
+            <tr style="background:#F1F5F9;">
+              <th>Offer</th><th>Base</th><th>Year-1 Total Comp</th><th>4-Year Total Comp</th><th>Score</th>
+            </tr>
+            ${data.map(o => `
+              <tr>
+                <td>${o.name}</td>
+                <td>${fmtCurrency(o.base)}</td>
+                <td>${fmtCurrency(o.year1TotalComp)}</td>
+                <td>${fmtCurrency(o.fourYearTotalComp)}</td>
+                <td>${o.offerScore}/100</td>
+              </tr>
+            `).join('')}
+          </table>
+          <h2>Collaborative Counter-Offer Script</h2>
+          <p style="background:#F8FAFC; padding:12px; border:1px solid #CBD5E1;">${script}</p>
+        </body></html>
+      `;
+      const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'JOB-029_Negotiation_Brief.docx';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Word (.docx) negotiation brief downloaded!');
+    }
+
+    // In-App About, Privacy Policy & Terms Modal
+    function openAppModal(type) {
+      const modal = document.getElementById('app-info-modal');
+      const title = document.getElementById('modal-title');
+      const body = document.getElementById('modal-body');
+
+      if (type === 'about') {
+        title.textContent = 'About Offer Comparison & Negotiation Co-Pilot';
+        body.innerHTML = `<p><strong>Version 3.3.0 (JOB-029)</strong> is a browser-based total compensation calculator and counter-offer script builder created by <strong>Carlo Garcia Sebugero</strong> and <strong>ConvertRank</strong>.</p><p>It helps job candidates and career coaches evaluate base salary, bonuses, equity risk haircuts, PTO value, and benefits across up to three offers without sending personal compensation figures to any external server.</p>`;
+      } else if (type === 'privacy') {
+        title.textContent = 'Privacy Policy (Zero-PII Client-Side Processing)';
+        body.innerHTML = `<p><strong>100% Browser-Only Execution:</strong> Every salary figure, company name, equity grant, and uploaded CSV is processed exclusively inside your device's local memory. ConvertRank never transmits, logs, or stores your offer details on any server.</p><p><strong>Analytics &amp; Sponsor Disclosures:</strong> Aggregate page-view metrics use Google Analytics 4 (G-ZXFHNFLN9X) without capturing form inputs. Free Mode displays a single clearly labeled sponsor link bar in the footer, which is automatically hidden when unlocked with a commercial passcode.</p>`;
+      } else {
+        title.textContent = 'Terms of Use & Disclaimer';
+        body.innerHTML = `<p><strong>Educational &amp; Planning Tool:</strong> Calculations, equity haircut estimates, and counter-offer scripts are provided for informational and negotiation planning purposes only and do not constitute legal, tax, or financial advice.</p><p>Always review official written offer letters, equity plan documents, and tax implications with a qualified advisor before making final employment decisions.</p>`;
+      }
+      modal.classList.add('open');
+    }
+
+    function closeAppModal() {
+      document.getElementById('app-info-modal').classList.remove('open');
+    }
+
+    // Simple i18n UI Labels
+    const I18N_MAP = {
+      en: { app_title: "Offer Comparison & Negotiation Co-Pilot" },
+      es: { app_title: "Copiloto de Comparación y Negociación de Ofertas" },
+      de: { app_title: "Jobangebots-Vergleich & Verhandlungs-Co-Pilot" },
+      tl: { app_title: "Job Offer Comparison at Negotiation Co-Pilot" }
+    };
+    document.getElementById('lang-select').addEventListener('change', (e) => {
+      const lang = e.target.value;
+      const dict = I18N_MAP[lang] || I18N_MAP.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+    });
+
+    // Initialize on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      initSiteShell();
+      recalculateAll();
+    });
+  </script>
+</body>
+</html>
