@@ -1,211 +1,511 @@
+/**
+ * ConvRank Shared Site Shell & Client Hydrator
+ * Path: /site-shell.js
+ * Zero-dependency vanilla JS.
+ */
 (function () {
-  if (document.getElementById('cr-fixed-header')) return;
+  'use strict';
 
-  const path = (window.location.pathname.replace(/\/+$/, '') || '/').toLowerCase();
+  const CONFIG = {
+    headerMount: '#site-header',
+    footerMount: '#site-footer',
+    headerPartialUrl: '/partials/header.html',
+    footerPartialUrl: '/partials/footer.html',
+    navConfigUrl: '/nav-config.json',
+    searchIndexUrl: '/search-index.json',
+    horizontalLogoUrl: '/assets/convrank-logo.png',
+    squareIconUrl: '/assets/convrank-icon.png',
+    monetagSelectors: [
+      '#monetag-sticky-bar',
+      '.monetag-bar',
+      '.monetag-sticky-footer',
+      '[data-monetag-bar]',
+    ],
+  };
 
-  const style = document.createElement('style');
-  style.id = 'cr-site-shell-styles';
-  style.textContent = `
-    :root {
-      --cr-header-h: 64px;
-      --cr-footer-h: 46px;
-      --cr-monetag-h: 56px;
-    }
-    body.cr-shell-active {
-      padding-top: var(--cr-header-h) !important;
-      padding-bottom: calc(var(--cr-footer-h) + var(--cr-monetag-h) + 16px) !important;
-      background-color: #090D16;
-      color: #F8FAFC;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    }
-    #cr-fixed-header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: var(--cr-header-h);
-      z-index: 9990;
-      background: rgba(9, 13, 22, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(30, 41, 59, 0.9);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    }
-    .cr-nav-link {
-      color: #cbd5e1;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-      padding: 6px 8px;
-      border-radius: 6px;
-      transition: color 0.15s, background 0.15s;
-    }
-    .cr-nav-link:hover, .cr-nav-link.active {
-      color: #10B981;
-      background: rgba(16, 185, 129, 0.08);
-    }
-    .cr-dropdown {
-      position: relative;
-      display: inline-block;
-    }
-    .cr-dropdown-menu {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      min-width: 215px;
-      background: #111827;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 6px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-      z-index: 9995;
-    }
-    .cr-dropdown:hover .cr-dropdown-menu,
-    .cr-dropdown:focus-within .cr-dropdown-menu {
-      display: block;
-    }
-    .cr-dropdown-menu a {
-      display: block;
-      padding: 7px 10px;
-      border-radius: 6px;
-      color: #e2e8f0;
-      text-decoration: none;
-      font-size: 12px;
-    }
-    .cr-dropdown-menu a:hover {
-      background: #1e293b;
-      color: #10B981;
-    }
-    #cr-fixed-footer {
-      position: fixed;
-      bottom: var(--cr-monetag-h);
-      left: 0; right: 0;
-      height: var(--cr-footer-h);
-      z-index: 9985;
-      background: rgba(9, 13, 22, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid rgba(30, 41, 59, 0.9);
-      display: flex;
-      align-items: center;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    }
-    #convrank-footer-banner {
-      position: fixed;
-      bottom: 0; left: 0;
-      width: 100%;
-      height: var(--cr-monetag-h);
-      background: #0f172a;
-      border-top: 1px solid #1e293b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 0 16px;
-      z-index: 9999;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    }
-    @media (max-width: 720px) {
-      .cr-hide-mobile { display: none !important; }
-    }
-    @media (max-height: 540px) {
-      #cr-fixed-footer { position: static; }
-      body.cr-shell-active {
-        padding-bottom: calc(var(--cr-monetag-h) + 16px) !important;
+  /* --------------------------------------------------------------------------
+   * 1. BRAND LOGOS & FAVICON SYNC
+   * -------------------------------------------------------------------------- */
+  function syncBrandAssets() {
+    // Sync square favicon & apple-touch-icon in <head>
+    const head = document.head || document.getElementsByTagName('head')[0];
+    if (head) {
+      let iconLink = head.querySelector('link[rel="icon"], link[rel="shortcut icon"]');
+      if (!iconLink) {
+        iconLink = document.createElement('link');
+        iconLink.rel = 'icon';
+        iconLink.type = 'image/png';
+        head.appendChild(iconLink);
+      }
+      if (!iconLink.getAttribute('href') || iconLink.getAttribute('href').includes('favicon.ico')) {
+        iconLink.href = CONFIG.squareIconUrl;
+      }
+
+      let appleIcon = head.querySelector('link[rel="apple-touch-icon"]');
+      if (!appleIcon) {
+        appleIcon = document.createElement('link');
+        appleIcon.rel = 'apple-touch-icon';
+        appleIcon.href = CONFIG.squareIconUrl;
+        head.appendChild(appleIcon);
       }
     }
-  `;
-  document.head.appendChild(style);
-  document.body.classList.add('cr-shell-active');
 
-  document.querySelectorAll('body > header, body > footer, #convrank-footer-ad, #convrank-footer-banner').forEach(el => el.remove());
+    // Sync horizontal ConvRank logo in #site-header and #site-footer
+    const logoImgs = document.querySelectorAll(
+      `${CONFIG.headerMount} img[data-brand-logo], ${CONFIG.footerMount} img[data-brand-logo], ` +
+      `${CONFIG.headerMount} .brand-logo img, ${CONFIG.footerMount} .brand-logo img`
+    );
+    logoImgs.forEach((img) => {
+      if (!img.getAttribute('src')) {
+        img.src = CONFIG.horizontalLogoUrl;
+      }
+      if (!img.getAttribute('alt')) {
+        img.alt = 'ConvRank';
+      }
+    });
+  }
 
-  const categories = [
-    { href: '/tools/igaming', label: 'Betting & Casino (iGaming)' },
-    { href: '/tools/local-seo', label: 'Local Business (Local SEO)' },
-    { href: '/tools/saas', label: 'Software Tools (SaaS)' },
-    { href: '/tools/e-commerce', label: 'Online Stores (E-Commerce)' },
-    { href: '/tools/regex', label: 'Regex Studios (GSC/GA4/SF)' },
-    { href: '/tools/analytics', label: 'Analytics & Reporting' },
-    { href: '/tools/b2b-seo', label: 'B2B SEO & Link Equity' },
-    { href: '/tools/general-seo', label: 'General SEO & GEO Tools' },
-    { href: '/tools/lifestyle', label: 'Lifestyle Planners' },
-    { href: '/tools/kids', label: 'Kids Learning & Games' }
-  ];
+  /* --------------------------------------------------------------------------
+   * 2. PARTIAL FALLBACK LOADER (For Local Dev / Non-Edge Environments)
+   * -------------------------------------------------------------------------- */
+  async function ensurePartialsLoaded() {
+    const headerEl = document.querySelector(CONFIG.headerMount);
+    const footerEl = document.querySelector(CONFIG.footerMount);
 
-  const header = document.createElement('header');
-  header.id = 'cr-fixed-header';
-  header.innerHTML = `
-    <div style="max-width:72rem;margin:0 auto;padding:0 16px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;">
-      <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="32" height="32" fill="none">
-          <defs>
-            <linearGradient id="cr-shell-grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#10B981"/>
-              <stop offset="100%" stop-color="#3B82F6"/>
-            </linearGradient>
-          </defs>
-          <rect x="1" y="1" width="34" height="34" rx="9" fill="#111827" stroke="url(#cr-shell-grad)" stroke-width="1.8"/>
-          <path d="M17.5 11.5C16.2 10.6 14.7 10.1 13.1 10.1C9.1 10.1 6.2 13.2 6.2 18C6.2 22.8 9.1 25.9 13.1 25.9C14.7 25.9 16.2 25.4 17.5 24.5" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
-          <path d="M20 25.9V10.4H25.1C27.9 10.4 29.8 12.1 29.8 14.7C29.8 17.3 27.9 19 25.1 19H20" stroke="#F8FAFC" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M24.2 19.1L30.1 25.9" stroke="#3B82F6" stroke-width="2.9" stroke-linecap="round"/>
-        </svg>
-        <span style="font-weight:800;font-size:17px;letter-spacing:-0.02em;color:#fff;">Convert<span style="color:#10B981;">Rank</span></span>
-      </a>
+    const tasks = [];
 
-      <nav aria-label="Main Menu" style="display:flex;align-items:center;gap:4px;">
-        <a href="/" class="cr-nav-link ${path === '/' ? 'active' : ''}">Home</a>
-        <a href="/tools" class="cr-nav-link ${path === '/tools' ? 'active' : ''}">All Tools</a>
+    if (headerEl && headerEl.getAttribute('data-edge-hydrated') !== 'true' && headerEl.innerHTML.trim() === '') {
+      tasks.push(
+        fetch(CONFIG.headerPartialUrl)
+          .then((res) => (res.ok ? res.text() : ''))
+          .then((html) => {
+            if (html) {
+              headerEl.innerHTML = html;
+              headerEl.setAttribute('data-client-hydrated', 'true');
+            }
+          })
+          .catch(() => {})
+      );
+    }
 
-        <div class="cr-dropdown cr-hide-mobile">
-          <button type="button" class="cr-nav-link" style="background:none;border:none;cursor:pointer;">
-            Categories &#9662;
-          </button>
-          <div class="cr-dropdown-menu">
-            ${categories.map(c => `<a href="${c.href}">${c.label}</a>`).join('')}
-          </div>
-        </div>
+    if (footerEl && footerEl.getAttribute('data-edge-hydrated') !== 'true' && footerEl.innerHTML.trim() === '') {
+      tasks.push(
+        fetch(CONFIG.footerPartialUrl)
+          .then((res) => (res.ok ? res.text() : ''))
+          .then((html) => {
+            if (html) {
+              footerEl.innerHTML = html;
+              footerEl.setAttribute('data-client-hydrated', 'true');
+            }
+          })
+          .catch(() => {})
+      );
+    }
 
-        <a href="/about" class="cr-nav-link cr-hide-mobile ${path === '/about' ? 'active' : ''}">About</a>
-        <a href="/contact" class="cr-nav-link cr-hide-mobile ${path === '/contact' ? 'active' : ''}">Contact</a>
-      </nav>
+    if (tasks.length > 0) {
+      await Promise.all(tasks);
+    }
+  }
 
-      <a href="/tools" style="flex-shrink:0;padding:7px 13px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;color:#fff;background:linear-gradient(90deg,#10B981,#2563EB);">
-        Explore Apps
-      </a>
-    </div>
-  `;
-  document.body.prepend(header);
+  /* --------------------------------------------------------------------------
+   * 3. 1-ROW MEGA-MENU HYDRATION (/nav-config.json)
+   * -------------------------------------------------------------------------- */
+  async function hydrateMegaMenu() {
+    const navContainer = document.querySelector('[data-mega-menu], #primary-nav-list, .convrank-nav-list');
+    if (!navContainer) return;
 
-  const footer = document.createElement('footer');
-  footer.id = 'cr-fixed-footer';
-  footer.innerHTML = `
-    <div style="max-width:72rem;width:100%;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:#94a3b8;">
-      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-        &copy; 2026 <strong style="color:#e2e8f0;">ConvertRank</strong>
-      </span>
-      <nav aria-label="Footer Menu" style="display:flex;align-items:center;gap:14px;font-size:12px;flex-shrink:0;">
-        <a href="/about" style="color:#cbd5e1;text-decoration:none;">About</a>
-        <a href="/contact" style="color:#cbd5e1;text-decoration:none;">Contact</a>
-        <a href="/privacy-policy" style="color:#cbd5e1;text-decoration:none;">Privacy Policy</a>
-        <a href="/terms" style="color:#cbd5e1;text-decoration:none;">Terms</a>
-        <a href="/editorial-policy" class="cr-hide-mobile" style="color:#10B981;text-decoration:none;">Compliance &amp; Disclaimer</a>
-      </nav>
-    </div>
-  `;
-  document.body.appendChild(footer);
+    try {
+      const res = await fetch(CONFIG.navConfigUrl);
+      if (!res.ok) return;
+      const navData = await res.json();
+      const items = Array.isArray(navData) ? navData : navData.items || navData.categories || [];
+      if (!items.length) return;
 
-  const banner = document.createElement('div');
-  banner.id = 'convrank-footer-banner';
-  banner.innerHTML = `
-    <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;background:#1e293b;padding:2px 6px;border-radius:4px;flex-shrink:0;">Sponsored</span>
-    <a href="https://uplcm.com/4/12455248" target="_blank" rel="nofollow sponsored noopener" style="color:#f8fafc;font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-      Explore Recommended SEO &amp; Growth Tools &rarr;
-    </a>
-    <button type="button" id="cr-close-monetag" aria-label="Close banner" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;padding:4px 8px;line-height:1;flex-shrink:0;">&times;</button>
-  `;
-  document.body.appendChild(banner);
+      // Render 1-Row Mega-Menu items if container expects dynamic population
+      if (navContainer.hasAttribute('data-nav-dynamic') || navContainer.children.length === 0) {
+        navContainer.innerHTML = items
+          .map((cat) => {
+            const links = (cat.links || cat.items || [])
+              .map(
+                (link) => `
+                <li>
+                  <a href="${escapeHtml(link.url || link.href || '#')}" class="mega-menu-link">
+                    <span class="mega-link-title">${escapeHtml(link.title || link.label || '')}</span>
+                    ${link.badge ? `<span class="mega-link-badge">${escapeHtml(link.badge)}</span>` : ''}
+                    ${link.description ? `<span class="mega-link-desc">${escapeHtml(link.description)}</span>` : ''}
+                  </a>
+                </li>`
+              )
+              .join('');
 
-  document.getElementById('cr-close-monetag').addEventListener('click', function () {
-    banner.style.display = 'none';
-    footer.style.bottom = '0px';
-    document.body.style.setProperty('padding-bottom', '62px', 'important');
-  });
+            return `
+              <li class="nav-item has-mega-menu" data-nav-key="${escapeHtml(cat.id || cat.label || '')}">
+                <button type="button" class="nav-trigger" aria-expanded="false">
+                  <span>${escapeHtml(cat.label || cat.title || '')}</span>
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <div class="mega-dropdown" hidden>
+                  <div class="mega-dropdown-inner">
+                    <ul class="mega-dropdown-grid">${links}</ul>
+                  </div>
+                </div>
+              </li>`;
+          })
+          .join('');
+      }
+
+      bindMegaMenuInteractions();
+    } catch (_) {
+      bindMegaMenuInteractions();
+    }
+  }
+
+  function bindMegaMenuInteractions() {
+    const navItems = document.querySelectorAll('.has-mega-menu');
+    navItems.forEach((item) => {
+      const trigger = item.querySelector('.nav-trigger');
+      const dropdown = item.querySelector('.mega-dropdown');
+      if (!trigger || !dropdown) return;
+
+      const openMenu = () => {
+        closeAllMenus(item);
+        trigger.setAttribute('aria-expanded', 'true');
+        dropdown.hidden = false;
+        item.classList.add('is-open');
+      };
+
+      const closeMenu = () => {
+        trigger.setAttribute('aria-expanded', 'false');
+        dropdown.hidden = true;
+        item.classList.remove('is-open');
+      };
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        isOpen ? closeMenu() : openMenu();
+      });
+
+      item.addEventListener('mouseenter', () => {
+        if (window.innerWidth >= 1024) openMenu();
+      });
+
+      item.addEventListener('mouseleave', () => {
+        if (window.innerWidth >= 1024) closeMenu();
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.has-mega-menu')) {
+        closeAllMenus(null);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllMenus(null);
+      }
+    });
+
+    // Mobile drawer toggle
+    const mobileToggle = document.querySelector('[data-mobile-menu-toggle], .mobile-menu-toggle');
+    const mobileDrawer = document.querySelector('[data-mobile-menu-drawer], .mobile-menu-drawer');
+    if (mobileToggle && mobileDrawer) {
+      mobileToggle.addEventListener('click', () => {
+        const expanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+        mobileToggle.setAttribute('aria-expanded', String(!expanded));
+        mobileDrawer.hidden = expanded;
+        document.body.classList.toggle('nav-drawer-open', !expanded);
+      });
+    }
+  }
+
+  function closeAllMenus(exceptItem) {
+    document.querySelectorAll('.has-mega-menu').forEach((item) => {
+      if (item === exceptItem) return;
+      const trigger = item.querySelector('.nav-trigger');
+      const dropdown = item.querySelector('.mega-dropdown');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      if (dropdown) dropdown.hidden = true;
+      item.classList.remove('is-open');
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+   * 4. LIVE SEARCH HYDRATION (/search-index.json)
+   * -------------------------------------------------------------------------- */
+  function initLiveSearch() {
+    const searchInputs = document.querySelectorAll('[data-shell-search-input], #site-search-input');
+    if (!searchInputs.length) return;
+
+    let searchIndexCache = null;
+    let fetchPromise = null;
+
+    const loadIndex = () => {
+      if (searchIndexCache) return Promise.resolve(searchIndexCache);
+      if (!fetchPromise) {
+        fetchPromise = fetch(CONFIG.searchIndexUrl)
+          .then((res) => (res.ok ? res.json() : []))
+          .then((data) => {
+            searchIndexCache = Array.isArray(data) ? data : data.entries || data.items || [];
+            return searchIndexCache;
+          })
+          .catch(() => []);
+      }
+      return fetchPromise;
+    };
+
+    searchInputs.forEach((input) => {
+      const wrapper = input.closest('[data-shell-search]') || input.parentElement;
+      let resultsBox = wrapper ? wrapper.querySelector('[data-shell-search-results]') : null;
+
+      if (!resultsBox && wrapper) {
+        resultsBox = document.createElement('div');
+        resultsBox.setAttribute('data-shell-search-results', '');
+        resultsBox.className = 'shell-search-results';
+        resultsBox.hidden = true;
+        wrapper.appendChild(resultsBox);
+      }
+
+      input.addEventListener('focus', loadIndex, { once: true });
+
+      input.addEventListener('input', async () => {
+        const query = input.value.trim().toLowerCase();
+        if (!query || query.length < 2) {
+          if (resultsBox) {
+            resultsBox.hidden = true;
+            resultsBox.innerHTML = '';
+          }
+          return;
+        }
+
+        const index = await loadIndex();
+        const matches = index
+          .filter((entry) => {
+            const haystack = [
+              entry.title,
+              entry.category,
+              entry.description,
+              Array.isArray(entry.keywords) ? entry.keywords.join(' ') : entry.keywords,
+            ]
+              .filter(Boolean)
+              .join(' ')
+              .toLowerCase();
+            return haystack.includes(query);
+          })
+          .slice(0, 8);
+
+        if (!resultsBox) return;
+
+        if (!matches.length) {
+          resultsBox.innerHTML = `<div class="shell-search-empty">No matching tools or guides found for "${escapeHtml(input.value.trim())}"</div>`;
+          resultsBox.hidden = false;
+          return;
+        }
+
+        resultsBox.innerHTML = matches
+          .map(
+            (item) => `
+            <a href="${escapeHtml(item.url || '#')}" class="shell-search-item">
+              <div class="shell-search-item-top">
+                <span class="shell-search-title">${escapeHtml(item.title || '')}</span>
+                ${item.category ? `<span class="shell-search-cat">${escapeHtml(item.category)}</span>` : ''}
+              </div>
+              ${item.description ? `<p class="shell-search-desc">${escapeHtml(item.description)}</p>` : ''}
+            </a>`
+          )
+          .join('');
+        resultsBox.hidden = false;
+      });
+
+      document.addEventListener('click', (e) => {
+        if (wrapper && !wrapper.contains(e.target) && resultsBox) {
+          resultsBox.hidden = true;
+        }
+      });
+    });
+
+    // Cmd/Ctrl + K shortcut to focus site search
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        const targetInput = document.querySelector('[data-shell-search-input], #site-search-input');
+        if (targetInput) {
+          e.preventDefault();
+          targetInput.focus();
+        }
+      }
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+   * 5. MONETAG 56PX BAR SUPPRESSION (Unlock State & Print)
+   * -------------------------------------------------------------------------- */
+  function initMonetagSuppression() {
+    // Inject print & unlock suppression styles
+    const styleId = 'convrank-monetag-suppression-style';
+    if (!document.getElementById(styleId)) {
+      const style = document.createElement('style');
+      style.id = styleId;
+      style.textContent = `
+        html.convrank-unlocked #monetag-sticky-bar,
+        html.convrank-unlocked .monetag-bar,
+        html.convrank-unlocked .monetag-sticky-footer,
+        html.convrank-unlocked [data-monetag-bar],
+        html.convrank-printing #monetag-sticky-bar,
+        html.convrank-printing .monetag-bar,
+        html.convrank-printing .monetag-sticky-footer,
+        html.convrank-printing [data-monetag-bar] {
+          display: none !important;
+          height: 0 !important;
+          visibility: hidden !important;
+        }
+        html.convrank-unlocked body,
+        html.convrank-printing body {
+          padding-bottom: 0 !important;
+        }
+        @media print {
+          #monetag-sticky-bar,
+          .monetag-bar,
+          .monetag-sticky-footer,
+          [data-monetag-bar],
+          #site-header,
+          #site-footer {
+            display: none !important;
+          }
+          body {
+            padding-bottom: 0 !important;
+          }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    const isUnlocked = () => {
+      try {
+        return (
+          localStorage.getItem('convrank_unlocked') === 'true' ||
+          localStorage.getItem('convrank_pro_unlocked') === '1' ||
+          sessionStorage.getItem('convrank_unlocked') === 'true' ||
+          document.documentElement.hasAttribute('data-unlocked')
+        );
+      } catch (_) {
+        return false;
+      }
+    };
+
+    const applySuppression = () => {
+      const unlocked = isUnlocked();
+      document.documentElement.classList.toggle('convrank-unlocked', unlocked);
+      if (unlocked) {
+        CONFIG.monetagSelectors.forEach((sel) => {
+          document.querySelectorAll(sel).forEach((el) => {
+            el.style.setProperty('display', 'none', 'important');
+          });
+        });
+      }
+    };
+
+    applySuppression();
+    window.addEventListener('storage', applySuppression);
+    window.addEventListener('convrank:unlocked', applySuppression);
+
+    window.addEventListener('beforeprint', () => {
+      document.documentElement.classList.add('convrank-printing');
+    });
+    window.addEventListener('afterprint', () => {
+      document.documentElement.classList.remove('convrank-printing');
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+   * 6. ANTI-COPY & DEVTOOLS SHORTCUT PROTECTION
+   * Preserves <input>, <textarea>, <select>, [contenteditable], & 1-click copy buttons
+   * -------------------------------------------------------------------------- */
+  function initAntiCopyProtection() {
+    const isInteractiveFormOrCopyControl = (target) => {
+      if (!target || !(target instanceof Element)) return false;
+      return Boolean(
+        target.closest(
+          'input, textarea, select, [contenteditable="true"], [data-copy], [data-copy-target], .copy-btn, .btn-copy, [data-allow-copy]'
+        )
+      );
+    };
+
+    // Disable right-click context menu on non-input UI/source areas
+    document.addEventListener('contextmenu', (e) => {
+      if (isInteractiveFormOrCopyControl(e.target)) return;
+      e.preventDefault();
+    });
+
+    // Block DevTools & View-Source shortcuts: F12, Ctrl/Cmd+Shift+I/J/C, Ctrl/Cmd+U
+    document.addEventListener('keydown', (e) => {
+      const key = (e.key || '').toUpperCase();
+      const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+      // F12
+      if (key === 'F12') {
+        e.preventDefault();
+        return;
+      }
+
+      // Ctrl/Cmd + Shift + I / J / C
+      if (ctrlOrMeta && e.shiftKey && (key === 'I' || key === 'J' || key === 'C')) {
+        e.preventDefault();
+        return;
+      }
+
+      // Ctrl/Cmd + U (View Source)
+      if (ctrlOrMeta && !e.shiftKey && key === 'U') {
+        e.preventDefault();
+        return;
+      }
+
+      // Block Ctrl/Cmd + C outside form controls and explicit copy-allowed zones
+      if (ctrlOrMeta && !e.shiftKey && key === 'C') {
+        if (isInteractiveFormOrCopyControl(e.target)) return;
+        const activeEl = document.activeElement;
+        if (isInteractiveFormOrCopyControl(activeEl)) return;
+        e.preventDefault();
+      }
+    });
+
+    // Prevent clipboard copy event on protected UI/source areas while allowing 1-click copy buttons
+    document.addEventListener('copy', (e) => {
+      if (isInteractiveFormOrCopyControl(e.target)) return;
+      const activeEl = document.activeElement;
+      if (isInteractiveFormOrCopyControl(activeEl)) return;
+      // Allow programmatic execCommand('copy') triggered inside a 1-click copy button click handler
+      if (window.__convrankAllowProgrammaticCopy) return;
+      e.preventDefault();
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+   * UTILITIES & BOOTSTRAP
+   * -------------------------------------------------------------------------- */
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  async function boot() {
+    initAntiCopyProtection();
+    initMonetagSuppression();
+    await ensurePartialsLoaded();
+    syncBrandAssets();
+    await hydrateMegaMenu();
+    initLiveSearch();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
 })();
