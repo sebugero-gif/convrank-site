@@ -56,11 +56,7 @@ a{color:inherit;text-decoration:none}
 @media(max-width:768px){.cr-footer{padding-bottom:84px}#cr-monetag-bar,.cr-sponsor-bar{min-height:58px;padding:4px 8px;gap:8px}.cr-ad-slot{max-width:320px;height:50px}.cr-ad-img{max-height:50px}}
 @media(max-width:640px){.cr-actions .cr-btn-beer,.cr-actions .cr-btn-cta,.cr-actions #cr-share-trigger{display:none}.cr-actions .cr-btn-premium{padding:0 10px;font-size:.78rem}.cr-footer-grid{grid-template-columns:1fr}}
 `;
-  var s = document.createElement('style');
-  s.textContent = css;
-  document.head.appendChild(s);
-  var h = document.getElementById('site-header');
-  if (h) h.outerHTML = `<header id="site-header" class="cr-header" role="banner">
+  var headerHtml = `<header id="site-header" class="cr-header" role="banner">
   <nav class="cr-nav" aria-label="Primary Navigation">
     <a href="https://www.convrank.com/" class="cr-brand" aria-label="ConvRank Home">
       <img src="https://www.convrank.com/convrank-logo.png" alt="ConvRank" width="132" height="28" />
@@ -123,8 +119,7 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
 </div>`;
-  var f = document.getElementById('site-footer');
-  if (f) f.outerHTML = `<footer id="site-footer" class="cr-footer" role="contentinfo">
+  var footerHtml = `<footer id="site-footer" class="cr-footer" role="contentinfo">
   <div class="cr-footer-grid">
     <div>
       <h3>ConvRank</h3>
@@ -192,64 +187,138 @@ a{color:inherit;text-decoration:none}
   </div>
   <button type="button" id="cr-monetag-close" class="cr-btn" aria-label="Hide banner ad for 6 hours">&times;</button>
 </div>`;
-  var js = `
-(function(){
   const CATS={igaming:['/igaming-compliance-hub/','iGaming Compliance Hub'],seo:['/seo-software-hub/','SEO Software Hub'],finance:['/business-finance-hub/','Business Finance Hub'],ai:['/ai-software-hub/','AI Software Hub'],business:['/business-tools-hub/','Business Tools Hub'],ecommerce:['/ecommerce-hub/','Ecommerce Hub'],analytics:['/analytics-tools-hub/','Analytics Tools Hub'],career:['/career-tools-hub/','Career Tools Hub']};
-  const dd=document.getElementById('cr-mega-dropdown'),drawer=document.getElementById('cr-mobile-drawer'),pModal=document.getElementById('cr-premium-modal');
-  document.querySelectorAll('.cr-cat-btn').forEach(btn=>btn.addEventListener('click',()=>{
-    const open=btn.getAttribute('aria-expanded')==='true';
-    document.querySelectorAll('.cr-cat-btn').forEach(b=>b.setAttribute('aria-expanded','false'));
-    if(!open&&CATS[btn.dataset.cat]){btn.setAttribute('aria-expanded','true');dd.innerHTML='<a href="'+CATS[btn.dataset.cat][0]+'" class="cr-btn cr-btn-cta">Explore '+CATS[btn.dataset.cat][1]+'</a>';dd.classList.add('open');}
-    else{dd.classList.remove('open');}
-  }));
-  const toggleDrawer=s=>{if(!drawer)return;drawer.classList.toggle('open',s);drawer.setAttribute('aria-hidden',String(!s));document.getElementById('cr-menu-open')?.setAttribute('aria-expanded',String(s));};
-  const toggleModal=s=>{if(!pModal)return;pModal.classList.toggle('open',s);pModal.setAttribute('aria-hidden',String(!s));};
-  document.getElementById('cr-menu-open')?.addEventListener('click',()=>toggleDrawer(true));
-  document.getElementById('cr-menu-close')?.addEventListener('click',()=>toggleDrawer(false));
-  drawer?.addEventListener('click',e=>{if(e.target===drawer)toggleDrawer(false);});
-  document.getElementById('cr-unlock-open')?.addEventListener('click',()=>toggleModal(true));
-  document.querySelectorAll('[data-unlock-trigger]').forEach(b=>b.addEventListener('click',()=>{toggleDrawer(false);toggleModal(true);}));
-  document.getElementById('cr-premium-close')?.addEventListener('click',()=>toggleModal(false));
-  pModal?.addEventListener('click',e=>{if(e.target===pModal)toggleModal(false);});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){dd?.classList.remove('open');toggleDrawer(false);toggleModal(false);}});
-  const ml=document.getElementById('cr-mobile-links');
-  if(ml)ml.innerHTML=Object.values(CATS).map(c=>'<a href="'+c[0]+'" class="cr-btn" style="margin-bottom:6px">'+c[1]+'</a>').join('');
-  const share=(net)=>{const u=encodeURIComponent(location.href),t=encodeURIComponent(document.title);
-    if(net==='native'&&navigator.share)return navigator.share({title:document.title,url:location.href}).catch(()=>{});
-    const urls={x:'https://twitter.com/intent/tweet?text='+t+'&url='+u,linkedin:'https://www.linkedin.com/sharing/share-offsite/?url='+u,facebook:'https://www.facebook.com/sharer/sharer.php?u='+u,reddit:'https://reddit.com/submit?url='+u+'&title='+t};
-    if(urls[net])window.open(urls[net],'_blank','noopener,noreferrer');};
-  document.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',()=>share(b.dataset.share)));
-  document.getElementById('cr-share-trigger')?.addEventListener('click',()=>share('native'));
-  const mBar=document.getElementById('cr-monetag-bar'),adLink=document.getElementById('cr-monetag-link');
-  const updateBarClearance=()=>{
-    if(mBar&&mBar.style.display!=='none'){
-      document.body.style.paddingBottom=(mBar.offsetHeight+12)+'px';
+  const SEARCH_ITEMS=[
+    {title:'iGaming Compliance Hub',url:'/igaming-compliance-hub/',cat:'Category Hub'},
+    {title:'SEO Software Hub',url:'/seo-software-hub/',cat:'Category Hub'},
+    {title:'Business Finance Hub',url:'/business-finance-hub/',cat:'Category Hub'},
+    {title:'AI Software Hub',url:'/ai-software-hub/',cat:'Category Hub'},
+    {title:'Business Tools Hub',url:'/business-tools-hub/',cat:'Category Hub'},
+    {title:'Ecommerce Hub',url:'/ecommerce-hub/',cat:'Category Hub'},
+    {title:'Analytics Tools Hub',url:'/analytics-tools-hub/',cat:'Category Hub'},
+    {title:'Career Tools Hub',url:'/career-tools-hub/',cat:'Category Hub'},
+    {title:'Home & Full Web App Directory',url:'/',cat:'Core Page'},
+    {title:'About ConvRank',url:'/about/',cat:'Core Page'},
+    {title:'Contact & Support',url:'/contact/',cat:'Core Page'},
+    {title:'HTML Sitemap',url:'/sitemap/',cat:'Core Page'},
+    {title:'Privacy Policy (Zero-PII)',url:'/privacy-policy/',cat:'Legal'},
+    {title:'Terms of Service',url:'/terms/',cat:'Legal'},
+    {title:'Disclaimer & Compliance',url:'/disclaimer/',cat:'Legal'},
+    {title:'GSC Query Regex Filter Studio',url:'/gsc-query-regex-filter-studio',cat:'SEO Software'},
+    {title:'LLM Citation Readiness llms.txt Generator',url:'/llm-citation-readiness-llms-txt-generator',cat:'AI Software'},
+    {title:'Casino Bonus Value & Wagering ROI Calculator',url:'/casino-bonus-value-wagering-requirement-roi-calculator',cat:'iGaming Compliance'},
+    {title:'Local SEO Service Output Previewer & Schema Hub',url:'/local-seo-service-output-previewer-schema-hub',cat:'SEO Software'},
+    {title:'Trade Contractor Square Metre Restoration ROI Estimator',url:'/trade-contractor-square-metre-restoration-roi-estimator',cat:'Business Tools'},
+    {title:'Professional Services Fee Value Based Pricing Estimator',url:'/professional-services-fee-value-based-pricing-estimator',cat:'Business Finance'},
+    {title:'Property Investment Yield Net Rental ROI Calculator',url:'/property-investment-yield-net-rental-roi-calculator',cat:'Business Finance'},
+    {title:'ConvRank Resume & Cover Letter Tailor',url:'/convrank-resume-cover-letter-tailor',cat:'Career Tools'},
+    {title:'Screaming Frog Regex Studio',url:'/screaming-frog-regex-studio',cat:'SEO Software'},
+    {title:'GTM Helper Studio by ConvRank',url:'/gtm-helper-studio-by-convrank',cat:'Analytics Tools'}
+  ];
+  function initShell(){
+    const dd=document.getElementById('cr-mega-dropdown'),drawer=document.getElementById('cr-mobile-drawer'),pModal=document.getElementById('cr-premium-modal');
+    document.querySelectorAll('.cr-cat-btn').forEach(btn=>btn.addEventListener('click',()=>{
+      if(!dd)return;
+      const open=btn.getAttribute('aria-expanded')==='true';
+      document.querySelectorAll('.cr-cat-btn').forEach(b=>b.setAttribute('aria-expanded','false'));
+      if(!open&&CATS[btn.dataset.cat]){btn.setAttribute('aria-expanded','true');dd.innerHTML='<a href="'+CATS[btn.dataset.cat][0]+'" class="cr-btn cr-btn-cta">Explore '+CATS[btn.dataset.cat][1]+'</a>';dd.classList.add('open');}
+      else{dd.classList.remove('open');}
+    }));
+    const toggleDrawer=s=>{if(!drawer)return;drawer.classList.toggle('open',s);drawer.setAttribute('aria-hidden',String(!s));document.getElementById('cr-menu-open')?.setAttribute('aria-expanded',String(s));};
+    const toggleModal=s=>{if(!pModal)return;pModal.classList.toggle('open',s);pModal.setAttribute('aria-hidden',String(!s));};
+    document.getElementById('cr-menu-open')?.addEventListener('click',()=>toggleDrawer(true));
+    document.getElementById('cr-menu-close')?.addEventListener('click',()=>toggleDrawer(false));
+    drawer?.addEventListener('click',e=>{if(e.target===drawer)toggleDrawer(false);});
+    document.getElementById('cr-unlock-open')?.addEventListener('click',()=>toggleModal(true));
+    document.querySelectorAll('[data-unlock-trigger]').forEach(b=>b.addEventListener('click',()=>{toggleDrawer(false);toggleModal(true);}));
+    document.getElementById('cr-premium-close')?.addEventListener('click',()=>toggleModal(false));
+    pModal?.addEventListener('click',e=>{if(e.target===pModal)toggleModal(false);});
+    const ml=document.getElementById('cr-mobile-links');
+    const getSearchPool=()=>Array.isArray(window.CR_SEARCH_INDEX)&&window.CR_SEARCH_INDEX.length?window.CR_SEARCH_INDEX:SEARCH_ITEMS;
+    const renderMobileLinks=q=>{
+      if(!ml)return;
+      const term=(q||'').trim().toLowerCase();
+      if(!term){ml.innerHTML=Object.values(CATS).map(c=>'<a href="'+c[0]+'" class="cr-btn" style="margin-bottom:6px">'+c[1]+'</a>').join('');return;}
+      const hits=getSearchPool().filter(it=>it.title.toLowerCase().includes(term)||it.cat.toLowerCase().includes(term)).slice(0,10);
+      ml.innerHTML=hits.length?hits.map(it=>'<a href="'+it.url+'" class="cr-btn" style="margin-bottom:6px;justify-content:space-between"><span>'+it.title+'</span><small style="color:var(--muted);margin-left:8px">'+it.cat+'</small></a>').join(''):'<p style="color:var(--muted);font-size:.85rem;text-align:center;padding:8px">No matching tools found.</p>';
+    };
+    renderMobileLinks('');
+    const liveSearch=document.getElementById('cr-live-search'),sr=document.getElementById('cr-search-results');
+    const renderDesktopSearch=q=>{
+      if(!sr)return;
+      const term=(q||'').trim().toLowerCase();
+      if(!term){sr.style.display='none';sr.innerHTML='';return;}
+      const hits=getSearchPool().filter(it=>it.title.toLowerCase().includes(term)||it.cat.toLowerCase().includes(term)).slice(0,10);
+      sr.innerHTML=hits.length?hits.map(it=>'<a href="'+it.url+'" role="option" style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--border);font-size:.82rem;color:var(--text)"><span>'+it.title+'</span><span style="color:var(--muted);font-size:.74rem;margin-left:8px;flex-shrink:0">'+it.cat+'</span></a>').join(''):'<div style="padding:10px 12px;color:var(--muted);font-size:.82rem">No matching tools found.</div>';
+      sr.style.display='block';
+    };
+    liveSearch?.addEventListener('input',e=>renderDesktopSearch(e.target.value));
+    liveSearch?.addEventListener('focus',e=>{if(e.target.value.trim())renderDesktopSearch(e.target.value);});
+    document.getElementById('cr-mobile-search')?.addEventListener('input',e=>renderMobileLinks(e.target.value));
+    document.addEventListener('click',e=>{
+      if(sr&&!e.target.closest('.cr-search-wrap'))sr.style.display='none';
+      if(dd&&!e.target.closest('#site-header')){dd.classList.remove('open');document.querySelectorAll('.cr-cat-btn').forEach(b=>b.setAttribute('aria-expanded','false'));}
+    });
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){dd?.classList.remove('open');if(sr)sr.style.display='none';toggleDrawer(false);toggleModal(false);}});
+    const share=net=>{const u=encodeURIComponent(location.href),t=encodeURIComponent(document.title);
+      if(net==='native'&&navigator.share)return navigator.share({title:document.title,url:location.href}).catch(()=>{});
+      const urls={x:'https://twitter.com/intent/tweet?text='+t+'&url='+u,linkedin:'https://www.linkedin.com/sharing/share-offsite/?url='+u,facebook:'https://www.facebook.com/sharer/sharer.php?u='+u,reddit:'https://reddit.com/submit?url='+u+'&title='+t};
+      if(urls[net])window.open(urls[net],'_blank','noopener,noreferrer');};
+    document.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',()=>share(b.dataset.share)));
+    document.getElementById('cr-share-trigger')?.addEventListener('click',()=>share('native'));
+    const mBar=document.getElementById('cr-monetag-bar'),adLink=document.getElementById('cr-monetag-link');
+    const updateBarClearance=()=>{
+      if(!document.body)return;
+      if(mBar&&mBar.style.display!=='none'){
+        document.body.style.paddingBottom=(mBar.offsetHeight+12)+'px';
+      }else{
+        document.body.style.paddingBottom='0px';
+      }
+    };
+    if(Number(localStorage.getItem('cr_monetag_hide_until')||0)>Date.now()&&mBar){
+      mBar.style.display='none';
+      updateBarClearance();
     }else{
-      document.body.style.paddingBottom='0px';
+      updateBarClearance();
+      window.addEventListener('resize',updateBarClearance);
     }
-  };
-  if(Number(localStorage.getItem('cr_monetag_hide_until')||0)>Date.now()&&mBar){
-    mBar.style.display='none';
-    updateBarClearance();
-  }else{
-    updateBarClearance();
-    window.addEventListener('resize',updateBarClearance);
+    adLink?.addEventListener('click',()=>{
+      if(typeof gtag==='function'){
+        gtag('event','monetag_banner_click',{'event_category':'monetization','event_label':'footer_direct_link','link_url':'https://uplcm.com/4/12470872'});
+      }
+    });
+    document.getElementById('cr-monetag-close')?.addEventListener('click',()=>{
+      localStorage.setItem('cr_monetag_hide_until',String(Date.now()+21600000));
+      if(mBar)mBar.style.display='none';
+      updateBarClearance();
+    });
+    document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,select,[data-allow-copy]'))e.preventDefault();});
+    document.addEventListener('keydown',e=>{const k=e.key.toUpperCase();if(k==='F12'||((e.ctrlKey||e.metaKey)&&e.shiftKey&&['I','J','C'].includes(k))||((e.ctrlKey||e.metaKey)&&k==='U'))e.preventDefault();});
   }
-  adLink?.addEventListener('click',()=>{
-    if(typeof gtag==='function'){
-      gtag('event','monetag_banner_click',{'event_category':'monetization','event_label':'footer_direct_link','link_url':'https://uplcm.com/4/12470872'});
+  function mountShell(){
+    if(!document.getElementById('cr-shell-css')){
+      var s=document.createElement('style');
+      s.id='cr-shell-css';
+      s.textContent=css;
+      (document.head||document.documentElement).appendChild(s);
     }
-  });
-  document.getElementById('cr-monetag-close')?.addEventListener('click',()=>{
-    localStorage.setItem('cr_monetag_hide_until',String(Date.now()+21600000));
-    if(mBar)mBar.style.display='none';
-    updateBarClearance();
-  });
-  document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,select,[data-allow-copy]'))e.preventDefault();});
-  document.addEventListener('keydown',e=>{const k=e.key.toUpperCase();if(k==='F12'||((e.ctrlKey||e.metaKey)&&e.shiftKey&&['I','J','C'].includes(k))||((e.ctrlKey||e.metaKey)&&k==='U'))e.preventDefault();});
-})();
-`;
-  var sc = document.createElement('script');
-  sc.textContent = js;
-  document.body.appendChild(sc);
+    var h=document.getElementById('site-header');
+    if(h){
+      h.outerHTML=headerHtml;
+    }else if(document.body){
+      document.body.insertAdjacentHTML('afterbegin',headerHtml);
+    }
+    var f=document.getElementById('site-footer');
+    if(f){
+      f.outerHTML=footerHtml;
+    }else if(document.body){
+      document.body.insertAdjacentHTML('beforeend',footerHtml);
+    }
+    initShell();
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',mountShell);
+  }else{
+    mountShell();
+  }
 })();
