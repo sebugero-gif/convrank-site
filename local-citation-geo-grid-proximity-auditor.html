@@ -223,7 +223,7 @@
     .cr-modal-card { width: 100%; max-width: 520px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
     .cr-modal-head { display: flex; align-items: center; justify-content: space-between; }
     .cr-modal-head h2 { font-size: 1.2rem; color: var(--text); }
-  </style>
+  body{padding-bottom:68px}</style>
 </head>
 <body>
   <!-- Header Mount Point -->
@@ -441,7 +441,7 @@
 
     <!-- MANDATORY EDUCATIONAL CONTENT BODY (~2000 words) -->
     <article id="content-guide">
-      <h1>Local Citation Geo Grid Proximity Auditor: Complete Local SEO &amp; NAP Optimization Guide</h1>
+      <h2>Local Citation Geo Grid Proximity Auditor: Complete Local SEO &amp; NAP Optimization Guide</h2>
       
       <!-- Direct Answer Summary Block (45-55 words) -->
       <p style="font-size:1.05rem;color:var(--text);font-weight:500;background:var(--card);padding:16px;border-left:4px solid var(--blue);border-radius:0 8px 8px 0;">
@@ -791,7 +791,7 @@
       document.getElementById('export-docx-btn')?.addEventListener('click', () => {
         const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/1999/xlink'><head><meta charset='utf-8'><title>Citation Audit Report</title></head><body>";
         const footer = "</body></html>";
-        const html = header + "<h1>Local Citation Geo Grid Proximity Auditor Report</h1><p>Business: " + document.getElementById('bus-name').value + "</p><p>Address: " + document.getElementById('bus-addr').value + "</p><p>Phone: " + document.getElementById('bus-phone').value + "</p>" + document.getElementById('nap-audit-table').outerHTML + footer;
+        const html = header + "<h2>Local Citation Geo Grid Proximity Auditor Report</h2><p>Business: " + document.getElementById('bus-name').value + "</p><p>Address: " + document.getElementById('bus-addr').value + "</p><p>Phone: " + document.getElementById('bus-phone').value + "</p>" + document.getElementById('nap-audit-table').outerHTML + footer;
         const blob = new Blob(['\ufeff' + html], { type: 'application/msword' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');

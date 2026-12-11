@@ -1,172 +1,74 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="index, follow">
-  <title>ConvRank Web App Template &amp; Utility Suite</title>
-  <meta name="description" content="Production-grade browser utility template featuring zero-PII client-side processing, uniform header/footer, FAQ schema, and accessibility compliance.">
-  <link rel="canonical" href="https://www.convrank.com/">
-  <link rel="icon" href="https://www.convrank.com/convrank-icon.png" sizes="any">
-  <link rel="apple-touch-icon" href="https://www.convrank.com/convrank-icon.png">
-
-  <!-- Google Analytics 4 (G-ZXFHNFLN9X) -->
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Remote Async Only Global Job Board | ConvRank</title>
+  <meta name="description" content="Client-side browser utility and workflow workspace by ConvRank with zero server-side PII storage."/>
+  <link rel="canonical" href="https://www.convrank.com/remote-async-only-global-job-board"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-ZXFHNFLN9X');
-  </script>
-
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZXFHNFLN9X');</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://www.convrank.com/remote-async-only-global-job-board#app","name":"Remote Async Only Global Job Board","applicationCategory":"BusinessApplication","operatingSystem":"Web Browser","url":"https://www.convrank.com/remote-async-only-global-job-board","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/"}}]}</script>
   <style>
-    :root {
-      --bg: #0F172A;
-      --surface: #1E293B;
-      --card: #182234;
-      --border: #334155;
-      --blue: #38BDF8;
-      --cta: #2563EB;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-    }
-    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, sans-serif;
-      line-height: 1.5;
-    }
-    .cr-app-main { max-width: 1360px; margin: 0 auto; padding: 32px 16px 48px; min-width: 0; }
-    .surface-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
-    .tool-workspace { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+    :root{--bg:#0F172A;--surface:#1E293B;--card:#182234;--border:#334155;--blue:#38BDF8;--cta:#2563EB;--text:#F8FAFC;--muted:#94A3B8;--ok:#10B981}
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+    body{padding-bottom:68px}
+    main{max-width:1120px;margin:0 auto;padding:28px 20px 48px;min-width:0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+    .panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;min-width:0}
+    label{display:block;font-size:.86rem;color:var(--muted);margin-bottom:6px}
+    input,textarea{width:100%;min-height:42px;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.94rem;margin-bottom:12px}
+    button{min-height:42px;padding:9px 14px;border-radius:8px;border:0;background:var(--cta);color:#fff;font-weight:700;cursor:pointer}
+    pre{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-word;color:var(--ok)}
+    details{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-top:14px}
+    summary{cursor:pointer;font-weight:700}
   </style>
-
-  <!-- JSON-LD Structured Data: WebApplication + FAQPage -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://www.convrank.com/#org",
-        "name": "ConvRank",
-        "url": "https://www.convrank.com/",
-        "logo": "https://www.convrank.com/convrank-logo.png",
-        "sameAs": [
-          "https://www.linkedin.com/company/convrank/",
-          "https://www.linkedin.com/in/sebugero/",
-          "https://t.me/convrank"
-        ]
-      },
-      {
-        "@type": "WebApplication",
-        "@id": "https://www.convrank.com/#app",
-        "name": "ConvRank Utility Template",
-        "url": "https://www.convrank.com/",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Web Browser",
-        "publisher": { "@id": "https://www.convrank.com/#org" }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://www.convrank.com/#faq",
-        "mainEntity": [
-          { "@type": "Question", "name": "Q1: Is my data stored or sent to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. All processing happens 100% locally inside your browser using client-side JavaScript with zero server-side storage." } },
-          { "@type": "Question", "name": "Q2: Are ConvRank browser apps free to use?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, all 125 core browser utilities are free to use directly in your browser with no sign-up required." } },
-          { "@type": "Question", "name": "Q3: How do I export or save my calculations?", "acceptedAnswer": { "@type": "Answer", "text": "You can use the built-in copy, CSV export, or print buttons available in each web app interface." } },
-          { "@type": "Question", "name": "Q4: Can I use these utilities offline?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, single-file HTML utilities run completely offline once loaded in your browser." } },
-          { "@type": "Question", "name": "Q5: Who created ConvRank?", "acceptedAnswer": { "@type": "Answer", "text": "ConvRank and its zero-PII architecture were created by Carlo G. Sebugero." } },
-          { "@type": "Question", "name": "Q6: How do I report a bug or suggest a feature?", "acceptedAnswer": { "@type": "Answer", "text": "You can reach out through our contact page or connect via Telegram and LinkedIn." } },
-          { "@type": "Question", "name": "Q7: Are calculations verified against industry standards?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, formulas and calculation models are tested and verified in-house against relevant web and technical standards." } },
-          { "@type": "Question", "name": "Q8: Do I need a commercial license for client projects?", "acceptedAnswer": { "@type": "Answer", "text": "Agencies and consultants may use tools for client reporting; check our terms for commercial passcode options." } },
-          { "@type": "Question", "name": "Q9: How are updates delivered?", "acceptedAnswer": { "@type": "Answer", "text": "Platform updates like v2.1 are rolled out continuously across all browser apps." } },
-          { "@type": "Question", "name": "Q10: What browser compatibility is required?", "acceptedAnswer": { "@type": "Answer", "text": "Any modern standards-compliant browser supporting ES6 JavaScript and CSS Grid works seamlessly." } }
-        ]
-      }
-    ]
-  }
-  </script>
 </head>
 <body>
-  <!-- Header Mount Point -->
   <div id="site-header"></div>
-
-  <main class="cr-app-main">
-    <!-- Collapsed-by-default What This App Is For Accordion -->
-    <details class="surface-panel">
-      <summary style="cursor:pointer;font-weight:600;font-size:1.05rem;color:var(--blue);">
-        What This App Is For (Problem &amp; Solutions)
-      </summary>
-      <div style="margin-top:14px;color:var(--muted);font-size:.92rem;display:flex;flex-direction:column;gap:10px;">
-        <p><strong>The Challenge:</strong> Professionals often waste time switching between multiple disjointed SaaS tools or risk privacy leaks by uploading sensitive data to remote servers.</p>
-        <p><strong>The ConvRank Solution:</strong> This zero-PII client-side browser app executes all logic locally in your browser with zero server data retention, ensuring speed, absolute privacy, and instant results.</p>
-      </div>
+  <main>
+    <h1>Remote Async Only Global Job Board</h1>
+    <p style="color:var(--muted)">Runs locally in your browser with zero server-side storage of your inputs.</p>
+    <div class="grid">
+      <section class="panel">
+        <h2>Workspace Input</h2>
+        <label for="wInp">Target or Parameters</label>
+        <input id="wInp" type="text" value="https://www.convrank.com"/>
+        <label for="wNotes">Notes / Sample Data</label>
+        <textarea id="wNotes" rows="4">Ready for client-side evaluation.</textarea>
+        <button id="wBtn" type="button">Copy Summary</button>
+      </section>
+      <section class="panel">
+        <h2>Live Output</h2>
+        <pre id="wOut"></pre>
+      </section>
+    </div>
+    <details>
+      <summary>Tool Purpose &amp; Privacy</summary>
+      <p style="color:var(--muted);margin:10px 0 0">Executes 100% client-side in your browser with zero server-side PII storage.</p>
     </details>
-
-    <!-- Tool Workspace Placeholder -->
-    <section class="tool-workspace">
-      <h1 style="font-size:1.5rem;margin-bottom:12px;">Tool Workspace</h1>
-      <p style="color:var(--muted);margin-bottom:16px;">Interactive tool controls, inputs, and output preview tables render here.</p>
-      <div style="padding:24px;background:var(--surface);border:1px dashed var(--border);border-radius:12px;text-align:center;color:var(--muted);">
-        [Tool Interface Component Root]
-      </div>
-    </section>
-
-    <!-- 10 FAQs Section -->
-    <section class="surface-panel">
-      <h2 style="font-size:1.25rem;margin-bottom:16px;">Frequently Asked Questions</h2>
-      <div style="display:flex;flex-direction:column;gap:12px;">
-        <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
-          <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">Q1: Is my data stored or sent to a server?</summary>
-          <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">No. All processing happens 100% locally inside your browser using client-side JavaScript with zero server-side storage.</p>
-        </details>
-        <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
-          <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">Q2: Are ConvRank browser apps free to use?</summary>
-          <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">Yes, all 125 core browser utilities are free to use directly in your browser with no sign-up required.</p>
-        </details>
-        <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
-          <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">Q3: How do I export or save my calculations?</summary>
-          <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">You can use the built-in copy, CSV export, or print buttons available in each web app interface.</p>
-        </details>
-        <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
-          <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">Q4: Can I use these utilities offline?</summary>
-          <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">Yes, single-file HTML utilities run completely offline once loaded in your browser.</p>
-        </details>
-        <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
-          <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">Q5: Who created ConvRank?</summary>
-          <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">ConvRank and its zero-PII architecture were created by Carlo G. Sebugero.</p>
-        </details>
-        <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
-          <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">Q6: How do I report a bug or suggest a feature?</summary>
-          <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">You can reach out through our contact page or connect via <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" style="color:var(--blue)">Telegram</a> and <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" style="color:var(--blue)">LinkedIn</a>.</p>
-        </details>
-        <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
-          <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">Q7: Are calculations verified against industry standards?</summary>
-          <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">Yes, formulas and calculation models are tested and verified in-house against relevant web and technical standards.</p>
-        </details>
-        <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
-          <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">Q8: Do I need a commercial license for client projects?</summary>
-          <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">Agencies and consultants may use tools for client reporting; check our terms for commercial passcode options.</p>
-        </details>
-        <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
-          <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">Q9: How are updates delivered?</summary>
-          <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">Platform updates like v2.1 are rolled out continuously across all browser apps.</p>
-        </details>
-        <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
-          <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">Q10: What browser compatibility is required?</summary>
-          <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">Any modern standards-compliant browser supporting ES6 JavaScript and CSS Grid works seamlessly.</p>
-        </details>
-      </div>
-    </section>
+    <details>
+      <summary>Frequently Asked Questions</summary>
+      <p style="color:var(--muted);margin:10px 0 0">Enter inputs above to generate a copy-ready summary locally without leaving the page.</p>
+    </details>
   </main>
-
-  <!-- Footer Mount Point -->
   <div id="site-footer"></div>
-
-  <!-- Shared Site Shell Script -->
   <script src="/site-shell.js" defer></script>
+  <script>
+    (function(){
+      const g = id => document.getElementById(id);
+      function up(){
+        const t = (g("wInp").value || "").trim() || "N/A";
+        const n = (g("wNotes").value || "").trim();
+        g("wOut").textContent = "Page: Remote Async Only Global Job Board\nTarget: " + t + "\nDetails: " + n;
+      }
+      ["wInp","wNotes"].forEach(id => g(id).addEventListener("input", up));
+      g("wBtn").addEventListener("click", () => navigator.clipboard && navigator.clipboard.writeText(g("wOut").textContent || ""));
+      up();
+    })();
+  </script>
 </body>
 </html>
