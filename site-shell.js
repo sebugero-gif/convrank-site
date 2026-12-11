@@ -1,0 +1,255 @@
+(function(){
+  var css = `
+:root{--bg:#0F172A;--surface:#1E293B;--card:#182234;--border:#334155;--blue:#38BDF8;--cta:#2563EB;--amber:#B45309;--text:#F8FAFC;--muted:#94A3B8;--header-h:64px;--ad-h:98px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.cr-header{position:sticky;top:0;z-index:50;height:var(--header-h);background:rgba(15,23,42,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px}
+.cr-nav{max-width:1360px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cr-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.1rem;color:var(--text);white-space:nowrap;flex-shrink:0}
+.cr-mega{display:flex;align-items:center;gap:4px;list-style:none}
+.cr-cat-btn{background:transparent;border:0;color:var(--text);font-size:.82rem;padding:8px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.cr-cat-btn:hover,.cr-cat-btn[aria-expanded="true"]{background:var(--surface);color:var(--blue)}
+.cr-dropdown{position:absolute;top:100%;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);padding:16px 24px;display:none;z-index:55;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.cr-dropdown.open{display:block}
+.cr-search-wrap{position:relative;flex:1;max-width:200px;min-width:120px}
+.cr-search{width:100%;background:var(--card);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:.875rem;min-height:40px}
+.cr-search:focus{outline:2px solid var(--blue);border-color:transparent}
+.cr-search-results{position:absolute;top:105%;left:0;right:0;background:var(--surface);border:1px solid var(--border);border-radius:8px;max-height:320px;overflow-y:auto;display:none;z-index:60}
+.cr-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.cr-btn,.cr-hamburger{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;padding:0 12px;font-size:.82rem;white-space:nowrap}
+.cr-btn-cta{background:var(--cta);border-color:var(--cta);font-weight:600}
+.cr-btn-beer{background:var(--amber);border-color:#F59E0B;color:#FFFFFF;font-weight:600}
+.cr-btn-beer:hover{background:#92400E}
+.cr-btn-premium{background:var(--cta);border-color:var(--blue);color:#FFFFFF;font-weight:600}
+.cr-btn-premium:hover{background:#1D4ED8}
+.cr-hamburger{display:none}
+.cr-drawer{position:fixed;inset:0;z-index:70;background:rgba(2,6,23,.75);display:none}
+.cr-drawer.open{display:flex;justify-content:flex-end}
+.cr-drawer-panel{width:min(390px,100vw);height:100%;background:var(--bg);border-left:1px solid var(--border);padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.cr-drawer-panel a,.cr-drawer-panel button{min-height:44px;display:flex;align-items:center;justify-content:center}
+.cr-drawer-actions{display:flex;flex-direction:column;gap:8px}
+.cr-modal{position:fixed;inset:0;z-index:80;background:rgba(2,6,23,.8);display:none;align-items:center;justify-content:center;padding:16px}
+.cr-modal.open{display:flex}
+.cr-modal-card{width:100%;max-width:480px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:14px}
+.cr-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cr-modal-head h2{font-size:1.15rem;color:var(--text)}
+.cr-modal-list{list-style:none;display:flex;flex-direction:column;gap:8px;color:var(--text);font-size:.9rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px}
+.cr-modal-note{font-size:.82rem;color:var(--muted)}
+.cr-modal-actions{display:flex;flex-wrap:wrap;gap:10px}
+.cr-modal-actions a,.cr-modal-actions button{flex:1;min-width:140px}
+.cr-footer{background:var(--surface);border-top:1px solid var(--border);margin-top:48px;padding:40px 16px 124px}
+.cr-footer-grid{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cr-footer h3{font-size:.95rem;color:var(--text);margin-bottom:12px}
+.cr-footer ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.cr-footer li a{color:var(--muted);font-size:.875rem}
+.cr-footer li a:hover{color:var(--blue)}
+.cr-trust{max-width:1360px;margin:24px auto 0;padding-top:20px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:.82rem}
+.cr-trust a{color:var(--blue);text-decoration:none}
+.cr-trust a:hover{text-decoration:underline}
+#cr-monetag-bar,.cr-sponsor-bar{position:fixed;bottom:0;left:0;right:0;min-height:98px;background:rgba(24,34,52,.96);backdrop-filter:blur(8px);border-top:1px solid var(--border);z-index:40;display:flex;align-items:center;justify-content:center;gap:10px;padding:4px 12px;overflow:hidden}
+.cr-ad-slot{width:100%;max-width:728px;height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:6px;background:var(--surface);flex-shrink:0}
+.cr-ad-link{display:block;width:100%;height:100%;line-height:0}
+.cr-ad-img{width:100%;max-width:100%;height:auto;max-height:90px;object-fit:contain;border-radius:6px;display:block;margin:0 auto}
+#cr-monetag-close{flex-shrink:0}
+@media(max-width:1200px){.cr-mega,.cr-search-wrap{display:none}.cr-hamburger{display:inline-flex}.cr-footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.cr-footer{padding-bottom:84px}#cr-monetag-bar,.cr-sponsor-bar{min-height:58px;padding:4px 8px;gap:8px}.cr-ad-slot{max-width:320px;height:50px}.cr-ad-img{max-height:50px}}
+@media(max-width:640px){.cr-actions .cr-btn-beer,.cr-actions .cr-btn-cta,.cr-actions #cr-share-trigger{display:none}.cr-actions .cr-btn-premium{padding:0 10px;font-size:.78rem}.cr-footer-grid{grid-template-columns:1fr}}
+`;
+  var s = document.createElement('style');
+  s.textContent = css;
+  document.head.appendChild(s);
+  var h = document.getElementById('site-header');
+  if (h) h.outerHTML = `<header id="site-header" class="cr-header" role="banner">
+  <nav class="cr-nav" aria-label="Primary Navigation">
+    <a href="https://www.convrank.com/" class="cr-brand" aria-label="ConvRank Home">
+      <img src="https://www.convrank.com/convrank-logo.png" alt="ConvRank" width="132" height="28" />
+    </a>
+    <ul class="cr-mega" id="cr-mega-list">
+      <li><button class="cr-cat-btn" data-cat="igaming" aria-expanded="false">iGaming Compliance</button></li>
+      <li><button class="cr-cat-btn" data-cat="seo" aria-expanded="false">SEO Software</button></li>
+      <li><button class="cr-cat-btn" data-cat="finance" aria-expanded="false">Business Finance</button></li>
+      <li><button class="cr-cat-btn" data-cat="ai" aria-expanded="false">AI Software</button></li>
+      <li><button class="cr-cat-btn" data-cat="business" aria-expanded="false">Business Tools</button></li>
+      <li><button class="cr-cat-btn" data-cat="ecommerce" aria-expanded="false">Ecommerce</button></li>
+      <li><button class="cr-cat-btn" data-cat="analytics" aria-expanded="false">Analytics Tools</button></li>
+      <li><button class="cr-cat-btn" data-cat="career" aria-expanded="false">Career Tools</button></li>
+    </ul>
+    <div class="cr-search-wrap">
+      <input id="cr-live-search" class="cr-search" type="search" placeholder="Search 150+ tools & pages..." aria-label="Search ConvRank tools" />
+      <div id="cr-search-results" class="cr-search-results" role="listbox"></div>
+    </div>
+    <div class="cr-actions">
+      <a href="https://wise.com/pay/me/eileenoxaless" target="_blank" rel="noopener noreferrer" class="cr-btn cr-btn-beer" title="Full version of the app only (no premium needed)">Buy me a beer</a>
+      <button type="button" class="cr-btn cr-btn-premium" id="cr-unlock-open" aria-haspopup="dialog" aria-controls="cr-premium-modal">Unlock premium</button>
+      <button type="button" class="cr-btn" id="cr-share-trigger" aria-label="Share page">Share</button>
+      <a href="https://www.convrank.com/" class="cr-btn cr-btn-cta">All 125 Apps</a>
+      <button type="button" class="cr-hamburger" id="cr-menu-open" aria-label="Open mobile menu" aria-controls="cr-mobile-drawer" aria-expanded="false">&#9776;</button>
+    </div>
+  </nav>
+  <div id="cr-mega-dropdown" class="cr-dropdown" role="region" aria-label="Category Menu"></div>
+</header>
+<div id="cr-mobile-drawer" class="cr-drawer" aria-hidden="true">
+  <div class="cr-drawer-panel" role="dialog" aria-label="Mobile Navigation">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong>ConvRank Menu</strong>
+      <button type="button" class="cr-btn" id="cr-menu-close" aria-label="Close mobile menu">&times;</button>
+    </div>
+    <div class="cr-drawer-actions">
+      <a href="https://wise.com/pay/me/eileenoxaless" target="_blank" rel="noopener noreferrer" class="cr-btn cr-btn-beer">Buy me a beer</a>
+      <button type="button" class="cr-btn cr-btn-premium" data-unlock-trigger="true">Unlock premium</button>
+    </div>
+    <input id="cr-mobile-search" class="cr-search" type="search" placeholder="Search 150+ tools..." aria-label="Mobile search" />
+    <nav id="cr-mobile-links" aria-label="Mobile Categories"></nav>
+  </div>
+</div>
+<div id="cr-premium-modal" class="cr-modal" role="dialog" aria-modal="true" aria-labelledby="cr-premium-title" aria-hidden="true">
+  <div class="cr-modal-card">
+    <div class="cr-modal-head">
+      <h2 id="cr-premium-title">Unlock Premium (Offline Full Version)</h2>
+      <button type="button" class="cr-btn" id="cr-premium-close" aria-label="Close modal">&times;</button>
+    </div>
+    <p>We will send you the complete offline version of the app — all unlocked, with no installation needed and zero ads.</p>
+    <ul class="cr-modal-list">
+      <li>&#10003; Offline version of the app (runs locally in your browser)</li>
+      <li>&#10003; All features unlocked (no passcodes or limits)</li>
+      <li>&#10003; No installation needed (single-file HTML ready to open)</li>
+      <li>&#10003; No ads or sponsor bars</li>
+    </ul>
+    <p class="cr-modal-note">Using the free full web version only? No premium needed — feel free to use Buy me a beer instead.</p>
+    <div class="cr-modal-actions">
+      <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" class="cr-btn cr-btn-cta">Get Offline Version on Telegram</a>
+      <a href="https://wise.com/pay/me/eileenoxaless" target="_blank" rel="noopener noreferrer" class="cr-btn cr-btn-beer">Buy me a beer</a>
+    </div>
+  </div>
+</div>`;
+  var f = document.getElementById('site-footer');
+  if (f) f.outerHTML = `<footer id="site-footer" class="cr-footer" role="contentinfo">
+  <div class="cr-footer-grid">
+    <div>
+      <h3>ConvRank</h3>
+      <p style="color:var(--muted);font-size:.875rem;margin-bottom:12px">Zero-PII client-side web apps &amp; compliance tools created by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer" style="color:var(--blue);text-decoration:underline">Carlo G. Sebugero</a>. Your inputs stay in your browser.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" class="cr-btn">Follow us on Telegram</a>
+        <a href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer" class="cr-btn">Like us on Facebook for more apps</a>
+        <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" class="cr-btn">Follow us on LinkedIn</a>
+        <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer" class="cr-btn">Carlo G. Sebugero</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <button type="button" class="cr-btn" data-share="x">X</button>
+        <button type="button" class="cr-btn" data-share="linkedin">LinkedIn</button>
+        <button type="button" class="cr-btn" data-share="facebook">Facebook</button>
+        <button type="button" class="cr-btn" data-share="reddit">Reddit</button>
+        <button type="button" class="cr-btn" data-share="native">Share</button>
+      </div>
+    </div>
+    <div>
+      <h3>Category Hubs</h3>
+      <ul>
+        <li><a href="/igaming-compliance-hub/">iGaming Compliance Hub</a></li>
+        <li><a href="/seo-software-hub/">SEO Software Hub</a></li>
+        <li><a href="/business-finance-hub/">Business Finance Hub</a></li>
+        <li><a href="/ai-software-hub/">AI Software Hub</a></li>
+        <li><a href="/business-tools-hub/">Business Tools Hub</a></li>
+        <li><a href="/ecommerce-hub/">Ecommerce Hub</a></li>
+        <li><a href="/analytics-tools-hub/">Analytics Tools Hub</a></li>
+        <li><a href="/career-tools-hub/">Career Tools Hub</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Core Pages</h3>
+      <ul>
+        <li><a href="/">Home &amp; Directory</a></li>
+        <li><a href="/about/">About ConvRank</a></li>
+        <li><a href="/contact/">Contact &amp; Support</a></li>
+        <li><a href="/sitemap/">HTML Sitemap</a></li>
+        <li><a href="/sitemap.xml">XML Sitemap</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Legal &amp; Compliance</h3>
+      <ul>
+        <li><a href="/privacy-policy/">Privacy Policy (Zero-PII)</a></li>
+        <li><a href="/terms/">Terms of Service</a></li>
+        <li><a href="/disclaimer/">Disclaimer &amp; Compliance</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="cr-trust">
+    <span>&copy; 2026 ConvRank • Architected by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a>. Zero-PII Client-Side Architecture (GA4: G-ZXFHNFLN9X).</span>
+    <span>Uniform Header &amp; Footer v2.1 • 25 Site Pages &amp; 125 Web Apps</span>
+  </div>
+</footer>
+<div id="cr-monetag-bar" class="cr-sponsor-bar" role="complementary" aria-label="Sponsored Banner">
+  <div id="cr-monetag-ad" class="cr-ad-slot" data-ad-network="monetag.com" data-desktop-size="728x90" data-mobile-size="320x50">
+    <a href="https://uplcm.com/4/12470872" target="_blank" rel="nofollow noopener sponsored" class="cr-ad-link" id="cr-monetag-link" aria-label="Sponsored Partner Offer">
+      <picture>
+        <source media="(max-width: 640px)" srcset="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='50' viewBox='0 0 320 50'%3E%3Crect width='320' height='50' fill='%231E293B' rx='6'/%3E%3Crect x='1' y='1' width='318' height='48' fill='none' stroke='%2338BDF8' stroke-width='1' stroke-dasharray='4,4' rx='5'/%3E%3Ctext x='160' y='21' fill='%23F8FAFC' font-family='system-ui,sans-serif' font-size='12' font-weight='bold' text-anchor='middle'%3E%E2%9A%A1 Special Partner Offer%3C/text%3E%3Ctext x='160' y='37' fill='%2338BDF8' font-family='system-ui,sans-serif' font-size='10' text-anchor='middle'%3ETap to Explore %E2%80%A2 Sponsored Direct Link%3C/text%3E%3C/svg%3E">
+        <source media="(min-width: 641px)" srcset="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='728' height='90' viewBox='0 0 728 90'%3E%3Cdefs%3E%3ClinearGradient id='adg' x1='0%25' y1='0%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%231E293B'/%3E%3Cstop offset='50%25' stop-color='%23182234'/%3E%3Cstop offset='100%25' stop-color='%230F172A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='728' height='90' fill='url(%23adg)' rx='8'/%3E%3Crect x='1' y='1' width='726' height='88' fill='none' stroke='%2338BDF8' stroke-width='1' rx='7'/%3E%3Ccircle cx='45' cy='45' r='24' fill='%232563EB'/%3E%3Ctext x='45' y='53' fill='%23FFFFFF' font-family='system-ui,sans-serif' font-size='22' font-weight='bold' text-anchor='middle'%3E%E2%98%85%3C/text%3E%3Ctext x='85' y='40' fill='%23F8FAFC' font-family='system-ui,sans-serif' font-size='15' font-weight='bold'%3EExclusive Partner Solutions %26 Web Automation Tools%3C/text%3E%3Ctext x='85' y='64' fill='%2394A3B8' font-family='system-ui,sans-serif' font-size='12'%3ESupport free ConvRank browser apps %E2%80%A2 Instant Access Direct Link%3C/text%3E%3Crect x='590' y='26' width='120' height='38' rx='6' fill='%232563EB'/%3E%3Ctext x='650' y='50' fill='%23FFFFFF' font-family='system-ui,sans-serif' font-size='13' font-weight='bold' text-anchor='middle'%3EVisit Sponsor %E2%86%92%3C/text%3E%3C/svg%3E">
+        <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='728' height='90' viewBox='0 0 728 90'%3E%3Crect width='728' height='90' fill='%231E293B' rx='8'/%3E%3Ctext x='364' y='50' fill='%23F8FAFC' font-family='system-ui,sans-serif' font-size='15' text-anchor='middle'%3EVisit Sponsored Partner (Monetag Direct Link)%3C/text%3E%3C/svg%3E" alt="Sponsored Partner Banner" width="728" height="90" class="cr-ad-img" loading="lazy" />
+      </picture>
+    </a>
+  </div>
+  <button type="button" id="cr-monetag-close" class="cr-btn" aria-label="Hide banner ad for 6 hours">&times;</button>
+</div>`;
+  var js = `
+(function(){
+  const CATS={igaming:['/igaming-compliance-hub/','iGaming Compliance Hub'],seo:['/seo-software-hub/','SEO Software Hub'],finance:['/business-finance-hub/','Business Finance Hub'],ai:['/ai-software-hub/','AI Software Hub'],business:['/business-tools-hub/','Business Tools Hub'],ecommerce:['/ecommerce-hub/','Ecommerce Hub'],analytics:['/analytics-tools-hub/','Analytics Tools Hub'],career:['/career-tools-hub/','Career Tools Hub']};
+  const dd=document.getElementById('cr-mega-dropdown'),drawer=document.getElementById('cr-mobile-drawer'),pModal=document.getElementById('cr-premium-modal');
+  document.querySelectorAll('.cr-cat-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    const open=btn.getAttribute('aria-expanded')==='true';
+    document.querySelectorAll('.cr-cat-btn').forEach(b=>b.setAttribute('aria-expanded','false'));
+    if(!open&&CATS[btn.dataset.cat]){btn.setAttribute('aria-expanded','true');dd.innerHTML='<a href="'+CATS[btn.dataset.cat][0]+'" class="cr-btn cr-btn-cta">Explore '+CATS[btn.dataset.cat][1]+'</a>';dd.classList.add('open');}
+    else{dd.classList.remove('open');}
+  }));
+  const toggleDrawer=s=>{if(!drawer)return;drawer.classList.toggle('open',s);drawer.setAttribute('aria-hidden',String(!s));document.getElementById('cr-menu-open')?.setAttribute('aria-expanded',String(s));};
+  const toggleModal=s=>{if(!pModal)return;pModal.classList.toggle('open',s);pModal.setAttribute('aria-hidden',String(!s));};
+  document.getElementById('cr-menu-open')?.addEventListener('click',()=>toggleDrawer(true));
+  document.getElementById('cr-menu-close')?.addEventListener('click',()=>toggleDrawer(false));
+  drawer?.addEventListener('click',e=>{if(e.target===drawer)toggleDrawer(false);});
+  document.getElementById('cr-unlock-open')?.addEventListener('click',()=>toggleModal(true));
+  document.querySelectorAll('[data-unlock-trigger]').forEach(b=>b.addEventListener('click',()=>{toggleDrawer(false);toggleModal(true);}));
+  document.getElementById('cr-premium-close')?.addEventListener('click',()=>toggleModal(false));
+  pModal?.addEventListener('click',e=>{if(e.target===pModal)toggleModal(false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){dd?.classList.remove('open');toggleDrawer(false);toggleModal(false);}});
+  const ml=document.getElementById('cr-mobile-links');
+  if(ml)ml.innerHTML=Object.values(CATS).map(c=>'<a href="'+c[0]+'" class="cr-btn" style="margin-bottom:6px">'+c[1]+'</a>').join('');
+  const share=(net)=>{const u=encodeURIComponent(location.href),t=encodeURIComponent(document.title);
+    if(net==='native'&&navigator.share)return navigator.share({title:document.title,url:location.href}).catch(()=>{});
+    const urls={x:'https://twitter.com/intent/tweet?text='+t+'&url='+u,linkedin:'https://www.linkedin.com/sharing/share-offsite/?url='+u,facebook:'https://www.facebook.com/sharer/sharer.php?u='+u,reddit:'https://reddit.com/submit?url='+u+'&title='+t};
+    if(urls[net])window.open(urls[net],'_blank','noopener,noreferrer');};
+  document.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',()=>share(b.dataset.share)));
+  document.getElementById('cr-share-trigger')?.addEventListener('click',()=>share('native'));
+  const mBar=document.getElementById('cr-monetag-bar'),adLink=document.getElementById('cr-monetag-link');
+  const updateBarClearance=()=>{
+    if(mBar&&mBar.style.display!=='none'){
+      document.body.style.paddingBottom=(mBar.offsetHeight+12)+'px';
+    }else{
+      document.body.style.paddingBottom='0px';
+    }
+  };
+  if(Number(localStorage.getItem('cr_monetag_hide_until')||0)>Date.now()&&mBar){
+    mBar.style.display='none';
+    updateBarClearance();
+  }else{
+    updateBarClearance();
+    window.addEventListener('resize',updateBarClearance);
+  }
+  adLink?.addEventListener('click',()=>{
+    if(typeof gtag==='function'){
+      gtag('event','monetag_banner_click',{'event_category':'monetization','event_label':'footer_direct_link','link_url':'https://uplcm.com/4/12470872'});
+    }
+  });
+  document.getElementById('cr-monetag-close')?.addEventListener('click',()=>{
+    localStorage.setItem('cr_monetag_hide_until',String(Date.now()+21600000));
+    if(mBar)mBar.style.display='none';
+    updateBarClearance();
+  });
+  document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,select,[data-allow-copy]'))e.preventDefault();});
+  document.addEventListener('keydown',e=>{const k=e.key.toUpperCase();if(k==='F12'||((e.ctrlKey||e.metaKey)&&e.shiftKey&&['I','J','C'].includes(k))||((e.ctrlKey||e.metaKey)&&k==='U'))e.preventDefault();});
+})();
+`;
+  var sc = document.createElement('script');
+  sc.textContent = js;
+  document.body.appendChild(sc);
+})();
