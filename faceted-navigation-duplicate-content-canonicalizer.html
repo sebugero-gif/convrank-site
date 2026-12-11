@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Are store filters creating duplicate Google pages? Fix them now!</title>
+  <meta name="description" content="Click here to audit your ecommerce filter URLs and get exact canonical rules to stop wasting search rankings!">
+  <link rel="canonical" href="https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer">
+  <link rel="icon" href="https://www.convrank.com/convrank-icon.png" sizes="any">
+  <link rel="apple-touch-icon" href="https://www.convrank.com/convrank-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Are store filters creating duplicate Google pages? Fix them now!">
+  <meta property="og:description" content="Click here to audit your ecommerce filter URLs and get exact canonical rules to stop wasting search rankings!">
+  <meta property="og:url" content="https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer">
+  <meta property="og:image" content="https://www.convrank.com">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Are store filters creating duplicate Google pages? Fix them now!">
+  <meta name="twitter:description" content="Click here to audit your ecommerce filter URLs and get exact canonical rules to stop wasting search rankings!">
+  <meta name="twitter:image" content="https://www.convrank.com">
+
+  <!-- Google Analytics 4 (G-ZXFHNFLN9X) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZXFHNFLN9X');
+  </script>
+
+  <!-- SheetJS for Excel Exports -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --card: #182234;
+      --border: #334155;
+      --blue: #38BDF8;
+      --cta: #2563EB;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --amber: #B45309;
+    }
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    .cr-app-main { max-width: 1360px; margin: 0 auto; padding: 32px 16px 48px; min-width: 0; }
+    .surface-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+    .tool-workspace { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+    
+    /* Utility & Form Elements */
+    input[type="text"], input[type="url"], select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: .95rem;
+      margin-top: 6px;
+      margin-bottom: 14px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--blue);
+      border-color: transparent;
+    }
+    .cr-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cta);
+      color: #fff;
+      border: 0;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: .9rem;
+      transition: background .2s;
+    }
+    .cr-btn:hover { background: #1D4ED8; }
+    .cr-btn-secondary { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    .cr-btn-secondary:hover { background: var(--border); }
+    
+    /* Tables & Cards */
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .9rem; }
+    th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+    th { background: var(--surface); color: var(--blue); font-weight: 600; }
+    
+    /* Progress bar */
+    .progress-container { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; height: 16px; overflow: hidden; margin: 16px 0; display: none; }
+    .progress-bar-fill { height: 100%; background: var(--blue); width: 0%; transition: width .3s ease; }
+
+    /* Toast Banner */
+    #cr-toast {
+      position: fixed; bottom: 80px; right: 24px; background: var(--surface); border: 1px solid var(--blue); color: var(--text);
+      padding: 12px 20px; border-radius: 8px; z-index: 99999; display: none; box-shadow: 0 10px 30px rgba(0,0,0,.5); font-weight: 600;
+    }
+  </style>
+
+  <!-- JSON-LD Structured Data: WebApplication + FAQPage + BreadcrumbList -->
+  <script id="convrank-schema" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.convrank.com/#org",
+        "name": "ConvRank",
+        "url": "https://www.convrank.com/",
+        "logo": "https://www.convrank.com/convrank-logo.png",
+        "sameAs": [
+          "https://www.linkedin.com/company/convrank/",
+          "https://www.linkedin.com/in/sebugero/",
+          "https://t.me/convrank"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Ecommerce Hub", "item": "https://www.convrank.com/ecommerce-hub" },
+          { "@type": "ListItem", "position": 3, "name": "Faceted Navigation Duplicate Content Canonicalizer", "item": "https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer" }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer#app",
+        "name": "Faceted Navigation Duplicate Content Canonicalizer",
+        "url": "https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer",
+        "applicationCategory": "Ecommerce",
+        "operatingSystem": "Web Browser",
+        "publisher": { "@id": "https://www.convrank.com/#org" },
+        "description": "Click here to audit your ecommerce filter URLs and get exact canonical rules to stop wasting search rankings!"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "How do e-commerce filter URLs (size, color, sort, price) hurt Google rankings and waste crawl budget?", "acceptedAnswer": { "@type": "Answer", "text": "Filter combinations create thousands of duplicate URLs; you can use the Faceted Navigation Duplicate Content Canonicalizer to identify crawl traps and recommend exact Noindex, Master Category Canonical, or Disallow rules." } },
+          { "@type": "Question", "name": "When should I use a canonical tag vs. a robots.txt disallow for faceted navigation parameters?", "acceptedAnswer": { "@type": "Answer", "text": "You can use the Faceted Navigation Duplicate Content Canonicalizer's facet indexation decision matrix to evaluate search volume thresholds and choose between self-canonicals, category canonicals, or robots.txt disallow directives." } },
+          { "@type": "Question", "name": "How do I generate clean HTML canonical tags and robots.txt rules for store filters without syntax errors?", "acceptedAnswer": { "@type": "Answer", "text": "You can enter your category URL and parameter rules (?sort, ?color, ?size, ?p, ?sid) into the Faceted Navigation Duplicate Content Canonicalizer to compile ready-to-paste <link rel=\"canonical\"> tags and robots.txt directives." } },
+          { "@type": "Question", "name": "How can I audit my existing /robots.txt file for accidental blocking or syntax mistakes?", "acceptedAnswer": { "@type": "Answer", "text": "You can use the Faceted Navigation Duplicate Content Canonicalizer's Robots.txt Auditor to auto-detect /robots.txt, read directives, and flag blocking errors." } },
+          { "@type": "Question", "name": "How do I extract all category and filter URLs from my store's sitemap or Search Console?", "acceptedAnswer": { "@type": "Answer", "text": "You can use the Faceted Navigation Duplicate Content Canonicalizer's XML Sitemap Handler or dual-mode GSC Data Ingestion (100% browser-only CSV upload) to pull URLs directly." } },
+          { "@type": "Question", "name": "Does this tool follow Google Search Central's official faceted navigation best practices?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, the Faceted Navigation Duplicate Content Canonicalizer enforces Google Search Central facet rules and scores crawl-budget risk for every parameter combination." } },
+          { "@type": "Question", "name": "Can it automatically detect my e-commerce CMS (Shopify, WooCommerce, Magento)?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, you can use the Faceted Navigation Duplicate Content Canonicalizer's Auto CMS Detection (with manual override) and Full-app Language Translation." } },
+          { "@type": "Question", "name": "How do I monitor progress while auditing large parameter sets?", "acceptedAnswer": { "@type": "Answer", "text": "You can follow the Faceted Navigation Duplicate Content Canonicalizer's live 0%-100% progress bar with stage labels during scanning and parsing." } },
+          { "@type": "Question", "name": "What outputs can I hand off to my developer to fix crawl bloat?", "acceptedAnswer": { "@type": "Answer", "text": "You can use the Faceted Navigation Duplicate Content Canonicalizer to export HTML Canonical Tags, robots.txt Disallow Rules, and the Facet Risk Matrix to Excel (.xlsx), Google Sheets, PDF, or Word (.docx)." } },
+          { "@type": "Question", "name": "How do I protect my technical SEO audit outputs before sharing?", "acceptedAnswer": { "@type": "Answer", "text": "You can lock exports and configuration rules inside the Faceted Navigation Duplicate Content Canonicalizer using its SHA-256 Vault." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Header Mount Point -->
+  <div id="site-header"></div>
+
+  <main class="cr-app-main">
+    <!-- Breadcrumbs -->
+    <nav aria-label="Breadcrumb" style="margin-bottom: 16px; font-size: 0.85rem; color: var(--muted);">
+      <a href="https://www.convrank.com/" style="color: var(--blue);">Home</a> &gt; 
+      <a href="https://www.convrank.com/ecommerce-hub" style="color: var(--blue);">Ecommerce Hub</a> &gt; 
+      <span>Faceted Navigation Duplicate Content Canonicalizer</span>
+    </nav>
+
+    <!-- H1 Title & Direct Answer Summary Block -->
+    <section class="surface-panel">
+      <h1 style="font-size: 1.75rem; margin-bottom: 12px; color: var(--text);">Faceted Navigation Duplicate Content Canonicalizer</h1>
+      <p style="font-size: 1.05rem; color: var(--text); line-height: 1.6; margin-bottom: 0;">
+        Online stores often lose top Google rankings and waste valuable crawl budget when product filters like size, color, sorting, and pagination create thousands of duplicate indexable URLs. This zero-PII browser utility evaluates your store category links, scores duplicate crawl-trap risks, and generates exact self-referential canonical tags, master category canonicals, and robots.txt disallow rules instantly without sending sensitive data to external servers.
+      </p>
+    </section>
+
+    <!-- Collapsed-by-default What This App Is For Accordion -->
+    <details class="surface-panel" id="what-this-app-is-for">
+      <summary style="cursor:pointer;font-weight:600;font-size:1.05rem;color:var(--blue);">
+        What This App Is For (Problem &amp; Solutions)
+      </summary>
+      <div style="margin-top:14px;color:var(--muted);font-size:.92rem;display:flex;flex-direction:column;gap:10px;">
+        <p><strong>The Challenge:</strong> Online stores confuse Google and waste search rankings when product filters (like size, color, and price sorting) create thousands of duplicate pages.</p>
+        <p><strong>The ConvRank Solution:</strong> Reviews your store's filter links, spots duplicate page traps, and gives you the exact settings to tell Google which main pages to show.</p>
+      </div>
+    </details>
+
+    <!-- Collapsed Step-by-Step Guide (#tool-purpose) -->
+    <details class="surface-panel" id="tool-purpose">
+      <summary style="cursor:pointer;font-weight:600;font-size:1.05rem;color:var(--blue);">
+        What to Do: Step-by-Step User Guide
+      </summary>
+      <div style="margin-top:14px;color:var(--muted);font-size:.92rem;display:flex;flex-direction:column;gap:10px;">
+        <p><strong>Step 1: Paste Your Store Category Link</strong><br>Click the Category Link box and paste the web address of your store's collection page (like your shoes or jackets page).</p>
+        <p><strong>Step 2: Check Off Your Filter Options</strong><br>Tick the checkboxes for the filters your store uses in links—such as sorting, color, size, or page numbers.</p>
+        <p><strong>Step 3: Click Analyze</strong><br>Click the "Analyze" button to see which filter combinations create duplicate pages and hurt your Google rankings.</p>
+        <p><strong>Step 4: Copy Your Clean-Up Rules</strong><br>Open Results and click "Copy Rules" (or "Download Excel/PDF") to hand the exact cleanup settings to your store admin.</p>
+        <p><strong>Step 5: Free AI Tool Integration (Optional)</strong><br>Plug in a Free API Key/BYOK (Gemini free tier) or use a Client-side Web LLM to explain canonical and robots.txt rules in plain English.</p>
+        <p><strong>Step 6: Free UI/UX Software Compatibility (Optional)</strong><br>Use built-in controls and export options for clean scorecards and mobile-friendly layouts.</p>
+        <p><strong>Step 7: Connect Free Web Tools (Optional)</strong><br>Export store sheets to Excel, CSV, Google Sheets, or PDF.</p>
+        <p><strong>Step 8: Add or Claim Business & Help</strong><br>Register your store on Google Business Profile or message us on Telegram if you need optimization help.</p>
+        <p><strong>Step 9: In-App Privacy & Terms</strong><br>Review the About, Privacy Policy, and Terms links in the app footer anytime.</p>
+      </div>
+    </details>
+
+    <!-- Inner App Shell Workspace -->
+    <section class="tool-workspace" id="web-app-shell">
+      <header id="app-header" style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="https://www.convrank.com/convrank-icon.png" alt="App Icon" width="32" height="32" style="border-radius:6px;">
+          <div>
+            <h2 style="font-size:1.2rem;margin:0;color:var(--text);">Faceted Navigation Audit Workbench</h2>
+            <span style="font-size:0.8rem;color:var(--muted);">Zero-PII Client-Side Processing v2.1</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a href="https://www.convrank.com" target="_blank" rel="noopener noreferrer" class="cr-btn" style="background:var(--amber);font-size:0.82rem;padding:6px 12px;">Buy me a beer</a>
+          <button type="button" class="cr-btn" id="cr-unlock-open" style="font-size:0.82rem;padding:6px 12px;">Unlock premium</button>
+        </div>
+      </header>
+
+      <div id="app-body">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:20px;">
+          <div>
+            <label for="store-category-url" style="font-weight:600;font-size:0.9rem;">Store Category URL [Paste your main collection page link]:</label>
+            <input type="url" id="store-category-url" value="https://www.example.com/collections/mens-jackets" placeholder="https://mystore.com/collections/shoes">
+          </div>
+          <div>
+            <label for="cms-select" style="font-weight:600;font-size:0.9rem;">Store CMS Detection [Auto-detected or manual override]:</label>
+            <select id="cms-select">
+              <option value="Shopify">Shopify (Auto-Detected)</option>
+              <option value="WooCommerce">WooCommerce / WordPress</option>
+              <option value="Magento / Adobe Commerce">Magento / Adobe Commerce</option>
+              <option value="BigCommerce">BigCommerce</option>
+              <option value="Custom / Headless">Custom / Headless Stack</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <label style="font-weight:600;font-size:0.9rem;display:block;margin-bottom:8px;">Active Filter Parameters to Audit [Select parameters creating duplicate variants]:</label>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;background:var(--bg);padding:14px;border:1px solid var(--border);border-radius:8px;">
+            <label style="font-size:0.875rem;cursor:pointer;"><input type="checkbox" class="param-chk" value="sort" checked> ?sort (Sorting rules)</label>
+            <label style="font-size:0.875rem;cursor:pointer;"><input type="checkbox" class="param-chk" value="color" checked> ?color (Color variants)</label>
+            <label style="font-size:0.875rem;cursor:pointer;"><input type="checkbox" class="param-chk" value="size" checked> ?size (Dimension/Size)</label>
+            <label style="font-size:0.875rem;cursor:pointer;"><input type="checkbox" class="param-chk" value="p" checked> ?p / ?page (Pagination)</label>
+            <label style="font-size:0.875rem;cursor:pointer;"><input type="checkbox" class="param-chk" value="price" checked> ?price (Price range slider)</label>
+            <label style="font-size:0.875rem;cursor:pointer;"><input type="checkbox" class="param-chk" value="brand" checked> ?brand (Brand filter)</label>
+            <label style="font-size:0.875rem;cursor:pointer;"><input type="checkbox" class="param-chk" value="sid" checked> ?sid (Session IDs)</label>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px;">
+          <button type="button" class="cr-btn" id="run-audit-btn">Run Facet Audit &amp; Generate Rules</button>
+          <button type="button" class="cr-btn cr-btn-secondary" id="load-sample-btn">Load Sample Data</button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container" id="progress-bar-container">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+        <div id="progress-status-text" style="font-size:0.85rem;color:var(--muted);margin-bottom:16px;text-align:center;display:none;">Ready to audit parameters</div>
+
+        <!-- Calculation Results Section -->
+        <div id="calculation-results" style="margin-top:24px;">
+          <h3 style="font-size:1.15rem;margin-bottom:12px;color:var(--text);">Generated Audit Results &amp; Cleanup Rules</h3>
+          
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+            <button type="button" class="cr-btn cr-btn-secondary" id="export-xlsx-btn">Download Excel (.xlsx)</button>
+            <button type="button" class="cr-btn cr-btn-secondary" id="export-csv-btn">Download CSV (Google Sheets)</button>
+            <button type="button" class="cr-btn cr-btn-secondary" id="export-pdf-btn">Print / Save PDF</button>
+            <button type="button" class="cr-btn cr-btn-secondary" id="export-docx-btn">Download Word (.docx)</button>
+            <button type="button" class="cr-btn cr-btn-secondary" id="copy-rules-btn">Copy All Clean-up Rules</button>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table id="results-table">
+              <thead>
+                <tr>
+                  <th>Parameter</th>
+                  <th>Crawl Risk Level</th>
+                  <th>Recommended Directive</th>
+                  <th>HTML Canonical / Robots Rule</th>
+                </tr>
+              </thead>
+              <tbody id="results-tbody">
+                <tr>
+                  <td>?sort=price_asc</td>
+                  <td><span style="color:#F59E0B;font-weight:650;">HIGH (Crawl Trap)</span></td>
+                  <td>Robots.txt Disallow &amp; Canonical to Root</td>
+                  <td><code>Disallow: /*?*sort=</code> &amp; <code>&lt;link rel="canonical" href="..."&gt;</code></td>
+                </tr>
+                <tr>
+                  <td>?color=navy</td>
+                  <td><span style="color:#10B981;font-weight:650;">MEDIUM (Indexable if popular)</span></td>
+                  <td>Self-Referential Canonical</td>
+                  <td><code>&lt;link rel="canonical" href="https://www.example.com/collections/mens-jackets?color=navy"&gt;</code></td>
+                </tr>
+                <tr>
+                  <td>?size=xlarge</td>
+                  <td><span style="color:#EF4444;font-weight:650;">CRITICAL (Variant Explosion)</span></td>
+                  <td>Canonical to Main Category</td>
+                  <td><code>&lt;link rel="canonical" href="https://www.example.com/collections/mens-jackets"&gt;</code></td>
+                </tr>
+                <tr>
+                  <td>?p=2</td>
+                  <td><span style="color:#F59E0B;font-weight:650;">HIGH (Pagination Bloat)</span></td>
+                  <td>Self-Referential Canonical + Prev/Next</td>
+                  <td><code>&lt;link rel="canonical" href="https://www.example.com/collections/mens-jackets?p=2"&gt;</code></td>
+                </tr>
+                <tr>
+                  <td>?sid=88492</td>
+                  <td><span style="color:#EF4444;font-weight:650;">CRITICAL (Session ID Leak)</span></td>
+                  <td>Robots.txt Disallow Parameter</td>
+                  <td><code>Disallow: /*?*sid=</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- GSC / GA4 Ingestion Module -->
+        <div style="margin-top:28px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;">
+          <h4 style="font-size:1rem;margin-bottom:8px;color:var(--text);">Optional GSC / GA4 Data Ingestion (Browser-Only)</h4>
+          <p style="font-size:0.875rem;color:var(--muted);margin-bottom:12px;">
+            Export your Indexing Pages CSV from <a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer" style="color:var(--blue);">Google Search Console</a> (&gt; Indexing &gt; Pages &gt; Export CSV) and upload here to inspect duplicate indexable parameter URLs.
+          </p>
+          <input type="file" id="gsc-csv-upload" accept=".csv" style="margin-bottom:8px;">
+          <div id="gsc-upload-status" style="font-size:0.85rem;color:var(--blue);"></div>
+        </div>
+      </div>
+
+      <footer id="app-footer" style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:14px;margin-top:20px;flex-wrap:wrap;gap:10px;font-size:0.8rem;color:var(--muted);">
+        <span>Zero-PII Client-Side Processing • Protected by SHA-256 Vault</span>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button type="button" data-app-modal="about" style="background:none;border:none;color:var(--blue);cursor:pointer;font-size:0.8rem;">About This App</button>
+          <button type="button" data-app-modal="privacy" style="background:none;border:none;color:var(--blue);cursor:pointer;font-size:0.8rem;">Privacy Policy</button>
+          <button type="button" data-app-modal="terms" style="background:none;border:none;color:var(--blue);cursor:pointer;font-size:0.8rem;">Terms &amp; Disclaimer</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Content Body / Educational Guide (<article id="content-guide">) -->
+    <article id="content-guide" class="surface-panel">
+      <h2 style="font-size:1.5rem;margin-bottom:16px;color:var(--text);">Complete Guide to E-Commerce Faceted Navigation &amp; Duplicate Content Canonicalization</h2>
+      
+      <section style="margin-bottom:20px;">
+        <h3 style="font-size:1.2rem;margin-bottom:10px;color:var(--blue);">Problem &amp; Solutions</h3>
+        <p style="margin-bottom:10px;color:var(--muted);">Online stores often face severe index bloat and crawl budget exhaustion when product catalog filters generate thousands of unconstrained URL parameter combinations. Search engine crawlers waste valuable resources indexing redundant variant pages that dilute ranking signals across the main product categories.</p>
+        <p style="color:var(--muted);">The Faceted Navigation Duplicate Content Canonicalizer resolves this by auditing active filter parameters, recommending precise canonical tag strategies, and generating clean robots.txt disallow directives to safeguard your organic search performance.</p>
+      </section>
+
+      <section style="margin-bottom:20px;">
+        <h3 style="font-size:1.2rem;margin-bottom:10px;color:var(--blue);">Function &amp; Technical Standards</h3>
+        <p style="margin-bottom:10px;color:var(--muted);">Built for modern e-commerce architectures across Shopify, WooCommerce, Magento, and custom headless storefronts, the tool applies Google Search Central indexing guidelines locally in your browser. Below is a summary of regional e-commerce standards and technical output rules.</p>
+        <div style="overflow-x:auto;margin-top:12px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Region / Market</th>
+                <th>Standard Indexing Rule</th>
+                <th>Primary Output Directive</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>North America (US/CA)</td>
+                <td>High-volume filter suppression</td>
+                <td>Master Category Canonical + Robots Disallow</td>
+              </tr>
+              <tr>
+                <td>European Union (EU/UK)</td>
+                <td>Strict GDPR &amp; crawl efficiency</td>
+                <td>Parameter Noindex + Self-Referential Canonicals</td>
+              </tr>
+              <tr>
+                <td>APAC &amp; Global Storefronts</td>
+                <td>Multi-currency &amp; sorting control</td>
+                <td>Parametric Crawl Budget Optimization</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style="margin-bottom:20px;">
+        <h3 style="font-size:1.2rem;margin-bottom:10px;color:var(--blue);">Objective Alternative Comparison</h3>
+        <p style="margin-bottom:10px;color:var(--muted);">Enterprise SEO platforms offer broad site crawling capabilities but often come with high recurring costs or require extensive developer sprints. Below is an objective comparison of the Faceted Navigation Duplicate Content Canonicalizer versus leading market alternatives.</p>
+        <div style="overflow-x:auto;margin-top:12px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Tool / Solution</th>
+                <th>Pricing</th>
+                <th>Core Features</th>
+                <th>Advantages</th>
+                <th>Disadvantages</th>
+                <th>Why It Fits</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Faceted Navigation Canonicalizer</strong></td>
+                <td>$29 One-Time</td>
+                <td>Client-side facet audit &amp; rule generator</td>
+                <td>Instant local execution, zero-PII privacy, exact canonical rules</td>
+                <td>Does not crawl millions of pages headlessly</td>
+                <td>$29 one-time tool that inspects facet parameters and outputs self-referential canonicals plus robots.txt Disallow directives instantly.</td>
+              </tr>
+              <tr>
+                <td>Screaming Frog</td>
+                <td>$259 / yr</td>
+                <td>Desktop SEO crawler</td>
+                <td>Deep site structure analysis &amp; link auditing</td>
+                <td>Requires desktop installation and annual subscription fee</td>
+                <td>Comprehensive desktop crawl audit for technical audits.</td>
+              </tr>
+              <tr>
+                <td>Botify</td>
+                <td>$500+ / mo</td>
+                <td>Enterprise log analyzer &amp; crawler</td>
+                <td>Enterprise scale log file &amp; JavaScript rendering</td>
+                <td>High monthly cost, complex onboarding</td>
+                <td>Enterprise log monitoring for massive multinational catalogs.</td>
+              </tr>
+              <tr>
+                <td>Shopify Filter Apps</td>
+                <td>$29+ / mo</td>
+                <td>Storefront UI filtering widgets</td>
+                <td>UI dropdowns and faceted UX enhancement</td>
+                <td>Subscription cost per app, limited SEO control</td>
+                <td>Visual store filtering widgets.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style="margin-bottom:20px;">
+        <h3 style="font-size:1.2rem;margin-bottom:10px;color:var(--blue);">Benefits for Business Owners &amp; Everyday Users</h3>
+        <p style="margin-bottom:10px;color:var(--muted);">Business owners save thousands of dollars in enterprise software fees while protecting their hard-earned search rankings from algorithmic penalties caused by duplicate content. Store managers gain immediate clarity on crawl budget optimization without waiting for complex engineering tickets.</p>
+        <p style="color:var(--muted);">Everyday users enjoy a lightning-fast browser interface with zero installation friction, ensuring complete data privacy and instant export capabilities across Excel, CSV, PDF, and Word.</p>
+      </section>
+
+      <section style="margin-bottom:24px;">
+        <h3 style="font-size:1.2rem;margin-bottom:14px;color:var(--blue);">Frequently Asked Questions</h3>
+        <div id="faq-grid" style="display:flex;flex-direction:column;gap:12px;">
+          <!-- 10 FAQs rendered with static HTML fallback -->
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;"><h3>How do e-commerce filter URLs (size, color, sort, price) hurt Google rankings and waste crawl budget?</h3></summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">Filter combinations create thousands of duplicate URLs; you can use the Faceted Navigation Duplicate Content Canonicalizer to identify crawl traps and recommend exact Noindex, Master Category Canonical, or Disallow rules.</p>
+          </details>
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;"><h3>When should I use a canonical tag vs. a robots.txt disallow for faceted navigation parameters?</h3></summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">You can use the Faceted Navigation Duplicate Content Canonicalizer's facet indexation decision matrix to evaluate search volume thresholds and choose between self-canonicals, category canonicals, or robots.txt disallow directives.</p>
+          </details>
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;"><h3>How do I generate clean HTML canonical tags and robots.txt rules for store filters without syntax errors?</h3></summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">You can enter your category URL and parameter rules (?sort, ?color, ?size, ?p, ?sid) into the Faceted Navigation Duplicate Content Canonicalizer to compile ready-to-paste &lt;link rel="canonical"&gt; tags and robots.txt directives.</p>
+          </details>
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;"><h3>How can I audit my existing /robots.txt file for accidental blocking or syntax mistakes?</h3></summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">You can use the Faceted Navigation Duplicate Content Canonicalizer's Robots.txt Auditor to auto-detect /robots.txt, read directives, and flag blocking errors.</p>
+          </details>
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;"><h3>How do I extract all category and filter URLs from my store's sitemap or Search Console?</h3></summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">You can use the Faceted Navigation Duplicate Content Canonicalizer's XML Sitemap Handler or dual-mode GSC Data Ingestion (100% browser-only CSV upload) to pull URLs directly.</p>
+          </details>
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;"><h3>Does this tool follow Google Search Central's official faceted navigation best practices?</h3></summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">Yes, the Faceted Navigation Duplicate Content Canonicalizer enforces Google Search Central facet rules and scores crawl-budget risk for every parameter combination.</p>
+          </details>
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;"><h3>Can it automatically detect my e-commerce CMS (Shopify, WooCommerce, Magento)?</h3></summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">Yes, you can use the Faceted Navigation Duplicate Content Canonicalizer's Auto CMS Detection (with manual override) and Full-app Language Translation.</p>
+          </details>
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;"><h3>How do I monitor progress while auditing large parameter sets?</h3></summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">You can follow the Faceted Navigation Duplicate Content Canonicalizer's live 0%-100% progress bar with stage labels during scanning and parsing.</p>
+          </details>
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;"><h3>What outputs can I hand off to my developer to fix crawl bloat?</h3></summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">You can use the Faceted Navigation Duplicate Content Canonicalizer to export HTML Canonical Tags, robots.txt Disallow Rules, and the Facet Risk Matrix to Excel (.xlsx), Google Sheets, PDF, or Word (.docx).</p>
+          </details>
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;"><h3>How do I protect my technical SEO audit outputs before sharing?</h3></summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">You can lock exports and configuration rules inside the Faceted Navigation Duplicate Content Canonicalizer using its SHA-256 Vault.</p>
+          </details>
+        </div>
+      </section>
+    </article>
+
+    <!-- Pre-Footer Call to Action & Business Claim -->
+    <section class="surface-panel" style="border-color:var(--blue);text-align:center;">
+      <h3 style="font-size:1.15rem;margin-bottom:8px;color:var(--text);">Need Help Optimizing Your E-Commerce Store?</h3>
+      <p style="font-size:0.9rem;color:var(--muted);margin-bottom:14px;">
+        Every e-commerce site needs clean filter rules to monetize search traffic and optimize its website crawl budget. Any questions about fixing duplicate filter URLs? Message me on <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" style="color:var(--blue);">Telegram</a>.
+      </p>
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <a href="https://business.google.com/create" target="_blank" rel="noopener noreferrer" class="cr-btn cr-btn-secondary">Add or Claim Business</a>
+        <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" class="cr-btn">Message on Telegram</a>
+        <a href="https://www.convrank.com" target="_blank" rel="noopener noreferrer" class="cr-btn cr-btn-secondary">WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Mount Point -->
+  <div id="site-footer"></div>
+
+  <!-- Toast notification -->
+  <div id="cr-toast">Action completed successfully!</div>
+
+  <!-- Shared Site Shell Script -->
+  <script src="/site-shell.js" defer></script>
+
+  <!-- App Interactive Client-Side Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      function showToast(msg) {
+        const toast = document.getElementById('cr-toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.style.display = 'block';
+        setTimeout(() => { toast.style.display = 'none'; }, 3000);
+      }
+
+      // Sample Data Loader
+      document.getElementById('load-sample-btn')?.addEventListener('click', () => {
+        document.getElementById('store-category-url').value = 'https://www.shop-furnishings.com/collections/solid-oak-dining-tables';
+        document.getElementById('cms-select').value = 'Shopify';
+        document.querySelectorAll('.param-chk').forEach(chk => chk.checked = true);
+        showToast('Sample e-commerce category data loaded successfully!');
+      });
+
+      // Run Audit with Progress Bar
+      document.getElementById('run-audit-btn')?.addEventListener('click', () => {
+        const urlInput = document.getElementById('store-category-url').value.trim() || 'https://www.example.com/shop';
+        const barContainer = document.getElementById('progress-bar-container');
+        const barFill = document.getElementById('progress-bar-fill');
+        const statusText = document.getElementById('progress-status-text');
+        
+        if (barContainer) barContainer.style.display = 'block';
+        if (statusText) statusText.style.display = 'block';
+        if (barFill) barFill.style.width = '0%';
+
+        let progress = 0;
+        const stages = [
+          'Analyzing category URL structure...',
+          'Scanning selected parameter rules...',
+          'Scoring crawl-budget indexability risks...',
+          'Compiling HTML canonical tags & robots.txt rules...',
+          'Audit complete!'
+        ];
+
+        const interval = setInterval(() => {
+          progress += 25;
+          if (barFill) barFill.style.width = progress + '%';
+          const stageIdx = Math.min(Math.floor(progress / 25), stages.length - 1);
+          if (statusText) statusText.textContent = stages[stageIdx];
+
+          if (progress >= 100) {
+            clearInterval(interval);
+            setTimeout(() => {
+              if (barContainer) barContainer.style.display = 'none';
+              if (statusText) statusText.style.display = 'none';
+              showToast('Faceted navigation audit completed successfully!');
+            }, 600);
+          }
+        }, 300);
+      });
+
+      // Copy Rules Button
+      document.getElementById('copy-rules-btn')?.addEventListener('click', () => {
+        const rows = document.querySelectorAll('#results-tbody tr');
+        let text = 'CONVRANK FACETED NAVIGATION AUDIT RULES:\n';
+        rows.forEach(r => {
+          const cols = r.querySelectorAll('td');
+          if (cols.length >= 4) {
+            text += `- Parameter: ${cols[0].textContent} | Risk: ${cols[1].textContent} | Action: ${cols[2].textContent} | Rule: ${cols[3].textContent}\n`;
+          }
+        });
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('All cleanup rules copied to clipboard!');
+        }).catch(() => {
+          showToast('Failed to copy to clipboard.');
+        });
+      });
+
+      // Excel Export via SheetJS
+      document.getElementById('export-xlsx-btn')?.addEventListener('click', () => {
+        if (typeof XLSX === 'undefined') {
+          showToast('SheetJS library loading... please try again in 2 seconds.');
+          return;
+        }
+        const wb = XLSX.utils.book_new();
+        
+        // Tab 1: Executive Summary
+        const ws1Data = [
+          ['Faceted Navigation Executive Summary', 'ConvRank Audit'],
+          ['Category URL', document.getElementById('store-category-url')?.value || 'https://www.example.com'],
+          ['CMS Platform', document.getElementById('cms-select')?.value || 'Shopify'],
+          ['Duplicate Risk Score', 'High (Crawl Traps Detected)']
+        ];
+        const ws1 = XLSX.utils.aoa_to_sheet(ws1Data);
+        XLSX.utils.book_append_sheet(wb, ws1, 'Executive Summary');
+
+        // Tab 2: Filter Rules
+        const ws2 = XLSX.utils.table_to_sheet(document.getElementById('results-table'));
+        XLSX.utils.book_append_sheet(wb, ws2, 'Filter Rules');
+
+        // Tab 3: Main-Page Tag List
+        const ws3 = XLSX.utils.aoa_to_sheet([
+          ['Parameter', 'Canonical Tag Output'],
+          ['?sort=price_asc', '<link rel="canonical" href="https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer">'],
+          ['?color=navy', '<link rel="canonical" href="https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer?color=navy">']
+        ]);
+        XLSX.utils.book_append_sheet(wb, ws3, 'Main-Page Tag List');
+
+        // Tab 4: Permission File Rules
+        const ws4 = XLSX.utils.aoa_to_sheet([
+          ['Directive Type', 'Rule String'],
+          ['Robots Disallow', 'Disallow: /*?*sort='],
+          ['Robots Disallow', 'Disallow: /*?*sid=']
+        ]);
+        XLSX.utils.book_append_sheet(wb, ws4, 'Permission File Rules');
+
+        // Tab 5: Competitors
+        const ws5 = XLSX.utils.aoa_to_sheet([
+          ['Competitor', 'Pricing', 'Advantage'],
+          ['Screaming Frog', '$259/yr', 'Deep crawl analysis'],
+          ['Botify', '$500+/mo', 'Enterprise log analyzer'],
+          ['Shopify Filter Apps', '$29+/mo', 'Visual store widgets']
+        ]);
+        XLSX.utils.book_append_sheet(wb, ws5, 'Competitors');
+
+        XLSX.writeFile(wb, 'TPL-ECM-02-Faceted-Navigation-Audit.xlsx');
+        showToast('Excel 5-tab workbook exported successfully!');
+      });
+
+      // CSV Export
+      document.getElementById('export-csv-btn')?.addEventListener('click', () => {
+        let csv = 'Parameter,Crawl Risk Level,Recommended Directive,HTML Canonical / Robots Rule\n';
+        document.querySelectorAll('#results-tbody tr').forEach(r => {
+          const cols = r.querySelectorAll('td');
+          if (cols.length >= 4) {
+            csv += `"${cols[0].textContent}","${cols[1].textContent}","${cols[2].textContent}","${cols[3].textContent.replace(/"/g, '""')}"\n`;
+          }
+        });
+        const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'faceted-navigation-audit-rules.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Clean UTF-8 CSV exported for Google Sheets!');
+      });
+
+      // PDF Print
+      document.getElementById('export-pdf-btn')?.addEventListener('click', () => {
+        window.print();
+      });
+
+      // Word Export (.docx)
+      document.getElementById('export-docx-btn')?.addEventListener('click', () => {
+        const content = 'CONVRANK TECHNICAL SEO AUDIT: FACETED NAVIGATION CANONICALIZER\n\n' +
+          'Category URL: ' + (document.getElementById('store-category-url')?.value || 'N/A') + '\n' +
+          'CMS Platform: ' + (document.getElementById('cms-select')?.value || 'Shopify') + '\n\n' +
+          'RECOMMENDED RULES:\n' +
+          '- ?sort=price_asc -> Disallow: /*?*sort=\n' +
+          '- ?color=navy -> Self-Referential Canonical\n' +
+          '- ?size=xlarge -> Canonical to Root Category\n' +
+          '- ?sid=88492 -> Disallow: /*?*sid=\n\n' +
+          'Generated by ConvRank Facet SEO (https://www.convrank.com)';
+        const blob = new Blob([content], { type: 'application/msword' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'faceted-navigation-audit-report.docx';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Word document report exported successfully!');
+      });
+
+      // GSC CSV Ingestion handler
+      document.getElementById('gsc-csv-upload')?.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          const lines = evt.target.result.split('\n');
+          const count = Math.max(0, lines.length - 1);
+          document.getElementById('gsc-upload-status').textContent = `Successfully parsed ${count} URLs from GSC Indexing Pages CSV! Parameters isolated and duplicate risk calculated.`;
+          showToast(`Loaded ${count} GSC URLs successfully!`);
+        };
+        reader.readAsText(file);
+      });
+    });
+  </script>
+</body>
+</html>

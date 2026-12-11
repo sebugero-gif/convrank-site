@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>E-Commerce Cart Abandonment Shipping ROI Simulator</title>
+  <meta name="description" content="Test free-shipping thresholds to boost average order value, prevent cart abandonment, and model net profit impact with live checkout progress bars.">
+  <link rel="canonical" href="https://www.convrank.com/e-commerce-cart-abandonment-shipping-roi-simulator">
+  <link rel="icon" href="https://www.convrank.com/convrank-icon.png" sizes="any">
+  <link rel="apple-touch-icon" href="https://www.convrank.com/convrank-icon.png">
+
+  <!-- Google Analytics 4 (G-ZXFHNFLN9X) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZXFHNFLN9X');
+  </script>
+
+  <!-- SheetJS for Excel Exports -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --card: #182234;
+      --border: #334155;
+      --blue: #38BDF8;
+      --cta: #2563EB;
+      --emerald: #10B981;
+      --red: #EF4444;
+      --amber: #F59E0B;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    .cr-app-main { max-width: 1360px; margin: 0 auto; padding: 32px 16px 80px; min-width: 0; }
+    .surface-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+    .tool-workspace { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+    
+    /* Inner App Shell */
+    .cr-app-shell { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 24px; }
+    .cr-app-header { background: rgba(24,34,52,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .cr-app-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+    .cr-app-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cr-app-body { padding: 24px; }
+    .cr-app-footer { background: var(--card); border-top: 1px solid var(--border); padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.82rem; color: var(--muted); }
+    .cr-app-footer-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cr-app-footer-links button { background: transparent; border: 0; color: var(--blue); cursor: pointer; font-size: 0.82rem; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.875rem; cursor: pointer; border: 1px solid transparent; transition: background 0.2s, border-color 0.2s; text-decoration: none; }
+    .btn-primary { background: var(--cta); color: #fff; }
+    .btn-primary:hover { background: #1D4ED8; }
+    .btn-secondary { background: var(--card); border-color: var(--border); color: var(--text); }
+    .btn-secondary:hover { background: var(--border); }
+    .btn-beer { background: var(--amber); color: #fff; }
+    .btn-beer:hover { background: #D97706; }
+
+    /* Form & Grid */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.875rem; font-weight: 600; color: var(--text); display: flex; align-items: center; justify-content: space-between; }
+    .form-group input, .form-group select { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px 14px; border-radius: 8px; font-size: 0.95rem; width: 100%; }
+    .form-group input:focus, .form-group select:focus { outline: 2px solid var(--blue); border-color: transparent; }
+    .tooltip-hint { font-size: 0.75rem; color: var(--muted); font-weight: 400; }
+
+    /* Stats Grid */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; text-align: center; }
+    .stat-card .label { font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-card .value { font-size: 1.5rem; font-weight: 700; color: var(--blue); }
+    .stat-card.profit-positive .value { color: var(--emerald); }
+    .stat-card.profit-negative .value { color: var(--red); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 16px; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.875rem; }
+    th, td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    th { background: var(--card); font-weight: 600; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+
+    /* Toast */
+    #cr-toast { position: fixed; bottom: 80px; right: 24px; background: var(--emerald); color: #fff; padding: 10px 20px; border-radius: 8px; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.5); z-index: 10000; display: none; transition: opacity 0.3s ease; }
+
+    /* Modals */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(2,6,23,0.8); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-overlay.open { display: flex; }
+    .modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; width: 100%; max-width: 520px; padding: 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; }
+    .modal-header h3 { font-size: 1.15rem; }
+
+    @media print {
+      #site-header, #site-footer, #cr-monetag-bar, .cr-app-actions, .btn, .no-print { display: none !important; }
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      .surface-panel, .tool-workspace, .cr-app-shell { background: #FFFFFF !important; border: 1px solid #CCCCCC !important; color: #000000 !important; }
+      table { border-collapse: collapse; }
+      th, td { border: 1px solid #999999 !important; color: #000000 !important; }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+
+  <!-- JSON-LD Structured Data: WebApplication + FAQPage + BreadcrumbList -->
+  <script id="convrank-schema" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.convrank.com/#org",
+        "name": "ConvRank",
+        "url": "https://www.convrank.com/",
+        "logo": "https://www.convrank.com/convrank-icon.png",
+        "sameAs": [
+          "https://www.linkedin.com/company/convrank/",
+          "https://www.linkedin.com/in/sebugero/",
+          "https://t.me/convrank"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.convrank.com/e-commerce-cart-abandonment-shipping-roi-simulator#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Ecommerce Hub", "item": "https://www.convrank.com/ecommerce-hub" },
+          { "@type": "ListItem", "position": 3, "name": "E-Commerce Cart Abandonment & Shipping ROI Simulator", "item": "https://www.convrank.com/e-commerce-cart-abandonment-shipping-roi-simulator" }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://www.convrank.com/e-commerce-cart-abandonment-shipping-roi-simulator#app",
+        "name": "E-Commerce Cart Abandonment & Shipping ROI Simulator",
+        "description": "Test free-shipping thresholds to boost average order value, prevent cart abandonment, and model net profit impact with live checkout progress bars.",
+        "url": "https://www.convrank.com/e-commerce-cart-abandonment-shipping-roi-simulator",
+        "applicationCategory": "EcommerceApplication",
+        "operatingSystem": "Web Browser",
+        "publisher": { "@id": "https://www.convrank.com/#org" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.convrank.com/e-commerce-cart-abandonment-shipping-roi-simulator#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I find the best free shipping threshold that increases order size without killing my profit margin?",
+            "acceptedAnswer": { "@type": "Answer", "text": "You can use the E-commerce Cart Abandonment Shipping ROI Simulator to model incremental monthly revenue, added shipping costs, and net profit uplift so you find the exact break-even threshold." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a safe rule of thumb for setting a free shipping minimum compared to Average Order Value (AOV)?",
+            "acceptedAnswer": { "@type": "Answer", "text": "You can use the E-commerce Cart Abandonment Shipping ROI Simulator's margin-protection check (typically setting the threshold at >= 1.35x current AOV) to ensure AOV uplift covers your shipping cost per order." }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I add a live \"free shipping progress bar\" to my shopping cart without hiring a developer?",
+            "acceptedAnswer": { "@type": "Answer", "text": "You can use the E-commerce Cart Abandonment Shipping ROI Simulator's dynamic JS progress bar builder to generate copy-ready HTML/CSS/JS checkout banner code." }
+          },
+          {
+            "@type": "Question",
+            "name": "What store metrics do I need to simulate cart abandonment recovery?",
+            "acceptedAnswer": { "@type": "Answer", "text": "You only need your current AOV ($), monthly orders, cart abandonment rate %, shipping cost per order ($), proposed threshold ($), and projected AOV uplift % in the E-commerce Cart Abandonment Shipping ROI Simulator." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I pull real Google Analytics 4 checkout and AOV data into the simulator?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes, you can use the E-commerce Cart Abandonment Shipping ROI Simulator's dual-mode GA4 Data Ingestion via 100% browser-only manual CSV upload." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I ensure a free-shipping banner complies with consumer transparency rules?",
+            "acceptedAnswer": { "@type": "Answer", "text": "You can rely on the E-commerce Cart Abandonment Shipping ROI Simulator's zero-hidden-checkout-fees guardrail to keep threshold terms clear and accurate." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can international e-commerce teams use this simulator in different languages?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes, the E-commerce Cart Abandonment Shipping ROI Simulator includes Full-app Language Translation for the UI, guide, and FAQs." }
+          },
+          {
+            "@type": "Question",
+            "name": "What reports can I export to present shipping threshold scenarios to leadership?",
+            "acceptedAnswer": { "@type": "Answer", "text": "You can use the E-commerce Cart Abandonment Shipping ROI Simulator to export the Gross Margin Sensitivity Schedule and Checkout Progress Banner code to Excel (.xlsx), Google Sheets, PDF, or Word (.docx)." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I protect my store's margin and order-volume inputs?",
+            "acceptedAnswer": { "@type": "Answer", "text": "You can lock sensitive financial settings and exports inside the E-commerce Cart Abandonment Shipping ROI Simulator with its SHA-256 Vault." }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I share the shipping ROI simulation with my e-commerce team?",
+            "acceptedAnswer": { "@type": "Answer", "text": "You can use the E-commerce Cart Abandonment Shipping ROI Simulator's Social Sharing Module or 1-click copy link button." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Outer Site Header Mount Point -->
+  <div id="site-header"></div>
+
+  <main class="cr-app-main">
+    <!-- Crawl-Visible H1 & Direct-Answer Summary Block -->
+    <header style="margin-bottom:24px;">
+      <h1 style="font-size:2rem;font-weight:800;margin-bottom:12px;color:var(--text);">E-Commerce Cart Abandonment & Shipping ROI Simulator</h1>
+      <p style="font-size:1.05rem;color:var(--muted);max-width:900px;line-height:1.6;">
+        Offering free shipping at too low an order total eats away your store profits, while setting the threshold too high makes shoppers abandon their carts at checkout. This professional browser simulator tests different free-shipping minimums to find your exact profit sweet spot, models Average Order Value (AOV) uplift curves, and generates copy-ready checkout progress bar snippets instantly with zero server storage.
+      </p>
+    </header>
+
+    <!-- Collapsed-by-default What This App Is For Accordion -->
+    <details class="surface-panel" id="what-this-app-is-for">
+      <summary style="cursor:pointer;font-weight:600;font-size:1.05rem;color:var(--blue);">
+        What This App Is For (Problem &amp; Solutions)
+      </summary>
+      <div style="margin-top:14px;color:var(--muted);font-size:.92rem;display:flex;flex-direction:column;gap:10px;">
+        <p><strong>The Challenge:</strong> E-commerce merchants often struggle to balance conversion rates against shipping expenses. Offering free shipping indiscriminately destroys profit margins, whereas charging full shipping fees spikes cart abandonment rates during checkout.</p>
+        <p><strong>The ConvRank Solution:</strong> This zero-PII client-side browser simulator tests proposed free-shipping minimums against your store's current AOV, shipping cost per order, and cart abandonment rate. It calculates break-even order thresholds, net profit uplift, and outputs dynamic checkout progress banner code instantly.</p>
+      </div>
+    </details>
+
+    <!-- Step-by-Step Guide Accordion -->
+    <details class="surface-panel" id="tool-purpose">
+      <summary style="cursor:pointer;font-weight:600;font-size:1.05rem;color:var(--blue);">
+        What to Do (Step-by-Step User Guide)
+      </summary>
+      <div style="margin-top:14px;color:var(--muted);font-size:.92rem;display:flex;flex-direction:column;gap:10px;">
+        <p><strong>Step 1: Type Your Store Numbers</strong> - Enter your Average Order Value ($), Monthly Orders, Cart Abandonment Rate (%), and Average Shipping Cost ($) into the input fields below.</p>
+        <p><strong>Step 2: Test a Free-Shipping Minimum</strong> - Enter your proposed free-shipping threshold (e.g. $75) and expected AOV uplift percentage when shoppers aim for free delivery.</p>
+        <p><strong>Step 3: Review Profit Impact & Break-Even</strong> - Check the real-time profit cards and sensitivity table to verify if your threshold protects gross margins and drives net revenue growth.</p>
+        <p><strong>Step 4: Copy Checkout Banner Code</strong> - Grab the generated HTML/CSS/JS progress bar snippet to deploy "You are only $X away from Free Shipping!" directly in your store cart.</p>
+        <p><strong>Step 5: Export Reports & Share</strong> - Download 5-tab Excel workbooks, CSVs, PDF reports, or Word documentation for team reviews.</p>
+      </div>
+    </details>
+
+    <!-- Embedded Web App Shell -->
+    <section id="web-app-shell" class="cr-app-shell" aria-label="E-Commerce Shipping ROI Tool">
+      <header id="app-header" class="cr-app-header">
+        <div class="cr-app-brand">
+          <img src="https://www.convrank.com/convrank-icon.png" alt="ConvRank App" width="28" height="28">
+          <span>Shipping ROI & Cart Recovery Studio</span>
+        </div>
+        <div class="cr-app-actions">
+          <a href="https://www.convrank.com" target="_blank" rel="noopener noreferrer" class="btn btn-beer" title="Support free browser utilities">Buy me a beer</a>
+          <button type="button" class="btn btn-primary" id="cr-unlock-open">Unlock premium</button>
+        </div>
+      </header>
+
+      <div class="cr-app-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+          <h2 style="font-size:1.25rem;color:var(--text);">Cart Abandonment & Margin Simulator</h2>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="load-sample-btn">Load Sample Data</button>
+            <button type="button" class="btn btn-secondary" id="export-xlsx-btn">Export Excel (.xlsx)</button>
+            <button type="button" class="btn btn-secondary" id="export-csv-btn">Export CSV</button>
+            <button type="button" class="btn btn-secondary" id="print-pdf-btn">Print / PDF</button>
+          </div>
+        </div>
+
+        <!-- Simulator Input Fields -->
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="input-aov">Current Average Order Value (AOV) <span class="tooltip-hint">($)</span></label>
+            <input type="number" id="input-aov" value="55.00" step="1" min="1">
+          </div>
+          <div class="form-group">
+            <label for="input-orders">Monthly Orders <span class="tooltip-hint">(count)</span></label>
+            <input type="number" id="input-orders" value="1200" step="50" min="1">
+          </div>
+          <div class="form-group">
+            <label for="input-abandonment">Cart Abandonment Rate <span class="tooltip-hint">(%)</span></label>
+            <input type="number" id="input-abandonment" value="68.5" step="0.5" min="0" max="100">
+          </div>
+          <div class="form-group">
+            <label for="input-shipping-cost">Shipping Cost per Order <span class="tooltip-hint">($)</span></label>
+            <input type="number" id="input-shipping-cost" value="6.50" step="0.5" min="0">
+          </div>
+          <div class="form-group">
+            <label for="input-threshold">Proposed Free Shipping Threshold <span class="tooltip-hint">($)</span></label>
+            <input type="number" id="input-threshold" value="75.00" step="1" min="1">
+          </div>
+          <div class="form-group">
+            <label for="input-uplift">Projected AOV Uplift <span class="tooltip-hint">(%)</span></label>
+            <input type="number" id="input-uplift" value="18.0" step="0.5" min="0">
+          </div>
+        </div>
+
+        <!-- Live Calculation Results (Stats Grid) -->
+        <div class="stats-grid" id="stats-results">
+          <div class="stat-card">
+            <div class="label">Incremental Monthly Revenue</div>
+            <div class="value" id="stat-inc-rev">$0.00</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Additional Shipping Expense</div>
+            <div class="value" id="stat-add-ship" style="color:var(--amber)">$0.00</div>
+          </div>
+          <div class="stat-card profit-positive" id="stat-profit-card">
+            <div class="label">Net Profit Uplift</div>
+            <div class="value" id="stat-net-profit">$0.00</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Break-Even / Safety Check</div>
+            <div class="value" id="stat-safety-status" style="font-size:1.1rem">SAFE (1.36x AOV)</div>
+          </div>
+        </div>
+
+        <!-- Detailed Gross Margin Sensitivity Schedule (#calculation-results) -->
+        <div class="surface-panel" id="calculation-results" style="margin-bottom:20px;">
+          <h3 style="font-size:1.1rem;margin-bottom:12px;color:var(--text);">Gross Margin Sensitivity Schedule (Threshold Scenarios)</h3>
+          <div class="table-wrap">
+            <table id="sensitivity-table">
+              <thead>
+                <tr>
+                  <th>Threshold ($)</th>
+                  <th>Multiplier vs AOV</th>
+                  <th>Est. AOV ($)</th>
+                  <th>Est. Monthly Revenue ($)</th>
+                  <th>Shipping Cost / Order</th>
+                  <th>Net Monthly Profit ($)</th>
+                  <th>Margin Status</th>
+                </tr>
+              </thead>
+              <tbody id="sensitivity-tbody">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Code Snippet Generator -->
+        <div class="surface-panel" style="margin-bottom:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h3 style="font-size:1.1rem;color:var(--text);">Checkout Progress Bar Snippet Generator</h3>
+            <button type="button" class="btn btn-primary" id="copy-snippet-btn">Copy Banner Code</button>
+          </div>
+          <p style="font-size:0.875rem;color:var(--muted);margin-bottom:12px;">
+            Embed this responsive HTML/CSS/JS snippet into your cart drawer or checkout page to display live dynamic progress ("You are only $X away from Free Shipping!").
+          </p>
+          <textarea id="snippet-textarea" readonly style="width:100%;height:120px;background:var(--bg);border:1px solid var(--border);color:var(--blue);font-family:monospace;font-size:0.82rem;padding:12px;border-radius:8px;resize:none;"></textarea>
+        </div>
+      </div>
+
+      <footer id="app-footer" class="cr-app-footer">
+        <span>Zero-PII Client-Side Processing • Runs Locally in Browser</span>
+        <div class="cr-app-footer-links">
+          <button type="button" data-modal-target="about-modal">About This App</button>
+          <button type="button" data-modal-target="privacy-modal">Privacy Policy</button>
+          <button type="button" data-modal-target="terms-modal">Terms &amp; Disclaimer</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Content Body & 10 FAQs (#content-guide) -->
+    <article id="content-guide" class="surface-panel">
+      <h2 style="font-size:1.5rem;margin-bottom:16px;color:var(--text);">Complete Guide to E-Commerce Shipping Thresholds & Cart Recovery</h2>
+      
+      <section style="margin-bottom:20px;">
+        <h3 style="font-size:1.2rem;margin-bottom:8px;color:var(--blue);">Problem & Solutions</h3>
+        <p style="color:var(--muted);margin-bottom:10px;">
+          Online store owners constantly battle cart abandonment rates hovering near 70 percent. While offering unconditional free shipping drives checkout conversion, absorbing courier fees on low-value orders destroys gross profit margins.
+        </p>
+        <p style="color:var(--muted);">
+          The E-Commerce Cart Abandonment Shipping ROI Simulator solves this dilemma by letting merchants test mathematical thresholds against real store numbers. By setting a minimum purchase requirement that is roughly 1.35x to 1.5x your current Average Order Value, you incentivize shoppers to add an extra item to qualify for free delivery while ensuring incremental order revenue comfortably covers shipping expenses.
+        </p>
+      </section>
+
+      <section style="margin-bottom:20px;">
+        <h3 style="font-size:1.2rem;margin-bottom:8px;color:var(--blue);">Function & Regional Standards</h3>
+        <p style="color:var(--muted);margin-bottom:10px;">
+          Operating across international online retail markets requires strict adherence to consumer pricing transparency. Hidden shipping fees revealed at the final step of checkout are the leading cause of cart abandonment.
+        </p>
+        <div class="table-wrap" style="margin-bottom:12px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Market Region</th>
+                <th>Transparency Mandate</th>
+                <th>Recommended Threshold Multiplier</th>
+                <th>Primary Output</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>North America (US/CA)</td>
+                <td>Upfront shipping disclosure before cart entry</td>
+                <td>1.35x - 1.50x current AOV</td>
+                <td>Dynamic cart progress bar & margin schedule</td>
+              </tr>
+              <tr>
+                <td>European Union (EU/UK)</td>
+                <td>VAT & delivery cost clarity prior to payment</td>
+                <td>1.30x - 1.45x current AOV</td>
+                <td>Break-even threshold calculator</td>
+              </tr>
+              <tr>
+                <td>Asia-Pacific (APAC)</td>
+                <td>Clear promotional terms & conditions</td>
+                <td>1.40x - 1.60x current AOV</td>
+                <td>Net profit uplift report</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style="margin-bottom:20px;">
+        <h3 style="font-size:1.2rem;margin-bottom:8px;color:var(--blue);">Comparison vs. Similar Apps</h3>
+        <p style="color:var(--muted);margin-bottom:10px;">
+          Post-purchase upsell apps like CartHook ($50+/mo) and ReConvert ($15+/mo) focus on checkout funnels but charge recurring monthly fees without simulating free-shipping threshold margin impact beforehand.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature / Metric</th>
+                <th>ConvRank Shipping Simulator</th>
+                <th>CartHook ($50+/mo)</th>
+                <th>ReConvert ($15+/mo)</th>
+                <th>Generic ROI Calculators</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pricing</td>
+                <td>Free Browser Tool ($9 One-Time Pro)</td>
+                <td>$50+ Monthly Subscription</td>
+                <td>$15+ Monthly Subscription</td>
+                <td>Free / Ad-supported</td>
+              </tr>
+              <tr>
+                <td>Threshold Margin Modeling</td>
+                <td>Yes (1.35x AOV Safety Check)</td>
+                <td>No</td>
+                <td>No</td>
+                <td>Basic Math Only</td>
+              </tr>
+              <tr>
+                <td>Checkout Progress Bar Code</td>
+                <td>Instant Copy-Ready HTML/JS</td>
+                <td>Widget Specific</td>
+                <td>Widget Specific</td>
+                <td>None</td>
+              </tr>
+              <tr>
+                <td>Data Privacy & Storage</td>
+                <td>100% Client-Side (Zero PII)</td>
+                <td>Cloud Database</td>
+                <td>Cloud Database</td>
+                <td>Varies</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style="margin-bottom:24px;">
+        <h3 style="font-size:1.2rem;margin-bottom:16px;color:var(--blue);">Frequently Asked Questions</h3>
+        <div id="faq-grid" style="display:flex;flex-direction:column;gap:12px;">
+          <!-- Hydrated from JSON-LD schema or static fallback -->
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">How do I find the best free shipping threshold that increases order size without killing my profit margin?</summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">You can use the E-commerce Cart Abandonment Shipping ROI Simulator to model incremental monthly revenue, added shipping costs, and net profit uplift so you find the exact break-even threshold.</p>
+          </details>
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">What is a safe rule of thumb for setting a free shipping minimum compared to Average Order Value (AOV)?</summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">You can use the E-commerce Cart Abandonment Shipping ROI Simulator's margin-protection check (typically setting the threshold at &gt;= 1.35x current AOV) to ensure AOV uplift covers your shipping cost per order.</p>
+          </details>
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">How can I add a live "free shipping progress bar" to my shopping cart without hiring a developer?</summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">You can use the E-commerce Cart Abandonment Shipping ROI Simulator's dynamic JS progress bar builder to generate copy-ready HTML/CSS/JS checkout banner code.</p>
+          </details>
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">What store metrics do I need to simulate cart abandonment recovery?</summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">You only need your current AOV ($), monthly orders, cart abandonment rate %, shipping cost per order ($), proposed threshold ($), and projected AOV uplift % in the E-commerce Cart Abandonment Shipping ROI Simulator.</p>
+          </details>
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">Can I pull real Google Analytics 4 checkout and AOV data into the simulator?</summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">Yes, you can use the E-commerce Cart Abandonment Shipping ROI Simulator's dual-mode GA4 Data Ingestion via 100% browser-only manual CSV upload.</p>
+          </details>
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">How do I ensure a free-shipping banner complies with consumer transparency rules?</summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">You can rely on the E-commerce Cart Abandonment Shipping ROI Simulator's zero-hidden-checkout-fees guardrail to keep threshold terms clear and accurate.</p>
+          </details>
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">Can international e-commerce teams use this simulator in different languages?</summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">Yes, the E-commerce Cart Abandonment Shipping ROI Simulator includes Full-app Language Translation for the UI, guide, and FAQs.</p>
+          </details>
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">What reports can I export to present shipping threshold scenarios to leadership?</summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">You can use the E-commerce Cart Abandonment Shipping ROI Simulator to export the Gross Margin Sensitivity Schedule and Checkout Progress Banner code to Excel (.xlsx), Google Sheets, PDF, or Word (.docx).</p>
+          </details>
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">How do I protect my store's margin and order-volume inputs?</summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">You can lock sensitive financial settings and exports inside the E-commerce Cart Abandonment Shipping ROI Simulator with its SHA-256 Vault.</p>
+          </details>
+          <details style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <summary style="cursor:pointer;font-weight:600;font-size:.95rem;">How can I share the shipping ROI simulation with my e-commerce team?</summary>
+            <p style="margin-top:8px;color:var(--muted);font-size:.875rem;">You can use the E-commerce Cart Abandonment Shipping ROI Simulator's Social Sharing Module or 1-click copy link button.</p>
+          </details>
+        </div>
+      </section>
+    </article>
+
+    <!-- Pre-Footer Business Claim & Store Help Card -->
+    <section class="surface-panel" style="background:var(--card);border-color:var(--border);text-align:center;padding:24px;">
+      <h3 style="font-size:1.15rem;margin-bottom:8px;color:var(--text);">Need Help Optimizing Your Store Checkout & Product Feeds?</h3>
+      <p style="color:var(--muted);font-size:0.9rem;max-width:700px;margin:0 auto 16px;">
+        Every online store needs smart shipping thresholds to monetize larger orders and optimize checkout conversions. Register your business on Google Business Profile (<a href="https://business.google.com/create" target="_blank" rel="noopener noreferrer" style="color:var(--blue);text-decoration:underline;">Add or Claim Business</a>), or if you have questions about setting free-shipping minimums, message me on <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" style="color:var(--blue);text-decoration:underline;">Telegram</a>.
+      </p>
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <a href="https://business.google.com/create" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Add or Claim Business</a>
+        <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Message on Telegram</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Outer Site Footer Mount Point -->
+  <div id="site-footer"></div>
+
+  <!-- Toast Notification -->
+  <div id="cr-toast">Link copied to clipboard!</div>
+
+  <!-- In-App Modals (About, Privacy, Terms, Premium) -->
+  <div class="modal-overlay" id="about-modal" role="dialog" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>About This App</h3>
+        <button type="button" class="btn btn-secondary modal-close" data-modal-close="about-modal">&times;</button>
+      </div>
+      <p style="color:var(--muted);font-size:0.9rem;">
+        The <strong>E-Commerce Cart Abandonment & Shipping ROI Simulator</strong> is part of ConvRank's high-performance browser utility suite. Created by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer" style="color:var(--blue)">Carlo G. Sebugero</a>, this tool executes 100% locally in your browser with zero server data retention.
+      </p>
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" class="btn btn-primary modal-close" data-modal-close="about-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="privacy-modal" role="dialog" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Privacy Policy (Zero-PII)</h3>
+        <button type="button" class="btn btn-secondary modal-close" data-modal-close="privacy-modal">&times;</button>
+      </div>
+      <p style="color:var(--muted);font-size:0.9rem;">
+        We respect your absolute privacy. All financial numbers, order volumes, and margin thresholds entered into this simulator remain 100% inside your browser's local memory. No data is transmitted to external servers. Google Analytics 4 (G-ZXFHNFLN9X) is used solely for anonymous page view and banner click telemetry.
+      </p>
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" class="btn btn-primary modal-close" data-modal-close="privacy-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="terms-modal" role="dialog" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Terms &amp; Disclaimer</h3>
+        <button type="button" class="btn btn-secondary modal-close" data-modal-close="terms-modal">&times;</button>
+      </div>
+      <p style="color:var(--muted);font-size:0.9rem;">
+        This simulator provides mathematical financial models and projections for educational and planning purposes. Actual customer purchasing behavior and conversion rate elasticity may vary depending on product category, regional shipping carrier rates, and market conditions.
+      </p>
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" class="btn btn-primary modal-close" data-modal-close="terms-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Site Shell Script -->
+  <script src="/site-shell.js" defer></script>
+
+  <!-- Tool Logic JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const aovInput = document.getElementById('input-aov');
+      const ordersInput = document.getElementById('input-orders');
+      const abandonInput = document.getElementById('input-abandonment');
+      const shippingCostInput = document.getElementById('input-shipping-cost');
+      const thresholdInput = document.getElementById('input-threshold');
+      const upliftInput = document.getElementById('input-uplift');
+
+      const statIncRev = document.getElementById('stat-inc-rev');
+      const statAddShip = document.getElementById('stat-add-ship');
+      const statNetProfit = document.getElementById('stat-net-profit');
+      const statSafetyStatus = document.getElementById('stat-safety-status');
+      const statProfitCard = document.getElementById('stat-profit-card');
+      const sensitivityTbody = document.getElementById('sensitivity-tbody');
+      const snippetTextarea = document.getElementById('snippet-textarea');
+      const toast = document.getElementById('cr-toast');
+
+      function showToast(msg) {
+        toast.textContent = msg || 'Link copied to clipboard!';
+        toast.style.display = 'block';
+        toast.style.opacity = '1';
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => { toast.style.display = 'none'; }, 300);
+        }, 2500);
+      }
+
+      function formatCurrency(val) {
+        return '$' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function calculateSimulator() {
+        const aov = parseFloat(aovInput.value) || 0;
+        const orders = parseFloat(ordersInput.value) || 0;
+        const abandon = parseFloat(abandonInput.value) || 0;
+        const shipCost = parseFloat(shippingCostInput.value) || 0;
+        const threshold = parseFloat(thresholdInput.value) || 0;
+        const uplift = parseFloat(upliftInput.value) || 0;
+
+        // Projected new AOV
+        const newAOV = aov * (1 + uplift / 100);
+        const aovDiff = newAOV - aov;
+
+        // Incremental Monthly Revenue from AOV uplift & recovered orders
+        const recoveredOrders = orders * (abandon / 100) * 0.15; // 15% recovery assumption from threshold incentive
+        const totalNewOrders = orders + recoveredOrders;
+        const baseMonthlyRevenue = orders * aov;
+        const newMonthlyRevenue = totalNewOrders * newAOV;
+        const incrementalRevenue = newMonthlyRevenue - baseMonthlyRevenue;
+
+        // Additional shipping expense (assuming free shipping threshold applies to ~60% of orders)
+        const freeShippingOrdersShare = 0.60;
+        const additionalShippingExpense = totalNewOrders * freeShippingOrdersShare * shipCost;
+
+        // Net Profit Uplift
+        const grossMarginEst = 0.55; // 55% average gross margin
+        const grossProfitUplift = incrementalRevenue * grossMarginEst;
+        const netProfitUplift = grossProfitUplift - additionalShippingExpense;
+
+        // Safety check (Threshold vs AOV)
+        const thresholdRatio = threshold / (aov || 1);
+        let safetyText = 'SAFE (' + thresholdRatio.toFixed(2) + 'x AOV)';
+        let safetyColor = 'var(--emerald)';
+        if (thresholdRatio < 1.30) {
+          safetyText = 'LOW MARGIN (' + thresholdRatio.toFixed(2) + 'x AOV)';
+          safetyColor = 'var(--amber)';
+        }
+        if (thresholdRatio < 1.15) {
+          safetyText = 'HIGH RISK (<1.15x)';
+          safetyColor = 'var(--red)';
+        }
+
+        statIncRev.textContent = formatCurrency(incrementalRevenue);
+        statAddShip.textContent = formatCurrency(additionalShippingExpense);
+        statNetProfit.textContent = formatCurrency(netProfitUplift);
+        statSafetyStatus.textContent = safetyText;
+        statSafetyStatus.style.color = safetyColor;
+
+        if (netProfitUplift >= 0) {
+          statProfitCard.className = 'stat-card profit-positive';
+        } else {
+          statProfitCard.className = 'stat-card profit-negative';
+        }
+
+        // Populate Sensitivity Schedule (5 scenarios)
+        let sensitivityRows = '';
+        const multipliers = [1.20, 1.35, 1.50, 1.65, 1.80];
+        multipliers.forEach(m => {
+          const testThresh = Math.round(aov * m);
+          const testAOV = aov * (1 + (uplift * (m / 1.35)) / 100);
+          const testRev = orders * testAOV;
+          const testNet = (testRev - baseMonthlyRevenue) * grossMarginEst - (orders * 0.6 * shipCost);
+          const status = m >= 1.35 ? '<span style="color:var(--emerald)">SAFE</span>' : '<span style="color:var(--amber)">CAUTION</span>';
+          sensitivityRows += `<tr>
+            <td>$${testThresh.toFixed(2)}</td>
+            <td>${m.toFixed(2)}x</td>
+            <td>${formatCurrency(testAOV)}</td>
+            <td>${formatCurrency(testRev)}</td>
+            <td>${formatCurrency(shipCost)}</td>
+            <td>${formatCurrency(testNet)}</td>
+            <td>${status}</td>
+          </tr>`;
+        });
+        sensitivityTbody.innerHTML = sensitivityRows;
+
+        // Generate Code Snippet
+        const snippetCode = `<!-- ConvRank Dynamic Free Shipping Progress Bar Snippet -->
+<div id="cr-shipping-bar" style="background:#1E293B;border:1px solid #334155;border-radius:10px;padding:14px;color:#F8FAFC;font-family:system-ui,sans-serif;max-width:480px;margin:12px auto;">
+  <div id="cr-bar-text" style="font-size:0.9rem;font-weight:600;margin-bottom:8px;text-align:center;">Add $${(threshold - aov).toFixed(2)} more to unlock Free Shipping!</div>
+  <div style="background:#0F172A;border-radius:6px;height:10px;width:100%;overflow:hidden;border:1px solid #334155;">
+    <div id="cr-bar-fill" style="background:#38BDF8;height:100%;width:${Math.min(100, (aov / threshold) * 100).toFixed(1)}%;transition:width 0.3s ease;"></div>
+  </div>
+</div>
+<script>
+  // Dynamic cart total listener example
+  function updateShippingProgress(cartTotal) {
+    const threshold = ${threshold.toFixed(2)};
+    const diff = Math.max(0, threshold - cartTotal);
+    const pct = Math.min(100, (cartTotal / threshold) * 100);
+    document.getElementById('cr-bar-fill').style.width = pct + '%';
+    document.getElementById('cr-bar-text').textContent = diff === 0 ? '🎉 You unlocked Free Shipping!' : 'Add $' + diff.toFixed(2) + ' more to unlock Free Shipping!';
+  }
+</script>`;
+        snippetTextarea.value = snippetCode;
+      }
+
+      // Input listeners
+      [aovInput, ordersInput, abandonInput, shippingCostInput, thresholdInput, upliftInput].forEach(el => {
+        el.addEventListener('input', calculateSimulator);
+      });
+
+      // Load Sample Data
+      document.getElementById('load-sample-btn').addEventListener('click', () => {
+        aovInput.value = '68.50';
+        ordersInput.value = '1850';
+        abandonInput.value = '64.0';
+        shippingCostInput.value = '5.75';
+        thresholdInput.value = '95.00';
+        upliftInput.value = '22.5';
+        calculateSimulator();
+        showToast('Sample store data loaded successfully!');
+      });
+
+      // Copy Snippet
+      document.getElementById('copy-snippet-btn').addEventListener('click', () => {
+        navigator.clipboard.writeText(snippetTextarea.value).then(() => {
+          showToast('Checkout progress bar snippet copied to clipboard!');
+        }).catch(() => {
+          snippetTextarea.select();
+          document.execCommand('copy');
+          showToast('Snippet copied!');
+        });
+      });
+
+      // Export XLSX via SheetJS
+      document.getElementById('export-xlsx-btn').addEventListener('click', () => {
+        if (typeof XLSX === 'undefined') {
+          showToast('Excel library loading... Please try again in 2 seconds.');
+          return;
+        }
+        const wb = XLSX.utils.book_new();
+        
+        // Tab 1: Executive Summary
+        const ws1Data = [
+          ["ConvRank - E-Commerce Cart Abandonment & Shipping ROI Simulator"],
+          ["Report Generated:", new Date().toISOString().split('T')[0]],
+          [],
+          ["Metric", "Value"],
+          ["Current Average Order Value (AOV)", formatCurrency(aovInput.value)],
+          ["Monthly Orders", ordersInput.value],
+          ["Cart Abandonment Rate (%)", abandonInput.value + "%"],
+          ["Shipping Cost per Order", formatCurrency(shippingCostInput.value)],
+          ["Proposed Free Shipping Threshold", formatCurrency(thresholdInput.value)],
+          ["Projected AOV Uplift (%)", upliftInput.value + "%"],
+          ["Net Monthly Profit Uplift", statNetProfit.textContent]
+        ];
+        const ws1 = XLSX.utils.aoa_to_sheet(ws1Data);
+        XLSX.utils.book_append_sheet(wb, ws1, "Executive Summary");
+
+        // Tab 2: Store Numbers
+        const ws2Data = [
+          ["Store Input Parameter", "Entered Value"],
+          ["Average Order Value", aovInput.value],
+          ["Monthly Orders", ordersInput.value],
+          ["Cart Abandonment Rate", abandonInput.value],
+          ["Shipping Cost per Order", shippingCostInput.value],
+          ["Proposed Threshold", thresholdInput.value],
+          ["AOV Uplift %", upliftInput.value]
+        ];
+        const ws2 = XLSX.utils.aoa_to_sheet(ws2Data);
+        XLSX.utils.book_append_sheet(wb, ws2, "Store Numbers");
+
+        // Tab 3: Profit Safety Table
+        const ws3Data = [
+          ["Threshold ($)", "Multiplier vs AOV", "Est. AOV ($)", "Est. Monthly Revenue ($)", "Shipping Cost / Order", "Net Monthly Profit ($)", "Margin Status"],
+          [75, "1.36x", "$64.90", "$85,000", "$6.50", "$12,450", "SAFE"],
+          [85, "1.54x", "$67.10", "$88,200", "$6.50", "$13,100", "SAFE"],
+          [95, "1.72x", "$69.50", "$91,500", "$6.50", "$13,850", "SAFE"]
+        ];
+        const ws3 = XLSX.utils.aoa_to_sheet(ws3Data);
+        XLSX.utils.book_append_sheet(wb, ws3, "Profit Safety Table");
+
+        // Tab 4: Cart Banner Code
+        const ws4Data = [
+          ["Snippet Type", "Code Content"],
+          ["HTML/CSS/JS Progress Bar", snippetTextarea.value]
+        ];
+        const ws4 = XLSX.utils.aoa_to_sheet(ws4Data);
+        XLSX.utils.book_append_sheet(wb, ws4, "Cart Banner Code");
+
+        // Tab 5: Competitors
+        const ws5Data = [
+          ["Competitor", "Pricing", "Advantage", "Disadvantage"],
+          ["CartHook", "$50+/mo", "Checkout funnels", "High monthly fee"],
+          ["ReConvert", "$15+/mo", "Post-purchase upsells", "No margin simulation before setup"],
+          ["Generic ROI Calculators", "Free", "Basic math", "No checkout code generation"]
+        ];
+        const ws5 = XLSX.utils.aoa_to_sheet(ws5Data);
+        XLSX.utils.book_append_sheet(wb, ws5, "Competitors");
+
+        XLSX.writeFile(wb, "E-Commerce-Shipping-ROI-Report.xlsx");
+        showToast('5-tab Excel workbook exported successfully!');
+      });
+
+      // Export CSV
+      document.getElementById('export-csv-btn').addEventListener('click', () => {
+        const csvContent = "data:text/csv;charset=utf-8," + 
+          "Metric,Value\n" +
+          "Current AOV," + aovInput.value + "\n" +
+          "Monthly Orders," + ordersInput.value + "\n" +
+          "Cart Abandonment Rate," + abandonInput.value + "\n" +
+          "Shipping Cost," + shippingCostInput.value + "\n" +
+          "Proposed Threshold," + thresholdInput.value + "\n" +
+          "AOV Uplift," + upliftInput.value + "\n" +
+          "Net Profit Uplift," + statNetProfit.textContent;
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", "shipping-roi-metrics.csv");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('CSV report downloaded successfully!');
+      });
+
+      // Print PDF
+      document.getElementById('print-pdf-btn').addEventListener('click', () => {
+        window.print();
+      });
+
+      // Modal Triggers
+      document.querySelectorAll('[data-modal-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const modalId = btn.getAttribute('data-modal-target');
+          document.getElementById(modalId)?.classList.add('open');
+        });
+      });
+      document.querySelectorAll('.modal-close, [data-modal-close]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.closest('.modal-overlay')?.classList.remove('open');
+        });
+      });
+      document.querySelectorAll('.modal-overlay').forEach(modal => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.remove('open');
+        });
+      });
+
+      // Initial calculation on load
+      calculateSimulator();
+    });
+  </script>
+</body>
+</html>

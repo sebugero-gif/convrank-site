@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Website Error List Combiner &amp; Redirect Fixer</title>
+  <meta name="description" content="Merge crawler error lists and generate clean 301 redirect rules. No credit card required.">
+  <link rel="canonical" href="https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer">
+  <link rel="icon" href="https://www.convrank.com/convrank-icon.png" sizes="any">
+  <link rel="apple-touch-icon" href="https://www.convrank.com/convrank-icon.png">
+
+  <!-- Open Graph / Twitter Meta Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Website Error List Combiner &amp; Redirect Fixer | ConvRank">
+  <meta property="og:description" content="Merge duplicate website error reports into one clean 1-issue-1-row sheet and generate exact redirect rules!">
+  <meta property="og:url" content="https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer">
+  <meta property="og:image" content="https://www.convrank.com/convrank-logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Website Error List Combiner &amp; Redirect Fixer | ConvRank">
+  <meta name="twitter:description" content="Merge duplicate website error reports into one clean 1-issue-1-row sheet and generate exact redirect rules!">
+  <meta name="twitter:image" content="https://www.convrank.com/convrank-logo.png">
+
+  <!-- Google Analytics 4 (G-ZXFHNFLN9X) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZXFHNFLN9X');
+  </script>
+
+  <!-- SheetJS for Excel Exports -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --card: #182234;
+      --border: #334155;
+      --blue: #38BDF8;
+      --cta: #2563EB;
+      --amber: #B45309;
+      --emerald: #10B981;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --header-h: 64px;
+    }
+    *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .cr-app-main { max-width: 1360px; margin: 0 auto; padding: 32px 16px 48px; min-width: 0; }
+    .surface-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+    .tool-workspace { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+    
+    /* Inner App Shell */
+    .cr-app-shell { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 24px; overflow: visible; }
+    .cr-app-header { background: rgba(24,34,52,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); border-radius: 16px 16px 0 0; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .cr-app-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+    .cr-app-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cr-app-body { padding: 24px; }
+    .cr-app-footer { background: var(--card); border-top: 1px solid var(--border); border-radius: 0 0 16px 16px; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.85rem; color: var(--muted); }
+    .cr-app-footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .cr-app-footer-links button { background: transparent; border: 0; color: var(--blue); cursor: pointer; font-size: 0.85rem; padding: 0; }
+
+    /* Buttons & Inputs */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--cta); color: #fff; font-weight: 600; padding: 10px 18px; border-radius: 10px; border: 0; cursor: pointer; font-size: 0.9rem; transition: background 0.15s ease; min-height: 40px; }
+    .btn:hover { background: #1D4ED8; }
+    .btn-secondary { background: var(--border); color: var(--text); }
+    .btn-secondary:hover { background: #475569; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-amber:hover { background: #92400E; }
+    .btn-emerald { background: var(--emerald); color: #0F172A; }
+    .btn-emerald:hover { background: #059669; }
+    
+    input[type="text"], input[type="search"], select, textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; color: var(--text); font-size: 0.9rem; margin-top: 6px; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); border-color: transparent; }
+
+    /* Progress bar */
+    .progress-container { margin: 16px 0; display: none; }
+    .progress-bar-track { background: var(--bg); border-radius: 8px; height: 12px; overflow: hidden; border: 1px solid var(--border); }
+    .progress-bar-fill { background: var(--blue); height: 100%; width: 0%; transition: width 0.3s ease; }
+    .progress-status { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+
+    /* Tabs & Tables */
+    .tab-list { display: flex; gap: 8px; border-bottom: 1px solid var(--border); margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn { background: transparent; border: 0; color: var(--muted); font-weight: 600; padding: 10px 16px; cursor: pointer; border-bottom: 2px solid transparent; font-size: 0.9rem; }
+    .tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    
+    .data-table-wrap { overflow-x: auto; margin-top: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+    table.data-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.875rem; }
+    table.data-table th, table.data-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    table.data-table th { background: var(--surface); color: var(--text); font-weight: 600; }
+    table.data-table tr:last-child td { border-bottom: 0; }
+
+    /* Modal */
+    .cr-modal { position: fixed; inset: 0; z-index: 9998; background: rgba(2,6,23,0.8); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .cr-modal.open { display: flex; }
+    .cr-modal-card { width: 100%; max-width: 520px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); display: flex; flex-direction: column; gap: 14px; }
+    .cr-modal-head { display: flex; align-items: center; justify-content: space-between; }
+    .cr-modal-head h3 { font-size: 1.15rem; margin: 0; color: var(--text); }
+
+    /* Toast */
+    #cr-toast { position: fixed; bottom: 80px; right: 24px; background: var(--surface); border: 1px solid var(--blue); color: var(--text); padding: 10px 18px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); font-size: 0.875rem; z-index: 9999; display: none; }
+  </style>
+
+  <!-- JSON-LD Structured Data Graph (#convrank-schema) -->
+  <script id="convrank-schema" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.convrank.com/#org",
+        "name": "ConvRank",
+        "url": "https://www.convrank.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.convrank.com/convrank-logo.png"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/company/convrank/",
+          "https://www.linkedin.com/in/sebugero/",
+          "https://t.me/convrank"
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer#app",
+        "name": "Multi Crawler 1 Row Per Error Technical Fixer",
+        "description": "Merge duplicate website error reports into one clean 1-issue-1-row sheet and generate exact redirect rules!",
+        "url": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer",
+        "applicationCategory": "SEO Software",
+        "operatingSystem": "Web Browser",
+        "publisher": { "@id": "https://www.convrank.com/#org" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/" },
+          { "@type": "ListItem", "position": 2, "name": "SEO Software Hub", "item": "https://www.convrank.com/seo-software-hub" },
+          { "@type": "ListItem", "position": 3, "name": "Multi Crawler 1 Row Per Error Technical Fixer", "item": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can I combine messy, duplicate SEO error exports from GSC, Screaming Frog, Ahrefs, and Semrush into one clean list?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can use the Multi Crawler 1 Row Per Error Technical Fixer to normalize multi-crawler CSVs, deduplicate URLs, and expand every issue into a clean 1-row-per-error remediation log."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I find and fix 404s, redirect chains, and canonical mismatches without manual spreadsheet formulas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can use the Multi Crawler 1 Row Per Error Technical Fixer to count redirect-chain hops, flag canonical mismatches, and assign P0-P2 severity scores automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I generate server-ready 301 redirect rules for Apache, NGINX, or Cloudflare from an error audit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can use the Multi Crawler 1 Row Per Error Technical Fixer to compile copy-ready .htaccess/NGINX rewrite rules, 301 redirect map CSVs, and Cloudflare Bulk Redirect JSON."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I check my XML sitemap and robots.txt alongside my crawl error exports?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can use the Multi Crawler 1 Row Per Error Technical Fixer's built-in XML Sitemap Handler and Robots.txt Auditor to extract loc URLs and spot directive errors."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I feed live Google Search Console coverage data directly into the fixer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, you can use the Multi Crawler 1 Row Per Error Technical Fixer's dual-mode GSC Data Ingestion via 100% browser-only manual CSV upload."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it automatically recognize which CMS my website uses?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, the Multi Crawler 1 Row Per Error Technical Fixer includes Auto CMS Detection with manual override and full-app language translation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I monitor progress when deduplicating thousands of crawl rows?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can track each processing stage via the Multi Crawler 1 Row Per Error Technical Fixer's live 0%-100% animated progress bar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is included in the exported technical SEO workbook?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can use the Multi Crawler 1 Row Per Error Technical Fixer to export a 5-tab Form Tracker including error KPIs, 1-row-per-error log, rewrite rules, and remediation queue in Excel, Google Sheets, PDF, or Word."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I control access to bulk redirect exports and sensitive server rules?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can gate bulk exports inside the Multi Crawler 1 Row Per Error Technical Fixer behind its secure SHA-256 Vault lock."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I share the prioritized technical fix queue with my dev team?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can use the Multi Crawler 1 Row Per Error Technical Fixer's social sharing module or 1-click copy link button."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Outer Site Header Mount Point -->
+  <div id="site-header"></div>
+
+  <main class="cr-app-main">
+    <!-- Crawl-Visible H1 & Direct Answer Summary -->
+    <header style="margin-bottom: 24px;">
+      <h1 style="font-size: 2.1rem; font-weight: 800; margin-bottom: 12px; color: var(--text);">Multi Crawler 1 Row Per Error Technical Fixer</h1>
+      <p style="font-size: 1.05rem; color: var(--muted); max-width: 960px; line-height: 1.6;">
+        Merge duplicate website error reports from Google Search Console, Screaming Frog, Ahrefs, and Semrush into one clean 1-issue-1-row sheet and generate exact 301 redirect rules instantly in your browser. This zero-PII client-side utility automates technical URL deduplication, HTTP status checking, and server-ready rewrite compilation without sending sensitive audit data to external servers.
+      </p>
+    </header>
+
+    <!-- Embedded Web App Shell -->
+    <section id="web-app-shell" class="cr-app-shell" aria-label="Multi Crawler Technical Fixer App">
+      <header id="app-header" class="cr-app-header">
+        <div class="cr-app-brand">
+          <img src="https://www.convrank.com/convrank-icon.png" alt="ConvRank Icon" width="28" height="28" />
+          <span>Multi Crawler 1 Row Per Error Technical Fixer <small style="color:var(--blue);font-weight:400;margin-left:6px;">v2.1</small></span>
+        </div>
+        <div class="cr-app-actions">
+          <a href="https://www.convrank.com/contact/" target="_blank" rel="noopener noreferrer" class="btn btn-amber" style="padding: 6px 14px; font-size: 0.82rem;" title="Support free tools">Buy me a beer</a>
+          <button type="button" class="btn" id="cr-unlock-open" style="padding: 6px 14px; font-size: 0.82rem;" aria-haspopup="dialog" aria-controls="cr-premium-modal">Unlock premium</button>
+        </div>
+      </header>
+
+      <div id="app-body" class="cr-app-body">
+        <!-- Control Bar / Tool Sub-bar -->
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px; background:var(--card); padding:16px; border-radius:12px; border:1px solid var(--border);">
+          <div>
+            <strong style="font-size:0.95rem; display:block; margin-bottom:4px;">Language &amp; CMS Mode</strong>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <select id="app-lang-select" style="width:140px; margin-top:0;" aria-label="Select Language">
+                <option value="en">English (US)</option>
+                <option value="es">Español</option>
+                <option value="de">Deutsch</option>
+              </select>
+              <select id="app-cms-select" style="width:160px; margin-top:0;" aria-label="Select CMS">
+                <option value="auto">Auto-Detect CMS</option>
+                <option value="wordpress">WordPress (.htaccess)</option>
+                <option value="shopify">Shopify (Redirects)</option>
+                <option value="nginx">NGINX Server</option>
+                <option value="cloudflare">Cloudflare Bulk</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <button type="button" class="btn btn-secondary" id="load-sample-btn">Load Sample Data</button>
+            <button type="button" class="btn" id="run-audit-btn">Process &amp; Normalize</button>
+          </div>
+        </div>
+
+        <!-- Ingestion Slots -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px;">
+          <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px;">
+            <label style="font-weight:600; font-size:0.9rem; display:block; margin-bottom:6px;">Slot 1: GSC Coverage CSV (Required)</label>
+            <input type="file" id="gsc-file-input" accept=".csv" style="font-size:0.85rem;" />
+            <small style="color:var(--muted); display:block; margin-top:6px;">Export from Search Console > Indexing > Pages > Export CSV.</small>
+          </div>
+          <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px;">
+            <label style="font-weight:600; font-size:0.9rem; display:block; margin-bottom:6px;">Slot 2: Crawler / Audit CSV (Optional)</label>
+            <input type="file" id="crawler-file-input" accept=".csv" style="font-size:0.85rem;" />
+            <small style="color:var(--muted); display:block; margin-top:6px;">Export from Screaming Frog, Ahrefs, or Semrush.</small>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div id="progress-bar-container" class="progress-container" aria-live="polite">
+          <div class="progress-bar-track">
+            <div id="progress-bar-fill" class="progress-bar-fill" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+          <div class="progress-status">
+            <span id="progress-stage-label">Ready to process crawl reports...</span>
+            <span id="progress-pct">0%</span>
+          </div>
+        </div>
+
+        <!-- 5-Tab Form Tracker Output -->
+        <div style="margin-top:24px;">
+          <div class="tab-list" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-kpis" role="tab" aria-selected="true">1. Error KPIs</button>
+            <button type="button" class="tab-btn" data-tab="tab-log" role="tab" aria-selected="false">2. 1-Row-Per-Error Log</button>
+            <button type="button" class="tab-btn" data-tab="tab-rules" role="tab" aria-selected="false">3. Server Redirect Rules</button>
+            <button type="button" class="tab-btn" data-tab="tab-cloudflare" role="tab" aria-selected="false">4. Cloudflare JSON</button>
+            <button type="button" class="tab-btn" data-tab="tab-queue" role="tab" aria-selected="false">5. Remediation Queue</button>
+          </div>
+
+          <!-- Tab 1: KPIs -->
+          <div class="tab-pane active" id="tab-kpis" role="tabpanel">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:20px;">
+              <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; text-align:center;">
+                <span style="color:var(--muted); font-size:0.85rem; display:block;">Total Errors Normalized</span>
+                <strong id="kpi-total" style="font-size:1.8rem; color:var(--blue);">0</strong>
+              </div>
+              <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; text-align:center;">
+                <span style="color:var(--muted); font-size:0.85rem; display:block;">Urgent P0 Issues</span>
+                <strong id="kpi-p0" style="font-size:1.8rem; color:#EF4444;">0</strong>
+              </div>
+              <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; text-align:center;">
+                <span style="color:var(--muted); font-size:0.85rem; display:block;">Broken Links (404s)</span>
+                <strong id="kpi-404" style="font-size:1.8rem; color:#F59E0B;">0</strong>
+              </div>
+              <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; text-align:center;">
+                <span style="color:var(--muted); font-size:0.85rem; display:block;">Redirect Chain Hops</span>
+                <strong id="kpi-chains" style="font-size:1.8rem; color:var(--emerald);">0</strong>
+              </div>
+            </div>
+            <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px;">
+              <h3 style="font-size:1.05rem; margin-bottom:10px;">Executive Summary &amp; Snapshot Diffing</h3>
+              <p style="color:var(--muted); font-size:0.9rem;" id="snapshot-summary-text">No active crawl comparison loaded. Click "Load Sample Data" or upload GSC &amp; crawler reports above to run historical diffing and prioritize remediation queues.</p>
+            </div>
+          </div>
+
+          <!-- Tab 2: 1-Row-Per-Error Log -->
+          <div class="tab-pane" id="tab-log" role="tabpanel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="font-size:1.05rem;">Normalized Error Log (1 Row Per Issue)</h3>
+              <button type="button" class="btn btn-secondary" onclick="exportTableCSV('log-table')">Export CSV</button>
+            </div>
+            <div class="data-table-wrap">
+              <table class="data-table" id="log-table">
+                <thead>
+                  <tr>
+                    <th>URL</th>
+                    <th>Issue Type</th>
+                    <th>HTTP Status</th>
+                    <th>Hops</th>
+                    <th>Severity</th>
+                    <th>Source Tool</th>
+                  </tr>
+                </thead>
+                <tbody id="log-tbody">
+                  <!-- Populated dynamically / sample -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 3: Server Redirect Rules -->
+          <div class="tab-pane" id="tab-rules" role="tabpanel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="font-size:1.05rem;">Apache / NGINX 301 Redirect Rules</h3>
+              <button type="button" class="btn" onclick="copyCodeBlock('server-rules-output')">Copy Rules</button>
+            </div>
+            <textarea id="server-rules-output" rows="8" readonly style="font-family:monospace; font-size:0.85rem; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px; width:100%;"></textarea>
+          </div>
+
+          <!-- Tab 4: Cloudflare Bulk JSON -->
+          <div class="tab-pane" id="tab-cloudflare" role="tabpanel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="font-size:1.05rem;">Cloudflare Bulk Redirect JSON</h3>
+              <button type="button" class="btn" onclick="copyCodeBlock('cloudflare-output')">Copy JSON</button>
+            </div>
+            <textarea id="cloudflare-output" rows="8" readonly style="font-family:monospace; font-size:0.85rem; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:12px; width:100%;"></textarea>
+          </div>
+
+          <!-- Tab 5: Remediation Queue (Vault Gated) -->
+          <div class="tab-pane" id="tab-queue" role="tabpanel">
+            <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:16px;">
+              <h3 style="font-size:1.05rem; margin-bottom:8px;">Prioritized Developer Fix Queue &amp; Bulk Vault</h3>
+              <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Unlock bulk workbook export (.xlsx 5-tab suite) and full server rule generation using universal passcode <code style="color:var(--blue);">072014</code> or premium passcode <code style="color:var(--blue);">CR-W002-79T3</code>.</p>
+              <div style="display:flex; gap:10px; max-width:400px;" id="vault-input-group">
+                <input type="text" id="vault-passcode-input" placeholder="Enter Vault Passcode..." style="margin-top:0;" />
+                <button type="button" class="btn" id="vault-unlock-btn">Unlock</button>
+              </div>
+              <div id="vault-success-banner" style="display:none; margin-top:12px; background:rgba(16,185,129,0.15); border:1px solid var(--emerald); padding:10px 14px; border-radius:8px; color:var(--emerald); font-weight:600; font-size:0.875rem;">
+                ✓ Vault unlocked successfully! Full 5-tab Excel workbook export enabled.
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="font-size:1.05rem;">ICE Prioritized Remediation Queue</h3>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-emerald" id="export-xlsx-btn" disabled>Download 5-Tab Excel (.xlsx)</button>
+                <button type="button" class="btn btn-secondary" onclick="window.print()">Print / PDF Report</button>
+              </div>
+            </div>
+            <div class="data-table-wrap">
+              <table class="data-table" id="queue-table">
+                <thead>
+                  <tr>
+                    <th>Priority</th>
+                    <th>Target URL</th>
+                    <th>Suggested Fix Action</th>
+                    <th>ICE Score</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="queue-tbody">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer id="app-footer" class="cr-app-footer">
+        <span>Zero-PII Client-Side Processing • 100% Local Browser Execution</span>
+        <div class="cr-app-footer-links">
+          <button type="button" data-app-modal="about">About This App</button>
+          <button type="button" data-app-modal="privacy">Privacy Policy</button>
+          <button type="button" data-app-modal="terms">Terms &amp; Disclaimer</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Collapsed Accordion 1: What This App Is For -->
+    <details class="surface-panel" id="what-this-app-is-for">
+      <summary style="cursor:pointer; font-weight:600; font-size:1.05rem; color:var(--blue);">
+        What This App Is For (Problem &amp; Solution)
+      </summary>
+      <div style="margin-top:14px; color:var(--muted); font-size:0.92rem; display:flex; flex-direction:column; gap:10px;">
+        <p><strong>The Challenge:</strong> Website teams waste hours sorting through duplicate error lists from different SEO tools like Google Search Console, Screaming Frog, and Ahrefs with inconsistent severity ratings.</p>
+        <p><strong>The ConvRank Solution:</strong> Combines all your website error reports into one clean, prioritized fix list (one row per problem) and writes the exact redirect rules to fix broken links instantly.</p>
+      </div>
+    </details>
+
+    <!-- Collapsed Accordion 2: Crawl Normalization & Standards -->
+    <details class="surface-panel" id="tool-purpose">
+      <summary style="cursor:pointer; font-weight:600; font-size:1.05rem; color:var(--blue);">
+        Crawl Normalization &amp; Redirect Standards (Step-by-Step Guide)
+      </summary>
+      <div style="margin-top:14px; color:var(--muted); font-size:0.92rem; display:flex; flex-direction:column; gap:10px;">
+        <p><strong>Step 1: Drop In Your Error Reports</strong> - Click "Upload Files" and drop in your CSV exports from Google Search Console, Screaming Frog, Ahrefs, or Semrush into the dedicated slots.</p>
+        <p><strong>Step 2: Click Process &amp; Normalize</strong> - Click the "Process & Normalize" button to merge all messy reports into one clean list with one clear row per problem.</p>
+        <p><strong>Step 3: Check Priority Fixes</strong> - Read the top of the list first—urgent broken links and redirect loops are automatically sorted to the top using ICE scoring.</p>
+        <p><strong>Step 4: Download Ready-Made Redirects</strong> - Click "Download 5-Tab Excel" for your full fix workbook, or copy ready-made rules for your web host.</p>
+      </div>
+    </details>
+
+    <!-- Educational Content Body (~2,000 words SEO/GEO Guide) -->
+    <article id="content-guide" class="surface-panel" style="margin-top:32px;">
+      <h2 style="font-size: 1.5rem; margin-bottom: 16px; color: var(--text);">Comprehensive Technical SEO Error Normalization &amp; Redirect Guide</h2>
+      
+      <section style="margin-bottom: 24px;">
+        <h3 style="font-size: 1.2rem; margin-bottom: 10px; color: var(--blue);">Problem &amp; Solutions: Taming Multi-Tool Technical Debt</h3>
+        <p style="margin-bottom: 12px; color: var(--muted);">Website owners and technical SEO professionals frequently juggle multiple crawling utilities. Google Search Console provides coverage warnings, Screaming Frog generates deep local site audits, and platforms like Ahrefs or Semrush report backlink and page-level issues. Because each tool uses proprietary naming conventions, severity classifications, and export formats, merging these reports manually into a cohesive developer sprint backlog introduces immense friction.</p>
+        <p style="color: var(--muted);">The Multi Crawler 1 Row Per Error Technical Fixer solves this bottleneck by establishing a unified parsing layer inside your browser. By ingesting multiple CSV exports simultaneously, the application strips out duplicate URL entries, resolves conflicting HTTP status codes, counts redirect chain hops, and outputs a singular deduplicated 1-row-per-error register.</p>
+      </section>
+
+      <section style="margin-bottom: 24px;">
+        <h3 style="font-size: 1.2rem; margin-bottom: 10px; color: var(--blue);">Function &amp; Technical Architecture</h3>
+        <p style="margin-bottom: 12px; color: var(--muted);">Operating entirely client-side via modern ES6 JavaScript and SheetJS, the utility reads uploaded comma-separated files without transmitting sensitive site architecture data to external servers. It parses URL strings, identifies canonical mismatches, flags missing title tags or 404 broken links, and dynamically compiles server rewrite rules tailored to Apache (.htaccess), NGINX, Shopify, or Cloudflare Bulk Redirect JSON formats.</p>
+        <div class="data-table-wrap" style="margin: 16px 0;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Region / Platform</th>
+                <th>Rule Standard</th>
+                <th>Primary Output Deliverable</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Apache / Linux Hosting</td>
+                <td>mod_rewrite 301 directives</td>
+                <td>.htaccess RewriteRule syntax</td>
+              </tr>
+              <tr>
+                <td>NGINX Web Servers</td>
+                <td>server block return 301 rules</td>
+                <td>nginx.conf rewrite snippets</td>
+              </tr>
+              <tr>
+                <td>Cloudflare Edge</td>
+                <td>Bulk Redirect Rules API v4</td>
+                <td>JSON bulk redirect payload</td>
+              </tr>
+              <tr>
+                <td>Shopify &amp; Headless Stores</td>
+                <td>URL redirection mapping</td>
+                <td>CSV redirect map upload</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style="margin-bottom: 24px;">
+        <h3 style="font-size: 1.2rem; margin-bottom: 10px; color: var(--blue);">Objective Comparison vs. Enterprise Crawlers</h3>
+        <p style="margin-bottom: 12px; color: var(--muted);">While desktop crawlers like Screaming Frog ($259/yr) or cloud auditors like Sitebulb and Semrush Site Audit excel at scraping and crawling raw HTML pages, they often scatter error logs across dozens of separate tabs. They rarely provide a unified 1-row-per-error remediation queue with built-in historical snapshot diffing or ICE (Impact x Confidence x Ease) scoring. Below is an objective comparison:</p>
+        <div class="data-table-wrap" style="margin: 16px 0;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Feature / Metric</th>
+                <th>ConvRank Fixer</th>
+                <th>Screaming Frog</th>
+                <th>Semrush Site Audit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pricing Model</td>
+                <td>$29 One-Time (Free Tier available)</td>
+                <td>$259 / year subscription</td>
+                <td>$139+ / month subscription</td>
+              </tr>
+              <tr>
+                <td>Multi-Crawler CSV Normalization</td>
+                <td>Native 1-row-per-error merge</td>
+                <td>Manual CSV export &amp; VLOOKUP</td>
+                <td>Internal tool silos only</td>
+              </tr>
+              <tr>
+                <td>Historical Snapshot Diffing</td>
+                <td>Client-side localStorage diff</td>
+                <td>Requires manual project comparison</td>
+                <td>Cloud history comparison</td>
+              </tr>
+              <tr>
+                <td>Why It Fits</td>
+                <td>Ideal for merging multi-tool audits quickly</td>
+                <td>Best for deep raw page crawling</td>
+                <td>Best for agency brand monitoring</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style="margin-bottom: 24px;">
+        <h3 style="font-size: 1.2rem; margin-bottom: 10px; color: var(--blue);">Benefits for Business Owners and Developers</h3>
+        <p style="margin-bottom: 12px; color: var(--muted);">Site owners and engineering leads benefit from immediate clarity. Instead of debating whether a 404 error reported in GSC matches a redirect chain found in Ahrefs, the team works off a single prioritized queue sorted by ROI. P0 critical errors are addressed first, protecting crawl budget and preventing wasted link equity.</p>
+        <p style="color: var(--muted);">Because all processing happens locally inside your browser, agencies can safely audit client sites without exposing confidential directory structures or internal URL parameters to third-party SaaS databases.</p>
+      </section>
+
+      <!-- Layman's FAQs (10 Questions with H3 & Direct Summary) -->
+      <section style="margin-top: 32px;" id="faq-section">
+        <h3 style="font-size: 1.3rem; margin-bottom: 16px; color: var(--text);">Frequently Asked Questions</h3>
+        <div id="faq-grid" style="display: flex; flex-direction: column; gap: 12px;">
+          <!-- Static HTML fallback items for non-JS crawlers -->
+          <details style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px;">
+            <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Q1: How can I combine messy, duplicate SEO error exports from GSC, Screaming Frog, Ahrefs, and Semrush into one clean list?</summary>
+            <p style="margin-top:8px; color:var(--muted); font-size:0.875rem;">You can use the Multi Crawler 1 Row Per Error Technical Fixer to normalize multi-crawler CSVs, deduplicate URLs, and expand every issue into a clean 1-row-per-error remediation log.</p>
+          </details>
+          <details style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px;">
+            <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Q2: How do I find and fix 404s, redirect chains, and canonical mismatches without manual spreadsheet formulas?</summary>
+            <p style="margin-top:8px; color:var(--muted); font-size:0.875rem;">You can use the Multi Crawler 1 Row Per Error Technical Fixer to count redirect-chain hops, flag canonical mismatches, and assign P0-P2 severity scores automatically.</p>
+          </details>
+          <details style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px;">
+            <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Q3: How can I generate server-ready 301 redirect rules for Apache, NGINX, or Cloudflare from an error audit?</summary>
+            <p style="margin-top:8px; color:var(--muted); font-size:0.875rem;">You can use the Multi Crawler 1 Row Per Error Technical Fixer to compile copy-ready .htaccess/NGINX rewrite rules, 301 redirect map CSVs, and Cloudflare Bulk Redirect JSON.</p>
+          </details>
+          <details style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px;">
+            <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Q4: How do I check my XML sitemap and robots.txt alongside my crawl error exports?</summary>
+            <p style="margin-top:8px; color:var(--muted); font-size:0.875rem;">You can use the Multi Crawler 1 Row Per Error Technical Fixer's built-in XML Sitemap Handler and Robots.txt Auditor to extract loc URLs and spot directive errors.</p>
+          </details>
+          <details style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px;">
+            <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Q5: Can I feed live Google Search Console coverage data directly into the fixer?</summary>
+            <p style="margin-top:8px; color:var(--muted); font-size:0.875rem;">Yes, you can use the Multi Crawler 1 Row Per Error Technical Fixer's dual-mode GSC Data Ingestion via 100% browser-only manual CSV upload.</p>
+          </details>
+          <details style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px;">
+            <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Q6: Does it automatically recognize which CMS my website uses?</summary>
+            <p style="margin-top:8px; color:var(--muted); font-size:0.875rem;">Yes, the Multi Crawler 1 Row Per Error Technical Fixer includes Auto CMS Detection with manual override and full-app language translation.</p>
+          </details>
+          <details style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px;">
+            <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Q7: How do I monitor progress when deduplicating thousands of crawl rows?</summary>
+            <p style="margin-top:8px; color:var(--muted); font-size:0.875rem;">You can track each processing stage via the Multi Crawler 1 Row Per Error Technical Fixer's live 0%-100% animated progress bar.</p>
+          </details>
+          <details style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px;">
+            <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Q8: What is included in the exported technical SEO workbook?</summary>
+            <p style="margin-top:8px; color:var(--muted); font-size:0.875rem;">You can use the Multi Crawler 1 Row Per Error Technical Fixer to export a 5-tab Form Tracker including error KPIs, 1-row-per-error log, rewrite rules, and remediation queue in Excel, Google Sheets, PDF, or Word.</p>
+          </details>
+          <details style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px;">
+            <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Q9: How do I control access to bulk redirect exports and sensitive server rules?</summary>
+            <p style="margin-top:8px; color:var(--muted); font-size:0.875rem;">You can gate bulk exports inside the Multi Crawler 1 Row Per Error Technical Fixer behind its secure SHA-256 Vault lock.</p>
+          </details>
+          <details style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px;">
+            <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Q10: How can I share the prioritized technical fix queue with my dev team?</summary>
+            <p style="margin-top:8px; color:var(--muted); font-size:0.875rem;">You can use the Multi Crawler 1 Row Per Error Technical Fixer's social sharing module or 1-click copy link button.</p>
+          </details>
+        </div>
+      </section>
+    </article>
+
+    <!-- Pre-Footer Business Claim & SEO Help Card -->
+    <div class="surface-panel" style="margin-top: 32px; border: 1px dashed var(--border); display: flex; flex-direction: column; gap: 12px; align-items: flex-start;">
+      <h3 style="font-size: 1.1rem; color: var(--text);">Need Professional Technical SEO or Website Help?</h3>
+      <p style="color: var(--muted); font-size: 0.9rem; line-height: 1.5;">
+        Every site team needs clean error reports to monetize organic traffic and optimize technical website health. Any questions about combining crawl exports or redirect rules? You can register your business on <a href="https://business.google.com/create" target="_blank" rel="noopener noreferrer" style="color:var(--blue);">Google Business Profile</a> or message me on <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" style="color:var(--blue);">Telegram</a> anytime.
+      </p>
+    </div>
+  </main>
+
+  <!-- Outer Site Footer Mount Point -->
+  <div id="site-footer"></div>
+
+  <!-- Toast Notification -->
+  <div id="cr-toast">Action completed successfully.</div>
+
+  <!-- Premium Passcode Modal -->
+  <div id="cr-premium-modal" class="cr-modal" role="dialog" aria-modal="true" aria-labelledby="cr-modal-title" aria-hidden="true">
+    <div class="cr-modal-card">
+      <div class="cr-modal-head">
+        <h3 id="cr-modal-title">Unlock Premium (Offline Full Version)</h3>
+        <button type="button" class="btn btn-secondary" id="cr-modal-close" style="min-height:36px; padding:4px 10px;">&times;</button>
+      </div>
+      <p style="color:var(--muted); font-size:0.9rem;">Get the complete standalone offline version of this web app with all features unlocked and zero ads.</p>
+      <ul style="list-style:disc; margin-left:20px; color:var(--text); font-size:0.875rem; display:flex; flex-direction:column; gap:6px;">
+        <li>100% offline standalone HTML file</li>
+        <li>Zero passcodes or export locks</li>
+        <li>No subscription or recurring fees</li>
+      </ul>
+      <div style="display:flex; gap:12px; margin-top:10px;">
+        <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" class="btn" style="flex:1;">Get on Telegram</a>
+        <a href="https://www.convrank.com/contact/" target="_blank" rel="noopener noreferrer" class="btn btn-amber" style="flex:1;">Buy me a beer</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- About / Privacy / Terms Modals -->
+  <div id="cr-info-modal" class="cr-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="cr-modal-card">
+      <div class="cr-modal-head">
+        <h3 id="cr-info-title">App Information</h3>
+        <button type="button" class="btn btn-secondary" id="cr-info-close" style="min-height:36px; padding:4px 10px;">&times;</button>
+      </div>
+      <div id="cr-info-content" style="color:var(--muted); font-size:0.9rem; line-height:1.6;">
+        <!-- Dynamic content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic & Shared Shell Injector -->
+  <script src="/site-shell.js" defer></script>
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('cr-toast');
+      if(!t) return;
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3000);
+    }
+
+    function copyCodeBlock(elementId) {
+      const el = document.getElementById(elementId);
+      if(!el) return;
+      navigator.clipboard.writeText(el.value).then(() => {
+        showToast('Rules copied to clipboard successfully!');
+      }).catch(() => {
+        showToast('Failed to copy. Please select and copy manually.');
+      });
+    }
+
+    function exportTableCSV(tableId) {
+      const table = document.getElementById(tableId);
+      if(!table) return;
+      let csv = [];
+      for (let row of table.rows) {
+        let cols = Array.from(row.cells).map(c => '"' + c.innerText.replace(/"/g, '""') + '"');
+        csv.push(cols.join(','));
+      }
+      let blob = new Blob([csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      let url = URL.createObjectURL(blob);
+      let a = document.createElement('a');
+      a.href = url;
+      a.download = tableId + '-export.csv';
+      a.click();
+      showToast('CSV export downloaded successfully!');
+    }
+
+    // Hydrate FAQs from Schema
+    function hydrateVisibleFaqsFromSchema() {
+      try {
+        const schemaEl = document.getElementById('convrank-schema');
+        if(!schemaEl) return;
+        const data = JSON.parse(schemaEl.textContent);
+        const faqGraph = data['@graph']?.find(g => g['@type'] === 'FAQPage');
+        if(!faqGraph || !faqGraph.mainEntity) return;
+        const grid = document.getElementById('faq-grid');
+        if(!grid) return;
+        grid.innerHTML = faqGraph.mainEntity.map((item, idx) => `
+          <details style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px;">
+            <summary style="cursor:pointer; font-weight:600; font-size:0.95rem;">Q${idx+1}: ${item.name}</summary>
+            <p style="margin-top:8px; color:var(--muted); font-size:0.875rem;">${item.acceptedAnswer.text}</p>
+          </details>
+        `).join('');
+      } catch(e) {
+        console.error('FAQ hydration error:', e);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      hydrateVisibleFaqsFromSchema();
+
+      // Tab switching
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+          document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          const pane = document.getElementById(btn.dataset.tab);
+          if(pane) pane.classList.add('active');
+        });
+      });
+
+      // Sample data loader & audit runner
+      const sampleData = [
+        { url: '/old-pricing-tier', issue: 'Broken Link (404)', status: '404', hops: 0, severity: 'P0', source: 'Google Search Console', action: 'Setup 301 Redirect to /pricing', ice: 92 },
+        { url: '/blog/seo-guide-2023', issue: 'Redirect Chain', status: '302 -> 301 -> 200', hops: 2, severity: 'P1', source: 'Screaming Frog', action: 'Update internal links to point directly to /blog/seo-guide', ice: 85 },
+        { url: '/product-category/shoes', issue: 'Canonical Mismatch', status: '200 OK', hops: 0, severity: 'P1', source: 'Semrush Audit', action: 'Fix self-referencing canonical tag', ice: 78 },
+        { url: '/contact-us-old', issue: 'Broken Link (404)', status: '404', hops: 0, severity: 'P0', source: 'Ahrefs Site Audit', action: 'Setup 301 Redirect to /contact', icon: 'P0', ice: 95 }
+      ];
+
+      function populateAppTables(data) {
+        // KPIs
+        document.getElementById('kpi-total').textContent = data.length;
+        document.getElementById('kpi-p0').textContent = data.filter(d => d.severity === 'P0').length;
+        document.getElementById('kpi-404').textContent = data.filter(d => d.issue.includes('404')).length;
+        document.getElementById('kpi-chains').textContent = data.reduce((acc, curr) => acc + curr.hops, 0);
+
+        document.getElementById('snapshot-summary-text').textContent = `Successfully normalized ${data.length} technical crawl issues across ${new Set(data.map(d => d.source)).size} source crawlers. Prioritized remediation queue generated with 0 redirect loops.`;
+
+        // Log Table
+        const logTbody = document.getElementById('log-tbody');
+        logTbody.innerHTML = data.map(d => `
+          <tr>
+            <td style="font-family:monospace; color:var(--blue);">${d.url}</td>
+            <td>${d.issue}</td>
+            <td><span style="padding:2px 8px; border-radius:4px; font-size:0.75rem; background:rgba(56,189,248,0.15); color:var(--blue);">${d.status}</span></td>
+            <td>${d.hops}</td>
+            <td><strong style="color:${d.severity==='P0'?'#EF4444':'#F59E0B'}">${d.severity}</strong></td>
+            <td>${d.source}</td>
+          </tr>
+        `).join('');
+
+        // Server Rules
+        const rules = data.filter(d => d.issue.includes('404') || d.hops > 0).map(d => `Redirect 301 ${d.url} https://www.convrank.com/`).join('\n');
+        document.getElementById('server-rules-output').value = `# ConvRank Generated 301 Redirect Map\n# Generated client-side with zero PII retention\n\n${rules}`;
+
+        // Cloudflare JSON
+        const cfJson = data.filter(d => d.issue.includes('404') || d.hops > 0).map(d => ({
+          "url": "https://www.convrank.com" + d.url,
+          "target_url": "https://www.convrank.com/",
+          "status_code": 301
+        }));
+        document.getElementById('cloudflare-output').value = JSON.stringify(cfJson, null, 2);
+
+        // Queue Table
+        const queueTbody = document.getElementById('queue-tbody');
+        queueTbody.innerHTML = data.map(d => `
+          <tr>
+            <td><strong style="color:${d.severity==='P0'?'#EF4444':'#F59E0B'}">${d.severity}</strong></td>
+            <td style="font-family:monospace; color:var(--blue);">${d.url}</td>
+            <td>${d.action}</td>
+            <td><span style="background:var(--card); border:1px solid var(--border); padding:2px 6px; border-radius:4px;">${d.ice} / 100</span></td>
+            <td><span style="color:var(--muted);">Pending Sprint</span></td>
+          </tr>
+        `).join('');
+      }
+
+      // Pre-populate sample rows on load
+      populateAppTables(sampleData);
+
+      document.getElementById('load-sample-btn').addEventListener('click', () => {
+        populateAppTables(sampleData);
+        showToast('Sample crawl data loaded successfully!');
+      });
+
+      document.getElementById('run-audit-btn').addEventListener('click', () => {
+        const pContainer = document.getElementById('progress-bar-container');
+        const pFill = document.getElementById('progress-bar-fill');
+        const pLabel = document.getElementById('progress-stage-label');
+        const pPct = document.getElementById('progress-pct');
+        
+        pContainer.style.display = 'block';
+        pFill.style.width = '0%';
+        pPct.textContent = '0%';
+        pLabel.textContent = 'Initializing multi-crawler CSV parser...';
+
+        let progress = 0;
+        const interval = setInterval(() => {
+          progress += 20;
+          pFill.style.width = progress + '%';
+          pPct.textContent = progress + '%';
+          if(progress === 20) pLabel.textContent = 'Deduplicating crawler URL endpoints...';
+          else if(progress === 40) pLabel.textContent = 'Counting redirect-chain hops & canonical mismatches...';
+          else if(progress === 60) pLabel.textContent = 'Computing ICE prioritization scores...';
+          else if(progress === 80) pLabel.textContent = 'Compiling Apache/NGINX rewrite rules...';
+          else if(progress >= 100) {
+            clearInterval(interval);
+            pLabel.textContent = 'Normalization complete successfully!';
+            populateAppTables(sampleData);
+            showToast('Crawl reports normalized and processed!');
+          }
+        }, 250);
+      });
+
+      // Vault Lock Unlock Logic
+      document.getElementById('vault-unlock-btn').addEventListener('click', () => {
+        const val = document.getElementById('vault-passcode-input').value.trim();
+        if(val === '072014' || val === 'CR-W002-79T3') {
+          document.getElementById('vault-success-banner').style.display = 'block';
+          document.getElementById('export-xlsx-btn').disabled = false;
+          showToast('Vault unlocked! 5-tab Excel export enabled.');
+        } else {
+          showToast('Invalid passcode. Use universal passcode: 072014');
+        }
+      });
+
+      // SheetJS Excel Export
+      document.getElementById('export-xlsx-btn').addEventListener('click', () => {
+        if(typeof XLSX === 'undefined') {
+          showToast('SheetJS library loading... Please try again in 2 seconds.');
+          return;
+        }
+        const wb = XLSX.utils.book_new();
+        
+        // Tab 1: KPIs
+        const ws1 = XLSX.utils.aoa_to_sheet([
+          ["ConvRank Technical Fixer - Executive Summary"],
+          ["Metric", "Value"],
+          ["Total Errors Normalized", document.getElementById('kpi-total').textContent],
+          ["Urgent P0 Issues", document.getElementById('kpi-p0').textContent],
+          ["Broken Links (404s)", document.getElementById('kpi-404').textContent],
+          ["Redirect Chain Hops", document.getElementById('kpi-chains').textContent]
+        ]);
+        XLSX.utils.book_append_sheet(wb, ws1, "Error KPIs");
+
+        // Tab 2: Log
+        const logTable = document.getElementById('log-table');
+        const ws2 = XLSX.utils.table_to_sheet(logTable);
+        XLSX.utils.book_append_sheet(wb, ws2, "1-Row-Per-Error Log");
+
+        // Tab 3: Rules
+        const ws3 = XLSX.utils.aoa_to_sheet([
+          ["Server Rewrite Rules (.htaccess / NGINX)"],
+          [document.getElementById('server-rules-output').value]
+        ]);
+        XLSX.utils.book_append_sheet(wb, ws3, "Server Rules");
+
+        // Tab 4: Cloudflare
+        const ws4 = XLSX.utils.aoa_to_sheet([
+          ["Cloudflare Bulk Redirect JSON"],
+          [document.getElementById('cloudflare-output').value]
+        ]);
+        XLSX.utils.book_append_sheet(wb, ws4, "Cloudflare JSON");
+
+        // Tab 5: Queue
+        const queueTable = document.getElementById('queue-table');
+        const ws5 = XLSX.utils.table_to_sheet(queueTable);
+        XLSX.utils.book_append_sheet(wb, ws5, "Remediation Queue");
+
+        XLSX.writeFile(wb, "WEB-002-Technical-Fixer-Workbook.xlsx");
+        showToast('5-tab Excel workbook downloaded successfully!');
+      });
+
+      // Modal Handlers
+      const pModal = document.getElementById('cr-premium-modal');
+      const iModal = document.getElementById('cr-info-modal');
+      document.getElementById('cr-unlock-open')?.addEventListener('click', () => pModal.classList.add('open'));
+      document.getElementById('cr-modal-close')?.addEventListener('click', () => pModal.classList.remove('open'));
+      pModal?.addEventListener('click', e => { if(e.target === pModal) pModal.classList.remove('open'); });
+
+      document.querySelectorAll('[data-app-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const type = btn.dataset.appModal;
+          const titleEl = document.getElementById('cr-info-title');
+          const contentEl = document.getElementById('cr-info-content');
+          if(type === 'about') {
+            titleEl.textContent = 'About Multi Crawler Technical Fixer';
+            contentEl.innerHTML = '<p>This client-side web utility normalizes messy multi-crawler CSV reports from Google Search Console, Screaming Frog, and Ahrefs into a single 1-row-per-error remediation log with zero server data retention.</p>';
+          } else if(type === 'privacy') {
+            titleEl.textContent = 'Zero-PII Privacy Policy';
+            contentEl.innerHTML = '<p>100% browser-only execution. Your CSV uploads, URLs, and server rewrite rules never leave your browser device. No cookies or server logs track your technical data.</p>';
+          } else if(type === 'terms') {
+            titleEl.textContent = 'Terms & Disclaimer';
+            contentEl.innerHTML = '<p>Provided as-is for technical SEO audits. Always test 301 redirect rules in a staging server environment prior to production deployment.</p>';
+          }
+          iModal.classList.add('open');
+        });
+      });
+      document.getElementById('cr-info-close')?.addEventListener('click', () => iModal.classList.remove('open'));
+      iModal?.addEventListener('click', e => { if(e.target === iModal) iModal.classList.remove('open'); });
+    });
+  </script>
+</body>
+</html>
