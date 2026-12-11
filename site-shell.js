@@ -59,7 +59,7 @@ a{color:inherit;text-decoration:none}
   var headerHtml = `<header id="site-header" class="cr-header" role="banner">
     <nav class="cr-nav" aria-label="Primary Navigation">
       <a href="https://www.convrank.com/" class="cr-brand" aria-label="ConvRank Home">
-        <img src="https://www.convrank.com/convrank-logo.png" alt="ConvRank" width="132" height="28" />
+        <img src="/assets/logo.png" alt="ConvRank" width="132" height="28" />
       </a>
       <ul class="cr-mega" id="cr-mega-list">
         <li><button class="cr-cat-btn" data-cat="igaming" aria-expanded="false">iGaming Compliance</button></li>

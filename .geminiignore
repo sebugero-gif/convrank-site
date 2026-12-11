@@ -1,0 +1,24 @@
+# 1. Exclude large CSVs and backup files from Gemini CLI context
+@'
+*.bak
+master-list.csv
+batch-*.csv
+gemini-code-*.html
+'@ | Set-Content -Path ".geminiignore" -Encoding UTF8
+
+# 2. Slice rows 1-3 from master-list.csv into a lightweight batch file
+Import-Csv "master-list.csv" | Select-Object -First 3 | Export-Csv "batch-1.csv" -NoTypeInformation
+
+# 3. Verify batch-1.csv size and column headers
+Get-Item "batch-1.csv" | Select-Object Name, Length
+(Import-Csv "batch-1.csv" | Select-Object -First 1).PSObject.Properties.Name
+# Exclude large master/batch/page CSVs and scratch scripts
+master-list*.csv
+master-tools-only.csv
+batch-*.csv
+page-*.csv
+inspect_*.js
+parse_*.js
+print_*.js
+verify_*.js
+*.bak
