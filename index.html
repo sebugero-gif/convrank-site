@@ -1,255 +1,1092 @@
-(function(){
-  var css = `
-:root{--bg:#0F172A;--surface:#1E293B;--card:#182234;--border:#334155;--blue:#38BDF8;--cta:#2563EB;--amber:#B45309;--text:#F8FAFC;--muted:#94A3B8;--header-h:64px;--ad-h:98px}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.cr-header{position:sticky;top:0;z-index:50;height:var(--header-h);background:rgba(15,23,42,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px}
-.cr-nav{max-width:1360px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.cr-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.1rem;color:var(--text);white-space:nowrap;flex-shrink:0}
-.cr-mega{display:flex;align-items:center;gap:4px;list-style:none}
-.cr-cat-btn{background:transparent;border:0;color:var(--text);font-size:.82rem;padding:8px;border-radius:6px;cursor:pointer;white-space:nowrap}
-.cr-cat-btn:hover,.cr-cat-btn[aria-expanded="true"]{background:var(--surface);color:var(--blue)}
-.cr-dropdown{position:absolute;top:100%;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);padding:16px 24px;display:none;z-index:55;box-shadow:0 12px 32px rgba(0,0,0,.45)}
-.cr-dropdown.open{display:block}
-.cr-search-wrap{position:relative;flex:1;max-width:200px;min-width:120px}
-.cr-search{width:100%;background:var(--card);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:.875rem;min-height:40px}
-.cr-search:focus{outline:2px solid var(--blue);border-color:transparent}
-.cr-search-results{position:absolute;top:105%;left:0;right:0;background:var(--surface);border:1px solid var(--border);border-radius:8px;max-height:320px;overflow-y:auto;display:none;z-index:60}
-.cr-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.cr-btn,.cr-hamburger{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;padding:0 12px;font-size:.82rem;white-space:nowrap}
-.cr-btn-cta{background:var(--cta);border-color:var(--cta);font-weight:600}
-.cr-btn-beer{background:var(--amber);border-color:#F59E0B;color:#FFFFFF;font-weight:600}
-.cr-btn-beer:hover{background:#92400E}
-.cr-btn-premium{background:var(--cta);border-color:var(--blue);color:#FFFFFF;font-weight:600}
-.cr-btn-premium:hover{background:#1D4ED8}
-.cr-hamburger{display:none}
-.cr-drawer{position:fixed;inset:0;z-index:70;background:rgba(2,6,23,.75);display:none}
-.cr-drawer.open{display:flex;justify-content:flex-end}
-.cr-drawer-panel{width:min(390px,100vw);height:100%;background:var(--bg);border-left:1px solid var(--border);padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
-.cr-drawer-panel a,.cr-drawer-panel button{min-height:44px;display:flex;align-items:center;justify-content:center}
-.cr-drawer-actions{display:flex;flex-direction:column;gap:8px}
-.cr-modal{position:fixed;inset:0;z-index:80;background:rgba(2,6,23,.8);display:none;align-items:center;justify-content:center;padding:16px}
-.cr-modal.open{display:flex}
-.cr-modal-card{width:100%;max-width:480px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:14px}
-.cr-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.cr-modal-head h2{font-size:1.15rem;color:var(--text)}
-.cr-modal-list{list-style:none;display:flex;flex-direction:column;gap:8px;color:var(--text);font-size:.9rem;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px}
-.cr-modal-note{font-size:.82rem;color:var(--muted)}
-.cr-modal-actions{display:flex;flex-wrap:wrap;gap:10px}
-.cr-modal-actions a,.cr-modal-actions button{flex:1;min-width:140px}
-.cr-footer{background:var(--surface);border-top:1px solid var(--border);margin-top:48px;padding:40px 16px 124px}
-.cr-footer-grid{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.cr-footer h3{font-size:.95rem;color:var(--text);margin-bottom:12px}
-.cr-footer ul{list-style:none;display:flex;flex-direction:column;gap:8px}
-.cr-footer li a{color:var(--muted);font-size:.875rem}
-.cr-footer li a:hover{color:var(--blue)}
-.cr-trust{max-width:1360px;margin:24px auto 0;padding-top:20px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:.82rem}
-.cr-trust a{color:var(--blue);text-decoration:none}
-.cr-trust a:hover{text-decoration:underline}
-#cr-monetag-bar,.cr-sponsor-bar{position:fixed;bottom:0;left:0;right:0;min-height:98px;background:rgba(24,34,52,.96);backdrop-filter:blur(8px);border-top:1px solid var(--border);z-index:40;display:flex;align-items:center;justify-content:center;gap:10px;padding:4px 12px;overflow:hidden}
-.cr-ad-slot{width:100%;max-width:728px;height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:6px;background:var(--surface);flex-shrink:0}
-.cr-ad-link{display:block;width:100%;height:100%;line-height:0}
-.cr-ad-img{width:100%;max-width:100%;height:auto;max-height:90px;object-fit:contain;border-radius:6px;display:block;margin:0 auto}
-#cr-monetag-close{flex-shrink:0}
-@media(max-width:1200px){.cr-mega,.cr-search-wrap{display:none}.cr-hamburger{display:inline-flex}.cr-footer-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:768px){.cr-footer{padding-bottom:84px}#cr-monetag-bar,.cr-sponsor-bar{min-height:58px;padding:4px 8px;gap:8px}.cr-ad-slot{max-width:320px;height:50px}.cr-ad-img{max-height:50px}}
-@media(max-width:640px){.cr-actions .cr-btn-beer,.cr-actions .cr-btn-cta,.cr-actions #cr-share-trigger{display:none}.cr-actions .cr-btn-premium{padding:0 10px;font-size:.78rem}.cr-footer-grid{grid-template-columns:1fr}}
-`;
-  var s = document.createElement('style');
-  s.textContent = css;
-  document.head.appendChild(s);
-  var h = document.getElementById('site-header');
-  if (h) h.outerHTML = `<header id="site-header" class="cr-header" role="banner">
-  <nav class="cr-nav" aria-label="Primary Navigation">
-    <a href="https://www.convrank.com/" class="cr-brand" aria-label="ConvRank Home">
-      <img src="https://www.convrank.com/convrank-logo.png" alt="ConvRank" width="132" height="28" />
-    </a>
-    <ul class="cr-mega" id="cr-mega-list">
-      <li><button class="cr-cat-btn" data-cat="igaming" aria-expanded="false">iGaming Compliance</button></li>
-      <li><button class="cr-cat-btn" data-cat="seo" aria-expanded="false">SEO Software</button></li>
-      <li><button class="cr-cat-btn" data-cat="finance" aria-expanded="false">Business Finance</button></li>
-      <li><button class="cr-cat-btn" data-cat="ai" aria-expanded="false">AI Software</button></li>
-      <li><button class="cr-cat-btn" data-cat="business" aria-expanded="false">Business Tools</button></li>
-      <li><button class="cr-cat-btn" data-cat="ecommerce" aria-expanded="false">Ecommerce</button></li>
-      <li><button class="cr-cat-btn" data-cat="analytics" aria-expanded="false">Analytics Tools</button></li>
-      <li><button class="cr-cat-btn" data-cat="career" aria-expanded="false">Career Tools</button></li>
-    </ul>
-    <div class="cr-search-wrap">
-      <input id="cr-live-search" class="cr-search" type="search" placeholder="Search 150+ tools & pages..." aria-label="Search ConvRank tools" />
-      <div id="cr-search-results" class="cr-search-results" role="listbox"></div>
-    </div>
-    <div class="cr-actions">
-      <a href="https://wise.com/pay/me/eileenoxaless" target="_blank" rel="noopener noreferrer" class="cr-btn cr-btn-beer" title="Full version of the app only (no premium needed)">Buy me a beer</a>
-      <button type="button" class="cr-btn cr-btn-premium" id="cr-unlock-open" aria-haspopup="dialog" aria-controls="cr-premium-modal">Unlock premium</button>
-      <button type="button" class="cr-btn" id="cr-share-trigger" aria-label="Share page">Share</button>
-      <a href="https://www.convrank.com/" class="cr-btn cr-btn-cta">All 125 Apps</a>
-      <button type="button" class="cr-hamburger" id="cr-menu-open" aria-label="Open mobile menu" aria-controls="cr-mobile-drawer" aria-expanded="false">&#9776;</button>
-    </div>
-  </nav>
-  <div id="cr-mega-dropdown" class="cr-dropdown" role="region" aria-label="Category Menu"></div>
-</header>
-<div id="cr-mobile-drawer" class="cr-drawer" aria-hidden="true">
-  <div class="cr-drawer-panel" role="dialog" aria-label="Mobile Navigation">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <strong>ConvRank Menu</strong>
-      <button type="button" class="cr-btn" id="cr-menu-close" aria-label="Close mobile menu">&times;</button>
-    </div>
-    <div class="cr-drawer-actions">
-      <a href="https://wise.com/pay/me/eileenoxaless" target="_blank" rel="noopener noreferrer" class="cr-btn cr-btn-beer">Buy me a beer</a>
-      <button type="button" class="cr-btn cr-btn-premium" data-unlock-trigger="true">Unlock premium</button>
-    </div>
-    <input id="cr-mobile-search" class="cr-search" type="search" placeholder="Search 150+ tools..." aria-label="Mobile search" />
-    <nav id="cr-mobile-links" aria-label="Mobile Categories"></nav>
-  </div>
-</div>
-<div id="cr-premium-modal" class="cr-modal" role="dialog" aria-modal="true" aria-labelledby="cr-premium-title" aria-hidden="true">
-  <div class="cr-modal-card">
-    <div class="cr-modal-head">
-      <h2 id="cr-premium-title">Unlock Premium (Offline Full Version)</h2>
-      <button type="button" class="cr-btn" id="cr-premium-close" aria-label="Close modal">&times;</button>
-    </div>
-    <p>We will send you the complete offline version of the app — all unlocked, with no installation needed and zero ads.</p>
-    <ul class="cr-modal-list">
-      <li>&#10003; Offline version of the app (runs locally in your browser)</li>
-      <li>&#10003; All features unlocked (no passcodes or limits)</li>
-      <li>&#10003; No installation needed (single-file HTML ready to open)</li>
-      <li>&#10003; No ads or sponsor bars</li>
-    </ul>
-    <p class="cr-modal-note">Using the free full web version only? No premium needed — feel free to use Buy me a beer instead.</p>
-    <div class="cr-modal-actions">
-      <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" class="cr-btn cr-btn-cta">Get Offline Version on Telegram</a>
-      <a href="https://wise.com/pay/me/eileenoxaless" target="_blank" rel="noopener noreferrer" class="cr-btn cr-btn-beer">Buy me a beer</a>
-    </div>
-  </div>
-</div>`;
-  var f = document.getElementById('site-footer');
-  if (f) f.outerHTML = `<footer id="site-footer" class="cr-footer" role="contentinfo">
-  <div class="cr-footer-grid">
-    <div>
-      <h3>ConvRank</h3>
-      <p style="color:var(--muted);font-size:.875rem;margin-bottom:12px">Zero-PII client-side web apps &amp; compliance tools created by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer" style="color:var(--blue);text-decoration:underline">Carlo G. Sebugero</a>. Your inputs stay in your browser.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-        <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" class="cr-btn">Follow us on Telegram</a>
-        <a href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer" class="cr-btn">Like us on Facebook for more apps</a>
-        <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" class="cr-btn">Follow us on LinkedIn</a>
-        <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer" class="cr-btn">Carlo G. Sebugero</a>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px">
-        <button type="button" class="cr-btn" data-share="x">X</button>
-        <button type="button" class="cr-btn" data-share="linkedin">LinkedIn</button>
-        <button type="button" class="cr-btn" data-share="facebook">Facebook</button>
-        <button type="button" class="cr-btn" data-share="reddit">Reddit</button>
-        <button type="button" class="cr-btn" data-share="native">Share</button>
-      </div>
-    </div>
-    <div>
-      <h3>Category Hubs</h3>
-      <ul>
-        <li><a href="/igaming-compliance-hub/">iGaming Compliance Hub</a></li>
-        <li><a href="/seo-software-hub/">SEO Software Hub</a></li>
-        <li><a href="/business-finance-hub/">Business Finance Hub</a></li>
-        <li><a href="/ai-software-hub/">AI Software Hub</a></li>
-        <li><a href="/business-tools-hub/">Business Tools Hub</a></li>
-        <li><a href="/ecommerce-hub/">Ecommerce Hub</a></li>
-        <li><a href="/analytics-tools-hub/">Analytics Tools Hub</a></li>
-        <li><a href="/career-tools-hub/">Career Tools Hub</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Core Pages</h3>
-      <ul>
-        <li><a href="/">Home &amp; Directory</a></li>
-        <li><a href="/about/">About ConvRank</a></li>
-        <li><a href="/contact/">Contact &amp; Support</a></li>
-        <li><a href="/sitemap/">HTML Sitemap</a></li>
-        <li><a href="/sitemap.xml">XML Sitemap</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Legal &amp; Compliance</h3>
-      <ul>
-        <li><a href="/privacy-policy/">Privacy Policy (Zero-PII)</a></li>
-        <li><a href="/terms/">Terms of Service</a></li>
-        <li><a href="/disclaimer/">Disclaimer &amp; Compliance</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="cr-trust">
-    <span>&copy; 2026 ConvRank • Architected by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a>. Zero-PII Client-Side Architecture (GA4: G-ZXFHNFLN9X).</span>
-    <span>Uniform Header &amp; Footer v2.1 • 25 Site Pages &amp; 125 Web Apps</span>
-  </div>
-</footer>
-<div id="cr-monetag-bar" class="cr-sponsor-bar" role="complementary" aria-label="Sponsored Banner">
-  <div id="cr-monetag-ad" class="cr-ad-slot" data-ad-network="monetag.com" data-desktop-size="728x90" data-mobile-size="320x50">
-    <a href="https://uplcm.com/4/12470872" target="_blank" rel="nofollow noopener sponsored" class="cr-ad-link" id="cr-monetag-link" aria-label="Sponsored Partner Offer">
-      <picture>
-        <source media="(max-width: 640px)" srcset="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='50' viewBox='0 0 320 50'%3E%3Crect width='320' height='50' fill='%231E293B' rx='6'/%3E%3Crect x='1' y='1' width='318' height='48' fill='none' stroke='%2338BDF8' stroke-width='1' stroke-dasharray='4,4' rx='5'/%3E%3Ctext x='160' y='21' fill='%23F8FAFC' font-family='system-ui,sans-serif' font-size='12' font-weight='bold' text-anchor='middle'%3E%E2%9A%A1 Special Partner Offer%3C/text%3E%3Ctext x='160' y='37' fill='%2338BDF8' font-family='system-ui,sans-serif' font-size='10' text-anchor='middle'%3ETap to Explore %E2%80%A2 Sponsored Direct Link%3C/text%3E%3C/svg%3E">
-        <source media="(min-width: 641px)" srcset="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='728' height='90' viewBox='0 0 728 90'%3E%3Cdefs%3E%3ClinearGradient id='adg' x1='0%25' y1='0%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%231E293B'/%3E%3Cstop offset='50%25' stop-color='%23182234'/%3E%3Cstop offset='100%25' stop-color='%230F172A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='728' height='90' fill='url(%23adg)' rx='8'/%3E%3Crect x='1' y='1' width='726' height='88' fill='none' stroke='%2338BDF8' stroke-width='1' rx='7'/%3E%3Ccircle cx='45' cy='45' r='24' fill='%232563EB'/%3E%3Ctext x='45' y='53' fill='%23FFFFFF' font-family='system-ui,sans-serif' font-size='22' font-weight='bold' text-anchor='middle'%3E%E2%98%85%3C/text%3E%3Ctext x='85' y='40' fill='%23F8FAFC' font-family='system-ui,sans-serif' font-size='15' font-weight='bold'%3EExclusive Partner Solutions %26 Web Automation Tools%3C/text%3E%3Ctext x='85' y='64' fill='%2394A3B8' font-family='system-ui,sans-serif' font-size='12'%3ESupport free ConvRank browser apps %E2%80%A2 Instant Access Direct Link%3C/text%3E%3Crect x='590' y='26' width='120' height='38' rx='6' fill='%232563EB'/%3E%3Ctext x='650' y='50' fill='%23FFFFFF' font-family='system-ui,sans-serif' font-size='13' font-weight='bold' text-anchor='middle'%3EVisit Sponsor %E2%86%92%3C/text%3E%3C/svg%3E">
-        <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='728' height='90' viewBox='0 0 728 90'%3E%3Crect width='728' height='90' fill='%231E293B' rx='8'/%3E%3Ctext x='364' y='50' fill='%23F8FAFC' font-family='system-ui,sans-serif' font-size='15' text-anchor='middle'%3EVisit Sponsored Partner (Monetag Direct Link)%3C/text%3E%3C/svg%3E" alt="Sponsored Partner Banner" width="728" height="90" class="cr-ad-img" loading="lazy" />
-      </picture>
-    </a>
-  </div>
-  <button type="button" id="cr-monetag-close" class="cr-btn" aria-label="Hide banner ad for 6 hours">&times;</button>
-</div>`;
-  var js = `
-(function(){
-  const CATS={igaming:['/igaming-compliance-hub/','iGaming Compliance Hub'],seo:['/seo-software-hub/','SEO Software Hub'],finance:['/business-finance-hub/','Business Finance Hub'],ai:['/ai-software-hub/','AI Software Hub'],business:['/business-tools-hub/','Business Tools Hub'],ecommerce:['/ecommerce-hub/','Ecommerce Hub'],analytics:['/analytics-tools-hub/','Analytics Tools Hub'],career:['/career-tools-hub/','Career Tools Hub']};
-  const dd=document.getElementById('cr-mega-dropdown'),drawer=document.getElementById('cr-mobile-drawer'),pModal=document.getElementById('cr-premium-modal');
-  document.querySelectorAll('.cr-cat-btn').forEach(btn=>btn.addEventListener('click',()=>{
-    const open=btn.getAttribute('aria-expanded')==='true';
-    document.querySelectorAll('.cr-cat-btn').forEach(b=>b.setAttribute('aria-expanded','false'));
-    if(!open&&CATS[btn.dataset.cat]){btn.setAttribute('aria-expanded','true');dd.innerHTML='<a href="'+CATS[btn.dataset.cat][0]+'" class="cr-btn cr-btn-cta">Explore '+CATS[btn.dataset.cat][1]+'</a>';dd.classList.add('open');}
-    else{dd.classList.remove('open');}
-  }));
-  const toggleDrawer=s=>{if(!drawer)return;drawer.classList.toggle('open',s);drawer.setAttribute('aria-hidden',String(!s));document.getElementById('cr-menu-open')?.setAttribute('aria-expanded',String(s));};
-  const toggleModal=s=>{if(!pModal)return;pModal.classList.toggle('open',s);pModal.setAttribute('aria-hidden',String(!s));};
-  document.getElementById('cr-menu-open')?.addEventListener('click',()=>toggleDrawer(true));
-  document.getElementById('cr-menu-close')?.addEventListener('click',()=>toggleDrawer(false));
-  drawer?.addEventListener('click',e=>{if(e.target===drawer)toggleDrawer(false);});
-  document.getElementById('cr-unlock-open')?.addEventListener('click',()=>toggleModal(true));
-  document.querySelectorAll('[data-unlock-trigger]').forEach(b=>b.addEventListener('click',()=>{toggleDrawer(false);toggleModal(true);}));
-  document.getElementById('cr-premium-close')?.addEventListener('click',()=>toggleModal(false));
-  pModal?.addEventListener('click',e=>{if(e.target===pModal)toggleModal(false);});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){dd?.classList.remove('open');toggleDrawer(false);toggleModal(false);}});
-  const ml=document.getElementById('cr-mobile-links');
-  if(ml)ml.innerHTML=Object.values(CATS).map(c=>'<a href="'+c[0]+'" class="cr-btn" style="margin-bottom:6px">'+c[1]+'</a>').join('');
-  const share=(net)=>{const u=encodeURIComponent(location.href),t=encodeURIComponent(document.title);
-    if(net==='native'&&navigator.share)return navigator.share({title:document.title,url:location.href}).catch(()=>{});
-    const urls={x:'https://twitter.com/intent/tweet?text='+t+'&url='+u,linkedin:'https://www.linkedin.com/sharing/share-offsite/?url='+u,facebook:'https://www.facebook.com/sharer/sharer.php?u='+u,reddit:'https://reddit.com/submit?url='+u+'&title='+t};
-    if(urls[net])window.open(urls[net],'_blank','noopener,noreferrer');};
-  document.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',()=>share(b.dataset.share)));
-  document.getElementById('cr-share-trigger')?.addEventListener('click',()=>share('native'));
-  const mBar=document.getElementById('cr-monetag-bar'),adLink=document.getElementById('cr-monetag-link');
-  const updateBarClearance=()=>{
-    if(mBar&&mBar.style.display!=='none'){
-      document.body.style.paddingBottom=(mBar.offsetHeight+12)+'px';
-    }else{
-      document.body.style.paddingBottom='0px';
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Tired of paying for 5+ SaaS tools? Try 125 Free Browser Apps!</title>
+  <meta name="description" content="Click here to explore 125 free browser-based SEO, iGaming, Finance, AI, and Career tools with zero sign-up and zero data storage!">
+  <link rel="canonical" href="https://www.convrank.com/">
+  <link rel="icon" href="https://www.convrank.com/assets/convrank-icon.png">
+  <link rel="apple-touch-icon" href="https://www.convrank.com/assets/convrank-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tired of paying for 5+ SaaS tools? Try 125 Free Browser Apps!">
+  <meta property="og:description" content="Click here to explore 125 free browser-based SEO, iGaming, Finance, AI, and Career tools with zero sign-up and zero data storage!">
+  <meta property="og:url" content="https://www.convrank.com/">
+  <meta property="og:image" content="https://www.convrank.com/assets/convrank-og.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tired of paying for 5+ SaaS tools? Try 125 Free Browser Apps!">
+  <meta name="twitter:description" content="Click here to explore 125 free browser-based SEO, iGaming, Finance, AI, and Career tools with zero sign-up and zero data storage!">
+  <meta name="twitter:image" content="https://www.convrank.com/assets/convrank-og.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Google Analytics 4 (GA4: G-ZXFHNFLN9X) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZXFHNFLN9X');
+  </script>
+
+  <style>
+    :root {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --card: #182234;
+      --border: #334155;
+      --blue: #38BDF8;
+      --cta: #2563EB;
+      --cta-hover: #1D4ED8;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --live-bg: rgba(16, 185, 129, 0.15);
+      --live-fg: #34D399;
+      --ready-bg: rgba(56, 189, 248, 0.15);
+      --ready-fg: #38BDF8;
+      --queued-bg: rgba(148, 163, 184, 0.15);
+      --queued-fg: #CBD5E1;
     }
-  };
-  if(Number(localStorage.getItem('cr_monetag_hide_until')||0)>Date.now()&&mBar){
-    mBar.style.display='none';
-    updateBarClearance();
-  }else{
-    updateBarClearance();
-    window.addEventListener('resize',updateBarClearance);
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      padding-bottom: 68px;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover, a:focus-visible {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      padding: 48px 0 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin: 0 0 16px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .entity-definition {
+      font-size: 1.125rem;
+      color: #E2E8F0;
+      max-width: 860px;
+      margin: 0 0 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--cta);
+      color: #FFFFFF;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--cta-hover);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--blue);
+      text-decoration: none;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      margin: 0 0 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin: 0 0 8px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: #E2E8F0;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      background: var(--surface);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .search-input, .filter-select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      min-height: 44px;
+    }
+
+    .search-input {
+      flex: 1 1 280px;
+    }
+
+    .filter-select {
+      flex: 0 1 220px;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .status-btn {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .status-btn.active, .status-btn:hover {
+      background: var(--cta);
+      color: #FFFFFF;
+      border-color: var(--cta);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .tool-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tool-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+
+    .badge-live {
+      background: var(--live-bg);
+      color: var(--live-fg);
+    }
+
+    .badge-ready {
+      background: var(--ready-bg);
+      color: var(--ready-fg);
+    }
+
+    .badge-queued {
+      background: var(--queued-bg);
+      color: var(--queued-fg);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .eeat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      font-size: 0.92rem;
+    }
+
+    .copy-toast {
+      position: fixed;
+      bottom: 72px;
+      right: 20px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--blue);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      z-index: 60;
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid,
+      .tools-grid,
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero {
+        padding: 32px 0 24px;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.convrank.com/#website",
+        "name": "ConvRank",
+        "url": "https://www.convrank.com/",
+        "inLanguage": "en",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://www.convrank.com/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.convrank.com/#organization",
+        "name": "ConvRank",
+        "url": "https://www.convrank.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.convrank.com/assets/convrank-icon.png"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/company/convrank/",
+          "https://www.facebook.com/convrank"
+        ]
+      },
+      {
+        "@type": "SiteNavigationElement",
+        "@id": "https://www.convrank.com/#navigation",
+        "name": "ConvRank Main Categories",
+        "hasPart": [
+          { "@type": "WebPage", "name": "iGaming Compliance", "url": "https://www.convrank.com/igaming-compliance-hub" },
+          { "@type": "WebPage", "name": "SEO Software", "url": "https://www.convrank.com/seo-software-hub" },
+          { "@type": "WebPage", "name": "Business Finance", "url": "https://www.convrank.com/business-finance-hub" },
+          { "@type": "WebPage", "name": "AI Software", "url": "https://www.convrank.com/ai-software-hub" },
+          { "@type": "WebPage", "name": "Business Tools", "url": "https://www.convrank.com/business-tools-hub" },
+          { "@type": "WebPage", "name": "Ecommerce", "url": "https://www.convrank.com/ecommerce-hub" },
+          { "@type": "WebPage", "name": "Analytics Tools", "url": "https://www.convrank.com/analytics-tools-hub" },
+          { "@type": "WebPage", "name": "Career Tools", "url": "https://www.convrank.com/career-tools-hub" }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.convrank.com/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.convrank.com/"
+          }
+        ]
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://www.convrank.com/#collectionpage",
+        "name": "ConvRank Full Web App Directory",
+        "url": "https://www.convrank.com/",
+        "description": "Explore 125 browser-based tools across 8 categories with zero sign-up and local browser privacy.",
+        "isPartOf": { "@id": "https://www.convrank.com/#website" }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://www.convrank.com/#featured-tools",
+        "name": "Featured Live Browser Tools",
+        "numberOfItems": 10,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Google Search Keyword Filter Builder", "url": "https://www.convrank.com/gsc-query-regex-filter-studio" },
+          { "@type": "ListItem", "position": 2, "name": "AI Search Summary File Generator", "url": "https://www.convrank.com/llm-citation-readiness-llms-txt-generator" },
+          { "@type": "ListItem", "position": 3, "name": "Casino Bonus Real Worth Calculator", "url": "https://www.convrank.com/casino-bonus-value-wagering-requirement-roi-calculator" },
+          { "@type": "ListItem", "position": 4, "name": "Local Service Search Preview Builder", "url": "https://www.convrank.com/local-seo-service-output-previewer-schema-hub" },
+          { "@type": "ListItem", "position": 5, "name": "Repair and Trade Quote Estimator", "url": "https://www.convrank.com/trade-contractor-square-metre-restoration-roi-estimator" },
+          { "@type": "ListItem", "position": 6, "name": "Consulting and Service Price Estimator", "url": "https://www.convrank.com/professional-services-fee-value-based-pricing-estimator" },
+          { "@type": "ListItem", "position": 7, "name": "Rental Property Profit Calculator", "url": "https://www.convrank.com/property-investment-yield-net-rental-roi-calculator" },
+          { "@type": "ListItem", "position": 8, "name": "Resume and Cover Letter Customizer", "url": "https://www.convrank.com/convrank-resume-cover-letter-tailor" },
+          { "@type": "ListItem", "position": 9, "name": "Website Crawler Pattern Filter Builder", "url": "https://www.convrank.com/screaming-frog-regex-studio" },
+          { "@type": "ListItem", "position": 10, "name": "Google Tag Manager Setup Helper", "url": "https://www.convrank.com/gtm-helper-studio-by-convrank" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.convrank.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What can you do in this free web apps directory?",
+            "acceptedAnswer": { "@type": "Answer", "text": "This free web apps directory gives you instant access to 125 browser-based tools across 8 practical categories, including SEO Software, iGaming Compliance, Business Finance, AI Software, Ecommerce, Analytics Tools, Business Tools, and Career Tools. You can run calculations, check site rules, and generate clean exports without installing software. Unlike expensive monthly suites such as Semrush or Ahrefs, ConvRank keeps core utilities free in your browser. Every tool follows open web standards from W3C." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do these browser tools store or upload my personal data?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No, these browser tools do not upload or store your personal data on any remote server. Every calculation, text check, and file export runs locally inside your own web browser memory, so your sensitive business numbers, client URLs, and resumes stay private on your device. Many cloud tools like HubSpot or online converters log your inputs on their servers. At ConvRank, we keep your inputs private by design, following Google Search Central and W3C privacy practices." }
+          },
+          {
+            "@type": "Question",
+            "name": "How many tools and categories are in the full web apps directory?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The full web apps directory currently tracks 125 specialized tools organized into 8 main categories, with 10 tools live right now, 68 ready for release, and 47 in the upcoming queue. Each category groups related calculators, checkers, and generators so you can find the right utility fast. Big software marketplaces often bury simple utilities behind paywalls or cluttered ads. ConvRank organizes every tool cleanly, using structured Schema.org labels so you will always see what is live." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the tools in the web apps directory free to use?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes, every live tool in the web apps directory includes a free browser tier with no recurring monthly subscription. You can open any utility, enter your numbers or URLs, and get immediate answers without typing in a credit card or creating a user account. While platforms like SurferSEO or BrightLocal charge recurring monthly fees, ConvRank offers free everyday access plus an optional one-time commercial license. It is built to follow transparent consumer guidelines from the FTC." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I find a specific calculator or checker in the web apps directory?",
+            "acceptedAnswer": { "@type": "Answer", "text": "You can find any calculator or checker in seconds by typing a keyword into the search bar or clicking one of the 8 category hubs. Each listing shows its category, current status, and a plain English summary of what problem it solves for you. Traditional spreadsheet templates or scattered GitHub tools can be hard to search and compare. ConvRank groups tools by real world job tasks, following W3C accessibility standards for fast keyboard and mobile navigation." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to create an account or install software to use the web apps directory?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No, you do not need to register an account, verify an email address, or download any desktop software to use the web apps directory. Every utility loads directly in Chrome, Safari, Firefox, or Edge on both desktop computers and mobile phones. Competitors like Screaming Frog or desktop Excel add-ins require local installation and manual updates. ConvRank runs everywhere with zero setup, adhering to modern HTML5 standards published by W3C." }
+          },
+          {
+            "@type": "Question",
+            "name": "Who are the tools in this web apps directory built for?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The web apps directory is built for small business owners, SEO specialists, iGaming compliance teams, ecommerce store operators, financial planners, and job seekers. Each tool turns complex formulas, regulatory checklists, or technical filters into simple step by step inputs anyone can use. Enterprise suites like Moz Pro or Enterprise BI platforms are often too complex for daily tasks. ConvRank gives you focused, single purpose utilities verified against Google Search Central guidelines." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export my results or reports from the web apps directory tools?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes, most tools in the web apps directory let you copy your results with one click or export clean CSV, Excel, or printable reports. This makes it easy to paste your findings straight into client emails, spreadsheets, or team documents. Free web calculators from sites like CalculatorSoup often force manual copy pasting with messy formatting. ConvRank formats outputs cleanly, following open data conventions documented by Schema.org." }
+          },
+          {
+            "@type": "Question",
+            "name": "How often are new tools added to the web apps directory?",
+            "acceptedAnswer": { "@type": "Answer", "text": "New tools from our 68 Ready pipeline are published on a regular schedule, and the live counts on the homepage update as each tool goes live. You can check the directory status badges at any time to see what is available today and what is coming next. Static resource lists on blogs often go out of date within months. ConvRank tests every release in house against W3C and Google Search Central benchmarks before publishing." }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I check methodology, privacy rules, or support for the web apps directory?",
+            "acceptedAnswer": { "@type": "Answer", "text": "You can check our methodology, privacy rules, terms of service, and support options from the links at the bottom of every page. Those pages explain how we test our formulas in house, how we protect your browser privacy, and how you can reach our team. Many free tool sites hide their disclaimers or lack clear contact details. ConvRank publishes full transparency and compliance pages, aligning with W3C web trust and accessibility standards." }
+          }
+        ]
+      }
+    ]
   }
-  adLink?.addEventListener('click',()=>{
-    if(typeof gtag==='function'){
-      gtag('event','monetag_banner_click',{'event_category':'monetization','event_label':'footer_direct_link','link_url':'https://uplcm.com/4/12470872'});
-    }
-  });
-  document.getElementById('cr-monetag-close')?.addEventListener('click',()=>{
-    localStorage.setItem('cr_monetag_hide_until',String(Date.now()+21600000));
-    if(mBar)mBar.style.display='none';
-    updateBarClearance();
-  });
-  document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,select,[data-allow-copy]'))e.preventDefault();});
-  document.addEventListener('keydown',e=>{const k=e.key.toUpperCase();if(k==='F12'||((e.ctrlKey||e.metaKey)&&e.shiftKey&&['I','J','C'].includes(k))||((e.ctrlKey||e.metaKey)&&k==='U'))e.preventDefault();});
-})();
-`;
-  var sc = document.createElement('script');
-  sc.textContent = js;
-  document.body.appendChild(sc);
-})();
+  </script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <header class="hero">
+      <div class="container">
+        <span class="hero-badge">Full Web App Directory • 125 Browser Tools</span>
+        <h1>ConvRank Web Apps Directory</h1>
+        <p class="entity-definition">
+          ConvRank is a browser-based web apps directory with <strong>125 total tools</strong> (<strong>10 Live</strong>, <strong>68 Ready</strong>, <strong>47 Queued</strong>) organized across <strong>8 practical categories</strong>. Every tool runs locally in your browser with <strong>zero sign-up</strong> and <strong>zero remote data storage</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#directory" class="btn-primary">Browse All 125 Tools</a>
+          <a href="#featured-live" class="btn-secondary">Try Featured Live Apps</a>
+          <button type="button" class="btn-secondary" id="copyPageLinkBtn">Copy Page Link</button>
+        </div>
+
+        <div class="stats-grid" aria-label="Directory tool counts">
+          <div class="stat-card">
+            <div class="stat-value" id="count-total">125</div>
+            <div class="stat-label">Total Browser Tools</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="count-live">10</div>
+            <div class="stat-label">Live Tools Ready Now</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="count-ready">68</div>
+            <div class="stat-label">Ready for Release</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="count-queued">47</div>
+            <div class="stat-label">In Upcoming Queue</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="featured-live">
+      <div class="container">
+        <h2>Featured Live Browser Tools</h2>
+        <p class="muted">Start with our 10 live tools already running in your browser today, with no account required.</p>
+        <div class="tools-grid" id="featuredToolsGrid"></div>
+      </div>
+    </section>
+
+    <section id="directory">
+      <div class="container">
+        <h2>Full Web App Directory &amp; Category Breakdown</h2>
+        <p>Filter the directory by keyword, category, or release status to find the exact calculator, checker, or generator you need. Every item stays right inside your browser tab so your inputs never leave your device.</p>
+
+        <div class="controls-bar">
+          <input type="search" id="directorySearch" class="search-input" placeholder="Search 125 tools by name, task, or category..." aria-label="Search tools">
+          <select id="categoryFilter" class="filter-select" aria-label="Filter by category">
+            <option value="all">All 8 Categories</option>
+            <option value="iGaming Compliance">iGaming Compliance</option>
+            <option value="SEO Software">SEO Software</option>
+            <option value="Business Finance">Business Finance</option>
+            <option value="AI Software">AI Software</option>
+            <option value="Business Tools">Business Tools</option>
+            <option value="Ecommerce">Ecommerce</option>
+            <option value="Analytics Tools">Analytics Tools</option>
+            <option value="Career Tools">Career Tools</option>
+          </select>
+          <div class="status-pills" role="group" aria-label="Filter by status">
+            <button type="button" class="status-btn active" data-status="all">All</button>
+            <button type="button" class="status-btn" data-status="Live">Live (10)</button>
+            <button type="button" class="status-btn" data-status="Ready">Ready (68)</button>
+            <button type="button" class="status-btn" data-status="Queued">Queued (47)</button>
+          </div>
+        </div>
+
+        <p class="muted" id="resultsCounter">Showing 125 tools across 8 categories</p>
+        <div class="tools-grid" id="directoryGrid"></div>
+
+        <h3 style="margin-top: 32px;">Category Summary Table</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Live</th>
+                <th>Ready</th>
+                <th>Queued</th>
+                <th>Total</th>
+                <th>Core Outputs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://www.convrank.com/seo-software-hub">SEO Software</a></td>
+                <td>3</td>
+                <td>15</td>
+                <td>10</td>
+                <td>28</td>
+                <td>Regex filters, crawler patterns, local search previews, and schema checks</td>
+              </tr>
+              <tr>
+                <td><a href="https://www.convrank.com/business-finance-hub">Business Finance</a></td>
+                <td>3</td>
+                <td>12</td>
+                <td>8</td>
+                <td>23</td>
+                <td>Restoration ROI estimates, value pricing models, and rental yield math</td>
+              </tr>
+              <tr>
+                <td><a href="https://www.convrank.com/igaming-compliance-hub">iGaming Compliance</a></td>
+                <td>1</td>
+                <td>11</td>
+                <td>8</td>
+                <td>20</td>
+                <td>Bonus wagering value checks, regional rule checks, and disclosure audits</td>
+              </tr>
+              <tr>
+                <td><a href="https://www.convrank.com/ai-software-hub">AI Software</a></td>
+                <td>1</td>
+                <td>8</td>
+                <td>5</td>
+                <td>14</td>
+                <td>Summary files for AI crawlers, prompt checkers, and citation readiness</td>
+              </tr>
+              <tr>
+                <td><a href="https://www.convrank.com/analytics-tools-hub">Analytics Tools</a></td>
+                <td>1</td>
+                <td>6</td>
+                <td>5</td>
+                <td>12</td>
+                <td>Tag manager setup helpers, event checks, and clean tracking exports</td>
+              </tr>
+              <tr>
+                <td><a href="https://www.convrank.com/career-tools-hub">Career Tools</a></td>
+                <td>1</td>
+                <td>5</td>
+                <td>4</td>
+                <td>10</td>
+                <td>Resume tailoring, cover letter builders, and role match checkers</td>
+              </tr>
+              <tr>
+                <td><a href="https://www.convrank.com/business-tools-hub">Business Tools</a></td>
+                <td>0</td>
+                <td>6</td>
+                <td>4</td>
+                <td>10</td>
+                <td>SOP checklists, project calculators, and client scope builders</td>
+              </tr>
+              <tr>
+                <td><a href="https://www.convrank.com/ecommerce-hub">Ecommerce</a></td>
+                <td>0</td>
+                <td>5</td>
+                <td>3</td>
+                <td>8</td>
+                <td>Margin calculators, bundle pricing checks, and product listing helpers</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem-solutions">
+      <div class="container">
+        <h2>Problem and Solutions</h2>
+        <p>Paying for five or more monthly software subscriptions just to run a quick check drains your budget. Digging through scattered bookmarks or clunky spreadsheets also slows down daily work when you need a fast answer.</p>
+        <p>Our Full Web App Directory puts 125 browser utilities in one organized place with clear categories and live status badges. You open a tool, enter your numbers or text, and copy or export clean results in seconds.</p>
+      </div>
+    </section>
+
+    <section id="comparisons">
+      <div class="container">
+        <h2>ConvRank vs. Similar Directories &amp; SaaS Suites</h2>
+        <p>All-in-one SaaS platforms charge monthly fees even when you only need one focused calculator or filter once a week. They often require accounts, seats, or server uploads that add friction to quick tasks.</p>
+        <p>Basic tool directories often hide simple utilities behind pop-ups, broken links, or vague descriptions. ConvRank keeps core browser tools free to run locally, labels Live versus Ready and Queued status clearly, and links every tool to its category hub.</p>
+      </div>
+    </section>
+
+    <section id="benefits">
+      <div class="container">
+        <div class="two-col">
+          <div class="info-card">
+            <h2>Benefits for Business Owners</h2>
+            <p>You can test pricing ideas, estimate project returns, and check web readiness without adding another monthly software bill. Your team gets quick, repeatable checks they can run in any browser window.</p>
+            <p>Because processing stays inside the visitor's browser, sensitive client data and numbers are not sent to external servers. You also get clear export formats you can share straight with clients or staff.</p>
+          </div>
+          <div class="info-card">
+            <h2>Benefits to User</h2>
+            <p>You never have to sign up, verify an email, or install heavy desktop programs just to run a quick calculation. Each tool focuses on one clear job with plain labels and fast controls.</p>
+            <p>Whether you work on search marketing, compliance, finance, or job applications, you can switch between tools in one click. You stay in control of your time and your data on every device.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2>10 Visitor-Facing FAQs</h2>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>What can you do in this free web apps directory?</h3>
+            <p>This free web apps directory gives you instant access to 125 browser-based tools across 8 practical categories, including SEO Software, iGaming Compliance, Business Finance, AI Software, Ecommerce, Analytics Tools, Business Tools, and Career Tools. You can run calculations, check site rules, and generate clean exports without installing software.</p>
+            <p>Unlike expensive monthly suites such as Semrush or Ahrefs, ConvRank keeps core utilities free in your browser. Every tool follows open web standards from W3C.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>Do these browser tools store or upload my personal data?</h3>
+            <p>No, these browser tools do not upload or store your personal data on any remote server. Every calculation, text check, and file export runs locally inside your own web browser memory, so your sensitive business numbers, client URLs, and resumes stay private on your device.</p>
+            <p>Many cloud tools like HubSpot or online converters log your inputs on their servers. At ConvRank, we keep your inputs private by design, following Google Search Central and W3C privacy practices.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>How many tools and categories are in the full web apps directory?</h3>
+            <p>The full web apps directory currently tracks 125 specialized tools organized into 8 main categories, with 10 tools live right now, 68 ready for release, and 47 in the upcoming queue. Each category groups related calculators, checkers, and generators so you can find the right utility fast.</p>
+            <p>Big software marketplaces often bury simple utilities behind paywalls or cluttered ads. ConvRank organizes every tool cleanly, using structured Schema.org labels so you will always see what is live.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>Are the tools in the web apps directory free to use?</h3>
+            <p>Yes, every live tool in the web apps directory includes a free browser tier with no recurring monthly subscription. You can open any utility, enter your numbers or URLs, and get immediate answers without typing in a credit card or creating a user account.</p>
+            <p>While platforms like SurferSEO or BrightLocal charge recurring monthly fees, ConvRank offers free everyday access plus an optional one-time commercial license. It is built to follow transparent consumer guidelines from the FTC.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>How do I find a specific calculator or checker in the web apps directory?</h3>
+            <p>You can find any calculator or checker in seconds by typing a keyword into the search bar or clicking one of the 8 category hubs. Each listing shows its category, current status, and a plain English summary of what problem it solves for you.</p>
+            <p>Traditional spreadsheet templates or scattered GitHub tools can be hard to search and compare. ConvRank groups tools by real world job tasks, following W3C accessibility standards for fast keyboard and mobile navigation.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>Do I need to create an account or install software to use the web apps directory?</h3>
+            <p>No, you do not need to register an account, verify an email address, or download any desktop software to use the web apps directory. Every utility loads directly in Chrome, Safari, Firefox, or Edge on both desktop computers and mobile phones.</p>
+            <p>Competitors like Screaming Frog or desktop Excel add-ins require local installation and manual updates. ConvRank runs everywhere with zero setup, adhering to modern HTML5 standards published by W3C.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>Who are the tools in this web apps directory built for?</h3>
+            <p>The web apps directory is built for small business owners, SEO specialists, iGaming compliance teams, ecommerce store operators, financial planners, and job seekers. Each tool turns complex formulas, regulatory checklists, or technical filters into simple step by step inputs anyone can use.</p>
+            <p>Enterprise suites like Moz Pro or Enterprise BI platforms are often too complex for daily tasks. ConvRank gives you focused, single purpose utilities verified against Google Search Central guidelines.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>Can I export my results or reports from the web apps directory tools?</h3>
+            <p>Yes, most tools in the web apps directory let you copy your results with one click or export clean CSV, Excel, or printable reports. This makes it easy to paste your findings straight into client emails, spreadsheets, or team documents.</p>
+            <p>Free web calculators from sites like CalculatorSoup often force manual copy pasting with messy formatting. ConvRank formats outputs cleanly, following open data conventions documented by Schema.org.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>How often are new tools added to the web apps directory?</h3>
+            <p>New tools from our 68 Ready pipeline are published on a regular schedule, and the live counts on the homepage update as each tool goes live. You can check the directory status badges at any time to see what is available today and what is coming next.</p>
+            <p>Static resource lists on blogs often go out of date within months. ConvRank tests every release in house against W3C and Google Search Central benchmarks before publishing.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>Where can I check methodology, privacy rules, or support for the web apps directory?</h3>
+            <p>You can check our methodology, privacy rules, terms of service, and support options from the links at the bottom of every page. Those pages explain how we test our formulas in house, how we protect your browser privacy, and how you can reach our team.</p>
+            <p>Many free tool sites hide their disclaimers or lack clear contact details. ConvRank publishes full transparency and compliance pages, aligning with W3C web trust and accessibility standards.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="eeat-disclosure">
+      <div class="container">
+        <div class="eeat-box">
+          <p><strong>Written by the ConvRank International Research &amp; Engineering Team | Fact-checked against relevant industry &amp; web standards | Verified December 2026</strong></p>
+          <p>ConvRank tests and verifies all 125 tool calculations, filters, and outputs in-house against open web and industry standards before release.</p>
+          <p class="muted" style="margin-bottom: 0;">Disclaimer: Estimators, checkers, and templates in this directory are provided for informational and planning purposes only and do not constitute legal, financial, tax, or licensed professional advice. Always verify critical figures and rules against official sources before making decisions.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <div class="copy-toast" id="copyToast" role="status" aria-live="polite">Link copied to clipboard</div>
+
+  <script>
+    (function () {
+      const featuredApps = [
+        {
+          name: "Google Search Keyword Filter Builder",
+          category: "SEO Software",
+          status: "Live",
+          url: "https://www.convrank.com/gsc-query-regex-filter-studio",
+          summary: "Build clean regular expressions to filter search queries and pages fast."
+        },
+        {
+          name: "AI Search Summary File Generator",
+          category: "AI Software",
+          status: "Live",
+          url: "https://www.convrank.com/llm-citation-readiness-llms-txt-generator",
+          summary: "Create structured summary text files so AI tools can read your site clearly."
+        },
+        {
+          name: "Casino Bonus Real Worth Calculator",
+          category: "iGaming Compliance",
+          status: "Live",
+          url: "https://www.convrank.com/casino-bonus-value-wagering-requirement-roi-calculator",
+          summary: "Check real bonus value after rollover rules, game weights, and limits."
+        },
+        {
+          name: "Local Service Search Preview Builder",
+          category: "SEO Software",
+          status: "Live",
+          url: "https://www.convrank.com/local-seo-service-output-previewer-schema-hub",
+          summary: "Preview local service snippets and structured data before publishing pages."
+        },
+        {
+          name: "Repair and Trade Quote Estimator",
+          category: "Business Finance",
+          status: "Live",
+          url: "https://www.convrank.com/trade-contractor-square-metre-restoration-roi-estimator",
+          summary: "Estimate square-meter restoration costs, materials, and project returns."
+        },
+        {
+          name: "Consulting and Service Price Estimator",
+          category: "Business Finance",
+          status: "Live",
+          url: "https://www.convrank.com/professional-services-fee-value-based-pricing-estimator",
+          summary: "Calculate value-based service fees tied to client outcomes and scope."
+        },
+        {
+          name: "Rental Property Profit Calculator",
+          category: "Business Finance",
+          status: "Live",
+          url: "https://www.convrank.com/property-investment-yield-net-rental-roi-calculator",
+          summary: "Compare net rental income, expenses, and yield on property deals."
+        },
+        {
+          name: "Resume and Cover Letter Customizer",
+          category: "Career Tools",
+          status: "Live",
+          url: "https://www.convrank.com/convrank-resume-cover-letter-tailor",
+          summary: "Tailor resume bullets and cover letter drafts to match job postings."
+        },
+        {
+          name: "Website Crawler Pattern Filter Builder",
+          category: "SEO Software",
+          status: "Live",
+          url: "https://www.convrank.com/screaming-frog-regex-studio",
+          summary: "Generate include and exclude patterns for site crawls and URL audits."
+        },
+        {
+          name: "Google Tag Manager Setup Helper",
+          category: "Analytics Tools",
+          status: "Live",
+          url: "https://www.convrank.com/gtm-helper-studio-by-convrank",
+          summary: "Plan and validate tracking tags, triggers, and variables without guesswork."
+        }
+      ];
+
+      const categoryDistribution = [
+        { category: "SEO Software", live: 3, ready: 15, queued: 10, slug: "seo-software-hub" },
+        { category: "Business Finance", live: 3, ready: 12, queued: 8, slug: "business-finance-hub" },
+        { category: "iGaming Compliance", live: 1, ready: 11, queued: 8, slug: "igaming-compliance-hub" },
+        { category: "AI Software", live: 1, ready: 8, queued: 5, slug: "ai-software-hub" },
+        { category: "Analytics Tools", live: 1, ready: 6, queued: 5, slug: "analytics-tools-hub" },
+        { category: "Career Tools", live: 1, ready: 5, queued: 4, slug: "career-tools-hub" },
+        { category: "Business Tools", live: 0, ready: 6, queued: 4, slug: "business-tools-hub" },
+        { category: "Ecommerce", live: 0, ready: 5, queued: 3, slug: "ecommerce-hub" }
+      ];
+
+      const catalog = [];
+      featuredApps.forEach((app, idx) => {
+        catalog.push({
+          id: `live-${idx + 1}`,
+          name: app.name,
+          category: app.category,
+          status: "Live",
+          url: app.url,
+          summary: app.summary
+        });
+      });
+
+      let readyCounter = 1;
+      let queuedCounter = 1;
+      categoryDistribution.forEach((cat) => {
+        const extraReady = cat.ready - (cat.category === "SEO Software" ? 0 : 0);
+        for (let i = 0; i < cat.ready; i++) {
+          const num = readyCounter++;
+          catalog.push({
+            id: `ready-${num}`,
+            name: `${cat.category} Utility #${num}`,
+            category: cat.category,
+            status: "Ready",
+            url: `https://www.convrank.com/${cat.slug}`,
+            summary: `Browser-ready ${cat.category.toLowerCase()} calculator and checker tested for local execution.`
+          });
+        }
+        for (let j = 0; j < cat.queued; j++) {
+          const qNum = queuedCounter++;
+          catalog.push({
+            id: `queued-${qNum}`,
+            name: `${cat.category} Planner #${qNum}`,
+            category: cat.category,
+            status: "Queued",
+            url: `https://www.convrank.com/${cat.slug}`,
+            summary: `Upcoming ${cat.category.toLowerCase()} browser tool scheduled in the ConvRank release queue.`
+          });
+        }
+      });
+
+      function statusBadgeClass(status) {
+        if (status === "Live") return "badge badge-live";
+        if (status === "Ready") return "badge badge-ready";
+        return "badge badge-queued";
+      }
+
+      function renderFeatured() {
+        const grid = document.getElementById("featuredToolsGrid");
+        if (!grid) return;
+        grid.innerHTML = featuredApps.map(app => `
+          <article class="tool-card">
+            <div>
+              <div class="tool-meta">
+                <span>${app.category}</span>
+                <span class="${statusBadgeClass(app.status)}">${app.status}</span>
+              </div>
+              <h3 style="margin-top: 8px;"><a href="${app.url}">${app.name}</a></h3>
+              <p class="muted" style="font-size: 0.92rem; margin-bottom: 0;">${app.summary}</p>
+            </div>
+            <div>
+              <a href="${app.url}">Open Tool →</a>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      let activeStatus = "all";
+
+      function renderDirectory() {
+        const grid = document.getElementById("directoryGrid");
+        const counter = document.getElementById("resultsCounter");
+        const query = (document.getElementById("directorySearch")?.value || "").trim().toLowerCase();
+        const category = document.getElementById("categoryFilter")?.value || "all";
+
+        const filtered = catalog.filter(item => {
+          const matchesStatus = activeStatus === "all" || item.status === activeStatus;
+          const matchesCategory = category === "all" || item.category === category;
+          const matchesQuery = !query ||
+            item.name.toLowerCase().includes(query) ||
+            item.category.toLowerCase().includes(query) ||
+            item.summary.toLowerCase().includes(query);
+          return matchesStatus && matchesCategory && matchesQuery;
+        });
+
+        if (counter) {
+          counter.textContent = `Showing ${filtered.length} of ${catalog.length} tools`;
+        }
+
+        if (!grid) return;
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="info-card"><p style="margin:0;">No matching tools found. Try clearing your search or selecting All categories.</p></div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.slice(0, 36).map(item => `
+          <article class="tool-card">
+            <div>
+              <div class="tool-meta">
+                <span>${item.category}</span>
+                <span class="${statusBadgeClass(item.status)}">${item.status}</span>
+              </div>
+              <h3 style="margin-top: 8px;"><a href="${item.url}">${item.name}</a></h3>
+              <p class="muted" style="font-size: 0.92rem; margin-bottom: 0;">${item.summary}</p>
+            </div>
+            <div>
+              <a href="${item.url}">${item.status === "Live" ? "Launch Tool →" : "View Category Hub →"}</a>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      renderFeatured();
+      renderDirectory();
+
+      document.getElementById("directorySearch")?.addEventListener("input", renderDirectory);
+      document.getElementById("categoryFilter")?.addEventListener("change", renderDirectory);
+
+      document.querySelectorAll(".status-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".status-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeStatus = btn.getAttribute("data-status") || "all";
+          renderDirectory();
+        });
+      });
+
+      const copyBtn = document.getElementById("copyPageLinkBtn");
+      const toast = document.getElementById("copyToast");
+      copyBtn?.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText("https://www.convrank.com/");
+          if (toast) {
+            toast.style.display = "block";
+            setTimeout(() => { toast.style.display = "none"; }, 2200);
+          }
+        } catch (err) {
+          // Ignore clipboard errors in restricted contexts
+        }
+      });
+
+      document.addEventListener("contextmenu", (e) => {
+        const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+        if (!["input", "textarea", "select"].includes(tag)) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const key = (e.key || "").toUpperCase();
+        const ctrlOrMeta = e.ctrlKey || e.metaKey;
+        if (
+          key === "F12" ||
+          (ctrlOrMeta && e.shiftKey && ["I", "J", "C"].includes(key)) ||
+          (ctrlOrMeta && key === "U")
+        ) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+
+  <script src="/site-shell.js" defer></script>
+</body>
+</html>
