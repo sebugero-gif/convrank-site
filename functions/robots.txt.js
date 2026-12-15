@@ -1,4 +1,4 @@
-"// Cloudflare Pages Function: /functions/robots.txt.js
+// Cloudflare Pages Function: /functions/robots.txt.js
 export async function onRequestGet(context) {
   const origin = new URL(context.request.url).origin;
   const body = [
@@ -38,4 +38,4 @@ export async function onRequestGet(context) {
       'Cache-Control': 'public, max-age=3600'
     }
   });
-}"
+}
