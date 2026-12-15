@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConvRank Global Web Apps Search Index (/shared/search-index.json)</title>
+  <meta name="description" content="Pre-built JSON index of all active ConvRank web apps and site pages (id, name, cat, sub, url, status) powering instant client-side header search.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://www.convrank.com/shared/search-index.html">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ConvRank">
+  <meta property="og:title" content="ConvRank Global Web Apps Search Index (/shared/search-index.json)">
+  <meta property="og:description" content="Pre-built JSON index of all active ConvRank web apps and site pages (id, name, cat, sub, url, status) powering instant client-side header search.">
+  <meta property="og:url" content="https://www.convrank.com/shared/search-index.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@ConvRank">
+
+  <!-- Decoupled Shared Shell Assets -->
+  <link rel="stylesheet" href="/shared/layout.css">
+  <script src="/shared/layout-loader.js" defer></script>
+
+  <!-- Google Analytics 4 (G-ZXFHNFLN9X) with Consent Mode v2 Defaults -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-ZXFHNFLN9X', { 'anonymize_ip': true });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
+
+  <!-- Structured Data: SoftwareApplication, BreadcrumbList & FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.convrank.com/shared/search-index.html#webpage",
+        "url": "https://www.convrank.com/shared/search-index.html",
+        "name": "ConvRank Global Web Apps Search Index (/shared/search-index.json)",
+        "description": "Pre-built JSON index of all active ConvRank web apps and site pages (id, name, cat, sub, url, status) powering instant client-side header search.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://www.convrank.com/#website",
+          "name": "ConvRank",
+          "url": "https://www.convrank.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.convrank.com/#organization",
+          "name": "ConvRank",
+          "url": "https://www.convrank.com/",
+          "sameAs": [
+            "https://www.facebook.com/convrank",
+            "https://www.linkedin.com/company/convrank/",
+            "https://t.me/convrank",
+            "https://x.com/ConvRank"
+          ]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.convrank.com/shared/search-index.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.convrank.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Shared Partial",
+            "item": "https://www.convrank.com/all-tools-directory.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Global Web Apps Search Index",
+            "item": "https://www.convrank.com/shared/search-index.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.convrank.com/shared/search-index.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is /shared/search-index.json in ConvRank's site architecture?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The file /shared/search-index.json is a lightweight, static UTF-8 JSON array containing every active ConvRank web app and core site page. It powers zero-latency client-side autocomplete inside #cr-global-search across all 32 site pages and 167 web apps without requiring backend database queries."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which JSON fields are required in each /shared/search-index.json entry?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every object in the JSON array uses six standardized keys: id (template identifier), name (human-readable title), cat (primary category aligned with /nav-config.json), sub (sub-category), url (canonical .html path or / for the homepage), and status (deployment state such as Live or Ready)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should /shared/search-index.json be included in sitemap.xml?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Because /shared/search-index.json is an internal machine-readable data partial consumed by /shared/layout-loader.js rather than a standalone HTML landing page, it is strictly excluded from /sitemap.xml to preserve crawl budget and Google Search Essentials compliance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does /shared/search-index.json protect Core Web Vitals and CLS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because the payload is compact, served from Cloudflare Pages edge cache, and fetched asynchronously after initial paint by /shared/layout-loader.js, it adds zero render-blocking delay and prevents Cumulative Layout Shift (CLS < 0.1) in the global header bar."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --card: #182234;
+      --border: #334155;
+      --blue: #38BDF8;
+      --cta: #2563EB;
+      --cta-hover: #1D4ED8;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --success: #10B981;
+      --warn: #F59E0B;
+      --danger: #EF4444;
+      --code-bg: #0B1120;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+      --radius: 12px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --card: #F1F5F9;
+      --border: #CBD5E1;
+      --blue: #0284C7;
+      --cta: #2563EB;
+      --cta-hover: #1E40AF;
+      --text: #0F172A;
+      --muted: #475569;
+      --code-bg: #0F172A;
+      --shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fixed shell reservation for CLS < 0.1 */
+    #site-header {
+      min-height: 64px;
+      width: 100%;
+    }
+    #cr-monetag-bar {
+      min-height: 44px;
+      width: 100%;
+    }
+    #site-footer {
+      min-height: 120px;
+      width: 100%;
+    }
+
+    .cr-container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Breadcrumb */
+    #cr-breadcrumb {
+      padding: 12px 16px;
+      max-width: 1180px;
+      margin: 0 auto;
+      font-size: 0.875rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+    }
+
+    #cr-breadcrumb a {
+      color: var(--blue);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 4px;
+    }
+
+    #cr-breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    #web-app-shell {
+      padding: 8px 0 48px;
+    }
+
+    /* App Header */
+    #app-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .badge-p0 {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.14);
+      color: #FCA5A5;
+    }
+    html[data-theme="light"] .badge-p0 {
+      color: #B91C1C;
+    }
+
+    .badge-free {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.14);
+      color: #6EE7B7;
+    }
+    html[data-theme="light"] .badge-free {
+      color: #047857;
+    }
+
+    .badge-mono {
+      font-family: var(--font-mono);
+      color: var(--blue);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 78ch;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--blue);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--cta);
+      border-color: var(--cta);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--cta-hover);
+      border-color: var(--cta-hover);
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* 1-2-3 Guided Workflow Bar */
+    .workflow-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .workflow-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--cta);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 0 0 2px;
+    }
+
+    .step-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+
+    textarea {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--blue);
+      outline-offset: 1px;
+    }
+
+    .inline-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .feedback-banner {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .feedback-banner.is-error {
+      border-color: rgba(239, 68, 68, 0.5);
+      background: rgba(239, 68, 68, 0.14);
+      color: #FCA5A5;
+    }
+    html[data-theme="light"] .feedback-banner.is-error {
+      color: #B91C1C;
+    }
+
+    .feedback-banner.is-success {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.14);
+      color: #6EE7B7;
+    }
+    html[data-theme="light"] .feedback-banner.is-success {
+      color: #047857;
+    }
+
+    /* Telemetry Metrics Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .metrics-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .metric-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .metric-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: var(--blue);
+      margin-top: 2px;
+    }
+
+    /* Live Search Simulator & Index Preview */
+    .sim-results {
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+    }
+
+    .sim-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .sim-item:last-child {
+      border-bottom: none;
+    }
+
+    .sim-item-title {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .sim-item-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
+
+    .code-viewer {
+      background: var(--code-bg);
+      color: #E2E8F0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      max-height: 310px;
+      margin: 0;
+      white-space: pre;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Reference & Spec Cards */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 820px) {
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--card);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--blue);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Concise SEO/GEO Guide & FAQ */
+    article#content-guide {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    article#content-guide h2 {
+      margin-top: 22px;
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    article#content-guide h2:first-child {
+      margin-top: 0;
+    }
+
+    article#content-guide p {
+      margin: 0 0 14px;
+      color: var(--text);
+    }
+
+    .glossary-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    @media (max-width: 720px) {
+      .glossary-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .glossary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+
+    .glossary-card strong {
+      color: var(--blue);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .ref-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .ref-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--blue);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .ref-links a:hover {
+      border-color: var(--blue);
+    }
+
+    /* FAQ Accordions */
+    .faq-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .faq-section h2 {
+      margin: 0 0 16px;
+      font-size: 1.3rem;
+    }
+
+    details.faq-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      min-height: 44px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin: 0;
+      padding: 0 16px 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* App Footer */
+    #app-footer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-group-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .icon-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .monetag-box {
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+      background: var(--card);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+
+    .monetag-box a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--cta);
+      color: #FFFFFF;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .monetag-box a:hover {
+      background: var(--cta-hover);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Decoupled Shared Outer Header -->
+  <div id="site-header"></div>
+
+  <!-- Monetag Top Bar Slot -->
+  <div id="cr-monetag-bar" aria-label="Partner Announcement"></div>
+
+  <!-- Plain-English Breadcrumb -->
+  <nav id="cr-breadcrumb" aria-label="Breadcrumb" data-shell-slot="breadcrumb">
+    <a href="https://www.convrank.com/">Home</a>
+    <span aria-hidden="true">&gt;</span>
+    <a href="https://www.convrank.com/all-tools-directory.html">Shared Partial</a>
+    <span aria-hidden="true">&gt;</span>
+    <span aria-current="page">Global Web Apps Search Index</span>
+  </nav>
+
+  <main class="cr-container">
+    <section id="web-app-shell" aria-labelledby="page-title">
+      <!-- App Header -->
+      <header id="app-header">
+        <div class="header-top-row">
+          <div>
+            <div class="badge-row">
+              <span class="badge badge-p0">P0 - CRITICAL</span>
+              <span class="badge badge-free">100% Free Core Partial</span>
+              <span class="badge badge-mono">SHARED-SEARCH-JSON • v2.1</span>
+              <span class="badge badge-mono">/shared/search-index.json</span>
+            </div>
+            <h1 id="page-title">Global Web Apps Search Index (<code>/shared/search-index.json</code>)</h1>
+            <p class="subtitle">
+              Pre-built UTF-8 JSON index of all active ConvRank web apps and core site pages (<code>id</code>, <code>name</code>, <code>cat</code>, <code>sub</code>, <code>url</code>, <code>status</code>) powering zero-latency client-side header search across 32 site pages and 167 web apps.
+            </p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn" id="btn-theme-toggle" aria-label="Toggle Dark or Light Theme">
+              <span id="theme-icon" aria-hidden="true">☀️</span>
+              <span id="theme-label">Light Mode</span>
+            </button>
+            <button type="button" class="btn" id="btn-share-page" aria-label="Share this page">
+              <span aria-hidden="true">📤</span>
+              <span>Share</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="nav-pills">
+          <a href="https://www.convrank.com/all-tools-directory.html" class="btn">All Tools</a>
+          <a href="https://www.convrank.com/all-tools-directory.html#shared-partial" class="btn">Back to Shared Partial</a>
+          <a href="https://www.convrank.com/" class="btn">ConvRank Homepage</a>
+        </div>
+      </header>
+
+      <!-- 1-2-3 Guided Workflow -->
+      <div class="workflow-bar" aria-label="3-Step Search Index Workflow">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <div>
+            <p class="step-title">Input or Load Entries</p>
+            <p class="step-desc">Add a web app or site page using canonical <code>.html</code> URLs and <code>/nav-config.json</code> categories, or load sample records.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <div>
+            <p class="step-title">Validate &amp; Simulate Search</p>
+            <p class="step-desc">Verify the 6 required schema keys, check payload byte size, and test instant autocomplete like <code>#cr-global-search</code>.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <div>
+            <p class="step-title">Copy Compact JSON</p>
+            <p class="step-desc">Copy the minified or formatted JSON array for GitHub commit to <code>/shared/search-index.json</code> (excluded from <code>sitemap.xml</code>).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Schema Builder, Validator & Instant Search Simulator -->
+      <div class="workspace-grid">
+        <!-- Left Panel: Entry Builder & Batch Validator -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">1. Entry Builder &amp; Schema Validator</h2>
+            <button type="button" class="btn btn-primary" id="btn-load-sample">Load Sample Data</button>
+          </div>
+
+          <form id="entry-form" class="form-grid" novalidate>
+            <div class="form-group">
+              <label for="field-id">Template ID (<code>id</code>)</label>
+              <input type="text" id="field-id" placeholder="e.g., SEO-AUDIT-01" required>
+            </div>
+            <div class="form-group">
+              <label for="field-status">Deployment Status (<code>status</code>)</label>
+              <select id="field-status">
+                <option value="Live">Live</option>
+                <option value="Ready">Ready</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label for="field-name">App or Page Name (<code>name</code>)</label>
+              <input type="text" id="field-name" placeholder="e.g., Technical SEO & Core Web Vitals Auditor" required>
+            </div>
+            <div class="form-group">
+              <label for="field-cat">Category (<code>cat</code> — /nav-config.json)</label>
+              <select id="field-cat">
+                <option value="SEO & Search">SEO &amp; Search</option>
+                <option value="AdSense & Monetization">AdSense &amp; Monetization</option>
+                <option value="Digital Marketing">Digital Marketing</option>
+                <option value="Core Site Pages">Core Site Pages</option>
+                <option value="Shared Partial">Shared Partial</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="field-sub">Sub-Category (<code>sub</code>)</label>
+              <input type="text" id="field-sub" placeholder="e.g., Technical SEO" required>
+            </div>
+            <div class="form-group full-width">
+              <label for="field-url">Canonical Relative URL (<code>url</code>)</label>
+              <input type="text" id="field-url" placeholder="e.g., /tools/technical-seo-auditor.html or /" required>
+              <p class="inline-hint">Must be <code>/</code> for homepage or start with <code>/</code> and end with <code>.html</code>.</p>
+            </div>
+            <div class="form-group full-width">
+              <div class="action-bar">
+                <button type="submit" class="btn btn-primary">Append Entry to Index</button>
+                <button type="button" class="btn" id="btn-reset-index">Reset Index</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="form-group">
+            <label for="raw-json-input">Batch JSON Array Paste &amp; Lint (UTF-8)</label>
+            <textarea id="raw-json-input" spellcheck="false" aria-label="Paste raw search-index.json array to validate"></textarea>
+            <div class="action-bar">
+              <button type="button" class="btn" id="btn-validate-raw">Validate &amp; Sync Raw JSON</button>
+            </div>
+          </div>
+
+          <div id="validator-feedback" class="feedback-banner" role="status" aria-live="polite">
+            Ready: Validated schema enforces exact keys <code>id</code>, <code>name</code>, <code>cat</code>, <code>sub</code>, <code>url</code>, and <code>status</code> with zero PII.
+          </div>
+        </div>
+
+        <!-- Right Panel: Live #cr-global-search Simulator & Compact JSON Output -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">2. Live Header Search Simulator &amp; Output</h2>
+            <span class="badge badge-mono" id="payload-badge">0 entries</span>
+          </div>
+
+          <div class="metrics-strip" aria-label="Index Telemetry">
+            <div class="metric-box">
+              <div class="metric-label">Active Items</div>
+              <div class="metric-val" id="metric-count">0</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Minified Size</div>
+              <div class="metric-val" id="metric-bytes">0 B</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Schema Check</div>
+              <div class="metric-val" id="metric-valid">PASS</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Sitemap Rule</div>
+              <div class="metric-val">EXCLUDED</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="sim-search-input">Simulate <code>#cr-global-search</code> Autocomplete</label>
+            <input type="text" id="sim-search-input" placeholder="Type to filter by name, category, sub-category, ID, or URL...">
+          </div>
+
+          <div class="sim-results" id="sim-results-list" aria-live="polite"></div>
+
+          <div class="form-group">
+            <label for="json-output-pre">Production Payload Preview (<code>/shared/search-index.json</code>)</label>
+            <pre id="json-output-pre" class="code-viewer" tabindex="0"></pre>
+          </div>
+
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" id="btn-copy-minified">Copy Minified JSON</button>
+            <button type="button" class="btn" id="btn-copy-pretty">Copy Formatted JSON</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical Specification & QA Guardrails -->
+      <div class="spec-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Schema Field Contract (<code>/shared/search-index.json</code>)</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Key</th>
+                  <th>Type</th>
+                  <th>Validation &amp; Parity Rule</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>id</code></td>
+                  <td>String</td>
+                  <td>Unique Master List registry code (e.g., <code>TOOL-042</code>).</td>
+                </tr>
+                <tr>
+                  <td><code>name</code></td>
+                  <td>String</td>
+                  <td>Plain-English title shown in <code>#cr-global-search</code> results.</td>
+                </tr>
+                <tr>
+                  <td><code>cat</code></td>
+                  <td>String</td>
+                  <td>Must match top-level keys in <code>/nav-config.json</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>sub</code></td>
+                  <td>String</td>
+                  <td>Functional sub-category for faceted filtering.</td>
+                </tr>
+                <tr>
+                  <td><code>url</code></td>
+                  <td>String</td>
+                  <td>Canonical path ending in <code>.html</code> (or <code>/</code> for homepage).</td>
+                </tr>
+                <tr>
+                  <td><code>status</code></td>
+                  <td>String</td>
+                  <td>Only <code>Live</code> or <code>Ready</code> entries are indexed.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Architecture, Registry &amp; QA Checklist</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Directive</th>
+                  <th>Specification</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>GitHub Location</td>
+                  <td><code>shared/search-index.json</code> (served at <code>/shared/search-index.json</code>)</td>
+                </tr>
+                <tr>
+                  <td>Consumer Script</td>
+                  <td>Fetched client-side by <code>/shared/layout-loader.js</code> across 32 pages &amp; 167 apps</td>
+                </tr>
+                <tr>
+                  <td>Registry &amp; GA4</td>
+                  <td>Tracked at <code>Web Apps Master list!A208</code>; telemetry via <code>G-ZXFHNFLN9X</code></td>
+                </tr>
+                <tr>
+                  <td>Sitemap &amp; Privacy</td>
+                  <td><code>exclude_from_sitemap: true</code>; zero PII; UTF-8 minified edge delivery</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concise SEO / GEO Guide (600-900 words) -->
+      <article id="content-guide">
+        <h2>How ConvRank's Global Web Apps Search Index Works</h2>
+        <p>
+          Think of <code>/shared/search-index.json</code> as a pocket-sized library card catalog stored directly inside your browser rather than behind a slow front desk. Whenever a visitor opens any of ConvRank's 32 core site pages or 167 web apps, the shared shell script (<code>/shared/layout-loader.js</code>) fetches this compact static JSON file from Cloudflare Pages edge storage. Because every active tool's identifier, title, category, and canonical URL already sit in local memory, typing into <code>#cr-global-search</code> filters results in milliseconds without triggering backend server queries or database latency.
+        </p>
+
+        <h2>Maintaining Category Parity and Canonical URL Hygiene</h2>
+        <p>
+          Reliable client-side search depends on strict schema consistency across the entire site architecture. Every object inside <code>/shared/search-index.json</code> enforces six exact fields: <code>id</code>, <code>name</code>, <code>cat</code>, <code>sub</code>, <code>url</code>, and <code>status</code>. The <code>cat</code> value must mirror the primary taxonomy defined in <code>/nav-config.json</code> so header navigation menus and instant search badges stay synchronized. Similarly, every <code>url</code> field must use a clean, canonical <code>.html</code> path (or <code>/</code> for the homepage) matching the Web Apps Master list, preventing redirect hops or broken links when users select a search suggestion.
+        </p>
+
+        <h2>Core Web Vitals, Sitemap Exclusion, and AdSense Readiness</h2>
+        <p>
+          Keeping <code>/shared/search-index.json</code> lean and decoupled directly protects Core Web Vitals and search engine compliance. By loading the JSON payload asynchronously after the initial HTML shell paints, the header search bar remains responsive without delaying Largest Contentful Paint (LCP) or causing Cumulative Layout Shift (CLS). Furthermore, because <code>/shared/search-index.json</code> is a raw machine-readable data partial rather than a user-facing article, it is intentionally excluded from <code>/sitemap.xml</code> so search crawlers focus exclusively on canonical HTML pages.
+        </p>
+
+        <div class="glossary-list" aria-label="Digital Marketing and Technical SEO Glossary">
+          <div class="glossary-card">
+            <strong>Canonical URL</strong>
+            The official "master address" of a page (ending in <code>.html</code> or <code>/</code>) so search engines and internal search never split signals across duplicate links.
+          </div>
+          <div class="glossary-card">
+            <strong>CLS (Cumulative Layout Shift)</strong>
+            The visual page-jump score. Reserving fixed shell heights keeps search dropdowns and ads from pushing buttons while a page loads.
+          </div>
+          <div class="glossary-card">
+            <strong>AdSense ads.txt</strong>
+            A public text file at the domain root listing authorized ad sellers—acting like an official ID badge that protects programmatic publisher revenue.
+          </div>
+          <div class="glossary-card">
+            <strong>Page RPM, CPC, CTR &amp; Conversion Rate</strong>
+            Page RPM measures estimated earnings per 1,000 views; CPC is Cost Per Click; CTR is the percentage of viewers who click; Conversion Rate is the percentage completing your target action.
+          </div>
+          <div class="glossary-card">
+            <strong>E-E-A-T &amp; Schema</strong>
+            Experience, Expertise, Authoritativeness, and Trustworthiness backed by structured JSON-LD Schema markup that helps search engines and AI systems verify page context.
+          </div>
+          <div class="glossary-card">
+            <strong>GEO / llms.txt &amp; ROAS</strong>
+            Generative Engine Optimization (<code>/llms.txt</code>) guides AI answer engines to canonical resources, while ROAS measures Return on Ad Spend across paid campaigns.
+          </div>
+        </div>
+
+        <h2>Official Technical &amp; Compliance References</h2>
+        <div class="ref-links">
+          <a href="https://developers.google.com/search/docs" target="_blank" rel="noopener noreferrer">Google Search Central</a>
+          <a href="https://developers.google.com/search/docs/essentials" target="_blank" rel="noopener noreferrer">Google Search Essentials</a>
+          <a href="https://developers.cloudflare.com/pages/" target="_blank" rel="noopener noreferrer">Cloudflare Pages Docs</a>
+          <a href="https://www.w3.org/WAI/" target="_blank" rel="noopener noreferrer">W3C WAI Accessibility</a>
+          <a href="https://schema.org/" target="_blank" rel="noopener noreferrer">Schema.org</a>
+          <a href="https://support.google.com/adsense/answer/48182" target="_blank" rel="noopener noreferrer">Google AdSense Program Policies</a>
+          <a href="https://developers.google.com/tag-platform/security/guides/consent" target="_blank" rel="noopener noreferrer">Google Consent Mode v2</a>
+        </div>
+      </article>
+
+      <!-- FAQ Accordion -->
+      <section class="faq-section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <details class="faq-item" open>
+          <summary>What is /shared/search-index.json in ConvRank's site architecture?</summary>
+          <p>The file <code>/shared/search-index.json</code> is a lightweight, static UTF-8 JSON array containing every active ConvRank web app and core site page. It powers zero-latency client-side autocomplete inside <code>#cr-global-search</code> across all 32 site pages and 167 web apps without requiring backend database queries.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which JSON fields are required in each /shared/search-index.json entry?</summary>
+          <p>Every object in the JSON array uses six standardized keys: <code>id</code> (template identifier), <code>name</code> (human-readable title), <code>cat</code> (primary category aligned with <code>/nav-config.json</code>), <code>sub</code> (sub-category), <code>url</code> (canonical <code>.html</code> path or <code>/</code> for the homepage), and <code>status</code> (deployment state such as <code>Live</code> or <code>Ready</code>).</p>
+        </details>
+        <details class="faq-item">
+          <summary>Should /shared/search-index.json be included in sitemap.xml?</summary>
+          <p>No. Because <code>/shared/search-index.json</code> is an internal machine-readable data partial consumed by <code>/shared/layout-loader.js</code> rather than a standalone HTML landing page, it is strictly excluded from <code>/sitemap.xml</code> to preserve crawl budget and Google Search Essentials compliance.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does /shared/search-index.json protect Core Web Vitals and CLS?</summary>
+          <p>Because the payload is compact, served from Cloudflare Pages edge cache, and fetched asynchronously after initial paint by <code>/shared/layout-loader.js</code>, it adds zero render-blocking delay and prevents Cumulative Layout Shift (CLS &lt; 0.1) in the global header bar.</p>
+        </details>
+      </section>
+
+      <!-- App Footer with Social Sharing, Official Channels, Feedback & Monetag Partner CTA -->
+      <footer id="app-footer">
+        <div class="monetag-box">
+          <div>
+            <strong>Publisher Monetization Partner (FTC Disclosure: Sponsored Referral Link):</strong>
+            <span>Monetize high-traffic web tools and content portals with global ad formats via Monetag.</span>
+          </div>
+          <a href="https://monetag.com/?ref_id=vnym" target="_blank" rel="sponsored nofollow noopener noreferrer">Explore Monetag Partner Program</a>
+        </div>
+
+        <div class="footer-row">
+          <div>
+            <span class="footer-group-label">Share This Architecture Spec</span>
+            <div class="icon-strip">
+              <button type="button" class="icon-btn" id="share-copy-link">Copy Link</button>
+              <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.convrank.com%2Fshared%2Fsearch-index.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="icon-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.convrank.com%2Fshared%2Fsearch-index.html" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="icon-btn" href="https://x.com/intent/tweet?url=https%3A%2F%2Fwww.convrank.com%2Fshared%2Fsearch-index.html&text=ConvRank%20Global%20Web%20Apps%20Search%20Index" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a class="icon-btn" href="https://t.me/share/url?url=https%3A%2F%2Fwww.convrank.com%2Fshared%2Fsearch-index.html&text=ConvRank%20Global%20Web%20Apps%20Search%20Index" target="_blank" rel="noopener noreferrer">Telegram</a>
+              <a class="icon-btn" href="https://api.whatsapp.com/send?text=ConvRank%20Global%20Web%20Apps%20Search%20Index%20https%3A%2F%2Fwww.convrank.com%2Fshared%2Fsearch-index.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+          </div>
+
+          <div>
+            <span class="footer-group-label">More ConvRank Apps &amp; Channels</span>
+            <div class="icon-strip">
+              <a class="icon-btn" href="https://www.convrank.com/all-tools-directory.html" target="_blank" rel="noopener noreferrer">More Apps</a>
+              <a class="icon-btn" href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="icon-btn" href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="icon-btn" href="https://t.me/convrank" target="_blank" rel="noopener noreferrer">Telegram</a>
+              <a class="icon-btn" href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer" aria-label="ConvRank on X">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <span class="footer-group-label">Direct Support &amp; Feedback</span>
+            <div class="icon-strip">
+              <a class="icon-btn" href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Founder LinkedIn</a>
+              <a class="icon-btn" href="https://t.me/convrank" target="_blank" rel="noopener noreferrer">Telegram</a>
+              <a class="icon-btn" href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="icon-btn" href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Decoupled Shared Outer Footer -->
+  <div id="site-footer"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      document.addEventListener('DOMContentLoaded', function () {
+        var STORAGE_THEME_KEY = 'cr_theme_pref';
+        var STORAGE_INDEX_KEY = 'cr_shared_search_index_draft_v21';
+        var REQUIRED_KEYS = ['id', 'name', 'cat', 'sub', 'url', 'status'];
+
+        var SAMPLE_DATA = [
+          {
+            id: 'CORE-HOME',
+            name: 'ConvRank Home — Free SEO, AdSense & Marketing Tools',
+            cat: 'Core Site Pages',
+            sub: 'Homepage',
+            url: '/',
+            status: 'Live'
+          },
+          {
+            id: 'CORE-DIR',
+            name: 'All Web Apps & Tools Directory',
+            cat: 'Core Site Pages',
+            sub: 'Directory',
+            url: '/all-tools-directory.html',
+            status: 'Live'
+          },
+          {
+            id: 'SEO-CWV-01',
+            name: 'Core Web Vitals & CLS Layout Shift Inspector',
+            cat: 'SEO & Search',
+            sub: 'Technical SEO',
+            url: '/tools/core-web-vitals-cls-inspector.html',
+            status: 'Live'
+          },
+          {
+            id: 'SEO-SCHEMA-04',
+            name: 'JSON-LD Schema & BreadcrumbList Validator',
+            cat: 'SEO & Search',
+            sub: 'Structured Data',
+            url: '/tools/json-ld-schema-validator.html',
+            status: 'Live'
+          },
+          {
+            id: 'ADS-TXT-02',
+            name: 'AdSense ads.txt & Seller.json Integrity Checker',
+            cat: 'AdSense & Monetization',
+            sub: 'AdOps Compliance',
+            url: '/tools/adsense-ads-txt-checker.html',
+            status: 'Live'
+          },
+          {
+            id: 'ADS-RPM-07',
+            name: 'Page RPM, CPC & CTR Revenue Forecaster',
+            cat: 'AdSense & Monetization',
+            sub: 'Yield Modeling',
+            url: '/tools/page-rpm-cpc-calculator.html',
+            status: 'Ready'
+          },
+          {
+            id: 'MKT-ROAS-03',
+            name: 'ROAS & Conversion Rate Campaign Calculator',
+            cat: 'Digital Marketing',
+            sub: 'Paid Acquisition',
+            url: '/tools/roas-conversion-calculator.html',
+            status: 'Live'
+          },
+          {
+            id: 'SHARED-SEARCH-JSON',
+            name: 'Global Web Apps Search Index (/shared/search-index.json)',
+            cat: 'Shared Partial',
+            sub: 'Search Index JSON',
+            url: '/shared/search-index.html',
+            status: 'Ready'
+          }
+        ];
+
+        var state = {
+          items: SAMPLE_DATA.slice()
+        };
+
+        // DOM References
+        var htmlEl = document.documentElement;
+        var themeBtn = document.getElementById('btn-theme-toggle');
+        var themeIcon = document.getElementById('theme-icon');
+        var themeLabel = document.getElementById('theme-label');
+        var sharePageBtn = document.getElementById('btn-share-page');
+        var shareCopyLinkBtn = document.getElementById('share-copy-link');
+
+        var loadSampleBtn = document.getElementById('btn-load-sample');
+        var resetIndexBtn = document.getElementById('btn-reset-index');
+        var entryForm = document.getElementById('entry-form');
+        var fieldId = document.getElementById('field-id');
+        var fieldName = document.getElementById('field-name');
+        var fieldCat = document.getElementById('field-cat');
+        var fieldSub = document.getElementById('field-sub');
+        var fieldUrl = document.getElementById('field-url');
+        var fieldStatus = document.getElementById('field-status');
+
+        var rawJsonInput = document.getElementById('raw-json-input');
+        var validateRawBtn = document.getElementById('btn-validate-raw');
+        var validatorFeedback = document.getElementById('validator-feedback');
+
+        var simSearchInput = document.getElementById('sim-search-input');
+        var simResultsList = document.getElementById('sim-results-list');
+        var jsonOutputPre = document.getElementById('json-output-pre');
+        var payloadBadge = document.getElementById('payload-badge');
+        var metricCount = document.getElementById('metric-count');
+        var metricBytes = document.getElementById('metric-bytes');
+        var metricValid = document.getElementById('metric-valid');
+        var copyMinifiedBtn = document.getElementById('btn-copy-minified');
+        var copyPrettyBtn = document.getElementById('btn-copy-pretty');
+
+        // 1. GA4 AI Referral & URL Parameter Attribution
+        function trackAttribution() {
+          try {
+            var ref = document.referrer || '';
+            var aiHosts = ['chatgpt.com', 'chat.openai.com', 'perplexity.ai', 'claude.ai', 'gemini.google.com', 'copilot.microsoft.com'];
+            var matchedAi = '';
+            for (var i = 0; i < aiHosts.length; i++) {
+              if (ref.indexOf(aiHosts[i]) !== -1) {
+                matchedAi = aiHosts[i];
+                break;
+              }
+            }
+            if (matchedAi && typeof window.gtag === 'function') {
+              window.gtag('event', 'ai_referral_landing', {
+                ai_source: matchedAi,
+                page_template: 'SHARED-SEARCH-JSON'
+              });
+            }
+          } catch (e) {
+            // Safe fallback if analytics blocked
+          }
+        }
+
+        // 2. Theme Persistence (Dark Default)
+        function applyTheme(theme) {
+          var targetTheme = theme === 'light' ? 'light' : 'dark';
+          htmlEl.setAttribute('data-theme', targetTheme);
+          if (themeIcon && themeLabel) {
+            if (targetTheme === 'light') {
+              themeIcon.textContent = '🌙';
+              themeLabel.textContent = 'Dark Mode';
+            } else {
+              themeIcon.textContent = '☀️';
+              themeLabel.textContent = 'Light Mode';
+            }
+          }
+          try {
+            window.localStorage.setItem(STORAGE_THEME_KEY, targetTheme);
+          } catch (e) {
+            // Ignore storage quota/privacy restrictions
+          }
+        }
+
+        function initTheme() {
+          var saved = 'dark';
+          try {
+            var stored = window.localStorage.getItem(STORAGE_THEME_KEY);
+            if (stored === 'light' || stored === 'dark') {
+              saved = stored;
+            }
+          } catch (e) {
+            saved = 'dark';
+          }
+          applyTheme(saved);
+        }
+
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            var current = htmlEl.getAttribute('data-theme');
+            applyTheme(current === 'light' ? 'dark' : 'light');
+          });
+        }
+
+        // 3. Feedback Banner Helper
+        function setFeedback(message, type) {
+          if (!validatorFeedback) return;
+          validatorFeedback.textContent = message;
+          validatorFeedback.className = 'feedback-banner';
+          if (type === 'error') {
+            validatorFeedback.classList.add('is-error');
+          } else if (type === 'success') {
+            validatorFeedback.classList.add('is-success');
+          }
+        }
+
+        // 4. Schema Validation Logic
+        function isValidCanonicalUrl(url) {
+          if (typeof url !== 'string') return false;
+          var trimmed = url.trim();
+          if (trimmed === '/') return true;
+          return trimmed.charAt(0) === '/' && trimmed.slice(-5) === '.html' && trimmed.indexOf(' ') === -1;
+        }
+
+        function validateEntryObject(obj, index) {
+          if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+            return 'Item #' + (index + 1) + ' must be a JSON object.';
+          }
+          for (var i = 0; i < REQUIRED_KEYS.length; i++) {
+            var key = REQUIRED_KEYS[i];
+            if (!Object.prototype.hasOwnProperty.call(obj, key) || typeof obj[key] !== 'string' || obj[key].trim() === '') {
+              return 'Item #' + (index + 1) + ' is missing a valid non-empty "' + key + '" string.';
+            }
+          }
+          if (!isValidCanonicalUrl(obj.url)) {
+            return 'Item #' + (index + 1) + ' ("' + obj.id + '") has an invalid URL "' + obj.url + '". Use "/" or a path ending in ".html".';
+          }
+          return null;
+        }
+
+        function normalizeEntry(obj) {
+          return {
+            id: String(obj.id).trim(),
+            name: String(obj.name).trim(),
+            cat: String(obj.cat).trim(),
+            sub: String(obj.sub).trim(),
+            url: String(obj.url).trim(),
+            status: String(obj.status).trim()
+          };
+        }
+
+        // 5. Render Output, Telemetry & Simulator
+        function formatByteSize(bytes) {
+          if (bytes < 1024) return bytes + ' B';
+          return (bytes / 1024).toFixed(2) + ' KB';
+        }
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function renderSimulatorList() {
+          if (!simResultsList) return;
+          var query = simSearchInput ? simSearchInput.value.trim().toLowerCase() : '';
+          var matches = state.items.filter(function (item) {
+            if (!query) return true;
+            return (
+              item.name.toLowerCase().indexOf(query) !== -1 ||
+              item.cat.toLowerCase().indexOf(query) !== -1 ||
+              item.sub.toLowerCase().indexOf(query) !== -1 ||
+              item.id.toLowerCase().indexOf(query) !== -1 ||
+              item.url.toLowerCase().indexOf(query) !== -1
+            );
+          });
+
+          if (matches.length === 0) {
+            simResultsList.innerHTML = '<div class="sim-item"><span class="sim-item-meta">No matching active apps or pages found in index.</span></div>';
+            return;
+          }
+
+          var html = '';
+          for (var i = 0; i < matches.length; i++) {
+            var m = matches[i];
+            html +=
+              '<div class="sim-item">' +
+                '<div>' +
+                  '<div class="sim-item-title">' + escapeHtml(m.name) + '</div>' +
+                  '<div class="sim-item-meta">' + escapeHtml(m.id) + ' • ' + escapeHtml(m.cat) + ' &gt; ' + escapeHtml(m.sub) + ' • ' + escapeHtml(m.url) + '</div>' +
+                '</div>' +
+                '<span class="badge badge-mono">' + escapeHtml(m.status) + '</span>' +
+              '</div>';
+          }
+          simResultsList.innerHTML = html;
+        }
+
+        function syncAllViews(persist) {
+          var minified = JSON.stringify(state.items);
+          var pretty = JSON.stringify(state.items, null, 2);
+          var byteLen = new Blob([minified]).size;
+
+          if (jsonOutputPre) {
+            jsonOutputPre.textContent = pretty;
+          }
+          if (rawJsonInput) {
+            rawJsonInput.value = pretty;
+          }
+          if (payloadBadge) {
+            payloadBadge.textContent = state.items.length + (state.items.length === 1 ? ' entry' : ' entries');
+          }
+          if (metricCount) {
+            metricCount.textContent = String(state.items.length);
+          }
+          if (metricBytes) {
+            metricBytes.textContent = formatByteSize(byteLen);
+          }
+          if (metricValid) {
+            metricValid.textContent = state.items.length > 0 ? 'PASS' : 'EMPTY';
+          }
+
+          renderSimulatorList();
+
+          if (persist) {
+            try {
+              window.localStorage.setItem(STORAGE_INDEX_KEY, minified);
+            } catch (e) {
+              // Ignore storage restrictions
+            }
+          }
+        }
+
+        // 6. URL Param / Hash Hydrator (?q= or #config=)
+        function hydrateFromUrlAndStorage() {
+          var loadedFromUrl = false;
+          try {
+            var params = new URLSearchParams(window.location.search);
+            var qParam = params.get('q');
+            if (qParam && simSearchInput) {
+              simSearchInput.value = qParam;
+            }
+            var hash = window.location.hash || '';
+            if (hash.indexOf('#config=') === 0) {
+              var encoded = decodeURIComponent(hash.slice(8));
+              var parsedHash = JSON.parse(encoded);
+              if (Array.isArray(parsedHash) && parsedHash.length > 0) {
+                var validAll = true;
+                for (var i = 0; i < parsedHash.length; i++) {
+                  if (validateEntryObject(parsedHash[i], i) !== null) {
+                    validAll = false;
+                    break;
+                  }
+                }
+                if (validAll) {
+                  state.items = parsedHash.map(normalizeEntry);
+                  loadedFromUrl = true;
+                }
+              }
+            }
+          } catch (e) {
+            // Fallback gracefully on malformed URL config
+          }
+
+          if (!loadedFromUrl) {
+            try {
+              var storedJson = window.localStorage.getItem(STORAGE_INDEX_KEY);
+              if (storedJson) {
+                var parsed = JSON.parse(storedJson);
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                  state.items = parsed.map(normalizeEntry);
+                }
+              }
+            } catch (e) {
+              state.items = SAMPLE_DATA.slice();
+            }
+          }
+        }
+
+        // 7. Event Listeners
+        if (entryForm) {
+          entryForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var candidate = {
+              id: fieldId ? fieldId.value : '',
+              name: fieldName ? fieldName.value : '',
+              cat: fieldCat ? fieldCat.value : '',
+              sub: fieldSub ? fieldSub.value : '',
+              url: fieldUrl ? fieldUrl.value : '',
+              status: fieldStatus ? fieldStatus.value : 'Live'
+            };
+
+            var err = validateEntryObject(candidate, state.items.length);
+            if (err) {
+              setFeedback('Fix input: ' + err, 'error');
+              return;
+            }
+
+            var normalized = normalizeEntry(candidate);
+            var existingIdx = -1;
+            for (var i = 0; i < state.items.length; i++) {
+              if (state.items[i].id.toLowerCase() === normalized.id.toLowerCase()) {
+                existingIdx = i;
+                break;
+              }
+            }
+
+            if (existingIdx !== -1) {
+              state.items[existingIdx] = normalized;
+              setFeedback('Updated existing entry "' + normalized.id + '" in /shared/search-index.json.', 'success');
+            } else {
+              state.items.push(normalized);
+              setFeedback('Added "' + normalized.id + '" (' + normalized.url + ') to /shared/search-index.json.', 'success');
+            }
+
+            if (fieldId) fieldId.value = '';
+            if (fieldName) fieldName.value = '';
+            if (fieldSub) fieldSub.value = '';
+            if (fieldUrl) fieldUrl.value = '';
+
+            syncAllViews(true);
+          });
+        }
+
+        if (validateRawBtn) {
+          validateRawBtn.addEventListener('click', function () {
+            if (!rawJsonInput) return;
+            var raw = rawJsonInput.value.trim();
+            if (!raw) {
+              setFeedback('Paste a valid UTF-8 JSON array before validating.', 'error');
+              return;
+            }
+            try {
+              var parsed = JSON.parse(raw);
+              if (!Array.isArray(parsed)) {
+                setFeedback('Root structure must be a JSON array [ ... ], not a single object.', 'error');
+                return;
+              }
+              var cleaned = [];
+              for (var i = 0; i < parsed.length; i++) {
+                var itemErr = validateEntryObject(parsed[i], i);
+                if (itemErr) {
+                  setFeedback('Schema check failed: ' + itemErr, 'error');
+                  if (metricValid) metricValid.textContent = 'FAIL';
+                  return;
+                }
+                cleaned.push(normalizeEntry(parsed[i]));
+              }
+              state.items = cleaned;
+              syncAllViews(true);
+              setFeedback('Validated ' + cleaned.length + ' entries with 100% schema & canonical URL compliance.', 'success');
+            } catch (e) {
+              setFeedback('Invalid JSON syntax: Check for missing commas, quotes, or brackets.', 'error');
+              if (metricValid) metricValid.textContent = 'FAIL';
+            }
+          });
+        }
+
+        if (loadSampleBtn) {
+          loadSampleBtn.addEventListener('click', function () {
+            state.items = SAMPLE_DATA.slice();
+            syncAllViews(true);
+            setFeedback('Loaded 8 sample ConvRank entries across Core Site Pages, SEO, AdSense, Marketing & Shared Partial.', 'success');
+          });
+        }
+
+        if (resetIndexBtn) {
+          resetIndexBtn.addEventListener('click', function () {
+            state.items = [];
+            syncAllViews(true);
+            setFeedback('Cleared draft index. Add entries above or click "Load Sample Data".', 'neutral');
+          });
+        }
+
+        if (simSearchInput) {
+          simSearchInput.addEventListener('input', function () {
+            renderSimulatorList();
+          });
+        }
+
+        function copyTextToClipboard(text, successMsg) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              setFeedback(successMsg, 'success');
+            }).catch(function () {
+              setFeedback('Clipboard permission blocked by browser. Select and copy from the preview box.', 'error');
+            });
+          } else {
+            setFeedback('Clipboard API unavailable. Select and copy directly from the preview box.', 'error');
+          }
+        }
+
+        if (copyMinifiedBtn) {
+          copyMinifiedBtn.addEventListener('click', function () {
+            copyTextToClipboard(JSON.stringify(state.items), 'Copied compact minified JSON payload for /shared/search-index.json.');
+          });
+        }
+
+        if (copyPrettyBtn) {
+          copyPrettyBtn.addEventListener('click', function () {
+            copyTextToClipboard(JSON.stringify(state.items, null, 2), 'Copied formatted UTF-8 JSON payload.');
+          });
+        }
+
+        function handleSharePage() {
+          var shareUrl = 'https://www.convrank.com/shared/search-index.html';
+          if (navigator.share) {
+            navigator.share({
+              title: 'ConvRank Global Web Apps Search Index',
+              text: 'Schema builder and validator for /shared/search-index.json',
+              url: shareUrl
+            }).catch(function () {});
+          } else {
+            copyTextToClipboard(shareUrl, 'Copied canonical URL: ' + shareUrl);
+          }
+        }
+
+        if (sharePageBtn) {
+          sharePageBtn.addEventListener('click', handleSharePage);
+        }
+
+        if (shareCopyLinkBtn) {
+          shareCopyLinkBtn.addEventListener('click', function () {
+            copyTextToClipboard('https://www.convrank.com/shared/search-index.html', 'Copied canonical page link to clipboard.');
+          });
+        }
+
+        // Initialize
+        initTheme();
+        trackAttribution();
+        hydrateFromUrlAndStorage();
+        syncAllViews(false);
+      });
+    })();
+  </script>
+</body>
+</html>
