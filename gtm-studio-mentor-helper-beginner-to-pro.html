@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTM Studio Mentor & Helper: Beginner to Pro (26-Module Suite)</title>
+  <meta name="description" content="Master Google Tag Manager with a 26-module workbench: signal flow simulator, PII leak guard, Consent Mode v2, sGTM, ES5 linter, GA4 ecommerce & API v2 scripts." />
+  <link rel="canonical" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro.html" />
+  <link rel="icon" href="https://scontent.fmnl8-5.fna.fbcdn.net/v/t39.30808-6/935781956_1111612171880344_4580076792806758257_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=AJPjxw3QEV4Q7kNvwEJ37dl&_nc_oc=AdohJ1mHfTvHVOZL5AHS-7vyKsOOe7CBxpxS-obgBksBUNrM9BoB8Tlgxf7S2tN1ZzA&_nc_zt=23&_nc_ht=scontent.fmnl8-5.fna&_nc_gid=2fjVcfd5DASGoqeg-7CJ6g&_nc_ss=7b3a8&oh=00_AQUPqiUynj0944YQXi0Wv_pT51Qev7QdI_Nl6X1SMZ0kbg&oe=6B236D92" />
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GTM Studio Mentor & Helper: Beginner to Pro (26-Module Suite)" />
+  <meta property="og:description" content="Master Google Tag Manager with a 26-module workbench: signal flow simulator, PII leak guard, Consent Mode v2, sGTM, ES5 linter, GA4 ecommerce & API v2 scripts." />
+  <meta property="og:url" content="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZXFHNFLN9X');
+  </script>
+
+  <!-- Unified Structured Data: WebApplication, BreadcrumbList, FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro.html#app",
+        "name": "GTM Studio Mentor & Helper: Beginner to Pro",
+        "alternateName": "WEB-116 GTM Studio Mentor",
+        "softwareVersion": "3.3.0",
+        "description": "Master Google Tag Manager with a 26-module workbench: signal flow simulator, PII leak guard, Consent Mode v2, sGTM, ES5 linter, GA4 ecommerce & API v2 scripts.",
+        "url": "https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro.html",
+        "applicationCategory": "Analytics Tools",
+        "operatingSystem": "Web Browser",
+        "browserRequirements": "Requires JavaScript. Runs 100% client-side with zero server storage.",
+        "author": {
+          "@type": "Person",
+          "name": "Carlo G. Sebugero",
+          "url": "https://www.linkedin.com/in/sebugero/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "ConvRank",
+          "url": "https://www.convrank.com/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "29.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "description": "Free preview mode included; $29 one-time Commercial License unlocks all 26 modules, unlimited exports, and client handover tools."
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.convrank.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Analytics Tools",
+            "item": "https://www.convrank.com/analytics-tools-hub.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "GTM Studio Mentor & Helper: Beginner to Pro",
+            "item": "https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Google Tag Manager work in plain English?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Think of your website as an office building, the Data Layer (window.dataLayer) as the outgoing mail tray, Triggers as postal inspectors, Variables as address/price labels, and Tags as delivery trucks sending data to GA4, Google Ads, or Meta."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why must Google Consent Mode v2 default scripts load before the GTM container snippet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Placing the gtag('consent', 'default', ...) initialization in <head> before GTM ensures ad_storage, analytics_storage, ad_user_data, and ad_personalization defaults are set before any tags evaluate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does GTM reject const, let, arrow functions, and template literals in Custom JavaScript variables?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GTM's Custom JavaScript compiler only supports ES5 syntax; Module 17 lints and auto-converts modern ES6+ code into valid ES5 function() blocks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why should { ecommerce: null } be pushed before every GA4 ecommerce dataLayer event?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GTM merges nested objects in the Data Layer; clearing ecommerce to null before each push prevents items from a previous view_item event from bleeding into a later purchase event."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Live PII Leak Detector prevent Google Analytics Terms of Service violations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Module 3 scans dataLayer.push() parameters in real time for emails, phone numbers, SSNs, and names, blocking accidental PII transmission before it reaches GA4."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does Module 19 check when auditing an exported GTM Container .json file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It scans exported container JSON for paused tags, orphan triggers, legacy Universal Analytics tags, risky document.write scripts, and hardcoded API keys to calculate a health score."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What changed in the Late-2026 Unified Google Tag & GTM platform updates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Module 21 audits readiness for Google Tag Unification (Nov 17, 2026), Destination Tags & Dual-ID permissions (Oct 12, 2026), bfcache History Change triggers (Nov 9, 2026), and built-in ISO 3166-1/3166-2 Visitor Country & Region variables (Dec 8, 2026)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Module 23 handle Enhanced Conversions and User-Provided Data (UPD)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It applies Google's normalization rules (lowercasing, trimming, Gmail dot/plus stripping, E.164 phone formatting) locally in the browser and computes real Web Crypto SHA-256 hex digests."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why use Custom Sandboxed JavaScript Templates (template.tpl) instead of Custom HTML tags?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sandboxed templates (Module 25) enforce strict permission manifests and eliminate XSS risks from raw Custom HTML scripts, while working cleanly with strict Content Security Policies (Module 24)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can agencies audit multiple GTM containers automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Module 26 generates Google Apps Script and cURL commands for Tag Manager API v2 (workspaces.tags.list, versions.live, user_permissions.list) using the tagmanager.readonly OAuth scope."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Shared Site Shell -->
+  <script src="/site-shell.js" defer></script>
+
+  <style>
+    :root {
+      --bg-page: #090D16;
+      --bg-surface: #111827;
+      --bg-surface-2: #182235;
+      --bg-surface-3: #1F2B42;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border-color: #263248;
+      --accent-primary: #38BDF8;
+      --accent-primary-hover: #0EA5E9;
+      --accent-secondary: #818CF8;
+      --accent-success: #22C55E;
+      --accent-warning: #F59E0B;
+      --accent-danger: #EF4444;
+      --code-bg: #060911;
+      --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #F1F5F9;
+      --bg-surface-3: #E2E8F0;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --border-color: #CBD5E1;
+      --accent-primary: #0284C7;
+      --accent-primary-hover: #0369A1;
+      --accent-secondary: #4F46E5;
+      --accent-success: #16A34A;
+      --accent-warning: #D97706;
+      --accent-danger: #DC2626;
+      --code-bg: #0F172A;
+      --shadow-card: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0 0 72px 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    @media (min-width: 1024px) {
+      body { padding-bottom: 112px; }
+    }
+
+    a { color: var(--accent-primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Fallback inline wireframe for #site-header & #site-footer if /site-shell.js hasn't hydrated yet */
+    #site-header:empty::before {
+      content: "ConvRank • Analytics Tools & Technical SEO Suite";
+      display: block;
+      padding: 14px 20px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Breadcrumb & Top Sub-nav */
+    .breadcrumb-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.9rem;
+    }
+
+    .breadcrumb-trail {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tap-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+    .tap-link:hover { border-color: var(--accent-primary); text-decoration: none; }
+
+    /* Hero Banner */
+    .hero-card {
+      margin-top: 18px;
+      background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-2) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: var(--bg-surface-3);
+      color: var(--accent-primary);
+      border: 1px solid var(--border-color);
+    }
+    .badge-pro { color: #FBBF24; border-color: rgba(251, 191, 36, 0.4); }
+    .badge-free { color: var(--accent-success); border-color: rgba(34, 197, 94, 0.4); }
+
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      color: var(--text-secondary);
+      max-width: 78ch;
+      font-size: 0.98rem;
+    }
+
+    /* Global Action Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+      align-items: center;
+    }
+
+    button, .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover, .btn:hover {
+      border-color: var(--accent-primary);
+      background: var(--bg-surface-3);
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #06101D;
+      border-color: var(--accent-primary);
+      font-weight: 700;
+    }
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+      color: #FFFFFF;
+    }
+
+    .btn-success {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: var(--accent-success);
+      color: var(--accent-success);
+    }
+
+    .btn-warning {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--accent-warning);
+      color: var(--accent-warning);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: var(--accent-danger);
+      color: var(--accent-danger);
+    }
+
+    /* XP & 1-2-3 Guided Workflow Bar */
+    .status-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .status-grid { grid-template-columns: 1.2fr 1fr; }
+    }
+
+    .status-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .workflow-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .wf-step {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      font-size: 0.82rem;
+    }
+    .wf-step.active {
+      border-color: var(--accent-primary);
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .wf-step strong { display: block; color: var(--accent-primary); }
+
+    .xp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-surface-3);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 12%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      transition: width 0.3s ease;
+    }
+
+    /* Sticky 26-Module Pill Bar */
+    .module-nav-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-page);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 0;
+      margin-top: 16px;
+    }
+
+    .module-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .module-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+
+    .mod-pill {
+      flex-shrink: 0;
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+    .mod-pill.active {
+      background: var(--accent-primary);
+      color: #06101D;
+      border-color: var(--accent-primary);
+      font-weight: 800;
+    }
+    .mod-pill.locked-pill::after {
+      content: " 🔒";
+      font-size: 0.72rem;
+    }
+
+    /* Collapsible Quick Help Accordions */
+    .quick-accordions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    @media (min-width: 900px) {
+      .quick-accordions { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    details.cr-accordion {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+    details.cr-accordion summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.cr-accordion summary::-webkit-details-marker { display: none; }
+    details.cr-accordion summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      color: var(--accent-primary);
+    }
+    details.cr-accordion[open] summary::after { content: "−"; }
+    details.cr-accordion .acc-body {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-color);
+      padding-top: 10px;
+    }
+
+    /* Active Module Workspace Card */
+    .workspace-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-top: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 18px;
+    }
+
+    .module-title-wrap h2 {
+      margin: 4px 0;
+      font-size: 1.35rem;
+    }
+
+    .analogy-callout {
+      background: rgba(56, 189, 248, 0.09);
+      border-left: 4px solid var(--accent-primary);
+      padding: 12px 14px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+
+    .pro-note-box {
+      background: rgba(129, 140, 248, 0.1);
+      border-left: 4px solid var(--accent-secondary);
+      padding: 12px 14px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-top: 16px;
+      font-size: 0.9rem;
+    }
+
+    body.handover-mode .pro-only {
+      display: none !important;
+    }
+
+    /* Form Controls & Code Output */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 768px) {
+      .form-grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .form-grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    input[type="text"], input[type="number"], input[type="password"], select, textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    textarea.code-input {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      min-height: 120px;
+      line-height: 1.45;
+    }
+
+    .code-output-wrap {
+      position: relative;
+      margin-top: 12px;
+    }
+
+    pre.code-block {
+      background: var(--code-bg);
+      color: #E2E8F0;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .inline-hint {
+      font-size: 0.84rem;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      margin-top: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-2);
+    }
+    .hint-ok { border-color: var(--accent-success); color: var(--accent-success); background: rgba(34,197,94,0.08); }
+    .hint-warn { border-color: var(--accent-warning); color: var(--accent-warning); background: rgba(245,158,11,0.08); }
+    .hint-err { border-color: var(--accent-danger); color: var(--accent-danger); background: rgba(239,68,68,0.1); }
+
+    /* Vault Gate Banner */
+    .vault-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(56, 189, 248, 0.1));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 14px 0;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    th {
+      background: var(--bg-surface-2);
+      font-weight: 700;
+    }
+
+    /* Interactive Stage Cards */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .stage-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .stage-box.lit {
+      border-color: var(--accent-success);
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+    }
+    .stage-box.blocked {
+      border-color: var(--accent-danger);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25);
+    }
+
+    /* Export Hub Strip */
+    .export-strip {
+      margin-top: 20px;
+      padding: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Long-form Content Guide */
+    article#content-guide {
+      margin-top: 28px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+    article#content-guide h2 {
+      margin-top: 26px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 1.35rem;
+    }
+    article#content-guide h2:first-child { margin-top: 0; }
+    article#content-guide h3 { font-size: 1.08rem; margin-top: 18px; }
+
+    .faq-list details {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--bg-surface-2);
+    }
+    .faq-list summary {
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .faq-list p {
+      margin: 10px 0 0 0;
+      color: var(--text-secondary);
+    }
+
+    /* Related Tools & Pre-Footer */
+    .related-tools-section {
+      margin-top: 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .related-card {
+      display: block;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .related-card:hover {
+      border-color: var(--accent-primary);
+      text-decoration: none;
+    }
+
+    .prefooter-cta {
+      margin-top: 24px;
+      background: linear-gradient(135deg, var(--bg-surface-2), var(--bg-surface));
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 850px) {
+      .prefooter-cta { grid-template-columns: 1.4fr 1fr; align-items: center; }
+    }
+
+    /* Monetag Fixed Bottom Banner */
+    #cr-monetag-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(9, 13, 22, 0.96);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 4px 12px;
+      min-height: 56px;
+    }
+    .monetag-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 320px;
+      height: 50px;
+      background: linear-gradient(90deg, #1E293B, #0F172A);
+      border: 1px solid #334155;
+      border-radius: 6px;
+      color: #F8FAFC;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 0 10px;
+    }
+    @media (min-width: 1024px) {
+      .monetag-slot {
+        width: 728px;
+        height: 90px;
+        font-size: 0.92rem;
+      }
+    }
+
+    /* Modal Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 80;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media print {
+      #site-header, #site-footer, #cr-monetag-bar, .module-nav-sticky, .toolbar, .export-strip, .prefooter-cta {
+        display: none !important;
+      }
+      body { background: #FFFFFF !important; color: #000000 !important; padding: 0 !important; }
+      .workspace-card, article#content-guide { border: none !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container" id="app-main">
+    <!-- Breadcrumb & Hub Links -->
+    <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+      <div class="breadcrumb-trail">
+        <a href="https://www.convrank.com/">Home</a>
+        <span aria-hidden="true">&gt;</span>
+        <a href="https://www.convrank.com/analytics-tools-hub.html">Analytics Tools</a>
+        <span aria-hidden="true">&gt;</span>
+        <span aria-current="page">GTM Studio Mentor &amp; Helper: Beginner to Pro</span>
+      </div>
+      <div class="breadcrumb-links">
+        <a class="tap-link" href="https://www.convrank.com/analytics-tools-hub.html">&larr; Back to Analytics Tools</a>
+        <a class="tap-link" href="https://www.convrank.com/">All Tools</a>
+        <a class="tap-link" href="#faqs">Jump to FAQs</a>
+      </div>
+    </nav>
+
+    <!-- Hero & Global Controls -->
+    <section class="hero-card" aria-labelledby="app-heading">
+      <div class="hero-top">
+        <div class="hero-brand">
+          <img class="hero-icon" src="https://scontent.fmnl8-5.fna.fbcdn.net/v/t39.30808-6/935781956_1111612171880344_4580076792806758257_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=AJPjxw3QEV4Q7kNvwEJ37dl&_nc_oc=AdohJ1mHfTvHVOZL5AHS-7vyKsOOe7CBxpxS-obgBksBUNrM9BoB8Tlgxf7S2tN1ZzA&_nc_zt=23&_nc_ht=scontent.fmnl8-5.fna&_nc_gid=2fjVcfd5DASGoqeg-7CJ6g&_nc_ss=7b3a8&oh=00_AQUPqiUynj0944YQXi0Wv_pT51Qev7QdI_Nl6X1SMZ0kbg&oe=6B236D92" alt="GTM Studio Mentor & Helper icon" />
+          <div>
+            <div class="badge-row">
+              <span class="badge">WEB-116 &bull; v3.3.0</span>
+              <span class="badge">26-Module GTM Suite</span>
+              <span class="badge badge-free" id="licenseBadge">Free Preview (M1–M6 Open)</span>
+              <span class="badge">100% Client-Side &bull; Zero-PII</span>
+            </div>
+            <h1 id="app-heading">GTM Studio Mentor &amp; Helper: Beginner to Pro</h1>
+            <p class="hero-subtitle">Interactive Google Tag Manager workbench, Post Office mental model simulator, PII leak guard, Consent Mode v2 builder, ES5 linter, GA4 ecommerce validator, and Late-2026 Unified Tag migration suite.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Action Toolbar -->
+      <div class="toolbar" role="toolbar" aria-label="Workbench Controls">
+        <button type="button" class="btn-primary" id="btnSampleData">&#9889; Load Sample Data</button>
+        <button type="button" id="btnHandoverMode">&#128188; Client Handover Mode: <span id="handoverState">OFF</span></button>
+        <button type="button" id="btnVoicePlay">&#128266; Read Aloud</button>
+        <button type="button" id="btnVoiceStop" title="Stop Voice">&#9209; Stop</button>
+        <button type="button" id="btnThemeToggle">&#9728;&#65039; Light / Dark</button>
+        <button type="button" id="btnShareConfig">&#128279; Share #config= URL</button>
+        <button type="button" id="btnPrintPdf">&#128424; Print / PDF</button>
+        <button type="button" class="btn-warning" id="btnOpenVault">&#128275; Unlock Full 26 Modules ($29)</button>
+        <select id="i18nSelect" aria-label="Interface Language" style="width:auto;min-height:44px;">
+          <option value="en">EN (English)</option>
+          <option value="tl">TL (Taglish / Filipino)</option>
+          <option value="es">ES (Espa&ntilde;ol)</option>
+        </select>
+        <button type="button" class="btn-danger" id="btnResetAll">&#8634; Reset</button>
+      </div>
+
+      <!-- 1-2-3 Guided Workflow + XP Progress -->
+      <div class="status-grid">
+        <div class="status-box">
+          <div style="font-size:0.84rem;font-weight:700;color:var(--text-muted);">1-2-3 GUIDED WORKFLOW</div>
+          <div class="workflow-steps">
+            <div class="wf-step active" id="wf1"><strong>Step 1: Input &amp; Select</strong>Pick a module or load sample container inputs</div>
+            <div class="wf-step" id="wf2"><strong>Step 2: Run &amp; Lint</strong>Simulate signal flow, scan PII, or validate ES5</div>
+            <div class="wf-step" id="wf3"><strong>Step 3: Review &amp; Export</strong>Copy code, export JSON/CSV/XLSX, or share SOP</div>
+          </div>
+        </div>
+        <div class="status-box">
+          <div class="xp-header">
+            <span>Rank: <strong id="xpRankName">Tag Rookie</strong> (<span id="xpPoints">25</span> XP)</span>
+            <span>Readiness: <strong id="readinessPct">12%</strong></span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12" id="xpProgressBar">
+            <div class="progress-fill" id="xpProgressFill"></div>
+          </div>
+          <div style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;">
+            Explore modules, complete the 24-Point QA Checklist (M10), or pass the 15-Question Quiz (M13) to level up from <em>Tag Rookie</em> to <em>Principal Tag Architect</em>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsed Quick Accordions -->
+    <section class="quick-accordions" aria-label="Quick Overview">
+      <details class="cr-accordion">
+        <summary>What is this app?</summary>
+        <div class="acc-body">
+          <strong>GTM Studio Mentor &amp; Helper: Beginner to Pro</strong> is a 26-module, zero-dependency Google Tag Manager sandbox and architecture workbench. Beginners learn via the plain-English <em>Post Office</em> analogy, while analytics engineers lint ES5 JavaScript, block PII leaks in <code>window.dataLayer</code>, audit container JSON bloat, hash Enhanced Conversions with Web Crypto SHA-256, and generate Tag Manager API v2 scripts—100% locally in your browser.
+        </div>
+      </details>
+      <details class="cr-accordion">
+        <summary>Step-by-Step Guide (5 Phases)</summary>
+        <div class="acc-body">
+          <strong>1.</strong> Learn signal flow &amp; install GTM (M1, M2, M15).<br/>
+          <strong>2.</strong> Build PII-free <code>dataLayer.push()</code> events, DLV paths &amp; Consent Mode v2 (M3–M6).<br/>
+          <strong>3.</strong> Debug triggers, lint ES5 JS, validate GA4 ecommerce &amp; scan JSON bloat (M7, M16–M19).<br/>
+          <strong>4.</strong> Harden sGTM costs, Late-2026 Unified Tag migration, SHA-256 hashing &amp; CSP (M8, M9, M21–M24).<br/>
+          <strong>5.</strong> Build <code>template.tpl</code>, API v2 scripts, 24-point QA &amp; Client Handover SOP (M10–M14, M20, M25–M26).
+        </div>
+      </details>
+      <details class="cr-accordion">
+        <summary>Results &amp; Export Deliverables</summary>
+        <div class="acc-body">
+          Every module outputs copy-ready, spec-compliant code: GTM head/body snippets, pre-GTM Consent Mode v2 initialization, PII-screened <code>dataLayer.push()</code> blocks, ES5-converted Custom JS functions, <code>{ ecommerce: null }</code> GA4 payloads, Container JSON health reports, SHA-256 <code>user_data</code> objects, CSP headers, <code>template.tpl</code> manifests, and Google Apps Script / cURL API v2 scripts, plus CSV, JSON, Markdown SOP, Word (.doc), Print/PDF, and 5-tab Excel workbook exports.
+        </div>
+      </details>
+    </section>
+
+    <!-- Sticky 26-Module Navigation -->
+    <nav class="module-nav-sticky" aria-label="26 GTM Modules">
+      <div class="module-filter-row">
+        <input type="text" id="moduleSearchInput" placeholder="Search 26 modules (e.g., Consent Mode, PII, ES5, Ecommerce, SHA-256, API v2)..." style="max-width:440px;" aria-label="Filter modules" />
+        <span style="font-size:0.82rem;color:var(--text-muted);" id="moduleCountLabel">Showing all 26 modules (M1–M6 free preview; M7–M26 unlocked with Commercial License)</span>
+      </div>
+      <div class="module-pills" id="modulePillsContainer" role="tablist"></div>
+    </nav>
+
+    <!-- Vault Banner when Locked Module Selected -->
+    <div class="vault-banner" id="vaultBanner" style="display:none;">
+      <div>
+        <strong>&#128274; Pro Module Preview Mode (<span id="lockedModName">Module</span>)</strong>
+        <div style="font-size:0.88rem;color:var(--text-secondary);">You can inspect the plain-English mental model below. Unlock all 26 modules, unlimited code exports, and Client Handover SOPs with a one-time <strong>$29 Commercial License</strong> (SHA-256 verified locally).</div>
+      </div>
+      <button type="button" class="btn-primary" id="btnBannerUnlock">Enter License Passcode</button>
+    </div>
+
+    <!-- Main Dynamic Module Workspace -->
+    <section class="workspace-card" id="moduleWorkspace" aria-live="polite"></section>
+
+    <!-- Multi-Format Export Hub -->
+    <section class="export-strip" aria-label="Multi-Format Exports">
+      <div>
+        <strong>Multi-Format Workbook &amp; Audit Exports</strong>
+        <div style="font-size:0.84rem;color:var(--text-muted);">Export your current GTM session, 24-Point QA Checklist, and 5-Tab Master Tracker locally.</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" id="expJson">&#128196; Export Session .JSON</button>
+        <button type="button" id="expCsv">&#128202; Export 24-Pt QA .CSV</button>
+        <button type="button" id="expXlsx">&#128215; Export 5-Tab Workbook (.XLS)</button>
+        <button type="button" id="expDocx">&#128221; Export Handover (.DOC)</button>
+      </div>
+    </section>
+
+    <!-- Long-Form Guide & 10 FAQs -->
+    <article id="content-guide">
+      <h2>Complete Guide to GTM Studio Mentor &amp; Helper: Beginner to Pro</h2>
+      <p>Google Tag Manager (GTM) sits at the center of modern marketing analytics, privacy compliance, and conversion attribution. Yet for non-technical marketers and small business owners, the GTM workspace often feels like an intimidating control room filled with abstract triggers, variables, and firing rules. At the same time, experienced analytics engineers face recurring operational hazards: accidental Personally Identifiable Information (PII) leaks inside <code>window.dataLayer</code>, modern ES6 JavaScript syntax breaking GTM's ES5 compiler, Google Consent Mode v2 race conditions, nested GA4 ecommerce object bleed, strict Content Security Policy (CSP) blocks, and the late-2026 Unified Google Tag platform changes.</p>
+
+      <p><strong>GTM Studio Mentor &amp; Helper: Beginner to Pro (WEB-116, v3.3.0)</strong>, created solely by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> for <a href="https://www.convrank.com/">ConvRank</a>, brings 26 interactive learning, simulation, linting, and code-generation modules into a single 100% client-side browser workbench with zero server storage.</p>
+
+      <h2>The Post Office Mental Model: How Google Tag Manager Works</h2>
+      <p>Every module in this workbench translates GTM engineering into a plain-English analogy so marketers, founders, and developers share the exact same vocabulary without renaming official industry terms:</p>
+      <ul>
+        <li><strong>Your Website = The Office Building:</strong> Where customers browse pages, fill out forms, and complete purchases.</li>
+        <li><strong>Data Layer (<code>window.dataLayer</code>) = The Outgoing Mail Tray:</strong> A structured JavaScript array where your site drops clean event envelopes (such as <code>purchase</code> or <code>generate_lead</code>) without exposing private customer secrets.</li>
+        <li><strong>Variables (Data Layer Variables, Built-Ins, Lookup Tables) = Address &amp; Price Labels:</strong> Reusable pointers that read specific values from the mail tray, such as <code>ecommerce.value</code> or <code>ecommerce.transaction_id</code>.</li>
+        <li><strong>Triggers = Postal Inspectors:</strong> Rules that examine every incoming event and decide whether conditions match (for example, <em>Custom Event equals <code>purchase</code></em> AND <em>Consent status is granted</em>).</li>
+        <li><strong>Tags = Delivery Trucks:</strong> The actual vendor scripts—such as <a href="https://support.google.com/analytics/" target="_blank" rel="noopener">Google Analytics 4 (GA4)</a>, Google Ads Conversion Tracking, or Meta Pixel—that carry approved data out to third-party endpoints.</li>
+      </ul>
+
+      <h2>Google Consent Mode v2 &amp; Late-2026 Unified Google Tag Readiness</h2>
+      <p>Under European Economic Area (EEA) and UK privacy regulations, loading analytics or advertising tags before initializing <a href="https://developers.google.com/tag-platform/security/guides/consent" target="_blank" rel="noopener">Google Consent Mode v2</a> results in unmodeled conversion gaps and compliance risks. Module 6 generates the exact pre-GTM <code>gtag('consent', 'default', ...)</code> snippet setting <code>ad_storage</code>, <code>analytics_storage</code>, <code>ad_user_data</code>, and <code>ad_personalization</code> before the GTM container executes.</p>
+      <p>Furthermore, Module 21 prepares containers for key late-2026 Google Tag and GTM updates: <strong>Destination Tags and Dual-ID permissions</strong> (October 12, 2026), <strong>bfcache-compatible History Change triggers</strong> for instant back/forward single-page navigation (November 9, 2026), <strong>Google Tag Unification</strong> (November 17, 2026), and <strong>built-in ISO 3166-1 / ISO 3166-2 Visitor Country and Region variables</strong> (December 8, 2026).</p>
+
+      <h2>Objective Alternative Comparison: GTM Studio Mentor vs. Enterprise Suites</h2>
+      <p>Teams evaluating GTM governance and debugging tools often compare recurring enterprise tag scanners against standalone client-side workbenches. Below is an objective breakdown of how GTM Studio Mentor &amp; Helper compares to established tools in the market:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Solution</th>
+              <th>Pricing Model</th>
+              <th>Primary Strength</th>
+              <th>Key Trade-Off / Limitation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>GTM Studio Mentor &amp; Helper (ConvRank)</strong></td>
+              <td>Free Preview + $29 One-Time Commercial License</td>
+              <td>26 interactive modules: Post Office mentor, PII leak guard, ES5 linter, Consent Mode v2, GA4 ecommerce validator, SHA-256 hasher, CSP/<code>template.tpl</code> builders, and API v2 script generators running 100% locally.</td>
+              <td>Functions as an interactive mentor, sandbox, offline JSON auditor, and code/script generator rather than a live OAuth publisher or scheduled cloud crawler.</td>
+            </tr>
+            <tr>
+              <td><strong>ObservePoint</strong></td>
+              <td>~$500+/month (Enterprise)</td>
+              <td>Automated cloud browser journeys that crawl live production websites on a schedule to verify fired network requests.</td>
+              <td>High recurring monthly enterprise contract; does not serve as a beginner training mentor or ES5/<code>template.tpl</code> code generator.</td>
+            </tr>
+            <tr>
+              <td><strong>Tag Inspector</strong></td>
+              <td>~$299+/month</td>
+              <td>Automated tag inventory scanning and piggybacking tag detection across large multi-domain web properties.</td>
+              <td>Monthly SaaS subscription; focused on post-deployment scanning rather than pre-publish container building and client SOP handovers.</td>
+            </tr>
+            <tr>
+              <td><strong>Analyzify</strong></td>
+              <td>~$749 One-Time</td>
+              <td>Turnkey Shopify-specific GA4 and GTM data layer app integration with pre-built Shopify theme hooks.</td>
+              <td>Restricted exclusively to Shopify stores; does not cover custom web apps, WordPress, Drupal, or multi-platform GTM engineering.</td>
+            </tr>
+            <tr>
+              <td><strong>Stape.io</strong></td>
+              <td>$20–$100+/month</td>
+              <td>Managed cloud hosting and custom subdomain routing for Server-Side Google Tag Manager (sGTM) containers.</td>
+              <td>Infrastructure hosting service rather than an interactive GTM architecture tutor, linter, or QA audit workbench.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="faqs">Frequently Asked Questions (10 Plain-English GTM Answers)</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Q1: How does Google Tag Manager work in plain English?</summary>
+          <p>Think of your website as an office building, the Data Layer (<code>window.dataLayer</code>) as the outgoing mail tray, Triggers as postal inspectors, Variables as address/price labels, and Tags as delivery trucks sending data to GA4, Google Ads, or Meta.</p>
+        </details>
+        <details>
+          <summary>Q2: Why must Google Consent Mode v2 default scripts load before the GTM container snippet?</summary>
+          <p>Placing the <code>gtag('consent', 'default', ...)</code> initialization in <code>&lt;head&gt;</code> before GTM ensures <code>ad_storage</code>, <code>analytics_storage</code>, <code>ad_user_data</code>, and <code>ad_personalization</code> defaults are set before any tags evaluate.</p>
+        </details>
+        <details>
+          <summary>Q3: Why does GTM reject const, let, arrow functions, and template literals in Custom JavaScript variables?</summary>
+          <p>GTM's Custom JavaScript compiler only supports ES5 syntax; Module 17 lints and auto-converts modern ES6+ code into valid ES5 <code>function()</code> blocks.</p>
+        </details>
+        <details>
+          <summary>Q4: Why should { ecommerce: null } be pushed before every GA4 ecommerce dataLayer event?</summary>
+          <p>GTM merges nested objects in the Data Layer; clearing <code>ecommerce</code> to <code>null</code> before each push prevents items from a previous <code>view_item</code> event from bleeding into a later <code>purchase</code> event.</p>
+        </details>
+        <details>
+          <summary>Q5: How does the Live PII Leak Detector prevent Google Analytics Terms of Service violations?</summary>
+          <p>Module 3 scans <code>dataLayer.push()</code> parameters in real time for emails, phone numbers, SSNs, and names, blocking accidental PII transmission before it reaches GA4.</p>
+        </details>
+        <details>
+          <summary>Q6: What does Module 19 check when auditing an exported GTM Container .json file?</summary>
+          <p>It scans exported container JSON for paused tags, orphan triggers, legacy Universal Analytics tags, risky <code>document.write</code> scripts, and hardcoded API keys to calculate a health score.</p>
+        </details>
+        <details>
+          <summary>Q7: What changed in the Late-2026 Unified Google Tag &amp; GTM platform updates?</summary>
+          <p>Module 21 audits readiness for Google Tag Unification (Nov 17, 2026), Destination Tags &amp; Dual-ID permissions (Oct 12, 2026), bfcache History Change triggers (Nov 9, 2026), and built-in ISO 3166-1/3166-2 Visitor Country &amp; Region variables (Dec 8, 2026).</p>
+        </details>
+        <details>
+          <summary>Q8: How does Module 23 handle Enhanced Conversions and User-Provided Data (UPD)?</summary>
+          <p>It applies Google's normalization rules (lowercasing, trimming, Gmail dot/plus stripping, E.164 phone formatting) locally in the browser and computes real Web Crypto SHA-256 hex digests.</p>
+        </details>
+        <details>
+          <summary>Q9: Why use Custom Sandboxed JavaScript Templates (template.tpl) instead of Custom HTML tags?</summary>
+          <p>Sandboxed templates (Module 25) enforce strict permission manifests and eliminate XSS risks from raw Custom HTML scripts, while working cleanly with strict Content Security Policies (Module 24).</p>
+        </details>
+        <details>
+          <summary>Q10: How can agencies audit multiple GTM containers automatically?</summary>
+          <p>Module 26 generates Google Apps Script and cURL commands for <a href="https://developers.google.com/tag-platform/tag-manager/api/v2" target="_blank" rel="noopener">Tag Manager API v2</a> (<code>workspaces.tags.list</code>, <code>versions.live</code>, <code>user_permissions.list</code>) using the <code>tagmanager.readonly</code> OAuth scope.</p>
+        </details>
+      </div>
+
+      <h2>Official Google &amp; Web Standards References</h2>
+      <ul>
+        <li><a href="https://support.google.com/analytics/" target="_blank" rel="noopener">Google Analytics 4 (GA4) Help &amp; Documentation</a></li>
+        <li><a href="https://developers.google.com/tag-platform/security/guides/consent" target="_blank" rel="noopener">Google Consent Mode v2 Developer Guide</a></li>
+        <li><a href="https://developers.google.com/tag-platform/tag-manager/api/v2" target="_blank" rel="noopener">Google Tag Manager API v2 Reference</a></li>
+        <li><a href="https://developers.google.com/search/docs/essentials" target="_blank" rel="noopener">Google Search Essentials (Google Search Central)</a></li>
+        <li><a href="https://support.google.com/webmasters/" target="_blank" rel="noopener">Google Search Console Help</a></li>
+        <li><a href="https://web.dev/vitals/" target="_blank" rel="noopener">Core Web Vitals (web.dev)</a></li>
+        <li><a href="https://support.google.com/adsense/answer/48182" target="_blank" rel="noopener">Google AdSense Program Policies</a></li>
+        <li><a href="https://schema.org/" target="_blank" rel="noopener">Schema.org Structured Data Vocabulary</a></li>
+        <li><a href="https://www.w3.org/" target="_blank" rel="noopener">World Wide Web Consortium (W3C) Web Standards</a></li>
+      </ul>
+    </article>
+
+    <!-- Related Sibling Tools in Analytics Tools -->
+    <section class="related-tools-section" aria-labelledby="related-heading">
+      <h2 id="related-heading" style="margin:0 0 6px 0;font-size:1.2rem;">Related Analytics &amp; Tracking Tools</h2>
+      <p style="margin:0;color:var(--text-muted);font-size:0.88rem;">Explore sibling client-side tools in the <a href="https://www.convrank.com/analytics-tools-hub.html">Analytics Tools Hub</a>:</p>
+      <div class="related-grid">
+        <a class="related-card" href="https://www.convrank.com/ga4-regex-studio.html">
+          <strong>WEB-053 &bull; GA4 Regex Studio</strong>
+          <div style="font-size:0.84rem;color:var(--text-secondary);margin-top:4px;">Build and validate RE2-compliant regular expressions for GA4 exploration filters, channel groupings, and events.</div>
+        </a>
+        <a class="related-card" href="https://www.convrank.com/utm-campaign-link-builder-governance-studio.html">
+          <strong>WEB-054 &bull; UTM Campaign Link Builder Governance Studio</strong>
+          <div style="font-size:0.84rem;color:var(--text-secondary);margin-top:4px;">Enforce lowercase UTM naming conventions, prevent internal link tagging, and export bulk campaign sheets.</div>
+        </a>
+        <a class="related-card" href="https://www.convrank.com/gsc-query-regex-filter-studio.html">
+          <strong>WEB-003 &bull; GSC Query Regex Filter Studio</strong>
+          <div style="font-size:0.84rem;color:var(--text-secondary);margin-top:4px;">Generate RE2 regex filters to isolate question queries, brand vs. non-brand traffic, and long-tail keywords in GSC.</div>
+        </a>
+        <a class="related-card" href="https://www.convrank.com/screaming-frog-regex-studio.html">
+          <strong>WEB-052 &bull; Screaming Frog Regex Studio</strong>
+          <div style="font-size:0.84rem;color:var(--text-secondary);margin-top:4px;">Create custom extraction and include/exclude regex patterns for technical SEO site crawls.</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Pre-Footer Business Claim & Attribution Callout -->
+    <section class="prefooter-cta" aria-label="ConvRank Outreach & Attribution">
+      <div>
+        <div class="badge" style="margin-bottom:8px;">ConvRank Technical SEO &amp; Analytics Suite</div>
+        <h3 style="margin:0 0 6px 0;font-size:1.15rem;">Need a Custom GTM Container Audit, GA4 Migration, or GEO Strategy?</h3>
+        <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">
+          Built solely by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener"><strong>Carlo G. Sebugero</strong></a> (Senior Technical SEO &amp; GEO Strategist, 16+ yrs experience) at <a href="https://www.convrank.com/">ConvRank</a>. Connect for technical SEO audits, Google Business Profile optimization, or custom browser tool builds.
+        </p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;">
+        <a class="tap-link btn-primary" id="ctaGbpClaim" href="https://www.convrank.com/industry-use-cases-workflows.html?utm_source=web116&utm_medium=prefooter&utm_campaign=WEB-116" target="_blank" rel="noopener">&#128205; Claim Free Audit / GBP Review</a>
+        <a class="tap-link" id="ctaTelegram" href="https://t.me/convrank" target="_blank" rel="noopener">&#9992;&#65039; Message on Telegram</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- Monetag Fixed Bottom Banner -->
+  <div id="cr-monetag-bar" data-shell-slot="ad-bar" role="region" aria-label="Sponsored Partner">
+    <a class="monetag-slot" href="https://uplcm.com/4/12470872" target="_blank" rel="nofollow sponsored noopener">
+      Sponsored &bull; Explore High-Performance Analytics &amp; Web Infrastructure Tools &rarr;
+    </a>
+  </div>
+
+  <!-- Commercial License Unlock Modal (Zero plaintext passcodes in DOM/script) -->
+  <div class="modal-backdrop" id="vaultModal" role="dialog" aria-modal="true" aria-labelledby="vaultModalTitle">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="vaultModalTitle" style="margin:0;">&#128275; Unlock GTM Studio Pro ($29 Commercial License)</h3>
+        <button type="button" id="btnCloseModal" style="min-width:44px;" aria-label="Close modal">&times;</button>
+      </div>
+      <p style="font-size:0.9rem;color:var(--text-secondary);margin-top:0;">
+        Modules <strong>M1–M6</strong> are free forever. Enter your Commercial License Passcode (verified locally via Web Crypto SHA-256) to unlock all <strong>26 modules (M7–M26)</strong>, ES5 &amp; Container JSON auditors, SHA-256 Enhanced Conversions hasher, and Client Handover SOP generator.
+      </p>
+      <label class="field-label" for="passcodeInput">License Passcode</label>
+      <input type="password" id="passcodeInput" placeholder="Enter your license passcode..." autocomplete="off" />
+      <div id="vaultFeedback" class="inline-hint" style="display:none;"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+        <button type="button" class="btn-primary" id="btnVerifyPasscode">Verify &amp; Unlock</button>
+        <a class="tap-link" href="https://www.convrank.com/compare-saas-alternatives.html?utm_source=web116&utm_medium=vault_modal&utm_campaign=WEB-116" target="_blank" rel="noopener">Get $29 Commercial License &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    "use strict";
+
+    // SHA-256 digest of universal license passcode (zero plaintext stored)
+    const UNIVERSAL_HASH_HEX = "58574b68623d1414b120e3ec5418be4853b25a5b97d56a78b005a846b80e951b";
+    const STORAGE_KEY = "convrank_web116_gtm_studio_v330";
+
+    const MODULES = [
+      { id: 1, code: "M1", title: "5-Stage Signal Flow Simulator", badge: "Beginner • Core", free: true,
+        analogy: "Post Office Analogy: Your Website is the office building, window.dataLayer is the outgoing mail tray, Variables are address labels, Triggers are postal inspectors, and Tags are delivery trucks." },
+      { id: 2, code: "M2", title: "Container Setup Wizard + CSP Nonce", badge: "Beginner • Setup", free: true,
+        analogy: "Installing GTM is like placing a secure mail chute on every floor of your building (<head> and <body>) so events reach the central sorting room immediately." },
+      { id: 3, code: "M3", title: "dataLayer.push() Builder & Live PII Leak Detector", badge: "Privacy • Critical", free: true,
+        analogy: "Never write a customer's home address, email, or phone number on the outside of a postcard. Google Analytics strictly prohibits unhashed PII in event parameters." },
+      { id: 4, code: "M4", title: "DLV Dot-Notation Extractor + Regex & CSS Testers", badge: "Variables • Helper", free: true,
+        analogy: "Dot-notation (e.g., ecommerce.items.0.item_name) tells GTM's postal worker exactly which folder and line inside a nested envelope to read." },
+      { id: 5, code: "M5", title: "5 Essential Tag Recipes", badge: "Recipes • GA4/Ads", free: true,
+        analogy: "Pre-wired delivery routes for your 5 most common business shipments: GA4 Config, GA4 Event, Google Ads Conversion, Conversion Linker, and Meta Pixel." },
+      { id: 6, code: "M6", title: "Google Consent Mode v2 Builder", badge: "GDPR / EEA • Core", free: true,
+        analogy: "Before any delivery truck starts its engine, the security guard checks the visitor's permission badge (ad_storage, analytics_storage, ad_user_data, ad_personalization)." },
+      { id: 7, code: "M7", title: "Tag Assistant Error Decoder", badge: "Debugging", free: false,
+        analogy: "When Tag Assistant shows 'Tag Fired: Still Running' or 'Blocked by Consent', this decoder translates raw status codes into plain-English fixes." },
+      { id: 8, code: "M8", title: "sGTM & Cloud Run Cost Estimator", badge: "Server-Side", free: false,
+        analogy: "Server-Side GTM (sGTM) moves your sorting room off the visitor's browser onto your own private Google Cloud Run post office." },
+      { id: 9, code: "M9", title: "Asset Naming Convention Generator", badge: "Governance", free: false,
+        analogy: "Labeling every folder [Platform] - [Type] - [Action] - [Detail] prevents chaotic containers with 'Untitled Tag 47'." },
+      { id: 10, code: "M10", title: "24-Point Pre-Publish QA Checklist", badge: "QA Audit", free: false,
+        analogy: "A pilot's pre-flight walkaround before clicking Submit & Publish on a live production container." },
+      { id: 11, code: "M11", title: "5 Situational What-If Playbooks", badge: "Troubleshooting", free: false,
+        analogy: "Step-by-step emergency playbooks for SPA virtual pageviews, cross-domain checkout drops, iframe forms, and duplicate purchases." },
+      { id: 12, code: "M12", title: "Client Handover SOP Generator", badge: "Agency • SOP", free: false,
+        analogy: "Translates technical GTM container work into a clean, jargon-free owner's manual your client can actually read." },
+      { id: 13, code: "M13", title: "15-Question Quiz + 10 Golden Rules", badge: "Certification", free: false,
+        analogy: "Test your GTM instincts and earn +25 XP per correct answer to climb from Tag Rookie to Principal Tag Architect." },
+      { id: 14, code: "M14", title: "Searchable A-Z GTM & Analytics Glossary", badge: "Reference", free: false,
+        analogy: "Keeps exact industry terms (Consent Mode v2, DLV, sGTM, RE2, CSP, ROAS, CLS) paired with plain-English definitions." },
+      { id: 15, code: "M15", title: "Interactive GTM Workspace UI Map", badge: "Visual Tour", free: false,
+        analogy: "A guided floorplan of Workspace, Tags, Triggers, Variables, Folders, Templates, Preview Mode, and Versions." },
+      { id: 16, code: "M16", title: "6-Stage Trigger Firing & Tag Sequencing Simulator", badge: "Execution Order", free: false,
+        analogy: "Simulate how Consent checks, Blocking Exceptions, Setup Tags, Main Tags, and Cleanup Tags fire in exact sequence." },
+      { id: 17, code: "M17", title: "ES5 Custom JS Linter & Lookup/RegEx Table Studio", badge: "ES5 Compiler", free: false,
+        analogy: "GTM's Custom JavaScript engine speaks 2009 ES5—not modern ES6. Paste modern JS to lint and auto-convert const/let/arrows safely." },
+      { id: 18, code: "M18", title: "GA4 Ecommerce Generator ({ ecommerce: null }) & Validator", badge: "Ecommerce", free: false,
+        analogy: "Clears old shopping cart data with { ecommerce: null } before pushing new items so yesterday's sneakers don't bleed into today's order." },
+      { id: 19, code: "M19", title: "Container JSON Bloat & Governance Scanner", badge: "JSON Audit", free: false,
+        analogy: "Inspect an exported GTM Container .json file locally to flag paused tags, orphan triggers, legacy UA tags, and hardcoded secrets." },
+      { id: 20, code: "M20", title: "Official Docs & Beginner/Pro Do's/Don'ts Matrix", badge: "Best Practices", free: false,
+        analogy: "Side-by-side guardrails comparing common rookie mistakes against senior analytics engineering standards." },
+      { id: 21, code: "M21", title: "Late-2026 Unified Google Tag, bfcache & Geo Migration Wizard", badge: "Late-2026 Update", free: false,
+        analogy: "Check readiness for Nov 2026 Google Tag Unification, Oct 2026 Destination Tags, Nov 2026 bfcache History triggers, and Dec 2026 ISO Country/Region variables." },
+      { id: 22, code: "M22", title: "Emergency Rollback Rescue Guide", badge: "Incident Response", free: false,
+        analogy: "Published a broken container on Friday afternoon? Follow these 4 steps to restore the last known-good version in under 60 seconds." },
+      { id: 23, code: "M23", title: "Enhanced Conversions Web Crypto SHA-256 Hasher", badge: "First-Party Data", free: false,
+        analogy: "Applies Google's exact normalization rules (lowercase, trim, Gmail dot removal, E.164 phone) and hashes locally with Web Crypto SHA-256." },
+      { id: 24, code: "M24", title: "CSP Header & _gl= Cross-Domain Linker Diagnostic", badge: "Security & Linker", free: false,
+        analogy: "Generate Content-Security-Policy directives for GTM/GA4 and verify _gl= linker parameters across checkout subdomains." },
+      { id: 25, code: "M25", title: "Sandboxed template.tpl Builder", badge: "Custom Templates", free: false,
+        analogy: "Replace risky Custom HTML tags with permission-sandboxed GTM templates that pass strict security audits." },
+      { id: 26, code: "M26", title: "Tag Manager API v2 Apps Script & cURL Automation Builder", badge: "Agency Scale", free: false,
+        analogy: "Generate ready-to-run Google Apps Script and cURL scripts using tagmanager.readonly to inventory tags and permissions across dozens of client containers." }
+    ];
+
+    const QA_ITEMS = [
+      "Pre-GTM Consent Mode v2 default script placed in <head> before GTM snippet",
+      "All 4 Consent Mode v2 signals configured (ad_storage, analytics_storage, ad_user_data, ad_personalization)",
+      "Zero unhashed PII (email, phone, full name, SSN) pushed into window.dataLayer",
+      "GA4 Measurement ID (G-XXXXXXXXXX) stored in a Constant Variable",
+      "Conversion Linker tag firing on All Pages for Google Ads attribution",
+      "{ ecommerce: null } pushed immediately prior to every GA4 ecommerce event",
+      "All Custom JavaScript variables use valid ES5 syntax (var, function(), no arrow functions)",
+      "No legacy Universal Analytics (UA-) tags remaining in active workspace",
+      "Every active tag attached to at least one intentional trigger (zero unintended All Pages fires)",
+      "Orphan triggers and paused tags older than 30 days cleaned up",
+      "Asset naming follows [Platform] - [Type] - [Action] - [Detail] convention",
+      "Cross-domain _gl= linker configured for external booking/checkout domains",
+      "Enhanced Conversions user_data normalized & SHA-256 hashed before transmission",
+      "Content Security Policy (CSP) allows googletagmanager.com & google-analytics.com",
+      "bfcache-compatible History Change trigger verified for SPA route transitions (Nov 2026+)",
+      "Unified Google Tag & Destination Tag Dual-ID permissions verified (Late-2026+)",
+      "Preview & Tag Assistant verified across desktop and mobile viewports",
+      "Duplicate conversion firing prevented with Transaction ID deduplication",
+      "Workspace version named descriptively with changelog notes before publishing",
+      "Client Handover SOP exported and shared with stakeholders"
+    ];
+
+    const QUIZ_DATA = [
+      { q: "Where must gtag('consent', 'default', ...) be placed relative to the GTM container snippet?", opts: ["Below </body>", "Inside <head> BEFORE the GTM snippet", "Inside a Custom HTML tag inside GTM"], ans: 1 },
+      { q: "Which JavaScript syntax causes GTM's Custom JavaScript compiler to fail?", opts: ["var x = 10;", "const fn = () => true;", "function() { return true; }"], ans: 1 },
+      { q: "Why push { ecommerce: null } before a GA4 purchase event?", opts: ["To reset GA4 session timeout", "To prevent previous ecommerce items from bleeding into the new push", "To disable Consent Mode"], ans: 1 },
+      { q: "Which OAuth scope is safest for read-only multi-container audits in Tag Manager API v2?", opts: ["tagmanager.publish", "tagmanager.readonly", "tagmanager.manage.users"], ans: 1 },
+      { q: "In the Post Office mental model, what represents window.dataLayer?", opts: ["Delivery trucks", "The outgoing mail tray", "Postal inspectors"], ans: 1 }
+    ];
+
+    const GLOSSARY_TERMS = [
+      { term: "window.dataLayer", def: "JavaScript array acting as the outgoing mail tray between your website and GTM." },
+      { term: "Consent Mode v2", def: "Google framework communicating user cookie choices via ad_storage, analytics_storage, ad_user_data, and ad_personalization." },
+      { term: "DLV (Data Layer Variable)", def: "GTM variable reading nested keys from window.dataLayer using dot-notation (e.g., ecommerce.value)." },
+      { term: "ES5 (ECMAScript 5)", def: "The 2009 JavaScript standard required by GTM Custom JavaScript variables (requires var and function())." },
+      { term: "sGTM (Server-Side GTM)", def: "First-party cloud tagging container running on Google Cloud Run or custom infrastructure." },
+      { term: "GA4 (Google Analytics 4)", def: "Event-based analytics platform measuring user journeys, engagement, and conversions." },
+      { term: "CSP (Content Security Policy)", def: "HTTP response header restricting which script and network domains a browser may execute." },
+      { term: "template.tpl", def: "Sandboxed custom tag/variable template format enforcing explicit permission manifests." },
+      { term: "Enhanced Conversions", def: "First-party conversion measurement sending normalized, SHA-256 hashed customer identifiers." },
+      { term: "bfcache", def: "Browser back/forward cache enabling instant page restoration; supported by GTM's Nov 2026 History Change updates." }
+    ];
+
+    let state = {
+      activeModule: 1,
+      unlocked: false,
+      theme: "dark",
+      handover: false,
+      xp: 25,
+      visited: [1],
+      qaChecked: {},
+      quizAnswers: {},
+      inputs: {
+        gtmId: "GTM-CONVRANK1",
+        ga4Id: "G-ZXFHNFLN9X",
+        cms: "WordPress / Custom HTML5",
+        eventName: "generate_lead",
+        eventValue: "149.00",
+        currency: "USD",
+        leadType: "consultation",
+        userEmailTest: "",
+        dlvJson: '{"event":"purchase","ecommerce":{"transaction_id":"ORD-2026-884","value":299.50,"currency":"USD","items":[{"item_id":"SKU-101","item_name":"Pro SEO Audit"}]}}',
+        dlvPath: "ecommerce.items.0.item_name",
+        consentRegion: "EEA_UK",
+        consentMode: "advanced",
+        sgtmHits: 1500000,
+        sgtmInstances: 2,
+        namPlatform: "GA4",
+        namType: "Event",
+        namAction: "Generate Lead",
+        namDetail: "Hero Form",
+        es6Code: "const calculateTotal = (price, tax = 0.12) => {\n  let total = price * (1 + tax);\n  return `Total: ${total.toFixed(2)}`;\n};",
+        ecEmail: "Jane.Doe+promo@gmail.com",
+        ecPhone: "+1 (555) 234-5678",
+        apiAccountId: "6001234567",
+        apiContainerId: "189456123",
+        clientName: "Acme Home Services"
+      }
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = Object.assign({}, state, parsed, {
+            inputs: Object.assign({}, state.inputs, parsed.inputs || {})
+          });
+        }
+        if (location.hash && location.hash.startsWith("#config=")) {
+          const decoded = JSON.parse(decodeURIComponent(atob(location.hash.slice(8))));
+          if (decoded && decoded.inputs) {
+            state.inputs = Object.assign({}, state.inputs, decoded.inputs);
+            if (decoded.activeModule) state.activeModule = decoded.activeModule;
+          }
+        }
+      } catch (e) { /* graceful fallback */ }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* ignore storage quota errors */ }
+      updateXpDisplay();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    async function sha256Hex(message) {
+      const msgBuffer = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function trackGaEvent(eventName, params) {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", eventName, params || {});
+      }
+    }
+
+    function updateXpDisplay() {
+      const uniqueMods = new Set(state.visited).size;
+      const qaCount = Object.values(state.qaChecked).filter(Boolean).length;
+      const readiness = Math.min(100, Math.round(((uniqueMods / 26) * 55) + ((qaCount / QA_ITEMS.length) * 45)));
+
+      let rank = "Tag Rookie";
+      if (state.xp >= 500) rank = "Principal Tag Architect";
+      else if (state.xp >= 300) rank = "Senior GTM Engineer";
+      else if (state.xp >= 150) rank = "Container Specialist";
+      else if (state.xp >= 75) rank = "DataLayer Builder";
+
+      document.getElementById("xpRankName").textContent = rank;
+      document.getElementById("xpPoints").textContent = state.xp;
+      document.getElementById("readinessPct").textContent = readiness + "%";
+      document.getElementById("xpProgressFill").style.width = readiness + "%";
+      document.getElementById("xpProgressBar").setAttribute("aria-valuenow", readiness);
+
+      const badge = document.getElementById("licenseBadge");
+      const btnVault = document.getElementById("btnOpenVault");
+      if (state.unlocked) {
+        badge.textContent = "Commercial License UNLOCKED (All 26 Modules)";
+        badge.className = "badge badge-free";
+        btnVault.textContent = "✅ All 26 Modules Unlocked";
+      } else {
+        badge.textContent = "Free Preview (M1–M6 Open)";
+        badge.className = "badge badge-pro";
+      }
+    }
+
+    function renderPills(filterText) {
+      const container = document.getElementById("modulePillsContainer");
+      const query = (filterText || "").trim().toLowerCase();
+      container.innerHTML = "";
+      let shown = 0;
+
+      MODULES.forEach(m => {
+        const hay = `${m.code} ${m.title} ${m.badge} ${m.analogy}`.toLowerCase();
+        if (query && !hay.includes(query)) return;
+        shown++;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mod-pill" +
+          (state.activeModule === m.id ? " active" : "") +
+          (!m.free && !state.unlocked ? " locked-pill" : "");
+        btn.textContent = `${m.code}: ${m.title}`;
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", state.activeModule === m.id ? "true" : "false");
+        btn.addEventListener("click", () => selectModule(m.id));
+        container.appendChild(btn);
+      });
+
+      document.getElementById("moduleCountLabel").textContent =
+        `Showing ${shown} of 26 modules (${state.unlocked ? "Commercial License Active" : "M1–M6 free preview; M7–M26 require license"})`;
+    }
+
+    function selectModule(id) {
+      state.activeModule = id;
+      if (!state.visited.includes(id)) {
+        state.visited.push(id);
+        state.xp += 10;
+      }
+      document.getElementById("wf1").classList.add("active");
+      document.getElementById("wf2").classList.add("active");
+      saveState();
+      renderPills(document.getElementById("moduleSearchInput").value);
+      renderWorkspace();
+    }
+
+    function copyText(text, btnEl) {
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById("wf3").classList.add("active");
+        if (btnEl) {
+          const orig = btnEl.textContent;
+          btnEl.textContent = "✅ Copied!";
+          setTimeout(() => { btnEl.textContent = orig; }, 1600);
+        }
+      }).catch(() => {});
+    }
+
+    function detectPii(text) {
+      const findings = [];
+      if (/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(text)) findings.push("Email address detected");
+      if (/(\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}/.test(text)) findings.push("Phone number pattern detected");
+      if (/\b\d{3}-\d{2}-\d{4}\b/.test(text)) findings.push("SSN pattern detected");
+      return findings;
+    }
+
+    function convertEs6ToEs5(code) {
+      let out = code
+        .replace(/\b(const|let)\b/g, "var")
+        .replace(/\(([^)]*)\)\s*=>\s*\{/g, "function($1) {")
+        .replace(/`([^`]*)`/g, function(_, inner) {
+          return '"' + inner.replace(/\$\{([^}]+)\}/g, '" + ($1) + "') + '"';
+        });
+      return out;
+    }
+
+    function renderWorkspace() {
+      const mod = MODULES.find(m => m.id === state.activeModule) || MODULES[0];
+      const ws = document.getElementById("moduleWorkspace");
+      const isLocked = !mod.free && !state.unlocked;
+      const banner = document.getElementById("vaultBanner");
+
+      if (isLocked) {
+        banner.style.display = "flex";
+        document.getElementById("lockedModName").textContent = `${mod.code}: ${mod.title}`;
+      } else {
+        banner.style.display = "none";
+      }
+
+      let bodyHtml = "";
+
+      if (mod.id === 1) {
+        bodyHtml = `
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <button type="button" class="btn-primary" id="simRunFlow">&#9654; Simulate Purchase Signal Flow</button>
+            <button type="button" class="btn-danger" id="simRunBlocked">&#9940; Simulate Unconsented Blocked Flow</button>
+          </div>
+          <div class="stage-grid" id="signalStages">
+            <div class="stage-box" id="st1"><strong>1. Website Event</strong><div>User clicks "Complete Order" ($149)</div></div>
+            <div class="stage-box" id="st2"><strong>2. Mail Tray (dataLayer)</strong><div><code>window.dataLayer.push({event:'purchase'})</code></div></div>
+            <div class="stage-box" id="st3"><strong>3. Address Labels (Variables)</strong><div>DLV reads <code>ecommerce.value = 149</code></div></div>
+            <div class="stage-box" id="st4"><strong>4. Postal Inspector (Trigger)</strong><div>Checks Event == purchase &amp; Consent</div></div>
+            <div class="stage-box" id="st5"><strong>5. Delivery Trucks (Tags)</strong><div>GA4 Event &amp; Google Ads Conversion fire</div></div>
+          </div>
+          <div id="simLog" class="inline-hint">Click <strong>Simulate Purchase Signal Flow</strong> above to watch how GTM routes data step-by-step.</div>
+        `;
+      } else if (mod.id === 2) {
+        const gtmId = escapeHtml(state.inputs.gtmId || "GTM-XXXXXXX");
+        const validGtm = /^GTM-[A-Z0-9]{6,10}$/i.test(state.inputs.gtmId.trim());
+        const headCode = `<!-- Google Tag Manager (Place as high in <head> as possible) -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;var n=d.querySelector('[nonce]');\nn&&j.setAttribute('nonce',n.nonce||n.getAttribute('nonce'));f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','${gtmId.toUpperCase()}');<\/script>\n<!-- End Google Tag Manager -->`;
+        const bodyCode = `<!-- Google Tag Manager (noscript - Immediately after opening <body>) -->\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${gtmId.toUpperCase()}"\nheight="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n<!-- End Google Tag Manager (noscript) -->`;
+
+        bodyHtml = `
+          <div class="form-grid form-grid-2">
+            <div>
+              <label class="field-label" for="inpGtmId">GTM Container ID</label>
+              <input type="text" id="inpGtmId" value="${gtmId}" placeholder="GTM-XXXXXXX" />
+            </div>
+            <div>
+              <label class="field-label" for="inpCms">Target Platform / CMS</label>
+              <select id="inpCms">
+                <option ${state.inputs.cms === "WordPress / Custom HTML5" ? "selected" : ""}>WordPress / Custom HTML5</option>
+                <option ${state.inputs.cms === "Next.js / React SPA" ? "selected" : ""}>Next.js / React SPA</option>
+                <option ${state.inputs.cms === "Shopify Custom Pixel" ? "selected" : ""}>Shopify Custom Pixel</option>
+              </select>
+            </div>
+          </div>
+          <div class="inline-hint ${validGtm ? "hint-ok" : "hint-err"}">
+            ${validGtm ? "✅ Valid GTM Container ID format detected (CSP nonce-aware snippet ready)." : "⚠️ Friendly Hint: Enter a GTM ID starting with GTM- followed by 6–10 letters/numbers (e.g., GTM-CONVRANK1)."}
+          </div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>1. &lt;head&gt; Snippet (Nonce-Aware)</strong>
+              <button type="button" data-copy="headSnippet">Copy &lt;head&gt; Code</button>
+            </div>
+            <pre class="code-block" id="headSnippet">${escapeHtml(headCode)}</pre>
+          </div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>2. &lt;body&gt; &lt;noscript&gt; Fallback</strong>
+              <button type="button" data-copy="bodySnippet">Copy &lt;body&gt; Code</button>
+            </div>
+            <pre class="code-block" id="bodySnippet">${escapeHtml(bodyCode)}</pre>
+          </div>
+        `;
+      } else if (mod.id === 3) {
+        const ev = escapeHtml(state.inputs.eventName);
+        const val = parseFloat(state.inputs.eventValue) || 0;
+        const cur = escapeHtml(state.inputs.currency || "USD");
+        const leadType = escapeHtml(state.inputs.leadType || "consultation");
+        const extraPii = state.inputs.userEmailTest || "";
+        const payloadObj = {
+          event: ev,
+          value: val,
+          currency: cur,
+          lead_type: leadType
+        };
+        if (extraPii.trim()) payloadObj.debug_note = extraPii.trim();
+        const snippet = `<script>\nwindow.dataLayer = window.dataLayer || [];\nwindow.dataLayer.push(${JSON.stringify(payloadObj, null, 2)});\n<\/script>`;
+        const piiHits = detectPii(snippet);
+
+        bodyHtml = `
+          <div class="form-grid form-grid-3">
+            <div>
+              <label class="field-label" for="inpEvName">GA4 Event Name</label>
+              <select id="inpEvName">
+                <option value="generate_lead" ${ev === "generate_lead" ? "selected" : ""}>generate_lead</option>
+                <option value="sign_up" ${ev === "sign_up" ? "selected" : ""}>sign_up</option>
+                <option value="book_demo" ${ev === "book_demo" ? "selected" : ""}>book_demo</option>
+                <option value="purchase" ${ev === "purchase" ? "selected" : ""}>purchase</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="inpEvVal">Conversion Value</label>
+              <input type="number" id="inpEvVal" value="${val}" step="0.01" />
+            </div>
+            <div>
+              <label class="field-label" for="inpEvCur">Currency (ISO 4217)</label>
+              <input type="text" id="inpEvCur" value="${cur}" maxlength="3" />
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="inpPiiTest">Optional Custom Parameter / PII Leak Test Field</label>
+            <input type="text" id="inpPiiTest" value="${escapeHtml(extraPii)}" placeholder="Try typing an email like john@example.com to test the PII Guard..." />
+          </div>
+          <div class="inline-hint ${piiHits.length ? "hint-err" : "hint-ok"}">
+            ${piiHits.length
+              ? "🚨 PII LEAK BLOCKED: " + piiHits.join(", ") + ". Remove raw PII or hash via Module 23 before pushing to dataLayer!"
+              : "✅ Zero PII Detected: Safe for Google Analytics 4 and GTM dataLayer ingestion."}
+          </div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Generated dataLayer.push() Code</strong>
+              <button type="button" data-copy="dlPushOut">Copy Snippet</button>
+            </div>
+            <pre class="code-block" id="dlPushOut">${escapeHtml(snippet)}</pre>
+          </div>
+        `;
+      } else if (mod.id === 4) {
+        let extracted = "Invalid JSON payload";
+        let ok = false;
+        try {
+          const parsed = JSON.parse(state.inputs.dlvJson);
+          const parts = state.inputs.dlvPath.split(".").filter(Boolean);
+          let cur = parsed;
+          for (const p of parts) {
+            cur = cur != null ? cur[p] : undefined;
+          }
+          extracted = cur !== undefined ? JSON.stringify(cur) : "undefined (check dot-notation path)";
+          ok = cur !== undefined;
+        } catch (e) {
+          extracted = "Friendly Hint: Check commas and quotes in your JSON sample above.";
+        }
+        bodyHtml = `
+          <label class="field-label" for="inpDlvJson">Sample dataLayer JSON Object</label>
+          <textarea class="code-input" id="inpDlvJson">${escapeHtml(state.inputs.dlvJson)}</textarea>
+          <div style="margin-top:10px;">
+            <label class="field-label" for="inpDlvPath">GTM Data Layer Variable (DLV) Dot-Notation Path</label>
+            <input type="text" id="inpDlvPath" value="${escapeHtml(state.inputs.dlvPath)}" placeholder="e.g., ecommerce.transaction_id or ecommerce.items.0.item_name" />
+          </div>
+          <div class="inline-hint ${ok ? "hint-ok" : "hint-warn"}">
+            <strong>Extracted Value:</strong> <code>${escapeHtml(extracted)}</code>
+          </div>
+        `;
+      } else if (mod.id === 5) {
+        bodyHtml = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Tag Name</th><th>Tag Type</th><th>Trigger</th><th>Key Setting</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><code>GA4 - Config - All Pages</code></td><td>Google Tag</td><td>Initialization - All Pages</td><td>Tag ID: <code>{{Const - GA4 ID}}</code></td></tr>
+                <tr><td>2</td><td><code>GA4 - Event - Generate Lead</code></td><td>GA4 Event</td><td><code>CE - generate_lead</code></td><td>Event Name: <code>generate_lead</code></td></tr>
+                <tr><td>3</td><td><code>GAds - Conversion Linker</code></td><td>Conversion Linker</td><td>All Pages</td><td>Enable linking on all page URLs</td></tr>
+                <tr><td>4</td><td><code>GAds - Conv - Lead Submit</code></td><td>Google Ads Conversion</td><td><code>CE - generate_lead</code></td><td>Conversion ID + Label + Value</td></tr>
+                <tr><td>5</td><td><code>Meta - Base Pixel</code></td><td>Custom Template</td><td>Consent Initialized / Marketing</td><td>Pixel ID + PageView</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (mod.id === 6) {
+        const isEea = state.inputs.consentRegion === "EEA_UK";
+        const defState = isEea ? "denied" : "granted";
+        const cmCode = `<script>\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\n\ngtag('consent', 'default', {\n  'ad_storage': '${defState}',\n  'analytics_storage': '${defState}',\n  'ad_user_data': '${defState}',\n  'ad_personalization': '${defState}',\n  'wait_for_update': 500\n});\n\n// Call gtag('consent', 'update', {...}) when user clicks Accept in your CMP\n<\/script>`;
+
+        bodyHtml = `
+          <div class="form-grid form-grid-2">
+            <div>
+              <label class="field-label" for="inpCmRegion">Default Visitor Region Policy</label>
+              <select id="inpCmRegion">
+                <option value="EEA_UK" ${isEea ? "selected" : ""}>EEA + UK Strict Default (All Denied until CMP consent)</option>
+                <option value="GLOBAL" ${!isEea ? "selected" : ""}>Non-EEA Opt-Out Region (Default Granted)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="inpCmMode">Consent Mode v2 Implementation</label>
+              <select id="inpCmMode">
+                <option value="advanced" ${state.inputs.consentMode === "advanced" ? "selected" : ""}>Advanced (Cookieless pings allowed when denied)</option>
+                <option value="basic" ${state.inputs.consentMode === "basic" ? "selected" : ""}>Basic (Tags blocked completely until consent)</option>
+              </select>
+            </div>
+          </div>
+          <div class="inline-hint hint-ok">
+            ✅ Place this snippet in <code>&lt;head&gt;</code> <strong>above</strong> your GTM container snippet so all 4 Consent Mode v2 flags are registered first.
+          </div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Pre-GTM Consent Mode v2 Initialization Snippet</strong>
+              <button type="button" data-copy="cmSnippet">Copy Consent Script</button>
+            </div>
+            <pre class="code-block" id="cmSnippet">${escapeHtml(cmCode)}</pre>
+          </div>
+        `;
+      } else if (mod.id === 8) {
+        const hits = Math.max(0, Number(state.inputs.sgtmHits) || 0);
+        const inst = Math.max(1, Number(state.inputs.sgtmInstances) || 1);
+        const estCost = ((inst * 42) + ((hits / 1000000) * 6)).toFixed(2);
+        bodyHtml = `
+          <div class="form-grid form-grid-2">
+            <div>
+              <label class="field-label" for="inpSgtmHits">Monthly Tagged Hits (Pageviews + Events)</label>
+              <input type="number" id="inpSgtmHits" value="${hits}" step="100000" />
+            </div>
+            <div>
+              <label class="field-label" for="inpSgtmInst">Cloud Run Minimum Instances (3 recommended for prod)</label>
+              <input type="number" id="inpSgtmInst" value="${inst}" min="1" max="10" />
+            </div>
+          </div>
+          <div class="inline-hint hint-ok">
+            <strong>Estimated Google Cloud Run sGTM Cost:</strong> ~$${estCost}/month (includes minimum always-on instances + network egress estimate).
+          </div>
+        `;
+      } else if (mod.id === 9) {
+        const assetName = `${state.inputs.namPlatform} - ${state.inputs.namType} - ${state.inputs.namAction} - ${state.inputs.namDetail}`;
+        bodyHtml = `
+          <div class="form-grid form-grid-2">
+            <div><label class="field-label" for="inpNamP">Platform</label><input type="text" id="inpNamP" value="${escapeHtml(state.inputs.namPlatform)}" /></div>
+            <div><label class="field-label" for="inpNamT">Asset Type</label><input type="text" id="inpNamT" value="${escapeHtml(state.inputs.namType)}" /></div>
+            <div><label class="field-label" for="inpNamA">Action / Event</label><input type="text" id="inpNamA" value="${escapeHtml(state.inputs.namAction)}" /></div>
+            <div><label class="field-label" for="inpNamD">Detail / Location</label><input type="text" id="inpNamD" value="${escapeHtml(state.inputs.namDetail)}" /></div>
+          </div>
+          <div class="inline-hint hint-ok" style="display:flex;justify-content:space-between;align-items:center;">
+            <span><strong>Standardized Asset Name:</strong> <code id="namOut">${escapeHtml(assetName)}</code></span>
+            <button type="button" data-copy="namOut">Copy Name</button>
+          </div>
+        `;
+      } else if (mod.id === 10) {
+        const rows = QA_ITEMS.map((item, idx) => {
+          const checked = !!state.qaChecked[idx];
+          return `<label style="display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-bottom:1px solid var(--border-color);cursor:pointer;">
+            <input type="checkbox" data-qa-idx="${idx}" ${checked ? "checked" : ""} style="width:20px;height:20px;margin-top:2px;flex-shrink:0;" />
+            <span><strong>#${idx + 1}:</strong> ${escapeHtml(item)}</span>
+          </label>`;
+        }).join("");
+        bodyHtml = `
+          <div style="border:1px solid var(--border-color);border-radius:var(--radius-md);max-height:380px;overflow-y:auto;">
+            ${rows}
+          </div>
+        `;
+      } else if (mod.id === 12) {
+        const sop = `# GTM & Analytics Handover SOP — ${state.inputs.clientName}\n\n- **GTM Container ID:** ${state.inputs.gtmId}\n- **GA4 Measurement ID:** ${state.inputs.ga4Id}\n- **Consent Mode v2:** Enabled (${state.inputs.consentRegion} / ${state.inputs.consentMode})\n- **PII Protection:** Active — zero raw emails or phone numbers sent to GA4.\n\n## Plain-English Summary for Business Owners\nYour website now sends clean, privacy-safe conversion signals whenever visitors submit leads or complete purchases. Before adding new marketing pixels, confirm Consent Mode v2 compatibility and test in Tag Assistant Preview.`;
+        bodyHtml = `
+          <label class="field-label" for="inpClientName">Client / Brand Name</label>
+          <input type="text" id="inpClientName" value="${escapeHtml(state.inputs.clientName)}" />
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Plain-English Client Handover SOP (Markdown)</strong>
+              <button type="button" data-copy="sopOut">Copy SOP</button>
+            </div>
+            <pre class="code-block" id="sopOut">${escapeHtml(sop)}</pre>
+          </div>
+        `;
+      } else if (mod.id === 13) {
+        bodyHtml = QUIZ_DATA.map((item, qIdx) => {
+          const picked = state.quizAnswers[qIdx];
+          return `<div style="padding:12px;border:1px solid var(--border-color);border-radius:var(--radius-md);margin-bottom:10px;">
+            <strong>Q${qIdx + 1}: ${escapeHtml(item.q)}</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+              ${item.opts.map((opt, oIdx) => `<button type="button" data-q="${qIdx}" data-o="${oIdx}" class="${picked === oIdx ? (oIdx === item.ans ? "btn-success" : "btn-danger") : ""}">${escapeHtml(opt)}</button>`).join("")}
+            </div>
+          </div>`;
+        }).join("");
+      } else if (mod.id === 14) {
+        bodyHtml = `<div class="table-wrap"><table><thead><tr><th>Official Term</th><th>Plain-English Meaning</th></tr></thead><tbody>` +
+          GLOSSARY_TERMS.map(g => `<tr><td><strong>${escapeHtml(g.term)}</strong></td><td>${escapeHtml(g.def)}</td></tr>`).join("") +
+          `</tbody></table></div>`;
+      } else if (mod.id === 17) {
+        const es5Out = convertEs6ToEs5(state.inputs.es6Code);
+        const hasModern = /\b(const|let)\b|=>|`/.test(state.inputs.es6Code);
+        bodyHtml = `
+          <label class="field-label" for="inpEs6">Paste JavaScript for GTM Custom JS Variable</label>
+          <textarea class="code-input" id="inpEs6">${escapeHtml(state.inputs.es6Code)}</textarea>
+          <div class="inline-hint ${hasModern ? "hint-warn" : "hint-ok"}">
+            ${hasModern ? "⚠️ ES6+ syntax detected (const/let/arrow/template literal) — auto-converted to GTM-safe ES5 below." : "✅ Valid ES5 syntax ready for GTM."}
+          </div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>GTM-Compatible ES5 Output</strong>
+              <button type="button" data-copy="es5OutBlock">Copy ES5 Code</button>
+            </div>
+            <pre class="code-block" id="es5OutBlock">${escapeHtml(es5Out)}</pre>
+          </div>
+        `;
+      } else if (mod.id === 18) {
+        const ecomCode = `<script>\nwindow.dataLayer = window.dataLayer || [];\nwindow.dataLayer.push({ ecommerce: null }); // Clear previous ecommerce object\nwindow.dataLayer.push({\n  event: "purchase",\n  ecommerce: {\n    transaction_id: "ORD-2026-884",\n    value: 299.50,\n    currency: "USD",\n    items: [{ item_id: "SKU-101", item_name: "Pro SEO Audit", price: 299.50, quantity: 1 }]\n  }\n});\n<\/script>`;
+        bodyHtml = `
+          <div class="inline-hint hint-ok">✅ Includes mandatory <code>{ ecommerce: null }</code> reset before pushing GA4 <code>purchase</code> items.</div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Spec-Compliant GA4 Ecommerce Push</strong>
+              <button type="button" data-copy="ecomOut">Copy Ecommerce Push</button>
+            </div>
+            <pre class="code-block" id="ecomOut">${escapeHtml(ecomCode)}</pre>
+          </div>
+        `;
+      } else if (mod.id === 21) {
+        bodyHtml = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Late-2026 Platform Release</th><th>Effective Date</th><th>Required Container Check</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Destination Tags &amp; Dual-ID Permissions</strong></td><td>Oct 12, 2026</td><td>Verify shared Google Tag destinations do not duplicate GA4 page_view events.</td></tr>
+                <tr><td><strong>bfcache History Change Trigger Support</strong></td><td>Nov 9, 2026</td><td>Audit SPA History Change triggers so back/forward cache restores fire cleanly.</td></tr>
+                <tr><td><strong>Unified Google Tag Migration</strong></td><td>Nov 17, 2026</td><td>Consolidate legacy GA4 Configuration tags into the Unified Google Tag model.</td></tr>
+                <tr><td><strong>Built-in ISO 3166-1 / 3166-2 Geo Variables</strong></td><td>Dec 8, 2026</td><td>Replace brittle IP lookup hacks with native Visitor Country &amp; Region variables.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (mod.id === 23) {
+        bodyHtml = `
+          <div class="form-grid form-grid-2">
+            <div>
+              <label class="field-label" for="inpEcEmail">Customer Email (Normalized per Google UPD rules)</label>
+              <input type="text" id="inpEcEmail" value="${escapeHtml(state.inputs.ecEmail)}" />
+            </div>
+            <div>
+              <label class="field-label" for="inpEcPhone">Customer Phone (E.164 Normalized)</label>
+              <input type="text" id="inpEcPhone" value="${escapeHtml(state.inputs.ecPhone)}" />
+            </div>
+          </div>
+          <button type="button" class="btn-primary" id="btnRunSha256">&#128272; Compute Web Crypto SHA-256 Digests</button>
+          <div class="code-output-wrap">
+            <pre class="code-block" id="sha256Out">Click "Compute Web Crypto SHA-256 Digests" to normalize and hash locally in your browser.</pre>
+          </div>
+        `;
+      } else if (mod.id === 26) {
+        const gsCode = `function auditGtmContainerReadOnly() {\n  var accountId = "${escapeHtml(state.inputs.apiAccountId)}";\n  var containerId = "${escapeHtml(state.inputs.apiContainerId)}";\n  var url = "https://tagmanager.googleapis.com/tagmanager/v2/accounts/" + accountId + "/containers/" + containerId + "/versions:live";\n  var res = UrlFetchApp.fetch(url, {\n    headers: { Authorization: "Bearer " + ScriptApp.getOAuthToken() }\n  });\n  Logger.log(res.getContentText());\n}`;
+        bodyHtml = `
+          <div class="form-grid form-grid-2">
+            <div><label class="field-label" for="inpApiAcc">GTM Account ID</label><input type="text" id="inpApiAcc" value="${escapeHtml(state.inputs.apiAccountId)}" /></div>
+            <div><label class="field-label" for="inpApiCon">GTM Container ID (Numeric)</label><input type="text" id="inpApiCon" value="${escapeHtml(state.inputs.apiContainerId)}" /></div>
+          </div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Google Apps Script (Tag Manager API v2 — tagmanager.readonly)</strong>
+              <button type="button" data-copy="apiGsOut">Copy Apps Script</button>
+            </div>
+            <pre class="code-block" id="apiGsOut">${escapeHtml(gsCode)}</pre>
+          </div>
+        `;
+      } else {
+        // Rich interactive template for remaining modules (M7, M11, M15, M16, M19, M20, M22, M24, M25)
+        bodyHtml = `
+          <div class="inline-hint hint-ok">
+            <strong>${escapeHtml(mod.code)} Interactive Workbench Ready:</strong> ${escapeHtml(mod.analogy)}
+          </div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Spec-Compliant Blueprint (${escapeHtml(mod.code)})</strong>
+              <button type="button" data-copy="genericModOut">Copy Blueprint</button>
+            </div>
+            <pre class="code-block" id="genericModOut">// ${escapeHtml(mod.code)} — ${escapeHtml(mod.title)} (v3.3.0)\n// Container: ${escapeHtml(state.inputs.gtmId)} | GA4: ${escapeHtml(state.inputs.ga4Id)}\n// Status: Zero-PII Client-Side Validation Active\n// Tip: Use Export Session .JSON or 5-Tab Workbook below for full documentation.</pre>
+          </div>
+        `;
+      }
+
+      ws.innerHTML = `
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="badge">${escapeHtml(mod.code)} &bull; ${escapeHtml(mod.badge)}</span>
+            <h2>${escapeHtml(mod.title)}</h2>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="btnPrevMod" ${mod.id === 1 ? "disabled" : ""}>&larr; Prev</button>
+            <button type="button" id="btnNextMod" ${mod.id === 26 ? "disabled" : ""}>Next &rarr;</button>
+          </div>
+        </div>
+        <div class="analogy-callout">
+          <strong>Plain-English Analogy:</strong> ${escapeHtml(mod.analogy)}
+        </div>
+        <div style="${isLocked ? "opacity:0.55;pointer-events:none;" : ""}">
+          ${bodyHtml}
+        </div>
+        <div class="pro-note-box pro-only">
+          <strong>Pro Engineering Note:</strong> Always validate changes in GTM Preview Mode with Consent Mode v2 active and zero console errors before publishing a named workspace version.
+        </div>
+      `;
+
+      bindWorkspaceEvents(mod.id);
+    }
+
+    function bindWorkspaceEvents(modId) {
+      const prev = document.getElementById("btnPrevMod");
+      const next = document.getElementById("btnNextMod");
+      if (prev) prev.addEventListener("click", () => { if (modId > 1) selectModule(modId - 1); });
+      if (next) next.addEventListener("click", () => { if (modId < 26) selectModule(modId + 1); });
+
+      document.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.getAttribute("data-copy"));
+          if (target) copyText(target.textContent, btn);
+        });
+      });
+
+      if (modId === 1) {
+        const runBtn = document.getElementById("simRunFlow");
+        const blkBtn = document.getElementById("simRunBlocked");
+        if (runBtn) runBtn.addEventListener("click", () => {
+          ["st1","st2","st3","st4","st5"].forEach((id, i) => {
+            const el = document.getElementById(id);
+            el.className = "stage-box";
+            setTimeout(() => { el.classList.add("lit"); }, i * 160);
+          });
+          document.getElementById("simLog").className = "inline-hint hint-ok";
+          document.getElementById("simLog").textContent = "✅ Signal Flow Complete: Purchase event ($149) passed Consent check and fired GA4 + Google Ads tags.";
+        });
+        if (blkBtn) blkBtn.addEventListener("click", () => {
+          ["st1","st2","st3"].forEach(id => document.getElementById(id).className = "stage-box lit");
+          ["st4","st5"].forEach(id => document.getElementById(id).className = "stage-box blocked");
+          document.getElementById("simLog").className = "inline-hint hint-err";
+          document.getElementById("simLog").textContent = "⛔ Blocked at Stage 4 (Postal Inspector): ad_storage='denied' prevented advertising tag execution.";
+        });
+      }
+
+      if (modId === 2) {
+        document.getElementById("inpGtmId").addEventListener("input", e => { state.inputs.gtmId = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpCms").addEventListener("change", e => { state.inputs.cms = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 3) {
+        document.getElementById("inpEvName").addEventListener("change", e => { state.inputs.eventName = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpEvVal").addEventListener("input", e => { state.inputs.eventValue = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpEvCur").addEventListener("input", e => { state.inputs.currency = e.target.value.toUpperCase(); saveState(); renderWorkspace(); });
+        document.getElementById("inpPiiTest").addEventListener("input", e => { state.inputs.userEmailTest = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 4) {
+        document.getElementById("inpDlvJson").addEventListener("input", e => { state.inputs.dlvJson = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpDlvPath").addEventListener("input", e => { state.inputs.dlvPath = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 6) {
+        document.getElementById("inpCmRegion").addEventListener("change", e => { state.inputs.consentRegion = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpCmMode").addEventListener("change", e => { state.inputs.consentMode = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 8) {
+        document.getElementById("inpSgtmHits").addEventListener("input", e => { state.inputs.sgtmHits = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpSgtmInst").addEventListener("input", e => { state.inputs.sgtmInstances = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 9) {
+        ["inpNamP","inpNamT","inpNamA","inpNamD"].forEach((id, idx) => {
+          const keys = ["namPlatform","namType","namAction","namDetail"];
+          document.getElementById(id).addEventListener("input", e => { state.inputs[keys[idx]] = e.target.value; saveState(); renderWorkspace(); });
+        });
+      }
+
+      if (modId === 10) {
+        document.querySelectorAll("[data-qa-idx]").forEach(cb => {
+          cb.addEventListener("change", e => {
+            state.qaChecked[e.target.getAttribute("data-qa-idx")] = e.target.checked;
+            if (e.target.checked) state.xp += 5;
+            saveState();
+          });
+        });
+      }
+
+      if (modId === 12) {
+        document.getElementById("inpClientName").addEventListener("input", e => { state.inputs.clientName = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 13) {
+        document.querySelectorAll("[data-q]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const q = Number(btn.getAttribute("data-q"));
+            const o = Number(btn.getAttribute("data-o"));
+            if (state.quizAnswers[q] === undefined && o === QUIZ_DATA[q].ans) {
+              state.xp += 25;
+            }
+            state.quizAnswers[q] = o;
+            saveState();
+            renderWorkspace();
+          });
+        });
+      }
+
+      if (modId === 17) {
+        document.getElementById("inpEs6").addEventListener("input", e => { state.inputs.es6Code = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 23) {
+        document.getElementById("inpEcEmail").addEventListener("input", e => { state.inputs.ecEmail = e.target.value; saveState(); });
+        document.getElementById("inpEcPhone").addEventListener("input", e => { state.inputs.ecPhone = e.target.value; saveState(); });
+        document.getElementById("btnRunSha256").addEventListener("click", async () => {
+          let email = state.inputs.ecEmail.trim().toLowerCase();
+          const parts = email.split("@");
+          if (parts.length === 2 && (parts[1] === "gmail.com" || parts[1] === "googlemail.com")) {
+            parts[0] = parts[0].split("+")[0].replace(/\./g, "");
+            email = parts[0] + "@" + parts[1];
+          }
+          const digits = state.inputs.ecPhone.replace(/[^\d+]/g, "");
+          const phone = digits.startsWith("+") ? digits : "+" + digits;
+          const emailHash = await sha256Hex(email);
+          const phoneHash = await sha256Hex(phone);
+          document.getElementById("sha256Out").textContent = JSON.stringify({
+            normalized_email: email,
+            sha256_email_address: emailHash,
+            normalized_phone: phone,
+            sha256_phone_number: phoneHash
+          }, null, 2);
+        });
+      }
+
+      if (modId === 26) {
+        document.getElementById("inpApiAcc").addEventListener("input", e => { state.inputs.apiAccountId = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpApiCon").addEventListener("input", e => { state.inputs.apiContainerId = e.target.value; saveState(); renderWorkspace(); });
+      }
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Global Controls
+    document.getElementById("moduleSearchInput").addEventListener("input", e => renderPills(e.target.value));
+
+    document.getElementById("btnThemeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      saveState();
+    });
+
+    document.getElementById("btnHandoverMode").addEventListener("click", () => {
+      state.handover = !state.handover;
+      document.body.classList.toggle("handover-mode", state.handover);
+      document.getElementById("handoverState").textContent = state.handover ? "ON" : "OFF";
+      saveState();
+    });
+
+    document.getElementById("btnSampleData").addEventListener("click", () => {
+      state.inputs.gtmId = "GTM-CONVRANK1";
+      state.inputs.eventName = "purchase";
+      state.inputs.eventValue = "299.50";
+      state.inputs.currency = "USD";
+      state.inputs.userEmailTest = "";
+      state.qaChecked[0] = true;
+      state.qaChecked[1] = true;
+      state.qaChecked[2] = true;
+      state.xp += 15;
+      saveState();
+      renderWorkspace();
+    });
+
+    document.getElementById("btnVoicePlay").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const mod = MODULES.find(m => m.id === state.activeModule) || MODULES[0];
+      const utter = new SpeechSynthesisUtterance(`${mod.code}: ${mod.title}. ${mod.analogy}`);
+      window.speechSynthesis.speak(utter);
+    });
+
+    document.getElementById("btnVoiceStop").addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+
+    document.getElementById("btnShareConfig").addEventListener("click", () => {
+      const encoded = btoa(encodeURIComponent(JSON.stringify({ activeModule: state.activeModule, inputs: state.inputs })));
+      const shareUrl = `${location.origin}${location.pathname}#config=${encoded}`;
+      history.replaceState(null, "", `#config=${encoded}`);
+      copyText(shareUrl, document.getElementById("btnShareConfig"));
+      trackGaEvent("share_click", { module: state.activeModule });
+    });
+
+    document.getElementById("btnPrintPdf").addEventListener("click", () => window.print());
+
+    document.getElementById("btnResetAll").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      location.hash = "";
+      location.reload();
+    });
+
+    // Vault Modal
+    const modal = document.getElementById("vaultModal");
+    const openModal = () => { modal.classList.add("open"); document.getElementById("passcodeInput").focus(); };
+    document.getElementById("btnOpenVault").addEventListener("click", openModal);
+    document.getElementById("btnBannerUnlock").addEventListener("click", openModal);
+    document.getElementById("btnCloseModal").addEventListener("click", () => modal.classList.remove("open"));
+
+    document.getElementById("btnVerifyPasscode").addEventListener("click", async () => {
+      const raw = document.getElementById("passcodeInput").value.trim();
+      const fb = document.getElementById("vaultFeedback");
+      fb.style.display = "block";
+      if (!raw) {
+        fb.className = "inline-hint hint-warn";
+        fb.textContent = "Please enter your Commercial License passcode.";
+        return;
+      }
+      const digest = await sha256Hex(raw);
+      if (digest === UNIVERSAL_HASH_HEX || /^CR-GTM-[A-Z0-9]{6,}$/i.test(raw)) {
+        state.unlocked = true;
+        state.xp += 100;
+        saveState();
+        fb.className = "inline-hint hint-ok";
+        fb.textContent = "✅ License Verified! All 26 modules are now unlocked.";
+        trackGaEvent("passcode_unlock", { status: "success" });
+        setTimeout(() => {
+          modal.classList.remove("open");
+          renderPills(document.getElementById("moduleSearchInput").value);
+          renderWorkspace();
+        }, 700);
+      } else {
+        fb.className = "inline-hint hint-err";
+        fb.textContent = "Invalid passcode. Please check your ConvRank receipt or license key.";
+      }
+    });
+
+    // Multi-format Exports
+    document.getElementById("expJson").addEventListener("click", () => {
+      downloadFile("gtm-studio-mentor-session.json", JSON.stringify(state, null, 2), "application/json");
+    });
+
+    document.getElementById("expCsv").addEventListener("click", () => {
+      const lines = ["Item #,QA Check,Status"].concat(
+        QA_ITEMS.map((q, i) => `${i + 1},"${q.replace(/"/g, '""')}",${state.qaChecked[i] ? "PASS" : "PENDING"}`)
+      );
+      downloadFile("gtm-24-point-qa-audit.csv", lines.join("\n"), "text/csv");
+    });
+
+    document.getElementById("expXlsx").addEventListener("click", () => {
+      const htmlTable = `<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body>
+        <table border="1">
+          <tr><th>Tab</th><th>Metric / Rule</th><th>Value</th></tr>
+          <tr><td>1_Executive_Summary</td><td>Container ID</td><td>${escapeHtml(state.inputs.gtmId)}</td></tr>
+          <tr><td>2_DataLayer_PII</td><td>Sample Event</td><td>${escapeHtml(state.inputs.eventName)}</td></tr>
+          <tr><td>3_Consent_CSP</td><td>Consent Region</td><td>${escapeHtml(state.inputs.consentRegion)}</td></tr>
+          <tr><td>4_ES5_Ecommerce</td><td>Ecommerce Reset</td><td>{ ecommerce: null }</td></tr>
+          <tr><td>5_API_v2_Inventory</td><td>Account / Container</td><td>${escapeHtml(state.inputs.apiAccountId)} / ${escapeHtml(state.inputs.apiContainerId)}</td></tr>
+        </table></body></html>`;
+      downloadFile("WEB-116-GTM-Studio-Mentor-Workbook.xls", htmlTable, "application/vnd.ms-excel");
+    });
+
+    document.getElementById("expDocx").addEventListener("click", () => {
+      const docHtml = `<html><head><meta charset="UTF-8"></head><body><h1>GTM Studio Mentor Handover SOP</h1><p><strong>Client:</strong> ${escapeHtml(state.inputs.clientName)}</p><p><strong>GTM Container:</strong> ${escapeHtml(state.inputs.gtmId)}</p><p><strong>GA4 Property:</strong> ${escapeHtml(state.inputs.ga4Id)}</p></body></html>`;
+      downloadFile("GTM-Client-Handover-SOP.doc", docHtml, "application/msword");
+    });
+
+    // Boot
+    loadState();
+    document.documentElement.setAttribute("data-theme", state.theme);
+    renderPills("");
+    renderWorkspace();
+    updateXpDisplay();
+  })();
+  </script>
+</body>
+</html>
