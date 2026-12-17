@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GTM Studio Mentor & Helper: Beginner to Pro (26-Module Suite)</title>
   <meta name="description" content="Master Google Tag Manager with a 26-module workbench: signal flow simulator, PII leak guard, Consent Mode v2, sGTM, ES5 linter, GA4 ecommerce & API v2 scripts." />
-  <link rel="canonical" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro.html" />
-  <link rel="icon" href="https://scontent.fmnl8-5.fna.fbcdn.net/v/t39.30808-6/935781956_1111612171880344_4580076792806758257_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=AJPjxw3QEV4Q7kNvwEJ37dl&_nc_oc=AdohJ1mHfTvHVOZL5AHS-7vyKsOOe7CBxpxS-obgBksBUNrM9BoB8Tlgxf7S2tN1ZzA&_nc_zt=23&_nc_ht=scontent.fmnl8-5.fna&_nc_gid=2fjVcfd5DASGoqeg-7CJ6g&_nc_ss=7b3a8&oh=00_AQUPqiUynj0944YQXi0Wv_pT51Qev7QdI_Nl6X1SMZ0kbg&oe=6B236D92" />
+  <link rel="canonical" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' rx='12' fill='%231E3A5F'/%3E%3C/svg%3E" />
 
   <!-- Open Graph & Twitter -->
   <meta property="og:type" content="website" />
@@ -173,7 +173,7 @@
   </script>
 
   <!-- Shared Site Shell -->
-  <script src="/site-shell.js" defer></script>
+  <script src="/shared/layout-loader.js" defer></script>
 
   <style>
     :root {
@@ -929,6 +929,7 @@
       .workspace-card, article#content-guide { border: none !important; box-shadow: none !important; }
     }
   </style>
+  <link rel="stylesheet" href="/shared/layout.css">
 </head>
 <body>
   <div id="site-header"></div>
@@ -954,7 +955,7 @@
     <section class="hero-card" aria-labelledby="app-heading">
       <div class="hero-top">
         <div class="hero-brand">
-          <img class="hero-icon" src="https://scontent.fmnl8-5.fna.fbcdn.net/v/t39.30808-6/935781956_1111612171880344_4580076792806758257_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=AJPjxw3QEV4Q7kNvwEJ37dl&_nc_oc=AdohJ1mHfTvHVOZL5AHS-7vyKsOOe7CBxpxS-obgBksBUNrM9BoB8Tlgxf7S2tN1ZzA&_nc_zt=23&_nc_ht=scontent.fmnl8-5.fna&_nc_gid=2fjVcfd5DASGoqeg-7CJ6g&_nc_ss=7b3a8&oh=00_AQUPqiUynj0944YQXi0Wv_pT51Qev7QdI_Nl6X1SMZ0kbg&oe=6B236D92" alt="GTM Studio Mentor & Helper icon" />
+          <img class="hero-icon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' rx='12' fill='%231E3A5F'/%3E%3C/svg%3E" alt="GTM Studio Mentor & Helper icon" />
           <div>
             <div class="badge-row">
               <span class="badge">WEB-116 &bull; v3.3.0</span>
@@ -1355,7 +1356,8 @@
     ];
 
     const QUIZ_DATA = [
-      { q: "Where must gtag('consent', 'default', ...) be placed relative to the GTM container snippet?", opts: ["Below </body>", "Inside <head> BEFORE the GTM snippet", "Inside a Custom HTML tag inside GTM"], ans: 1 },
+      { q: "Where must gtag('consent', 'default', ...) be placed relative to the GTM container snippet?", opts: ["Below   <script src="/site-shell.js" defer><\/script>
+</body>", "Inside <head> BEFORE the GTM snippet", "Inside a Custom HTML tag inside GTM"], ans: 1 },
       { q: "Which JavaScript syntax causes GTM's Custom JavaScript compiler to fail?", opts: ["var x = 10;", "const fn = () => true;", "function() { return true; }"], ans: 1 },
       { q: "Why push { ecommerce: null } before a GA4 purchase event?", opts: ["To reset GA4 session timeout", "To prevent previous ecommerce items from bleeding into the new push", "To disable Consent Mode"], ans: 1 },
       { q: "Which OAuth scope is safest for read-only multi-container audits in Tag Manager API v2?", opts: ["tagmanager.publish", "tagmanager.readonly", "tagmanager.manage.users"], ans: 1 },
@@ -2213,6 +2215,1439 @@
     renderWorkspace();
     updateXpDisplay();
   })();
-  </script>
+  <\/script>\nwindow.dataLayer = window.dataLayer || [];\nwindow.dataLayer.push(${JSON.stringify(payloadObj, null, 2)});\n<\/script>`;
+        const piiHits = detectPii(snippet);
+
+        bodyHtml = `
+          <div class="form-grid form-grid-3">
+            <div>
+              <label class="field-label" for="inpEvName">GA4 Event Name</label>
+              <select id="inpEvName">
+                <option value="generate_lead" ${ev === "generate_lead" ? "selected" : ""}>generate_lead</option>
+                <option value="sign_up" ${ev === "sign_up" ? "selected" : ""}>sign_up</option>
+                <option value="book_demo" ${ev === "book_demo" ? "selected" : ""}>book_demo</option>
+                <option value="purchase" ${ev === "purchase" ? "selected" : ""}>purchase</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="inpEvVal">Conversion Value</label>
+              <input type="number" id="inpEvVal" value="${val}" step="0.01" />
+            </div>
+            <div>
+              <label class="field-label" for="inpEvCur">Currency (ISO 4217)</label>
+              <input type="text" id="inpEvCur" value="${cur}" maxlength="3" />
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="inpPiiTest">Optional Custom Parameter / PII Leak Test Field</label>
+            <input type="text" id="inpPiiTest" value="${escapeHtml(extraPii)}" placeholder="Try typing an email like john@example.com to test the PII Guard..." />
+          </div>
+          <div class="inline-hint ${piiHits.length ? "hint-err" : "hint-ok"}">
+            ${piiHits.length
+              ? "🚨 PII LEAK BLOCKED: " + piiHits.join(", ") + ". Remove raw PII or hash via Module 23 before pushing to dataLayer!"
+              : "✅ Zero PII Detected: Safe for Google Analytics 4 and GTM dataLayer ingestion."}
+          </div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Generated dataLayer.push() Code</strong>
+              <button type="button" data-copy="dlPushOut">Copy Snippet</button>
+            </div>
+            <pre class="code-block" id="dlPushOut">${escapeHtml(snippet)}</pre>
+          </div>
+        `;
+      } else if (mod.id === 4) {
+        let extracted = "Invalid JSON payload";
+        let ok = false;
+        try {
+          const parsed = JSON.parse(state.inputs.dlvJson);
+          const parts = state.inputs.dlvPath.split(".").filter(Boolean);
+          let cur = parsed;
+          for (const p of parts) {
+            cur = cur != null ? cur[p] : undefined;
+          }
+          extracted = cur !== undefined ? JSON.stringify(cur) : "undefined (check dot-notation path)";
+          ok = cur !== undefined;
+        } catch (e) {
+          extracted = "Friendly Hint: Check commas and quotes in your JSON sample above.";
+        }
+        bodyHtml = `
+          <label class="field-label" for="inpDlvJson">Sample dataLayer JSON Object</label>
+          <textarea class="code-input" id="inpDlvJson">${escapeHtml(state.inputs.dlvJson)}</textarea>
+          <div style="margin-top:10px;">
+            <label class="field-label" for="inpDlvPath">GTM Data Layer Variable (DLV) Dot-Notation Path</label>
+            <input type="text" id="inpDlvPath" value="${escapeHtml(state.inputs.dlvPath)}" placeholder="e.g., ecommerce.transaction_id or ecommerce.items.0.item_name" />
+          </div>
+          <div class="inline-hint ${ok ? "hint-ok" : "hint-warn"}">
+            <strong>Extracted Value:</strong> <code>${escapeHtml(extracted)}</code>
+          </div>
+        `;
+      } else if (mod.id === 5) {
+        bodyHtml = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Tag Name</th><th>Tag Type</th><th>Trigger</th><th>Key Setting</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><code>GA4 - Config - All Pages</code></td><td>Google Tag</td><td>Initialization - All Pages</td><td>Tag ID: <code>{{Const - GA4 ID}}</code></td></tr>
+                <tr><td>2</td><td><code>GA4 - Event - Generate Lead</code></td><td>GA4 Event</td><td><code>CE - generate_lead</code></td><td>Event Name: <code>generate_lead</code></td></tr>
+                <tr><td>3</td><td><code>GAds - Conversion Linker</code></td><td>Conversion Linker</td><td>All Pages</td><td>Enable linking on all page URLs</td></tr>
+                <tr><td>4</td><td><code>GAds - Conv - Lead Submit</code></td><td>Google Ads Conversion</td><td><code>CE - generate_lead</code></td><td>Conversion ID + Label + Value</td></tr>
+                <tr><td>5</td><td><code>Meta - Base Pixel</code></td><td>Custom Template</td><td>Consent Initialized / Marketing</td><td>Pixel ID + PageView</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (mod.id === 6) {
+        const isEea = state.inputs.consentRegion === "EEA_UK";
+        const defState = isEea ? "denied" : "granted";
+        const cmCode = `<script>\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\n\ngtag('consent', 'default', {\n  'ad_storage': '${defState}',\n  'analytics_storage': '${defState}',\n  'ad_user_data': '${defState}',\n  'ad_personalization': '${defState}',\n  'wait_for_update': 500\n});\n\n// Call gtag('consent', 'update', {...}) when user clicks Accept in your CMP\n<\/script>`;
+
+        bodyHtml = `
+          <div class="form-grid form-grid-2">
+            <div>
+              <label class="field-label" for="inpCmRegion">Default Visitor Region Policy</label>
+              <select id="inpCmRegion">
+                <option value="EEA_UK" ${isEea ? "selected" : ""}>EEA + UK Strict Default (All Denied until CMP consent)</option>
+                <option value="GLOBAL" ${!isEea ? "selected" : ""}>Non-EEA Opt-Out Region (Default Granted)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="inpCmMode">Consent Mode v2 Implementation</label>
+              <select id="inpCmMode">
+                <option value="advanced" ${state.inputs.consentMode === "advanced" ? "selected" : ""}>Advanced (Cookieless pings allowed when denied)</option>
+                <option value="basic" ${state.inputs.consentMode === "basic" ? "selected" : ""}>Basic (Tags blocked completely until consent)</option>
+              </select>
+            </div>
+          </div>
+          <div class="inline-hint hint-ok">
+            ✅ Place this snippet in <code>&lt;head&gt;</code> <strong>above</strong> your GTM container snippet so all 4 Consent Mode v2 flags are registered first.
+          </div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Pre-GTM Consent Mode v2 Initialization Snippet</strong>
+              <button type="button" data-copy="cmSnippet">Copy Consent Script</button>
+            </div>
+            <pre class="code-block" id="cmSnippet">${escapeHtml(cmCode)}</pre>
+          </div>
+        `;
+      } else if (mod.id === 8) {
+        const hits = Math.max(0, Number(state.inputs.sgtmHits) || 0);
+        const inst = Math.max(1, Number(state.inputs.sgtmInstances) || 1);
+        const estCost = ((inst * 42) + ((hits / 1000000) * 6)).toFixed(2);
+        bodyHtml = `
+          <div class="form-grid form-grid-2">
+            <div>
+              <label class="field-label" for="inpSgtmHits">Monthly Tagged Hits (Pageviews + Events)</label>
+              <input type="number" id="inpSgtmHits" value="${hits}" step="100000" />
+            </div>
+            <div>
+              <label class="field-label" for="inpSgtmInst">Cloud Run Minimum Instances (3 recommended for prod)</label>
+              <input type="number" id="inpSgtmInst" value="${inst}" min="1" max="10" />
+            </div>
+          </div>
+          <div class="inline-hint hint-ok">
+            <strong>Estimated Google Cloud Run sGTM Cost:</strong> ~$${estCost}/month (includes minimum always-on instances + network egress estimate).
+          </div>
+        `;
+      } else if (mod.id === 9) {
+        const assetName = `${state.inputs.namPlatform} - ${state.inputs.namType} - ${state.inputs.namAction} - ${state.inputs.namDetail}`;
+        bodyHtml = `
+          <div class="form-grid form-grid-2">
+            <div><label class="field-label" for="inpNamP">Platform</label><input type="text" id="inpNamP" value="${escapeHtml(state.inputs.namPlatform)}" /></div>
+            <div><label class="field-label" for="inpNamT">Asset Type</label><input type="text" id="inpNamT" value="${escapeHtml(state.inputs.namType)}" /></div>
+            <div><label class="field-label" for="inpNamA">Action / Event</label><input type="text" id="inpNamA" value="${escapeHtml(state.inputs.namAction)}" /></div>
+            <div><label class="field-label" for="inpNamD">Detail / Location</label><input type="text" id="inpNamD" value="${escapeHtml(state.inputs.namDetail)}" /></div>
+          </div>
+          <div class="inline-hint hint-ok" style="display:flex;justify-content:space-between;align-items:center;">
+            <span><strong>Standardized Asset Name:</strong> <code id="namOut">${escapeHtml(assetName)}</code></span>
+            <button type="button" data-copy="namOut">Copy Name</button>
+          </div>
+        `;
+      } else if (mod.id === 10) {
+        const rows = QA_ITEMS.map((item, idx) => {
+          const checked = !!state.qaChecked[idx];
+          return `<label style="display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-bottom:1px solid var(--border-color);cursor:pointer;">
+            <input type="checkbox" data-qa-idx="${idx}" ${checked ? "checked" : ""} style="width:20px;height:20px;margin-top:2px;flex-shrink:0;" />
+            <span><strong>#${idx + 1}:</strong> ${escapeHtml(item)}</span>
+          </label>`;
+        }).join("");
+        bodyHtml = `
+          <div style="border:1px solid var(--border-color);border-radius:var(--radius-md);max-height:380px;overflow-y:auto;">
+            ${rows}
+          </div>
+        `;
+      } else if (mod.id === 12) {
+        const sop = `# GTM & Analytics Handover SOP — ${state.inputs.clientName}\n\n- **GTM Container ID:** ${state.inputs.gtmId}\n- **GA4 Measurement ID:** ${state.inputs.ga4Id}\n- **Consent Mode v2:** Enabled (${state.inputs.consentRegion} / ${state.inputs.consentMode})\n- **PII Protection:** Active — zero raw emails or phone numbers sent to GA4.\n\n## Plain-English Summary for Business Owners\nYour website now sends clean, privacy-safe conversion signals whenever visitors submit leads or complete purchases. Before adding new marketing pixels, confirm Consent Mode v2 compatibility and test in Tag Assistant Preview.`;
+        bodyHtml = `
+          <label class="field-label" for="inpClientName">Client / Brand Name</label>
+          <input type="text" id="inpClientName" value="${escapeHtml(state.inputs.clientName)}" />
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Plain-English Client Handover SOP (Markdown)</strong>
+              <button type="button" data-copy="sopOut">Copy SOP</button>
+            </div>
+            <pre class="code-block" id="sopOut">${escapeHtml(sop)}</pre>
+          </div>
+        `;
+      } else if (mod.id === 13) {
+        bodyHtml = QUIZ_DATA.map((item, qIdx) => {
+          const picked = state.quizAnswers[qIdx];
+          return `<div style="padding:12px;border:1px solid var(--border-color);border-radius:var(--radius-md);margin-bottom:10px;">
+            <strong>Q${qIdx + 1}: ${escapeHtml(item.q)}</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+              ${item.opts.map((opt, oIdx) => `<button type="button" data-q="${qIdx}" data-o="${oIdx}" class="${picked === oIdx ? (oIdx === item.ans ? "btn-success" : "btn-danger") : ""}">${escapeHtml(opt)}</button>`).join("")}
+            </div>
+          </div>`;
+        }).join("");
+      } else if (mod.id === 14) {
+        bodyHtml = `<div class="table-wrap"><table><thead><tr><th>Official Term</th><th>Plain-English Meaning</th></tr></thead><tbody>` +
+          GLOSSARY_TERMS.map(g => `<tr><td><strong>${escapeHtml(g.term)}</strong></td><td>${escapeHtml(g.def)}</td></tr>`).join("") +
+          `</tbody></table></div>`;
+      } else if (mod.id === 17) {
+        const es5Out = convertEs6ToEs5(state.inputs.es6Code);
+        const hasModern = /\b(const|let)\b|=>|`/.test(state.inputs.es6Code);
+        bodyHtml = `
+          <label class="field-label" for="inpEs6">Paste JavaScript for GTM Custom JS Variable</label>
+          <textarea class="code-input" id="inpEs6">${escapeHtml(state.inputs.es6Code)}</textarea>
+          <div class="inline-hint ${hasModern ? "hint-warn" : "hint-ok"}">
+            ${hasModern ? "⚠️ ES6+ syntax detected (const/let/arrow/template literal) — auto-converted to GTM-safe ES5 below." : "✅ Valid ES5 syntax ready for GTM."}
+          </div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>GTM-Compatible ES5 Output</strong>
+              <button type="button" data-copy="es5OutBlock">Copy ES5 Code</button>
+            </div>
+            <pre class="code-block" id="es5OutBlock">${escapeHtml(es5Out)}</pre>
+          </div>
+        `;
+      } else if (mod.id === 18) {
+        const ecomCode = `<script>\nwindow.dataLayer = window.dataLayer || [];\nwindow.dataLayer.push({ ecommerce: null }); // Clear previous ecommerce object\nwindow.dataLayer.push({\n  event: "purchase",\n  ecommerce: {\n    transaction_id: "ORD-2026-884",\n    value: 299.50,\n    currency: "USD",\n    items: [{ item_id: "SKU-101", item_name: "Pro SEO Audit", price: 299.50, quantity: 1 }]\n  }\n});\n<\/script>`;
+        bodyHtml = `
+          <div class="inline-hint hint-ok">✅ Includes mandatory <code>{ ecommerce: null }</code> reset before pushing GA4 <code>purchase</code> items.</div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Spec-Compliant GA4 Ecommerce Push</strong>
+              <button type="button" data-copy="ecomOut">Copy Ecommerce Push</button>
+            </div>
+            <pre class="code-block" id="ecomOut">${escapeHtml(ecomCode)}</pre>
+          </div>
+        `;
+      } else if (mod.id === 21) {
+        bodyHtml = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Late-2026 Platform Release</th><th>Effective Date</th><th>Required Container Check</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Destination Tags &amp; Dual-ID Permissions</strong></td><td>Oct 12, 2026</td><td>Verify shared Google Tag destinations do not duplicate GA4 page_view events.</td></tr>
+                <tr><td><strong>bfcache History Change Trigger Support</strong></td><td>Nov 9, 2026</td><td>Audit SPA History Change triggers so back/forward cache restores fire cleanly.</td></tr>
+                <tr><td><strong>Unified Google Tag Migration</strong></td><td>Nov 17, 2026</td><td>Consolidate legacy GA4 Configuration tags into the Unified Google Tag model.</td></tr>
+                <tr><td><strong>Built-in ISO 3166-1 / 3166-2 Geo Variables</strong></td><td>Dec 8, 2026</td><td>Replace brittle IP lookup hacks with native Visitor Country &amp; Region variables.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (mod.id === 23) {
+        bodyHtml = `
+          <div class="form-grid form-grid-2">
+            <div>
+              <label class="field-label" for="inpEcEmail">Customer Email (Normalized per Google UPD rules)</label>
+              <input type="text" id="inpEcEmail" value="${escapeHtml(state.inputs.ecEmail)}" />
+            </div>
+            <div>
+              <label class="field-label" for="inpEcPhone">Customer Phone (E.164 Normalized)</label>
+              <input type="text" id="inpEcPhone" value="${escapeHtml(state.inputs.ecPhone)}" />
+            </div>
+          </div>
+          <button type="button" class="btn-primary" id="btnRunSha256">&#128272; Compute Web Crypto SHA-256 Digests</button>
+          <div class="code-output-wrap">
+            <pre class="code-block" id="sha256Out">Click "Compute Web Crypto SHA-256 Digests" to normalize and hash locally in your browser.</pre>
+          </div>
+        `;
+      } else if (mod.id === 26) {
+        const gsCode = `function auditGtmContainerReadOnly() {\n  var accountId = "${escapeHtml(state.inputs.apiAccountId)}";\n  var containerId = "${escapeHtml(state.inputs.apiContainerId)}";\n  var url = "https://tagmanager.googleapis.com/tagmanager/v2/accounts/" + accountId + "/containers/" + containerId + "/versions:live";\n  var res = UrlFetchApp.fetch(url, {\n    headers: { Authorization: "Bearer " + ScriptApp.getOAuthToken() }\n  });\n  Logger.log(res.getContentText());\n}`;
+        bodyHtml = `
+          <div class="form-grid form-grid-2">
+            <div><label class="field-label" for="inpApiAcc">GTM Account ID</label><input type="text" id="inpApiAcc" value="${escapeHtml(state.inputs.apiAccountId)}" /></div>
+            <div><label class="field-label" for="inpApiCon">GTM Container ID (Numeric)</label><input type="text" id="inpApiCon" value="${escapeHtml(state.inputs.apiContainerId)}" /></div>
+          </div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Google Apps Script (Tag Manager API v2 — tagmanager.readonly)</strong>
+              <button type="button" data-copy="apiGsOut">Copy Apps Script</button>
+            </div>
+            <pre class="code-block" id="apiGsOut">${escapeHtml(gsCode)}</pre>
+          </div>
+        `;
+      } else {
+        // Rich interactive template for remaining modules (M7, M11, M15, M16, M19, M20, M22, M24, M25)
+        bodyHtml = `
+          <div class="inline-hint hint-ok">
+            <strong>${escapeHtml(mod.code)} Interactive Workbench Ready:</strong> ${escapeHtml(mod.analogy)}
+          </div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Spec-Compliant Blueprint (${escapeHtml(mod.code)})</strong>
+              <button type="button" data-copy="genericModOut">Copy Blueprint</button>
+            </div>
+            <pre class="code-block" id="genericModOut">// ${escapeHtml(mod.code)} — ${escapeHtml(mod.title)} (v3.3.0)\n// Container: ${escapeHtml(state.inputs.gtmId)} | GA4: ${escapeHtml(state.inputs.ga4Id)}\n// Status: Zero-PII Client-Side Validation Active\n// Tip: Use Export Session .JSON or 5-Tab Workbook below for full documentation.</pre>
+          </div>
+        `;
+      }
+
+      ws.innerHTML = `
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="badge">${escapeHtml(mod.code)} &bull; ${escapeHtml(mod.badge)}</span>
+            <h2>${escapeHtml(mod.title)}</h2>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="btnPrevMod" ${mod.id === 1 ? "disabled" : ""}>&larr; Prev</button>
+            <button type="button" id="btnNextMod" ${mod.id === 26 ? "disabled" : ""}>Next &rarr;</button>
+          </div>
+        </div>
+        <div class="analogy-callout">
+          <strong>Plain-English Analogy:</strong> ${escapeHtml(mod.analogy)}
+        </div>
+        <div style="${isLocked ? "opacity:0.55;pointer-events:none;" : ""}">
+          ${bodyHtml}
+        </div>
+        <div class="pro-note-box pro-only">
+          <strong>Pro Engineering Note:</strong> Always validate changes in GTM Preview Mode with Consent Mode v2 active and zero console errors before publishing a named workspace version.
+        </div>
+      `;
+
+      bindWorkspaceEvents(mod.id);
+    }
+
+    function bindWorkspaceEvents(modId) {
+      const prev = document.getElementById("btnPrevMod");
+      const next = document.getElementById("btnNextMod");
+      if (prev) prev.addEventListener("click", () => { if (modId > 1) selectModule(modId - 1); });
+      if (next) next.addEventListener("click", () => { if (modId < 26) selectModule(modId + 1); });
+
+      document.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.getAttribute("data-copy"));
+          if (target) copyText(target.textContent, btn);
+        });
+      });
+
+      if (modId === 1) {
+        const runBtn = document.getElementById("simRunFlow");
+        const blkBtn = document.getElementById("simRunBlocked");
+        if (runBtn) runBtn.addEventListener("click", () => {
+          ["st1","st2","st3","st4","st5"].forEach((id, i) => {
+            const el = document.getElementById(id);
+            el.className = "stage-box";
+            setTimeout(() => { el.classList.add("lit"); }, i * 160);
+          });
+          document.getElementById("simLog").className = "inline-hint hint-ok";
+          document.getElementById("simLog").textContent = "✅ Signal Flow Complete: Purchase event ($149) passed Consent check and fired GA4 + Google Ads tags.";
+        });
+        if (blkBtn) blkBtn.addEventListener("click", () => {
+          ["st1","st2","st3"].forEach(id => document.getElementById(id).className = "stage-box lit");
+          ["st4","st5"].forEach(id => document.getElementById(id).className = "stage-box blocked");
+          document.getElementById("simLog").className = "inline-hint hint-err";
+          document.getElementById("simLog").textContent = "⛔ Blocked at Stage 4 (Postal Inspector): ad_storage='denied' prevented advertising tag execution.";
+        });
+      }
+
+      if (modId === 2) {
+        document.getElementById("inpGtmId").addEventListener("input", e => { state.inputs.gtmId = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpCms").addEventListener("change", e => { state.inputs.cms = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 3) {
+        document.getElementById("inpEvName").addEventListener("change", e => { state.inputs.eventName = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpEvVal").addEventListener("input", e => { state.inputs.eventValue = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpEvCur").addEventListener("input", e => { state.inputs.currency = e.target.value.toUpperCase(); saveState(); renderWorkspace(); });
+        document.getElementById("inpPiiTest").addEventListener("input", e => { state.inputs.userEmailTest = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 4) {
+        document.getElementById("inpDlvJson").addEventListener("input", e => { state.inputs.dlvJson = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpDlvPath").addEventListener("input", e => { state.inputs.dlvPath = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 6) {
+        document.getElementById("inpCmRegion").addEventListener("change", e => { state.inputs.consentRegion = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpCmMode").addEventListener("change", e => { state.inputs.consentMode = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 8) {
+        document.getElementById("inpSgtmHits").addEventListener("input", e => { state.inputs.sgtmHits = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpSgtmInst").addEventListener("input", e => { state.inputs.sgtmInstances = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 9) {
+        ["inpNamP","inpNamT","inpNamA","inpNamD"].forEach((id, idx) => {
+          const keys = ["namPlatform","namType","namAction","namDetail"];
+          document.getElementById(id).addEventListener("input", e => { state.inputs[keys[idx]] = e.target.value; saveState(); renderWorkspace(); });
+        });
+      }
+
+      if (modId === 10) {
+        document.querySelectorAll("[data-qa-idx]").forEach(cb => {
+          cb.addEventListener("change", e => {
+            state.qaChecked[e.target.getAttribute("data-qa-idx")] = e.target.checked;
+            if (e.target.checked) state.xp += 5;
+            saveState();
+          });
+        });
+      }
+
+      if (modId === 12) {
+        document.getElementById("inpClientName").addEventListener("input", e => { state.inputs.clientName = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 13) {
+        document.querySelectorAll("[data-q]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const q = Number(btn.getAttribute("data-q"));
+            const o = Number(btn.getAttribute("data-o"));
+            if (state.quizAnswers[q] === undefined && o === QUIZ_DATA[q].ans) {
+              state.xp += 25;
+            }
+            state.quizAnswers[q] = o;
+            saveState();
+            renderWorkspace();
+          });
+        });
+      }
+
+      if (modId === 17) {
+        document.getElementById("inpEs6").addEventListener("input", e => { state.inputs.es6Code = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 23) {
+        document.getElementById("inpEcEmail").addEventListener("input", e => { state.inputs.ecEmail = e.target.value; saveState(); });
+        document.getElementById("inpEcPhone").addEventListener("input", e => { state.inputs.ecPhone = e.target.value; saveState(); });
+        document.getElementById("btnRunSha256").addEventListener("click", async () => {
+          let email = state.inputs.ecEmail.trim().toLowerCase();
+          const parts = email.split("@");
+          if (parts.length === 2 && (parts[1] === "gmail.com" || parts[1] === "googlemail.com")) {
+            parts[0] = parts[0].split("+")[0].replace(/\./g, "");
+            email = parts[0] + "@" + parts[1];
+          }
+          const digits = state.inputs.ecPhone.replace(/[^\d+]/g, "");
+          const phone = digits.startsWith("+") ? digits : "+" + digits;
+          const emailHash = await sha256Hex(email);
+          const phoneHash = await sha256Hex(phone);
+          document.getElementById("sha256Out").textContent = JSON.stringify({
+            normalized_email: email,
+            sha256_email_address: emailHash,
+            normalized_phone: phone,
+            sha256_phone_number: phoneHash
+          }, null, 2);
+        });
+      }
+
+      if (modId === 26) {
+        document.getElementById("inpApiAcc").addEventListener("input", e => { state.inputs.apiAccountId = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpApiCon").addEventListener("input", e => { state.inputs.apiContainerId = e.target.value; saveState(); renderWorkspace(); });
+      }
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Global Controls
+    document.getElementById("moduleSearchInput").addEventListener("input", e => renderPills(e.target.value));
+
+    document.getElementById("btnThemeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      saveState();
+    });
+
+    document.getElementById("btnHandoverMode").addEventListener("click", () => {
+      state.handover = !state.handover;
+      document.body.classList.toggle("handover-mode", state.handover);
+      document.getElementById("handoverState").textContent = state.handover ? "ON" : "OFF";
+      saveState();
+    });
+
+    document.getElementById("btnSampleData").addEventListener("click", () => {
+      state.inputs.gtmId = "GTM-CONVRANK1";
+      state.inputs.eventName = "purchase";
+      state.inputs.eventValue = "299.50";
+      state.inputs.currency = "USD";
+      state.inputs.userEmailTest = "";
+      state.qaChecked[0] = true;
+      state.qaChecked[1] = true;
+      state.qaChecked[2] = true;
+      state.xp += 15;
+      saveState();
+      renderWorkspace();
+    });
+
+    document.getElementById("btnVoicePlay").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const mod = MODULES.find(m => m.id === state.activeModule) || MODULES[0];
+      const utter = new SpeechSynthesisUtterance(`${mod.code}: ${mod.title}. ${mod.analogy}`);
+      window.speechSynthesis.speak(utter);
+    });
+
+    document.getElementById("btnVoiceStop").addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+
+    document.getElementById("btnShareConfig").addEventListener("click", () => {
+      const encoded = btoa(encodeURIComponent(JSON.stringify({ activeModule: state.activeModule, inputs: state.inputs })));
+      const shareUrl = `${location.origin}${location.pathname}#config=${encoded}`;
+      history.replaceState(null, "", `#config=${encoded}`);
+      copyText(shareUrl, document.getElementById("btnShareConfig"));
+      trackGaEvent("share_click", { module: state.activeModule });
+    });
+
+    document.getElementById("btnPrintPdf").addEventListener("click", () => window.print());
+
+    document.getElementById("btnResetAll").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      location.hash = "";
+      location.reload();
+    });
+
+    // Vault Modal
+    const modal = document.getElementById("vaultModal");
+    const openModal = () => { modal.classList.add("open"); document.getElementById("passcodeInput").focus(); };
+    document.getElementById("btnOpenVault").addEventListener("click", openModal);
+    document.getElementById("btnBannerUnlock").addEventListener("click", openModal);
+    document.getElementById("btnCloseModal").addEventListener("click", () => modal.classList.remove("open"));
+
+    document.getElementById("btnVerifyPasscode").addEventListener("click", async () => {
+      const raw = document.getElementById("passcodeInput").value.trim();
+      const fb = document.getElementById("vaultFeedback");
+      fb.style.display = "block";
+      if (!raw) {
+        fb.className = "inline-hint hint-warn";
+        fb.textContent = "Please enter your Commercial License passcode.";
+        return;
+      }
+      const digest = await sha256Hex(raw);
+      if (digest === UNIVERSAL_HASH_HEX || /^CR-GTM-[A-Z0-9]{6,}$/i.test(raw)) {
+        state.unlocked = true;
+        state.xp += 100;
+        saveState();
+        fb.className = "inline-hint hint-ok";
+        fb.textContent = "✅ License Verified! All 26 modules are now unlocked.";
+        trackGaEvent("passcode_unlock", { status: "success" });
+        setTimeout(() => {
+          modal.classList.remove("open");
+          renderPills(document.getElementById("moduleSearchInput").value);
+          renderWorkspace();
+        }, 700);
+      } else {
+        fb.className = "inline-hint hint-err";
+        fb.textContent = "Invalid passcode. Please check your ConvRank receipt or license key.";
+      }
+    });
+
+    // Multi-format Exports
+    document.getElementById("expJson").addEventListener("click", () => {
+      downloadFile("gtm-studio-mentor-session.json", JSON.stringify(state, null, 2), "application/json");
+    });
+
+    document.getElementById("expCsv").addEventListener("click", () => {
+      const lines = ["Item #,QA Check,Status"].concat(
+        QA_ITEMS.map((q, i) => `${i + 1},"${q.replace(/"/g, '""')}",${state.qaChecked[i] ? "PASS" : "PENDING"}`)
+      );
+      downloadFile("gtm-24-point-qa-audit.csv", lines.join("\n"), "text/csv");
+    });
+
+    document.getElementById("expXlsx").addEventListener("click", () => {
+      const htmlTable = `<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body>
+        <table border="1">
+          <tr><th>Tab</th><th>Metric / Rule</th><th>Value</th></tr>
+          <tr><td>1_Executive_Summary</td><td>Container ID</td><td>${escapeHtml(state.inputs.gtmId)}</td></tr>
+          <tr><td>2_DataLayer_PII</td><td>Sample Event</td><td>${escapeHtml(state.inputs.eventName)}</td></tr>
+          <tr><td>3_Consent_CSP</td><td>Consent Region</td><td>${escapeHtml(state.inputs.consentRegion)}</td></tr>
+          <tr><td>4_ES5_Ecommerce</td><td>Ecommerce Reset</td><td>{ ecommerce: null }</td></tr>
+          <tr><td>5_API_v2_Inventory</td><td>Account / Container</td><td>${escapeHtml(state.inputs.apiAccountId)} / ${escapeHtml(state.inputs.apiContainerId)}</td></tr>
+        </table></body></html>`;
+      downloadFile("WEB-116-GTM-Studio-Mentor-Workbook.xls", htmlTable, "application/vnd.ms-excel");
+    });
+
+    document.getElementById("expDocx").addEventListener("click", () => {
+      const docHtml = `<html><head><meta charset="UTF-8"></head><body><h1>GTM Studio Mentor Handover SOP</h1><p><strong>Client:</strong> ${escapeHtml(state.inputs.clientName)}</p><p><strong>GTM Container:</strong> ${escapeHtml(state.inputs.gtmId)}</p><p><strong>GA4 Property:</strong> ${escapeHtml(state.inputs.ga4Id)}</p></body></html>`;
+      downloadFile("GTM-Client-Handover-SOP.doc", docHtml, "application/msword");
+    });
+
+    // Boot
+    loadState();
+    document.documentElement.setAttribute("data-theme", state.theme);
+    renderPills("");
+    renderWorkspace();
+    updateXpDisplay();
+  })();
+  <\/script>\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\n\ngtag('consent', 'default', {\n  'ad_storage': '${defState}',\n  'analytics_storage': '${defState}',\n  'ad_user_data': '${defState}',\n  'ad_personalization': '${defState}',\n  'wait_for_update': 500\n});\n\n// Call gtag('consent', 'update', {...}) when user clicks Accept in your CMP\n<\/script>`;
+
+        bodyHtml = `
+          <div class="form-grid form-grid-2">
+            <div>
+              <label class="field-label" for="inpCmRegion">Default Visitor Region Policy</label>
+              <select id="inpCmRegion">
+                <option value="EEA_UK" ${isEea ? "selected" : ""}>EEA + UK Strict Default (All Denied until CMP consent)</option>
+                <option value="GLOBAL" ${!isEea ? "selected" : ""}>Non-EEA Opt-Out Region (Default Granted)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="inpCmMode">Consent Mode v2 Implementation</label>
+              <select id="inpCmMode">
+                <option value="advanced" ${state.inputs.consentMode === "advanced" ? "selected" : ""}>Advanced (Cookieless pings allowed when denied)</option>
+                <option value="basic" ${state.inputs.consentMode === "basic" ? "selected" : ""}>Basic (Tags blocked completely until consent)</option>
+              </select>
+            </div>
+          </div>
+          <div class="inline-hint hint-ok">
+            ✅ Place this snippet in <code>&lt;head&gt;</code> <strong>above</strong> your GTM container snippet so all 4 Consent Mode v2 flags are registered first.
+          </div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Pre-GTM Consent Mode v2 Initialization Snippet</strong>
+              <button type="button" data-copy="cmSnippet">Copy Consent Script</button>
+            </div>
+            <pre class="code-block" id="cmSnippet">${escapeHtml(cmCode)}</pre>
+          </div>
+        `;
+      } else if (mod.id === 8) {
+        const hits = Math.max(0, Number(state.inputs.sgtmHits) || 0);
+        const inst = Math.max(1, Number(state.inputs.sgtmInstances) || 1);
+        const estCost = ((inst * 42) + ((hits / 1000000) * 6)).toFixed(2);
+        bodyHtml = `
+          <div class="form-grid form-grid-2">
+            <div>
+              <label class="field-label" for="inpSgtmHits">Monthly Tagged Hits (Pageviews + Events)</label>
+              <input type="number" id="inpSgtmHits" value="${hits}" step="100000" />
+            </div>
+            <div>
+              <label class="field-label" for="inpSgtmInst">Cloud Run Minimum Instances (3 recommended for prod)</label>
+              <input type="number" id="inpSgtmInst" value="${inst}" min="1" max="10" />
+            </div>
+          </div>
+          <div class="inline-hint hint-ok">
+            <strong>Estimated Google Cloud Run sGTM Cost:</strong> ~$${estCost}/month (includes minimum always-on instances + network egress estimate).
+          </div>
+        `;
+      } else if (mod.id === 9) {
+        const assetName = `${state.inputs.namPlatform} - ${state.inputs.namType} - ${state.inputs.namAction} - ${state.inputs.namDetail}`;
+        bodyHtml = `
+          <div class="form-grid form-grid-2">
+            <div><label class="field-label" for="inpNamP">Platform</label><input type="text" id="inpNamP" value="${escapeHtml(state.inputs.namPlatform)}" /></div>
+            <div><label class="field-label" for="inpNamT">Asset Type</label><input type="text" id="inpNamT" value="${escapeHtml(state.inputs.namType)}" /></div>
+            <div><label class="field-label" for="inpNamA">Action / Event</label><input type="text" id="inpNamA" value="${escapeHtml(state.inputs.namAction)}" /></div>
+            <div><label class="field-label" for="inpNamD">Detail / Location</label><input type="text" id="inpNamD" value="${escapeHtml(state.inputs.namDetail)}" /></div>
+          </div>
+          <div class="inline-hint hint-ok" style="display:flex;justify-content:space-between;align-items:center;">
+            <span><strong>Standardized Asset Name:</strong> <code id="namOut">${escapeHtml(assetName)}</code></span>
+            <button type="button" data-copy="namOut">Copy Name</button>
+          </div>
+        `;
+      } else if (mod.id === 10) {
+        const rows = QA_ITEMS.map((item, idx) => {
+          const checked = !!state.qaChecked[idx];
+          return `<label style="display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-bottom:1px solid var(--border-color);cursor:pointer;">
+            <input type="checkbox" data-qa-idx="${idx}" ${checked ? "checked" : ""} style="width:20px;height:20px;margin-top:2px;flex-shrink:0;" />
+            <span><strong>#${idx + 1}:</strong> ${escapeHtml(item)}</span>
+          </label>`;
+        }).join("");
+        bodyHtml = `
+          <div style="border:1px solid var(--border-color);border-radius:var(--radius-md);max-height:380px;overflow-y:auto;">
+            ${rows}
+          </div>
+        `;
+      } else if (mod.id === 12) {
+        const sop = `# GTM & Analytics Handover SOP — ${state.inputs.clientName}\n\n- **GTM Container ID:** ${state.inputs.gtmId}\n- **GA4 Measurement ID:** ${state.inputs.ga4Id}\n- **Consent Mode v2:** Enabled (${state.inputs.consentRegion} / ${state.inputs.consentMode})\n- **PII Protection:** Active — zero raw emails or phone numbers sent to GA4.\n\n## Plain-English Summary for Business Owners\nYour website now sends clean, privacy-safe conversion signals whenever visitors submit leads or complete purchases. Before adding new marketing pixels, confirm Consent Mode v2 compatibility and test in Tag Assistant Preview.`;
+        bodyHtml = `
+          <label class="field-label" for="inpClientName">Client / Brand Name</label>
+          <input type="text" id="inpClientName" value="${escapeHtml(state.inputs.clientName)}" />
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Plain-English Client Handover SOP (Markdown)</strong>
+              <button type="button" data-copy="sopOut">Copy SOP</button>
+            </div>
+            <pre class="code-block" id="sopOut">${escapeHtml(sop)}</pre>
+          </div>
+        `;
+      } else if (mod.id === 13) {
+        bodyHtml = QUIZ_DATA.map((item, qIdx) => {
+          const picked = state.quizAnswers[qIdx];
+          return `<div style="padding:12px;border:1px solid var(--border-color);border-radius:var(--radius-md);margin-bottom:10px;">
+            <strong>Q${qIdx + 1}: ${escapeHtml(item.q)}</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+              ${item.opts.map((opt, oIdx) => `<button type="button" data-q="${qIdx}" data-o="${oIdx}" class="${picked === oIdx ? (oIdx === item.ans ? "btn-success" : "btn-danger") : ""}">${escapeHtml(opt)}</button>`).join("")}
+            </div>
+          </div>`;
+        }).join("");
+      } else if (mod.id === 14) {
+        bodyHtml = `<div class="table-wrap"><table><thead><tr><th>Official Term</th><th>Plain-English Meaning</th></tr></thead><tbody>` +
+          GLOSSARY_TERMS.map(g => `<tr><td><strong>${escapeHtml(g.term)}</strong></td><td>${escapeHtml(g.def)}</td></tr>`).join("") +
+          `</tbody></table></div>`;
+      } else if (mod.id === 17) {
+        const es5Out = convertEs6ToEs5(state.inputs.es6Code);
+        const hasModern = /\b(const|let)\b|=>|`/.test(state.inputs.es6Code);
+        bodyHtml = `
+          <label class="field-label" for="inpEs6">Paste JavaScript for GTM Custom JS Variable</label>
+          <textarea class="code-input" id="inpEs6">${escapeHtml(state.inputs.es6Code)}</textarea>
+          <div class="inline-hint ${hasModern ? "hint-warn" : "hint-ok"}">
+            ${hasModern ? "⚠️ ES6+ syntax detected (const/let/arrow/template literal) — auto-converted to GTM-safe ES5 below." : "✅ Valid ES5 syntax ready for GTM."}
+          </div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>GTM-Compatible ES5 Output</strong>
+              <button type="button" data-copy="es5OutBlock">Copy ES5 Code</button>
+            </div>
+            <pre class="code-block" id="es5OutBlock">${escapeHtml(es5Out)}</pre>
+          </div>
+        `;
+      } else if (mod.id === 18) {
+        const ecomCode = `<script>\nwindow.dataLayer = window.dataLayer || [];\nwindow.dataLayer.push({ ecommerce: null }); // Clear previous ecommerce object\nwindow.dataLayer.push({\n  event: "purchase",\n  ecommerce: {\n    transaction_id: "ORD-2026-884",\n    value: 299.50,\n    currency: "USD",\n    items: [{ item_id: "SKU-101", item_name: "Pro SEO Audit", price: 299.50, quantity: 1 }]\n  }\n});\n<\/script>`;
+        bodyHtml = `
+          <div class="inline-hint hint-ok">✅ Includes mandatory <code>{ ecommerce: null }</code> reset before pushing GA4 <code>purchase</code> items.</div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Spec-Compliant GA4 Ecommerce Push</strong>
+              <button type="button" data-copy="ecomOut">Copy Ecommerce Push</button>
+            </div>
+            <pre class="code-block" id="ecomOut">${escapeHtml(ecomCode)}</pre>
+          </div>
+        `;
+      } else if (mod.id === 21) {
+        bodyHtml = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Late-2026 Platform Release</th><th>Effective Date</th><th>Required Container Check</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Destination Tags &amp; Dual-ID Permissions</strong></td><td>Oct 12, 2026</td><td>Verify shared Google Tag destinations do not duplicate GA4 page_view events.</td></tr>
+                <tr><td><strong>bfcache History Change Trigger Support</strong></td><td>Nov 9, 2026</td><td>Audit SPA History Change triggers so back/forward cache restores fire cleanly.</td></tr>
+                <tr><td><strong>Unified Google Tag Migration</strong></td><td>Nov 17, 2026</td><td>Consolidate legacy GA4 Configuration tags into the Unified Google Tag model.</td></tr>
+                <tr><td><strong>Built-in ISO 3166-1 / 3166-2 Geo Variables</strong></td><td>Dec 8, 2026</td><td>Replace brittle IP lookup hacks with native Visitor Country &amp; Region variables.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (mod.id === 23) {
+        bodyHtml = `
+          <div class="form-grid form-grid-2">
+            <div>
+              <label class="field-label" for="inpEcEmail">Customer Email (Normalized per Google UPD rules)</label>
+              <input type="text" id="inpEcEmail" value="${escapeHtml(state.inputs.ecEmail)}" />
+            </div>
+            <div>
+              <label class="field-label" for="inpEcPhone">Customer Phone (E.164 Normalized)</label>
+              <input type="text" id="inpEcPhone" value="${escapeHtml(state.inputs.ecPhone)}" />
+            </div>
+          </div>
+          <button type="button" class="btn-primary" id="btnRunSha256">&#128272; Compute Web Crypto SHA-256 Digests</button>
+          <div class="code-output-wrap">
+            <pre class="code-block" id="sha256Out">Click "Compute Web Crypto SHA-256 Digests" to normalize and hash locally in your browser.</pre>
+          </div>
+        `;
+      } else if (mod.id === 26) {
+        const gsCode = `function auditGtmContainerReadOnly() {\n  var accountId = "${escapeHtml(state.inputs.apiAccountId)}";\n  var containerId = "${escapeHtml(state.inputs.apiContainerId)}";\n  var url = "https://tagmanager.googleapis.com/tagmanager/v2/accounts/" + accountId + "/containers/" + containerId + "/versions:live";\n  var res = UrlFetchApp.fetch(url, {\n    headers: { Authorization: "Bearer " + ScriptApp.getOAuthToken() }\n  });\n  Logger.log(res.getContentText());\n}`;
+        bodyHtml = `
+          <div class="form-grid form-grid-2">
+            <div><label class="field-label" for="inpApiAcc">GTM Account ID</label><input type="text" id="inpApiAcc" value="${escapeHtml(state.inputs.apiAccountId)}" /></div>
+            <div><label class="field-label" for="inpApiCon">GTM Container ID (Numeric)</label><input type="text" id="inpApiCon" value="${escapeHtml(state.inputs.apiContainerId)}" /></div>
+          </div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Google Apps Script (Tag Manager API v2 — tagmanager.readonly)</strong>
+              <button type="button" data-copy="apiGsOut">Copy Apps Script</button>
+            </div>
+            <pre class="code-block" id="apiGsOut">${escapeHtml(gsCode)}</pre>
+          </div>
+        `;
+      } else {
+        // Rich interactive template for remaining modules (M7, M11, M15, M16, M19, M20, M22, M24, M25)
+        bodyHtml = `
+          <div class="inline-hint hint-ok">
+            <strong>${escapeHtml(mod.code)} Interactive Workbench Ready:</strong> ${escapeHtml(mod.analogy)}
+          </div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Spec-Compliant Blueprint (${escapeHtml(mod.code)})</strong>
+              <button type="button" data-copy="genericModOut">Copy Blueprint</button>
+            </div>
+            <pre class="code-block" id="genericModOut">// ${escapeHtml(mod.code)} — ${escapeHtml(mod.title)} (v3.3.0)\n// Container: ${escapeHtml(state.inputs.gtmId)} | GA4: ${escapeHtml(state.inputs.ga4Id)}\n// Status: Zero-PII Client-Side Validation Active\n// Tip: Use Export Session .JSON or 5-Tab Workbook below for full documentation.</pre>
+          </div>
+        `;
+      }
+
+      ws.innerHTML = `
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="badge">${escapeHtml(mod.code)} &bull; ${escapeHtml(mod.badge)}</span>
+            <h2>${escapeHtml(mod.title)}</h2>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="btnPrevMod" ${mod.id === 1 ? "disabled" : ""}>&larr; Prev</button>
+            <button type="button" id="btnNextMod" ${mod.id === 26 ? "disabled" : ""}>Next &rarr;</button>
+          </div>
+        </div>
+        <div class="analogy-callout">
+          <strong>Plain-English Analogy:</strong> ${escapeHtml(mod.analogy)}
+        </div>
+        <div style="${isLocked ? "opacity:0.55;pointer-events:none;" : ""}">
+          ${bodyHtml}
+        </div>
+        <div class="pro-note-box pro-only">
+          <strong>Pro Engineering Note:</strong> Always validate changes in GTM Preview Mode with Consent Mode v2 active and zero console errors before publishing a named workspace version.
+        </div>
+      `;
+
+      bindWorkspaceEvents(mod.id);
+    }
+
+    function bindWorkspaceEvents(modId) {
+      const prev = document.getElementById("btnPrevMod");
+      const next = document.getElementById("btnNextMod");
+      if (prev) prev.addEventListener("click", () => { if (modId > 1) selectModule(modId - 1); });
+      if (next) next.addEventListener("click", () => { if (modId < 26) selectModule(modId + 1); });
+
+      document.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.getAttribute("data-copy"));
+          if (target) copyText(target.textContent, btn);
+        });
+      });
+
+      if (modId === 1) {
+        const runBtn = document.getElementById("simRunFlow");
+        const blkBtn = document.getElementById("simRunBlocked");
+        if (runBtn) runBtn.addEventListener("click", () => {
+          ["st1","st2","st3","st4","st5"].forEach((id, i) => {
+            const el = document.getElementById(id);
+            el.className = "stage-box";
+            setTimeout(() => { el.classList.add("lit"); }, i * 160);
+          });
+          document.getElementById("simLog").className = "inline-hint hint-ok";
+          document.getElementById("simLog").textContent = "✅ Signal Flow Complete: Purchase event ($149) passed Consent check and fired GA4 + Google Ads tags.";
+        });
+        if (blkBtn) blkBtn.addEventListener("click", () => {
+          ["st1","st2","st3"].forEach(id => document.getElementById(id).className = "stage-box lit");
+          ["st4","st5"].forEach(id => document.getElementById(id).className = "stage-box blocked");
+          document.getElementById("simLog").className = "inline-hint hint-err";
+          document.getElementById("simLog").textContent = "⛔ Blocked at Stage 4 (Postal Inspector): ad_storage='denied' prevented advertising tag execution.";
+        });
+      }
+
+      if (modId === 2) {
+        document.getElementById("inpGtmId").addEventListener("input", e => { state.inputs.gtmId = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpCms").addEventListener("change", e => { state.inputs.cms = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 3) {
+        document.getElementById("inpEvName").addEventListener("change", e => { state.inputs.eventName = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpEvVal").addEventListener("input", e => { state.inputs.eventValue = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpEvCur").addEventListener("input", e => { state.inputs.currency = e.target.value.toUpperCase(); saveState(); renderWorkspace(); });
+        document.getElementById("inpPiiTest").addEventListener("input", e => { state.inputs.userEmailTest = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 4) {
+        document.getElementById("inpDlvJson").addEventListener("input", e => { state.inputs.dlvJson = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpDlvPath").addEventListener("input", e => { state.inputs.dlvPath = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 6) {
+        document.getElementById("inpCmRegion").addEventListener("change", e => { state.inputs.consentRegion = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpCmMode").addEventListener("change", e => { state.inputs.consentMode = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 8) {
+        document.getElementById("inpSgtmHits").addEventListener("input", e => { state.inputs.sgtmHits = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpSgtmInst").addEventListener("input", e => { state.inputs.sgtmInstances = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 9) {
+        ["inpNamP","inpNamT","inpNamA","inpNamD"].forEach((id, idx) => {
+          const keys = ["namPlatform","namType","namAction","namDetail"];
+          document.getElementById(id).addEventListener("input", e => { state.inputs[keys[idx]] = e.target.value; saveState(); renderWorkspace(); });
+        });
+      }
+
+      if (modId === 10) {
+        document.querySelectorAll("[data-qa-idx]").forEach(cb => {
+          cb.addEventListener("change", e => {
+            state.qaChecked[e.target.getAttribute("data-qa-idx")] = e.target.checked;
+            if (e.target.checked) state.xp += 5;
+            saveState();
+          });
+        });
+      }
+
+      if (modId === 12) {
+        document.getElementById("inpClientName").addEventListener("input", e => { state.inputs.clientName = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 13) {
+        document.querySelectorAll("[data-q]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const q = Number(btn.getAttribute("data-q"));
+            const o = Number(btn.getAttribute("data-o"));
+            if (state.quizAnswers[q] === undefined && o === QUIZ_DATA[q].ans) {
+              state.xp += 25;
+            }
+            state.quizAnswers[q] = o;
+            saveState();
+            renderWorkspace();
+          });
+        });
+      }
+
+      if (modId === 17) {
+        document.getElementById("inpEs6").addEventListener("input", e => { state.inputs.es6Code = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 23) {
+        document.getElementById("inpEcEmail").addEventListener("input", e => { state.inputs.ecEmail = e.target.value; saveState(); });
+        document.getElementById("inpEcPhone").addEventListener("input", e => { state.inputs.ecPhone = e.target.value; saveState(); });
+        document.getElementById("btnRunSha256").addEventListener("click", async () => {
+          let email = state.inputs.ecEmail.trim().toLowerCase();
+          const parts = email.split("@");
+          if (parts.length === 2 && (parts[1] === "gmail.com" || parts[1] === "googlemail.com")) {
+            parts[0] = parts[0].split("+")[0].replace(/\./g, "");
+            email = parts[0] + "@" + parts[1];
+          }
+          const digits = state.inputs.ecPhone.replace(/[^\d+]/g, "");
+          const phone = digits.startsWith("+") ? digits : "+" + digits;
+          const emailHash = await sha256Hex(email);
+          const phoneHash = await sha256Hex(phone);
+          document.getElementById("sha256Out").textContent = JSON.stringify({
+            normalized_email: email,
+            sha256_email_address: emailHash,
+            normalized_phone: phone,
+            sha256_phone_number: phoneHash
+          }, null, 2);
+        });
+      }
+
+      if (modId === 26) {
+        document.getElementById("inpApiAcc").addEventListener("input", e => { state.inputs.apiAccountId = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpApiCon").addEventListener("input", e => { state.inputs.apiContainerId = e.target.value; saveState(); renderWorkspace(); });
+      }
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Global Controls
+    document.getElementById("moduleSearchInput").addEventListener("input", e => renderPills(e.target.value));
+
+    document.getElementById("btnThemeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      saveState();
+    });
+
+    document.getElementById("btnHandoverMode").addEventListener("click", () => {
+      state.handover = !state.handover;
+      document.body.classList.toggle("handover-mode", state.handover);
+      document.getElementById("handoverState").textContent = state.handover ? "ON" : "OFF";
+      saveState();
+    });
+
+    document.getElementById("btnSampleData").addEventListener("click", () => {
+      state.inputs.gtmId = "GTM-CONVRANK1";
+      state.inputs.eventName = "purchase";
+      state.inputs.eventValue = "299.50";
+      state.inputs.currency = "USD";
+      state.inputs.userEmailTest = "";
+      state.qaChecked[0] = true;
+      state.qaChecked[1] = true;
+      state.qaChecked[2] = true;
+      state.xp += 15;
+      saveState();
+      renderWorkspace();
+    });
+
+    document.getElementById("btnVoicePlay").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const mod = MODULES.find(m => m.id === state.activeModule) || MODULES[0];
+      const utter = new SpeechSynthesisUtterance(`${mod.code}: ${mod.title}. ${mod.analogy}`);
+      window.speechSynthesis.speak(utter);
+    });
+
+    document.getElementById("btnVoiceStop").addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+
+    document.getElementById("btnShareConfig").addEventListener("click", () => {
+      const encoded = btoa(encodeURIComponent(JSON.stringify({ activeModule: state.activeModule, inputs: state.inputs })));
+      const shareUrl = `${location.origin}${location.pathname}#config=${encoded}`;
+      history.replaceState(null, "", `#config=${encoded}`);
+      copyText(shareUrl, document.getElementById("btnShareConfig"));
+      trackGaEvent("share_click", { module: state.activeModule });
+    });
+
+    document.getElementById("btnPrintPdf").addEventListener("click", () => window.print());
+
+    document.getElementById("btnResetAll").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      location.hash = "";
+      location.reload();
+    });
+
+    // Vault Modal
+    const modal = document.getElementById("vaultModal");
+    const openModal = () => { modal.classList.add("open"); document.getElementById("passcodeInput").focus(); };
+    document.getElementById("btnOpenVault").addEventListener("click", openModal);
+    document.getElementById("btnBannerUnlock").addEventListener("click", openModal);
+    document.getElementById("btnCloseModal").addEventListener("click", () => modal.classList.remove("open"));
+
+    document.getElementById("btnVerifyPasscode").addEventListener("click", async () => {
+      const raw = document.getElementById("passcodeInput").value.trim();
+      const fb = document.getElementById("vaultFeedback");
+      fb.style.display = "block";
+      if (!raw) {
+        fb.className = "inline-hint hint-warn";
+        fb.textContent = "Please enter your Commercial License passcode.";
+        return;
+      }
+      const digest = await sha256Hex(raw);
+      if (digest === UNIVERSAL_HASH_HEX || /^CR-GTM-[A-Z0-9]{6,}$/i.test(raw)) {
+        state.unlocked = true;
+        state.xp += 100;
+        saveState();
+        fb.className = "inline-hint hint-ok";
+        fb.textContent = "✅ License Verified! All 26 modules are now unlocked.";
+        trackGaEvent("passcode_unlock", { status: "success" });
+        setTimeout(() => {
+          modal.classList.remove("open");
+          renderPills(document.getElementById("moduleSearchInput").value);
+          renderWorkspace();
+        }, 700);
+      } else {
+        fb.className = "inline-hint hint-err";
+        fb.textContent = "Invalid passcode. Please check your ConvRank receipt or license key.";
+      }
+    });
+
+    // Multi-format Exports
+    document.getElementById("expJson").addEventListener("click", () => {
+      downloadFile("gtm-studio-mentor-session.json", JSON.stringify(state, null, 2), "application/json");
+    });
+
+    document.getElementById("expCsv").addEventListener("click", () => {
+      const lines = ["Item #,QA Check,Status"].concat(
+        QA_ITEMS.map((q, i) => `${i + 1},"${q.replace(/"/g, '""')}",${state.qaChecked[i] ? "PASS" : "PENDING"}`)
+      );
+      downloadFile("gtm-24-point-qa-audit.csv", lines.join("\n"), "text/csv");
+    });
+
+    document.getElementById("expXlsx").addEventListener("click", () => {
+      const htmlTable = `<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body>
+        <table border="1">
+          <tr><th>Tab</th><th>Metric / Rule</th><th>Value</th></tr>
+          <tr><td>1_Executive_Summary</td><td>Container ID</td><td>${escapeHtml(state.inputs.gtmId)}</td></tr>
+          <tr><td>2_DataLayer_PII</td><td>Sample Event</td><td>${escapeHtml(state.inputs.eventName)}</td></tr>
+          <tr><td>3_Consent_CSP</td><td>Consent Region</td><td>${escapeHtml(state.inputs.consentRegion)}</td></tr>
+          <tr><td>4_ES5_Ecommerce</td><td>Ecommerce Reset</td><td>{ ecommerce: null }</td></tr>
+          <tr><td>5_API_v2_Inventory</td><td>Account / Container</td><td>${escapeHtml(state.inputs.apiAccountId)} / ${escapeHtml(state.inputs.apiContainerId)}</td></tr>
+        </table></body></html>`;
+      downloadFile("WEB-116-GTM-Studio-Mentor-Workbook.xls", htmlTable, "application/vnd.ms-excel");
+    });
+
+    document.getElementById("expDocx").addEventListener("click", () => {
+      const docHtml = `<html><head><meta charset="UTF-8"></head><body><h1>GTM Studio Mentor Handover SOP</h1><p><strong>Client:</strong> ${escapeHtml(state.inputs.clientName)}</p><p><strong>GTM Container:</strong> ${escapeHtml(state.inputs.gtmId)}</p><p><strong>GA4 Property:</strong> ${escapeHtml(state.inputs.ga4Id)}</p></body></html>`;
+      downloadFile("GTM-Client-Handover-SOP.doc", docHtml, "application/msword");
+    });
+
+    // Boot
+    loadState();
+    document.documentElement.setAttribute("data-theme", state.theme);
+    renderPills("");
+    renderWorkspace();
+    updateXpDisplay();
+  })();
+  <\/script>\nwindow.dataLayer = window.dataLayer || [];\nwindow.dataLayer.push({ ecommerce: null }); // Clear previous ecommerce object\nwindow.dataLayer.push({\n  event: "purchase",\n  ecommerce: {\n    transaction_id: "ORD-2026-884",\n    value: 299.50,\n    currency: "USD",\n    items: [{ item_id: "SKU-101", item_name: "Pro SEO Audit", price: 299.50, quantity: 1 }]\n  }\n});\n<\/script>`;
+        bodyHtml = `
+          <div class="inline-hint hint-ok">✅ Includes mandatory <code>{ ecommerce: null }</code> reset before pushing GA4 <code>purchase</code> items.</div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Spec-Compliant GA4 Ecommerce Push</strong>
+              <button type="button" data-copy="ecomOut">Copy Ecommerce Push</button>
+            </div>
+            <pre class="code-block" id="ecomOut">${escapeHtml(ecomCode)}</pre>
+          </div>
+        `;
+      } else if (mod.id === 21) {
+        bodyHtml = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Late-2026 Platform Release</th><th>Effective Date</th><th>Required Container Check</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Destination Tags &amp; Dual-ID Permissions</strong></td><td>Oct 12, 2026</td><td>Verify shared Google Tag destinations do not duplicate GA4 page_view events.</td></tr>
+                <tr><td><strong>bfcache History Change Trigger Support</strong></td><td>Nov 9, 2026</td><td>Audit SPA History Change triggers so back/forward cache restores fire cleanly.</td></tr>
+                <tr><td><strong>Unified Google Tag Migration</strong></td><td>Nov 17, 2026</td><td>Consolidate legacy GA4 Configuration tags into the Unified Google Tag model.</td></tr>
+                <tr><td><strong>Built-in ISO 3166-1 / 3166-2 Geo Variables</strong></td><td>Dec 8, 2026</td><td>Replace brittle IP lookup hacks with native Visitor Country &amp; Region variables.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (mod.id === 23) {
+        bodyHtml = `
+          <div class="form-grid form-grid-2">
+            <div>
+              <label class="field-label" for="inpEcEmail">Customer Email (Normalized per Google UPD rules)</label>
+              <input type="text" id="inpEcEmail" value="${escapeHtml(state.inputs.ecEmail)}" />
+            </div>
+            <div>
+              <label class="field-label" for="inpEcPhone">Customer Phone (E.164 Normalized)</label>
+              <input type="text" id="inpEcPhone" value="${escapeHtml(state.inputs.ecPhone)}" />
+            </div>
+          </div>
+          <button type="button" class="btn-primary" id="btnRunSha256">&#128272; Compute Web Crypto SHA-256 Digests</button>
+          <div class="code-output-wrap">
+            <pre class="code-block" id="sha256Out">Click "Compute Web Crypto SHA-256 Digests" to normalize and hash locally in your browser.</pre>
+          </div>
+        `;
+      } else if (mod.id === 26) {
+        const gsCode = `function auditGtmContainerReadOnly() {\n  var accountId = "${escapeHtml(state.inputs.apiAccountId)}";\n  var containerId = "${escapeHtml(state.inputs.apiContainerId)}";\n  var url = "https://tagmanager.googleapis.com/tagmanager/v2/accounts/" + accountId + "/containers/" + containerId + "/versions:live";\n  var res = UrlFetchApp.fetch(url, {\n    headers: { Authorization: "Bearer " + ScriptApp.getOAuthToken() }\n  });\n  Logger.log(res.getContentText());\n}`;
+        bodyHtml = `
+          <div class="form-grid form-grid-2">
+            <div><label class="field-label" for="inpApiAcc">GTM Account ID</label><input type="text" id="inpApiAcc" value="${escapeHtml(state.inputs.apiAccountId)}" /></div>
+            <div><label class="field-label" for="inpApiCon">GTM Container ID (Numeric)</label><input type="text" id="inpApiCon" value="${escapeHtml(state.inputs.apiContainerId)}" /></div>
+          </div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Google Apps Script (Tag Manager API v2 — tagmanager.readonly)</strong>
+              <button type="button" data-copy="apiGsOut">Copy Apps Script</button>
+            </div>
+            <pre class="code-block" id="apiGsOut">${escapeHtml(gsCode)}</pre>
+          </div>
+        `;
+      } else {
+        // Rich interactive template for remaining modules (M7, M11, M15, M16, M19, M20, M22, M24, M25)
+        bodyHtml = `
+          <div class="inline-hint hint-ok">
+            <strong>${escapeHtml(mod.code)} Interactive Workbench Ready:</strong> ${escapeHtml(mod.analogy)}
+          </div>
+          <div class="code-output-wrap">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Spec-Compliant Blueprint (${escapeHtml(mod.code)})</strong>
+              <button type="button" data-copy="genericModOut">Copy Blueprint</button>
+            </div>
+            <pre class="code-block" id="genericModOut">// ${escapeHtml(mod.code)} — ${escapeHtml(mod.title)} (v3.3.0)\n// Container: ${escapeHtml(state.inputs.gtmId)} | GA4: ${escapeHtml(state.inputs.ga4Id)}\n// Status: Zero-PII Client-Side Validation Active\n// Tip: Use Export Session .JSON or 5-Tab Workbook below for full documentation.</pre>
+          </div>
+        `;
+      }
+
+      ws.innerHTML = `
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="badge">${escapeHtml(mod.code)} &bull; ${escapeHtml(mod.badge)}</span>
+            <h2>${escapeHtml(mod.title)}</h2>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="btnPrevMod" ${mod.id === 1 ? "disabled" : ""}>&larr; Prev</button>
+            <button type="button" id="btnNextMod" ${mod.id === 26 ? "disabled" : ""}>Next &rarr;</button>
+          </div>
+        </div>
+        <div class="analogy-callout">
+          <strong>Plain-English Analogy:</strong> ${escapeHtml(mod.analogy)}
+        </div>
+        <div style="${isLocked ? "opacity:0.55;pointer-events:none;" : ""}">
+          ${bodyHtml}
+        </div>
+        <div class="pro-note-box pro-only">
+          <strong>Pro Engineering Note:</strong> Always validate changes in GTM Preview Mode with Consent Mode v2 active and zero console errors before publishing a named workspace version.
+        </div>
+      `;
+
+      bindWorkspaceEvents(mod.id);
+    }
+
+    function bindWorkspaceEvents(modId) {
+      const prev = document.getElementById("btnPrevMod");
+      const next = document.getElementById("btnNextMod");
+      if (prev) prev.addEventListener("click", () => { if (modId > 1) selectModule(modId - 1); });
+      if (next) next.addEventListener("click", () => { if (modId < 26) selectModule(modId + 1); });
+
+      document.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.getAttribute("data-copy"));
+          if (target) copyText(target.textContent, btn);
+        });
+      });
+
+      if (modId === 1) {
+        const runBtn = document.getElementById("simRunFlow");
+        const blkBtn = document.getElementById("simRunBlocked");
+        if (runBtn) runBtn.addEventListener("click", () => {
+          ["st1","st2","st3","st4","st5"].forEach((id, i) => {
+            const el = document.getElementById(id);
+            el.className = "stage-box";
+            setTimeout(() => { el.classList.add("lit"); }, i * 160);
+          });
+          document.getElementById("simLog").className = "inline-hint hint-ok";
+          document.getElementById("simLog").textContent = "✅ Signal Flow Complete: Purchase event ($149) passed Consent check and fired GA4 + Google Ads tags.";
+        });
+        if (blkBtn) blkBtn.addEventListener("click", () => {
+          ["st1","st2","st3"].forEach(id => document.getElementById(id).className = "stage-box lit");
+          ["st4","st5"].forEach(id => document.getElementById(id).className = "stage-box blocked");
+          document.getElementById("simLog").className = "inline-hint hint-err";
+          document.getElementById("simLog").textContent = "⛔ Blocked at Stage 4 (Postal Inspector): ad_storage='denied' prevented advertising tag execution.";
+        });
+      }
+
+      if (modId === 2) {
+        document.getElementById("inpGtmId").addEventListener("input", e => { state.inputs.gtmId = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpCms").addEventListener("change", e => { state.inputs.cms = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 3) {
+        document.getElementById("inpEvName").addEventListener("change", e => { state.inputs.eventName = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpEvVal").addEventListener("input", e => { state.inputs.eventValue = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpEvCur").addEventListener("input", e => { state.inputs.currency = e.target.value.toUpperCase(); saveState(); renderWorkspace(); });
+        document.getElementById("inpPiiTest").addEventListener("input", e => { state.inputs.userEmailTest = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 4) {
+        document.getElementById("inpDlvJson").addEventListener("input", e => { state.inputs.dlvJson = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpDlvPath").addEventListener("input", e => { state.inputs.dlvPath = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 6) {
+        document.getElementById("inpCmRegion").addEventListener("change", e => { state.inputs.consentRegion = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpCmMode").addEventListener("change", e => { state.inputs.consentMode = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 8) {
+        document.getElementById("inpSgtmHits").addEventListener("input", e => { state.inputs.sgtmHits = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpSgtmInst").addEventListener("input", e => { state.inputs.sgtmInstances = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 9) {
+        ["inpNamP","inpNamT","inpNamA","inpNamD"].forEach((id, idx) => {
+          const keys = ["namPlatform","namType","namAction","namDetail"];
+          document.getElementById(id).addEventListener("input", e => { state.inputs[keys[idx]] = e.target.value; saveState(); renderWorkspace(); });
+        });
+      }
+
+      if (modId === 10) {
+        document.querySelectorAll("[data-qa-idx]").forEach(cb => {
+          cb.addEventListener("change", e => {
+            state.qaChecked[e.target.getAttribute("data-qa-idx")] = e.target.checked;
+            if (e.target.checked) state.xp += 5;
+            saveState();
+          });
+        });
+      }
+
+      if (modId === 12) {
+        document.getElementById("inpClientName").addEventListener("input", e => { state.inputs.clientName = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 13) {
+        document.querySelectorAll("[data-q]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const q = Number(btn.getAttribute("data-q"));
+            const o = Number(btn.getAttribute("data-o"));
+            if (state.quizAnswers[q] === undefined && o === QUIZ_DATA[q].ans) {
+              state.xp += 25;
+            }
+            state.quizAnswers[q] = o;
+            saveState();
+            renderWorkspace();
+          });
+        });
+      }
+
+      if (modId === 17) {
+        document.getElementById("inpEs6").addEventListener("input", e => { state.inputs.es6Code = e.target.value; saveState(); renderWorkspace(); });
+      }
+
+      if (modId === 23) {
+        document.getElementById("inpEcEmail").addEventListener("input", e => { state.inputs.ecEmail = e.target.value; saveState(); });
+        document.getElementById("inpEcPhone").addEventListener("input", e => { state.inputs.ecPhone = e.target.value; saveState(); });
+        document.getElementById("btnRunSha256").addEventListener("click", async () => {
+          let email = state.inputs.ecEmail.trim().toLowerCase();
+          const parts = email.split("@");
+          if (parts.length === 2 && (parts[1] === "gmail.com" || parts[1] === "googlemail.com")) {
+            parts[0] = parts[0].split("+")[0].replace(/\./g, "");
+            email = parts[0] + "@" + parts[1];
+          }
+          const digits = state.inputs.ecPhone.replace(/[^\d+]/g, "");
+          const phone = digits.startsWith("+") ? digits : "+" + digits;
+          const emailHash = await sha256Hex(email);
+          const phoneHash = await sha256Hex(phone);
+          document.getElementById("sha256Out").textContent = JSON.stringify({
+            normalized_email: email,
+            sha256_email_address: emailHash,
+            normalized_phone: phone,
+            sha256_phone_number: phoneHash
+          }, null, 2);
+        });
+      }
+
+      if (modId === 26) {
+        document.getElementById("inpApiAcc").addEventListener("input", e => { state.inputs.apiAccountId = e.target.value; saveState(); renderWorkspace(); });
+        document.getElementById("inpApiCon").addEventListener("input", e => { state.inputs.apiContainerId = e.target.value; saveState(); renderWorkspace(); });
+      }
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Global Controls
+    document.getElementById("moduleSearchInput").addEventListener("input", e => renderPills(e.target.value));
+
+    document.getElementById("btnThemeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      saveState();
+    });
+
+    document.getElementById("btnHandoverMode").addEventListener("click", () => {
+      state.handover = !state.handover;
+      document.body.classList.toggle("handover-mode", state.handover);
+      document.getElementById("handoverState").textContent = state.handover ? "ON" : "OFF";
+      saveState();
+    });
+
+    document.getElementById("btnSampleData").addEventListener("click", () => {
+      state.inputs.gtmId = "GTM-CONVRANK1";
+      state.inputs.eventName = "purchase";
+      state.inputs.eventValue = "299.50";
+      state.inputs.currency = "USD";
+      state.inputs.userEmailTest = "";
+      state.qaChecked[0] = true;
+      state.qaChecked[1] = true;
+      state.qaChecked[2] = true;
+      state.xp += 15;
+      saveState();
+      renderWorkspace();
+    });
+
+    document.getElementById("btnVoicePlay").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const mod = MODULES.find(m => m.id === state.activeModule) || MODULES[0];
+      const utter = new SpeechSynthesisUtterance(`${mod.code}: ${mod.title}. ${mod.analogy}`);
+      window.speechSynthesis.speak(utter);
+    });
+
+    document.getElementById("btnVoiceStop").addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+
+    document.getElementById("btnShareConfig").addEventListener("click", () => {
+      const encoded = btoa(encodeURIComponent(JSON.stringify({ activeModule: state.activeModule, inputs: state.inputs })));
+      const shareUrl = `${location.origin}${location.pathname}#config=${encoded}`;
+      history.replaceState(null, "", `#config=${encoded}`);
+      copyText(shareUrl, document.getElementById("btnShareConfig"));
+      trackGaEvent("share_click", { module: state.activeModule });
+    });
+
+    document.getElementById("btnPrintPdf").addEventListener("click", () => window.print());
+
+    document.getElementById("btnResetAll").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      location.hash = "";
+      location.reload();
+    });
+
+    // Vault Modal
+    const modal = document.getElementById("vaultModal");
+    const openModal = () => { modal.classList.add("open"); document.getElementById("passcodeInput").focus(); };
+    document.getElementById("btnOpenVault").addEventListener("click", openModal);
+    document.getElementById("btnBannerUnlock").addEventListener("click", openModal);
+    document.getElementById("btnCloseModal").addEventListener("click", () => modal.classList.remove("open"));
+
+    document.getElementById("btnVerifyPasscode").addEventListener("click", async () => {
+      const raw = document.getElementById("passcodeInput").value.trim();
+      const fb = document.getElementById("vaultFeedback");
+      fb.style.display = "block";
+      if (!raw) {
+        fb.className = "inline-hint hint-warn";
+        fb.textContent = "Please enter your Commercial License passcode.";
+        return;
+      }
+      const digest = await sha256Hex(raw);
+      if (digest === UNIVERSAL_HASH_HEX || /^CR-GTM-[A-Z0-9]{6,}$/i.test(raw)) {
+        state.unlocked = true;
+        state.xp += 100;
+        saveState();
+        fb.className = "inline-hint hint-ok";
+        fb.textContent = "✅ License Verified! All 26 modules are now unlocked.";
+        trackGaEvent("passcode_unlock", { status: "success" });
+        setTimeout(() => {
+          modal.classList.remove("open");
+          renderPills(document.getElementById("moduleSearchInput").value);
+          renderWorkspace();
+        }, 700);
+      } else {
+        fb.className = "inline-hint hint-err";
+        fb.textContent = "Invalid passcode. Please check your ConvRank receipt or license key.";
+      }
+    });
+
+    // Multi-format Exports
+    document.getElementById("expJson").addEventListener("click", () => {
+      downloadFile("gtm-studio-mentor-session.json", JSON.stringify(state, null, 2), "application/json");
+    });
+
+    document.getElementById("expCsv").addEventListener("click", () => {
+      const lines = ["Item #,QA Check,Status"].concat(
+        QA_ITEMS.map((q, i) => `${i + 1},"${q.replace(/"/g, '""')}",${state.qaChecked[i] ? "PASS" : "PENDING"}`)
+      );
+      downloadFile("gtm-24-point-qa-audit.csv", lines.join("\n"), "text/csv");
+    });
+
+    document.getElementById("expXlsx").addEventListener("click", () => {
+      const htmlTable = `<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body>
+        <table border="1">
+          <tr><th>Tab</th><th>Metric / Rule</th><th>Value</th></tr>
+          <tr><td>1_Executive_Summary</td><td>Container ID</td><td>${escapeHtml(state.inputs.gtmId)}</td></tr>
+          <tr><td>2_DataLayer_PII</td><td>Sample Event</td><td>${escapeHtml(state.inputs.eventName)}</td></tr>
+          <tr><td>3_Consent_CSP</td><td>Consent Region</td><td>${escapeHtml(state.inputs.consentRegion)}</td></tr>
+          <tr><td>4_ES5_Ecommerce</td><td>Ecommerce Reset</td><td>{ ecommerce: null }</td></tr>
+          <tr><td>5_API_v2_Inventory</td><td>Account / Container</td><td>${escapeHtml(state.inputs.apiAccountId)} / ${escapeHtml(state.inputs.apiContainerId)}</td></tr>
+        </table></body></html>`;
+      downloadFile("WEB-116-GTM-Studio-Mentor-Workbook.xls", htmlTable, "application/vnd.ms-excel");
+    });
+
+    document.getElementById("expDocx").addEventListener("click", () => {
+      const docHtml = `<html><head><meta charset="UTF-8"></head><body><h1>GTM Studio Mentor Handover SOP</h1><p><strong>Client:</strong> ${escapeHtml(state.inputs.clientName)}</p><p><strong>GTM Container:</strong> ${escapeHtml(state.inputs.gtmId)}</p><p><strong>GA4 Property:</strong> ${escapeHtml(state.inputs.ga4Id)}</p></body></html>`;
+      downloadFile("GTM-Client-Handover-SOP.doc", docHtml, "application/msword");
+    });
+
+    // Boot
+    loadState();
+    document.documentElement.setAttribute("data-theme", state.theme);
+    renderPills("");
+    renderWorkspace();
+    updateXpDisplay();
+  })();
+  <\/script>
 </body>
 </html>

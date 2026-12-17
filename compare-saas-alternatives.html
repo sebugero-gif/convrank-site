@@ -6,7 +6,7 @@
 <title>Paying too much for SaaS? Compare ConvRank vs. Paid Suites!</title>
 <meta name="description" content="See honest side-by-side comparisons and cost breakdowns of ConvRank's browser tools against $100-$10K/yr software.">
 <meta name="keywords" content="convrank saas alternatives and browser tool comparisons, SaaS TCO calculator, browser SEO tools, compliance alternatives">
-<link rel="canonical" href="https://www.convrank.com/compare-saas-alternatives.html">
+<link rel="canonical" href="https://www.convrank.com/compare-saas-alternatives">
 <link rel="icon" href="https://scontent.fmnl8-5.fna.fbcdn.net/v/t39.30808-6/935781956_1111612171880344_4580076792806758257_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=AJPjxw3QEV4Q7kNvwEJ37dl&_nc_oc=AdohJ1mHfTvHVOZL5AHS-7vyKsOOe7CBxpxS-obgBksBUNrM9BoB8Tlgxf7S2tN1ZzA&_nc_zt=23&_nc_ht=scontent.fmnl8-5.fna&_nc_gid=ulEsiX4qWC3SVz9RWgjaNg&_nc_ss=7b3a8&oh=00_AQUds-W428UfI-jnYd3R9Fe-n8fVyfXt5-ErVjDTbHdUkw&oe=6B25A012">
 <link rel="apple-touch-icon" href="https://scontent.fmnl8-5.fna.fbcdn.net/v/t39.30808-6/935781956_1111612171880344_4580076792806758257_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=AJPjxw3QEV4Q7kNvwEJ37dl&_nc_oc=AdohJ1mHfTvHVOZL5AHS-7vyKsOOe7CBxpxS-obgBksBUNrM9BoB8Tlgxf7S2tN1ZzA&_nc_zt=23&_nc_ht=scontent.fmnl8-5.fna&_nc_gid=ulEsiX4qWC3SVz9RWgjaNg&_nc_ss=7b3a8&oh=00_AQUds-W428UfI-jnYd3R9Fe-n8fVyfXt5-ErVjDTbHdUkw&oe=6B25A012">
 <meta property="og:type" content="website">
@@ -108,7 +108,7 @@ gtag('config', 'G-ZXFHNFLN9X');
   ]
 }
 </script>
-<script src="/site-shell.js" defer></script>
+<script src="/shared/layout-loader.js" defer></script>
 <style id="cr-shell-styles">
 :root {
   --bg: #0F172A;
@@ -648,6 +648,7 @@ body.handover-mode .cr-tech-detail { display: none; }
   gap: 12px;
 }
 </style>
+  <link rel="stylesheet" href="/shared/layout.css">
 </head>
 <body>
 <header id="site-header" class="cr-shell-container" data-shell-slot="header">
@@ -1110,7 +1111,7 @@ body.handover-mode .cr-tech-detail { display: none; }
         <li><a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Feedback via LinkedIn</a></li>
         <li><a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer">Support via Telegram</a></li>
         <li><a href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer">Support via Facebook</a></li>
-        <li><a href="https://wa.me/" target="_blank" rel="noopener noreferrer">Message via WhatsApp</a></li>
+        <li><a href="/contact-support" target="_blank" rel="noopener noreferrer">Message via WhatsApp</a></li>
       </ul>
     </div>
   </div>
@@ -1214,7 +1215,7 @@ body.handover-mode .cr-tech-detail { display: none; }
       else if (channel === "facebook") target = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(shareUrl);
       else if (channel === "reddit") target = "https://www.reddit.com/submit?url=" + encodeURIComponent(shareUrl) + "&title=" + encodeURIComponent(shareTitle);
       else if (channel === "telegram") target = "https://t.me/share/url?url=" + encodeURIComponent(shareUrl) + "&text=" + encodeURIComponent(shareTitle);
-      else if (channel === "whatsapp") target = "https://wa.me/?text=" + encodeURIComponent(shareTitle + " " + shareUrl);
+      else if (channel === "whatsapp") target = "/contact-support" + encodeURIComponent(shareTitle + " " + shareUrl);
       if (target) {
         window.open(target, "_blank", "noopener,noreferrer");
       } else if (navigator.clipboard && navigator.clipboard.writeText) {
