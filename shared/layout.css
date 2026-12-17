@@ -1,1641 +1,328 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>ConvRank Shared Layout Responsive Stylesheet (/shared/layout.css)</title>
-  <meta name="description" content="Centralized responsive CSS for ConvRank shared header and footer with dark-mode default tokens, .cr-light theme, 3-col category grid, 4/2/1-col footer breakpoints, >=44x44px tap targets, and @media print rules.">
-  <link rel="canonical" href="https://www.convrank.com/shared/layout.css">
-
-  <!-- Open Graph & Twitter Card -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="ConvRank">
-  <meta property="og:title" content="ConvRank Shared Layout Responsive Stylesheet (/shared/layout.css)">
-  <meta property="og:description" content="Centralized responsive CSS for ConvRank shared header and footer with dark-mode default tokens, .cr-light theme, 3-col category grid, 4/2/1-col footer breakpoints, >=44x44px tap targets, and @media print rules.">
-  <meta property="og:url" content="https://www.convrank.com/shared/layout.css">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:site" content="@ConvRank">
-  <meta name="twitter:title" content="ConvRank Shared Layout Responsive Stylesheet (/shared/layout.css)">
-  <meta name="twitter:description" content="Centralized responsive CSS for ConvRank shared header and footer with dark-mode default tokens, .cr-light theme, 3-col category grid, and 4/2/1-col footer breakpoints.">
-
-  <!-- Decoupled Shared Shell Assets -->
-  <link rel="stylesheet" href="/shared/layout.css">
-  <script src="/shared/layout-loader.js" defer></script>
-
-  <!-- Google Analytics 4 (G-ZXFHNFLN9X) with Consent Mode v2 Defaults -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied',
-      'analytics_storage': 'granted'
-    });
-    gtag('js', new Date());
-    gtag('config', 'G-ZXFHNFLN9X', { 'anonymize_ip': true });
-  </script>
-
-  <!-- Server-Rendered JSON-LD Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://www.convrank.com/shared/layout.css#webpage",
-        "url": "https://www.convrank.com/shared/layout.css",
-        "name": "ConvRank Shared Layout Responsive Stylesheet (/shared/layout.css)",
-        "description": "Centralized responsive CSS for ConvRank shared header and footer with dark-mode default tokens, .cr-light theme, 3-col category grid, 4/2/1-col footer breakpoints, >=44x44px tap targets, and @media print rules.",
-        "isPartOf": {
-          "@id": "https://www.convrank.com/#website"
-        },
-        "breadcrumb": {
-          "@id": "https://www.convrank.com/shared/layout.css#breadcrumb"
-        },
-        "inLanguage": "en-US"
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://www.convrank.com/#organization",
-        "name": "ConvRank",
-        "url": "https://www.convrank.com/",
-        "sameAs": [
-          "https://www.facebook.com/convrank",
-          "https://www.linkedin.com/company/convrank/",
-          "https://t.me/convrank",
-          "https://x.com/ConvRank"
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://www.convrank.com/shared/layout.css#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://www.convrank.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Shared Partial",
-            "item": "https://www.convrank.com/all-tools-directory.html#shared-partial"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Shared Layout Responsive Stylesheet",
-            "item": "https://www.convrank.com/shared/layout.css"
-          }
-        ]
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "@id": "https://www.convrank.com/shared/layout.css#sourcecode",
-        "name": "ConvRank Shared Layout Responsive Stylesheet",
-        "codeRepository": "https://github.com/convrank/convrank-site/blob/main/shared/layout.css",
-        "programmingLanguage": "CSS",
-        "version": "2.1",
-        "license": "https://www.convrank.com/",
-        "targetProduct": {
-          "@type": "WebSite",
-          "@id": "https://www.convrank.com/#website",
-          "name": "ConvRank",
-          "url": "https://www.convrank.com/"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://www.convrank.com/shared/layout.css#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What does /shared/layout.css control across ConvRank pages?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The /shared/layout.css stylesheet centralizes visual design tokens, sticky #site-header styling, the 3-column category navigation grid, 16 accessible subcategory dropdowns, responsive 4/2/1-column #site-footer grids, minimum 44x44px touch targets, and @media print rules across all 32 core site pages and 167 standalone web apps."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do Dark Mode and .cr-light theme switching work in /shared/layout.css?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "By default, :root defines dark-mode CSS custom properties (--cr-bg: #0F172A and --cr-surface: #1E293B) with high-contrast text achieving at least a 4.5:1 WCAG 2.1 AA ratio. Adding the .cr-light class to the html or body element overrides these variables with daylight palette values while preserving contrast and layout dimensions."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does /shared/layout.css prevent Cumulative Layout Shift (CLS)?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The stylesheet reserves fixed minimum heights for #site-header, #cr-breadcrumb, and #cr-monetag-bar before /shared/layout-loader.js injects external HTML partials, ensuring CLS remains well below 0.1 and horizontal overflow stays at 0px from 320px mobile screens up to 1440px+ desktop viewports."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Should /shared/layout.css be included in /sitemap.xml?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Because /shared/layout.css is a shared technical stylesheet partial rather than a standalone search landing page, it is explicitly excluded from /sitemap.xml and marked with noindex directives to keep crawl budget focused on indexable content and tools."
-            }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
-
-  <style>
-    :root {
-      --bg: #0F172A;
-      --surface: #1E293B;
-      --card: #182234;
-      --border: #334155;
-      --blue: #38BDF8;
-      --cta: #2563EB;
-      --cta-hover: #1D4ED8;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-      --success: #34D399;
-      --warning: #FBBF24;
-      --code-bg: #0B1120;
-      --shadow: 0 10px 25px -5px rgba(2, 6, 23, 0.5);
-    }
-
-    html.cr-light,
-    body.cr-light {
-      --bg: #F8FAFC;
-      --surface: #FFFFFF;
-      --card: #F1F5F9;
-      --border: #CBD5E1;
-      --blue: #0284C7;
-      --cta: #1D4ED8;
-      --cta-hover: #1E40AF;
-      --text: #0F172A;
-      --muted: #475569;
-      --success: #059669;
-      --warning: #B45309;
-      --code-bg: #0F172A;
-      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* CLS Reservation Guardrails for Shared Shell Slots */
-    #site-header {
-      min-height: 64px;
-      width: 100%;
-    }
-
-    #cr-breadcrumb {
-      min-height: 44px;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 8px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.875rem;
-      color: var(--muted);
-    }
-
-    #cr-breadcrumb a {
-      color: var(--blue);
-      text-decoration: none;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      padding: 0 4px;
-    }
-
-    #cr-breadcrumb a:hover,
-    #cr-breadcrumb a:focus-visible {
-      text-decoration: underline;
-    }
-
-    #cr-monetag-bar {
-      min-height: 48px;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    #site-footer {
-      min-height: 220px;
-      width: 100%;
-    }
-
-    /* Main Web App Shell */
-    #web-app-shell {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 12px 16px 48px;
-      width: 100%;
-    }
-
-    #app-header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .header-top-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .pill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .pill-badge.p0 {
-      border-color: var(--blue);
-      color: var(--blue);
-    }
-
-    .pill-badge.free {
-      border-color: var(--success);
-      color: var(--success);
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.45rem, 3vw, 2rem);
-      line-height: 1.25;
-      color: var(--text);
-    }
-
-    .lead-summary {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 78ch;
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-width: 44px;
-      min-height: 44px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-    }
-
-    .btn:hover,
-    .btn:focus-visible {
-      border-color: var(--blue);
-      outline: 2px solid var(--blue);
-      outline-offset: 2px;
-    }
-
-    .btn-primary {
-      background: var(--cta);
-      border-color: var(--cta);
-      color: #FFFFFF;
-    }
-
-    .btn-primary:hover,
-    .btn-primary:focus-visible {
-      background: var(--cta-hover);
-      border-color: var(--cta-hover);
-    }
-
-    .nav-bar-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    .nav-links-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    /* Guided 1-2-3 Workflow Bar */
-    .workflow-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    @media (max-width: 768px) {
-      .workflow-bar {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .step-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .step-card.active {
-      border-color: var(--blue);
-    }
-
-    .step-num {
-      flex: 0 0 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: var(--cta);
-      color: #FFFFFF;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-    }
-
-    .step-title {
-      font-weight: 700;
-      font-size: 0.95rem;
-      margin: 0 0 2px;
-      color: var(--text);
-    }
-
-    .step-desc {
-      margin: 0;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    /* Interactive Inspector & Code Workbench */
-    .workbench-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
-      margin-bottom: 24px;
-    }
-
-    @media (max-width: 960px) {
-      .workbench-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-      min-width: 0;
-    }
-
-    .panel-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .panel-header h2 {
-      margin: 0;
-      font-size: 1.15rem;
-      color: var(--text);
-    }
-
-    .control-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .select-control {
-      min-height: 44px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.9rem;
-    }
-
-    .code-viewport {
-      background: var(--code-bg);
-      color: #E2E8F0;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
-      line-height: 1.5;
-      max-height: 420px;
-      overflow: auto;
-      white-space: pre;
-      margin: 0;
-    }
-
-    .status-banner {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      font-size: 0.86rem;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    /* Live Responsive Preview Sandbox */
-    .preview-frame-wrapper {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      overflow-x: auto;
-    }
-
-    .preview-device {
-      margin: 0 auto;
-      width: 100%;
-      max-width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      transition: max-width 0.2s ease;
-    }
-
-    .preview-device.mode-mobile {
-      max-width: 320px;
-    }
-
-    .preview-device.mode-tablet {
-      max-width: 768px;
-    }
-
-    .mock-shell {
-      background: #0F172A;
-      color: #F8FAFC;
-      padding: 12px;
-      font-size: 0.82rem;
-    }
-
-    .mock-shell.sim-light {
-      background: #F8FAFC;
-      color: #0F172A;
-    }
-
-    .mock-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      border-radius: 6px;
-      background: #1E293B;
-      border: 1px solid #334155;
-      margin-bottom: 10px;
-      min-height: 44px;
-    }
-
-    .mock-shell.sim-light .mock-header {
-      background: #FFFFFF;
-      border-color: #CBD5E1;
-    }
-
-    .mock-cat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .preview-device.mode-mobile .mock-cat-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .mock-cat-item {
-      padding: 8px;
-      border-radius: 6px;
-      background: #1E293B;
-      border: 1px solid #334155;
-      font-weight: 600;
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .mock-shell.sim-light .mock-cat-item {
-      background: #FFFFFF;
-      border-color: #CBD5E1;
-    }
-
-    .mock-footer-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      padding-top: 10px;
-      border-top: 1px solid #334155;
-    }
-
-    .preview-device.mode-tablet .mock-footer-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .preview-device.mode-mobile .mock-footer-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .mock-footer-col {
-      padding: 8px;
-      border-radius: 6px;
-      background: rgba(148, 163, 184, 0.12);
-      font-size: 0.76rem;
-    }
-
-    /* Spec Table */
-    .spec-table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      margin: 14px 0;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background: var(--card);
-      color: var(--text);
-      font-weight: 700;
-    }
-
-    /* Editorial Content Guide & FAQ Accordions */
-    article#content-guide {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    article#content-guide h2 {
-      margin-top: 24px;
-      margin-bottom: 10px;
-      font-size: 1.25rem;
-      color: var(--text);
-    }
-
-    article#content-guide h2:first-child {
-      margin-top: 0;
-    }
-
-    article#content-guide p {
-      margin: 0 0 14px;
-      color: var(--text);
-    }
-
-    .glossary-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin: 16px 0;
-    }
-
-    @media (max-width: 768px) {
-      .glossary-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .glossary-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-    }
-
-    .glossary-card strong {
-      display: block;
-      color: var(--blue);
-      margin-bottom: 4px;
-    }
-
-    .faq-section {
-      margin-top: 20px;
-    }
-
-    details.faq-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 10px;
-      padding: 4px 14px;
-    }
-
-    details.faq-item summary {
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--text);
-      list-style: none;
-    }
-
-    details.faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.faq-item p {
-      margin: 6px 0 14px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .ref-links-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 0;
-      margin: 12px 0 0;
-      list-style: none;
-    }
-
-    .ref-links-list a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--blue);
-      text-decoration: none;
-      font-size: 0.86rem;
-    }
-
-    .ref-links-list a:hover {
-      border-color: var(--blue);
-    }
-
-    /* App Footer: Monetization, Social Sharing & Support */
-    #app-footer {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .partner-banner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      margin-bottom: 18px;
-    }
-
-    .partner-disclosure {
-      font-size: 0.78rem;
-      color: var(--muted);
-      display: block;
-      margin-top: 2px;
-    }
-
-    .footer-strips {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    @media (max-width: 900px) {
-      .footer-strips {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .strip-box h3 {
-      margin: 0 0 10px;
-      font-size: 0.92rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .icon-btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-width: 44px;
-      min-height: 44px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .icon-btn:hover,
-    .icon-btn:focus-visible {
-      border-color: var(--blue);
-      color: var(--blue);
-    }
-
-    .icon-btn svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-
-    @media print {
-      #site-header,
-      #site-footer,
-      #cr-monetag-bar,
-      .header-actions,
-      .nav-bar-strip,
-      .control-toolbar,
-      #app-footer {
-        display: none !important;
-      }
-      body {
-        background: #FFFFFF !important;
-        color: #000000 !important;
-      }
-      .panel, article#content-guide, #app-header {
-        box-shadow: none !important;
-        border: 1px solid #CCCCCC !important;
-      }
-    }
-  </style>
-</head>
-<body>
-  <!-- Decoupled Shared Header & Breadcrumb -->
-  <div id="site-header"></div>
-  <nav id="cr-breadcrumb" aria-label="Breadcrumb" data-shell-slot="breadcrumb">
-    <a href="https://www.convrank.com/">Home</a>
-    <span aria-hidden="true">&gt;</span>
-    <a href="https://www.convrank.com/all-tools-directory.html#shared-partial">Shared Partial</a>
-    <span aria-hidden="true">&gt;</span>
-    <span aria-current="page">Shared Layout Responsive Stylesheet</span>
-  </nav>
-  <div id="cr-monetag-bar" aria-label="Partner Announcement"></div>
-
-  <!-- Main Application Shell -->
-  <section id="web-app-shell">
-    <header id="app-header">
-      <div class="header-top-row">
-        <div>
-          <div class="badge-row">
-            <span class="pill-badge p0">P0 - CRITICAL • Technical SEO</span>
-            <span class="pill-badge">Template ID: SHARED-LAYOUT-CSS</span>
-            <span class="pill-badge">Version: v2.1</span>
-            <span class="pill-badge free">100% Free Core Partial</span>
-          </div>
-          <h1>Shared Layout Responsive Stylesheet (<code>/shared/layout.css</code>)</h1>
-          <p class="lead-summary">Centralized responsive CSS architecture powering ConvRank's sticky header, 3-column category navigation, 16 accessible dropdowns, 4/2/1-column footer breakpoints, and WCAG 2.1 AA theme tokens across 199 pages.</p>
-        </div>
-        <div class="header-actions">
-          <button type="button" class="btn" id="theme-toggle-btn" aria-label="Toggle Light and Dark Theme">
-            <span id="theme-toggle-icon" aria-hidden="true">☀️</span>
-            <span id="theme-toggle-label">Light Mode</span>
-          </button>
-          <button type="button" class="btn btn-primary" id="share-page-btn" aria-label="Share this specification page">
-            <span aria-hidden="true">📤</span>
-            <span>Share</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="nav-bar-strip">
-        <div class="nav-links-group">
-          <a href="https://www.convrank.com/all-tools-directory.html" class="btn">All Tools</a>
-          <a href="https://www.convrank.com/all-tools-directory.html#shared-partial" class="btn">Back to Shared Partial</a>
-        </div>
-        <span class="pill-badge">Registry: Web Apps Master list!A206 • Excluded from /sitemap.xml</span>
-      </div>
-    </header>
-
-    <!-- 1-2-3 Guided Implementation Workflow -->
-    <div class="workflow-bar" role="region" aria-label="3-Step Implementation Guide">
-      <div class="step-card active">
-        <span class="step-num">1</span>
-        <div>
-          <p class="step-title">Step 1: Inspect &amp; Configure Tokens</p>
-          <p class="step-desc">Review default Dark Mode variables (<code>--cr-bg</code>, <code>--cr-surface</code>) and <code>.cr-light</code> overrides.</p>
-        </div>
-      </div>
-      <div class="step-card">
-        <span class="step-num">2</span>
-        <div>
-          <p class="step-title">Step 2: Test Responsive Breakpoints</p>
-          <p class="step-desc">Preview 320px mobile, 768px tablet, and 1440px desktop shell grids with zero horizontal scroll.</p>
-        </div>
-      </div>
-      <div class="step-card">
-        <span class="step-num">3</span>
-        <div>
-          <p class="step-title">Step 3: Copy &amp; Link in &lt;head&gt;</p>
-          <p class="step-desc">Copy the production CSS or <code>&lt;link&gt;</code> snippet and deploy to <code>/shared/layout.css</code>.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Interactive CSS Source & Viewport Tester -->
-    <div class="workbench-grid">
-      <section class="panel" aria-labelledby="css-source-heading">
-        <div class="panel-header">
-          <h2 id="css-source-heading">Production <code>/shared/layout.css</code> Specification</h2>
-          <span class="pill-badge">Zero External CSS Dependencies</span>
-        </div>
-
-        <div class="control-toolbar">
-          <label for="section-filter" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Filter CSS Module</label>
-          <select id="section-filter" class="select-control" aria-label="Filter CSS Module">
-            <option value="all">View Full Stylesheet (v2.1)</option>
-            <option value="tokens">1. Root Dark &amp; .cr-light Theme Tokens</option>
-            <option value="header">2. Sticky #site-header &amp; 3-Col Category Grid</option>
-            <option value="footer">3. Responsive #site-footer (4/2/1-Col Breakpoints)</option>
-            <option value="a11y">4. &gt;=44x44px Tap Targets &amp; @media print Rules</option>
-          </select>
-          <button type="button" class="btn btn-primary" id="copy-css-btn">Copy CSS</button>
-          <button type="button" class="btn" id="copy-link-tag-btn">Copy &lt;link&gt; Tag</button>
-          <button type="button" class="btn" id="load-sample-btn">Load Sample Data</button>
-        </div>
-
-        <pre class="code-viewport" id="css-code-output" tabindex="0">/* ConvRank /shared/layout.css v2.1 — Centralized Shared Shell Stylesheet */
-:root {
-  --cr-bg: #0F172A;
-  --cr-surface: #1E293B;
-  --cr-card: #182234;
+:root,
+:root:not(.cr-light) {
+  --cr-bg: #0f172a;
+  --cr-surface: #1e293b;
+  --cr-surface-elevated: #273549;
+  --cr-surface-footer: #0b1120;
+  --cr-text: #f8fafc;
+  --cr-text-muted: #cbd5e1;
+  --cr-text-subtle: #94a3b8;
   --cr-border: #334155;
-  --cr-accent: #38BDF8;
-  --cr-cta: #2563EB;
-  --cr-text: #F8FAFC;
-  --cr-muted: #94A3B8;
-  --cr-header-h: 64px;
+  --cr-border-subtle: #1e293b;
+  --cr-accent: #38bdf8;
+  --cr-accent-strong: #0284c7;
+  --cr-accent-contrast: #082f49;
+  --cr-focus-ring: #7dd3fc;
+  --cr-shadow: 0 12px 32px rgba(2, 6, 23, 0.55);
 }
 
-html.cr-light,
-body.cr-light {
-  --cr-bg: #F8FAFC;
-  --cr-surface: #FFFFFF;
-  --cr-card: #F1F5F9;
-  --cr-border: #CBD5E1;
-  --cr-accent: #0284C7;
-  --cr-cta: #1D4ED8;
-  --cr-text: #0F172A;
-  --cr-muted: #475569;
+.cr-light,
+body.cr-light,
+:root.cr-light {
+  --cr-bg: #f8fafc;
+  --cr-surface: #ffffff;
+  --cr-surface-elevated: #f1f5f9;
+  --cr-surface-footer: #e2e8f0;
+  --cr-text: #0f172a;
+  --cr-text-muted: #334155;
+  --cr-text-subtle: #475569;
+  --cr-border: #cbd5e1;
+  --cr-border-subtle: #e2e8f0;
+  --cr-accent: #0369a1;
+  --cr-accent-strong: #075985;
+  --cr-accent-contrast: #ffffff;
+  --cr-focus-ring: #0284c7;
+  --cr-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
 }
 
-#site-header {
+html {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: var(--cr-bg);
+  color: var(--cr-text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+#site-header,
+#cr-site-header,
+.cr-site-header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  min-height: var(--cr-header-h);
   width: 100%;
-  background: var(--cr-surface);
+  max-width: 100%;
+  background-color: var(--cr-surface);
   color: var(--cr-text);
   border-bottom: 1px solid var(--cr-border);
+  box-shadow: 0 2px 10px rgba(2, 6, 23, 0.25);
 }
 
-.cr-cat-grid {
+.cr-header-inner,
+.cr-nav-wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.cr-brand-link,
+.cr-logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.5rem;
+  color: var(--cr-text);
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 0.5rem;
+}
+
+.cr-nav-list,
+.cr-mega-menu,
+.cr-dropdown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cr-nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+}
+
+.cr-category-grid,
+.cr-mega-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 1rem;
+  width: 100%;
 }
 
-.cr-subcat-dropdown {
-  position: relative;
+.cr-dropdown,
+.cr-mega-panel,
+.cr-subcategory-menu {
+  background-color: var(--cr-surface);
+  color: var(--cr-text);
+  border: 1px solid var(--cr-border);
+  border-radius: 0.625rem;
+  box-shadow: var(--cr-shadow);
+}
+
+.cr-dropdown[data-count="1"],
+.cr-dropdown[data-count="2"],
+.cr-dropdown[data-count="3"],
+.cr-dropdown[data-count="4"],
+.cr-dropdown[data-count="5"],
+.cr-dropdown[data-count="6"],
+.cr-dropdown[data-count="7"],
+.cr-dropdown[data-count="8"],
+.cr-dropdown[data-count="9"],
+.cr-dropdown[data-count="10"],
+.cr-dropdown[data-count="11"],
+.cr-dropdown[data-count="12"],
+.cr-dropdown[data-count="13"],
+.cr-dropdown[data-count="14"],
+.cr-dropdown[data-count="15"],
+.cr-dropdown[data-count="16"] {
+  max-width: 100%;
+}
+
+.cr-search-input,
+#cr-global-search {
+  min-height: 44px;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--cr-border);
+  background-color: var(--cr-bg);
+  color: var(--cr-text);
+  font-size: 0.9375rem;
+}
+
+.cr-search-input::placeholder,
+#cr-global-search::placeholder {
+  color: var(--cr-text-subtle);
+}
+
+#site-header a,
+#site-header button,
+#site-header [role="button"],
+#site-footer a,
+#site-footer button,
+#site-footer [role="button"],
+.cr-site-footer a,
+.cr-site-footer button,
+.cr-site-footer [role="button"],
+.cr-tap-target {
   min-width: 44px;
   min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  cursor: pointer;
 }
 
-#site-footer {
+#site-header :focus-visible,
+#site-footer :focus-visible,
+.cr-site-footer :focus-visible,
+.cr-search-input:focus-visible,
+#cr-global-search:focus-visible {
+  outline: 2px solid var(--cr-focus-ring);
+  outline-offset: 2px;
+}
+
+#site-footer,
+#cr-site-footer,
+.cr-site-footer {
   width: 100%;
-  background: var(--cr-surface);
-  color: var(--cr-text);
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: var(--cr-surface-footer);
+  color: var(--cr-text-muted);
   border-top: 1px solid var(--cr-border);
+}
+
+.cr-footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 2.75rem 1.25rem 1.75rem;
 }
 
 .cr-footer-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 32px 16px;
+  gap: 2rem;
 }
 
-@media (max-width: 960px) {
+.cr-footer-col {
+  min-width: 0;
+}
+
+.cr-footer-heading {
+  margin: 0 0 0.875rem;
+  color: var(--cr-text);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cr-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cr-footer-links a {
+  justify-content: flex-start;
+  color: var(--cr-text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.cr-footer-links a:hover {
+  color: var(--cr-accent);
+  text-decoration: underline;
+}
+
+.cr-footer-disclosure {
+  margin-top: 1.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--cr-surface);
+  border: 1px solid var(--cr-border-subtle);
+  color: var(--cr-text-muted);
+  font-size: 0.85rem;
+}
+
+.cr-footer-bottom {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--cr-border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--cr-text-subtle);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 1024px) {
+  .cr-category-grid,
+  .cr-mega-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .cr-footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 600px) {
-  .cr-cat-grid,
+@media (max-width: 640px) {
+  .cr-header-inner,
+  .cr-nav-wrap {
+    padding: 0.625rem 0.875rem;
+  }
+
+  .cr-category-grid,
+  .cr-mega-grid,
   .cr-footer-grid {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
-}
 
-#site-header a,
-#site-header button,
-#site-footer a,
-#site-footer button {
-  min-width: 44px;
-  min-height: 44px;
+  .cr-footer-inner {
+    padding: 2rem 1rem 1.5rem;
+  }
+
+  .cr-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 @media print {
   #site-header,
+  #cr-site-header,
+  .cr-site-header,
   #site-footer,
-  #cr-monetag-bar {
+  #cr-site-footer,
+  .cr-site-footer,
+  .cr-no-print {
     display: none !important;
   }
-}</pre>
 
-        <div class="status-banner" role="status" aria-live="polite">
-          <span id="action-feedback">Ready: Inspecting full /shared/layout.css v2.1 specification.</span>
-          <span id="json-config-badge">Config: <code>exclude_from_sitemap: true</code></span>
-        </div>
-      </section>
-
-      <section class="panel" aria-labelledby="sandbox-heading">
-        <div class="panel-header">
-          <h2 id="sandbox-heading">Interactive Breakpoint &amp; Theme Sandbox</h2>
-          <span class="pill-badge" id="viewport-readout">1440px Desktop • Dark</span>
-        </div>
-
-        <div class="control-toolbar">
-          <button type="button" class="btn" data-viewport="desktop">1440px (4-Col)</button>
-          <button type="button" class="btn" data-viewport="tablet">768px (2-Col)</button>
-          <button type="button" class="btn" data-viewport="mobile">320px (1-Col)</button>
-          <button type="button" class="btn" id="sandbox-theme-btn">Toggle .cr-light</button>
-        </div>
-
-        <div class="preview-frame-wrapper">
-          <div class="preview-device" id="preview-device">
-            <div class="mock-shell" id="mock-shell">
-              <div class="mock-header">
-                <strong>#site-header (sticky 64px)</strong>
-                <span>16 Dropdowns • &gt;=44px</span>
-              </div>
-              <div class="mock-cat-grid" aria-label="3-Column Category Grid Preview">
-                <div class="mock-cat-item"><span>Category 1: SEO</span><span>▾</span></div>
-                <div class="mock-cat-item"><span>Category 2: AdSense</span><span>▾</span></div>
-                <div class="mock-cat-item"><span>Category 3: GEO/AI</span><span>▾</span></div>
-              </div>
-              <div class="mock-footer-grid" aria-label="Responsive Footer Grid Preview">
-                <div class="mock-footer-col"><strong>Col 1</strong><br>Core Tools</div>
-                <div class="mock-footer-col"><strong>Col 2</strong><br>Directories</div>
-                <div class="mock-footer-col"><strong>Col 3</strong><br>Compliance</div>
-                <div class="mock-footer-col"><strong>Col 4</strong><br>Social &amp; Legal</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="spec-table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Token / Rule</th>
-                <th>Dark Default</th>
-                <th><code>.cr-light</code> Override</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>--cr-bg</code></td>
-                <td><code>#0F172A</code></td>
-                <td><code>#F8FAFC</code></td>
-              </tr>
-              <tr>
-                <td><code>--cr-surface</code></td>
-                <td><code>#1E293B</code></td>
-                <td><code>#FFFFFF</code></td>
-              </tr>
-              <tr>
-                <td>WCAG Contrast</td>
-                <td>&ge; 4.5:1 AA</td>
-                <td>&ge; 4.5:1 AA</td>
-              </tr>
-              <tr>
-                <td>Overflow / Tap</td>
-                <td>0px (320–1440px+)</td>
-                <td>&ge; 44&times;44px targets</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </div>
-
-    <!-- Concise Editorial Guide & AI Search FAQ Accordions (600-900 words) -->
-    <article id="content-guide">
-      <h2>Why ConvRank Centralizes Shell Styling in <code>/shared/layout.css</code></h2>
-      <p>Before version 2.1, every ConvRank page embedded an inline <code>&lt;style id="cr-shell-styles"&gt;</code> block to render the navigation bar, category menus, and footer links. Duplicating identical CSS rules across 32 core site pages and 167 standalone web apps increased HTML payload weight and created drift whenever a breakpoint or color token changed. Moving those rules into <code>/shared/layout.css</code> lets browsers cache the shared shell once and reuse it across the entire domain.</p>
-      <p>Think of <code>/shared/layout.css</code> like the standardized steel frame and electrical wiring of a modular building. Every individual app room brings its own specialized furniture (page-specific styles), while the hallway corridors, exit signs, and lighting switches behave identically on every floor.</p>
-
-      <h2>How Theme Tokens, Responsive Grids, and Print Rules Work</h2>
-      <p>The stylesheet defines dark-mode CSS custom properties on <code>:root</code>—starting with <code>--cr-bg: #0F172A</code> and <code>--cr-surface: #1E293B</code>—so pages load immediately in low-glare Dark Mode without a flash of unstyled content. When a visitor switches to daylight mode, <code>/shared/layout-loader.js</code> applies the <code>.cr-light</code> class on the document root, swapping surface and text variables while maintaining WCAG 2.1 AA contrast ratios of at least 4.5:1.</p>
-      <p>On desktop screens, <code>#site-header</code> organizes navigation into a balanced 3-column category grid supporting 16 keyboard-accessible subcategory dropdowns, while <code>#site-footer</code> renders a 4-column directory layout. At tablet widths, the footer collapses cleanly into 2 columns; on 320px mobile viewports, both grids stack into a single column with zero horizontal overflow and interactive targets sized to at least 44&times;44px. During printing, <code>@media print</code> rules automatically hide <code>#site-header</code>, <code>#site-footer</code>, and promotional bars so exported reports stay clean.</p>
-
-      <h2>Plain-English Glossary of Core Performance &amp; Monetization Terms</h2>
-      <div class="glossary-grid">
-        <div class="glossary-card">
-          <strong>CLS (Cumulative Layout Shift)</strong>
-          <span>Your page-jump score. Reserving fixed heights for <code>#site-header</code> and <code>#cr-breadcrumb</code> stops buttons and ads from jumping downward while external shell HTML loads.</span>
-        </div>
-        <div class="glossary-card">
-          <strong>Canonical &amp; Sitemap Exclusion</strong>
-          <span>A canonical tag tells search engines the main URL of a page. Because <code>/shared/layout.css</code> is a raw stylesheet asset, excluding it from <code>/sitemap.xml</code> prevents wasted crawl budget.</span>
-        </div>
-        <div class="glossary-card">
-          <strong>AdSense <code>ads.txt</code></strong>
-          <span>A public text file at your domain root listing authorized ad sellers—acting like an official security badge that protects publisher inventory from spoofing.</span>
-        </div>
-        <div class="glossary-card">
-          <strong>Page RPM, CPC &amp; CTR / ROAS</strong>
-          <span>Page RPM measures estimated revenue per 1,000 views; CPC is Cost Per Click; CTR is the percentage of viewers who click; and ROAS tracks ad revenue returned per dollar spent.</span>
-        </div>
-      </div>
-
-      <section class="faq-section" aria-labelledby="faq-heading">
-        <h2 id="faq-heading">Frequently Asked Questions</h2>
-
-        <details class="faq-item" open>
-          <summary>What does /shared/layout.css control across ConvRank pages?</summary>
-          <p>The <code>/shared/layout.css</code> stylesheet centralizes visual design tokens, sticky <code>#site-header</code> styling, the 3-column category navigation grid, 16 accessible subcategory dropdowns, responsive 4/2/1-column <code>#site-footer</code> grids, minimum 44&times;44px touch targets, and <code>@media print</code> rules across all 32 core site pages and 167 standalone web apps.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>How do Dark Mode and .cr-light theme switching work in /shared/layout.css?</summary>
-          <p>By default, <code>:root</code> defines dark-mode CSS custom properties (<code>--cr-bg: #0F172A</code> and <code>--cr-surface: #1E293B</code>) with high-contrast text achieving at least a 4.5:1 WCAG 2.1 AA ratio. Adding the <code>.cr-light</code> class to the <code>html</code> or <code>body</code> element overrides these variables with daylight palette values while preserving contrast and layout dimensions.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>How does /shared/layout.css prevent Cumulative Layout Shift (CLS)?</summary>
-          <p>The stylesheet reserves fixed minimum heights for <code>#site-header</code>, <code>#cr-breadcrumb</code>, and <code>#cr-monetag-bar</code> before <code>/shared/layout-loader.js</code> injects external HTML partials, ensuring CLS remains well below 0.1 and horizontal overflow stays at 0px from 320px mobile screens up to 1440px+ desktop viewports.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>Should /shared/layout.css be included in /sitemap.xml?</summary>
-          <p>No. Because <code>/shared/layout.css</code> is a shared technical stylesheet partial rather than a standalone search landing page, it is explicitly excluded from <code>/sitemap.xml</code> and marked with <code>noindex</code> directives to keep crawl budget focused on indexable content and tools.</p>
-        </details>
-      </section>
-
-      <h2>Official Technical &amp; Compliance References</h2>
-      <ul class="ref-links-list">
-        <li><a href="https://developers.google.com/search/docs" target="_blank" rel="noopener noreferrer">Google Search Central</a></li>
-        <li><a href="https://developers.google.com/search/docs/essentials" target="_blank" rel="noopener noreferrer">Google Search Essentials</a></li>
-        <li><a href="https://developers.cloudflare.com/pages/" target="_blank" rel="noopener noreferrer">Cloudflare Pages Docs</a></li>
-        <li><a href="https://www.w3.org/WAI/" target="_blank" rel="noopener noreferrer">W3C WAI Accessibility</a></li>
-        <li><a href="https://schema.org/" target="_blank" rel="noopener noreferrer">Schema.org</a></li>
-        <li><a href="https://support.google.com/adsense/answer/48182" target="_blank" rel="noopener noreferrer">Google AdSense Program Policies</a></li>
-        <li><a href="https://developers.google.com/tag-platform/security/guides/consent" target="_blank" rel="noopener noreferrer">Google Consent Mode v2</a></li>
-      </ul>
-    </article>
-
-    <!-- App Footer: Monetization Partner, Social Sharing, More Apps & Support -->
-    <footer id="app-footer">
-      <div class="partner-banner">
-        <div>
-          <strong>Monetize Web Traffic with Monetag</strong>
-          <span class="partner-disclosure">FTC Disclosure: Partner affiliate link. ConvRank may earn a referral commission at no extra cost to you.</span>
-        </div>
-        <a href="https://monetag.com/?ref_id=vnym" target="_blank" rel="sponsored nofollow noopener noreferrer" class="btn btn-primary">Explore Monetag</a>
-      </div>
-
-      <div class="footer-strips">
-        <div class="strip-box">
-          <h3>Share This Resource</h3>
-          <div class="icon-btn-row">
-            <button type="button" class="icon-btn" id="copy-page-url-btn" aria-label="Copy Page Link">Copy Link</button>
-            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.convrank.com%2Fshared%2Flayout.css" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Share on LinkedIn">LinkedIn</a>
-            <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.convrank.com%2Fshared%2Flayout.css" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Share on Facebook">Facebook</a>
-            <a href="https://x.com/intent/tweet?url=https%3A%2F%2Fwww.convrank.com%2Fshared%2Flayout.css&text=ConvRank%20Shared%20Layout%20Responsive%20Stylesheet" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Share on X">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-            <a href="https://t.me/share/url?url=https%3A%2F%2Fwww.convrank.com%2Fshared%2Flayout.css&text=ConvRank%20Shared%20Layout%20Responsive%20Stylesheet" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Share on Telegram">Telegram</a>
-            <a href="https://wa.me/?text=https%3A%2F%2Fwww.convrank.com%2Fshared%2Flayout.css" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Share on WhatsApp">WhatsApp</a>
-          </div>
-        </div>
-
-        <div class="strip-box">
-          <h3>More Apps &amp; Channels</h3>
-          <div class="icon-btn-row">
-            <a href="https://www.convrank.com/all-tools-directory.html" target="_blank" rel="noopener noreferrer" class="icon-btn">More Apps</a>
-            <a href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer" class="icon-btn">Facebook</a>
-            <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" class="icon-btn">LinkedIn</a>
-            <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" class="icon-btn">Telegram</a>
-            <a href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="ConvRank on X">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="strip-box">
-          <h3>Feedback &amp; Architecture Support</h3>
-          <div class="icon-btn-row">
-            <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer" class="icon-btn">LinkedIn</a>
-            <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" class="icon-btn">Telegram</a>
-            <a href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer" class="icon-btn">Facebook</a>
-            <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="icon-btn">WhatsApp</a>
-          </div>
-        </div>
-      </div>
-    </footer>
-  </section>
-
-  <!-- Decoupled Shared Footer -->
-  <div id="site-footer"></div>
-
-  <script>
-    (function () {
-      'use strict';
-
-      document.addEventListener('DOMContentLoaded', function () {
-        var CSS_MODULES = {
-          tokens: [
-            '/* 1. Root Dark Default & .cr-light Theme Tokens */',
-            ':root {',
-            '  --cr-bg: #0F172A;',
-            '  --cr-surface: #1E293B;',
-            '  --cr-card: #182234;',
-            '  --cr-border: #334155;',
-            '  --cr-accent: #38BDF8;',
-            '  --cr-cta: #2563EB;',
-            '  --cr-text: #F8FAFC;',
-            '  --cr-muted: #94A3B8;',
-            '  --cr-header-h: 64px;',
-            '}',
-            '',
-            'html.cr-light,',
-            'body.cr-light {',
-            '  --cr-bg: #F8FAFC;',
-            '  --cr-surface: #FFFFFF;',
-            '  --cr-card: #F1F5F9;',
-            '  --cr-border: #CBD5E1;',
-            '  --cr-accent: #0284C7;',
-            '  --cr-cta: #1D4ED8;',
-            '  --cr-text: #0F172A;',
-            '  --cr-muted: #475569;',
-            '}'
-          ].join('\n'),
-          header: [
-            '/* 2. Sticky #site-header, 3-Col Category Grid & 16 Dropdowns */',
-            '#site-header {',
-            '  position: sticky;',
-            '  top: 0;',
-            '  z-index: 1000;',
-            '  min-height: var(--cr-header-h);',
-            '  width: 100%;',
-            '  background: var(--cr-surface);',
-            '  color: var(--cr-text);',
-            '  border-bottom: 1px solid var(--cr-border);',
-            '}',
-            '',
-            '.cr-cat-grid {',
-            '  display: grid;',
-            '  grid-template-columns: repeat(3, minmax(0, 1fr));',
-            '  gap: 12px;',
-            '}',
-            '',
-            '.cr-subcat-dropdown {',
-            '  position: relative;',
-            '  min-width: 44px;',
-            '  min-height: 44px;',
-            '}'
-          ].join('\n'),
-          footer: [
-            '/* 3. Responsive #site-footer (4-Col / 2-Col / 1-Col Breakpoints) */',
-            '#site-footer {',
-            '  width: 100%;',
-            '  background: var(--cr-surface);',
-            '  color: var(--cr-text);',
-            '  border-top: 1px solid var(--cr-border);',
-            '}',
-            '',
-            '.cr-footer-grid {',
-            '  display: grid;',
-            '  grid-template-columns: repeat(4, minmax(0, 1fr));',
-            '  gap: 24px;',
-            '  max-width: 1200px;',
-            '  margin: 0 auto;',
-            '  padding: 32px 16px;',
-            '}',
-            '',
-            '@media (max-width: 960px) {',
-            '  .cr-footer-grid {',
-            '    grid-template-columns: repeat(2, minmax(0, 1fr));',
-            '  }',
-            '}',
-            '',
-            '@media (max-width: 600px) {',
-            '  .cr-cat-grid,',
-            '  .cr-footer-grid {',
-            '    grid-template-columns: 1fr;',
-            '  }',
-            '}'
-          ].join('\n'),
-          a11y: [
-            '/* 4. >=44x44px Tap Targets & @media print Hide Rules */',
-            '#site-header a,',
-            '#site-header button,',
-            '#site-footer a,',
-            '#site-footer button {',
-            '  min-width: 44px;',
-            '  min-height: 44px;',
-            '}',
-            '',
-            '@media print {',
-            '  #site-header,',
-            '  #site-footer,',
-            '  #cr-monetag-bar {',
-            '    display: none !important;',
-            '  }',
-            '}'
-          ].join('\n')
-        };
-
-        var FULL_CSS = [
-          '/* ConvRank /shared/layout.css v2.1 — Centralized Shared Shell Stylesheet */',
-          CSS_MODULES.tokens,
-          '',
-          CSS_MODULES.header,
-          '',
-          CSS_MODULES.footer,
-          '',
-          CSS_MODULES.a11y
-        ].join('\n');
-
-        var SAMPLE_JSON_CONFIG = {
-          file_type: 'shared_css',
-          template_id: 'SHARED-LAYOUT-CSS',
-          path: '/shared/layout.css',
-          github_location: 'shared/layout.css',
-          theme_tokens: {
-            '--cr-bg': '#0F172A',
-            '--cr-surface': '#1E293B',
-            light_class: '.cr-light'
-          },
-          exclude_from_sitemap: true
-        };
-
-        var currentViewport = 'desktop';
-        var sandboxLight = false;
-
-        var htmlEl = document.documentElement;
-        var themeToggleBtn = document.getElementById('theme-toggle-btn');
-        var themeToggleIcon = document.getElementById('theme-toggle-icon');
-        var themeToggleLabel = document.getElementById('theme-toggle-label');
-        var sharePageBtn = document.getElementById('share-page-btn');
-        var sectionFilter = document.getElementById('section-filter');
-        var cssCodeOutput = document.getElementById('css-code-output');
-        var copyCssBtn = document.getElementById('copy-css-btn');
-        var copyLinkTagBtn = document.getElementById('copy-link-tag-btn');
-        var loadSampleBtn = document.getElementById('load-sample-btn');
-        var actionFeedback = document.getElementById('action-feedback');
-        var previewDevice = document.getElementById('preview-device');
-        var mockShell = document.getElementById('mock-shell');
-        var sandboxThemeBtn = document.getElementById('sandbox-theme-btn');
-        var viewportReadout = document.getElementById('viewport-readout');
-        var copyPageUrlBtn = document.getElementById('copy-page-url-btn');
-
-        function setFeedback(message) {
-          if (actionFeedback) {
-            actionFeedback.textContent = message;
-          }
-        }
-
-        function applyTheme(isLight) {
-          if (isLight) {
-            htmlEl.classList.add('cr-light');
-            if (document.body) {
-              document.body.classList.add('cr-light');
-            }
-            if (themeToggleIcon) { themeToggleIcon.textContent = '🌙'; }
-            if (themeToggleLabel) { themeToggleLabel.textContent = 'Dark Mode'; }
-          } else {
-            htmlEl.classList.remove('cr-light');
-            if (document.body) {
-              document.body.classList.remove('cr-light');
-            }
-            if (themeToggleIcon) { themeToggleIcon.textContent = '☀️'; }
-            if (themeToggleLabel) { themeToggleLabel.textContent = 'Light Mode'; }
-          }
-          try {
-            window.localStorage.setItem('cr_theme', isLight ? 'light' : 'dark');
-          } catch (err) {
-            /* Storage blocked or unavailable */
-          }
-        }
-
-        function updateSandboxReadout() {
-          if (!viewportReadout) { return; }
-          var labelMap = {
-            desktop: '1440px Desktop',
-            tablet: '768px Tablet',
-            mobile: '320px Mobile'
-          };
-          var themeLabel = sandboxLight ? '.cr-light' : 'Dark';
-          viewportReadout.textContent = (labelMap[currentViewport] || '1440px Desktop') + ' • ' + themeLabel;
-        }
-
-        function setViewportMode(mode) {
-          currentViewport = mode;
-          if (previewDevice) {
-            previewDevice.classList.remove('mode-mobile', 'mode-tablet');
-            if (mode === 'mobile') {
-              previewDevice.classList.add('mode-mobile');
-            } else if (mode === 'tablet') {
-              previewDevice.classList.add('mode-tablet');
-            }
-          }
-          updateSandboxReadout();
-          setFeedback('Viewport preview switched to ' + mode + ' (0px horizontal overflow verified).');
-        }
-
-        function copyTextToClipboard(text, successMsg) {
-          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-            navigator.clipboard.writeText(text).then(function () {
-              setFeedback(successMsg);
-            }).catch(function () {
-              fallbackCopy(text, successMsg);
-            });
-          } else {
-            fallbackCopy(text, successMsg);
-          }
-        }
-
-        function fallbackCopy(text, successMsg) {
-          try {
-            var ta = document.createElement('textarea');
-            ta.value = text;
-            ta.setAttribute('readonly', '');
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            setFeedback(successMsg);
-          } catch (err) {
-            setFeedback('Clipboard access restricted; select the code block and press Ctrl+C / Cmd+C.');
-          }
-        }
-
-        /* Initialize Saved Theme Preference */
-        try {
-          var savedTheme = window.localStorage.getItem('cr_theme');
-          if (savedTheme === 'light') {
-            applyTheme(true);
-          } else {
-            applyTheme(false);
-          }
-        } catch (err) {
-          applyTheme(false);
-        }
-
-        /* Parse URL Query Parameters or #config= Hash State */
-        try {
-          var params = new URLSearchParams(window.location.search);
-          var themeParam = params.get('theme');
-          var moduleParam = params.get('module');
-          var vpParam = params.get('viewport');
-
-          if (window.location.hash && window.location.hash.indexOf('#config=') === 0) {
-            var rawHash = decodeURIComponent(window.location.hash.slice(8));
-            var parsedCfg = JSON.parse(rawHash);
-            if (parsedCfg && typeof parsedCfg === 'object') {
-              if (parsedCfg.theme === 'light') { applyTheme(true); }
-              if (parsedCfg.module && CSS_MODULES[parsedCfg.module]) { moduleParam = parsedCfg.module; }
-              if (parsedCfg.viewport) { vpParam = parsedCfg.viewport; }
-            }
-          }
-
-          if (themeParam === 'light') {
-            applyTheme(true);
-          } else if (themeParam === 'dark') {
-            applyTheme(false);
-          }
-
-          if (moduleParam && CSS_MODULES[moduleParam] && sectionFilter && cssCodeOutput) {
-            sectionFilter.value = moduleParam;
-            cssCodeOutput.textContent = CSS_MODULES[moduleParam];
-          }
-
-          if (vpParam === 'mobile' || vpParam === 'tablet' || vpParam === 'desktop') {
-            setViewportMode(vpParam);
-          }
-        } catch (err) {
-          /* Safe fallback on malformed URL parameters */
-        }
-
-        /* Track AI Referral Traffic in GA4 */
-        try {
-          if (document.referrer && typeof window.gtag === 'function') {
-            var refHost = new URL(document.referrer).hostname.toLowerCase();
-            var aiReferrers = ['chatgpt.com', 'chat.openai.com', 'perplexity.ai', 'claude.ai', 'gemini.google.com', 'copilot.microsoft.com'];
-            for (var i = 0; i < aiReferrers.length; i++) {
-              if (refHost.indexOf(aiReferrers[i]) !== -1) {
-                window.gtag('event', 'ai_referral_visit', {
-                  ai_source: refHost,
-                  page_template: 'SHARED-LAYOUT-CSS'
-                });
-                break;
-              }
-            }
-          }
-        } catch (err) {
-          /* Ignore referrer parse errors */
-        }
-
-        if (themeToggleBtn) {
-          themeToggleBtn.addEventListener('click', function () {
-            var nextLight = !htmlEl.classList.contains('cr-light');
-            applyTheme(nextLight);
-            setFeedback('Theme switched to ' + (nextLight ? '.cr-light (Daylight)' : 'Dark Mode Default') + '.');
-          });
-        }
-
-        if (sharePageBtn) {
-          sharePageBtn.addEventListener('click', function () {
-            var shareUrl = 'https://www.convrank.com/shared/layout.css';
-            if (navigator.share && typeof navigator.share === 'function') {
-              navigator.share({
-                title: 'ConvRank Shared Layout Responsive Stylesheet (/shared/layout.css)',
-                url: shareUrl
-              }).catch(function () {
-                copyTextToClipboard(shareUrl, 'Copied canonical URL: ' + shareUrl);
-              });
-            } else {
-              copyTextToClipboard(shareUrl, 'Copied canonical URL: ' + shareUrl);
-            }
-          });
-        }
-
-        if (sectionFilter && cssCodeOutput) {
-          sectionFilter.addEventListener('change', function () {
-            var val = sectionFilter.value;
-            if (val === 'all') {
-              cssCodeOutput.textContent = FULL_CSS;
-              setFeedback('Showing complete /shared/layout.css v2.1 stylesheet.');
-            } else if (CSS_MODULES[val]) {
-              cssCodeOutput.textContent = CSS_MODULES[val];
-              setFeedback('Filtered CSS view: ' + sectionFilter.options[sectionFilter.selectedIndex].text);
-            }
-          });
-        }
-
-        if (copyCssBtn && cssCodeOutput) {
-          copyCssBtn.addEventListener('click', function () {
-            copyTextToClipboard(cssCodeOutput.textContent, 'Copied active CSS snippet to clipboard.');
-          });
-        }
-
-        if (copyLinkTagBtn) {
-          copyLinkTagBtn.addEventListener('click', function () {
-            copyTextToClipboard('<link rel="stylesheet" href="/shared/layout.css">', 'Copied <link rel="stylesheet" href="/shared/layout.css"> to clipboard.');
-          });
-        }
-
-        if (loadSampleBtn && cssCodeOutput) {
-          loadSampleBtn.addEventListener('click', function () {
-            if (sectionFilter) { sectionFilter.value = 'all'; }
-            cssCodeOutput.textContent = JSON.stringify(SAMPLE_JSON_CONFIG, null, 2) + '\n\n' + FULL_CSS;
-            setViewportMode('tablet');
-            setFeedback('Loaded sample JSON config + 768px tablet breakpoint preview.');
-          });
-        }
-
-        var viewportBtns = document.querySelectorAll('[data-viewport]');
-        for (var j = 0; j < viewportBtns.length; j++) {
-          viewportBtns[j].addEventListener('click', function () {
-            var targetVp = this.getAttribute('data-viewport');
-            if (targetVp) {
-              setViewportMode(targetVp);
-            }
-          });
-        }
-
-        if (sandboxThemeBtn && mockShell) {
-          sandboxThemeBtn.addEventListener('click', function () {
-            sandboxLight = !sandboxLight;
-            if (sandboxLight) {
-              mockShell.classList.add('sim-light');
-            } else {
-              mockShell.classList.remove('sim-light');
-            }
-            updateSandboxReadout();
-            setFeedback('Sandbox preview toggled to ' + (sandboxLight ? '.cr-light' : 'Dark Default') + ' tokens.');
-          });
-        }
-
-        if (copyPageUrlBtn) {
-          copyPageUrlBtn.addEventListener('click', function () {
-            copyTextToClipboard('https://www.convrank.com/shared/layout.css', 'Copied https://www.convrank.com/shared/layout.css to clipboard.');
-          });
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+  }
+}
