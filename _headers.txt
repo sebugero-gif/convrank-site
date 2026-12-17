@@ -1,25 +1,28 @@
-"/*
+/*
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-/404.html
-  X-Robots-Tag: noindex, follow
+/shared/*
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800
 
-/purchase.html
-  X-Robots-Tag: noindex, nofollow
-
-/unlock-pro-passcode-activation.html
-  X-Robots-Tag: noindex, nofollow
-
-/partials/*
-  X-Robots-Tag: noindex, nofollow
-  Cache-Control: public, max-age=300
-
-/*.json
-  Cache-Control: public, max-age=300
+/shared/search-index.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=1800, s-maxage=43200, stale-while-revalidate=86400
 
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8
-  Cache-Control: public, max-age=3600"
+  Cache-Control: public, max-age=3600, s-maxage=86400
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600, s-maxage=86400
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600, s-maxage=86400
+
+/*.html
+  Content-Type: text/html; charset=utf-8
+  Cache-Control: public, max-age=900, s-maxage=21600, stale-while-revalidate=86400
