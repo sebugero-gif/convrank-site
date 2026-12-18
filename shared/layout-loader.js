@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   "use strict";
 
   async function mountPartial(targetId, url) {
@@ -25,14 +25,20 @@
   }
 
   function initThemeToggle() {
-    const saved = localStorage.getItem("cr-theme");
-    if (saved) document.documentElement.setAttribute("data-theme", saved);
+    let saved = "dark";
+    try {
+      saved = localStorage.getItem("cr-theme") || "dark";
+    } catch (_) {}
+    document.documentElement.setAttribute("data-theme", saved);
+
     const btn = document.getElementById("cr-theme-toggle");
     if (!btn) return;
     btn.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      const current = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", current);
-      localStorage.setItem("cr-theme", current);
+      try {
+        localStorage.setItem("cr-theme", current);
+      } catch (_) {}
     });
   }
 
@@ -120,9 +126,20 @@
           } catch (_) { items = []; }
         }
         const matches = items.filter((i) => (i.title || "").toLowerCase().includes(q)).slice(0, 8);
-        box.innerHTML = matches.length
-          ? matches.map((m) => `<a href="${m.url}">${m.title}</a>`).join("")
-          : `<a href="/all-tools-directory">No matches — browse all tools</a>`;
+        box.innerHTML = "";
+        if (matches.length) {
+          matches.forEach((m) => {
+            const a = document.createElement("a");
+            a.href = m.url;
+            a.textContent = m.title;
+            box.appendChild(a);
+          });
+        } else {
+          const a = document.createElement("a");
+          a.href = "/all-tools-directory";
+          a.textContent = "No matches - browse all tools";
+          box.appendChild(a);
+        }
         box.hidden = false;
       }, 180);
     });
