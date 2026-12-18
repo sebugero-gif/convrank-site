@@ -145,6 +145,46 @@
     });
   }
 
+
+  function initMonetagBar() {
+    if (window.location.search.indexOf("unlocked=1") !== -1) return;
+    let bar = document.getElementById("cr-monetag-bar");
+    if (!bar) {
+      bar = document.createElement("aside");
+      bar.id = "cr-monetag-bar";
+      bar.className = "cr-monetag-bar";
+      bar.setAttribute("data-shell-slot", "ad-bar");
+      bar.setAttribute("aria-label", "Sponsored Partner");
+
+      const badge = document.createElement("span");
+      badge.className = "cr-sponsored-badge";
+      badge.textContent = "Sponsored";
+
+      const link = document.createElement("a");
+      link.className = "cr-monetag-link";
+      link.href = "https://monetag.com/?ref_id=vnym";
+      link.target = "_blank";
+      link.rel = "nofollow sponsored noopener noreferrer";
+      link.textContent = "Monetag Publisher Network — Monetize Global Web & App Traffic";
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "cr-monetag-close";
+      closeBtn.setAttribute("aria-label", "Dismiss sponsor bar");
+      closeBtn.textContent = "×";
+      closeBtn.addEventListener("click", () => {
+        bar.hidden = true;
+        document.body.classList.remove("cr-has-ad-bar");
+      });
+
+      bar.appendChild(badge);
+      bar.appendChild(link);
+      bar.appendChild(closeBtn);
+      document.body.appendChild(bar);
+    }
+    document.body.classList.add("cr-has-ad-bar");
+  }
+
   async function initShell() {
     await Promise.all([
       mountPartial("site-header", "/shared/header.html"),
@@ -155,9 +195,7 @@
     initShareButtons();
     initConvRankPopups();
     initGlobalSearch();
-    if (document.getElementById("cr-monetag-bar")) {
-      document.body.classList.add("cr-has-ad-bar");
-    }
+    initMonetagBar();
   }
 
   if (document.readyState === "loading") {
