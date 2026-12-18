@@ -185,6 +185,26 @@
     document.body.classList.add("cr-has-ad-bar");
   }
 
+
+  function initBreadcrumbs() {
+    document.querySelectorAll('nav, div, ol, ul, p').forEach((el) => {
+      if (el.closest('#site-header, #site-footer, header, footer')) return;
+      const firstLink = el.querySelector('a[href="/"], a[href="https://www.convrank.com/"]');
+      if (!firstLink || firstLink.textContent.trim() !== 'Home') return;
+      if (el.querySelectorAll('a').length < 2 || el.textContent.length > 260) return;
+      el.classList.add('cr-breadcrumb-bar');
+      el.childNodes.forEach((node) => {
+        if (node.nodeType === 3 && node.textContent.trim() === '/') {
+          const sep = document.createElement('span');
+          sep.className = 'cr-bc-sep';
+          sep.setAttribute('aria-hidden', 'true');
+          sep.textContent = '/';
+          el.replaceChild(sep, node);
+        }
+      });
+    });
+  }
+
   async function initShell() {
     await Promise.all([
       mountPartial("site-header", "/shared/header.html"),
@@ -195,6 +215,7 @@
     initShareButtons();
     initConvRankPopups();
     initGlobalSearch();
+    initBreadcrumbs();
     initMonetagBar();
   }
 
