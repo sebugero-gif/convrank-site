@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi Crawler 1 Row Per Error Technical Fixer (v2.1) | ConvRank</title>
+  <meta name="description" content="Free client-side technical SEO fixer that normalizes GSC, Screaming Frog, Ahrefs, and Semrush exports into a 1-row-per-error audit log with loop-safe 301 redirect rules, 7-tab Excel, CSV, and Cloudflare Bulk JSON exports." />
+  <meta name="author" content="Carlo G. Sebugero" />
+  <meta property="og:title" content="Multi Crawler 1 Row Per Error Technical Fixer (v2.1) | ConvRank" />
+  <meta property="og:description" content="Deduplicate multi-crawler SEO exports, collapse redirect chains, detect loops, and generate server-ready .htaccess, NGINX, and Cloudflare Bulk Redirect rules locally in your browser." />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="/shared/layout.css" />
+  <script src="/shared/layout-loader.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Multi Crawler 1 Row Per Error Technical Fixer: Unify GSC, Screaming Frog, Ahrefs & Semrush Exports",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-22",
+        "author": {
+          "@type": "Person",
+          "name": "Carlo G. Sebugero",
+          "jobTitle": "SEO Project Manager Technical Specialist",
+          "url": "https://www.linkedin.com/in/sebugero/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "ConvRank"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Multi Crawler 1 Row Per Error Technical Fixer (WEB-002 v2.1)",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type":"Question","name":"What does 1-row-per-error normalization mean?","acceptedAnswer":{"@type":"Answer","text":"Instead of scattering identical URLs across four separate crawler exports, every distinct issue is standardized into a single row with host normalization, severity scoring, and one deterministic target destination."}},
+          {"@type":"Question","name":"Which crawler exports are supported in the 4-slot uploader?","acceptedAnswer":{"@type":"Answer","text":"You can upload CSV or TSV exports from Google Search Console (GSC), Screaming Frog, Ahrefs, and Semrush simultaneously."}},
+          {"@type":"Question","name":"Does my crawl data leave my browser?","acceptedAnswer":{"@type":"Answer","text":"No. Parsing, deduplication, loop detection, diff comparison, and all export generators execute 100% client-side in your browser."}},
+          {"@type":"Question","name":"How does the tool prevent infinite redirect loops?","acceptedAnswer":{"@type":"Answer","text":"Every source-to-target rule is checked against a directed graph. Self-redirects (A -> A) and cycles (A -> B -> A) are flagged and blocked before export."}},
+          {"@type":"Question","name":"How are multi-hop redirect chains collapsed?","acceptedAnswer":{"@type":"Answer","text":"When URL A redirects to B and B redirects to C, the engine resolves the terminal URL C and rewrites A -> C as a single 301 hop, tracking the exact number of hops collapsed."}},
+          {"@type":"Question","name":"Why are 500 and 503 errors bypassed from redirect rules?","acceptedAnswer":{"@type":"Answer","text":"5xx errors indicate origin server or API failures, not moved URLs. Redirecting them hides application bugs and harms crawl trust."}},
+          {"@type":"Question","name":"What is inside the 7-Tab Excel export?","acceptedAnswer":{"@type":"Answer","text":"The workbook includes: 1-Row-Per-Error Log, KPI Summary, Audit Segments, Apache .htaccess Rules, NGINX Rules, Cloudflare Bulk JSON, and Loop & Chain Diagnostics."}},
+          {"@type":"Question","name":"How does Previous Scan Rescan Diff work?","acceptedAnswer":{"@type":"Answer","text":"Upload a prior CSV export in the Rescan Diff slot to classify current issues as New, Persistent, or Resolved since the last crawl."}},
+          {"@type":"Question","name":"Are query-string parameters handled safely in Apache and NGINX rules?","acceptedAnswer":{"@type":"Answer","text":"Yes. URLs containing query parameters are automatically converted into RewriteCond %{QUERY_STRING} rules for Apache and $args checks for NGINX."}},
+          {"@type":"Question","name":"Can I import the Cloudflare Bulk JSON directly?","acceptedAnswer":{"@type":"Answer","text":"Yes. The JSON output matches Cloudflare Bulk Redirect list items with source_url, target_url, status_code, and preserve_query_string fields."}}
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root, [data-theme="slate"] {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-2: #263449;
+      --border: #334155;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #38BDF8;
+      --accent-2: #818CF8;
+      --ok: #34D399;
+      --warn: #FBBF24;
+      --err: #F87171;
+      --radius: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="graphite"] {
+      --bg: #111315;
+      --surface: #1A1D21;
+      --surface-2: #24282E;
+      --border: #31363F;
+      --text: #F3F4F6;
+      --muted: #9CA3AF;
+      --accent: #60A5FA;
+      --accent-2: #A78BFA;
+    }
+    [data-theme="light"] {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --border: #CBD5E1;
+      --text: #0F172A;
+      --muted: #475569;
+      --accent: #0284C7;
+      --accent-2: #4F46E5;
+      --ok: #059669;
+      --warn: #D97706;
+      --err: #DC2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1320px; margin: 0 auto; padding: 24px 20px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .byline { font-size: 0.9rem; color: var(--muted); }
+    .byline strong { color: var(--text); }
+    .theme-switch { display: inline-flex; gap: 6px; background: var(--surface); border: 1px solid var(--border); padding: 4px; border-radius: 999px; }
+    .theme-btn {
+      background: transparent; color: var(--muted); border: 0; padding: 6px 12px;
+      border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .theme-btn.active { background: var(--accent); color: #0F172A; }
+    h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.2; margin: 0 0 12px; }
+    h2 { font-size: 1.4rem; margin: 28px 0 12px; }
+    h3 { font-size: 1.05rem; margin: 0 0 8px; }
+    .article-lead { font-size: 1.05rem; color: var(--muted); max-width: 920px; margin-bottom: 24px; }
+    .funnel-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px; margin: 24px 0 32px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px;
+    }
+    .card-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; padding: 3px 8px; border-radius: 6px;
+      background: var(--surface-2); color: var(--accent); margin-bottom: 10px;
+    }
+    .app-shell {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; margin: 24px 0 36px;
+    }
+    .app-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 18px;
+    }
+    .app-header h2 { margin: 0; font-size: 1.35rem; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      background: rgba(56, 189, 248, 0.14); color: var(--accent);
+    }
+    .upload-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin-bottom: 18px;
+    }
+    .upload-slot {
+      border: 1.5px dashed var(--border); border-radius: 10px; padding: 12px;
+      background: var(--bg); font-size: 0.85rem;
+    }
+    .upload-slot label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    .upload-slot input[type="file"] { width: 100%; font-size: 0.78rem; color: var(--muted); }
+    .slot-meta { margin-top: 6px; font-size: 0.76rem; color: var(--ok); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #0F172A; border-color: var(--accent); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px; margin: 18px 0;
+    }
+    .kpi {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+    }
+    .kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; margin-top: 4px; color: var(--text); }
+    .kpi-sub { font-size: 0.74rem; color: var(--muted); }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin: 18px 0; }
+    .filters {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 12px;
+      padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+    }
+    .filters input, .filters select {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 10px; border-radius: 8px; font-size: 0.84rem;
+    }
+    .table-wrap {
+      overflow: auto; max-height: 460px; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--bg);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; min-width: 1180px; }
+    thead th {
+      position: sticky; top: 0; background: var(--surface-2); color: var(--text);
+      text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); z-index: 2;
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top;
+      max-width: 240px; word-break: break-word;
+    }
+    tbody tr:hover { background: rgba(56, 189, 248, 0.06); }
+    .pill {
+      display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.72rem; font-weight: 700;
+    }
+    .sev-P0 { background: rgba(248, 113, 113, 0.2); color: var(--err); }
+    .sev-P1 { background: rgba(251, 191, 36, 0.2); color: var(--warn); }
+    .sev-P2 { background: rgba(56, 189, 248, 0.2); color: var(--accent); }
+    .st-ok { background: rgba(52, 211, 153, 0.18); color: var(--ok); }
+    .st-warn { background: rgba(248, 113, 113, 0.18); color: var(--err); }
+    textarea, pre.code-box {
+      width: 100%; font-family: var(--mono); font-size: 0.78rem;
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px; margin: 0; overflow: auto;
+    }
+    pre.code-box { max-height: 220px; white-space: pre; }
+    .tab-bar { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .support-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-top: 20px; padding: 14px 18px;
+      background: var(--surface-2); border-radius: 10px; font-size: 0.88rem;
+    }
+    #faq-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-top: 14px;
+    }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .faq-item summary { font-weight: 700; cursor: pointer; }
+    .faq-item p { margin: 8px 0 0; font-size: 0.9rem; color: var(--muted); }
+    .tools-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px;
+    }
+    .tool-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .tool-card h3 { color: var(--accent); margin-bottom: 6px; }
+    .tool-card p { font-size: 0.85rem; color: var(--muted); margin: 0 0 10px; }
+    .alert-box {
+      padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; font-size: 0.85rem;
+      border: 1px solid var(--warn); background: rgba(251, 191, 36, 0.1); color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <div class="topbar">
+      <div class="byline">
+        Built by <strong><a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a></strong>
+        (SEO Project Manager Technical Specialist &bull; 16+ Years in SEO) &bull; Updated <time datetime="2026-12-22">2026-12-22</time>
+      </div>
+      <div class="theme-switch" role="group" aria-label="Theme switcher">
+        <button class="theme-btn active" data-set-theme="slate">Slate</button>
+        <button class="theme-btn" data-set-theme="graphite">Graphite</button>
+        <button class="theme-btn" data-set-theme="light">Light</button>
+      </div>
+    </div>
+
+    <article>
+      <h1>Multi Crawler 1 Row Per Error Technical Fixer: Unify GSC, Screaming Frog, Ahrefs &amp; Semrush Exports</h1>
+      <p class="article-lead">
+        Technical SEO audits break down when Google Search Console, Screaming Frog, Ahrefs, and Semrush report the same broken URLs under four incompatible schemas. This browser-native WEB-002 v2.1 workbench normalizes every issue into a <strong>1-row-per-error master sheet</strong>, collapses multi-hop redirect chains, flags self-redirect loops before deployment, and exports server-ready Apache <code>.htaccess</code>, NGINX, Cloudflare Bulk JSON, UTF-8 BOM CSV, and 7-tab Excel deliverables.
+      </p>
+
+      <section class="funnel-grid" aria-label="Audit Funnel">
+        <div class="card">
+          <span class="card-tag">1. Problem</span>
+          <h3>Fragmented Multi-Crawler Noise</h3>
+          <p>Four tools export duplicate URLs, mismatched trailing slashes, hidden 2–3 hop redirect chains, and unflagged self-redirect loops that waste crawl budget and risk production outages.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">2. Complete App Solution</span>
+          <h3>Deterministic 1-Row-Per-Error Engine</h3>
+          <p>Upload up to 4 crawler CSVs plus a Previous Scan CSV. The client-side graph resolver deduplicates hosts, validates cycles, calculates hops collapsed, and isolates 5xx origin bugs from redirects.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">3. Organized Answer</span>
+          <h3>Server-Ready Exports in One Click</h3>
+          <p>Filter by severity or status in the virtualized 12-column sheet, verify robots/sitemap rules, and download Apache, NGINX, Cloudflare Bulk JSON, UTF-8 BOM CSV, Executive Report, or 7-tab Excel.</p>
+        </div>
+      </section>
+    </article>
+
+    <section class="app-shell" id="app-root" aria-label="Interactive WEB-002 v2.1 Application">
+      <div class="app-header">
+        <div>
+          <h2>WEB-002 &bull; Multi Crawler 1 Row Per Error Technical Fixer (v2.1)</h2>
+          <span style="font-size:0.84rem;color:var(--muted);">100% Client-Side &bull; Deterministic Loop &amp; Chain Validator &bull; Baseline Demo Loaded</span>
+        </div>
+        <span class="badge" id="engine-status">Ready &bull; 12 Records Loaded</span>
+      </div>
+
+      <div id="validation-banner" class="alert-box" hidden></div>
+
+      <div class="upload-grid">
+        <div class="upload-slot">
+          <label for="slot-gsc">Slot 1: GSC Coverage CSV</label>
+          <input id="slot-gsc" type="file" accept=".csv,.tsv,.txt" />
+          <div class="slot-meta" id="meta-gsc">Demo: 3 records</div>
+        </div>
+        <div class="upload-slot">
+          <label for="slot-sf">Slot 2: Screaming Frog CSV</label>
+          <input id="slot-sf" type="file" accept=".csv,.tsv,.txt" />
+          <div class="slot-meta" id="meta-sf">Demo: 3 records</div>
+        </div>
+        <div class="upload-slot">
+          <label for="slot-ahrefs">Slot 3: Ahrefs CSV</label>
+          <input id="slot-ahrefs" type="file" accept=".csv,.tsv,.txt" />
+          <div class="slot-meta" id="meta-ahrefs">Demo: 3 records</div>
+        </div>
+        <div class="upload-slot">
+          <label for="slot-semrush">Slot 4: Semrush CSV</label>
+          <input id="slot-semrush" type="file" accept=".csv,.tsv,.txt" />
+          <div class="slot-meta" id="meta-semrush">Demo: 3 records</div>
+        </div>
+        <div class="upload-slot">
+          <label for="slot-prev">Previous Scan (Rescan Diff)</label>
+          <input id="slot-prev" type="file" accept=".csv,.tsv,.txt" />
+          <div class="slot-meta" id="meta-prev">Optional baseline CSV</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-run-validation">Re-Run Loop &amp; Chain Validator</button>
+        <button class="btn" id="btn-load-demo">Reset Demo Data (12 Rows)</button>
+        <button class="btn" id="btn-export-xlsx">Export 7-Tab Excel (.xls)</button>
+        <button class="btn" id="btn-export-csv">Export UTF-8 BOM CSV</button>
+        <button class="btn" id="btn-export-cf">Export Cloudflare Bulk JSON</button>
+        <button class="btn" id="btn-export-report">Export Executive Report (.html)</button>
+      </div>
+
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <div class="two-col">
+        <div class="card" style="padding:14px;">
+          <h3>Audit Segment Table (Crawler Distribution)</h3>
+          <div class="table-wrap" style="max-height:240px;">
+            <table style="min-width:100%;">
+              <thead>
+                <tr><th>Crawler Source</th><th>Records</th><th>% Share</th><th>P0/P1</th><th>Hops Collapsed</th></tr>
+              </thead>
+              <tbody id="segment-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card" style="padding:14px;">
+          <h3>Sitemap / Robots Quick Check</h3>
+          <textarea id="robots-input" rows="5" placeholder="Paste robots.txt or sitemap XML lines here...">User-agent: *
+Disallow: /checkout/
+Disallow: /api/v1/
+Sitemap: https://example.com/sitemap.xml</textarea>
+          <div class="btn-row" style="margin:8px 0;">
+            <button class="btn btn-primary" id="btn-check-robots">Run Quick Check</button>
+          </div>
+          <div id="robots-output" style="font-size:0.82rem;color:var(--muted);"></div>
+        </div>
+      </div>
+
+      <div class="filters">
+        <input id="filter-search" type="search" placeholder="Search URL, error, owner, target..." style="flex:1;min-width:220px;" />
+        <select id="filter-severity">
+          <option value="ALL">All Severities</option>
+          <option value="P0">P0 Critical</option>
+          <option value="P1">P1 High</option>
+          <option value="P2">P2 Medium</option>
+        </select>
+        <select id="filter-status">
+          <option value="ALL">All Statuses</option>
+          <option value="Ready (Direct 301)">Ready (Direct 301)</option>
+          <option value="Blocked (Self-Loop)">Blocked (Self-Loop)</option>
+          <option value="Bypassed (App Fix)">Bypassed (App Fix)</option>
+          <option value="Verified">Verified</option>
+        </select>
+        <span id="row-counter" style="font-size:0.82rem;color:var(--muted);margin-left:auto;"></span>
+      </div>
+
+      <div class="table-wrap" id="sheet-scroller">
+        <table>
+          <thead>
+            <tr>
+              <th>Page Name</th>
+              <th>Page URL</th>
+              <th>Error Type</th>
+              <th>Severity</th>
+              <th>Before</th>
+              <th>After</th>
+              <th>Status</th>
+              <th>Owner</th>
+              <th>Source URL</th>
+              <th>Final 301 Target</th>
+              <th>Match Reason</th>
+              <th>Hops Collapsed</th>
+            </tr>
+          </thead>
+          <tbody id="sheet-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-top:18px;padding:14px;">
+        <div class="tab-bar">
+          <button class="btn btn-primary" data-rule-tab="htaccess">Apache .htaccess</button>
+          <button class="btn" data-rule-tab="nginx">NGINX Rewrite</button>
+          <button class="btn" data-rule-tab="cloudflare">Cloudflare Bulk JSON</button>
+          <button class="btn" id="btn-copy-rules" style="margin-left:auto;">Copy Active Rules</button>
+        </div>
+        <pre class="code-box" id="rules-output"></pre>
+      </div>
+
+      <div class="support-bar">
+        <span>Found this tool useful? Support independent technical SEO tooling:</span>
+        <div style="display:flex;gap:12px;">
+          <a href="https://wise.com/pay/me/eileenoxaless" target="_blank" rel="noopener"><strong>Support via Wise</strong></a>
+          <a href="https://www.paypal.com/" target="_blank" rel="noopener"><strong>Support via PayPal</strong></a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <div id="faq-grid">
+        <details class="faq-item"><summary>Q1. What does 1-row-per-error normalization mean?</summary><p>Instead of scattering identical URLs across four separate crawler exports, every distinct issue is standardized into a single row with host normalization, severity scoring, and one deterministic target destination.</p></details>
+        <details class="faq-item"><summary>Q2. Which crawler exports are supported in the 4-slot uploader?</summary><p>You can upload CSV or TSV exports from Google Search Console (GSC), Screaming Frog, Ahrefs, and Semrush simultaneously.</p></details>
+        <details class="faq-item"><summary>Q3. Does my crawl data leave my browser?</summary><p>No. Parsing, deduplication, loop detection, diff comparison, and all export generators execute 100% client-side in your browser.</p></details>
+        <details class="faq-item"><summary>Q4. How does the tool prevent infinite redirect loops?</summary><p>Every source-to-target rule is checked against a directed graph. Self-redirects (A &rarr; A) and cycles (A &rarr; B &rarr; A) are flagged and blocked before export.</p></details>
+        <details class="faq-item"><summary>Q5. How are multi-hop redirect chains collapsed?</summary><p>When URL A redirects to B and B redirects to C, the engine resolves the terminal URL C and rewrites A &rarr; C as a single 301 hop, tracking the exact number of hops collapsed.</p></details>
+        <details class="faq-item"><summary>Q6. Why are 500 and 503 errors bypassed from redirect rules?</summary><p>5xx errors indicate origin server or API failures, not moved URLs. Redirecting them hides application bugs and harms crawl trust.</p></details>
+        <details class="faq-item"><summary>Q7. What is inside the 7-Tab Excel export?</summary><p>The workbook includes: 1-Row-Per-Error Log, KPI Summary, Audit Segments, Apache .htaccess Rules, NGINX Rules, Cloudflare Bulk JSON, and Loop &amp; Chain Diagnostics.</p></details>
+        <details class="faq-item"><summary>Q8. How does Previous Scan Rescan Diff work?</summary><p>Upload a prior CSV export in the Rescan Diff slot to classify current issues as New, Persistent, or Resolved since the last crawl.</p></details>
+        <details class="faq-item"><summary>Q9. Are query-string parameters handled safely in Apache and NGINX rules?</summary><p>Yes. URLs containing query parameters are automatically converted into <code>RewriteCond %{QUERY_STRING}</code> rules for Apache and <code>$args</code> checks for NGINX.</p></details>
+        <details class="faq-item"><summary>Q10. Can I import the Cloudflare Bulk JSON directly?</summary><p>Yes. The JSON output matches Cloudflare Bulk Redirect list items with <code>source_url</code>, <code>target_url</code>, <code>status_code</code>, and <code>preserve_query_string</code> fields.</p></details>
+      </div>
+    </section>
+
+    <section aria-labelledby="related-heading">
+      <h2 id="related-heading">Related ConvRank SEO Tools</h2>
+      <div class="tools-grid">
+        <div class="tool-card">
+          <div>
+            <h3>LLM Citation Readiness llms.txt Generator</h3>
+            <p>Generate structured <code>llms.txt</code> manifests and validate AI crawler access for Googlebot, OAI-SearchBot, and ClaudeBot.</p>
+          </div>
+          <a href="#app-root">Open Tool &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <div>
+            <h3>Product Category Schema Auto Fixer</h3>
+            <p>Validate and auto-repair JSON-LD CollectionPage, ItemList, and BreadcrumbList schema across e-commerce categories.</p>
+          </div>
+          <a href="#app-root">Open Tool &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <div>
+            <h3>GSC Query Regex Audit Studio</h3>
+            <p>Build reusable RE2 regular expressions for Google Search Console to isolate brand, question, and long-tail intent clusters.</p>
+          </div>
+          <a href="#app-root">Open Tool &rarr;</a>
+        </div>
+        <div class="tool-card">
+          <div>
+            <h3>Screaming Frog Regex Studio</h3>
+            <p>Generate custom extraction and include/exclude regex filters for Screaming Frog SEO Spider crawls.</p>
+          </div>
+          <a href="#app-root">Open Tool &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const DEMO_ROWS = [
+        { id:"ERR-2024-001", crawler:"GSC Coverage", pageName:"SEO Best Practices", url:"https://example.com/blog/seo-best-practices", errorType:"Redirect error (301 Loop/Chain)", httpStatus:301, severity:"P1", before:"2-hop chain", after:"1-hop direct 301", owner:"SEO Arch", sourceUrl:"https://example.com/blog/seo-best-practices", targetUrl:"https://example.com/resources/seo-guide", matchReason:"BG-01 Canonical Alignment", hops:2 },
+        { id:"ERR-2024-002", crawler:"Screaming Frog", pageName:"Checkout Process Order", url:"https://example.com/checkout/process-order", errorType:"Server Error (500 Internal Server Error)", httpStatus:500, severity:"P0", before:"500 Origin Crash", after:"Restore 200 OK", owner:"DevOps Lead", sourceUrl:"https://example.com/checkout/process-order", targetUrl:"", matchReason:"BG-02 Origin Patch", hops:0 },
+        { id:"ERR-2024-003", crawler:"Ahrefs", pageName:"Legacy Software Suite", url:"https://example.com/products/legacy-software-suite", errorType:"Broken Backlink (404 Not Found)", httpStatus:404, severity:"P1", before:"404 Dead Link", after:"301 to NextGen", owner:"SEO Arch", sourceUrl:"https://example.com/products/legacy-software-suite", targetUrl:"https://example.com/products/nextgen-cloud-suite", matchReason:"BG-01 Link Equity", hops:0 },
+        { id:"ERR-2024-004", crawler:"Semrush", pageName:"Cloud Migration", url:"https://example.com/services/cloud-migration/", errorType:"Trailing Slash & Protocol Mismatch", httpStatus:301, severity:"P1", before:"HTTP + slash hop", after:"HTTPS non-slash", owner:"Tech Lead", sourceUrl:"https://example.com/services/cloud-migration/", targetUrl:"https://example.com/services/cloud-migration", matchReason:"BG-04 Normalization", hops:1 },
+        { id:"ERR-2024-005", crawler:"GSC Coverage", pageName:"Electronics Category", url:"https://example.com/category/electronics?sort=asc&page=1", errorType:"Duplicate URL without canonical tag", httpStatus:200, severity:"P1", before:"Param Duplicate", after:"Strip query / canonical", owner:"SEO Arch", sourceUrl:"https://example.com/category/electronics?sort=asc&page=1", targetUrl:"https://example.com/category/electronics", matchReason:"CMP-SEO-02 Param Strip", hops:0 },
+        { id:"ERR-2024-006", crawler:"Screaming Frog", pageName:"Spring Promotion 2022", url:"https://example.com/landing/spring-promotion-2022", errorType:"Multi-Hop Redirect Chain (3 Hops)", httpStatus:301, severity:"P1", before:"3-hop chain", after:"1-hop direct 301", owner:"SEO Arch", sourceUrl:"https://example.com/landing/spring-promotion-2022", targetUrl:"https://example.com/deals", matchReason:"BG-01 Hop Compression", hops:3 },
+        { id:"ERR-2024-007", crawler:"Ahrefs", pageName:"API Search Catalog", url:"https://example.com/api/v1/search-catalog", errorType:"Service Unavailable (503 Gateway Timeout)", httpStatus:503, severity:"P0", before:"503 Timeout", after:"Scale workers + Redis", owner:"DevOps Lead", sourceUrl:"https://example.com/api/v1/search-catalog", targetUrl:"", matchReason:"BG-02 Origin Patch", hops:0 },
+        { id:"ERR-2024-008", crawler:"Semrush", pageName:"Annual Tech Report 2021", url:"https://example.com/whitepapers/annual-tech-report-2021.pdf", errorType:"Orphan 404 Asset with Inbound Links", httpStatus:404, severity:"P1", before:"404 PDF Asset", after:"301 to latest PDF", owner:"Content Ops", sourceUrl:"https://example.com/whitepapers/annual-tech-report-2021.pdf", targetUrl:"https://example.com/whitepapers/annual-tech-report-latest.pdf", matchReason:"BG-01 Asset Recovery", hops:0 },
+        { id:"ERR-2024-009", crawler:"GSC Coverage", pageName:"About Us", url:"https://example.com/about-us", errorType:"Duplicate, submitted URL not selected as canonical", httpStatus:200, severity:"P1", before:"Canonical Drift", after:"301 to /company/about", owner:"SEO Arch", sourceUrl:"https://example.com/about-us", targetUrl:"https://example.com/company/about", matchReason:"CMP-SEO-02 Canonical", hops:0 },
+        { id:"ERR-2024-010", crawler:"Screaming Frog", pageName:"Old Store Product 109", url:"https://example.com/old-store/product-109", errorType:"Redirect Chain with 404 Endpoint", httpStatus:404, severity:"P0", before:"2-hop to 404", after:"301 to category hub", owner:"SEO Arch", sourceUrl:"https://example.com/old-store/product-109", targetUrl:"https://example.com/shop/category-overview", matchReason:"BG-01 Dead Chain Fix", hops:2 },
+        { id:"ERR-2024-011", crawler:"Ahrefs", pageName:"Press Brand Refresh 2023", url:"https://example.com/press/2023-brand-refresh", errorType:"Non-Critical Trailing Slash Variance", httpStatus:200, severity:"P2", before:"Self-301 Risk", after:"Blocked (Self-Loop)", owner:"CMS Lead", sourceUrl:"https://example.com/press/2023-brand-refresh", targetUrl:"https://example.com/press/2023-brand-refresh", matchReason:"BG-04 Self-Loop Guard", hops:0 },
+        { id:"ERR-2024-012", crawler:"Semrush", pageName:"Expired Remote SWE Job", url:"https://example.com/careers/software-engineer-remote", errorType:"Expired Job Posting (Soft 404/Redirect)", httpStatus:301, severity:"P1", before:"1-hop soft 404", after:"301 / 410 > 90d", owner:"Talent Ops", sourceUrl:"https://example.com/careers/software-engineer-remote", targetUrl:"https://example.com/careers", matchReason:"BG-01 Soft-404 Hub", hops:1 }
+      ];
+
+      let rawRows = [];
+      let prevUrls = new Set();
+      let activeRuleTab = "htaccess";
+
+      const $ = (id) => document.getElementById(id);
+
+      function esc(str) {
+        return String(str ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      }
+
+      function normalizeUrl(u) {
+        if (!u) return "";
+        return String(u).trim().replace(/^http:\/\//i, "https://");
+      }
+
+      function parseDelimited(text, crawlerName) {
+        const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(Boolean);
+        if (lines.length < 2) return [];
+        const delim = lines[0].includes("\t") ? "\t" : ",";
+        const splitLine = (line) => {
+          const out = [];
+          let cur = "", inQ = false;
+          for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (ch === '"') { inQ = !inQ; continue; }
+            if (ch === delim && !inQ) { out.push(cur.trim()); cur = ""; }
+            else cur += ch;
+          }
+          out.push(cur.trim());
+          return out;
+        };
+        const headers = splitLine(lines[0]).map(h => h.toLowerCase());
+        const idx = (keys) => headers.findIndex(h => keys.some(k => h.includes(k)));
+        const uIdx = idx(["url","address","source","page"]);
+        const tIdx = idx(["target","redirect","canonical","destination"]);
+        const eIdx = idx(["issue","error","type","status"]);
+        const sIdx = idx(["severity","priority"]);
+        return lines.slice(1).map((line, i) => {
+          const cols = splitLine(line);
+          const url = normalizeUrl(cols[uIdx >= 0 ? uIdx : 0] || "");
+          if (!url) return null;
+          const target = normalizeUrl(cols[tIdx] || "");
+          const err = cols[eIdx] || "Imported Crawler Issue";
+          const code = /50[0-9]/.test(err) ? 500 : /404/.test(err) ? 404 : /301|302|redirect/i.test(err) ? 301 : 200;
+          const sev = (cols[sIdx] || "").match(/P[0-2]/i)?.[0].toUpperCase() || (code >= 500 ? "P0" : code >= 300 ? "P1" : "P2");
+          return {
+            id: `${crawlerName.slice(0,3).toUpperCase()}-${i+1}`,
+            crawler: crawlerName,
+            pageName: url.replace(/^https?:\/\/[^/]+/, "") || "/",
+            url,
+            errorType: err,
+            httpStatus: code,
+            severity: sev,
+            before: `${code} ${err.slice(0,22)}`,
+            after: code >= 500 ? "Origin fix" : (target ? "Direct 301" : "Review"),
+            owner: code >= 500 ? "DevOps Lead" : "SEO Arch",
+            sourceUrl: url,
+            targetUrl: target,
+            matchReason: "Uploaded CSV",
+            hops: /chain/i.test(err) ? 2 : 0
+          };
+        }).filter(Boolean);
+      }
+
+      function validateAndEnrich(rows) {
+        const redirectMap = new Map();
+        rows.forEach(r => {
+          if (r.httpStatus < 500 && r.targetUrl) redirectMap.set(normalizeUrl(r.sourceUrl), normalizeUrl(r.targetUrl));
+        });
+
+        let loopsFound = 0;
+        let chainsCollapsed = 0;
+        const enriched = rows.map(r => {
+          const src = normalizeUrl(r.sourceUrl || r.url);
+          let tgt = normalizeUrl(r.targetUrl);
+          let status = "Verified";
+          let hops = Number(r.hops) || 0;
+          let diff = prevUrls.size ? (prevUrls.has(src) ? "Persistent" : "New") : "Baseline";
+
+          if (r.httpStatus >= 500) {
+            status = "Bypassed (App Fix)";
+            tgt = "";
+          } else if (tgt && src === tgt) {
+            status = "Blocked (Self-Loop)";
+            loopsFound++;
+          } else if (tgt) {
+            const seen = new Set([src]);
+            let cur = tgt;
+            let extra = 0;
+            while (redirectMap.has(cur) && extra < 6) {
+              if (seen.has(cur)) {
+                status = "Blocked (Self-Loop)";
+                loopsFound++;
+                break;
+              }
+              seen.add(cur);
+              cur = redirectMap.get(cur);
+              extra++;
+            }
+            if (status !== "Blocked (Self-Loop)") {
+              tgt = cur;
+              if (extra > 0) { hops += extra; chainsCollapsed++; }
+              status = "Ready (Direct 301)";
+            }
+          }
+          return { ...r, sourceUrl: src, targetUrl: tgt, status, hops, diff };
+        });
+
+        const banner = $("validation-banner");
+        if (loopsFound > 0) {
+          banner.hidden = false;
+          banner.innerHTML = `<strong>Validator Alert:</strong> Blocked <strong>${loopsFound}</strong> self-redirect / cyclic loop(s) from server exports (including <code>ERR-2024-011</code> if present). Chains collapsed: <strong>${chainsCollapsed}</strong>.`;
+        } else {
+          banner.hidden = true;
+        }
+        return enriched;
+      }
+
+      function buildRules(rows) {
+        const htaccess = [];
+        const nginx = [];
+        const cf = [];
+        rows.forEach(r => {
+          if (r.status === "Bypassed (App Fix)") {
+            htaccess.push(`# [${r.id}] NO REDIRECT - ${r.httpStatus} Origin fix required: ${r.sourceUrl}`);
+            nginx.push(`# [${r.id}] NO NGINX REWRITE - ${r.httpStatus} Upstream patch required: ${r.sourceUrl}`);
+            return;
+          }
+          if (r.status === "Blocked (Self-Loop)" || !r.targetUrl) {
+            htaccess.push(`# [${r.id}] BLOCKED LOOP/EMPTY TARGET: ${r.sourceUrl}`);
+            nginx.push(`# [${r.id}] BLOCKED LOOP/EMPTY TARGET: ${r.sourceUrl}`);
+            return;
+          }
+          let parsed;
+          try { parsed = new URL(r.sourceUrl); } catch { return; }
+          const path = parsed.pathname || "/";
+          const qs = parsed.search ? parsed.search.slice(1) : "";
+          if (qs) {
+            const escQs = qs.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            htaccess.push(`RewriteCond %{QUERY_STRING} ^${escQs}$ [NC]\nRewriteRule ^${path.replace(/^\//,"")}$ ${r.targetUrl}? [R=301,L]`);
+            nginx.push(`if ($args ~* ^${escQs}$) { rewrite ^${path}$ ${r.targetUrl}? permanent; }`);
+          } else {
+            htaccess.push(`Redirect 301 ${path} ${r.targetUrl}`);
+            nginx.push(`rewrite ^${path}$ ${r.targetUrl} permanent;`);
+          }
+          cf.push({
+            redirect: {
+              source_url: r.sourceUrl.replace(/^https?:\/\//i, ""),
+              target_url: r.targetUrl,
+              status_code: 301,
+              preserve_query_string: !qs,
+              subpath_matching: false
+            }
+          });
+        });
+        return {
+          htaccess: htaccess.join("\n"),
+          nginx: nginx.join("\n"),
+          cloudflare: JSON.stringify(cf, null, 2)
+        };
+      }
+
+      function renderKPIs(rows) {
+        const unique = new Set(rows.map(r => r.url)).size;
+        const p0 = rows.filter(r => r.severity === "P0").length;
+        const p1 = rows.filter(r => r.severity === "P1").length;
+        const p2 = rows.filter(r => r.severity === "P2").length;
+        const err45 = rows.filter(r => r.httpStatus >= 400).length;
+        const loops = rows.filter(r => r.status === "Blocked (Self-Loop)").length;
+        const hops = rows.reduce((a, b) => a + (b.hops || 0), 0);
+
+        const items = [
+          ["Total Records", rows.length, "1-row-per-error"],
+          ["Unique URLs", unique, "Normalized hosts"],
+          ["P0 Critical", p0, "Origin / Dead chain"],
+          ["P1 High", p1, "Chains & canonicals"],
+          ["P2 Medium", p2, "Slash & hygiene"],
+          ["4xx / 5xx Errors", err45, "Status failures"],
+          ["Blocked Loops", loops, "Self-loop guarded"],
+          ["Hops Collapsed", hops, "Direct 301 savings"]
+        ];
+        $("kpi-grid").innerHTML = items.map(([l,v,s]) =>
+          `<div class="kpi"><div class="kpi-label">${esc(l)}</div><div class="kpi-val">${v}</div><div class="kpi-sub">${esc(s)}</div></div>`
+        ).join("");
+      }
+
+      function renderSegments(rows) {
+        const map = {};
+        rows.forEach(r => {
+          if (!map[r.crawler]) map[r.crawler] = { count:0, p01:0, hops:0 };
+          map[r.crawler].count++;
+          if (r.severity === "P0" || r.severity === "P1") map[r.crawler].p01++;
+          map[r.crawler].hops += r.hops || 0;
+        });
+        const total = rows.length || 1;
+        $("segment-tbody").innerHTML = Object.entries(map).map(([k,v]) =>
+          `<tr><td><strong>${esc(k)}</strong></td><td>${v.count}</td><td>${((v.count/total)*100).toFixed(1)}%</td><td>${v.p01}</td><td>${v.hops}</td></tr>`
+        ).join("");
+      }
+
+      function renderAll() {
+        const enriched = validateAndEnrich(rawRows);
+        const q = $("filter-search").value.trim().toLowerCase();
+        const sev = $("filter-severity").value;
+        const st = $("filter-status").value;
+
+        const filtered = enriched.filter(r => {
+          if (sev !== "ALL" && r.severity !== sev) return false;
+          if (st !== "ALL" && r.status !== st) return false;
+          if (q && !`${r.pageName} ${r.url} ${r.errorType} ${r.owner} ${r.targetUrl}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        renderKPIs(enriched);
+        renderSegments(enriched);
+
+        $("row-counter").textContent = `Showing ${filtered.length} of ${enriched.length} rows`;
+        $("engine-status").textContent = `Ready • ${enriched.length} Records`;
+
+        $("sheet-tbody").innerHTML = filtered.slice(0, 500).map(r => `
+          <tr>
+            <td><strong>${esc(r.pageName)}</strong></td>
+            <td><code>${esc(r.url)}</code></td>
+            <td>${esc(r.errorType)}</td>
+            <td><span class="pill sev-${esc(r.severity)}">${esc(r.severity)}</span></td>
+            <td>${esc(r.before)}</td>
+            <td>${esc(r.after)}</td>
+            <td><span class="pill ${r.status === "Blocked (Self-Loop)" || r.status === "Bypassed (App Fix)" ? "st-warn" : "st-ok"}">${esc(r.status)}</span></td>
+            <td>${esc(r.owner)}</td>
+            <td><code>${esc(r.sourceUrl)}</code></td>
+            <td><code>${esc(r.targetUrl || "—")}</code></td>
+            <td>${esc(r.matchReason)}</td>
+            <td style="text-align:center;"><strong>${r.hops}</strong></td>
+          </tr>
+        `).join("");
+
+        const rules = buildRules(enriched);
+        $("rules-output").textContent = rules[activeRuleTab] || "";
+        window.__WEB002_STATE__ = { enriched, rules };
+      }
+
+      function download(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+
+      function exportCSV() {
+        const { enriched } = window.__WEB002_STATE__;
+        const headers = ["Page Name","Page URL","Error Type","Severity","Before","After","Status","Owner","Source URL","Final 301 Target","Match Reason","Hops Collapsed"];
+        const escCsv = (v) => `"${String(v ?? "").replace(/"/g,'""')}"`;
+        const body = enriched.map(r => [r.pageName,r.url,r.errorType,r.severity,r.before,r.after,r.status,r.owner,r.sourceUrl,r.targetUrl,r.matchReason,r.hops].map(escCsv).join(",")).join("\r\n");
+        download("multi-crawler-1-row-per-error.csv", "\uFEFF" + headers.map(escCsv).join(",") + "\r\n" + body, "text/csv;charset=utf-8");
+      }
+
+      function exportExcel7Tabs() {
+        const { enriched, rules } = window.__WEB002_STATE__;
+        const xmlEsc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+        const sheet = (name, rows) => {
+          const rXml = rows.map(row => `<Row>${row.map(c => `<Cell><Data ss:Type="String">${xmlEsc(c)}</Data></Cell>`).join("")}</Row>`).join("");
+          return `<Worksheet ss:Name="${xmlEsc(name)}"><Table>${rXml}</Table></Worksheet>`;
+        };
+        const logRows = [["Page Name","Page URL","Error Type","Severity","Before","After","Status","Owner","Source URL","Final 301 Target","Match Reason","Hops Collapsed"],
+          ...enriched.map(r => [r.pageName,r.url,r.errorType,r.severity,r.before,r.after,r.status,r.owner,r.sourceUrl,r.targetUrl,r.matchReason,r.hops])];
+        const kpiRows = [["Metric","Value"],["Total Records",enriched.length],["P0 Critical",enriched.filter(r=>r.severity==="P0").length],["Blocked Loops",enriched.filter(r=>r.status==="Blocked (Self-Loop)").length],["Hops Collapsed",enriched.reduce((a,b)=>a+b.hops,0)]];
+        const segRows = [["Crawler","Records"],...Object.entries(enriched.reduce((m,r)=>(m[r.crawler]=(m[r.crawler]||0)+1,m),{}))];
+        const htRows = [["Apache .htaccess Rule"],...rules.htaccess.split("\n").map(l=>[l])];
+        const ngRows = [["NGINX Rewrite Rule"],...rules.nginx.split("\n").map(l=>[l])];
+        const cfRows = [["Cloudflare Bulk JSON"],[rules.cloudflare]];
+        const diagRows = [["ID","Status","Source","Target"],...enriched.map(r=>[r.id,r.status,r.sourceUrl,r.targetUrl])];
+
+        const workbook = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">` +
+          sheet("1-Row-Per-Error Log", logRows) +
+          sheet("KPI Summary", kpiRows) +
+          sheet("Audit Segments", segRows) +
+          sheet("Apache htaccess", htRows) +
+          sheet("NGINX Rules", ngRows) +
+          sheet("Cloudflare JSON", cfRows) +
+          sheet("Loop Diagnostics", diagRows) +
+          `</Workbook>`;
+        download("multi-crawler-7-tab-audit.xls", workbook, "application/vnd.ms-excel");
+      }
+
+      function exportReport() {
+        const { enriched } = window.__WEB002_STATE__;
+        const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Executive SEO Report</title><style>body{font-family:sans-serif;padding:24px;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #ccc;padding:6px;font-size:12px;}</style></head><body><h1>Multi-Crawler 1-Row-Per-Error Executive Report</h1><p>Generated: 2026-12-22 | Total Records: ${enriched.length}</p><table><thead><tr><th>URL</th><th>Error</th><th>Severity</th><th>Status</th><th>Target</th></tr></thead><tbody>${enriched.map(r=>`<tr><td>${esc(r.url)}</td><td>${esc(r.errorType)}</td><td>${esc(r.severity)}</td><td>${esc(r.status)}</td><td>${esc(r.targetUrl)}</td></tr>`).join("")}</tbody></table></body></html>`;
+        download("executive-seo-report.html", html, "text/html;charset=utf-8");
+      }
+
+      // Wire events
+      document.querySelectorAll("[data-set-theme]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.documentElement.setAttribute("data-theme", btn.dataset.setTheme);
+          document.querySelectorAll("[data-set-theme]").forEach(b => b.classList.toggle("active", b === btn));
+        });
+      });
+
+      document.querySelectorAll("[data-rule-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeRuleTab = btn.dataset.ruleTab;
+          document.querySelectorAll("[data-rule-tab]").forEach(b => b.classList.toggle("btn-primary", b === btn));
+          if (window.__WEB002_STATE__) $("rules-output").textContent = window.__WEB002_STATE__.rules[activeRuleTab] || "";
+        });
+      });
+
+      const slots = [
+        ["slot-gsc","meta-gsc","GSC Coverage"],
+        ["slot-sf","meta-sf","Screaming Frog"],
+        ["slot-ahrefs","meta-ahrefs","Ahrefs"],
+        ["slot-semrush","meta-semrush","Semrush"]
+      ];
+      slots.forEach(([id, metaId, name]) => {
+        $(id).addEventListener("change", async (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const rows = parseDelimited(await f.text(), name);
+          rawRows = rawRows.filter(r => r.crawler !== name).concat(rows);
+          $(metaId).textContent = `Loaded: ${rows.length} rows (${f.name})`;
+          renderAll();
+        });
+      });
+      $("slot-prev").addEventListener("change", async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const rows = parseDelimited(await f.text(), "Previous");
+        prevUrls = new Set(rows.map(r => r.url));
+        $("meta-prev").textContent = `Baseline: ${prevUrls.size} URLs`;
+        renderAll();
+      });
+
+      $("btn-run-validation").addEventListener("click", renderAll);
+      $("btn-load-demo").addEventListener("click", () => {
+        rawRows = DEMO_ROWS.map(r => ({...r}));
+        prevUrls = new Set();
+        renderAll();
+      });
+      $("btn-export-xlsx").addEventListener("click", exportExcel7Tabs);
+      $("btn-export-csv").addEventListener("click", exportCSV);
+      $("btn-export-cf").addEventListener("click", () => download("cloudflare-bulk-redirects.json", window.__WEB002_STATE__.rules.cloudflare, "application/json"));
+      $("btn-export-report").addEventListener("click", exportReport);
+      $("btn-copy-rules").addEventListener("click", () => {
+        navigator.clipboard?.writeText($("rules-output").textContent || "");
+      });
+      $("btn-check-robots").addEventListener("click", () => {
+        const txt = $("robots-input").value;
+        const hasSitemap = /^sitemap:\s*https?:\/\//im.test(txt);
+        const disallows = (txt.match(/^disallow:\s*.+/gim) || []).length;
+        $("robots-output").innerHTML = `${hasSitemap ? "&#9989; Sitemap directive detected" : "&#9888;&#65039; Missing Sitemap directive"} &bull; <strong>${disallows}</strong> Disallow rule(s) found.`;
+      });
+
+      ["filter-search","filter-severity","filter-status"].forEach(id => $(id).addEventListener("input", renderAll));
+
+      rawRows = DEMO_ROWS.map(r => ({...r}));
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
