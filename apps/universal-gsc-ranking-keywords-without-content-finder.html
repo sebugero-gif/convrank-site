@@ -573,7 +573,7 @@
         pendingSchema = buildP1FaqJsonLd(rows);
         if (!pendingSchema.mainEntity.length) { $('status-pill').textContent = 'No P1 Critical drafts'; return; }
         const safeJson = JSON.stringify(pendingSchema, null, 2).replace(/<\/script/gi, '<\\/script');
-        pendingScript = `<script type="application/ld+json">\n${safeJson}\n</script>`;
+        pendingScript = `<script type="application/ld+json">\n${safeJson}\n<\/script>`;
         $('faq-ld-summary').textContent = `${pendingSchema.mainEntity.length} P1 questions • Valid schema.org FAQPage`;
         $('faq-ld-preview-code').textContent = pendingScript;
         $('faqLdPreviewModal').classList.add('open');
