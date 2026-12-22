@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="slate-dark">
 <head>
 <meta charset="UTF-8">
@@ -197,6 +197,22 @@ summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-cont
 #toast{position:fixed;bottom:126px;left:50%;transform:translateX(-50%);background:#0f172a;color:#f8fafc;border:1px solid var(--ac);padding:8px 16px;border-radius:99px;font-size:13px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}#toast.show{opacity:1}
 .handover .no-handover{display:none!important}.svg-chart{width:100%;height:auto;display:block}
 @media print{body{background:#fff!important;color:#000!important;padding-bottom:0!important}#site-header,#site-footer,#app-header,#cr-monetag-bar,#toast,.no-print,.ah-actions{display:none!important}.card{border:1px solid #ccc;break-inside:avoid;background:#fff!important}table{min-width:0;font-size:11px}th{background:#eee!important;color:#000!important}}
+</style>
+<style id="convrank-embed-style">
+  html.is-embed-mode,
+  html.is-embed-mode body {
+    background: transparent !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden;
+  }
+  html.is-embed-mode .site-header,
+  html.is-embed-mode .site-footer,
+  html.is-embed-mode #shared-header,
+  html.is-embed-mode #shared-footer,
+  html.is-embed-mode .standalone-only {
+    display: none !important;
+  }
 </style>
 </head>
 <body>
@@ -902,7 +918,101 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (fmt === 'json') {
       dlBlob(JSON.stringify({ tool:'WEB-095', version:'3.3.0', exported:new Date().toISOString(), items:state.items.map(r=>({id:r.id,seoName:r.seoName,origName:r.origName,mime:r.mime,origKB:r.origKB,outKB:r.outKB,savedPct:r.savedPct,width:r.outW,height:r.outH,exif:r.exifLabel,lcpStatus:r.lcpStatus,alt:r.alt,html:buildImgTag(r)})) }, null, 2), 'convrank-image-seo-audit.json', 'application/json');
     } else if (fmt === 'doc') {
-      const html = `<html><head><meta charset="utf-8"><title>Image Optimization Audit</title></head><body><h1>ConvRank Image Studio — Audit Brief</h1><table border="1" cellpadding="4"><tr><th>SEO Filename</th><th>Before → After</th><th>EXIF</th><th>Status</th><th>Alt Text</th></tr>${state.items.map(r=>`<tr><td>${esc(r.seoName)}</td><td>${r.origKB}KB → ${r.outKB}KB</td><td>${esc(r.exifLabel)}</td><td>${esc(r.lcpStatus)}</td><td>${esc(r.alt)}</td></tr>`).join('')}</table></body></html>`;
+      const html = `<html><head><meta charset="utf-8"><title>Image Optimization Audit</title><style id="convrank-embed-style">
+  html.is-embed-mode,
+  html.is-embed-mode body {
+    background: transparent !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden;
+  }
+  html.is-embed-mode .site-header,
+  html.is-embed-mode .site-footer,
+  html.is-embed-mode #shared-header,
+  html.is-embed-mode #shared-footer,
+  html.is-embed-mode .standalone-only {
+    display: none !important;
+  }
+</style>
+</head><body><h1>ConvRank Image Studio — Audit Brief</h1><table border="1" cellpadding="4"><tr><th>SEO Filename</th><th>Before → After</th><th>EXIF</th><th>Status</th><th>Alt Text</th></tr>${state.items.map(r=>`<tr><td>${esc(r.seoName)}</td><td>${r.origKB}KB → ${r.outKB}KB</td><td>${esc(r.exifLabel)}</td><td>${esc(r.lcpStatus)}</td><td>${esc(r.alt)}</td></tr>`).join('')}</table><script id="convrank-embed-bridge">
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const isEmbed = params.get("embed") === "1" || window.self !== window.top;
+  if (!isEmbed) return;
+
+  document.documentElement.classList.add("is-embed-mode");
+
+  const ALLOWED_ORIGINS = new Set([
+    "https://www.convrank.com",
+    "https://convrank.com",
+    "https://convrank-site.pages.dev",
+    "http://localhost:8788",
+    "http://127.0.0.1:8788",
+    "http://localhost:5500",
+    "http://127.0.0.1:5500"
+  ]);
+
+  function getParentOrigin() {
+    try {
+      if (document.referrer) {
+        const refOrigin = new URL(document.referrer).origin;
+        if (ALLOWED_ORIGINS.has(refOrigin)) return refOrigin;
+      }
+    } catch (_) {}
+    return "https://www.convrank.com";
+  }
+
+  const TARGET_ORIGIN = getParentOrigin();
+  const APP_ID = window.location.pathname.replace(/^\/|\.html$/g, "") || "convrank-app";
+
+  function sendHeight() {
+    const height = Math.max(
+      document.documentElement.scrollHeight,
+      document.body ? document.body.scrollHeight : 0,
+      document.documentElement.offsetHeight
+    );
+    window.parent.postMessage(
+      { type: "CONVRANK_EMBED_HEIGHT", appId: APP_ID, height },
+      TARGET_ORIGIN
+    );
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!ALLOWED_ORIGINS.has(event.origin)) return;
+    const data = event.data;
+    if (!data || typeof data !== "object") return;
+
+    if (data.type === "CONVRANK_SET_THEME" && (data.theme === "dark" || data.theme === "light")) {
+      document.documentElement.setAttribute("data-theme", data.theme);
+      document.documentElement.classList.toggle("dark", data.theme === "dark");
+      document.body.classList.toggle("light-mode", data.theme === "light");
+    }
+
+    if (data.type === "CONVRANK_REQUEST_HEIGHT") {
+      sendHeight();
+    }
+  });
+
+  function initObserver() {
+    sendHeight();
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(function () {
+        requestAnimationFrame(sendHeight);
+      });
+      ro.observe(document.documentElement);
+      if (document.body) ro.observe(document.body);
+    }
+    window.addEventListener("load", sendHeight);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initObserver);
+  } else {
+    initObserver();
+  }
+})();
+</script>
+</body></html>`;
       dlBlob('\uFEFF' + html, 'convrank-image-seo-brief.doc', 'application/msword');
     } else if (fmt === 'pdf') {
       window.print();
@@ -1035,6 +1145,84 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   detectCodecs();
 });
+</script>
+<script id="convrank-embed-bridge">
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const isEmbed = params.get("embed") === "1" || window.self !== window.top;
+  if (!isEmbed) return;
+
+  document.documentElement.classList.add("is-embed-mode");
+
+  const ALLOWED_ORIGINS = new Set([
+    "https://www.convrank.com",
+    "https://convrank.com",
+    "https://convrank-site.pages.dev",
+    "http://localhost:8788",
+    "http://127.0.0.1:8788",
+    "http://localhost:5500",
+    "http://127.0.0.1:5500"
+  ]);
+
+  function getParentOrigin() {
+    try {
+      if (document.referrer) {
+        const refOrigin = new URL(document.referrer).origin;
+        if (ALLOWED_ORIGINS.has(refOrigin)) return refOrigin;
+      }
+    } catch (_) {}
+    return "https://www.convrank.com";
+  }
+
+  const TARGET_ORIGIN = getParentOrigin();
+  const APP_ID = window.location.pathname.replace(/^\/|\.html$/g, "") || "convrank-app";
+
+  function sendHeight() {
+    const height = Math.max(
+      document.documentElement.scrollHeight,
+      document.body ? document.body.scrollHeight : 0,
+      document.documentElement.offsetHeight
+    );
+    window.parent.postMessage(
+      { type: "CONVRANK_EMBED_HEIGHT", appId: APP_ID, height },
+      TARGET_ORIGIN
+    );
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!ALLOWED_ORIGINS.has(event.origin)) return;
+    const data = event.data;
+    if (!data || typeof data !== "object") return;
+
+    if (data.type === "CONVRANK_SET_THEME" && (data.theme === "dark" || data.theme === "light")) {
+      document.documentElement.setAttribute("data-theme", data.theme);
+      document.documentElement.classList.toggle("dark", data.theme === "dark");
+      document.body.classList.toggle("light-mode", data.theme === "light");
+    }
+
+    if (data.type === "CONVRANK_REQUEST_HEIGHT") {
+      sendHeight();
+    }
+  });
+
+  function initObserver() {
+    sendHeight();
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(function () {
+        requestAnimationFrame(sendHeight);
+      });
+      ro.observe(document.documentElement);
+      if (document.body) ro.observe(document.body);
+    }
+    window.addEventListener("load", sendHeight);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initObserver);
+  } else {
+    initObserver();
+  }
+})();
 </script>
 </body>
 </html>

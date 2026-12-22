@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="slate">
 <head>
 <meta charset="UTF-8">
@@ -136,6 +136,22 @@ details.faq p{color:var(--muted);font-size:.86rem;margin:.5rem 0 .15rem}
 @media(max-width:860px){.grid-2,.grid-3,.kpi-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.rel-grid{grid-template-columns:1fr}}
 @media print{#site-header,#site-footer,.input-pane,.sheet-bar,.hdr-actions,.modal-bg,.dropdown{display:none!important}.table-wrap{max-height:none;overflow:visible}body{background:#fff;color:#000}}
+</style>
+<style id="convrank-embed-style">
+  html.is-embed-mode,
+  html.is-embed-mode body {
+    background: transparent !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden;
+  }
+  html.is-embed-mode .site-header,
+  html.is-embed-mode .site-footer,
+  html.is-embed-mode #shared-header,
+  html.is-embed-mode #shared-footer,
+  html.is-embed-mode .standalone-only {
+    display: none !important;
+  }
 </style>
 </head>
 <body>
@@ -490,7 +506,101 @@ function flushEdit(el){
 function dl(n,b){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3);}
 function exportCsv(){const lines=[["Page Name","Page URL","Error Type","Severity","Before","After","Status","Owner"].map(safeCsv).join(",")];state.rows.forEach(r=>lines.push([r.name,r.url,r.errType,r.sev,r.before,r.after,r.status,r.owner].map(safeCsv).join(",")));dl("seo-internal-linking-audit.csv",new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"}));}
 function exportJson(){dl("seo-internal-linking-audit.json",new Blob([JSON.stringify({tool:"WEB-001",updated:"2026-12-22",executiveSummary:getMetrics(),rows:state.rows.map(({_q,...r})=>r),pairs:state.pairs.map(({_q,...p})=>p)},null,2)],{type:"application/json"}));}
-function exportDoc(){const m=getMetrics();dl("seo-internal-linking-report.doc",new Blob([`<html><head><meta charset="utf-8"></head><body><h1>SEO Internal Linking Audit</h1><p>Pages: ${m.tot} | Orphans: ${m.orph} | Health: ${m.health}% | Avg TF-IDF: ${m.avgTfidf}%</p><table border="1" cellpadding="6"><tr><th>Page</th><th>Severity</th><th>Fix Needed</th></tr>${state.rows.map(r=>`<tr><td>${esc(r.name)}<br>${esc(r.url)}</td><td>${esc(r.sev)}</td><td>${esc(r.after)}</td></tr>`).join("")}</table></body></html>`],{type:"application/msword"}));}
+function exportDoc(){const m=getMetrics();dl("seo-internal-linking-report.doc",new Blob([`<html><head><meta charset="utf-8"><style id="convrank-embed-style">
+  html.is-embed-mode,
+  html.is-embed-mode body {
+    background: transparent !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden;
+  }
+  html.is-embed-mode .site-header,
+  html.is-embed-mode .site-footer,
+  html.is-embed-mode #shared-header,
+  html.is-embed-mode #shared-footer,
+  html.is-embed-mode .standalone-only {
+    display: none !important;
+  }
+</style>
+</head><body><h1>SEO Internal Linking Audit</h1><p>Pages: ${m.tot} | Orphans: ${m.orph} | Health: ${m.health}% | Avg TF-IDF: ${m.avgTfidf}%</p><table border="1" cellpadding="6"><tr><th>Page</th><th>Severity</th><th>Fix Needed</th></tr>${state.rows.map(r=>`<tr><td>${esc(r.name)}<br>${esc(r.url)}</td><td>${esc(r.sev)}</td><td>${esc(r.after)}</td></tr>`).join("")}</table><script id="convrank-embed-bridge">
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const isEmbed = params.get("embed") === "1" || window.self !== window.top;
+  if (!isEmbed) return;
+
+  document.documentElement.classList.add("is-embed-mode");
+
+  const ALLOWED_ORIGINS = new Set([
+    "https://www.convrank.com",
+    "https://convrank.com",
+    "https://convrank-site.pages.dev",
+    "http://localhost:8788",
+    "http://127.0.0.1:8788",
+    "http://localhost:5500",
+    "http://127.0.0.1:5500"
+  ]);
+
+  function getParentOrigin() {
+    try {
+      if (document.referrer) {
+        const refOrigin = new URL(document.referrer).origin;
+        if (ALLOWED_ORIGINS.has(refOrigin)) return refOrigin;
+      }
+    } catch (_) {}
+    return "https://www.convrank.com";
+  }
+
+  const TARGET_ORIGIN = getParentOrigin();
+  const APP_ID = window.location.pathname.replace(/^\/|\.html$/g, "") || "convrank-app";
+
+  function sendHeight() {
+    const height = Math.max(
+      document.documentElement.scrollHeight,
+      document.body ? document.body.scrollHeight : 0,
+      document.documentElement.offsetHeight
+    );
+    window.parent.postMessage(
+      { type: "CONVRANK_EMBED_HEIGHT", appId: APP_ID, height },
+      TARGET_ORIGIN
+    );
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!ALLOWED_ORIGINS.has(event.origin)) return;
+    const data = event.data;
+    if (!data || typeof data !== "object") return;
+
+    if (data.type === "CONVRANK_SET_THEME" && (data.theme === "dark" || data.theme === "light")) {
+      document.documentElement.setAttribute("data-theme", data.theme);
+      document.documentElement.classList.toggle("dark", data.theme === "dark");
+      document.body.classList.toggle("light-mode", data.theme === "light");
+    }
+
+    if (data.type === "CONVRANK_REQUEST_HEIGHT") {
+      sendHeight();
+    }
+  });
+
+  function initObserver() {
+    sendHeight();
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(function () {
+        requestAnimationFrame(sendHeight);
+      });
+      ro.observe(document.documentElement);
+      if (document.body) ro.observe(document.body);
+    }
+    window.addEventListener("load", sendHeight);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initObserver);
+  } else {
+    initObserver();
+  }
+})();
+</script>
+</body></html>`],{type:"application/msword"}));}
 async function copyText(txt,okMsg){try{await navigator.clipboard.writeText(txt);$("statusPill").textContent=okMsg;}catch(e){$("statusPill").textContent="Clipboard blocked";}}
 function exportMd(){const m=getMetrics();copyText([`# Internal Linking Audit (WEB-001)`,`- Pages: ${m.tot} | Orphans: ${m.orph} | Health: ${m.health}%`,...state.pairs.slice(0,10).map(p=>`- ${p.source} → ${p.target} (\`${p.snippet}\`, ${p.tfidf}% TF-IDF)`)].join("\n"),"Markdown brief copied");}
 async function exportXlsx(){try{if(!window.XLSX){await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s);});}const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet([getMetrics()]),"Executive Summary");XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(state.rows.map(({_q,...r})=>r)),"Orphan Summary");XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(state.pairs.map(({_q,...p})=>p)),"Link Insertion Pairs");XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(state.pairs.map(p=>({Anchor:p.anchor,Snippet:p.snippet,Target:p.target,TFIDF:p.tfidf}))),"Anchor Matrix");XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(state.rows.filter(r=>r.inlinks<=1).map(({_q,...r})=>r)),"Action Plan");XLSX.writeFile(wb,"seo-internal-linking-5tab.xlsx");}catch(e){exportCsv();}}
@@ -521,6 +631,84 @@ const dz=$("dropzone");dz.onclick=()=>$("fileInput").click();dz.onkeydown=e=>{if
 document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea,[contenteditable],button,a"))e.preventDefault();});
 document.addEventListener("keydown",e=>{if(e.key==="F12"||((e.ctrlKey||e.metaKey)&&e.shiftKey&&/^[IJC]$/i.test(e.key))||((e.ctrlKey||e.metaKey)&&/^U$/i.test(e.key)))e.preventDefault();});
 load();
+})();
+</script>
+<script id="convrank-embed-bridge">
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const isEmbed = params.get("embed") === "1" || window.self !== window.top;
+  if (!isEmbed) return;
+
+  document.documentElement.classList.add("is-embed-mode");
+
+  const ALLOWED_ORIGINS = new Set([
+    "https://www.convrank.com",
+    "https://convrank.com",
+    "https://convrank-site.pages.dev",
+    "http://localhost:8788",
+    "http://127.0.0.1:8788",
+    "http://localhost:5500",
+    "http://127.0.0.1:5500"
+  ]);
+
+  function getParentOrigin() {
+    try {
+      if (document.referrer) {
+        const refOrigin = new URL(document.referrer).origin;
+        if (ALLOWED_ORIGINS.has(refOrigin)) return refOrigin;
+      }
+    } catch (_) {}
+    return "https://www.convrank.com";
+  }
+
+  const TARGET_ORIGIN = getParentOrigin();
+  const APP_ID = window.location.pathname.replace(/^\/|\.html$/g, "") || "convrank-app";
+
+  function sendHeight() {
+    const height = Math.max(
+      document.documentElement.scrollHeight,
+      document.body ? document.body.scrollHeight : 0,
+      document.documentElement.offsetHeight
+    );
+    window.parent.postMessage(
+      { type: "CONVRANK_EMBED_HEIGHT", appId: APP_ID, height },
+      TARGET_ORIGIN
+    );
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!ALLOWED_ORIGINS.has(event.origin)) return;
+    const data = event.data;
+    if (!data || typeof data !== "object") return;
+
+    if (data.type === "CONVRANK_SET_THEME" && (data.theme === "dark" || data.theme === "light")) {
+      document.documentElement.setAttribute("data-theme", data.theme);
+      document.documentElement.classList.toggle("dark", data.theme === "dark");
+      document.body.classList.toggle("light-mode", data.theme === "light");
+    }
+
+    if (data.type === "CONVRANK_REQUEST_HEIGHT") {
+      sendHeight();
+    }
+  });
+
+  function initObserver() {
+    sendHeight();
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(function () {
+        requestAnimationFrame(sendHeight);
+      });
+      ro.observe(document.documentElement);
+      if (document.body) ro.observe(document.body);
+    }
+    window.addEventListener("load", sendHeight);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initObserver);
+  } else {
+    initObserver();
+  }
 })();
 </script>
 </body>
