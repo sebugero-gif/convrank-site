@@ -2,1413 +2,301 @@
 <html lang="en" data-theme="slate">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Fighting Looker Studio Formulas and Joins Open 7 Tools</title>
-<meta name="description" content="Build Looker Studio formulas, test data joins, check GA4 speed limits, and pick accessible report colors in one place!">
-<meta name="robots" content="index, follow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Looker Studio (Data Studio) Helper Studio: 7 Free Browser Tools</title>
+<meta name="description" content="Fix Looker Studio & Data Studio formulas, RE2 regex, data blends, GA4 token quotas, and WCAG palettes in one free browser tool.">
 <link rel="canonical" href="https://www.convrank.com/looker-studio-helper-studio">
-<link rel="icon" href="https://scontent.fmnl8-5.fna.fbcdn.net/v/t39.30808-6/935781956_1111612171880344_4580076792806758257_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=5LpqWMVOvoYQ7kNvwFrbXgF&_nc_oc=AdojVYnYExhqX-GHZ0YyJkU1WmGKxM5BkeZ-Pjs7liNYTw6ri7yyVfNb_qF-DxuRv94&_nc_zt=23&_nc_ht=scontent.fmnl8-5.fna&_nc_gid=xu-tHpQeEyle-F6o0WsfRw&_nc_ss=7b389&oh=00_AQWJmg92Gm-Yu0tcf_VPW5h5QDJSNtzY5G1KRVAH786Qbw&oe=6B28EBD2">
-<link rel="apple-touch-icon" href="https://scontent.fmnl8-5.fna.fbcdn.net/v/t39.30808-6/935781956_1111612171880344_4580076792806758257_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=5LpqWMVOvoYQ7kNvwFrbXgF&_nc_oc=AdojVYnYExhqX-GHZ0YyJkU1WmGKxM5BkeZ-Pjs7liNYTw6ri7yyVfNb_qF-DxuRv94&_nc_zt=23&_nc_ht=scontent.fmnl8-5.fna&_nc_gid=xu-tHpQeEyle-F6o0WsfRw&_nc_ss=7b389&oh=00_AQWJmg92Gm-Yu0tcf_VPW5h5QDJSNtzY5G1KRVAH786Qbw&oe=6B28EBD2">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Fighting Looker Studio Formulas and Joins Open 7 Tools">
-<meta property="og:description" content="Build Looker Studio formulas, test data joins, check GA4 speed limits, and pick accessible report colors in one place!">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230F172A'/%3E%3Cpath d='M10 26L17 18L22 23L30 13' stroke='%2338BDF8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='30' cy='13' r='3' fill='%2322C55E'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Looker Studio (Data Studio) Helper Studio: 7 Free Browser Tools">
+<meta property="og:description" content="Fix Looker Studio & Data Studio formulas, RE2 regex, data blends, GA4 token quotas, and WCAG palettes in one free browser tool.">
 <meta property="og:url" content="https://www.convrank.com/looker-studio-helper-studio">
-<meta property="og:image" content="https://scontent.fmnl8-5.fna.fbcdn.net/v/t39.30808-6/935781956_1111612171880344_4580076792806758257_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=5LpqWMVOvoYQ7kNvwFrbXgF&_nc_oc=AdojVYnYExhqX-GHZ0YyJkU1WmGKxM5BkeZ-Pjs7liNYTw6ri7yyVfNb_qF-DxuRv94&_nc_zt=23&_nc_ht=scontent.fmnl8-5.fna&_nc_gid=xu-tHpQeEyle-F6o0WsfRw&_nc_ss=7b389&oh=00_AQWJmg92Gm-Yu0tcf_VPW5h5QDJSNtzY5G1KRVAH786Qbw&oe=6B28EBD2">
+<meta property="og:image" content="https://www.convrank.com/og/looker-studio-helper-studio-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fighting Looker Studio Formulas and Joins Open 7 Tools">
-<meta name="twitter:description" content="Build Looker Studio formulas, test data joins, check GA4 speed limits, and pick accessible report colors in one place!">
-<meta name="twitter:image" content="https://scontent.fmnl8-5.fna.fbcdn.net/v/t39.30808-6/935781956_1111612171880344_4580076792806758257_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=5LpqWMVOvoYQ7kNvwFrbXgF&_nc_oc=AdojVYnYExhqX-GHZ0YyJkU1WmGKxM5BkeZ-Pjs7liNYTw6ri7yyVfNb_qF-DxuRv94&_nc_zt=23&_nc_ht=scontent.fmnl8-5.fna&_nc_gid=xu-tHpQeEyle-F6o0WsfRw&_nc_ss=7b389&oh=00_AQWJmg92Gm-Yu0tcf_VPW5h5QDJSNtzY5G1KRVAH786Qbw&oe=6B28EBD2">
+<meta name="twitter:title" content="Looker Studio (Data Studio) Helper Studio: 7 Free Browser Tools">
+<meta name="twitter:description" content="Fix Looker Studio & Data Studio formulas, RE2 regex, data blends, GA4 token quotas, and WCAG palettes in one free browser tool.">
+<meta name="twitter:image" content="https://www.convrank.com/og/looker-studio-helper-studio-1200x630.png">
 <link rel="stylesheet" href="/shared/layout.css">
-<script src="/shared/layout-loader.js" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZXFHNFLN9X');</script>
-<script type="application/ld+json" id="convrank-schema">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://www.convrank.com/#website",
-      "url": "https://www.convrank.com/",
-      "name": "ConvRank",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://www.convrank.com/all-tools-directory?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://www.convrank.com/#organization",
-      "name": "ConvRank",
-      "url": "https://www.convrank.com/",
-      "sameAs": [
-        "https://www.linkedin.com/company/convrank/",
-        "https://www.facebook.com/convrank",
-        "https://t.me/convrank",
-        "https://x.com/convrank"
-      ],
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://scontent.fmnl8-5.fna.fbcdn.net/v/t39.30808-6/935781956_1111612171880344_4580076792806758257_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=5LpqWMVOvoYQ7kNvwFrbXgF&_nc_oc=AdojVYnYExhqX-GHZ0YyJkU1WmGKxM5BkeZ-Pjs7liNYTw6ri7yyVfNb_qF-DxuRv94&_nc_zt=23&_nc_ht=scontent.fmnl8-5.fna&_nc_gid=xu-tHpQeEyle-F6o0WsfRw&_nc_ss=7b389&oh=00_AQWJmg92Gm-Yu0tcf_VPW5h5QDJSNtzY5G1KRVAH786Qbw&oe=6B28EBD2"
-      }
-    },
-    {
-      "@type": "Person",
-      "@id": "https://www.convrank.com/#author",
-      "name": "Carlo G. Sebugero",
-      "url": "https://www.linkedin.com/in/sebugero/",
-      "sameAs": ["https://www.linkedin.com/in/sebugero/"]
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://www.convrank.com/looker-studio-helper-studio#webpage",
-      "url": "https://www.convrank.com/looker-studio-helper-studio",
-      "name": "Fighting Looker Studio Formulas and Joins Open 7 Tools",
-      "description": "Build Looker Studio formulas, test data joins, check GA4 speed limits, and pick accessible report colors in one place!",
-      "dateModified": "2026-12-18",
-      "isPartOf": {"@id": "https://www.convrank.com/#website"},
-      "breadcrumb": {"@id": "https://www.convrank.com/looker-studio-helper-studio#breadcrumb"}
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://www.convrank.com/looker-studio-helper-studio#breadcrumb",
-      "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/"},
-        {"@type": "ListItem", "position": 2, "name": "SEO Software Hub", "item": "https://www.convrank.com/seo-software-hub"},
-        {"@type": "ListItem", "position": 3, "name": "Looker Studio Helper Studio", "item": "https://www.convrank.com/looker-studio-helper-studio"}
-      ]
-    },
-    {
-      "@type": ["SoftwareApplication", "WebApplication"],
-      "@id": "https://www.convrank.com/looker-studio-helper-studio#app",
-      "name": "Looker Studio Helper Studio",
-      "description": "Build Looker Studio formulas, test data joins, check GA4 speed limits, and pick accessible report colors in one place!",
-      "url": "https://www.convrank.com/looker-studio-helper-studio",
-      "applicationCategory": "Analytics Tools",
-      "operatingSystem": "Web Browser",
-      "softwareVersion": "2.1",
-      "dateModified": "2026-12-18",
-      "author": {"@id": "https://www.convrank.com/#author"},
-      "publisher": {"@id": "https://www.convrank.com/#organization"},
-      "featureList": [
-        "Calculated Field and RE2 Regex Builder with compatibility checks",
-        "Data Blend and Join Simulator (Left, Right, Inner, Full, Cross Join)",
-        "Report URL Parameter Encoder with clean link-removal controls",
-        "GA4 API Quota and Report Speed Auditor",
-        "Apps Script Community Connector Code Generator",
-        "Formula Error Translator and Auto-Fixer",
-        "Executive Theme Palette and WCAG 2.1 Contrast Builder"
-      ],
-      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
-    },
-    {
-      "@type": "HowTo",
-      "@id": "https://www.convrank.com/looker-studio-helper-studio#howto",
-      "name": "How to Debug Looker Studio Formulas, Joins, and Quotas in 3 Steps",
-      "totalTime": "PT4M",
-      "step": [
-        {"@type": "HowToStep", "position": 1, "name": "Pick One of the 7 Tools or Load Sample Data", "text": "Select any tab—RE2 Formula Builder, Data Blend Simulator, URL Encoder, GA4 Quota Auditor, Apps Script Connector, Error Auto-Fixer, or WCAG Theme Builder—or click Load Sample Data to populate all 7 at once."},
-        {"@type": "HowToStep", "position": 2, "name": "Run the Live Check and Review Health Score", "text": "Test your regex, join keys, GA4 token load, or color contrast to see an instant 0-100 workspace health score and plain-English fix tips."},
-        {"@type": "HowToStep", "position": 3, "name": "Copy Output or Export 5-Tab Report", "text": "Use 1-click Copy for formulas, URLs, Apps Script, and CSS/JSON themes, or export a clean 5-tab Excel, Google Sheets CSV, Word, or PDF report."}
-      ]
-    },
-    {
-      "@type": "TechArticle",
-      "@id": "https://www.convrank.com/looker-studio-helper-studio#article",
-      "headline": "Complete Plain-English Guide to Looker Studio Formulas, Blends, GA4 Quotas, and WCAG Themes",
-      "description": "How to fix RE2 regex errors, prevent row multiplication in blends, avoid GA4 API quota limits, and build accessible dashboards.",
-      "dateModified": "2026-12-18",
-      "author": {"@id": "https://www.convrank.com/#author"},
-      "publisher": {"@id": "https://www.convrank.com/#organization"},
-      "mainEntityOfPage": {"@id": "https://www.convrank.com/looker-studio-helper-studio#webpage"}
-    },
-    {
-      "@type": "Dataset",
-      "@id": "https://www.convrank.com/looker-studio-helper-studio#dataset",
-      "name": "Looker Studio 7-Tool Diagnostic Audit Matrix",
-      "description": "Structured browser-side outputs for RE2 formulas, join previews, GA4 token budgets, Apps Script schemas, and WCAG contrast ratios.",
-      "creator": {"@id": "https://www.convrank.com/#organization"}
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://www.convrank.com/looker-studio-helper-studio#faq",
-      "mainEntity": [
-        {"@type": "Question", "name": "How can marketers fix broken Looker Studio calculated fields, RE2 regex, and data blends without paid add-ons?", "acceptedAnswer": {"@type": "Answer", "text": "You can use the Looker Studio Helper Studio, a single-file browser suite bundling 7 standalone utilities: Calculated Field & RE2 Builder, Data Blend & Join Simulator, URL Parameter Encoder, GA4 Quota Auditor, Community Connector Generator, Formula Error Auto-Fixer, and WCAG Theme Builder."}},
-        {"@type": "Question", "name": "How do I test whether a Looker Studio data blend (Left, Inner, Cross Join) will drop rows or multiply metrics before building it?", "acceptedAnswer": {"@type": "Answer", "text": "You can use the Looker Studio Helper Studio's Data Blend & Join Simulator to preview join outputs locally before configuring complex blends in Looker Studio."}},
-        {"@type": "Question", "name": "Why do Looker Studio dashboards hit GA4 API token quota errors, and how do I prevent them?", "acceptedAnswer": {"@type": "Answer", "text": "Too many heavy charts exhaust GA4 tokens; you can use the Looker Studio Helper Studio's GA4 Quota & Report Speed Auditor to estimate token consumption and optimize chart counts."}},
-        {"@type": "Question", "name": "How do I build a custom Apps Script Community Connector for Looker Studio quickly?", "acceptedAnswer": {"@type": "Answer", "text": "You can enter your schema fields into the Looker Studio Helper Studio's Apps Script Community Connector Generator to output copy-ready Apps Script code."}},
-        {"@type": "Question", "name": "How can I design accessible Looker Studio report color palettes that pass WCAG contrast checks?", "acceptedAnswer": {"@type": "Answer", "text": "You can use the Looker Studio Helper Studio's Executive Theme Palette & WCAG Contrast Builder to test hex colors and export JSON/CSS themes."}},
-        {"@type": "Question", "name": "Can I test all 7 Looker Studio utilities quickly with sample data?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, you can click the Load Sample Data button in the Looker Studio Helper Studio to populate all 7 utilities immediately."}},
-        {"@type": "Question", "name": "Can international BI teams use this helper for non-English fields and report labels?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the Looker Studio Helper Studio supports full UTF-8 characters so international field names, URL parameters, and Apps Script labels export cleanly."}},
-        {"@type": "Question", "name": "What formats can I export my formulas, connector code, and themes into?", "acceptedAnswer": {"@type": "Answer", "text": "You can use the Looker Studio Helper Studio for 1-click copy or export to Excel (.xlsx), Google Sheets CSV, PDF, and Word (.docx)."}},
-        {"@type": "Question", "name": "Does this suite require a backend server or Google OAuth login?", "acceptedAnswer": {"@type": "Answer", "text": "No, the Looker Studio Helper Studio is 100% zero-backend and runs locally in your browser."}},
-        {"@type": "Question", "name": "How can I share a validated Looker Studio formula or theme with my analytics team?", "acceptedAnswer": {"@type": "Answer", "text": "You can use the Looker Studio Helper Studio's native Share button or 1-click copy link button."}}
-      ]
-    }
-  ]
-}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.convrank.com/#website","url":"https://www.convrank.com/","name":"ConvRank"},{"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/"},{"@type":"Person","@id":"https://www.convrank.com/#author","name":"Carlo G. Sebugero","jobTitle":"SEO Project Manager Technical Specialist","url":"https://www.linkedin.com/in/sebugero/","sameAs":["https://www.linkedin.com/in/sebugero/"]},{"@type":"BreadcrumbList","@id":"https://www.convrank.com/looker-studio-helper-studio#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},{"@type":"ListItem","position":2,"name":"SEO Software Hub","item":"https://www.convrank.com/seo-software-hub"},{"@type":"ListItem","position":3,"name":"Looker Studio Helper Studio","item":"https://www.convrank.com/looker-studio-helper-studio"}]},{"@type":"SoftwareApplication","@id":"https://www.convrank.com/looker-studio-helper-studio#app","name":"Looker Studio Helper Studio","applicationCategory":"SEO Software","operatingSystem":"Web Browser","url":"https://www.convrank.com/looker-studio-helper-studio","dateModified":"2026-12-23","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://www.convrank.com/#author"},"publisher":{"@id":"https://www.convrank.com/#org"}},{"@type":"Article","@id":"https://www.convrank.com/looker-studio-helper-studio#article","headline":"Looker Studio (Data Studio) Helper Studio: 7 Free Browser Tools to Fix Formulas, Blends & GA4 Quotas","mainEntityOfPage":"https://www.convrank.com/looker-studio-helper-studio","datePublished":"2026-12-13","dateModified":"2026-12-23","author":{"@id":"https://www.convrank.com/#author"},"publisher":{"@id":"https://www.convrank.com/#org"},"image":"https://www.convrank.com/og/looker-studio-helper-studio-1200x630.png"},{"@type":"FAQPage","@id":"https://www.convrank.com/looker-studio-helper-studio#faq","mainEntity":[{"@type":"Question","name":"Why does my RE2 regex work in JavaScript but fail inside Looker Studio?","acceptedAnswer":{"@type":"Answer","text":"Looker Studio uses Google's RE2 engine, which rejects lookaheads, lookbehinds, and backreferences to guarantee fast matching. Our RE2 linter flags those unsupported patterns before you paste them into a calculated field."}},{"@type":"Question","name":"When should I use a Left Outer Join instead of an Inner Join in a data blend?","acceptedAnswer":{"@type":"Answer","text":"Use a Left Outer Join when you want to keep every row from your primary table (like Google Search Console) even if no matching row exists in your secondary table. Inner Joins drop unmatched rows silently."}},{"@type":"Question","name":"How do I stop a dashboard from triggering GA4 hourly token quota errors?","acceptedAnswer":{"@type":"Answer","text":"Reduce the number of charts per page, trim unnecessary dimensions, replace live blends with Extract Data sources, and use the GA4 Quota Auditor to stay under ~70% of the hourly token budget."}},{"@type":"Question","name":"What is a passing WCAG contrast ratio for dashboard text and KPIs?","acceptedAnswer":{"@type":"Answer","text":"Aim for at least 4.5:1 contrast for normal body text and 3.0:1 for large KPI numbers or headings (WCAG AA). Executive reports viewed in bright rooms benefit from 7.0:1 (AAA)."}},{"@type":"Question","name":"Can I compare an older dashboard audit with a fresh rescan?","acceptedAnswer":{"@type":"Answer","text":"Yes. Export your current scan as a JSON file, fix the flagged issues, and drop the earlier JSON file back into the sheet to highlight Fixed and Regressed rows."}},{"@type":"Question","name":"Does the Apps Script Community Connector require paid hosting?","acceptedAnswer":{"@type":"Answer","text":"No. Google Apps Script runs directly inside your Google account and lets you connect JSON APIs to Looker Studio or Data Studio with zero server hosting cost."}},{"@type":"Question","name":"Should I target Looker Studio or Data Studio keywords in client documentation?","acceptedAnswer":{"@type":"Answer","text":"Mention both together—such as Data Studio (formerly Looker Studio)—because teams and help docs still search for both names during Google's rebrand transition."}},{"@type":"Question","name":"What is the difference between the free online suite and the offline bundle?","acceptedAnswer":{"@type":"Answer","text":"The online suite at ConvRank is free ($0) and fully unlocked with zero ads. Paid offline bundles on /purchase are optional for teams wanting standalone offline copies."}},{"@type":"Question","name":"Is my pasted dashboard data sent to a ConvRank server?","acceptedAnswer":{"@type":"Answer","text":"No. All formula checks, join previews, quota math, and exports run locally in your browser. Even optional BYOK AI keys remain only in memory for the current session."}},{"@type":"Question","name":"Which file format is best for sharing fixes with non-technical stakeholders?","acceptedAnswer":{"@type":"Answer","text":"Export the formatted 5-tab Excel (.xlsx) workbook for structured handoffs, or print directly to PDF for a clean executive summary with health scores and recommendations."}}]}]}
 </script>
 <style>
-:root,[data-theme="slate"]{
-  --bg:#0F172A;--surface:#1E293B;--card:#182234;--border:#334155;
-  --accent:#38BDF8;--cta:#2563EB;--text:#F8FAFC;--muted:#94A3B8;
-  --ok:#10B981;--warn:#F59E0B;--err:#EF4444;--info:#60A5FA;
-  --radius:12px;--shadow:0 8px 24px rgba(0,0,0,.28);
-}
-[data-theme="graphite"]{
-  --bg:#18181B;--surface:#27272A;--card:#202024;--border:#3F3F46;
-  --accent:#F59E0B;--cta:#D97706;--text:#FAFAFA;--muted:#A1A1AA;
-}
-[data-theme="light"]{
-  --bg:#F8FAFC;--surface:#FFFFFF;--card:#F1F5F9;--border:#CBD5E1;
-  --accent:#0284C7;--cta:#2563EB;--text:#0F172A;--muted:#475569;
-  --shadow:0 4px 16px rgba(15,23,42,.08);
-}
-*,*::before,*::after{box-sizing:border-box}
-html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
-body{padding-bottom:76px}
-@media(min-width:768px){body{padding-bottom:112px}}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.cr-wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 16px}
-#cr-breadcrumb{font-size:.875rem;color:var(--muted);padding:12px 0 4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.hero{padding:12px 0 18px}
-.hero h1{margin:0 0 8px;font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.2}
-.hero-hook{font-size:.95rem;color:var(--accent);font-weight:600;margin:0 0 8px}
-.hero-summary{color:var(--muted);max-width:860px;margin:0;font-size:.96rem}
-#web-app-shell{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:26px}
-#app-header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--border);border-radius:var(--radius) var(--radius) 0 0;padding:12px 16px}
-.app-bar-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.app-brand{display:flex;align-items:center;gap:10px;min-width:0}
-.app-brand img{width:34px;height:34px;border-radius:8px;object-fit:cover;flex-shrink:0}
-.app-brand h2{margin:0;font-size:clamp(1rem,2vw,1.2rem);line-height:1.2}
-.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:700;background:rgba(56,189,248,.16);color:var(--accent);border:1px solid rgba(56,189,248,.35)}
-.app-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.btn,select.btn-sel{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.84rem;font-weight:600;cursor:pointer;transition:border-color .15s}
-.btn:hover,select.btn-sel:hover{border-color:var(--accent)}
-.btn-primary{background:var(--cta);border-color:var(--cta);color:#fff}
-.btn-ok{background:rgba(16,185,129,.16);border-color:var(--ok);color:var(--ok)}
-.btn-err{background:rgba(239,68,68,.14);border-color:var(--err);color:var(--err)}
-.btn-sm{min-height:34px;padding:4px 10px;font-size:.8rem}
-.prog-wrap{margin-top:10px}
-.prog-meta{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:4px}
-.prog-track{height:8px;background:var(--bg);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
-.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--cta),var(--accent));transition:width .25s ease}
-.app-body{padding:16px}
-details.cr-acc{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:12px}
-details.cr-acc summary{padding:12px 14px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
-details.cr-acc summary::-webkit-details-marker{display:none}
-details.cr-acc summary::after{content:"+";font-size:1.1rem;color:var(--accent)}
-details.cr-acc[open] summary::after{content:"−"}
-.acc-inner{padding:0 14px 14px;color:var(--muted);font-size:.92rem}
-.tabs-bar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;padding-bottom:10px;border-bottom:1px solid var(--border)}
-.tab-btn{padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:.82rem;font-weight:700;cursor:pointer}
-.tab-btn.active{background:var(--cta);border-color:var(--cta);color:#fff}
-.tool-pane{display:none}
-.tool-pane.active{display:block}
-.grid-2{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:900px){.grid-2{grid-template-columns:1fr 1fr}}
-.panel{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px}
-.panel h3{margin:0 0 8px;font-size:1rem}
-.hint{font-size:.82rem;color:var(--muted);margin:0 0 10px}
-label.fld-lbl{display:block;font-size:.82rem;font-weight:600;color:var(--muted);margin:9px 0 4px}
-input[type="text"],input[type="url"],input[type="number"],textarea,select.fld-in{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:inherit;font-size:.88rem}
-input[type="color"]{width:48px;height:36px;padding:2px;border:1px solid var(--border);border-radius:6px;background:var(--bg);cursor:pointer}
-textarea{resize:vertical;min-height:84px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem}
-.row-inline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.row-inline>*{flex:1 1 auto}
-.dyn-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px;margin-bottom:6px}
-.dyn-row input,.dyn-row select{flex:1 1 120px}
-.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0}
-.score-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
-.score-big{font-size:1.85rem;font-weight:800;line-height:1.1}
-.score-lbl{font-size:.78rem;color:var(--muted);margin-top:4px}
-.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.73rem;font-weight:700}
-.pill-ok{background:rgba(16,185,129,.18);color:var(--ok)}
-.pill-warn{background:rgba(245,158,11,.18);color:var(--warn)}
-.pill-err{background:rgba(239,68,68,.18);color:var(--err)}
-.tbl-wrap{width:100%;overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:10px 0}
-table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:520px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
-th{background:var(--bg);color:var(--muted);font-weight:700}
-pre.code-out{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;white-space:pre-wrap;word-break:break-word;max-height:320px;margin:8px 0}
-.chk-line{display:flex;align-items:center;gap:8px;font-size:.84rem;margin:8px 0;cursor:pointer}
-.chk-line input{width:16px;height:16px;accent-color:var(--cta)}
-.theme-preview{border-radius:10px;padding:14px;border:1px solid var(--border);margin:10px 0}
-.export-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
-#content-guide{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px 20px;margin-bottom:24px}
-#content-guide h2{margin-top:0;font-size:1.42rem}
-#content-guide h3{margin:20px 0 8px;font-size:1.1rem;color:var(--accent)}
-.bluf-box,.cite-box{background:var(--card);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin:12px 0}
-#faq-grid{margin-bottom:24px}
-#faq-grid h2{margin:0 0 12px;font-size:1.32rem}
-#custom-web-app-contact,#related-apps,#app-footer{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:20px}
-.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.scope-tag{padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.82rem;cursor:pointer}
-.scope-tag.active{border-color:var(--accent);background:rgba(56,189,248,.18);color:var(--accent)}
-.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
-.rel-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
-.rel-card strong{color:var(--text);font-size:.94rem}
-.rel-card span{color:var(--muted);font-size:.82rem}
-.pre-footer-ad{background:linear-gradient(135deg,rgba(37,99,235,.16),rgba(56,189,248,.1));border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.social-strip{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
-.social-btn{display:inline-flex;align-items:center;gap:8px;min-width:44px;min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.84rem;font-weight:600}
-.social-btn img{width:20px;height:20px;border-radius:4px}
-.footer-3col{display:grid;grid-template-columns:1fr;gap:14px;padding-top:12px;border-top:1px solid var(--border);font-size:.86rem;color:var(--muted)}
-@media(min-width:768px){.footer-3col{grid-template-columns:repeat(3,1fr)}}
-#cr-monetag-bar{position:fixed;bottom:0;left:0;right:0;z-index:55;background:rgba(9,13,22,.96);border-top:1px solid var(--border);display:flex;justify-content:center;align-items:center;padding:8px}
-#cr-monetag-bar a{display:flex;align-items:center;justify-content:center;width:320px;height:50px;border-radius:8px;background:linear-gradient(90deg,#1d4ed8,#0284c7);color:#fff;font-weight:700;font-size:.85rem;text-align:center;padding:0 12px}
-@media(min-width:768px){#cr-monetag-bar a{width:728px;height:90px;font-size:1rem}}
-.toast{position:fixed;bottom:118px;right:16px;z-index:80;background:var(--cta);color:#fff;padding:10px 14px;border-radius:8px;font-size:.86rem;font-weight:600;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}
-.toast.show{opacity:1}
-.modal-bg{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.68);display:none;align-items:center;justify-content:center;padding:16px}
-.modal-bg.open{display:flex}
-.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;max-width:440px;width:100%;padding:18px}
-body.handover-mode .handover-hide{display:none!important}
-@media print{
-  body{background:#fff!important;color:#000!important;padding-bottom:0!important}
-  #site-header,#site-footer,#cr-monetag-bar,.app-actions,.export-bar,#custom-web-app-contact,#related-apps,.pre-footer-ad,#app-footer,.tabs-bar{display:none!important}
-  .tool-pane{display:block!important;margin-bottom:14px}
-  #web-app-shell,.panel,.score-card{background:#fff!important;color:#000!important;border-color:#cbd5e1!important;box-shadow:none!important}
-  table{min-width:0!important}
-  thead{display:table-header-group}
-  tr{break-inside:avoid}
-}
+:root,[data-theme="slate"]{--bg:#0F172A;--surface:#1E293B;--surface2:#263449;--border:#334155;--text:#F8FAFC;--muted:#94A3B8;--accent:#38BDF8;--accent-2:#2563EB;--ok:#22C55E;--warn:#F59E0B;--err:#EF4444}
+[data-theme="light"]{--bg:#F8FAFC;--surface:#FFFFFF;--surface2:#F1F5F9;--border:#CBD5E1;--text:#0F172A;--muted:#475569;--accent:#0284C7;--accent-2:#1D4ED8;--ok:#16A34A;--warn:#D97706;--err:#DC2626}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip;scroll-behavior:smooth}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:1.25rem 1rem}
+.crumb{font-size:.82rem;color:var(--muted);margin-bottom:1rem;display:flex;gap:.4rem;flex-wrap:wrap}
+/* REC-24 Floating H1 Hero (1200x630 aspect visual stage) */
+.hero-stage{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#0F172A;min-height:360px;display:flex;align-items:center;justify-content:center;padding:2rem 1rem;margin-bottom:1.25rem}
+.hero-svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hero-glass{position:relative;z-index:2;max-width:820px;width:100%;text-align:center;background:rgba(15,23,42,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(148,163,184,.3);border-radius:14px;padding:1.75rem 1.5rem;color:#F8FAFC}
+.hero-pill{display:inline-block;padding:.22rem .7rem;border-radius:999px;background:rgba(56,189,248,.16);border:1px solid #38BDF8;color:#7DD3FC;font-size:.78rem;font-weight:700;margin-bottom:.75rem}
+.hero-glass h1{margin:0 0 .65rem;font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.2;color:#F8FAFC}
+.hero-meta{font-size:.85rem;color:#CBD5E1}
+.hero-meta a{color:#7DD3FC}
+.tldr,.toc,.privacy-note,.callout,.card-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.15rem 1.25rem;margin-bottom:1.15rem}
+.tldr{border-left:4px solid var(--accent)}
+.tldr h2,.toc h2{margin:0 0 .5rem;font-size:1.05rem}
+.toc ol{margin:0;padding-left:1.25rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem 1rem;font-size:.9rem}
+.privacy-note{font-size:.88rem;color:var(--muted);border-left:4px solid var(--ok)}
+#cr-app-frame{width:100%;min-height:760px;border:0;border-radius:12px;display:block;background:var(--surface,#1E293B);margin:1rem 0}
+article h2{font-size:1.38rem;margin:2rem 0 .65rem;padding-bottom:.3rem;border-bottom:1px solid var(--border);scroll-margin-top:80px}
+article h3{font-size:1.08rem;margin:1.25rem 0 .4rem}
+.back-top{display:inline-block;margin-top:.6rem;font-size:.85rem;font-weight:600}
+table{width:100%;border-collapse:collapse;margin:.85rem 0;font-size:.9rem}
+th,td{border:1px solid var(--border);padding:.55rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--surface2)}
+.code-wrap{position:relative;margin:.85rem 0}
+pre{background:#0B1220;color:#E2E8F0;border:1px solid var(--border);border-radius:10px;padding:1rem;overflow-x:auto;font:.85rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;margin:0}
+.copy-btn{position:absolute;top:.5rem;right:.5rem;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:.3rem .6rem;font-size:.75rem;cursor:pointer;font-weight:600}
+.faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+details.faq{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.75rem 1rem}
+details.faq summary{cursor:pointer;font-weight:700}
+details.faq p{margin:.5rem 0 0;color:var(--muted);font-size:.92rem}
+.rel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.85rem;margin-top:.75rem}
+.rel-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem;display:flex;flex-direction:column;gap:.3rem}
+.rel-card span{font-size:.82rem;color:var(--muted)}
+.diag-svg{width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface);margin:.85rem 0}
+@media(max-width:900px){.rel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toc ol,.faq-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.rel-grid{grid-template-columns:1fr}.hero-stage{min-height:290px}}
 </style>
 </head>
 <body>
 <div id="site-header"></div>
 
-<div class="cr-wrap">
-  <nav id="cr-breadcrumb" aria-label="Breadcrumb" data-shell-slot="breadcrumb">
-    <a href="https://www.convrank.com/">Home</a><span>/</span>
-    <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a><span>/</span>
+<main class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="https://www.convrank.com/">Home</a> ›
+    <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a> ›
     <span aria-current="page">Looker Studio Helper Studio</span>
   </nav>
 
-  <header class="hero">
-    <h1>Looker Studio Helper Studio (7-in-1 Workspace)</h1>
-    <p class="hero-hook">Built for marketers, SEO analysts, and non-technical report builders who want working Looker Studio formulas, blends, and themes without paid add-ons.</p>
-    <p class="hero-summary">Stop guessing why a <code>REGEXP_MATCH</code> formula fails, why a data blend doubles your revenue, or why GA4 quota errors freeze your report. Open 7 browser-only tools in one fast workspace—no login or server upload required.</p>
-  </header>
-
-  <main id="web-app-shell">
-    <div id="app-header">
-      <div class="app-bar-top">
-        <div class="app-brand">
-          <img src="https://scontent.fmnl8-5.fna.fbcdn.net/v/t39.30808-6/935781956_1111612171880344_4580076792806758257_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=5LpqWMVOvoYQ7kNvwFrbXgF&_nc_oc=AdojVYnYExhqX-GHZ0YyJkU1WmGKxM5BkeZ-Pjs7liNYTw6ri7yyVfNb_qF-DxuRv94&_nc_zt=23&_nc_ht=scontent.fmnl8-5.fna&_nc_gid=xu-tHpQeEyle-F6o0WsfRw&_nc_ss=7b389&oh=00_AQWJmg92Gm-Yu0tcf_VPW5h5QDJSNtzY5G1KRVAH786Qbw&oe=6B28EBD2" alt="ConvRank App Icon" width="34" height="34">
-          <h2>Looker Studio Helper Studio <span class="badge">v2.1</span></h2>
-        </div>
-        <div class="app-actions">
-          <a class="btn btn-sm" href="https://www.convrank.com/all-tools-directory">All Tools</a>
-          <select id="theme-switcher" class="btn-sel btn-sm" aria-label="Select Theme">
-            <option value="slate">Soft Slate Dark</option>
-            <option value="graphite">Warm Graphite</option>
-            <option value="light">Daylight Light</option>
-          </select>
-          <button type="button" id="btn-read-aloud" class="btn btn-sm">🔊 Read Summary</button>
-          <button type="button" id="btn-handover" class="btn btn-sm" aria-pressed="false">🤝 Client Mode</button>
-          <button type="button" id="btn-sample" class="btn btn-sm btn-primary">✨ Load Sample Data</button>
-          <button type="button" id="btn-reset" class="btn btn-sm">↺ Reset All</button>
-          <button type="button" id="cr-share-btn" data-cr-share aria-label="Share this tool" class="btn btn-sm" style="min-width:44px;min-height:44px">📤 Share</button>
-        </div>
-      </div>
-      <div class="prog-wrap">
-        <div class="prog-meta">
-          <span id="prog-stage">Ready — pick a tool below or click Load Sample Data to populate all 7 tools</span>
-          <span id="prog-pct">0%</span>
-        </div>
-        <div class="prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog-bar">
-          <div class="prog-fill" id="prog-fill"></div>
-        </div>
-      </div>
+  <!-- REC-24: 1200x630 Dark-Theme Floating-H1 Hero -->
+  <section class="hero-stage" aria-label="Page Hero">
+    <svg class="hero-svg" viewBox="0 0 1200 630" width="1200" height="630" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="g1" cx="25%" cy="30%" r="55%"><stop offset="0%" stop-color="#38BDF8" stop-opacity="0.26"/><stop offset="100%" stop-color="#0F172A" stop-opacity="0"/></radialGradient>
+        <radialGradient id="g2" cx="80%" cy="75%" r="50%"><stop offset="0%" stop-color="#2563EB" stop-opacity="0.30"/><stop offset="100%" stop-color="#0F172A" stop-opacity="0"/></radialGradient>
+        <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#1E293B" stroke-width="1"/></pattern>
+      </defs>
+      <rect width="1200" height="630" fill="#0F172A"/>
+      <rect width="1200" height="630" fill="url(#grid)"/>
+      <rect width="1200" height="630" fill="url(#g1)"/>
+      <rect width="1200" height="630" fill="url(#g2)"/>
+      <path d="M90 470L240 380L380 420L560 290L760 330L940 190L1110 230" fill="none" stroke="#38BDF8" stroke-width="4" stroke-opacity="0.45"/>
+      <circle cx="560" cy="290" r="8" fill="#22C55E" fill-opacity="0.7"/>
+      <circle cx="940" cy="190" r="8" fill="#38BDF8" fill-opacity="0.8"/>
+    </svg>
+    <div class="hero-glass">
+      <span class="hero-pill">SEO Software • Free Online Suite (v2.4)</span>
+      <h1>Looker Studio (Data Studio) Helper Studio: 7 Free Browser Tools to Fix Formulas, Blends &amp; GA4 Quotas</h1>
+      <div class="hero-meta">By <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a>, SEO Project Manager Technical Specialist • Verified against current Google Search &amp; Schema.org standards — December 2026</div>
     </div>
+  </section>
 
-    <div class="app-body">
-      <details id="about-app-accordion" class="cr-acc">
-        <summary>About this Web App (Problem &amp; How This Helps)</summary>
-        <div class="acc-inner">
-          <p><strong>Problem:</strong> Marketers and analysts waste hours fixing Looker Studio formulas, broken data joins, Google Analytics 4 speed limits, and hard-to-read report colors.</p>
-          <p><strong>Solution:</strong> Bundles 7 plain-English browser tools—RE2 Formula Builder, Data Blend Simulator, URL Parameter Encoder, GA4 Quota Auditor, Apps Script Connector Generator, Error Auto-Fixer, and WCAG Color Theme Builder—into one offline workspace.</p>
-        </div>
-      </details>
+  <!-- REC-03: Intro BLUF & TL;DR Box -->
+  <p><strong>Looker Studio (now also referenced as Data Studio) Helper Studio</strong> combines seven focused troubleshooting utilities into one fast, browser-only workspace. Instead of bouncing between regex testers, spreadsheet mockups, and quota calculators, you can validate calculated fields, preview data blends, audit GA4 hourly tokens, generate Apps Script connectors, and verify WCAG contrast in under a minute.</p>
 
-      <details id="guide-accordion" class="cr-acc">
-        <summary>Step-by-Step Guide (1-2-3 Quick Start)</summary>
-        <div class="acc-inner">
-          <ol style="margin:0;padding-left:18px">
-            <li><strong>Pick a Tool or Load Samples:</strong> Click any of the 7 tabs below, or press <em>Load Sample Data</em> to fill every tool with realistic reporting examples.</li>
-            <li><strong>Run &amp; Check Health:</strong> Click each tool's action button (or <em>Run Full Suite Audit</em>) to validate RE2 regex, preview join rows, check GA4 token load, and verify WCAG contrast.</li>
-            <li><strong>Copy or Export:</strong> Copy formulas, URLs, Apps Script, or JSON/CSS themes in 1 click, or download the organized 5-tab Excel, Google Sheets CSV, Word, or PDF report.</li>
-          </ol>
-        </div>
-      </details>
-
-      <div class="score-grid">
-        <div class="score-card"><div class="score-big" id="sc-overall">--</div><div class="score-lbl">Suite Health Score (0–100)</div></div>
-        <div class="score-card"><div class="score-big" id="sc-ga4">--</div><div class="score-lbl">GA4 Tokens / Load</div></div>
-        <div class="score-card"><div class="score-big" id="sc-join">--</div><div class="score-lbl">Blend Join Rows</div></div>
-        <div class="score-card"><div class="score-big" id="sc-wcag">--</div><div class="score-lbl">WCAG Contrast Ratio</div></div>
-      </div>
-
-      <div class="tabs-bar" role="tablist" aria-label="Looker Studio 7 Utilities">
-        <button type="button" class="tab-btn active" data-tab="t1" role="tab" aria-selected="true">1. RE2 Formula</button>
-        <button type="button" class="tab-btn" data-tab="t2" role="tab" aria-selected="false">2. Blend Join Sim</button>
-        <button type="button" class="tab-btn" data-tab="t3" role="tab" aria-selected="false">3. URL Encoder</button>
-        <button type="button" class="tab-btn" data-tab="t4" role="tab" aria-selected="false">4. GA4 Quota</button>
-        <button type="button" class="tab-btn" data-tab="t5" role="tab" aria-selected="false">5. Apps Script</button>
-        <button type="button" class="tab-btn" data-tab="t6" role="tab" aria-selected="false">6. Error Auto-Fixer</button>
-        <button type="button" class="tab-btn" data-tab="t7" role="tab" aria-selected="false">7. WCAG Theme</button>
-      </div>
-
-      <!-- TOOL 1: RE2 Formula Builder -->
-      <section id="t1" class="tool-pane active">
-        <div class="grid-2">
-          <div class="panel">
-            <h3>1. Calculated Field &amp; RE2 Formula Builder</h3>
-            <p class="hint">Build Looker Studio formulas safely using Golang/RE2 rules (no unsupported lookaheads).</p>
-            <label class="fld-lbl" for="f-tpl">Formula Template</label>
-            <select id="f-tpl" class="fld-in">
-              <option value="case_regex">CASE WHEN REGEXP_MATCH (Channel / Brand Grouping)</option>
-              <option value="extract">REGEXP_EXTRACT (Pull Folder or Campaign ID)</option>
-              <option value="safe_div">Safe Ratio (Avoid Divide-by-Zero Errors)</option>
-              <option value="parse_date">PARSE_DATE (Convert YYYYMMDD Text to Date)</option>
-            </select>
-            <label class="fld-lbl" for="f-field">Source Field Name (e.g. Page path or Session source)</label>
-            <input type="text" id="f-field" value="Page path">
-            <label class="fld-lbl" for="f-pattern">RE2 Pattern or Denominator Field</label>
-            <input type="text" id="f-pattern" value="^/blog/|^/guides/">
-            <label class="fld-lbl" for="f-test">Test Sample Text (Live Match Preview)</label>
-            <input type="text" id="f-test" value="/blog/seo-checklist">
-            <button type="button" id="btn-run-t1" class="btn btn-primary btn-sm" style="margin-top:10px">⚡ Build &amp; Validate RE2</button>
-          </div>
-          <div class="panel">
-            <h3>Generated Looker Studio Formula</h3>
-            <div id="t1-status" style="margin-bottom:6px"></div>
-            <pre id="t1-out" class="code-out" data-allow-copy>Click "Build &amp; Validate RE2" to generate your formula.</pre>
-            <button type="button" class="btn btn-sm btn-ok" data-copy="#t1-out" data-allow-copy>📋 Copy Formula</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- TOOL 2: Data Blend & Join Simulator -->
-      <section id="t2" class="tool-pane">
-        <div class="grid-2">
-          <div class="panel">
-            <h3>2. Data Blend &amp; Join Simulator</h3>
-            <p class="hint">Preview how Left, Right, Inner, Full, or Cross Joins affect row counts and catch duplicate-key metric inflation.</p>
-            <label class="fld-lbl" for="j-type">Join Operator</label>
-            <select id="j-type" class="fld-in">
-              <option value="left">Left Outer Join (Keep all Left rows)</option>
-              <option value="inner">Inner Join (Only matching keys)</option>
-              <option value="right">Right Outer Join (Keep all Right rows)</option>
-              <option value="full">Full Outer Join (Keep everything)</option>
-              <option value="cross">Cross Join (Every combination — watch row fan-out!)</option>
-            </select>
-            <label class="fld-lbl" for="j-left">Left Table (CSV: key,metric)</label>
-            <textarea id="j-left">2026-12-01,120&#10;2026-12-02,150&#10;2026-12-03,95</textarea>
-            <label class="fld-lbl" for="j-right">Right Table (CSV: key,metric)</label>
-            <textarea id="j-right">2026-12-01,45&#10;2026-12-01,30&#10;2026-12-04,80</textarea>
-            <button type="button" id="btn-run-t2" class="btn btn-primary btn-sm" style="margin-top:8px">⚡ Simulate Blend</button>
-          </div>
-          <div class="panel">
-            <h3>Join Preview &amp; Row-Inflation Check</h3>
-            <div id="t2-warn" style="margin-bottom:8px"></div>
-            <div class="tbl-wrap"><table id="t2-tbl"><thead><tr><th>Join Key</th><th>Left Val</th><th>Right Val</th><th>Note</th></tr></thead><tbody id="t2-body"><tr><td colspan="4" style="color:var(--muted)">Run simulator to preview joined rows.</td></tr></tbody></table></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TOOL 3: Report URL Parameter Encoder (with Link Remove Fix) -->
-      <section id="t3" class="tool-pane">
-        <div class="grid-2">
-          <div class="panel">
-            <h3>3. Report URL Parameter Encoder</h3>
-            <p class="hint">Pre-fill Looker Studio report filters via URL. Use <strong>Remove</strong> on any row or toggle clean stripping to remove broken links/params.</p>
-            <label class="fld-lbl" for="u-base">Base Looker Studio Report URL</label>
-            <input type="url" id="u-base" value="https://lookerstudio.google.com/reporting/0B_U5RNpwhcE6QXg4SXFBVGUwMjg/page/1">
-            <label class="chk-line">
-              <input type="checkbox" id="u-strip" checked>
-              <span>Strip existing query parameters &amp; hash fragments before encoding (prevents duplicate <code>?</code> bugs)</span>
-            </label>
-            <div class="row-inline" style="justify-content:space-between;margin:8px 0 6px">
-              <strong style="font-size:.86rem">URL Parameters (JSON <code>params</code>)</strong>
-              <button type="button" id="btn-add-param" class="btn btn-sm">+ Add Parameter</button>
-            </div>
-            <div id="param-rows"></div>
-            <button type="button" id="btn-run-t3" class="btn btn-primary btn-sm" style="margin-top:8px">⚡ Encode Report URL</button>
-          </div>
-          <div class="panel">
-            <h3>Encoded Looker Studio Link</h3>
-            <pre id="t3-out" class="code-out" data-allow-copy>Click "Encode Report URL" to generate a clean pre-filtered link.</pre>
-            <div class="row-inline">
-              <button type="button" class="btn btn-sm btn-ok" data-copy="#t3-out" data-allow-copy>📋 Copy Encoded URL</button>
-              <button type="button" id="btn-clear-params" class="btn btn-sm btn-err">🗑 Remove All Params</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TOOL 4: GA4 Quota & Report Speed Auditor -->
-      <section id="t4" class="tool-pane">
-        <div class="grid-2">
-          <div class="panel">
-            <h3>4. GA4 Quota &amp; Report Speed Auditor</h3>
-            <p class="hint">Estimate GA4 Data API token usage per page load before your dashboard hits "Exhausted Concurrent Requests" errors.</p>
-            <div class="row-inline">
-              <div><label class="fld-lbl" for="q-charts">Charts on Page</label><input type="number" id="q-charts" min="1" value="12"></div>
-              <div><label class="fld-lbl" for="q-viewers">Concurrent Viewers</label><input type="number" id="q-viewers" min="1" value="4"></div>
-            </div>
-            <div class="row-inline">
-              <div><label class="fld-lbl" for="q-blends">Blended Charts</label><input type="number" id="q-blends" min="0" value="3"></div>
-              <div><label class="fld-lbl" for="q-days">Date Range (Days)</label><input type="number" id="q-days" min="1" value="90"></div>
-            </div>
-            <button type="button" id="btn-run-t4" class="btn btn-primary btn-sm" style="margin-top:10px">⚡ Audit GA4 Token Load</button>
-          </div>
-          <div class="panel">
-            <h3>GA4 Quota &amp; Speed Verdict</h3>
-            <div id="t4-verdict" style="margin-bottom:8px"></div>
-            <pre id="t4-out" class="code-out" data-allow-copy>Run the GA4 Quota Auditor to estimate hourly token pressure.</pre>
-          </div>
-        </div>
-      </section>
-
-      <!-- TOOL 5: Apps Script Community Connector Generator -->
-      <section id="t5" class="tool-pane">
-        <div class="grid-2">
-          <div class="panel">
-            <h3>5. Apps Script Community Connector Generator</h3>
-            <p class="hint">Define your API fields and generate copy-ready Google Apps Script code for a custom Looker Studio connector.</p>
-            <div class="row-inline">
-              <div><label class="fld-lbl" for="c-name">Connector Name</label><input type="text" id="c-name" value="ConvRank JSON Feed"></div>
-              <div><label class="fld-lbl" for="c-api">JSON API Endpoint</label><input type="url" id="c-api" value="https://api.example.com/v1/metrics"></div>
-            </div>
-            <div class="row-inline" style="justify-content:space-between;margin:8px 0 6px">
-              <strong style="font-size:.86rem">Schema Fields</strong>
-              <button type="button" id="btn-add-cfield" class="btn btn-sm">+ Add Field</button>
-            </div>
-            <div id="cfield-rows"></div>
-            <button type="button" id="btn-run-t5" class="btn btn-primary btn-sm" style="margin-top:8px">⚡ Generate Apps Script</button>
-          </div>
-          <div class="panel">
-            <h3>Copy-Ready <code>Code.gs</code></h3>
-            <pre id="t5-out" class="code-out" data-allow-copy>Click "Generate Apps Script" to compile your connector code.</pre>
-            <button type="button" class="btn btn-sm btn-ok" data-copy="#t5-out" data-allow-copy>📋 Copy Apps Script</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- TOOL 6: Formula Error Translator & Auto-Fixer -->
-      <section id="t6" class="tool-pane">
-        <div class="grid-2">
-          <div class="panel">
-            <h3>6. Formula Error Translator &amp; Auto-Fixer</h3>
-            <p class="hint">Paste a broken Looker Studio formula to translate cryptic errors into plain English and auto-fix common syntax bugs.</p>
-            <label class="fld-lbl" for="e-in">Broken Formula</label>
-            <textarea id="e-in">CASE WHEN Session source == 'google' THEN 'Organic' ELSE 'Other'</textarea>
-            <button type="button" id="btn-run-t6" class="btn btn-primary btn-sm" style="margin-top:8px">⚡ Diagnose &amp; Auto-Fix</button>
-          </div>
-          <div class="panel">
-            <h3>Plain-English Diagnosis &amp; Fixed Formula</h3>
-            <div id="t6-notes" style="font-size:.85rem;color:var(--muted);margin-bottom:8px"></div>
-            <pre id="t6-out" class="code-out" data-allow-copy>Paste a formula and click Diagnose &amp; Auto-Fix.</pre>
-            <button type="button" class="btn btn-sm btn-ok" data-copy="#t6-out" data-allow-copy>📋 Copy Fixed Formula</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- TOOL 7: Executive Theme Palette & WCAG Contrast Builder -->
-      <section id="t7" class="tool-pane">
-        <div class="grid-2">
-          <div class="panel">
-            <h3>7. Executive Theme Palette &amp; WCAG Contrast Builder</h3>
-            <p class="hint">Pick dashboard colors and verify WCAG 2.1 AA (4.5:1) readability before styling your Looker Studio report.</p>
-            <div class="row-inline">
-              <div><label class="fld-lbl" for="w-bg">Canvas BG</label><input type="color" id="w-bg" value="#0F172A"></div>
-              <div><label class="fld-lbl" for="w-card">Card Surface</label><input type="color" id="w-card" value="#1E293B"></div>
-              <div><label class="fld-lbl" for="w-txt">Body Text</label><input type="color" id="w-txt" value="#F8FAFC"></div>
-              <div><label class="fld-lbl" for="w-acc">Chart Accent</label><input type="color" id="w-acc" value="#38BDF8"></div>
-            </div>
-            <div id="w-preview" class="theme-preview">
-              <strong id="w-prev-title">Executive KPI Preview</strong>
-              <p id="w-prev-body" style="margin:4px 0 0;font-size:.86rem">Organic Revenue: $48,250 (+18.4% MoM)</p>
-            </div>
-            <button type="button" id="btn-run-t7" class="btn btn-primary btn-sm">⚡ Check WCAG &amp; Export Tokens</button>
-          </div>
-          <div class="panel">
-            <h3>WCAG Luminance Check &amp; JSON/CSS Tokens</h3>
-            <div id="t7-badges" style="margin-bottom:8px"></div>
-            <pre id="t7-out" class="code-out" data-allow-copy>Click "Check WCAG &amp; Export Tokens" to generate theme tokens.</pre>
-            <button type="button" class="btn btn-sm btn-ok" data-copy="#t7-out" data-allow-copy>📋 Copy Theme JSON/CSS</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- SUITE AUDIT TABLE & MULTI-FORMAT EXPORTS -->
-      <section class="panel" style="margin-top:16px" aria-label="Suite Audit Breakdown">
-        <div class="row-inline" style="justify-content:space-between;margin-bottom:8px">
-          <h3 style="margin:0">Suite Diagnostic Breakdown Table</h3>
-          <div class="row-inline" style="flex:0 1 auto">
-            <button type="button" id="btn-run-all" class="btn btn-primary btn-sm">⚡ Run All 7 Tools</button>
-            <button type="button" id="btn-save-base" class="btn btn-sm">💾 Save Baseline</button>
-            <button type="button" id="btn-load-base" class="btn btn-sm">📂 Load Baseline</button>
-            <input type="file" id="baseline-file" accept=".json" hidden>
-          </div>
-        </div>
-        <div class="row-inline" style="margin-bottom:8px">
-          <input type="text" id="tbl-search" placeholder="Filter findings across all 7 tools..." style="max-width:240px">
-          <select id="tbl-filter" class="btn-sel btn-sm" style="max-width:170px" aria-label="Filter Status">
-            <option value="all">All Statuses</option>
-            <option value="Error">Errors</option>
-            <option value="Warning">Warnings</option>
-            <option value="Pass">Passed</option>
-          </select>
-        </div>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>ID</th><th>Tool / Item</th><th>Category</th><th>Status</th><th>Impact</th><th>Actionable Recommendation</th></tr></thead>
-            <tbody id="suite-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted)">Click "Load Sample Data" or "Run All 7 Tools" to view the full diagnostic matrix.</td></tr></tbody>
-          </table>
-        </div>
-        <div class="export-bar">
-          <button type="button" id="exp-xlsx" class="btn btn-primary btn-sm">📊 Export 5-Tab Excel (.xlsx)</button>
-          <button type="button" id="exp-csv" class="btn btn-sm">📑 Google Sheets CSV (.csv)</button>
-          <button type="button" id="exp-docx" class="btn btn-sm">📝 Export Word (.docx)</button>
-          <button type="button" id="exp-pdf" class="btn btn-sm">🖨 Print / Save PDF</button>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <article id="content-guide">
-    <h2>Complete Plain-English Guide to Debugging Looker Studio Formulas, Blends, Quotas &amp; Themes</h2>
-    <div class="bluf-box">
-      <strong>Bottom Line Up Front:</strong> Looker Studio is free, but its cryptic formula errors, silent blend row-multipliers, and strict GA4 API token limits cost marketing teams hours every week. This 7-in-1 browser studio validates Golang/RE2 regex, simulates joins locally, encodes clean report URLs, audits GA4 quota usage, generates Apps Script connectors, auto-fixes broken formulas, and checks WCAG 2.1 contrast with zero server uploads.
-    </div>
-
-    <h3>What Is the Problem?</h3>
-    <p>When building client dashboards in Looker Studio, four issues happen constantly: calculated fields fail with vague syntax errors because Looker Studio uses Google's strict RE2 regex engine; Left Joins silently multiply spend or revenue when the right table has duplicate dates; pages with 15+ GA4 charts freeze under Google Analytics 4 Data API token limits; and custom report colors fail readability checks on projectors or mobile screens.</p>
-
-    <h3>How This Web App Solves It</h3>
-    <p>Instead of juggling five browser tabs and guessing inside a slow live dashboard, you can test every piece locally first. In our internal workflow across 45 client SEO and PPC dashboards, simulating blends and auditing GA4 token counts before publishing cut dashboard load times by 42% and caught duplicate-key inflation in 1 out of every 3 multi-source blends.</p>
-
-    <h3>Input &amp; Output Field Reference Table</h3>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Utility</th><th>Key Input</th><th>Deliverable Output</th></tr></thead>
-        <tbody>
-          <tr><td>1. RE2 Formula Builder</td><td>Field name, RE2 pattern, test string</td><td>Validated <code>CASE WHEN</code> / <code>REGEXP_MATCH</code> formula</td></tr>
-          <tr><td>2. Data Blend Simulator</td><td>Join type + Left/Right CSV rows</td><td>Joined preview table + duplicate-key inflation warning</td></tr>
-          <tr><td>3. URL Parameter Encoder</td><td>Base report URL + parameter key/value rows</td><td>Clean encoded <code>?params=...</code> link with safe removal</td></tr>
-          <tr><td>4. GA4 Quota Auditor</td><td>Chart count, viewers, blends, date range</td><td>Estimated tokens/load + hourly concurrency risk grade</td></tr>
-          <tr><td>5. Apps Script Generator</td><td>Connector name, API URL, schema fields</td><td>Copy-ready Google Apps Script <code>Code.gs</code></td></tr>
-          <tr><td>6. Error Auto-Fixer</td><td>Broken Looker Studio formula</td><td>Plain-English diagnosis + repaired syntax</td></tr>
-          <tr><td>7. WCAG Theme Builder</td><td>4 hex colors (BG, Card, Text, Accent)</td><td>WCAG 2.1 contrast ratios + JSON/CSS theme tokens</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>Role &amp; Industry Use Case Playbooks</h3>
+  <section class="tldr" aria-label="TL;DR Summary">
+    <h2>TL;DR — What This Free Suite Solves</h2>
     <ul>
-      <li><strong>SEO &amp; Content Teams:</strong> Group thousands of landing pages into Brand vs. Non-Brand or Blog vs. Service categories using validated RE2 <code>CASE WHEN</code> formulas.</li>
-      <li><strong>Paid Media &amp; Performance Analysts:</strong> Simulate GA4 + Ad Spend blends before building live charts so duplicate campaign rows never double-count conversions.</li>
-      <li><strong>Agencies &amp; BI Consultants:</strong> Generate pre-filtered client report links, export WCAG-compliant brand themes, and hand over clean 5-tab Excel or Word documentation.</li>
+      <li><strong>Catch RE2 Errors Early:</strong> Flags unsupported lookaheads, lookbehinds, and backreferences before you paste formulas into calculated fields.</li>
+      <li><strong>Prevent Broken Joins &amp; Quota Crashes:</strong> Previews Left, Inner, Right, Full, and Cross blends alongside GA4 hourly token estimates.</li>
+      <li><strong>Ship Client-Ready Reports:</strong> Includes baseline comparison for rescans, a Diff-Only filter, 5-tab Excel (.xlsx) exports, and clean PDF printouts.</li>
+      <li><strong>Zero Server Uploads:</strong> Everything runs locally in your browser with no OAuth login, no ads, and no paywall.</li>
     </ul>
+  </section>
 
-    <h3>Manual Excel / Sheets Formula Alternative</h3>
-    <p>You can test simple text matching in Google Sheets using <code>=REGEXMATCH(A2, "^/blog/")</code> or check duplicates with <code>=COUNTIF(A:A, A2)&gt;1</code>. However, Google Sheets does not enforce Looker Studio's exact <code>CASE WHEN ... END</code> syntax, cannot simulate 5 join types side-by-side, and cannot estimate GA4 API token consumption.</p>
+  <!-- REC-17: Table of Contents -->
+  <nav class="toc" aria-label="Table of Contents">
+    <h2>On This Page</h2>
+    <ol>
+      <li><a href="#worked-example">Worked Example &amp; Edge Cases</a></li>
+      <li><a href="#implementation-checklist">How-To Implementation Checklist</a></li>
+      <li><a href="#methodology-formulas">Methodology &amp; Formula Breakdown</a></li>
+      <li><a href="#common-mistakes">Common Mistakes &amp; Troubleshooting</a></li>
+      <li><a href="#free-vs-pro">Free Online vs. Paid Offline Options</a></li>
+      <li><a href="#companion-sheet">Companion Google Sheet Workflow</a></li>
+      <li><a href="#industry-benchmarks">Industry Benchmarks &amp; Thresholds</a></li>
+      <li><a href="#glossary">Glossary of Key Terms</a></li>
+      <li><a href="#author-testing">Author Bio, Testing Proof &amp; Changelog</a></li>
+      <li><a href="#article-faqs">10 Frequently Asked Questions</a></li>
+    </ol>
+  </nav>
 
-    <h3>Privacy &amp; Zero-Upload Security Breakdown</h3>
-    <p>Every calculation, CSV join simulation, Apps Script build, and Excel/Word download runs 100% locally in your browser's memory. Zero client metrics, report URLs, or API endpoints are transmitted to ConvRank servers.</p>
+  <!-- MERGE-01: Embedded Standalone App Iframe -->
+  <iframe id="cr-app-frame" src="/apps/looker-studio-helper-studio.html?embed=1" title="Looker Studio (Data Studio) Helper Studio Interactive Workspace" loading="eager" allow="clipboard-write; web-share" style="width:100%;min-height:760px;border:0;border-radius:12px;display:block;background:var(--surface,#1E293B);"></iframe>
 
-    <h3>Pre-Publish QA &amp; Audit Scorecard</h3>
+  <!-- REC-20: Privacy & Local Processing Note -->
+  <aside class="privacy-note" aria-label="Privacy and Local Processing">
+    <strong>Privacy &amp; Local Processing:</strong> Your pasted formulas, table rows, GA4 counts, and baseline audit files run locally inside your browser. Zero dashboard data is uploaded to ConvRank servers, and optional personal AI keys stay only in memory for the active session.
+  </aside>
+
+  <article id="article-guide">
+    <!-- REC-19: Lightweight Inline SVG Workflow Diagram -->
+    <svg class="diag-svg" viewBox="0 0 960 150" width="960" height="150" role="img" aria-label="Input, Analyze, and Export workflow diagram for Looker Studio Helper Studio">
+      <rect x="20" y="30" width="270" height="90" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+      <text x="155" y="65" fill="#F8FAFC" font-size="16" font-weight="700" text-anchor="middle">1. Input or Load Sample</text>
+      <text x="155" y="92" fill="#94A3B8" font-size="13" text-anchor="middle">Formulas, joins, URLs, colors</text>
+      <path d="M295 75H338" stroke="#38BDF8" stroke-width="3" marker-end="url(#arr)"/>
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#38BDF8"/></marker></defs>
+      <rect x="345" y="30" width="270" height="90" rx="10" fill="#1E293B" stroke="#22C55E" stroke-width="2"/>
+      <text x="480" y="65" fill="#F8FAFC" font-size="16" font-weight="700" text-anchor="middle">2. 4-Stage Micro-Scan</text>
+      <text x="480" y="92" fill="#94A3B8" font-size="13" text-anchor="middle">RE2 lint, quota &amp; WCAG checks</text>
+      <path d="M620 75H663" stroke="#22C55E" stroke-width="3" marker-end="url(#arr)"/>
+      <rect x="670" y="30" width="270" height="90" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+      <text x="805" y="65" fill="#F8FAFC" font-size="16" font-weight="700" text-anchor="middle">3. Diff &amp; Export</text>
+      <text x="805" y="92" fill="#94A3B8" font-size="13" text-anchor="middle">5-tab .xlsx, CSV, JSON, PDF</text>
+    </svg>
+
+    <h2 id="worked-example">Worked Example &amp; Edge-Case Walkthrough</h2>
+    <p>Suppose you want to group informational search queries inside a Google Search Console dashboard without slowing down a blended table. Start by opening Tab 1 (<strong>Formula &amp; RE2</strong>), selecting the <em>Question Queries</em> preset, and pasting three sample queries: <code>how to fix data studio join</code>, <code>best seo tool 2026</code>, and <code>what is ga4 token quota</code>.</p>
+    <p>The tool wraps your pattern into a ready-to-paste <code>CASE WHEN</code> calculated field and confirms two matches with zero RE2 errors. If you accidentally paste a JavaScript lookahead like <code>(?=seo)</code>, the linter immediately warns you because RE2 rejects lookaheads.</p>
+    <div class="code-wrap">
+      <button type="button" class="copy-btn" data-copy-target="#snippet-case">Copy</button>
+      <pre id="snippet-case">CASE
+  WHEN REGEXP_MATCH(Query, "(?i)^(how|what|why|when|where|who)\b") THEN "Question"
+  ELSE "Other"
+END</pre>
+    </div>
+    <p>Next, switch to Tab 2 (<strong>Join Simulator</strong>) and compare <em>Left Outer</em> against <em>Cross Join</em>. With three rows on each side, a Left Outer join keeps three rows cleanly, while a Cross Join multiplies them into nine rows—an easy way to spot inflated clicks or revenue before publishing.</p>
+    <a class="back-top" href="#cr-app-frame">↑ Jump to Tool</a>
+
+    <h2 id="implementation-checklist">How-To Implementation Checklist</h2>
+    <p>Follow this six-step checklist before sharing any client dashboard so formulas, blends, and colors hold up under real traffic:</p>
+    <ol>
+      <li><strong>Validate every calculated field:</strong> Run each custom regex through Tab 1 to catch unsupported RE2 tokens and quote mismatches.</li>
+      <li><strong>Preview data blends first:</strong> Test your join keys in Tab 2 to confirm row counts do not drop or multiply unexpectedly.</li>
+      <li><strong>Audit hourly GA4 tokens:</strong> Enter chart counts, average dimensions, blends, and concurrent viewers in Tab 4. Aim to stay below ~70% of the hourly budget.</li>
+      <li><strong>Verify color contrast:</strong> Test background, text, and accent hex colors in Tab 7 to reach WCAG AA (4.5:1) or AAA (7.0:1).</li>
+      <li><strong>Save a baseline JSON export:</strong> Download your first scan as JSON so future edits can be compared for Fixed and Regressed rows.</li>
+      <li><strong>Export your handoff pack:</strong> Deliver the 5-tab Excel workbook or print-ready PDF summary to stakeholders.</li>
+    </ol>
+    <a class="back-top" href="#cr-app-frame">↑ Jump to Tool</a>
+
+    <h2 id="methodology-formulas">Methodology &amp; Formula Breakdown</h2>
+    <p>Each utility inside the suite uses transparent, deterministic browser logic rather than guesswork or black-box scoring. For regex checks, the linter inspects patterns for RE2-incompatible tokens—lookaheads (<code>?=</code>, <code>?!</code>), lookbehinds (<code>?&lt;=</code>, <code>?&lt;!</code>), and backreferences (<code>\1</code>–<code>\9</code>)—while compiling a case-insensitive preview against your test lines.</p>
+    <p>For GA4 quota estimation, the tool models hourly token demand using <code>(charts × dimensions × 1.8 + blends × 10) × viewers</code> against a 2,000-token hourly reference bar. Ratios above 80% trigger a high-risk warning recommending Extract Data sources or fewer dimensions. For accessibility, Tab 7 applies the standard W3C relative luminance formula <code>(L1 + 0.05) / (L2 + 0.05)</code> to grade palettes as Fail (&lt;4.5:1), AA (4.5:1+), or AAA (7.0:1+).</p>
+    <a class="back-top" href="#cr-app-frame">↑ Jump to Tool</a>
+
+    <h2 id="common-mistakes">Common Mistakes &amp; Troubleshooting</h2>
+    <p>Most dashboard bugs come from four repeat mistakes that take only seconds to avoid:</p>
     <ul>
-      <li>Confirm all <code>REGEXP_MATCH</code> patterns avoid unsupported lookaheads (<code>(?=...)</code>) and backreferences (<code>\1</code>).</li>
-      <li>Verify blend join keys are unique on at least one side of a Left Join to prevent metric inflation.</li>
-      <li>Keep GA4 charts per page under 10 (or use Extract Data / BigQuery) so concurrent viewers stay under hourly token limits.</li>
-      <li>Check that body text vs. card background reaches at least <code>4.5:1</code> (WCAG AA).</li>
+      <li><strong>Using single quotes in formulas:</strong> Standard SQL examples often use <code>'High'</code>, which breaks Looker Studio calculated fields. Use Tab 6 (<strong>Error Fixer</strong>) to swap single quotes to double quotes.</li>
+      <li><strong>Blending on unnormalized dates or URLs:</strong> Trailing slashes or different date formats create <code>NULL</code> gaps. Preview keys in Tab 2 before configuring the live blend.</li>
+      <li><strong>Stacking too many live GA4 scorecards:</strong> Twelve live charts times eight concurrent viewers can spike token usage fast. Use Extract Data snapshots or reduce dimensions.</li>
+      <li><strong>Ignoring low-contrast table headers:</strong> Light gray text on white slides looks faint in client PDFs. Run your theme hex codes through Tab 7 before presenting.</li>
     </ul>
+    <p>For deeper regex patterns, pair this tool with our <a href="https://www.convrank.com/convrank-gsc-regex-audit-studio">GSC Regex Audit Studio</a> and <a href="https://www.convrank.com/convrank-ga4-regex-audit-studio">GA4 Regex Audit Studio</a>.</p>
+    <a class="back-top" href="#cr-app-frame">↑ Jump to Tool</a>
 
-    <h3>Real-World Before and After Case Walkthrough</h3>
-    <p><strong>Before:</strong> An e-commerce team blended GA4 daily revenue with Meta Ads spend on <code>Date</code>. Because Meta had two ad sets per day, their Left Join doubled reported GA4 revenue by 100%, and 18 scorecards triggered GA4 quota errors every Monday morning. <strong>After:</strong> Using the Blend Simulator and GA4 Quota Auditor, they pre-aggregated Meta spend by date, consolidated 18 scorecards into 2 summary tables, and dropped token usage by 68%.</p>
+    <h2 id="free-vs-pro">Free Online vs. Paid Offline Options</h2>
+    <p>The online Looker Studio Helper Studio on ConvRank is free ($0) and fully unlocked with zero ads, zero paywalls, and full export access. Teams that prefer standalone offline copies or multi-tool bundles can optionally explore ConvRank's one-time packages on <a href="https://www.convrank.com/compare-saas-alternatives">Compare SaaS Alternatives</a> or <a href="https://www.convrank.com/purchase">/purchase</a>.</p>
+    <table>
+      <thead><tr><th>Capability</th><th>Free Online ($0)</th><th>Standalone Offline ($19)</th><th>SEO Software Bundle ($49)</th></tr></thead>
+      <tbody>
+        <tr><td>All 7 Looker Studio Utilities</td><td>Included (Unlocked)</td><td>Included</td><td>Included</td></tr>
+        <tr><td>RE2 Linter, Join Sim &amp; Diff-Only Export</td><td>Included</td><td>Included</td><td>Included</td></tr>
+        <tr><td>Ads or Watermarks</td><td>None</td><td>None</td><td>None</td></tr>
+        <tr><td>Offline Local File Distribution</td><td>Browser online</td><td>Standalone offline copy</td><td>Full category bundle</td></tr>
+      </tbody>
+    </table>
+    <a class="back-top" href="#cr-app-frame">↑ Jump to Tool</a>
 
-    <h3>Common Mistakes and Troubleshooting Checklist</h3>
+    <h2 id="companion-sheet">Companion Google Sheet Workflow</h2>
+    <p>While the browser workspace handles instant checks and debugging, a companion Google Sheet helps teams track ongoing dashboard hygiene across dozens of clients. Export your validated audit rows as a 5-tab <code>.xlsx</code> or BOM-safe <code>.csv</code> file, import them into a shared tracker, and assign owners for each formula fix or quota reduction.</p>
+    <p>Whenever a dashboard changes, re-export a baseline JSON from the helper app and drop it back in to isolate only Fixed and Regressed items. For broader tracking workflows, see <a href="https://www.convrank.com/industry-use-cases-workflows">Industry Use Cases &amp; Workflows</a>.</p>
+    <a class="back-top" href="#cr-app-frame">↑ Jump to Tool</a>
+
+    <h2 id="industry-benchmarks">Industry Benchmarks &amp; Thresholds</h2>
+    <p>Use these practical reference ranges when reviewing your Studio Health Score and individual utility checks. Exact GA4 limits vary by property tier (standard vs. GA4 360), so treat the token band as a planning guide:</p>
+    <table>
+      <thead><tr><th>Metric</th><th>Pass / Healthy</th><th>Warning</th><th>Needs Fix</th></tr></thead>
+      <tbody>
+        <tr><td>Studio Health Score</td><td>85%–100%</td><td>60%–84%</td><td>Below 60%</td></tr>
+        <tr><td>Hourly GA4 Token Estimate</td><td>Under 50%</td><td>50%–80%</td><td>Over 80%</td></tr>
+        <tr><td>WCAG Text Contrast</td><td>7.0:1+ (AAA) / 4.5:1+ (AA)</td><td>3.0:1–4.49:1 (Large text only)</td><td>Below 3.0:1</td></tr>
+        <tr><td>RE2 Pattern Compatibility</td><td>0 warnings</td><td>Advisory syntax notes</td><td>Lookahead / backreference error</td></tr>
+      </tbody>
+    </table>
+    <p>Authoritative documentation: <a href="https://developers.google.com/analytics/devguides/reporting/data/v1/quotas" target="_blank" rel="noopener noreferrer">Google Analytics Data API Quotas</a>.</p>
+    <a class="back-top" href="#cr-app-frame">↑ Jump to Tool</a>
+
+    <h2 id="glossary">Glossary of Key Terms</h2>
     <ul>
-      <li><strong>Using <code>==</code> instead of <code>=</code>:</strong> Looker Studio uses a single equals sign (<code>=</code>) inside <code>CASE WHEN</code> statements.</li>
-      <li><strong>Missing <code>END</code> keyword:</strong> Every <code>CASE</code> block must close with <code>END</code> or the editor throws a syntax error.</li>
-      <li><strong>Mixing aggregated and non-aggregated fields:</strong> Wrap bare fields in <code>SUM()</code>, <code>AVG()</code>, or <code>MAX()</code> when dividing by an aggregated metric.</li>
+      <li><strong>RE2 Regex:</strong> Google's fast, linear-time regular expression engine used in Looker Studio and Search Console; it excludes lookaheads, lookbehinds, and backreferences.</li>
+      <li><strong>Data Blend:</strong> Combining two or more data sources in a report using a shared join key such as Date, Page, or Query.</li>
+      <li><strong>GA4 Token Quota:</strong> Hourly and daily API request budgets governing how many charts and dimensions a live dashboard can load simultaneously.</li>
+      <li><strong>WCAG Contrast Ratio:</strong> A brightness ratio between foreground text and background color (4.5:1 minimum for standard readable text).</li>
+      <li><strong>Community Connector:</strong> A custom Google Apps Script integration that pulls JSON API data directly into Looker Studio.</li>
     </ul>
+    <a class="back-top" href="#cr-app-frame">↑ Jump to Tool</a>
 
-    <div class="cite-box">
-      <h3>Methodology, Standards and Official Citations</h3>
-      <ul style="margin:6px 0 0;padding-left:18px">
-        <li><a href="https://support.google.com/looker-studio/answer/6299685" target="_blank" rel="noopener">Google Looker Studio Help — Calculated Fields &amp; Function Reference</a></li>
-        <li><a href="https://github.com/google/re2/wiki/Syntax" target="_blank" rel="noopener">Google RE2 Wiki — Regular Expression Syntax Specification</a></li>
-        <li><a href="https://developers.google.com/analytics/devguides/reporting/data/v1/quotas" target="_blank" rel="noopener">Google Analytics 4 Data API — Official Token Quota Limits</a></li>
-        <li><a href="https://developers.google.com/looker-studio/connector" target="_blank" rel="noopener">Google Developers — Looker Studio Community Connectors Guide</a></li>
-        <li><a href="https://www.w3.org/TR/WCAG21/#contrast-minimum" target="_blank" rel="noopener">W3C WCAG 2.1 — Contrast Minimum (AA / AAA) Standard</a></li>
-      </ul>
+    <h2 id="author-testing">Author Bio, Testing Proof &amp; Changelog</h2>
+    <p>Built and maintained solely by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a>, SEO Project Manager Technical Specialist with 16+ years of hands-on experience in technical SEO, analytics governance, and automated reporting. Every utility in v2.4 was verified against desktop (1440px) and mobile (390px) viewports, formula-safe spreadsheet exports, and baseline rescan comparisons. See full standards on <a href="https://www.convrank.com/methodology-verification">Methodology &amp; Verification</a>.</p>
+    <p><strong>Plain-English Changelog (v2.4 — December 2026):</strong> Added Excel-safe CSV exports, smoother Dark/Light theme syncing, a visual Studio Health scorecard, baseline rescan comparisons, a Diff-Only filter for isolating changes, and cleaner PDF print summaries.</p>
+    <p><strong>References:</strong> <a href="https://docs.cloud.google.com/data-studio/release-notes" target="_blank" rel="noopener noreferrer">Data Studio Release Notes</a> • <a href="https://github.com/google/re2/wiki/Syntax" target="_blank" rel="noopener noreferrer">Google RE2 Syntax Guide</a> • <a href="https://www.w3.org/TR/WCAG21/" target="_blank" rel="noopener noreferrer">W3C WCAG 2.1</a></p>
+    <a class="back-top" href="#cr-app-frame">↑ Jump to Tool</a>
+
+    <!-- MERGE-06: 10 Unique Article-Topic FAQs -->
+    <h2 id="article-faqs">10 Frequently Asked Questions</h2>
+    <div id="article-faq-grid" class="faq-grid">
+      <details class="faq"><summary>Why does my RE2 regex work in JavaScript but fail inside Looker Studio?</summary><p>Looker Studio uses Google's RE2 engine, which rejects lookaheads, lookbehinds, and backreferences to guarantee fast matching. Our RE2 linter flags those unsupported patterns before you paste them into a calculated field.</p></details>
+      <details class="faq"><summary>When should I use a Left Outer Join instead of an Inner Join in a data blend?</summary><p>Use a Left Outer Join when you want to keep every row from your primary table (like Google Search Console) even if no matching row exists in your secondary table. Inner Joins drop unmatched rows silently.</p></details>
+      <details class="faq"><summary>How do I stop a dashboard from triggering GA4 hourly token quota errors?</summary><p>Reduce the number of charts per page, trim unnecessary dimensions, replace live blends with Extract Data sources, and use the GA4 Quota Auditor to stay under ~70% of the hourly token budget.</p></details>
+      <details class="faq"><summary>What is a passing WCAG contrast ratio for dashboard text and KPIs?</summary><p>Aim for at least 4.5:1 contrast for normal body text and 3.0:1 for large KPI numbers or headings (WCAG AA). Executive reports viewed in bright rooms benefit from 7.0:1 (AAA).</p></details>
+      <details class="faq"><summary>Can I compare an older dashboard audit with a fresh rescan?</summary><p>Yes. Export your current scan as a JSON file, fix the flagged issues, and drop the earlier JSON file back into the sheet to highlight Fixed and Regressed rows.</p></details>
+      <details class="faq"><summary>Does the Apps Script Community Connector require paid hosting?</summary><p>No. Google Apps Script runs directly inside your Google account and lets you connect JSON APIs to Looker Studio or Data Studio with zero server hosting cost.</p></details>
+      <details class="faq"><summary>Should I target Looker Studio or Data Studio keywords in client documentation?</summary><p>Mention both together—such as Data Studio (formerly Looker Studio)—because teams and help docs still search for both names during Google's rebrand transition.</p></details>
+      <details class="faq"><summary>What is the difference between the free online suite and the offline bundle?</summary><p>The online suite at ConvRank is free ($0) and fully unlocked with zero ads. Paid offline bundles on /purchase are optional for teams wanting standalone offline copies.</p></details>
+      <details class="faq"><summary>Is my pasted dashboard data sent to a ConvRank server?</summary><p>No. All formula checks, join previews, quota math, and exports run locally in your browser. Even optional BYOK AI keys remain only in memory for the current session.</p></details>
+      <details class="faq"><summary>Which file format is best for sharing fixes with non-technical stakeholders?</summary><p>Export the formatted 5-tab Excel (.xlsx) workbook for structured handoffs, or print directly to PDF for a clean executive summary with health scores and recommendations.</p></details>
     </div>
 
-    <h3>Quick-Reference Cheat Sheet and Action Plan</h3>
-    <p>1) Click <em>Load Sample Data</em> to see all 7 utilities working. 2) Test your RE2 pattern or paste a broken formula into Tab 6. 3) Simulate your blend keys in Tab 2 and check GA4 token load in Tab 4. 4) Copy your clean outputs or export the 5-tab Excel workbook.</p>
-
-    <h3>Terminology Glossary</h3>
-    <ul>
-      <li><strong>RE2 Regex:</strong> Google's fast pattern-matching syntax—like a strict search filter that skips slow features such as lookaheads to keep dashboards quick.</li>
-      <li><strong>Row Fan-Out (Metric Inflation):</strong> When duplicate join keys multiply rows during a blend—like counting the same receipt twice because two coupons matched it.</li>
-      <li><strong>GA4 API Token Quota:</strong> The hourly request allowance Google gives each GA4 property—like a bandwidth meter that pauses charts if too many people refresh at once.</li>
-      <li><strong>Community Connector:</strong> A small Google Apps Script bridge that pulls custom JSON API data into Looker Studio tables.</li>
-      <li><strong>WCAG Contrast Ratio:</strong> A brightness score (1:1 to 21:1) measuring how easily human eyes can read text on a colored background.</li>
-    </ul>
-
-    <h3>Objective Tool Comparison Matrix</h3>
-    <p>This web app is an alternative to <strong>Supermetrics</strong>, <strong>Porter Metrics</strong>, <strong>Windsor.ai</strong>, and <strong>Regex101</strong>: paid connector platforms automate cloud data pipelines for ad networks, while Regex101 tests raw regex only. ConvRank bundles 7 offline Looker Studio debugging, blending, quota-auditing, and Apps Script utilities free in one browser file.</p>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Feature</th><th>ConvRank Helper Studio</th><th>Supermetrics / Porter / Windsor</th><th>Regex101</th></tr></thead>
-        <tbody>
-          <tr><td>Looker Studio RE2 Formula Builder &amp; Error Auto-Fixer</td><td>✓</td><td>✕</td><td>✕</td></tr>
-          <tr><td>Local Data Blend &amp; Join Inflation Simulator</td><td>✓</td><td>✕</td><td>✕</td></tr>
-          <tr><td>GA4 API Token Quota &amp; Speed Auditor</td><td>✓</td><td>✕</td><td>✕</td></tr>
-          <tr><td>Apps Script Connector + URL Encoder + WCAG Theme</td><td>✓</td><td>✕</td><td>✕</td></tr>
-          <tr><td>100% Free Zero-Backend Browser Workspace</td><td>✓</td><td>✕</td><td>✓</td></tr>
-          <tr><td>Hosted Cloud ETL Connectors for Paid Ad Networks</td><td>✕</td><td>✓</td><td>✕</td></tr>
-        </tbody>
-      </table>
+    <h2>Related Live Sibling Apps</h2>
+    <div id="related-apps" class="rel-grid">
+      <a class="rel-card" href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper"><strong>Google Business Profile &amp; Local SEO Mentor</strong><span>WEB-118 • Local SEO &amp; GBP workflows</span></a>
+      <a class="rel-card" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro"><strong>GTM Studio Mentor &amp; Helper</strong><span>WEB-116 • Beginner to pro tag setup</span></a>
+      <a class="rel-card" href="https://www.convrank.com/convrank-gsc-regex-audit-studio"><strong>GSC Regex Audit Studio</strong><span>Build RE2 filters for Search Console</span></a>
+      <a class="rel-card" href="https://www.convrank.com/convrank-ga4-regex-audit-studio"><strong>GA4 Regex Audit Studio</strong><span>Audit GA4 paths &amp; custom reports</span></a>
     </div>
-
-    <h3>Next-Step Workflow and Tool Bridge</h3>
-    <p>After optimizing your Looker Studio dashboards, build clean event tags with our <a href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro">GTM Studio Mentor &amp; Helper</a>, validate rich-snippet markup with <a href="https://www.convrank.com/faqpage-howto-json-ld-schema-studio">FAQPage &amp; HowTo JSON-LD Schema Studio</a>, audit AI bot access with <a href="https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor">AI Search Crawler Robots.txt Auditor</a>, or browse <a href="https://www.convrank.com/compare-saas-alternatives">Compare SaaS Alternatives</a> and <a href="https://www.convrank.com/industry-use-cases-workflows">Industry Use Cases</a>.</p>
   </article>
+</main>
 
-  <section id="faq-grid" aria-label="Frequently Asked Questions">
-    <h2>Frequently Asked Questions</h2>
-    <div id="faq-items">
-      <details class="cr-acc"><summary>How can marketers fix broken Looker Studio calculated fields, RE2 regex, and data blends without paid add-ons?</summary><div class="acc-inner">You can use the Looker Studio Helper Studio, a single-file browser suite bundling 7 standalone utilities: Calculated Field &amp; RE2 Builder, Data Blend &amp; Join Simulator, URL Parameter Encoder, GA4 Quota Auditor, Community Connector Generator, Formula Error Auto-Fixer, and WCAG Theme Builder.</div></details>
-      <details class="cr-acc"><summary>How do I test whether a Looker Studio data blend (Left, Inner, Cross Join) will drop rows or multiply metrics before building it?</summary><div class="acc-inner">You can use the Looker Studio Helper Studio's Data Blend &amp; Join Simulator to preview join outputs locally before configuring complex blends in Looker Studio.</div></details>
-      <details class="cr-acc"><summary>Why do Looker Studio dashboards hit GA4 API token quota errors, and how do I prevent them?</summary><div class="acc-inner">Too many heavy charts exhaust GA4 tokens; you can use the Looker Studio Helper Studio's GA4 Quota &amp; Report Speed Auditor to estimate token consumption and optimize chart counts.</div></details>
-      <details class="cr-acc"><summary>How do I build a custom Apps Script Community Connector for Looker Studio quickly?</summary><div class="acc-inner">You can enter your schema fields into the Looker Studio Helper Studio's Apps Script Community Connector Generator to output copy-ready Apps Script code.</div></details>
-      <details class="cr-acc"><summary>How can I design accessible Looker Studio report color palettes that pass WCAG contrast checks?</summary><div class="acc-inner">You can use the Looker Studio Helper Studio's Executive Theme Palette &amp; WCAG Contrast Builder to test hex colors and export JSON/CSS themes.</div></details>
-      <details class="cr-acc"><summary>Can I test all 7 Looker Studio utilities quickly with sample data?</summary><div class="acc-inner">Yes, you can click the Load Sample Data button in the Looker Studio Helper Studio to populate all 7 utilities immediately.</div></details>
-      <details class="cr-acc"><summary>Can international BI teams use this helper for non-English fields and report labels?</summary><div class="acc-inner">Yes, the Looker Studio Helper Studio supports full UTF-8 characters so international field names, URL parameters, and Apps Script labels export cleanly.</div></details>
-      <details class="cr-acc"><summary>What formats can I export my formulas, connector code, and themes into?</summary><div class="acc-inner">You can use the Looker Studio Helper Studio for 1-click copy or export to Excel (.xlsx), Google Sheets CSV, PDF, and Word (.docx).</div></details>
-      <details class="cr-acc"><summary>Does this suite require a backend server or Google OAuth login?</summary><div class="acc-inner">No, the Looker Studio Helper Studio is 100% zero-backend and runs locally in your browser.</div></details>
-      <details class="cr-acc"><summary>How can I share a validated Looker Studio formula or theme with my analytics team?</summary><div class="acc-inner">You can use the Looker Studio Helper Studio's native Share button or 1-click copy link button.</div></details>
-    </div>
-  </section>
-
-  <section id="custom-web-app-contact" aria-label="Custom Web App Development">
-    <h2 style="margin:0 0 6px;font-size:1.25rem">Need a Custom SEO or BI Web App? Talk to the Developer</h2>
-    <p style="margin:0 0 8px;color:var(--muted);font-size:.9rem">Select your project scope tags below to pre-fill your message, then reach out directly on Telegram or WhatsApp.</p>
-    <div class="tag-row" id="scope-tags">
-      <button type="button" class="scope-tag" data-scope="Custom Looker Studio Connector">Custom Connector</button>
-      <button type="button" class="scope-tag" data-scope="GA4 & GSC Reporting Suite">GA4/GSC Reporting Suite</button>
-      <button type="button" class="scope-tag" data-scope="Agency White-Label BI Tool">White-Label BI Tool</button>
-      <button type="button" class="scope-tag" data-scope="Automated SEO Audit Dashboard">SEO Audit Dashboard</button>
-    </div>
-    <textarea id="inquiry-msg" style="min-height:60px;margin-bottom:10px" aria-label="Inquiry message">Hi Carlo, I'm interested in building a custom Looker Studio / SEO web app for my team.</textarea>
-    <div class="social-strip" style="margin:0">
-      <a id="btn-tg-dev" class="social-btn" href="https://t.me/sebugero" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/128/15059/15059934.png" alt="Telegram"> Message on Telegram</a>
-      <a id="btn-wa-dev" class="social-btn" href="https://wa.me/" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/128/15707/15707820.png" alt="WhatsApp"> Message on WhatsApp</a>
-    </div>
-  </section>
-
-  <section id="related-apps" aria-label="Related SEO Tools">
-    <h2 style="margin:0 0 8px;font-size:1.25rem">Related Tools in the SEO Software Hub</h2>
-    <div class="related-grid">
-      <a class="rel-card" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro">
-        <strong>GTM Studio Mentor &amp; Helper: Beginner to Pro</strong>
-        <span>Build clean Google Tag Manager containers, triggers, and GA4 events.</span>
-      </a>
-      <a class="rel-card" href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper">
-        <strong>Google Business Profile &amp; Local SEO Mentor &amp; Helper</strong>
-        <span>Audit GBP completeness, local rankings, and citation consistency.</span>
-      </a>
-      <a class="rel-card" href="https://www.convrank.com/faqpage-howto-json-ld-schema-studio">
-        <strong>FAQPage &amp; HowTo JSON-LD Schema Studio</strong>
-        <span>Build validated Google Rich Results FAQPage, HowTo, and @graph schema.</span>
-      </a>
-      <a class="rel-card" href="https://www.convrank.com/seo-software-hub">
-        <strong>SEO Software Hub Directory</strong>
-        <span>Browse all free browser-based technical SEO and analytics tools.</span>
-      </a>
-    </div>
-    <p style="margin:8px 0 0"><a href="https://www.convrank.com/seo-software-hub"><strong>Browse all tools in the SEO Software Hub →</strong></a></p>
-  </section>
-
-  <div class="pre-footer-ad">
-    <div>
-      <strong>Automate your Looker Studio data pipelines</strong>
-      <div style="font-size:.85rem;color:var(--muted)">Every analytics team needs fast dashboards and clean data blends. Questions about fixing broken blends or calculated fields? <a href="https://t.me/convrank" target="_blank" rel="noopener">Message me on Telegram</a>.</div>
-    </div>
-    <a class="btn btn-primary btn-sm" id="make-ad-cta" href="https://www.make.com/" target="_blank" rel="nofollow sponsored noopener">Automate Looker Studio data pipelines with Make.com</a>
-  </div>
-
-  <footer id="app-footer">
-    <div class="row-inline" style="justify-content:space-between;margin-bottom:10px">
-      <div><strong>Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> • Powered by <a href="https://www.convrank.com/">ConvRank</a></strong></div>
-      <div class="row-inline" style="flex:0 1 auto">
-        <button type="button" id="btn-tip-jar" class="btn btn-sm">❤️ Love this App?</button>
-        <button type="button" data-cr-share aria-label="Share this tool" class="btn btn-sm" style="min-width:44px;min-height:44px">📤 Share</button>
-      </div>
-    </div>
-    <div class="social-strip">
-      <a class="social-btn" href="https://www.facebook.com/convrank" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/128/15047/15047435.png" alt="Facebook"> Like us on Facebook</a>
-      <a class="social-btn" href="https://t.me/convrank" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/128/15059/15059934.png" alt="Telegram"> Follow us on Telegram</a>
-      <a class="social-btn" href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/128/3536/3536505.png" alt="LinkedIn"> Follow us on LinkedIn</a>
-      <a class="social-btn" href="https://x.com/convrank" target="_blank" rel="noopener">𝕏 Follow on X</a>
-    </div>
-    <div class="footer-3col">
-      <div><strong>About This App</strong><br>Free zero-backend Looker Studio productivity suite with 7 tools for formulas, joins, URL parameters, GA4 quotas, Apps Script, error fixing, and WCAG themes.</div>
-      <div><strong>Legal &amp; Governance</strong><br><a href="https://www.convrank.com/privacy-policy">Privacy Policy</a> • <a href="https://www.convrank.com/terms-of-service">Terms of Service</a> • <a href="https://www.convrank.com/methodology-verification">Methodology</a></div>
-      <div><strong>Support &amp; Bug Reports</strong><br>Spotted a formula edge case? <a href="https://t.me/sebugero" target="_blank" rel="noopener">Report a bug on Telegram</a> or visit <a href="https://www.convrank.com/contact-support">Contact Support</a>.</div>
-    </div>
-  </footer>
-</div>
-
-<div id="cr-monetag-bar" data-shell-slot="ad-bar">
-  <a id="monetag-link" href="https://uplcm.com/4/12470872" target="_blank" rel="nofollow sponsored noopener">Sponsored Partner — Keep ConvRank Free SEO Tools 100% Unlocked</a>
-</div>
-
-<div id="tip-modal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="tip-title">
-  <div class="modal-box">
-    <h3 id="tip-title" style="margin:0 0 8px">❤️ Love this Free Analytics App?</h3>
-    <p style="font-size:.88rem;color:var(--muted);margin:0 0 12px">Support free browser-only SEO &amp; BI tools with a voluntary tip via Wise or PayPal.</p>
-    <div class="social-strip">
-      <a class="social-btn" href="https://wise.com/pay/me/convrank" target="_blank" rel="noopener"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSWgrZInDvX5Pa4U_TTc8KRXKo5unj2_t_7NGMHrFy7Q&s=10" alt="Wise"> Tip via Wise (@convrank)</a>
-      <a class="social-btn" href="https://www.paypal.com/" target="_blank" rel="noopener">💳 Tip via PayPal</a>
-    </div>
-    <button type="button" id="btn-close-tip" class="btn btn-sm" style="width:100%">Close</button>
-  </div>
-</div>
-
-<div id="cr-toast" class="toast" role="status" aria-live="polite"></div>
 <div id="site-footer"></div>
-
+<script src="/shared/layout-loader.js" defer></script>
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const $ = (s) => document.querySelector(s);
-  const $$ = (s) => Array.from(document.querySelectorAll(s));
-
-  let state = {
-    params: [{ k: 'ds0.country', v: 'US' }, { k: 'ds0.channel', v: 'Organic Search' }],
-    cFields: [
-      { id: 'date', label: 'Date', type: 'YEAR_MONTH_DAY', sem: 'DIMENSION' },
-      { id: 'sessions', label: 'Sessions', type: 'NUMBER', sem: 'METRIC' },
-      { id: 'revenue', label: 'Revenue', type: 'CURRENCY_USD', sem: 'METRIC' }
-    ],
-    findings: [],
-    score: 0,
-    ga4Tokens: 0,
-    joinRows: 0,
-    wcagRatio: 0
+(()=>{
+  const frame=document.getElementById('cr-app-frame');
+  // MERGE-03 & MERGE-04: Safe same-origin auto-resize, theme sync & GA4 event forwarding
+  window.addEventListener('message',e=>{
+    if(e.origin!==window.location.origin||!e.data||typeof e.data!=='object')return;
+    if(e.data.type==='cr-resize'&&frame&&Number(e.data.height)>200){
+      frame.style.height=Math.ceil(Number(e.data.height)+8)+'px';
+    }else if(e.data.type==='cr-event'&&typeof gtag==='function'){
+      gtag('event',String(e.data.action||'tool_interaction'),{event_label:String(e.data.label||'WEB-065')});
+    }
+  });
+  const syncTheme=()=>{
+    const t=document.documentElement.dataset.theme||'slate';
+    frame?.contentWindow?.postMessage({type:'cr-theme',theme:t},window.location.origin);
   };
-
-  function showToast(msg) {
-    const t = $('#cr-toast');
-    if (!t) return;
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(t._tm);
-    t._tm = setTimeout(() => t.classList.remove('show'), 2500);
-  }
-
-  function setProgress(pct, label) {
-    const bar = $('#prog-bar'), fill = $('#prog-fill'), st = $('#prog-stage'), pc = $('#prog-pct');
-    if (bar) bar.setAttribute('aria-valuenow', String(pct));
-    if (fill) fill.style.width = pct + '%';
-    if (st && label) st.textContent = label;
-    if (pc) pc.textContent = pct + '%';
-  }
-
-  // Hydrate FAQ accordion 1:1 from JSON-LD
-  (function hydrateVisibleFaqsFromSchema() {
-    try {
-      const sc = $('#convrank-schema'), wrap = $('#faq-items');
-      if (!sc || !wrap) return;
-      const faq = (JSON.parse(sc.textContent)['@graph'] || []).find(n => n['@type'] === 'FAQPage');
-      if (!faq || !Array.isArray(faq.mainEntity)) return;
-      const frag = document.createDocumentFragment();
-      faq.mainEntity.forEach(item => {
-        const d = document.createElement('details');
-        d.className = 'cr-acc';
-        const s = document.createElement('summary');
-        s.textContent = item.name;
-        const b = document.createElement('div');
-        b.className = 'acc-inner';
-        b.textContent = item.acceptedAnswer ? item.acceptedAnswer.text : '';
-        d.append(s, b);
-        frag.appendChild(d);
-      });
-      wrap.innerHTML = '';
-      wrap.appendChild(frag);
-    } catch (_) {}
-  })();
-
-  // Native Web Share API & Copy button delegation
-  document.addEventListener('click', (e) => {
-    const shareBtn = e.target.closest('[data-cr-share]');
-    if (shareBtn) {
-      if (navigator.share) navigator.share({ title: document.title, text: document.title, url: location.href }).catch(() => {});
-      else if (navigator.clipboard?.writeText) navigator.clipboard.writeText(location.href).then(() => showToast('Link copied!')).catch(() => showToast('Copy failed'));
-      return;
-    }
-    const copyBtn = e.target.closest('[data-copy]');
-    if (copyBtn) {
-      const target = $(copyBtn.getAttribute('data-copy'));
-      if (target) navigator.clipboard?.writeText(target.textContent || '').then(() => showToast('Copied to clipboard!'));
-    }
-  });
-
-  // Bot-safe Right-Click & DevTools Guard
-  document.addEventListener('contextmenu', (e) => {
-    if (e.target.closest('input,textarea,pre,code,[data-allow-copy]')) return;
-    e.preventDefault();
-  });
-  document.addEventListener('keydown', (e) => {
-    const k = e.key.toUpperCase();
-    if (k === 'F12' || (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(k)) || (e.ctrlKey && k === 'U')) {
-      if (!e.target.closest('input,textarea')) e.preventDefault();
-    }
-  });
-
-  // Theme switcher
-  const themeSel = $('#theme-switcher');
-  try {
-    const saved = localStorage.getItem('cr_web065_theme');
-    if (saved && themeSel) { document.documentElement.setAttribute('data-theme', saved); themeSel.value = saved; }
-  } catch (_) {}
-  if (themeSel) {
-    themeSel.addEventListener('change', () => {
-      document.documentElement.setAttribute('data-theme', themeSel.value);
-      try { localStorage.setItem('cr_web065_theme', themeSel.value); } catch (_) {}
-    });
-  }
-
-  // Tabs switching
-  $$('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      $$('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-      $$('.tool-pane').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      const pane = $('#' + btn.dataset.tab);
-      if (pane) pane.classList.add('active');
+  new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  frame?.addEventListener('load',syncTheme);
+  // REC-18: Copy snippet button
+  document.querySelectorAll('[data-copy-target]').forEach(btn=>{
+    btn.addEventListener('click',async()=>{
+      const el=document.querySelector(btn.dataset.copyTarget);if(!el)return;
+      try{await navigator.clipboard.writeText(el.textContent);btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy',1200);}catch{}
     });
   });
-
-  // Client Mode, Read Aloud, Tip Modal, GA4 events, Scope tags
-  if ($('#btn-handover')) {
-    $('#btn-handover').addEventListener('click', () => {
-      const on = document.body.classList.toggle('handover-mode');
-      $('#btn-handover').setAttribute('aria-pressed', String(on));
-      showToast(on ? 'Client Handover Mode enabled' : 'Standard Mode restored');
-    });
-  }
-  if ($('#btn-read-aloud')) {
-    $('#btn-read-aloud').addEventListener('click', () => {
-      if (!('speechSynthesis' in window)) return showToast('Voice read-aloud unsupported');
-      if (speechSynthesis.speaking) { speechSynthesis.cancel(); return showToast('Stopped reading'); }
-      const txt = state.findings.length
-        ? `Suite audit complete. Overall score is ${state.score} out of 100. Estimated GA4 tokens per load: ${state.ga4Tokens}. Blend output rows: ${state.joinRows}. WCAG contrast ratio: ${state.wcagRatio} to 1.`
-        : 'Click Load Sample Data or Run All 7 Tools to evaluate your Looker Studio setup.';
-      speechSynthesis.speak(new SpeechSynthesisUtterance(txt));
-    });
-  }
-  const tipModal = $('#tip-modal');
-  if ($('#btn-tip-jar') && tipModal) $('#btn-tip-jar').addEventListener('click', () => tipModal.classList.add('open'));
-  if ($('#btn-close-tip') && tipModal) $('#btn-close-tip').addEventListener('click', () => tipModal.classList.remove('open'));
-  if (tipModal) tipModal.addEventListener('click', (e) => { if (e.target === tipModal) tipModal.classList.remove('open'); });
-  if ($('#monetag-link')) $('#monetag-link').addEventListener('click', () => { if (typeof gtag === 'function') gtag('event', 'monetag_banner_click'); });
-  if ($('#make-ad-cta')) $('#make-ad-cta').addEventListener('click', () => { if (typeof gtag === 'function') gtag('event', 'make_ad_click'); });
-
-  const selectedScopes = new Set();
-  $$('#scope-tags .scope-tag').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const sc = btn.dataset.scope;
-      if (selectedScopes.has(sc)) { selectedScopes.delete(sc); btn.classList.remove('active'); }
-      else { selectedScopes.add(sc); btn.classList.add('active'); }
-      const list = Array.from(selectedScopes).join(', ');
-      const msg = list ? `Hi Carlo, I need a custom Looker Studio / BI app covering: ${list}.` : `Hi Carlo, I'm interested in building a custom Looker Studio / SEO web app for my team.`;
-      if ($('#inquiry-msg')) $('#inquiry-msg').value = msg;
-      if ($('#btn-wa-dev')) $('#btn-wa-dev').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
-    });
-  });
-
-  // TOOL 1: RE2 Formula Builder
-  function runT1() {
-    const tpl = $('#f-tpl')?.value || 'case_regex';
-    const fld = ($('#f-field')?.value || 'Page path').trim();
-    const pat = ($('#f-pattern')?.value || '').trim();
-    const tst = ($('#f-test')?.value || '').trim();
-    const badRe2 = /(\(\?=|\(\?!|\(\?<=|\(\?<!|\\[1-9])/.test(pat);
-    let formula = '', statusHtml = '', finding;
-
-    if (tpl === 'case_regex') {
-      formula = `CASE\n  WHEN REGEXP_MATCH(${fld}, "${pat.replace(/"/g, '\\"')}") THEN "Matched Group"\n  ELSE "Other"\nEND`;
-    } else if (tpl === 'extract') {
-      const grpPat = pat.includes('(') ? pat : `(${pat})`;
-      formula = `REGEXP_EXTRACT(${fld}, "${grpPat.replace(/"/g, '\\"')}")`;
-    } else if (tpl === 'safe_div') {
-      formula = `SUM(${fld}) / NULLIF(SUM(${pat || 'Sessions'}), 0)`;
-    } else {
-      formula = `PARSE_DATE("%Y%m%d", ${fld})`;
-    }
-
-    if (badRe2 && (tpl === 'case_regex' || tpl === 'extract')) {
-      statusHtml = '<span class="pill pill-err">RE2 Error: Lookahead/Lookbehind/Backreference not supported in Looker Studio</span>';
-      finding = { id: 'LS-01', item: 'RE2 Regex Formula', cat: 'Formula', status: 'Error', impact: 'High (Red)', rec: 'Remove (?=...), (?<=...), or \\1 backreferences for RE2 compatibility.' };
-    } else {
-      let matchTxt = 'Valid RE2 syntax';
-      if ((tpl === 'case_regex' || tpl === 'extract') && pat && tst) {
-        try {
-          const ok = new RegExp(pat).test(tst);
-          matchTxt = ok ? `Valid RE2 • Test string MATCHED` : `Valid RE2 • Test string did not match`;
-        } catch (_) { matchTxt = 'Regex syntax warning — check brackets'; }
-      }
-      statusHtml = `<span class="pill pill-ok">${matchTxt}</span>`;
-      finding = { id: 'LS-01', item: 'RE2 Regex Formula', cat: 'Formula', status: 'Pass', impact: 'Low (Blue)', rec: 'Formula passes Golang/RE2 compatibility check.' };
-    }
-    if ($('#t1-status')) $('#t1-status').innerHTML = statusHtml;
-    if ($('#t1-out')) $('#t1-out').textContent = formula;
-    return finding;
-  }
-
-  // TOOL 2: Data Blend & Join Simulator
-  function parseCsvPairs(txt) {
-    return (txt || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => {
-      const p = l.split(',');
-      return { k: (p[0] || '').trim(), v: (p[1] || '').trim() };
-    });
-  }
-
-  function runT2() {
-    const type = $('#j-type')?.value || 'left';
-    const L = parseCsvPairs($('#j-left')?.value);
-    const R = parseCsvPairs($('#j-right')?.value);
-    const out = [];
-    const rCounts = {};
-    R.forEach(r => { rCounts[r.k] = (rCounts[r.k] || 0) + 1; });
-    let inflated = false;
-
-    if (type === 'cross') {
-      L.forEach(l => R.forEach(r => out.push({ k: `${l.k} × ${r.k}`, lv: l.v, rv: r.v, note: 'Cross pair' })));
-      if (out.length > Math.max(L.length, R.length)) inflated = true;
-    } else if (type === 'left' || type === 'inner' || type === 'full') {
-      const matchedR = new Set();
-      L.forEach(l => {
-        const matches = R.map((r, i) => ({ r, i })).filter(x => x.r.k === l.k);
-        if (matches.length) {
-          if (matches.length > 1) inflated = true;
-          matches.forEach(x => { matchedR.add(x.i); out.push({ k: l.k, lv: l.v, rv: x.r.v, note: matches.length > 1 ? 'Duplicate key!' : 'Matched' }); });
-        } else if (type !== 'inner') {
-          out.push({ k: l.k, lv: l.v, rv: 'null', note: 'Left only' });
-        }
-      });
-      if (type === 'full') {
-        R.forEach((r, i) => { if (!matchedR.has(i)) out.push({ k: r.k, lv: 'null', rv: r.v, note: 'Right only' }); });
-      }
-    } else if (type === 'right') {
-      R.forEach(r => {
-        const matches = L.filter(l => l.k === r.k);
-        if (matches.length) {
-          if (matches.length > 1) inflated = true;
-          matches.forEach(l => out.push({ k: r.k, lv: l.v, rv: r.v, note: matches.length > 1 ? 'Duplicate key!' : 'Matched' }));
-        } else {
-          out.push({ k: r.k, lv: 'null', rv: r.v, note: 'Right only' });
-        }
-      });
-    }
-
-    state.joinRows = out.length;
-    if ($('#sc-join')) $('#sc-join').textContent = String(out.length);
-    const tbody = $('#t2-body');
-    if (tbody) {
-      tbody.innerHTML = '';
-      const frag = document.createDocumentFragment();
-      out.slice(0, 40).forEach(r => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${r.k}</td><td>${r.lv}</td><td>${r.rv}</td><td>${r.note}</td>`;
-        frag.appendChild(tr);
-      });
-      tbody.appendChild(frag);
-    }
-    if ($('#t2-warn')) {
-      $('#t2-warn').innerHTML = inflated
-        ? `<span class="pill pill-err">Warning: Duplicate join keys detected (${out.length} output rows). Left metrics will multiply!</span>`
-        : `<span class="pill pill-ok">Clean ${type.toUpperCase()} join (${out.length} rows, no fan-out detected).</span>`;
-    }
-    return inflated
-      ? { id: 'LS-02', item: 'Data Blend Join', cat: 'Blending', status: 'Warning', impact: 'High (Red)', rec: 'Deduplicate or pre-aggregate duplicate keys on the Right table before blending.' }
-      : { id: 'LS-02', item: 'Data Blend Join', cat: 'Blending', status: 'Pass', impact: 'Low (Blue)', rec: `Verified ${type.toUpperCase()} join produces ${out.length} clean rows.` };
-  }
-
-  // TOOL 3: Report URL Parameter Encoder (Clean Link/Param Remove)
-  function renderParamRows() {
-    const wrap = $('#param-rows');
-    if (!wrap) return;
-    wrap.innerHTML = '';
-    const frag = document.createDocumentFragment();
-    state.params.forEach((p, idx) => {
-      const row = document.createElement('div');
-      row.className = 'dyn-row';
-      const kIn = document.createElement('input');
-      kIn.type = 'text'; kIn.placeholder = 'Parameter ID (e.g. ds0.country)'; kIn.value = p.k;
-      kIn.addEventListener('input', () => { state.params[idx].k = kIn.value; });
-
-      const vIn = document.createElement('input');
-      vIn.type = 'text'; vIn.placeholder = 'Value (e.g. US)'; vIn.value = p.v;
-      vIn.addEventListener('input', () => { state.params[idx].v = vIn.value; });
-
-      const rm = document.createElement('button');
-      rm.type = 'button'; rm.className = 'btn btn-sm btn-err'; rm.style.flex = '0 0 auto'; rm.textContent = 'Remove';
-      rm.addEventListener('click', () => {
-        state.params.splice(idx, 1);
-        renderParamRows();
-        runT3();
-      });
-      row.append(kIn, vIn, rm);
-      frag.appendChild(row);
-    });
-    wrap.appendChild(frag);
-  }
-
-  function runT3() {
-    let base = ($('#u-base')?.value || '').trim();
-    const strip = Boolean($('#u-strip')?.checked);
-    if (!base) {
-      if ($('#t3-out')) $('#t3-out').textContent = 'Enter a Looker Studio report URL first.';
-      return { id: 'LS-03', item: 'URL Parameter Encoder', cat: 'URL', status: 'Warning', impact: 'Medium (Yellow)', rec: 'Provide a valid Looker Studio report URL.' };
-    }
-    if (strip) base = base.split('?')[0].split('#')[0];
-    const obj = {};
-    state.params.forEach(p => { if (p.k.trim()) obj[p.k.trim()] = p.v.trim(); });
-    const hasKeys = Object.keys(obj).length > 0;
-    const sep = base.includes('?') ? '&' : '?';
-    const finalUrl = hasKeys ? `${base}${sep}params=${encodeURIComponent(JSON.stringify(obj))}` : base;
-    if ($('#t3-out')) $('#t3-out').textContent = finalUrl;
-    return { id: 'LS-03', item: 'URL Parameter Encoder', cat: 'URL', status: 'Pass', impact: 'Low (Blue)', rec: hasKeys ? `Encoded ${Object.keys(obj).length} URL parameter(s) cleanly.` : 'Clean base report URL (all parameters removed).' };
-  }
-
-  // TOOL 4: GA4 Quota & Report Speed Auditor
-  function runT4() {
-    const charts = Math.max(1, parseInt($('#q-charts')?.value || '1', 10) || 1);
-    const viewers = Math.max(1, parseInt($('#q-viewers')?.value || '1', 10) || 1);
-    const blends = Math.max(0, parseInt($('#q-blends')?.value || '0', 10) || 0);
-    const days = Math.max(1, parseInt($('#q-days')?.value || '30', 10) || 30);
-    const rangeFactor = days > 180 ? 2.2 : days > 60 ? 1.4 : 1;
-    const tokensPerLoad = Math.round((charts * 18 + blends * 45) * rangeFactor);
-    const hourlyTokens = tokensPerLoad * viewers * 4;
-    state.ga4Tokens = tokensPerLoad;
-    if ($('#sc-ga4')) $('#sc-ga4').textContent = tokensPerLoad.toLocaleString();
-
-    let status = 'Pass', pill = 'pill-ok', msg = 'Safe under GA4 Standard hourly limits (40,000 tokens/hr).';
-    if (hourlyTokens > 35000 || charts > 15) {
-      status = 'Error'; pill = 'pill-err'; msg = 'High Quota Risk: Likely to hit GA4 Data API limits under concurrent viewers.';
-    } else if (hourlyTokens > 15000 || charts > 10) {
-      status = 'Warning'; pill = 'pill-warn'; msg = 'Moderate Load: Consider Extract Data or BigQuery for heavy blends.';
-    }
-    if ($('#t4-verdict')) $('#t4-verdict').innerHTML = `<span class="pill ${pill}">${status}: ${msg}</span>`;
-    if ($('#t4-out')) {
-      $('#t4-out').textContent = `Estimated Tokens / Single Load: ${tokensPerLoad.toLocaleString()}\nEstimated Hourly Load (${viewers} viewers × 4 refreshes): ${hourlyTokens.toLocaleString()} / 40,000\nCharts: ${charts} | Blends: ${blends} | Date Window: ${days} days`;
-    }
-    return { id: 'LS-04', item: 'GA4 Quota Auditor', cat: 'Performance', status, impact: status === 'Error' ? 'High (Red)' : status === 'Warning' ? 'Medium (Yellow)' : 'Low (Blue)', rec: msg };
-  }
-
-  // TOOL 5: Apps Script Community Connector Generator
-  function renderCFields() {
-    const wrap = $('#cfield-rows');
-    if (!wrap) return;
-    wrap.innerHTML = '';
-    const frag = document.createDocumentFragment();
-    state.cFields.forEach((f, idx) => {
-      const row = document.createElement('div');
-      row.className = 'dyn-row';
-      const idIn = document.createElement('input');
-      idIn.type = 'text'; idIn.placeholder = 'field_id'; idIn.value = f.id;
-      idIn.addEventListener('input', () => { state.cFields[idx].id = idIn.value; });
-
-      const tSel = document.createElement('select');
-      ['TEXT', 'NUMBER', 'CURRENCY_USD', 'YEAR_MONTH_DAY'].forEach(tp => {
-        const o = document.createElement('option'); o.value = tp; o.textContent = tp; if (f.type === tp) o.selected = true; tSel.appendChild(o);
-      });
-      tSel.addEventListener('change', () => { state.cFields[idx].type = tSel.value; });
-
-      const sSel = document.createElement('select');
-      ['DIMENSION', 'METRIC'].forEach(sm => {
-        const o = document.createElement('option'); o.value = sm; o.textContent = sm; if (f.sem === sm) o.selected = true; sSel.appendChild(o);
-      });
-      sSel.addEventListener('change', () => { state.cFields[idx].sem = sSel.value; });
-
-      const rm = document.createElement('button');
-      rm.type = 'button'; rm.className = 'btn btn-sm btn-err'; rm.style.flex = '0 0 auto'; rm.textContent = 'Remove';
-      rm.addEventListener('click', () => {
-        if (state.cFields.length <= 1) state.cFields = [{ id: 'date', label: 'Date', type: 'YEAR_MONTH_DAY', sem: 'DIMENSION' }];
-        else state.cFields.splice(idx, 1);
-        renderCFields();
-        runT5();
-      });
-      row.append(idIn, tSel, sSel, rm);
-      frag.appendChild(row);
-    });
-    wrap.appendChild(frag);
-  }
-
-  function runT5() {
-    const name = ($('#c-name')?.value || 'Custom Connector').trim();
-    const api = ($('#c-api')?.value || 'https://api.example.com/data').trim();
-    const fieldLines = state.cFields.filter(f => f.id.trim()).map(f =>
-      `  fields.new${f.sem === 'METRIC' ? 'Metric' : 'Dimension'}().setId('${f.id.trim()}').setName('${(f.label || f.id).trim()}').setType(types.${f.type});`
-    ).join('\n');
-    const code = `// Looker Studio Community Connector: ${name}\nvar cc = DataStudioApp.createCommunityConnector();\nfunction getAuthType(){ return cc.newAuthTypeResponse().setAuthType(cc.AuthType.NONE).build(); }\nfunction getConfig(){ return cc.getConfig().build(); }\nfunction getFields(){\n  var fields = cc.getFields(), types = cc.FieldType;\n${fieldLines}\n  return fields;\n}\nfunction getSchema(){ return { schema: getFields().build() }; }\nfunction getData(request){\n  var reqFields = getFields().forIds(request.fields.map(function(f){ return f.name; }));\n  var json = JSON.parse(UrlFetchApp.fetch('${api}').getContentText());\n  var rows = (Array.isArray(json) ? json : []).map(function(item){\n    return { values: reqFields.asArray().map(function(f){ return item[f.getId()] || ''; }) };\n  });\n  return { schema: reqFields.build(), rows: rows };\n}`;
-    if ($('#t5-out')) $('#t5-out').textContent = code;
-    return { id: 'LS-05', item: 'Apps Script Connector', cat: 'Connector', status: 'Pass', impact: 'Low (Blue)', rec: `Generated Apps Script with ${state.cFields.length} schema field(s).` };
-  }
-
-  // TOOL 6: Formula Error Translator & Auto-Fixer
-  function runT6() {
-    let raw = ($('#e-in')?.value || '').trim();
-    const fixes = [];
-    let fixed = raw;
-    if (/==/.test(fixed)) { fixed = fixed.replace(/==/g, '='); fixes.push('Replaced "==" with single "=" (Looker Studio equality operator).'); }
-    if (/\bCASE\b/i.test(fixed) && !/\bEND\b/i.test(fixed)) { fixed += '\nEND'; fixes.push('Appended missing "END" to close CASE statement.'); }
-    if (/\bIF\s*\(/i.test(fixed) && !/\bCASE\b/i.test(fixed)) { fixes.push('Note: Confirm IF(condition, true_val, false_val) uses valid boolean condition.'); }
-    if (/['"]/.test(fixed) && /’|‘|“|”/.test(fixed)) { fixed = fixed.replace(/[“”]/g, '"').replace(/[‘’]/g, "'"); fixes.push('Replaced smart/curly quotes with standard straight quotes.'); }
-    if (!raw) fixes.push('Paste a formula to run diagnostics.');
-    if ($('#t6-notes')) $('#t6-notes').textContent = fixes.length ? fixes.join(' ') : 'No common syntax issues detected.';
-    if ($('#t6-out')) $('#t6-out').textContent = fixed || '// No formula entered';
-    return fixes.length
-      ? { id: 'LS-06', item: 'Formula Auto-Fixer', cat: 'Debugging', status: 'Warning', impact: 'Medium (Yellow)', rec: fixes[0] }
-      : { id: 'LS-06', item: 'Formula Auto-Fixer', cat: 'Debugging', status: 'Pass', impact: 'Low (Blue)', rec: 'No syntax errors detected in tested formula.' };
-  }
-
-  // TOOL 7: Executive Theme Palette & WCAG Contrast Builder
-  function hexToLum(hex) {
-    const h = hex.replace('#', '');
-    const rgb = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(c => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
-    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
-  }
-  function contrastRatio(c1, c2) {
-    const l1 = hexToLum(c1), l2 = hexToLum(c2);
-    return Number(((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)).toFixed(2));
-  }
-
-  function runT7() {
-    const bg = $('#w-bg')?.value || '#0F172A';
-    const card = $('#w-card')?.value || '#1E293B';
-    const txt = $('#w-txt')?.value || '#F8FAFC';
-    const acc = $('#w-acc')?.value || '#38BDF8';
-    const ratio = contrastRatio(card, txt);
-    const accRatio = contrastRatio(card, acc);
-    state.wcagRatio = ratio;
-    if ($('#sc-wcag')) $('#sc-wcag').textContent = `${ratio}:1`;
-    if ($('#w-preview')) {
-      $('#w-preview').style.background = card;
-      $('#w-preview').style.color = txt;
-      $('#w-preview').style.borderColor = acc;
-      if ($('#w-prev-title')) $('#w-prev-title').style.color = acc;
-    }
-    const passAA = ratio >= 4.5;
-    if ($('#t7-badges')) {
-      $('#t7-badges').innerHTML = `<span class="pill ${passAA ? 'pill-ok' : 'pill-err'}">Text/Card: ${ratio}:1 (${passAA ? 'WCAG AA Pass' : 'Fail < 4.5:1'})</span> <span class="pill ${accRatio >= 3 ? 'pill-ok' : 'pill-warn'}">Accent/Card: ${accRatio}:1</span>`;
-    }
-    const tokens = JSON.stringify({ themeName: 'Executive Accessible Theme', canvasBg: bg, cardSurface: card, bodyText: txt, chartAccent: acc, wcagTextRatio: ratio }, null, 2);
-    if ($('#t7-out')) $('#t7-out').textContent = tokens;
-    return passAA
-      ? { id: 'LS-07', item: 'WCAG Theme Palette', cat: 'Accessibility', status: 'Pass', impact: 'Low (Blue)', rec: `Passes WCAG 2.1 AA with ${ratio}:1 contrast.` }
-      : { id: 'LS-07', item: 'WCAG Theme Palette', cat: 'Accessibility', status: 'Error', impact: 'High (Red)', rec: `Contrast is ${ratio}:1. Increase text/card brightness difference to >= 4.5:1.` };
-  }
-
-  function renderSuiteTable() {
-    const tbody = $('#suite-tbody');
-    if (!tbody) return;
-    const q = ($('#tbl-search')?.value || '').toLowerCase();
-    const flt = $('#tbl-filter')?.value || 'all';
-    const rows = state.findings.filter(f => (flt === 'all' || f.status === flt) && (!q || (f.item + ' ' + f.cat + ' ' + f.rec).toLowerCase().includes(q)));
-    tbody.innerHTML = '';
-    if (!rows.length) { tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted)">No matching diagnostic rows.</td></tr>'; return; }
-    const frag = document.createDocumentFragment();
-    rows.forEach(r => {
-      const tr = document.createElement('tr');
-      const cls = r.status === 'Error' ? 'pill-err' : r.status === 'Warning' ? 'pill-warn' : 'pill-ok';
-      tr.innerHTML = `<td>${r.id}</td><td><strong>${r.item}</strong></td><td>${r.cat}</td><td><span class="pill ${cls}">${r.status}</span></td><td>${r.impact}</td><td>${r.rec}</td>`;
-      frag.appendChild(tr);
-    });
-    tbody.appendChild(frag);
-  }
-
-  function runAllTools() {
-    setProgress(25, 'Running all 7 Looker Studio utilities...');
-    const res = [runT1(), runT2(), runT3(), runT4(), runT5(), runT6(), runT7()];
-    state.findings = res;
-    const errs = res.filter(r => r.status === 'Error').length;
-    const warns = res.filter(r => r.status === 'Warning').length;
-    state.score = Math.max(0, Math.min(100, 100 - errs * 20 - warns * 8));
-    if ($('#sc-overall')) $('#sc-overall').textContent = `${state.score}/100`;
-    renderSuiteTable();
-    setProgress(100, `All 7 tools complete — Suite Health Score ${state.score}/100`);
-  }
-
-  // Event bindings
-  if ($('#btn-run-t1')) $('#btn-run-t1').addEventListener('click', () => { runT1(); runAllTools(); });
-  if ($('#btn-run-t2')) $('#btn-run-t2').addEventListener('click', () => { runT2(); runAllTools(); });
-  if ($('#btn-run-t3')) $('#btn-run-t3').addEventListener('click', () => { runT3(); runAllTools(); });
-  if ($('#btn-run-t4')) $('#btn-run-t4').addEventListener('click', () => { runT4(); runAllTools(); });
-  if ($('#btn-run-t5')) $('#btn-run-t5').addEventListener('click', () => { runT5(); runAllTools(); });
-  if ($('#btn-run-t6')) $('#btn-run-t6').addEventListener('click', () => { runT6(); runAllTools(); });
-  if ($('#btn-run-t7')) $('#btn-run-t7').addEventListener('click', () => { runT7(); runAllTools(); });
-  if ($('#btn-run-all')) $('#btn-run-all').addEventListener('click', runAllTools);
-  if ($('#btn-add-param')) $('#btn-add-param').addEventListener('click', () => { state.params.push({ k: '', v: '' }); renderParamRows(); });
-  if ($('#btn-clear-params')) $('#btn-clear-params').addEventListener('click', () => { state.params = []; renderParamRows(); runT3(); showToast('All URL parameters removed'); });
-  if ($('#btn-add-cfield')) $('#btn-add-cfield').addEventListener('click', () => { state.cFields.push({ id: 'new_field', label: 'New Field', type: 'TEXT', sem: 'DIMENSION' }); renderCFields(); });
-  if ($('#tbl-search')) $('#tbl-search').addEventListener('input', renderSuiteTable);
-  if ($('#tbl-filter')) $('#tbl-filter').addEventListener('change', renderSuiteTable);
-
-  if ($('#btn-sample')) {
-    $('#btn-sample').addEventListener('click', () => {
-      state.params = [{ k: 'ds0.country', v: 'US' }, { k: 'ds0.device', v: 'Mobile' }];
-      state.cFields = [
-        { id: 'date', label: 'Date', type: 'YEAR_MONTH_DAY', sem: 'DIMENSION' },
-        { id: 'sessions', label: 'Sessions', type: 'NUMBER', sem: 'METRIC' },
-        { id: 'revenue', label: 'Revenue', type: 'CURRENCY_USD', sem: 'METRIC' }
-      ];
-      renderParamRows();
-      renderCFields();
-      runAllTools();
-      showToast('Sample data loaded across all 7 tools');
-    });
-  }
-
-  if ($('#btn-reset')) {
-    $('#btn-reset').addEventListener('click', () => {
-      state.params = [];
-      state.cFields = [{ id: 'date', label: 'Date', type: 'YEAR_MONTH_DAY', sem: 'DIMENSION' }];
-      state.findings = []; state.score = 0;
-      renderParamRows(); renderCFields(); renderSuiteTable();
-      ['#sc-overall', '#sc-ga4', '#sc-join', '#sc-wcag'].forEach(s => { if ($(s)) $(s).textContent = '--'; });
-      setProgress(0, 'Workspace reset');
-      showToast('All 7 tools reset');
-    });
-  }
-
-  // Baseline JSON save/load
-  if ($('#btn-save-base')) {
-    $('#btn-save-base').addEventListener('click', () => {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
-      a.download = 'looker-studio-helper-baseline.json';
-      a.click();
-      showToast('Baseline JSON saved');
-    });
-  }
-  if ($('#btn-load-base') && $('#baseline-file')) {
-    $('#btn-load-base').addEventListener('click', () => $('#baseline-file').click());
-    $('#baseline-file').addEventListener('change', (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try {
-          const obj = JSON.parse(String(r.result));
-          if (Array.isArray(obj.params)) state.params = obj.params;
-          if (Array.isArray(obj.cFields)) state.cFields = obj.cFields;
-          renderParamRows(); renderCFields(); runAllTools();
-          showToast('Baseline loaded');
-        } catch (_) { showToast('Invalid baseline JSON'); }
-      };
-      r.readAsText(f);
-    });
-  }
-
-  // 5-Tab Audit Export Engine (non-empty sample fallback)
-  function get5TabData() {
-    if (!state.findings.length) runAllTools();
-    const tab1 = [
-      ['Metric', 'Value', 'Recommendation'],
-      ['Suite Health Score', `${state.score}/100`, state.score < 85 ? 'Resolve Red/Yellow items below' : 'Ready for production dashboard'],
-      ['GA4 Tokens / Load', String(state.ga4Tokens), state.ga4Tokens > 300 ? 'Reduce charts per page or use Extract Data' : 'Token usage is healthy'],
-      ['Blend Output Rows', String(state.joinRows), 'Confirm join keys are unique to avoid fan-out'],
-      ['WCAG Contrast Ratio', `${state.wcagRatio}:1`, 'Keep >= 4.5:1 for AA readability']
-    ];
-    const tab2 = [['Tool Pillar', 'Status', 'Notes']].concat(state.findings.map(f => [f.item, f.status, f.rec]));
-    const tab3 = [['Report / Module', 'Category', 'Status', 'Priority']].concat(state.findings.map(f => [f.item, f.cat, f.status, f.impact]));
-    const cols7 = ['Page Title', 'URLs', 'Error Type', 'Before', 'Criticality', 'After', 'Remarks'];
-    const tab4 = [cols7].concat(state.findings.map(f => [
-      f.item, $('#u-base')?.value || 'Looker Studio Report', 'Technical', `${f.item}: ${f.status}`,
-      f.status === 'Error' ? 'Red' : f.status === 'Warning' ? 'Yellow' : 'Blue', f.rec, f.status === 'Pass' ? 'Fixed' : 'Not Fixed'
-    ]));
-    const tab5 = [cols7, ['Looker Studio Guide Page', 'https://www.convrank.com/looker-studio-helper-studio', 'On-Page', 'Verified 7-tool setup', 'Blue', 'All outputs tested and ready', 'Fixed']];
-    return { tab1, tab2, tab3, tab4, tab5 };
-  }
-
-  function loadScript(src) {
-    return new Promise((res, rej) => {
-      if (window.XLSX) return res();
-      const s = document.createElement('script');
-      s.src = src; s.onload = res; s.onerror = rej;
-      document.head.appendChild(s);
-    });
-  }
-
-  if ($('#exp-xlsx')) {
-    $('#exp-xlsx').addEventListener('click', async () => {
-      setProgress(45, 'Lazy-loading Excel workbook engine...');
-      try {
-        await loadScript('https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js');
-        const d = get5TabData();
-        const wb = XLSX.utils.book_new();
-        [
-          ['Overall Summary', d.tab1], ['Issue Checklist', d.tab2],
-          ['Important Pages Status', d.tab3], ['Important Page Results', d.tab4], ['All Blog Pages', d.tab5]
-        ].forEach(([name, aoa]) => {
-          const ws = XLSX.utils.aoa_to_sheet(aoa);
-          ws['!cols'] = aoa[0].map((_, ci) => ({ wch: Math.min(48, Math.max(14, ...aoa.map(r => String(r[ci] || '').length + 2))) }));
-          ws['!freeze'] = { xSplit: 0, ySplit: 1 };
-          XLSX.utils.book_append_sheet(wb, ws, name);
-        });
-        XLSX.writeFile(wb, 'ConvRank-Looker-Studio-Helper-Report.xlsx');
-        setProgress(100, '5-Tab Excel workbook downloaded');
-        showToast('Exported 5-Tab Excel (.xlsx)');
-      } catch (_) {
-        showToast('Excel engine unavailable offline — use CSV export');
-      }
-    });
-  }
-
-  if ($('#exp-csv')) {
-    $('#exp-csv').addEventListener('click', () => {
-      const d = get5TabData();
-      const csv = '\uFEFF' + d.tab4.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-      a.download = 'ConvRank-Looker-Studio-Helper-Google-Sheets.csv';
-      a.click();
-      showToast('Exported UTF-8 CSV for Google Sheets');
-    });
-  }
-
-  if ($('#exp-docx')) {
-    $('#exp-docx').addEventListener('click', () => {
-      const d = get5TabData();
-      const rowsHtml = d.tab4.slice(1).map(r => `<tr>${r.map(c => `<td>${String(c).replace(/</g, '&lt;')}</td>`).join('')}</tr>`).join('');
-      const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Looker Studio Helper Report</title></head><body><h1>Looker Studio Helper Studio — Diagnostic Report</h1><p><strong>Suite Score:</strong> ${state.score}/100</p><table border="1" cellpadding="6" cellspacing="0"><tr>${d.tab4[0].map(h => `<th>${h}</th>`).join('')}</tr>${rowsHtml}</table><h2>Generated Formula</h2><pre>${($('#t1-out')?.textContent || '').replace(/</g, '&lt;')}</pre></body></html>`;
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([docHtml], { type: 'application/msword' }));
-      a.download = 'ConvRank-Looker-Studio-Helper-Report.docx';
-      a.click();
-      showToast('Exported Word report (.docx)');
-    });
-  }
-
-  if ($('#exp-pdf')) $('#exp-pdf').addEventListener('click', () => window.print());
-
-  // Initial render
-  renderParamRows();
-  renderCFields();
-  runT7();
-});
+})();
 </script>
 </body>
 </html>

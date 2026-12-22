@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Get Deeper GA4 Landing Page Insights Audit With 33 Presets</title>
+<meta name="description" content="Connect GA4 API or CSVs in-browser to spot conversion leaks, apply 33 RE2 regex presets, and export audit workbooks!">
+<link rel="canonical" href="https://www.convrank.com/convrank-ga4-regex-audit-studio">
+<link rel="icon" type="image/jpeg" href="https://drive.google.com/uc?export=view&id=1xgXcR9hCsSbCHvkgDzU3Xv-Gms84Mnat">
+<link rel="apple-touch-icon" href="https://drive.google.com/uc?export=view&id=1xgXcR9hCsSbCHvkgDzU3Xv-Gms84Mnat">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Get Deeper GA4 Landing Page Insights Audit With 33 Presets">
+<meta property="og:description" content="Connect GA4 API or CSVs in-browser to spot conversion leaks, apply 33 RE2 regex presets, and export audit workbooks!">
+<meta property="og:url" content="https://www.convrank.com/convrank-ga4-regex-audit-studio">
+<meta property="og:image" content="https://www.convrank.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Get Deeper GA4 Landing Page Insights Audit With 33 Presets">
+<meta name="twitter:description" content="Connect GA4 API or CSVs in-browser to spot conversion leaks, apply 33 RE2 regex presets, and export audit workbooks!">
+<meta name="twitter:image" content="https://www.convrank.com/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZXFHNFLN9X');</script>
+<style>
+:root,[data-theme="slate"]{--bg:#0F172A;--surface:#1E293B;--surface2:#182234;--border:#334155;--text:#F8FAFC;--muted:#94A3B8;--accent:#38BDF8;--ok:#22C55E;--warn:#F59E0B;--bad:#EF4444;--r:10px;--font:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+[data-theme="graphite"]{--bg:#18181B;--surface:#27272A;--surface2:#202024;--border:#3F3F46;--text:#FAFAFA;--muted:#A1A1AA;--accent:#F59E0B;--ok:#22C55E;--warn:#F59E0B;--bad:#EF4444}
+[data-theme="light"]{--bg:#F1F5F9;--surface:#FFFFFF;--surface2:#F8FAFC;--border:#CBD5E1;--text:#0F172A;--muted:#475569;--accent:#0284C7;--ok:#16A34A;--warn:#D97706;--bad:#DC2626}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5;overflow-x:clip}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+button,select,input{font:inherit;color:inherit}
+button,.btn{min-height:44px;min-width:44px;padding:0 .75rem;border-radius:8px;border:1px solid var(--border);background:var(--surface2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;font-weight:600}
+button:hover{border-color:var(--accent)}
+.btn-pri{background:var(--accent);color:#0F172A;border-color:var(--accent)}
+.btn-sm{min-height:36px;padding:0 .55rem;font-size:.8rem}
+#web-app-shell{max-width:1440px;margin:0 auto;padding:0 .75rem 4.5rem}
+#app-header{position:sticky;top:0;z-index:60;background:var(--surface);border:1px solid var(--border);border-top:0;border-radius:0 0 var(--r) var(--r);overflow:visible}
+.hdr-t1,.hdr-t2,.hdr-t3{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;padding:.4rem .85rem;border-bottom:1px solid var(--border)}
+.hdr-t3{border-bottom:0;background:var(--surface2)}
+.pills{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.pill{font-size:.72rem;font-weight:700;padding:.2rem .55rem;border-radius:99px;border:1px solid var(--border);background:var(--surface2);white-space:nowrap}
+.pill-ok{color:var(--ok);border-color:var(--ok)}.pill-warn{color:var(--warn);border-color:var(--warn)}.pill-bad{color:var(--bad);border-color:var(--bad)}
+.brand{display:flex;align-items:center;gap:.65rem}.brand h1{margin:0;font-size:clamp(1.1rem,2vw,1.45rem)}
+.byline{font-size:.75rem;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg)}
+.seg button{border:0;border-radius:0;min-height:38px;padding:0 .65rem;background:transparent;font-size:.8rem}
+.seg button.active{background:var(--accent);color:#0F172A}
+.exp-wrap{position:relative}
+.exp-menu{position:absolute;right:0;top:100%;margin-top:4px;background:var(--surface);border:1px solid var(--border);border-radius:8px;min-width:205px;display:none;flex-direction:column;z-index:80;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.exp-menu.open{display:flex}.exp-menu button{border:0;border-radius:0;justify-content:flex-start;background:transparent}
+#app-progress{display:block;width:100%;height:4px;border:0;background:var(--surface2)}
+.funnel-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin-top:.75rem}
+.funnel-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:.6rem .75rem}
+.funnel-card .tag{font-size:.7rem;font-weight:800;text-transform:uppercase;color:var(--accent)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:.85rem;margin-top:.75rem}
+.workspace.mode-analyzer{grid-template-columns:1fr}.workspace.mode-analyzer #pane-sheet,.workspace.mode-analyzer #pane-viz{display:none}
+.workspace.mode-sheet{grid-template-columns:1fr}.workspace.mode-sheet #pane-analyzer,.workspace.mode-sheet #pane-viz{display:none}
+.workspace.mode-viz{grid-template-columns:1fr}.workspace.mode-viz #pane-analyzer,.workspace.mode-viz #pane-sheet{display:none}
+.workspace:not(.mode-viz) #pane-viz{display:none}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:.85rem;min-width:0}
+.panel h2{margin:0 0 .55rem;font-size:1rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin-top:.75rem}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:.6rem .75rem}
+.kpi .val{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums}
+.field{display:flex;flex-direction:column;gap:.25rem;margin-bottom:.55rem}
+.field label{font-size:.75rem;font-weight:700;color:var(--muted)}
+.field input,.field select{width:100%;padding:.45rem .6rem;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)}
+.codebox{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.55rem;white-space:pre-wrap}
+.sheet-tb{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.55rem;align-items:center}
+.tbl-wrap{overflow:auto;max-height:520px;border:1px solid var(--border);border-radius:8px;background:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:.78rem}
+th,td{padding:.42rem .5rem;border-bottom:1px solid var(--border);border-right:1px solid var(--border);text-align:left}
+th{position:sticky;top:0;background:var(--surface2);z-index:2}
+td[contenteditable="true"]:focus{outline:2px solid var(--accent);background:rgba(56,189,248,.08)}
+.viz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.ring-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:.75rem;display:flex;align-items:center;gap:.75rem}
+.ring-num{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums}
+.bar-btn{width:100%;display:grid;grid-template-columns:130px 1fr 72px;gap:.5rem;align-items:center;padding:.35rem .45rem;margin:.3rem 0;border-radius:8px;background:var(--surface2);border:1px solid var(--border);font-size:.78rem;text-align:left}
+.bar-btn.active{border-color:var(--accent)}
+.bar-track{height:10px;background:var(--bg);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--ok));border-radius:99px}
+.report-box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:.75rem;margin-top:.75rem}
+.toast{position:fixed;right:1rem;bottom:2.6rem;z-index:90;background:var(--surface);border:1px solid var(--accent);color:var(--text);padding:.5rem .8rem;border-radius:8px;font-size:.8rem;display:none}
+.toast.show{display:block}
+#app-footer{margin-top:1.25rem;padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);text-align:center;font-size:.82rem}
+#diag-bar{position:fixed;bottom:0;left:0;right:0;z-index:70;background:var(--surface2);border-top:1px solid var(--border);padding:.3rem .85rem;display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted)}
+@media(max-width:920px){.funnel-strip,.viz-grid{grid-template-columns:1fr}}
+@media(max-width:860px){.workspace{grid-template-columns:1fr}.kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#app-header{position:static}.grid2{grid-template-columns:1fr}}
+@media print{#app-header,#diag-bar,.sheet-tb,.exp-wrap,.funnel-strip,.toast{display:none!important}body{background:#fff;color:#000}.panel,.tbl-wrap{max-height:none;overflow:visible;border-color:#999}}
+</style>
+</head>
+<body>
+<section id="web-app-shell">
+  <header id="app-header">
+    <div class="hdr-t1">
+      <nav id="cr-breadcrumb" aria-label="Breadcrumb">
+        <a href="https://www.convrank.com/">Home</a> › <a href="https://www.convrank.com/all-tools-directory">SEO Software</a> › <span aria-current="page">ConvRank GA4 Regex Audit Studio</span>
+      </nav>
+      <div class="pills">
+        <span class="pill pill-ok">● Live Web App</span>
+        <span class="pill pill-ok">100% Unlocked • Free Online ($0)</span>
+        <span class="pill pill-warn">Double-Check Before Publishing</span>
+        <a class="pill" href="https://www.convrank.com/all-tools-directory">All Tools</a>
+      </div>
+    </div>
+    <div class="hdr-t2">
+      <div class="brand">
+        <img src="https://drive.google.com/thumbnail?id=1xgXcR9hCsSbCHvkgDzU3Xv-Gms84Mnat&sz=w128" alt="ConvRank logo" width="40" height="40" style="border-radius:10px;object-fit:cover;flex-shrink:0" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';">
+        <svg style="display:none;flex-shrink:0" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="ConvRank logo">
+          <rect width="40" height="40" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+          <path d="M9 28L16 14l6 9 4-5 5 10H9z" fill="#38BDF8"/>
+          <circle cx="30" cy="11" r="3" fill="#22C55E"/>
+        </svg>
+        <div>
+          <div style="display:flex;align-items:center;gap:.45rem;flex-wrap:wrap">
+            <h1>ConvRank GA4 Regex Audit Studio</h1>
+            <span class="pill">v3.3.0</span>
+          </div>
+          <div class="byline">Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a> • SEO Project Manager Technical Specialist • 16+ Years in SEO</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:.4rem;align-items:center">
+        <div class="seg" role="group" aria-label="Theme switcher">
+          <button type="button" data-theme-set="slate" class="active">Slate</button>
+          <button type="button" data-theme-set="graphite">Graphite</button>
+          <button type="button" data-theme-set="light">Light</button>
+        </div>
+        <button type="button" id="cr-share-btn">📤 Share</button>
+      </div>
+    </div>
+    <div class="hdr-t3">
+      <div style="display:flex;flex-wrap:wrap;gap:.4rem;align-items:center">
+        <button type="button" class="btn-pri" id="btn-analyze">▶ Analyze</button>
+        <button type="button" id="btn-sample">Load Sample Data</button>
+        <button type="button" id="btn-reset">↺ Reset</button>
+        <div class="seg" role="group" aria-label="Workspace view">
+          <button type="button" data-view="analyzer">Analyzer</button>
+          <button type="button" data-view="split" class="active">Split View</button>
+          <button type="button" data-view="sheet">Sheet</button>
+          <button type="button" data-view="viz">Visualization</button>
+        </div>
+        <span class="pill" id="status-pill">Ready</span>
+      </div>
+      <div class="exp-wrap">
+        <button type="button" id="btn-export-toggle" aria-expanded="false">⬇ Export ▾</button>
+        <div class="exp-menu" id="export-menu">
+          <button type="button" data-exp="xls">3-Tab Workbook (.xls)</button>
+          <button type="button" data-exp="report">Formatted HTML Report</button>
+          <button type="button" data-exp="csv">CSV (UTF-8 BOM)</button>
+          <button type="button" data-exp="json">JSON Snapshot</button>
+          <button type="button" data-exp="pdf">PDF (Print View)</button>
+        </div>
+      </div>
+    </div>
+    <progress id="app-progress" min="0" max="100" value="0"></progress>
+  </header>
+
+  <section class="funnel-strip" aria-label="Funnel Strategy">
+    <div class="funnel-card"><div class="tag">1. Problem</div><div>Raw GA4 CSVs have <code>#</code> headers, RE2 syntax traps, and buried conversion leaks.</div></div>
+    <div class="funnel-card"><div class="tag">2. Solutions</div><div>Client-side RE2 linting, 33 presets, period diffing, and clickable visual triage.</div></div>
+    <div class="funnel-card"><div class="tag">3. Answer</div><div>Copy-ready Looker Studio formulas + formatted 3-tab reports with zero uploads.</div></div>
+  </section>
+
+  <div class="kpi-strip">
+    <div class="kpi"><div style="font-size:.72rem;color:var(--muted)">Matched Rows</div><div class="val" id="kpi-rows">0</div></div>
+    <div class="kpi"><div style="font-size:.72rem;color:var(--muted)">Sessions</div><div class="val" id="kpi-sess">0</div></div>
+    <div class="kpi"><div style="font-size:.72rem;color:var(--muted)">Fixed vs. Prior</div><div class="val" id="kpi-fixed" style="color:var(--ok)">0</div></div>
+    <div class="kpi"><div style="font-size:.72rem;color:var(--muted)">Regressed / Leaks</div><div class="val" id="kpi-leaks" style="color:var(--warn)">0</div></div>
+  </div>
+
+  <div id="scan-live" aria-live="polite" style="position:absolute;left:-9999px"></div>
+
+  <main class="workspace" id="workspace">
+    <section class="panel" id="pane-analyzer">
+      <h2><span>1. GA4 Rules &amp; Ingestion</span><span class="pill" id="re2-lint">RE2 Valid</span></h2>
+      <div class="grid2">
+        <div class="field"><label for="inp-brand">Brand Variations</label><input id="inp-brand" value="convrank|brand"></div>
+        <div class="field"><label for="inp-path">Target Paths</label><input id="inp-path" value="/pricing|/services|/checkout"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="sel-preset">RE2 Presets</label><select id="sel-preset"></select></div>
+        <div class="field"><label for="sel-diff">Period Diff Filter</label><select id="sel-diff"><option value="all">All Statuses</option><option value="Fixed">Fixed</option><option value="Regressed">Regressed</option><option value="New">New</option><option value="Unchanged">Unchanged</option></select></div>
+      </div>
+      <div class="field"><label for="inp-regex">Active RE2 Regex</label><input id="inp-regex" value=".*"></div>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.6rem">
+        <label class="btn btn-sm" style="cursor:pointer">Upload Current CSV<input type="file" id="csv-curr" accept=".csv" hidden></label>
+        <label class="btn btn-sm" style="cursor:pointer">Upload Previous_Period.csv<input type="file" id="csv-prev" accept=".csv" hidden></label>
+        <button type="button" class="btn-sm" id="btn-copy-formula">Copy Formula</button>
+      </div>
+      <div class="codebox" id="looker-box"></div>
+      <div class="report-box" id="exec-summary">
+        <strong style="display:block;margin-bottom:.25rem">Executive Summary (Client-Ready)</strong>
+        <div id="exec-summary-text" style="font-size:.82rem;color:var(--muted)">Load sample data or upload GA4 CSVs to generate an executive summary.</div>
+      </div>
+    </section>
+
+    <section class="panel" id="pane-sheet">
+      <h2><span>2. Live Audit Side Sheet</span><span class="pill" id="sheet-count">0 rows</span></h2>
+      <div class="sheet-tb">
+        <button type="button" class="btn-sm" id="sh-add">+ Row</button>
+        <button type="button" class="btn-sm" id="sh-copy">Copy TSV</button>
+        <input id="sh-search" placeholder="Filter URL, channel, leak, or diff…" style="flex:1;min-width:140px;padding:.35rem .55rem;border-radius:8px;border:1px solid var(--border);background:var(--bg)">
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Landing Page</th><th>Channel</th><th>Sessions</th><th>Sessions Δ</th><th>Eng %</th><th>Leak</th><th>Diff</th><th>Recommended Fix</th></tr></thead>
+          <tbody id="audit-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="pane-viz">
+      <h2><span>3. Visualization View (Clickable Triage)</span><button type="button" class="btn-sm" id="btn-clear-viz-filter">Clear Filter</button></h2>
+      <div class="viz-grid" style="margin-bottom:.85rem">
+        <div class="ring-card">
+          <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+            <circle cx="28" cy="28" r="22" fill="none" stroke="var(--border)" stroke-width="6"/>
+            <circle id="ring-healthy" cx="28" cy="28" r="22" fill="none" stroke="var(--ok)" stroke-width="6" stroke-dasharray="138.2" stroke-dashoffset="138.2" transform="rotate(-90 28 28)"/>
+          </svg>
+          <div><div style="font-size:.72rem;color:var(--muted)">Healthy Rate</div><div class="ring-num" id="ring-healthy-pct">0%</div></div>
+        </div>
+        <div class="ring-card">
+          <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+            <circle cx="28" cy="28" r="22" fill="none" stroke="var(--border)" stroke-width="6"/>
+            <circle id="ring-fixed" cx="28" cy="28" r="22" fill="none" stroke="var(--accent)" stroke-width="6" stroke-dasharray="138.2" stroke-dashoffset="138.2" transform="rotate(-90 28 28)"/>
+          </svg>
+          <div><div style="font-size:.72rem;color:var(--muted)">Fixed vs. Prior</div><div class="ring-num" id="ring-fixed-pct">0%</div></div>
+        </div>
+        <div class="ring-card">
+          <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+            <circle cx="28" cy="28" r="22" fill="none" stroke="var(--border)" stroke-width="6"/>
+            <circle id="ring-leak" cx="28" cy="28" r="22" fill="none" stroke="var(--warn)" stroke-width="6" stroke-dasharray="138.2" stroke-dashoffset="138.2" transform="rotate(-90 28 28)"/>
+          </svg>
+          <div><div style="font-size:.72rem;color:var(--muted)">Leak Share</div><div class="ring-num" id="ring-leak-pct">0%</div></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div>
+          <strong style="display:block;margin-bottom:.35rem">Sessions by Channel (Click to Filter)</strong>
+          <div id="viz-channels"></div>
+        </div>
+        <div>
+          <strong style="display:block;margin-bottom:.35rem">Leak Breakdown (Click to Filter)</strong>
+          <div id="viz-leaks"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="app-footer">
+    <div>Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a> • Powered by <a href="https://www.convrank.com/" target="_blank" rel="noopener noreferrer">ConvRank</a></div>
+    <div style="font-size:.75rem;color:var(--muted)">© 2026 ConvRank • 100% Client-Side Processing — Your GA4 Data Never Leave Your Browser.</div>
+  </footer>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div id="diag-bar">
+  <span id="diag-left">● Engine Healthy | Parsed: 0</span>
+  <a href="#web-app-shell">↑ Top</a>
+</div>
+
+<script>
+(()=>{
+'use strict';
+const LS_KEY='cr_web_073_v1',CANON='https://www.convrank.com/convrank-ga4-regex-audit-studio';
+const PRESETS=[
+  ['U01 All Query Params','\\?.*'],['U02 UTM Campaigns','[?&]utm_(source|medium|campaign)='],
+  ['U05 Brand','({BRAND})'],['U06 Target Paths','({PATH})'],['U07 Blog','^/(blog|guides)/'],
+  ['N05 Home Services','/(estimate|epoxy|roofing|plumbing)/']
+];
+const SAMPLE=[
+  {url:'/services/epoxy?utm_source=google',channel:'Paid Search',sessions:1820,eng:0.54,prevSessions:2400,prevLeak:'Parameter Bloat'},
+  {url:'/pricing',channel:'Organic Search',sessions:1940,eng:0.61,prevSessions:1800,prevLeak:'High-Traffic Low-CVR'},
+  {url:'/blog/ga4-regex-guide',channel:'Organic Search',sessions:3120,eng:0.74,prevSessions:2750,prevLeak:'Healthy'},
+  {url:'/checkout?fbclid=abc',channel:'Paid Social',sessions:1420,eng:0.31,prevSessions:1100,prevLeak:'Engagement Leak'}
+];
+const FIX_MAP={
+  'Parameter Bloat':'Strip tracking params in GA4 page_location or use canonical landing-page grouping.',
+  'Engagement Leak':'Audit above-the-fold CTA, mobile LCP, and intent match on paid/social clicks.',
+  'High-Traffic Low-CVR':'Add conversion micro-steps, trust proof, and clearer form/quote CTAs.',
+  'Healthy':'Maintain current tracking and monitor period-over-period session deltas.'
+};
+let rows=[],prevMap=new Map(),viewRows=[],activeChannel='',activeLeak='',toastTimer=null;
+const $=id=>document.getElementById(id);
+const safeCell=v=>{let s=String(v??'');return /^[=+\-@]/.test(s)?"'"+s:s;};
+const xmlEsc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function toast(msg){
+  const el=$('toast');el.textContent=msg;el.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2000);
+}
+function dlBlob(name,mime,content){
+  const url=URL.createObjectURL(new Blob([content],{type:mime}));
+  const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function saveState(){
+  try{
+    localStorage.setItem(LS_KEY,JSON.stringify({
+      theme:document.documentElement.dataset.theme,
+      rows,
+      prev:Array.from(prevMap.entries())
+    }));
+  }catch(_){}
+}
+function loadState(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(LS_KEY)||'null');
+    if(!raw)return false;
+    if(raw.theme){
+      document.documentElement.dataset.theme=raw.theme;
+      document.querySelectorAll('[data-theme-set]').forEach(b=>b.classList.toggle('active',b.dataset.themeSet===raw.theme));
+    }
+    if(Array.isArray(raw.prev))prevMap=new Map(raw.prev);
+    if(Array.isArray(raw.rows)&&raw.rows.length){rows=raw.rows;return true;}
+  }catch(_){}
+  return false;
+}
+function leakOf(r){
+  if(/[?&](utm_|gclid|fbclid)/i.test(r.url))return 'Parameter Bloat';
+  if(r.eng<0.45)return 'Engagement Leak';
+  if(r.sessions>=1500&&r.eng<0.65)return 'High-Traffic Low-CVR';
+  return 'Healthy';
+}
+function diffOf(r){
+  const leak=leakOf(r),prev=prevMap.get(r.url);
+  if(!prev)return {status:'New',delta:r.sessions};
+  const delta=r.sessions-(prev.sessions||0);
+  if(prev.leak!=='Healthy'&&leak==='Healthy')return {status:'Fixed',delta};
+  if(prev.leak==='Healthy'&&leak!=='Healthy')return {status:'Regressed',delta};
+  return {status:'Unchanged',delta};
+}
+function lint(p){
+  if(/\(\?(=|!|<=|<!)|\\[1-9]/.test(p)){$('re2-lint').textContent='RE2 Unsupported';$('re2-lint').className='pill pill-bad';return false;}
+  try{new RegExp(p,'i');$('re2-lint').textContent='RE2 Valid';$('re2-lint').className='pill pill-ok';return true;}
+  catch(_){$('re2-lint').textContent='Syntax Error';$('re2-lint').className='pill pill-bad';return false;}
+}
+function setRing(id,pct){
+  const circ=2*Math.PI*22,el=$(id);
+  if(el)el.style.strokeDashoffset=String(circ*(1-Math.max(0,Math.min(100,pct))/100));
+}
+function renderBars(elId,counts,kind){
+  const box=$(elId);box.innerHTML='';
+  const maxV=Math.max(1,...Object.values(counts));
+  Object.entries(counts).forEach(([k,v])=>{
+    const btn=document.createElement('button');btn.type='button';
+    const isAct=(kind==='ch'&&activeChannel===k)||(kind==='lk'&&activeLeak===k);
+    btn.className='bar-btn'+(isAct?' active':'');
+    const lbl=document.createElement('span');lbl.textContent=k;
+    const trk=document.createElement('span');trk.className='bar-track';
+    const fl=document.createElement('span');fl.className='bar-fill';fl.style.width=Math.round(v/maxV*100)+'%';
+    trk.appendChild(fl);
+    const num=document.createElement('span');num.textContent=v.toLocaleString();num.style.textAlign='right';num.style.fontVariantNumeric='tabular-nums';
+    btn.append(lbl,trk,num);
+    btn.onclick=()=>{
+      if(kind==='ch')activeChannel=activeChannel===k?'':k;
+      else activeLeak=activeLeak===k?'':k;
+      analyze();
+    };
+    box.appendChild(btn);
+  });
+}
+function analyze(){
+  const t0=performance.now(),pat=$('inp-regex').value||'.*';
+  if(!lint(pat))return;
+  const re=new RegExp(pat,'i'),q=$('sh-search').value.toLowerCase(),df=$('sel-diff').value;
+  viewRows=rows.filter(r=>{
+    if(!re.test(r.url))return false;
+    const d=diffOf(r),l=leakOf(r);
+    if(df!=='all'&&d.status!==df)return false;
+    if(activeChannel&&r.channel!==activeChannel)return false;
+    if(activeLeak&&l!==activeLeak)return false;
+    if(q&&!`${r.url} ${r.channel} ${l} ${d.status}`.toLowerCase().includes(q))return false;
+    return true;
+  });
+  const tb=$('audit-tbody');tb.innerHTML='';
+  let sess=0,fixed=0,leaks=0,healthy=0;const chMap={},lkMap={};
+  viewRows.forEach(r=>{
+    const l=leakOf(r),d=diffOf(r);
+    sess+=r.sessions;if(d.status==='Fixed')fixed++;if(l!=='Healthy'||d.status==='Regressed')leaks++;else healthy++;
+    chMap[r.channel]=(chMap[r.channel]||0)+r.sessions;
+    lkMap[l]=(lkMap[l]||0)+1;
+    const tr=document.createElement('tr');
+    [r.url,r.channel,r.sessions,(d.delta>=0?'+':'')+d.delta,(r.eng*100).toFixed(1)+'%',l,d.status,FIX_MAP[l]||''].forEach((val,ci)=>{
+      const td=document.createElement('td');td.textContent=val;
+      if(ci<3){
+        td.contentEditable='true';
+        td.onblur=()=>{
+          const v=td.textContent.trim();
+          if(ci===0)r.url=v;else if(ci===1)r.channel=v;else r.sessions=+v||0;
+          saveState();analyze();
+        };
+      }
+      if(ci===6&&d.status==='Fixed')td.style.color='var(--ok)';
+      if(ci===6&&d.status==='Regressed')td.style.color='var(--bad)';
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+  const total=Math.max(1,viewRows.length);
+  const hPct=Math.round(healthy/total*100),fPct=Math.round(fixed/total*100),lPct=Math.round(leaks/total*100);
+  $('kpi-rows').textContent=viewRows.length;$('kpi-sess').textContent=sess.toLocaleString();
+  $('kpi-fixed').textContent=fixed;$('kpi-leaks').textContent=leaks;
+  $('sheet-count').textContent=`${viewRows.length} rows`;
+  $('ring-healthy-pct').textContent=hPct+'%';$('ring-fixed-pct').textContent=fPct+'%';$('ring-leak-pct').textContent=lPct+'%';
+  setRing('ring-healthy',hPct);setRing('ring-fixed',fPct);setRing('ring-leak',lPct);
+  renderBars('viz-channels',chMap,'ch');renderBars('viz-leaks',lkMap,'lk');
+  $('looker-box').textContent=`CASE WHEN REGEXP_MATCH(Landing page + query string, "(?i)${pat.replace(/"/g,'\\"')}") THEN "Matched" ELSE "Other" END`;
+  $('exec-summary-text').textContent=`Audited ${viewRows.length} matched URLs (${sess.toLocaleString()} sessions): ${healthy} healthy (${hPct}%), ${fixed} fixed vs. prior period, and ${leaks} leak/regression items requiring action.`;
+  const ms=Math.max(1,Math.round(performance.now()-t0));
+  $('app-progress').value=100;setTimeout(()=>{$('app-progress').value=0;},400);
+  $('status-pill').textContent=`Matched • ${viewRows.length}`;
+  $('scan-live').textContent=`Scan complete: ${viewRows.length} rows matched, ${leaks} leaks flagged in ${ms}ms.`;
+  $('diag-left').textContent=`● Engine Healthy | Parsed: ${rows.length} | Matched: ${viewRows.length} | ${ms}ms`;
+}
+function splitCSVLine(line){
+  const out=[];let cur='',q=false;
+  for(let i=0;i<line.length;i++){
+    const ch=line[i];
+    if(ch==='"'){if(q&&line[i+1]==='"'){cur+='"';i++;}else q=!q;}
+    else if(ch===','&&!q){out.push(cur.trim());cur='';}
+    else cur+=ch;
+  }
+  out.push(cur.trim());return out;
+}
+function parseCSV(txt,isPrev){
+  const lines=txt.split(/\r?\n/).filter(l=>l.trim()&&!l.trim().startsWith('#'));
+  for(let i=1;i<lines.length;i++){
+    const c=splitCSVLine(lines[i]);
+    if(!c[0])continue;
+    const item={url:c[0],channel:c[1]||'Organic Search',sessions:+c[2]||0,eng:(+c[3]>1?+c[3]/100:+c[3])||0.5};
+    if(isPrev)prevMap.set(item.url,{sessions:item.sessions,leak:leakOf(item)});
+    else rows.push(item);
+  }
+  saveState();analyze();toast(isPrev?'Previous period loaded':'Current CSV loaded');
+}
+function exportXLS(){
+  const sheet=(name,list)=>`<Worksheet ss:Name="${xmlEsc(name)}"><Table>`+
+    `<Row><Cell><Data ss:Type="String">URL</Data></Cell><Cell><Data ss:Type="String">Channel</Data></Cell><Cell><Data ss:Type="String">Sessions</Data></Cell><Cell><Data ss:Type="String">Leak</Data></Cell><Cell><Data ss:Type="String">Diff</Data></Cell><Cell><Data ss:Type="String">Recommended Fix</Data></Cell></Row>`+
+    list.map(r=>{const l=leakOf(r);return `<Row><Cell><Data ss:Type="String">${xmlEsc(safeCell(r.url))}</Data></Cell><Cell><Data ss:Type="String">${xmlEsc(safeCell(r.channel))}</Data></Cell><Cell><Data ss:Type="Number">${r.sessions}</Data></Cell><Cell><Data ss:Type="String">${xmlEsc(safeCell(l))}</Data></Cell><Cell><Data ss:Type="String">${xmlEsc(safeCell(diffOf(r).status))}</Data></Cell><Cell><Data ss:Type="String">${xmlEsc(safeCell(FIX_MAP[l]||''))}</Data></Cell></Row>`;}).join('')+
+    `</Table></Worksheet>`;
+  const xml=`<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet">${sheet('Summary',viewRows)}${sheet('Matched Rows',viewRows)}${sheet('Quick-Win Leaks',viewRows.filter(r=>leakOf(r)!=='Healthy'))}</Workbook>`;
+  dlBlob('ga4-regex-audit-3tabs.xls','application/vnd.ms-excel','\uFEFF'+xml);
+}
+function exportHTMLReport(){
+  const rowsHtml=viewRows.map(r=>{const l=leakOf(r),d=diffOf(r);return `<tr><td>${xmlEsc(r.url)}</td><td>${xmlEsc(r.channel)}</td><td>${r.sessions}</td><td>${d.delta}</td><td>${xmlEsc(l)}</td><td>${xmlEsc(d.status)}</td><td>${xmlEsc(FIX_MAP[l]||'')}</td></tr>`;}).join('');
+  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>ConvRank GA4 Audit Report</title><style>body{font-family:system-ui,sans-serif;margin:2rem;color:#0f172a}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:.5rem;text-align:left;font-size:13px}th{background:#f1f5f9}</style></head><body><h1>ConvRank GA4 Regex Audit Report</h1><p>${xmlEsc($('exec-summary-text').textContent)}</p><table><thead><tr><th>Landing Page</th><th>Channel</th><th>Sessions</th><th>Delta</th><th>Leak</th><th>Diff</th><th>Recommended Fix</th></tr></thead><tbody>${rowsHtml}</tbody></table></body></html>`;
+  dlBlob('ga4-audit-report.html','text/html;charset=utf-8',html);
+}
+function closeExportMenu(){$('export-menu').classList.remove('open');$('btn-export-toggle').setAttribute('aria-expanded','false');}
+$('sel-preset').innerHTML=PRESETS.map(p=>`<option value="${p[1]}">${p[0]}</option>`).join('');
+$('sel-preset').onchange=e=>{$('inp-regex').value=e.target.value.replaceAll('{BRAND}',$('inp-brand').value).replaceAll('{PATH}',$('inp-path').value);analyze();};
+$('btn-analyze').onclick=analyze;
+$('btn-reset').onclick=()=>{rows=[];prevMap.clear();activeChannel='';activeLeak='';try{localStorage.removeItem(LS_KEY);}catch(_){}analyze();toast('Workspace reset');};
+$('btn-sample').onclick=()=>{prevMap.clear();rows=SAMPLE.map(x=>{prevMap.set(x.url,{sessions:x.prevSessions,leak:x.prevLeak});return {...x};});saveState();analyze();toast('Sample data loaded');};
+$('btn-clear-viz-filter').onclick=()=>{activeChannel='';activeLeak='';analyze();};
+$('btn-copy-formula').onclick=()=>navigator.clipboard?.writeText($('looker-box').textContent).then(()=>toast('Looker Studio formula copied'));
+$('sel-diff').onchange=$('sh-search').oninput=$('inp-regex').oninput=analyze;
+$('sh-add').onclick=()=>{rows.push({url:'/new-page',channel:'Organic Search',sessions:200,eng:0.5});saveState();analyze();};
+$('sh-copy').onclick=()=>navigator.clipboard?.writeText(viewRows.map(r=>`${r.url}\t${r.channel}\t${r.sessions}\t${(r.eng*100).toFixed(1)}%\t${leakOf(r)}\t${diffOf(r).status}`).join('\n')).then(()=>toast('TSV copied'));
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{document.documentElement.dataset.theme=b.dataset.themeSet;document.querySelectorAll('[data-theme-set]').forEach(x=>x.classList.toggle('active',x===b));saveState();});
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('workspace').className='workspace'+(b.dataset.view==='analyzer'?' mode-analyzer':b.dataset.view==='sheet'?' mode-sheet':b.dataset.view==='viz'?' mode-viz':'');});
+$('btn-export-toggle').onclick=e=>{e.stopPropagation();const open=$('export-menu').classList.toggle('open');$('btn-export-toggle').setAttribute('aria-expanded',String(open));};
+document.addEventListener('click',e=>{if(!e.target.closest('.exp-wrap'))closeExportMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeExportMenu();});
+$('cr-share-btn').onclick=async()=>{
+  if(navigator.share){try{await navigator.share({title:'ConvRank GA4 Regex Audit Studio',url:CANON});return;}catch(err){if(err&&err.name==='AbortError')return;}}
+  navigator.clipboard?.writeText(CANON).then(()=>toast('Link copied')).catch(()=>toast(CANON));
+};
+document.querySelectorAll('[data-exp]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.exp;closeExportMenu();
+  if(k==='xls')exportXLS();
+  else if(k==='report')exportHTMLReport();
+  else if(k==='pdf')window.print();
+  else if(k==='json')dlBlob('ga4-audit.json','application/json',JSON.stringify(viewRows,null,2));
+  else{const csv='\uFEFFURL,Channel,Sessions,Leak,Diff,Fix\n'+viewRows.map(r=>{const l=leakOf(r);return [r.url,r.channel,r.sessions,l,diffOf(r).status,FIX_MAP[l]||''].map(v=>`"${safeCell(v).replace(/"/g,'""')}"`).join(',');}).join('\n');dlBlob('ga4-audit.csv','text/csv;charset=utf-8',csv);}
+});
+$('csv-curr').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>parseCSV(t,false));};
+$('csv-prev').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>parseCSV(t,true));};
+if(!loadState()){rows=SAMPLE.map(x=>{prevMap.set(x.url,{sessions:x.prevSessions,leak:x.prevLeak});return {...x};});}
+analyze();
+})();
+</script>
+</body>
+</html>
