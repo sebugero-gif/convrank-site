@@ -1,4 +1,4 @@
-Ôªø<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="slate">
 <head>
 <meta charset="UTF-8">
@@ -6,7 +6,7 @@
 <title>E-commerce Category Product Schema Fixer | GMC GTIN Audit</title>
 <meta name="description" content="Scan product barcodes, GTIN, MPN, prices, and stock status for Google Shopping errors. Generate clean Product, Offer & AggregateRating JSON-LD. Try Demo.">
 <link rel="canonical" href="https://www.convrank.com/e-commerce-category-product-schema-fixer">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2306B6D4'/%3E%3Cstop offset='100%25' stop-color='%2310B981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='10' fill='url(%23g)'/%3E%3Cpath d='M12 20l5 5 11-11' fill='none' stroke='%230F172A' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/jpeg" href="/assets/convrank-favicon.jpeg">
 <meta property="og:type" content="article">
 <meta property="og:title" content="E-commerce Category Product Schema Fixer | GMC GTIN Audit">
 <meta property="og:description" content="Scan product barcodes, GTIN, MPN, prices, and stock status for Google Shopping errors. Generate clean Product, Offer & AggregateRating JSON-LD. Try Demo.">
@@ -256,11 +256,11 @@ tr.blurred-row td{filter:blur(4px);user-select:none;pointer-events:none}
 
     <section class="intro-row" aria-label="About and Quick Start">
       <details id="about-app-accordion">
-        <summary>‚ÑπÔ∏è About This Web App (Problem, Solution &amp; Output)</summary>
+        <summary>?? About This Web App (Problem, Solution &amp; Output)</summary>
         <p style="font-size:13px;margin:8px 0 0"><strong>Problem:</strong> Online stores lose eye-catching Google search listings and get rejected from Google Shopping when product barcodes or details are missing or broken. <strong>Solution:</strong> Scans your product details for Google Shopping errors and creates clean, ready-to-use product code for prices, stock status, and star ratings. <strong>Output:</strong> Validated Product, Offer, AggregateRating, and BreadcrumbList JSON-LD snippets plus GMC attribute audit logs.</p>
       </details>
       <details id="quickstart-accordion">
-        <summary>üìò Quick Start: How to Run a Product Schema Fixer Audit</summary>
+        <summary>?? Quick Start: How to Run a Product Schema Fixer Audit</summary>
         <ol style="font-size:13px;margin:8px 0 0;padding-left:18px">
           <li><strong>Load Data:</strong> Type product details, paste an XML sitemap URL, or upload an optional GSC Pages CSV file.</li>
           <li><strong>Analyze:</strong> Click <em>Validate &amp; Build Schema</em> to run the 4-stage Merchant Center audit and live preview.</li>
@@ -270,7 +270,7 @@ tr.blurred-row td{filter:blur(4px);user-select:none;pointer-events:none}
     </section>
 
     <div class="compliance-banner">
-      <span><strong>Trial / Demo Guardrail:</strong> Scans top 5 Important Pages (remaining rows blurred), caps Blog Pages at 50, and watermarks CSV exports. Client-side Zero-PII processing ‚Äî nothing leaves your browser.</span>
+      <span><strong>Trial / Demo Guardrail:</strong> Scans top 5 Important Pages (remaining rows blurred), caps Blog Pages at 50, and watermarks CSV exports. Client-side Zero-PII processing ó nothing leaves your browser.</span>
       <span id="stage-label" class="badge">Ready</span>
     </div>
 
@@ -312,14 +312,14 @@ tr.blurred-row td{filter:blur(4px);user-select:none;pointer-events:none}
           </div>
         </div>
         <div class="field-row">
-          <div class="field"><label for="inp-rating">Star Rating (1‚Äì5)</label><input id="inp-rating" type="number" step="0.1" min="1" max="5" placeholder="4.8"></div>
+          <div class="field"><label for="inp-rating">Star Rating (1ñ5)</label><input id="inp-rating" type="number" step="0.1" min="1" max="5" placeholder="4.8"></div>
           <div class="field"><label for="inp-reviews">Review Count</label><input id="inp-reviews" type="number" min="0" placeholder="124"></div>
         </div>
         <div class="field"><label for="inp-desc">Short Description</label><textarea id="inp-desc" rows="2" placeholder="Studio-grade ANC headphones with 40-hour battery life."></textarea></div>
         <div class="field">
           <label for="inp-file">Optional: Upload CSV / XML Sitemap (Multi-file)</label>
           <input id="inp-file" type="file" accept=".csv,.xml,.txt" multiple>
-          <div id="upload-status" style="font-size:11px;color:var(--muted);margin-top:4px">0 URLs staged (optional ‚Äî works with manual entry).</div>
+          <div id="upload-status" style="font-size:11px;color:var(--muted);margin-top:4px">0 URLs staged (optional ó works with manual entry).</div>
         </div>
       </aside>
 
@@ -405,11 +405,11 @@ tr.blurred-row td{filter:blur(4px);user-select:none;pointer-events:none}
         <table>
           <thead><tr><th>Field</th><th>Accepted Format</th><th>Example Value</th><th>Output / Audit Check</th></tr></thead>
           <tbody>
-            <tr><td>Product Title</td><td>Text (10‚Äì150 chars)</td><td>Pro Studio Headphones</td><td><code>Product.name</code> + length check</td></tr>
+            <tr><td>Product Title</td><td>Text (10ñ150 chars)</td><td>Pro Studio Headphones</td><td><code>Product.name</code> + length check</td></tr>
             <tr><td>GTIN / Barcode</td><td>8, 12, 13, or 14 digits</td><td>012345678905</td><td><code>Product.gtin</code> + digit validation</td></tr>
             <tr><td>Price &amp; Sale</td><td>Positive decimal</td><td>199.99 / 149.99</td><td><code>Offer.price</code> (uses sale if lower)</td></tr>
             <tr><td>Availability</td><td>Schema.org Enum URL</td><td>InStock</td><td><code>Offer.availability</code> badge</td></tr>
-            <tr><td>Rating &amp; Reviews</td><td>1.0‚Äì5.0 / Integer &ge; 0</td><td>4.8 / 124</td><td><code>AggregateRating</code> stars</td></tr>
+            <tr><td>Rating &amp; Reviews</td><td>1.0ñ5.0 / Integer &ge; 0</td><td>4.8 / 124</td><td><code>AggregateRating</code> stars</td></tr>
           </tbody>
         </table>
       </div>
@@ -465,7 +465,7 @@ tr.blurred-row td{filter:blur(4px);user-select:none;pointer-events:none}
     <details><summary>Q5: Can I detect which e-commerce CMS platform a store is running automatically?</summary><p>Yes, the E commerce Category Product Schema Fixer includes Auto CMS Detection with manual override and full-app language translation support.</p></details>
     <details><summary>Q6: How can I bring Google Search Console data into my product schema audit?</summary><p>You can use the E commerce Category Product Schema Fixer's dual-mode GSC Data Ingestion via 100% browser-only manual CSV upload.</p></details>
     <details><summary>Q7: How do I ensure my product canonicals and Merchant Center attributes stay compliant?</summary><p>You can rely on the E commerce Category Product Schema Fixer's built-in GMC and self-canonical guardrails to flag missing or conflicting fields before publishing.</p></details>
-    <details><summary>Q8: Can I track audit progress when scanning a catalog of product pages?</summary><p>Yes, the E commerce Category Product Schema Fixer displays a live 0%‚Äì100% animated progress bar with stage labels during audits.</p></details>
+    <details><summary>Q8: Can I track audit progress when scanning a catalog of product pages?</summary><p>Yes, the E commerce Category Product Schema Fixer displays a live 0%ñ100% animated progress bar with stage labels during audits.</p></details>
     <details><summary>Q9: What files can I export for my SEO or e-commerce development team?</summary><p>You can use the E commerce Category Product Schema Fixer to export copy-paste Product JSON-LD, the GMC Validation Log, and Rich Snippet audits to Excel (.xlsx), CSV, or JSON.</p></details>
     <details><summary>Q10: How do I keep store SKU data and schema exports protected?</summary><p>You can secure your workspace and exports inside the E commerce Category Product Schema Fixer using its 100% client-side browser storage (localStorage cr_* in try/catch).</p></details>
   </section>
@@ -495,8 +495,8 @@ tr.blurred-row td{filter:blur(4px);user-select:none;pointer-events:none}
     {title:'Mechanical Keyboard 75%',sku:'CR-KB-075',gtin:'12345',brand:'KeyWorks',url:'https://store.example.com/products/mech-75',price:129.00,sale:99.00,curr:'USD',avail:'https://schema.org/InStock',rating:4.9,reviews:210,desc:'Hot-swappable tactile switches.'},
     {title:'Travel Laptop Backpack 28L',sku:'CR-BG-028',gtin:'036000291452',brand:'NomadPack',url:'https://store.example.com/products/backpack-28l',price:89.50,sale:'',curr:'USD',avail:'https://schema.org/OutOfStock',rating:4.4,reviews:31,desc:'Water-resistant carry-on pack.'},
     {title:'USB-C 100W GaN Charger',sku:'CR-CH-100',gtin:'4006381333931',brand:'VoltEdge',url:'https://store.example.com/products/gan-100w',price:59.00,sale:'',curr:'USD',avail:'https://schema.org/InStock',rating:4.7,reviews:89,desc:'Compact 3-port fast charger.'},
-    {title:'Ergonomic Mesh Office Chair',sku:'CR-OC-200',gtin:'012345678912',brand:'SeatLab',url:'https://store.example.com/products/mesh-chair',price:349.00,sale:'',curr:'USD',avail:'https://schema.org/InStock',rating:4.5,reviews:42,desc:'Blurred demo row ‚Äî unlock full edition.'},
-    {title:'Dual Monitor Desk Arm',sku:'CR-MA-002',gtin:'012345678929',brand:'MountPro',url:'https://store.example.com/products/monitor-arm',price:79.00,sale:'',curr:'USD',avail:'https://schema.org/InStock',rating:4.6,reviews:19,desc:'Blurred demo row ‚Äî unlock full edition.'}
+    {title:'Ergonomic Mesh Office Chair',sku:'CR-OC-200',gtin:'012345678912',brand:'SeatLab',url:'https://store.example.com/products/mesh-chair',price:349.00,sale:'',curr:'USD',avail:'https://schema.org/InStock',rating:4.5,reviews:42,desc:'Blurred demo row ó unlock full edition.'},
+    {title:'Dual Monitor Desk Arm',sku:'CR-MA-002',gtin:'012345678929',brand:'MountPro',url:'https://store.example.com/products/monitor-arm',price:79.00,sale:'',curr:'USD',avail:'https://schema.org/InStock',rating:4.6,reviews:19,desc:'Blurred demo row ó unlock full edition.'}
   ];
 
   let rows=[];
@@ -514,7 +514,7 @@ tr.blurred-row td{filter:blur(4px);user-select:none;pointer-events:none}
     const p=parseFloat(r.sale||r.price);
     if(isNaN(p)||p<=0)errs.push('Invalid price');
     try{const u=new URL(r.url);if(!u.protocol.startsWith('http'))errs.push('Invalid URL protocol');}catch(e){errs.push('Invalid canonical URL');}
-    if(r.rating&&(r.rating<1||r.rating>5))warns.push('Rating out of 1‚Äì5');
+    if(r.rating&&(r.rating<1||r.rating>5))warns.push('Rating out of 1ñ5');
     return{errs,warns,ok:errs.length===0};
   }
 
@@ -571,7 +571,7 @@ tr.blurred-row td{filter:blur(4px);user-select:none;pointer-events:none}
       const blurred=idx>=5?'blurred-row':'';
       const status=a.errs.length?`<span class="badge" style="color:#FCA5A5;border-color:#991B1B">Error</span>`:(a.warns.length?`<span class="badge badge-demo">Warn</span>`:`<span class="badge badge-ok">Pass</span>`);
       const findings=a.errs.concat(a.warns).join('; ')||'GMC Ready';
-      return `<tr class="${blurred}"><td>${esc(r.title)}</td><td>${esc(r.sku)}</td><td>${esc(r.gtin||'‚Äî')}</td><td>${esc(r.curr)} ${esc(r.sale||r.price)}</td><td>${status}</td><td>${esc(findings)}</td></tr>`;
+      return `<tr class="${blurred}"><td>${esc(r.title)}</td><td>${esc(r.sku)}</td><td>${esc(r.gtin||'ó')}</td><td>${esc(r.curr)} ${esc(r.sale||r.price)}</td><td>${status}</td><td>${esc(findings)}</td></tr>`;
     }).join('');
     $('audit-tbody').innerHTML=html||'<tr><td colspan="6" style="color:var(--muted)">No matching rows.</td></tr>';
     const n=Math.max(1,filtered.length);
