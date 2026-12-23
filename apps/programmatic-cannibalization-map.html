@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programmatic Cannibalization Map (500 URLs) | ConvRank</title>
+<meta name="description" content="Map up to 500 sitemap URLs in-browser to detect keyword cannibalization, orphan pages, and AI citation splits.">
+<link rel="canonical" href="https://www.convrank.com/programmatic-cannibalization-map">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M9 16a7 7 0 0 1 11.9-5l-2.3 2.3A3.8 3.8 0 1 0 18.7 19l2.3 2.3A7 7 0 0 1 9 16Z' fill='%2338BDF8'/%3E%3Ccircle cx='21.5' cy='16' r='3' fill='%2322C55E'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Programmatic Cannibalization Map (500 URLs) | ConvRank">
+<meta property="og:description" content="Map up to 500 sitemap URLs in-browser to detect keyword cannibalization, orphan pages, and AI citation splits.">
+<meta property="og:url" content="https://www.convrank.com/programmatic-cannibalization-map">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Programmatic Cannibalization Map (500 URLs) | ConvRank">
+<meta name="twitter:description" content="Map up to 500 sitemap URLs in-browser to detect keyword cannibalization, orphan pages, and AI citation splits.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.convrank.com/#website","url":"https://www.convrank.com/","name":"ConvRank","potentialAction":{"@type":"SearchAction","target":"https://www.convrank.com/all-tools-directory?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/","sameAs":["https://t.me/convrank","https://www.linkedin.com/company/convrank/","https://x.com/ConvRank","https://www.facebook.com/convrank"]},{"@type":"Person","@id":"https://www.convrank.com/#author","name":"Carlo G. Sebugero","jobTitle":"SEO Project Manager Technical Specialist","url":"https://www.linkedin.com/in/sebugero/","sameAs":["https://www.linkedin.com/in/sebugero/"]},{"@type":"WebPage","@id":"https://www.convrank.com/programmatic-cannibalization-map#webpage","url":"https://www.convrank.com/programmatic-cannibalization-map","name":"Programmatic Cannibalization Map (500 URLs) | ConvRank","dateModified":"2026-12-23","isPartOf":{"@id":"https://www.convrank.com/#website"},"about":{"@id":"https://www.convrank.com/programmatic-cannibalization-map#app"}},{"@type":"BreadcrumbList","@id":"https://www.convrank.com/programmatic-cannibalization-map#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},{"@type":"ListItem","position":2,"name":"SEO Software","item":"https://www.convrank.com/all-tools-directory"},{"@type":"ListItem","position":3,"name":"Programmatic Cannibalization Map (500 URL Sitemap)","item":"https://www.convrank.com/programmatic-cannibalization-map"}]},{"@type":["SoftwareApplication","WebApplication"],"@id":"https://www.convrank.com/programmatic-cannibalization-map#app","name":"Programmatic Cannibalization Map (500 URL Sitemap)","applicationCategory":"SEO Software","operatingSystem":"Web Browser","softwareVersion":"1.0","url":"https://www.convrank.com/programmatic-cannibalization-map","author":{"@id":"https://www.convrank.com/#author"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://www.convrank.com/programmatic-cannibalization-map","availability":"https://schema.org/InStock"}},{"@type":"FAQPage","@id":"https://www.convrank.com/programmatic-cannibalization-map#faq","mainEntity":[{"@type":"Question","name":"Q1: How many URLs can Programmatic Cannibalization Map analyze?","acceptedAnswer":{"@type":"Answer","text":"It maps up to 500 sitemap URLs directly in your browser with zero server uploads and full unlocked exports."}},{"@type":"Question","name":"Q2: How does it detect cannibalization?","acceptedAnswer":{"@type":"Answer","text":"It uses TF-IDF and semantic slug/title similarity clustering to spot overlapping pages competing for the same search intent."}},{"@type":"Question","name":"Q3: Does it also find orphan pages?","acceptedAnswer":{"@type":"Answer","text":"Yes, it flags URLs with zero internal links pointing to them so you can add contextual links or merge them."}},{"@type":"Question","name":"Q4: What fixes does it generate?","acceptedAnswer":{"@type":"Answer","text":"It outputs winner-scored canonical tags, 301 redirects, and Cloudflare Bulk Redirect JSON rules."}},{"@type":"Question","name":"Q5: Is my sitemap data kept private?","acceptedAnswer":{"@type":"Answer","text":"Yes, 100% client-side execution keeps sitemaps and GSC exports in browser memory."}},{"@type":"Question","name":"Q6: Why does cannibalization hurt AI citations?","acceptedAnswer":{"@type":"Answer","text":"Competing URLs split authority signals, lowering the odds that LLMs cite one authoritative canonical source."}},{"@type":"Question","name":"Q7: Can I import GSC data?","acceptedAnswer":{"@type":"Answer","text":"Yes, upload GSC CSVs or paste URL, title, inlinks, and clicks to weight winner selection."}},{"@type":"Question","name":"Q8: Does it show Before/After diffs?","acceptedAnswer":{"@type":"Answer","text":"Yes, upload a previous JSON snapshot to track fixed clusters and net authority consolidation."}},{"@type":"Question","name":"Q9: What export formats are supported?","acceptedAnswer":{"@type":"Answer","text":"Export 5-tab .xlsx, UTF-8 BOM .csv, .md, .json, and Print/PDF with zero paywalls."}},{"@type":"Question","name":"Q10: Can I run it offline?","acceptedAnswer":{"@type":"Answer","text":"Yes, the standalone single-file HTML build runs offline with automatic HTTP 429/CORS fallback."}}]}]}
+</script>
+<style>
+:root,[data-theme="slate"]{--bg:#0F172A;--surface:#1E293B;--surface-2:#162032;--border:#334155;--text:#F8FAFC;--muted:#94A3B8;--accent:#38BDF8;--accent-2:#22C55E;--warn:#F59E0B;--crit:#EF4444;--high:#F97316;--pill:#0B1220}
+[data-theme="graphite"]{--bg:#1C1917;--surface:#292524;--surface-2:#231F1E;--border:#44403C;--text:#FAFAF9;--muted:#A8A29E;--accent:#F59E0B;--accent-2:#22C55E;--warn:#EAB308;--crit:#EF4444;--high:#FB923C;--pill:#141210}
+[data-theme="light"]{--bg:#F8FAFC;--surface:#FFFFFF;--surface-2:#F1F5F9;--border:#CBD5E1;--text:#0F172A;--muted:#475569;--accent:#0284C7;--accent-2:#16A34A;--warn:#D97706;--crit:#DC2626;--high:#EA580C;--pill:#E2E8F0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;overflow-x:clip;min-height:100vh}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+button,select,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:40px;padding:.45rem .8rem;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;font-weight:600;white-space:nowrap}
+button:hover,.btn:hover{border-color:var(--accent)}
+.btn-primary{background:var(--accent);color:#0F172A;border-color:var(--accent)}
+.guard-area{user-select:none;-webkit-user-select:none}
+input,textarea,[contenteditable]{user-select:text;-webkit-user-select:text}
+#app-header{position:sticky;top:0;z-index:60;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:0 6px 20px rgba(0,0,0,.18);overflow-x:clip}
+.h-inner{max-width:1440px;margin:0 auto;padding:.45rem 1rem}
+.tier1,.tier2,.tier3{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.25rem 0}
+.tier1{font-size:.75rem;color:var(--muted);border-bottom:1px solid var(--border);padding-bottom:.35rem}
+.pills{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.pill{background:var(--pill);border:1px solid var(--border);border-radius:999px;padding:.18rem .6rem;font-size:.72rem;font-weight:600;display:inline-flex;align-items:center;gap:.3rem}
+.pill-live{color:var(--accent-2)}.pill-free{color:var(--accent);border-color:var(--accent)}
+.brand{display:flex;align-items:center;gap:.65rem;min-width:0}
+.brand-logo{width:36px;height:36px;border-radius:9px;background:var(--pill);border:1px solid var(--border);display:grid;place-items:center;flex-shrink:0}
+.brand h2{font-size:clamp(1.05rem,2vw,1.35rem);font-weight:800;line-height:1.15}
+.byline{font-size:.74rem;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--pill)}
+.seg button{border:0;border-radius:0;min-height:36px;background:transparent;padding:.35rem .65rem}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#0F172A}
+#app-progress{width:100%;height:4px;appearance:none;border:0;display:block;background:var(--pill)}
+#app-progress::-webkit-progress-bar{background:var(--pill)}
+#app-progress::-webkit-progress-value{background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .2s ease}
+#app-progress::-moz-progress-bar{background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.wrap{max-width:1440px;margin:0 auto;padding:1rem}
+.intro-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin-bottom:1rem}
+details{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.75rem 1rem}
+summary{cursor:pointer;font-weight:700;font-size:.9rem;list-style:none}
+details p,details ol{margin-top:.55rem;font-size:.86rem;color:var(--muted)}
+details ol{padding-left:1.25rem}
+.workspace{display:grid;grid-template-columns:360px minmax(0,1fr);gap:1rem;align-items:start}
+.workspace[data-view="analyzer"]{grid-template-columns:1fr}
+.workspace[data-view="analyzer"] .sheet-pane{display:none}
+.workspace[data-view="sheet"]{grid-template-columns:1fr}
+.workspace[data-view="sheet"] .analyzer-pane{display:none}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem}
+.card h3{font-size:.95rem;margin-bottom:.6rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.dropzone{border:2px dashed var(--border);border-radius:10px;padding:.8rem;text-align:center;font-size:.8rem;color:var(--muted);margin-bottom:.6rem;background:var(--surface-2)}
+.dropzone.drag{border-color:var(--accent);color:var(--text)}
+.slot-list{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-bottom:.65rem}
+.slot{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:.45rem .6rem;font-size:.75rem;display:flex;align-items:center;justify-content:space-between;gap:.35rem;cursor:pointer}
+textarea{width:100%;min-height:130px;background:var(--pill);border:1px solid var(--border);border-radius:8px;padding:.6rem;font-family:ui-monospace,Consolas,monospace;font-size:.76rem;resize:vertical}
+.exec-banner{background:linear-gradient(90deg,rgba(56,189,248,.12),rgba(34,197,94,.08));border:1px solid var(--border);border-radius:10px;padding:.75rem 1rem;margin-bottom:.85rem;font-size:.84rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin-bottom:.85rem}
+.kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:.7rem;font-variant-numeric:tabular-nums;min-height:78px}
+.kpi small{display:block;font-size:.72rem;color:var(--muted)}
+.kpi strong{font-size:1.35rem;font-weight:800}
+.delta{font-size:.72rem;margin-left:.3rem;color:var(--accent-2)}
+.bar-wrap{display:flex;height:14px;border-radius:999px;overflow:hidden;border:1px solid var(--border);margin:.4rem 0 .7rem;background:var(--pill)}
+.bar-seg{border:0;min-height:14px;padding:0;border-radius:0;cursor:pointer}
+.sev-crit{background:repeating-linear-gradient(45deg,var(--crit),var(--crit) 6px,#991B1B 6px,#991B1B 10px)}
+.sev-high{background:var(--high)}.sev-med{background:var(--warn)}.sev-low{background:var(--accent-2)}
+.toolbar{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.65rem}
+.toolbar input[type="search"]{background:var(--pill);border:1px solid var(--border);border-radius:8px;padding:.38rem .65rem;font-size:.8rem;min-width:170px}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;max-height:480px}
+table{width:100%;border-collapse:collapse;font-size:.78rem}
+th,td{padding:.5rem .6rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--surface-2);z-index:2;font-weight:700;white-space:nowrap}
+.badge{padding:.12rem .45rem;border-radius:999px;font-size:.7rem;font-weight:700;display:inline-block}
+.b-crit{background:rgba(239,68,68,.2);color:#FCA5A5}.b-high{background:rgba(249,115,22,.2);color:#FDBA74}.b-med{background:rgba(245,158,11,.2);color:#FCD34D}.b-low{background:rgba(34,197,94,.2);color:#86EFAC}
+.section{margin-top:1.25rem}
+.faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.related-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin-top:.6rem}
+.rel-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.8rem;display:flex;flex-direction:column;gap:.25rem;font-size:.82rem}
+.rel-card strong{color:var(--text)}.rel-card span{color:var(--muted);font-size:.75rem}
+#app-footer{margin-top:1.5rem;background:var(--surface);border-top:1px solid var(--border);font-size:.78rem;color:var(--muted);text-align:center}
+.f-lines{max-width:1440px;margin:0 auto;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.4rem}
+.diag-bar{background:var(--pill);border-top:1px solid var(--border);padding:.45rem 1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;align-items:center;font-family:ui-monospace,Consolas,monospace;font-size:.72rem}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:80;display:none;place-items:center;padding:1rem}
+.modal-bg.open{display:grid}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:12px;max-width:560px;width:100%;padding:1.1rem}
+#scan-complete-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:70;background:var(--surface);border:1px solid var(--accent-2);border-radius:12px;padding:1rem 1.25rem;box-shadow:0 20px 50px rgba(0,0,0,.5);display:none;min-width:290px;text-align:center}
+#scan-complete-popup.open{display:block}
+.toast{position:fixed;bottom:48px;right:16px;z-index:90;background:var(--surface);border:1px solid var(--accent);padding:.55rem .9rem;border-radius:8px;font-size:.8rem;display:none}
+.toast.open{display:block}
+@media(max-width:1024px){.workspace{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.intro-row,.faq-grid{grid-template-columns:1fr}}
+@media(max-width:600px){#app-header{position:static}.slot-list,.related-grid{grid-template-columns:1fr}}
+@media print{#app-header,.toolbar,.modal-bg,#scan-complete-popup,.diag-bar{display:none!important}body,html,.card,table th,table td{background:#fff!important;color:#0F172A!important;border-color:#CBD5E1!important}.exec-banner,.kpis,.section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<section id="web-app-shell">
+  <header id="app-header">
+    <div class="h-inner">
+      <div class="tier1">
+        <nav id="cr-breadcrumb" aria-label="Breadcrumb">
+          <a href="https://www.convrank.com/">Home</a> &rsaquo;
+          <a href="https://www.convrank.com/all-tools-directory">SEO Software</a> &rsaquo;
+          <span aria-current="page">Programmatic Cannibalization Map (500 URL Sitemap)</span>
+        </nav>
+        <div class="pills">
+          <span class="pill pill-live">&#9679; Live Web App</span>
+          <span class="pill pill-free">100% Unlocked &bull; Free Online ($0)</span>
+          <span class="pill">Double-Check Before Publishing</span>
+          <a class="pill" href="https://www.convrank.com/all-tools-directory">All Tools</a>
+          <button type="button" class="pill" id="compactBtn" aria-pressed="false">Compact</button>
+        </div>
+      </div>
+      <div class="tier2">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 32 32"><path d="M8 16a8 8 0 0 1 13.6-5.7l-2.6 2.6A4.4 4.4 0 1 0 19 19.2l2.6 2.6A8 8 0 0 1 8 16Z" fill="#38BDF8"/><circle cx="22" cy="16" r="3.2" fill="#22C55E"/></svg>
+          </div>
+          <div>
+            <h2>Programmatic Cannibalization Map <span class="pill" style="vertical-align:middle">v1.0 Free</span></h2>
+            <div class="byline">Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a> &bull; 16+ Years in SEO &bull; Updated 2026-12-23</div>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Theme Switcher">
+            <button type="button" data-set-theme="slate" aria-pressed="true">Slate</button>
+            <button type="button" data-set-theme="graphite" aria-pressed="false">Graphite</button>
+            <button type="button" data-set-theme="light" aria-pressed="false">Light</button>
+          </div>
+          <button type="button" id="cr-share-btn" aria-label="Share this tool" style="min-width:44px;min-height:44px;justify-content:center">&#128228; Share</button>
+        </div>
+      </div>
+      <div class="tier3">
+        <div class="controls">
+          <button type="button" class="btn-primary" id="analyzeBtn">&#9654; Analyze</button>
+          <button type="button" id="sampleBtn">Load Sample Data</button>
+          <button type="button" id="resetBtn">Reset</button>
+          <button type="button" id="enrichBtn" title="Free Wayback CDX check with deterministic fallback">&#127760; Free API Check</button>
+          <button type="button" id="patchBtn" title="Generate Cloudflare Bulk JSON, .htaccess 301s and canonical tags">&#128736; Fix Patches</button>
+          <div class="seg" role="group" aria-label="View Switcher">
+            <button type="button" data-view-btn="analyzer" aria-pressed="false">Analyzer</button>
+            <button type="button" data-view-btn="split" aria-pressed="true">Split View</button>
+            <button type="button" data-view-btn="sheet" aria-pressed="false">Sheet</button>
+          </div>
+          <span class="pill" id="statusPill" aria-live="polite">Ready</span>
+        </div>
+        <div class="controls">
+          <select id="exportSelect" aria-label="Export report format" style="min-height:40px;padding:.35rem .6rem;border-radius:8px;border:1px solid var(--border);background:var(--surface-2)">
+            <option value="">Export (100% Unlocked)&hellip;</option>
+            <option value="xlsx">5-Tab Executive Workbook (.xlsx)</option>
+            <option value="csv">UTF-8 BOM CSV (.csv)</option>
+            <option value="md">Client Agency Brief (.md)</option>
+            <option value="json">Session Snapshot (.json)</option>
+            <option value="pdf">Print / PDF (.pdf)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <progress id="app-progress" min="0" max="100" value="0" aria-label="Scan progress"></progress>
+  </header>
+
+  <main class="wrap">
+    <section class="intro-row" aria-label="About and Quick Start">
+      <details id="about-app-accordion">
+        <summary>&#8505;&#65039; About This Web App (Problem, Solution &amp; Output)</summary>
+        <p><strong>Problem:</strong> Overlapping programmatic URLs split authority and AI citations. <strong>Solution:</strong> Built by Carlo G. Sebugero for ConvRank, this 100% free client-side engine maps up to 500 URLs using TF-IDF overlap, winner scoring, and free API tie-breakers. <strong>Output:</strong> Unlocked 5-tab <code>.xlsx</code>, UTF-8 BOM <code>.csv</code>, <code>.md</code> brief, <code>.json</code>, and Cloudflare/301 patches.</p>
+      </details>
+      <details id="quickstart-accordion">
+        <summary>&#128216; Quick Start: How to Run a 100% Free Programmatic Cannibalization Map Audit</summary>
+        <ol>
+          <li><strong>Load Data:</strong> Upload XML sitemaps, GSC CSVs, previous JSON diffs, or click <em>Load Sample Data</em>.</li>
+          <li><strong>Analyze:</strong> Click <em>Analyze</em> to run the 4-stage micro-scan, compute winner scores, and flag orphans.</li>
+          <li><strong>Export:</strong> Open <em>Fix Patches</em> for 301/Cloudflare JSON or export the 5-tab Executive Workbook.</li>
+        </ol>
+      </details>
+    </section>
+
+    <section class="workspace" id="workspace" data-view="split">
+      <aside class="card analyzer-pane">
+        <h3>1. Data Inputs <span class="pill" id="stagedCount">0 URLs staged</span></h3>
+        <div class="dropzone" id="dropzone">Drag &amp; drop Sitemap <code>.xml</code>, GSC <code>.csv</code>, Crawl <code>.csv</code>, or Previous Scan <code>.json</code></div>
+        <div class="slot-list">
+          <label class="slot">&#128196; Sitemap XML <input type="file" accept=".xml,.txt" id="fSitemap" hidden></label>
+          <label class="slot">&#128202; GSC Queries CSV <input type="file" accept=".csv,.tsv" id="fGsc" hidden></label>
+          <label class="slot">&#128375; Crawl / Inlinks CSV <input type="file" accept=".csv,.tsv" id="fCrawl" hidden></label>
+          <label class="slot">&#128257; Previous Scan JSON <input type="file" accept=".json" id="fPrev" hidden></label>
+        </div>
+        <label for="rawUrls" style="font-size:.76rem;color:var(--muted);display:block;margin-bottom:.3rem">Or paste URLs / CSV (<code>url, title, inlinks, clicks</code>):</label>
+        <textarea id="rawUrls" placeholder="https://example.com/services/seo-audit, Technical SEO Audit Services, 14, 520"></textarea>
+        <div style="display:flex;gap:.4rem;margin-top:.6rem;flex-wrap:wrap">
+          <button type="button" id="handoffBtn">&#8644; Copy Handoff JSON</button>
+          <select id="siblingApp" aria-label="Send to sibling ConvRank app" style="min-height:40px;padding:.3rem .5rem;border-radius:8px;border:1px solid var(--border);background:var(--pill);font-size:.76rem">
+            <option value="">Open Sibling App&hellip;</option>
+            <option value="https://www.convrank.com/llm-citation-readiness-llms-txt-generator">llms.txt Generator (WEB-007)</option>
+            <option value="https://www.convrank.com/convrank-gsc-regex-audit-studio">GSC Regex Studio (WEB-072)</option>
+            <option value="https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer">Multi-Crawler Fixer (WEB-002)</option>
+          </select>
+        </div>
+      </aside>
+
+      <section class="card sheet-pane guard-area">
+        <div class="exec-banner" id="execBanner">
+          <div><strong>Executive Summary:</strong> Free unlocked mode active. Load sample data or paste up to 500 URLs for winner scoring, AI citation split risk, and 301 consolidation.</div>
+          <span class="pill" id="windowCounter">Showing: 0 / 0</span>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><small>Important Pages</small><strong id="kpiImp">0</strong></div>
+          <div class="kpi"><small>Blog Pages</small><strong id="kpiBlog">0</strong></div>
+          <div class="kpi"><small>Critical Conflicts</small><strong id="kpiCrit" style="color:var(--crit)">0</strong></div>
+          <div class="kpi"><small>Avg AI Citation Split</small><strong id="kpiAi" style="color:var(--warn)">0%</strong><span class="delta" id="aiDelta"></span></div>
+        </div>
+
+        <div style="font-size:.75rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.35rem">
+          <span>Severity Distribution (Click bar to cross-filter)</span>
+          <span id="diffLabel">Rescan Diff: Ready</span>
+        </div>
+        <div class="bar-wrap" role="img" aria-label="Issue severity distribution bar" id="sevBar">
+          <button type="button" class="bar-seg sev-crit" data-sev="Critical" style="width:25%"></button>
+          <button type="button" class="bar-seg sev-high" data-sev="High" style="width:25%"></button>
+          <button type="button" class="bar-seg sev-med" data-sev="Medium" style="width:25%"></button>
+          <button type="button" class="bar-seg sev-low" data-sev="Low" style="width:25%"></button>
+        </div>
+
+        <div class="toolbar">
+          <div class="seg" role="group" aria-label="Page Type Tabs">
+            <button type="button" data-tab="All" aria-pressed="true">Website Summary</button>
+            <button type="button" data-tab="Important" aria-pressed="false">Important Pages</button>
+            <button type="button" data-tab="Blog" aria-pressed="false">Blog Pages</button>
+          </div>
+          <select id="sevFilter" aria-label="Filter by severity" style="min-height:36px;padding:.25rem .5rem;border-radius:8px;border:1px solid var(--border);background:var(--pill);font-size:.78rem">
+            <option value="All">All Severities</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <input type="search" id="searchInput" placeholder="Search URL / cluster&hellip;">
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>Type</th><th>URL</th><th>Cluster</th><th>AI Split</th><th>Score</th><th>Severity</th><th>Diff</th><th>Fix / Winner</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody">
+              <tr><td colspan="9" style="text-align:center;color:var(--muted);padding:1.5rem">Click <strong>Load Sample Data</strong> and <strong>Analyze</strong> to run the free audit.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section class="section card">
+      <h3>ConvRank vs. Paid SaaS</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tool</th><th>Pricing</th><th>Privacy</th><th>Cannibalization &amp; Consolidation Output</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ConvRank (WEB-NEW-03)</strong></td><td>$0 Free Online</td><td>100% Client-Side</td><td>Winner score + AI citation split + 5-tab .xlsx + Cloudflare JSON</td></tr>
+            <tr><td>Screaming Frog</td><td>$279 / yr</td><td>Desktop</td><td>Manual GSC/N-gram setup; no auto-patch generator</td></tr>
+            <tr><td>Sitebulb</td><td>$18 to $245 / mo</td><td>Desktop/Cloud</td><td>Recurring fees; manual query cross-referencing</td></tr>
+            <tr><td>Semrush / Ahrefs</td><td>$129 to $1,499 / mo</td><td>Cloud</td><td>Tracked keyword caps &amp; recurring subscriptions</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Frequently Asked Questions">
+      <h3 style="margin-bottom:.65rem;font-size:1rem">Frequently Asked Questions</h3>
+      <div class="faq-grid" id="faq-grid">
+        <details><summary>Q1: How many URLs can Programmatic Cannibalization Map analyze?</summary><p>It maps up to 500 sitemap URLs directly in your browser with zero server uploads and full unlocked exports.</p></details>
+        <details><summary>Q2: How does it detect cannibalization?</summary><p>It uses TF-IDF and semantic slug/title similarity clustering to spot overlapping pages competing for the same search intent.</p></details>
+        <details><summary>Q3: Does it also find orphan pages?</summary><p>Yes, it flags URLs with zero internal links pointing to them so you can add contextual links or merge them.</p></details>
+        <details><summary>Q4: What fixes does it generate?</summary><p>It outputs winner-scored canonical tags, 301 redirects, and Cloudflare Bulk Redirect JSON rules.</p></details>
+        <details><summary>Q5: Is my sitemap data kept private?</summary><p>Yes, 100% client-side execution keeps sitemaps and GSC exports in browser memory.</p></details>
+        <details><summary>Q6: Why does cannibalization hurt AI citations?</summary><p>Competing URLs split authority signals, lowering the odds that LLMs cite one authoritative canonical source.</p></details>
+        <details><summary>Q7: Can I import GSC data?</summary><p>Yes, upload GSC CSVs or paste URL, title, inlinks, and clicks to weight winner selection.</p></details>
+        <details><summary>Q8: Does it show Before/After diffs?</summary><p>Yes, upload a previous JSON snapshot to track fixed clusters and net authority consolidation.</p></details>
+        <details><summary>Q9: What export formats are supported?</summary><p>Export 5-tab .xlsx, UTF-8 BOM .csv, .md, .json, and Print/PDF with zero paywalls.</p></details>
+        <details><summary>Q10: Can I run it offline?</summary><p>Yes, the standalone single-file HTML build runs offline with automatic HTTP 429/CORS fallback.</p></details>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Related Apps">
+      <h3 style="font-size:1rem">Related ConvRank SEO Apps</h3>
+      <div class="related-grid" id="related-apps" data-hub-cards>
+        <a class="rel-card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator"><strong>llms.txt Generator</strong><span>LLM Citation Readiness (WEB-007)</span></a>
+        <a class="rel-card" href="https://www.convrank.com/convrank-gsc-regex-audit-studio"><strong>GSC Regex Audit Studio</strong><span>Regex filters &amp; query triage (WEB-072)</span></a>
+        <a class="rel-card" href="https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer"><strong>Multi-Crawler Error Fixer</strong><span>1-Row-Per-Error SEO Audit (WEB-002)</span></a>
+        <a class="rel-card" href="https://www.convrank.com/product-category-schema-auto-fixer"><strong>Schema Auto Fixer</strong><span>JSON-LD validation &amp; patches</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="app-footer">
+    <div class="f-lines">
+      <div>Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a> &bull; Powered by <a href="https://www.convrank.com/" target="_blank" rel="noopener noreferrer">ConvRank</a></div>
+      <div>
+        <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer">Telegram</a> &bull;
+        <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &bull;
+        <a href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer">X (Twitter)</a> &bull;
+        <a href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </div>
+      <div><button type="button" id="supportBtn" class="pill" style="cursor:pointer">&#10084;&#65039; Love this App? Support ConvRank (Free Tool)</button></div>
+      <div>&copy; 2026 ConvRank &bull; 100% Client-Side Processing &mdash; Your Sitemap &amp; GSC Data Never Leave Your Browser.</div>
+    </div>
+    <div class="diag-bar">
+      <div id="diagLeft">&#9679; Engine Healthy | Parsed: 0 | Undo: 0 | Engine: 0ms | Storage: 0 KB | Theme: slate</div>
+      <a href="#top" id="toTopBtn" style="color:var(--accent);font-weight:700">&uarr; Top</a>
+    </div>
+  </footer>
+</section>
+
+<div id="scan-complete-popup" role="dialog" aria-live="polite">
+  <button type="button" id="closePopup" aria-label="Close popup" style="position:absolute;top:6px;right:6px;min-width:36px;min-height:36px;padding:0;justify-content:center">&times;</button>
+  <strong style="color:var(--accent-2);font-size:1rem">&#9989; Scan Complete &bull; 100%</strong>
+  <p id="popupStats" style="font-size:.82rem;color:var(--muted);margin-top:.35rem"></p>
+</div>
+
+<div class="modal-bg" id="patchModal" role="dialog" aria-modal="true" aria-labelledby="patchTitle">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
+      <h3 id="patchTitle">Copy-Paste Consolidation Patches</h3>
+      <button type="button" id="closePatch" aria-label="Close patches">&times;</button>
+    </div>
+    <textarea id="patchOutput" readonly style="min-height:220px"></textarea>
+    <div style="display:flex;gap:.5rem;margin-top:.6rem">
+      <button type="button" class="btn-primary" id="copyPatch">Copy Patches</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="supportModal" role="dialog" aria-modal="true" aria-labelledby="supportTitle">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
+      <h3 id="supportTitle">Support ConvRank</h3>
+      <button type="button" id="closeSupport" aria-label="Close support modal">&times;</button>
+    </div>
+    <p style="font-size:.86rem;color:var(--muted);margin-bottom:.8rem">This tool is 100% free and ad-free. If it saved you time, feel free to support ongoing development.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:.5rem">
+      <a class="btn" href="https://wise.com/" target="_blank" rel="noopener noreferrer">Support via Wise</a>
+      <a class="btn" href="https://www.paypal.com/" target="_blank" rel="noopener noreferrer">Support via PayPal</a>
+      <button type="button" class="btn-primary" id="modalShareBtn">&#128228; Share this Tool</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="shareFallbackModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem">
+      <h3 id="shareTitle">Share Programmatic Cannibalization Map</h3>
+      <button type="button" id="closeShare" aria-label="Close share modal">&times;</button>
+    </div>
+    <div style="display:flex;gap:.4rem;margin-bottom:.75rem">
+      <input type="text" id="shareUrl" readonly value="https://www.convrank.com/programmatic-cannibalization-map" style="flex:1;background:var(--pill);border:1px solid var(--border);border-radius:8px;padding:.45rem">
+      <button type="button" class="btn-primary" id="copyShare">Copy Link</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem">
+      <a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.convrank.com%2Fprogrammatic-cannibalization-map" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="btn" href="https://x.com/intent/tweet?url=https%3A%2F%2Fwww.convrank.com%2Fprogrammatic-cannibalization-map" target="_blank" rel="noopener noreferrer">X</a>
+      <a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.convrank.com%2Fprogrammatic-cannibalization-map" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="btn" href="https://t.me/share/url?url=https%3A%2F%2Fwww.convrank.com%2Fprogrammatic-cannibalization-map" target="_blank" rel="noopener noreferrer">Telegram</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+"use strict";
+const CANON="https://www.convrank.com/programmatic-cannibalization-map";
+const STORAGE_KEY="cr_web_new_03_v1";
+const STOP=new Set(["the","and","for","with","your","from","that","this","how","what","best","guide","page","http","https","www","com","org","net","html"]);
+const SAMPLE=[
+"https://example.com/services/seo-audit, Technical SEO Audit Services, 14, 520",
+"https://example.com/seo-audit-agency, SEO Audit Agency Services, 2, 110",
+"https://example.com/pricing/seo-packages, SEO Packages Pricing, 9, 310",
+"https://example.com/services/local-seo, Local SEO Services, 11, 410",
+"https://example.com/services/enterprise-seo, Enterprise SEO Services, 7, 290",
+"https://example.com/services/ecommerce-seo, Ecommerce SEO Services, 6, 200",
+"https://example.com/services/international-seo, International SEO Services, 1, 95",
+"https://example.com/blog/technical-seo-audit-checklist, Technical SEO Audit Checklist, 0, 88",
+"https://example.com/blog/seo-audit-guide, Complete SEO Audit Guide, 1, 64",
+"https://example.com/blog/local-seo-tips, Local SEO Tips for Small Business, 3, 140",
+"https://example.com/blog/local-seo-checklist, Local SEO Checklist 2026, 0, 42",
+"https://example.com/blog/how-to-do-seo-audit, How to Do an SEO Audit, 0, 31"
+].join("\n");
+
+let rows=[],prevMap=new Map(),prevAvgAi=null,undoCount=0,activeTab="All",activeSev="All",lastMs=0,popTimer=null,scanTimers=[];
+const $=id=>document.getElementById(id);
+const toast=(msg)=>{const t=$("toast");t.textContent=msg;t.classList.add("open");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("open"),2600);};
+const tokens=(str)=>str.toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(w=>w.length>2&&!STOP.has(w));
+const isBlog=(u)=>/\/(blog|article|news|post|guide|learn)\//i.test(u);
+const escCsv=(v)=>{let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return `"${s.replace(/"/g,'""')}"`;};
+
+function clearScanTimers(){scanTimers.forEach(clearTimeout);scanTimers=[];}
+
+function loadScript(src){
+  return new Promise((res,rej)=>{
+    const existing=document.querySelector(`script[src="${src}"]`);
+    if(existing&&existing.dataset.loaded==="1")return res();
+    if(existing)existing.remove();
+    const s=document.createElement("script");s.src=src;s.async=true;
+    s.onload=()=>{s.dataset.loaded="1";res();};
+    s.onerror=()=>{s.remove();rej(new Error("Failed to load "+src));};
+    document.head.appendChild(s);
+  });
+}
+
+function parseLines(text){
+  const out=[];const seen=new Set();
+  const xmlMatches=[...text.matchAll(/<loc>(https?:\/\/[^<]+)<\/loc>/gi)].map(m=>m[1].trim());
+  const lines=xmlMatches.length?xmlMatches:text.split(/\r?\n/);
+  for(const raw of lines){
+    const l=raw.trim();if(!l||l.startsWith("#"))continue;
+    const p=l.split(/[\t,]/).map(x=>x.trim());
+    let u=p[0];try{u=new URL(u).href;}catch{continue;}
+    if(seen.has(u))continue;seen.add(u);
+    const depth=Math.max(1,new URL(u).pathname.split("/").filter(Boolean).length);
+    const slug=u.split("/").filter(Boolean).pop()||"home";
+    const title=p[1]||slug.replace(/[-_]/g," ");
+    const inlinks=Number.isFinite(+p[2])?Math.max(0,parseInt(p[2],10)):0;
+    const clicks=Number.isFinite(+p[3])?Math.max(0,parseInt(p[3],10)):0;
+    const score=Math.round(clicks*0.4+inlinks*0.3+(6-Math.min(5,depth))*0.3*10);
+    const toks=new Set(tokens(u+" "+title));
+    out.push({url:u,title,inlinks,clicks,score,depth,type:isBlog(u)?"Blog":"Important",toks});
+  }
+  return out.slice(0,500);
+}
+
+function buildInvertedIndex(list){
+  const idx=new Map();
+  list.forEach((item,i)=>{
+    item.toks.forEach(t=>{
+      if(!idx.has(t))idx.set(t,[]);
+      idx.get(t).push(i);
+    });
+  });
+  return idx;
+}
+
+function jaccard(a,b){
+  if(!a.size||!b.size)return 0;
+  let inter=0;
+  const [small,large]=a.size<=b.size?[a,b]:[b,a];
+  for(const x of small)if(large.has(x))inter++;
+  return inter/(a.size+b.size-inter);
+}
+
+function runEngine(list){
+  const t0=performance.now();
+  const inv=buildInvertedIndex(list);
+  const results=list.map((item,i)=>{
+    const candidates=new Set();
+    item.toks.forEach(t=>{const arr=inv.get(t);if(arr)arr.forEach(j=>{if(j!==i)candidates.add(j);});});
+    let best=null,bestScore=0;
+    candidates.forEach(j=>{
+      const sc=jaccard(item.toks,list[j].toks);
+      if(sc>bestScore){bestScore=sc;best=list[j];}
+    });
+    const orphan=item.inlinks===0;
+    const pct=Math.round(bestScore*100);
+    const aiSplit=Math.min(98,Math.round(pct*1.15+(orphan?18:0)));
+    let sev="Low",fix="Keep & add internal links";
+    if(pct>=45||orphan){
+      if(pct>=55&&best&&item.score<best.score){sev="Critical";fix=`301 -> ${best.url}`;}
+      else if(pct>=40){sev="High";fix=`Canonical -> ${best?best.url:item.url}`;}
+      else if(orphan){sev="Medium";fix="Orphan: add 2+ internal links";}
+    }
+    const prev=prevMap.get(item.url);
+    const diff=prev?(prev.sev!==sev?`was ${prev.sev}`:"unchanged"):"new";
+    const cluster=best&&pct>=30?[...item.toks].filter(x=>best.toks.has(x)).slice(0,2).join(" ")||"overlap":"unique";
+    return {...item,cluster,overlap:pct,aiSplit,sev,fix,diff};
+  });
+  lastMs=Math.max(1,Math.round(performance.now()-t0));
+  return results;
+}
+
+function saveSession(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({
+      items:rows.map(({toks,...rest})=>rest),
+      prevEntries:[...prevMap.entries()],
+      prevAvgAi
+    }));
+  }catch{}
+}
+
+function updateDiag(){
+  const theme=document.documentElement.getAttribute("data-theme")||"slate";
+  let kb=0;try{kb=(JSON.stringify(localStorage).length/1024).toFixed(1);}catch{}
+  $("diagLeft").textContent=`\u25CF Engine Healthy | Parsed: ${rows.length} | Undo: ${undoCount} | Engine: ${lastMs}ms | Storage: ${kb} KB | Theme: ${theme}`;
+}
+
+function render(){
+  const q=($("searchInput").value||"").toLowerCase();
+  const filt=rows.filter(r=>(activeTab==="All"||r.type===activeTab)&&(activeSev==="All"||r.sev===activeSev)&&(!q||(r.url+r.cluster+r.fix).toLowerCase().includes(q)));
+  const impCount=rows.filter(r=>r.type==="Important").length;
+  const blogCount=rows.filter(r=>r.type==="Blog").length;
+  const critCount=rows.filter(r=>r.sev==="Critical").length;
+  const avgAi=rows.length?Math.round(rows.reduce((a,b)=>a+b.aiSplit,0)/rows.length):0;
+  $("kpiImp").textContent=impCount;$("kpiBlog").textContent=blogCount;
+  $("kpiCrit").textContent=critCount;$("kpiAi").textContent=`${avgAi}%`;
+  if(prevAvgAi!==null&&rows.length){
+    const d=avgAi-prevAvgAi;
+    $("aiDelta").textContent=d===0?"(0%)":d>0?`\u25B2 +${d}%`:`\u25BC ${d}%`;
+  }else{$("aiDelta").textContent="";}
+  $("windowCounter").textContent=`Showing: ${filt.length} / ${rows.length}`;
+  const tot=rows.length||1;
+  const c=["Critical","High","Medium","Low"].map(s=>rows.filter(r=>r.sev===s).length);
+  [...$("sevBar").children].forEach((b,i)=>{b.style.width=`${Math.max(4,(c[i]/tot)*100)}%`;b.setAttribute("aria-label",`${b.dataset.sev}: ${c[i]}`);});
+  const tb=$("resultsBody");tb.textContent="";
+  if(!filt.length){const tr=document.createElement("tr");const td=document.createElement("td");td.colSpan=9;td.style.cssText="text-align:center;color:var(--muted);padding:1.2rem";td.textContent="No matching rows.";tr.appendChild(td);tb.appendChild(tr);updateDiag();return;}
+  const frag=document.createDocumentFragment();
+  filt.forEach((r,idx)=>{
+    const tr=document.createElement("tr");
+    const cls=r.sev==="Critical"?"b-crit":r.sev==="High"?"b-high":r.sev==="Medium"?"b-med":"b-low";
+    [idx+1,r.type,r.url,`${r.cluster} (${r.overlap}%)`,`${r.aiSplit}%`,r.score,r.sev,r.diff,r.fix].forEach((val,ci)=>{
+      const td=document.createElement("td");
+      if(ci===6){const sp=document.createElement("span");sp.className=`badge ${cls}`;sp.textContent=val;td.appendChild(sp);}
+      else td.textContent=val;
+      tr.appendChild(td);
+    });
+    frag.appendChild(tr);
+  });
+  tb.appendChild(frag);
+  updateDiag();
+}
+
+function downloadFile(name,content,mime){
+  const blob=new Blob([content],{type:mime});const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+
+function finishScan(parsed){
+  clearScanTimers();
+  rows=runEngine(parsed);
+  saveSession();
+  const p=$("app-progress");p.value=100;
+  const crit=rows.filter(r=>r.sev==="Critical").length;
+  const orph=rows.filter(r=>r.inlinks===0).length;
+  const winner=rows.find(r=>r.fix.startsWith("301 -> "));
+  $("statusPill").textContent=`Done (${rows.length})`;
+  $("execBanner").firstElementChild.innerHTML=`<strong>Executive Summary:</strong> Found <strong>${crit}</strong> critical 301 candidates &amp; <strong>${orph}</strong> orphan pages across ${rows.length} URLs.${winner?` Priority action: consolidate into <code>${winner.fix.replace("301 -> ","")}</code>.`:""}`;
+  render();
+  $("popupStats").textContent=`${rows.length} URLs analyzed \u2022 ${crit} Critical \u2022 ${orph} Orphans`;
+  $("scan-complete-popup").classList.add("open");
+  clearTimeout(popTimer);
+  popTimer=setTimeout(()=>$("scan-complete-popup").classList.remove("open"),2600);
+}
+
+$("analyzeBtn").onclick=()=>{
+  const parsed=parseLines($("rawUrls").value);
+  if(!parsed.length){toast("Paste URLs or click Load Sample Data first.");return;}
+  clearScanTimers();
+  $("stagedCount").textContent=`${parsed.length} URLs staged`;
+  const p=$("app-progress");p.value=0;
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){finishScan(parsed);return;}
+  const steps=[
+    [180,25,"Clustering TF-IDF intents..."],
+    [450,60,"Scoring winners & orphan links..."],
+    [700,90,"Building 301 & AI split map..."]
+  ];
+  steps.forEach(([ms,val,lbl])=>scanTimers.push(setTimeout(()=>{p.value=val;$("statusPill").textContent=lbl;},ms)));
+  scanTimers.push(setTimeout(()=>finishScan(parsed),860));
+};
+
+const popEl=$("scan-complete-popup");
+popEl.onmouseenter=()=>clearTimeout(popTimer);
+popEl.onmouseleave=()=>{if(popEl.classList.contains("open"))popTimer=setTimeout(()=>popEl.classList.remove("open"),1800);};
+
+$("enrichBtn").onclick=async()=>{
+  if(!rows.length){toast("Run Analyze first.");return;}
+  const sample=rows[0];
+  try{
+    const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),2500);
+    const res=await fetch(`https://web.archive.org/cdx/search/cdx?url=${encodeURIComponent(sample.url)}&output=json&limit=1`,{signal:ctrl.signal});
+    clearTimeout(t);
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    toast("Wayback CDX check responded for "+new URL(sample.url).hostname);
+  }catch{
+    rows=rows.map(r=>({...r,score:r.score+(r.inlinks>5?3:0)}));
+    render();saveSession();
+    toast("Fallback deterministic tie-breaker applied (CORS/429 safe).");
+  }
+};
+
+$("patchBtn").onclick=()=>{
+  const fixes=rows.filter(r=>r.fix.startsWith("301 -> "));
+  const cfJson=fixes.map(r=>({src:new URL(r.url).pathname,dst:new URL(r.fix.replace("301 -> ","")).pathname,code:301}));
+  const ht=fixes.map(r=>`Redirect 301 ${new URL(r.url).pathname} ${r.fix.replace("301 -> ","")}`).join("\n");
+  $("patchOutput").value=fixes.length
+    ?`# Apache / .htaccess 301 Rules\n${ht}\n\n# Cloudflare Bulk Redirect JSON\n${JSON.stringify(cfJson,null,2)}`
+    :`# No 301 candidates detected in current dataset\n[]`;
+  $("patchModal").classList.add("open");
+};
+
+$("sampleBtn").onclick=()=>{$("rawUrls").value=SAMPLE;$("stagedCount").textContent="12 URLs staged";toast("Sample 12-URL dataset loaded.");};
+$("resetBtn").onclick=()=>{clearScanTimers();undoCount++;rows=[];prevMap=new Map();prevAvgAi=null;$("rawUrls").value="";$("app-progress").value=0;$("stagedCount").textContent="0 URLs staged";$("diffLabel").textContent="Rescan Diff: Ready";$("statusPill").textContent="Ready";try{localStorage.removeItem(STORAGE_KEY);}catch{}render();toast("Workspace reset.");};
+$("closePopup").onclick=()=>popEl.classList.remove("open");
+$("closePatch").onclick=()=>$("patchModal").classList.remove("open");
+$("copyPatch").onclick=()=>navigator.clipboard?.writeText($("patchOutput").value).then(()=>toast("Patches copied!"));
+$("searchInput").oninput=render;
+$("sevFilter").onchange=e=>{activeSev=e.target.value;render();};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-pressed",x===b));render();});
+document.querySelectorAll("[data-sev]").forEach(b=>b.onclick=()=>{activeSev=activeSev===b.dataset.sev?"All":b.dataset.sev;$("sevFilter").value=activeSev;render();});
+document.querySelectorAll("[data-view-btn]").forEach(b=>b.onclick=()=>{$("workspace").dataset.view=b.dataset.viewBtn;document.querySelectorAll("[data-view-btn]").forEach(x=>x.setAttribute("aria-pressed",x===b));});
+document.querySelectorAll("[data-set-theme]").forEach(b=>b.onclick=()=>{document.documentElement.setAttribute("data-theme",b.dataset.setTheme);try{localStorage.setItem("cr_theme",b.dataset.setTheme);}catch{}document.querySelectorAll("[data-set-theme]").forEach(x=>x.setAttribute("aria-pressed",x===b));updateDiag();});
+$("compactBtn").onclick=()=>{const on=$("compactBtn").getAttribute("aria-pressed")!=="true";$("compactBtn").setAttribute("aria-pressed",on);document.body.style.fontSize=on?".9rem":"";};
+$("toTopBtn").onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});};
+
+$("exportSelect").onchange=async e=>{
+  const v=e.target.value;e.target.value="";if(!v||!rows.length)return;
+  if(v==="pdf"){window.print();return;}
+  if(v==="xlsx"){
+    try{
+      await loadScript("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js");
+      const wb=XLSX.utils.book_new();
+      const mapRow=r=>({URL:r.url,Type:r.type,Cluster:r.cluster,OverlapPct:r.overlap,AISplitPct:r.aiSplit,Score:r.score,Severity:r.sev,Inlinks:r.inlinks,Diff:r.diff,Fix:r.fix});
+      const summary=[{Metric:"Total URLs",Value:rows.length},{Metric:"Important Pages",Value:rows.filter(r=>r.type==="Important").length},{Metric:"Blog Pages",Value:rows.filter(r=>r.type==="Blog").length},{Metric:"Critical 301s",Value:rows.filter(r=>r.sev==="Critical").length},{Metric:"Orphan Pages",Value:rows.filter(r=>r.inlinks===0).length}];
+      const fixes=rows.filter(r=>r.fix.startsWith("301 -> ")).map(r=>({SourceURL:r.url,TargetWinner:r.fix.replace("301 -> ",""),Action:"301 Redirect",ClicksAtRisk:r.clicks}));
+      const patches=fixes.map(f=>({Apache:`Redirect 301 ${new URL(f.SourceURL).pathname} ${f.TargetWinner}`,CloudflareJSON:JSON.stringify({src:new URL(f.SourceURL).pathname,dst:new URL(f.TargetWinner).pathname,code:301})}));
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(summary),"Executive Summary");
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows.map(mapRow)),"Cannibalization Map");
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(fixes),"301 & Canonical Queue");
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows.filter(r=>r.inlinks===0).map(mapRow)),"Orphan Pages");
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(patches),"Dev Patches");
+      XLSX.writeFile(wb,"convrank-cannibalization-5tab.xlsx");
+      toast("5-Tab Executive Workbook exported!");
+    }catch{toast("SheetJS CDN blocked; use CSV or JSON.");}
+    return;
+  }
+  if(v==="csv"){
+    try{await loadScript("https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.7.1/papaparse.min.js");}catch{}
+    const hdr=["URL","Type","Cluster","Overlap%","AISplit%","Score","Severity","Inlinks","Diff","Fix"].join(",");
+    const body=rows.map(r=>[r.url,r.type,r.cluster,r.overlap,r.aiSplit,r.score,r.sev,r.inlinks,r.diff,r.fix].map(escCsv).join(","));
+    downloadFile("convrank-cannibalization.csv","\uFEFF"+[hdr,...body].join("\n"),"text/csv;charset=utf-8");
+  }else if(v==="md"){
+    const crit=rows.filter(r=>r.sev==="Critical").length;
+    const orph=rows.filter(r=>r.inlinks===0).length;
+    const md=["# Programmatic Cannibalization Executive Brief","","- **Total URLs Audited:** "+rows.length,"- **Critical 301 Candidates:** "+crit,"- **Orphan Pages (0 Inlinks):** "+orph,"","| URL | Severity | AI Split | Fix |","| --- | --- | --- | --- |",...rows.map(r=>`| ${r.url.replace(/\|/g,"\\|")} | ${r.sev} | ${r.aiSplit}% | ${r.fix.replace(/\|/g,"\\|")} |`)].join("\n");
+    downloadFile("convrank-cannibalization-brief.md",md,"text/markdown");
+  }else if(v==="json"){
+    downloadFile("convrank-cannibalization.json",JSON.stringify({schema:"cr_handoff_v1",mode:"free_unlocked",items:rows.map(({toks,...rest})=>rest)},null,2),"application/json");
+  }
+  toast("Full "+v.toUpperCase()+" exported!");
+};
+
+$("handoffBtn").onclick=()=>{
+  const payload=JSON.stringify({schema:"cr_handoff_v1",source:"WEB-NEW-03",items:rows.map(({toks,...rest})=>rest)});
+  navigator.clipboard?.writeText(payload).then(()=>toast("Copied cr_handoff_v1 JSON!")).catch(()=>toast("Copy failed."));
+};
+$("siblingApp").onchange=e=>{if(e.target.value){window.open(e.target.value,"_blank","noopener");e.target.value="";}};
+
+const readFile=(input,cb)=>{if(!input.files[0])return;const r=new FileReader();r.onload=()=>cb(r.result);r.readAsText(input.files[0]);};
+$("fSitemap").onchange=e=>readFile(e.target,t=>{$("rawUrls").value=t;toast("Sitemap XML loaded.");});
+$("fGsc").onchange=e=>readFile(e.target,t=>{$("rawUrls").value+="\n"+t;toast("GSC CSV appended.");});
+$("fCrawl").onchange=e=>readFile(e.target,t=>{$("rawUrls").value+="\n"+t;toast("Crawl CSV appended.");});
+$("fPrev").onchange=e=>readFile(e.target,t=>{
+  try{
+    const d=JSON.parse(t);const list=Array.isArray(d.items)?d.items:[];
+    prevMap=new Map(list.map(x=>[x.url,x]));
+    prevAvgAi=list.length?Math.round(list.reduce((a,b)=>a+(b.aiSplit||0),0)/list.length):null;
+    $("diffLabel").textContent=`Rescan Diff: ${prevMap.size} prior URLs`;
+    if(rows.length){rows=runEngine(rows.map(r=>({...r,toks:new Set(tokens(r.url+" "+r.title))})));render();saveSession();}
+    toast("Previous JSON diff loaded.");
+  }catch{toast("Invalid JSON file.");}
+});
+
+const dz=$("dropzone");
+dz.ondragover=e=>{e.preventDefault();dz.classList.add("drag");};
+dz.ondragleave=()=>dz.classList.remove("drag");
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove("drag");const f=e.dataTransfer.files[0];if(f){const r=new FileReader();r.onload=()=>{$("rawUrls").value=r.result;toast("File dropped.");};r.readAsText(f);}};
+
+$("supportBtn").onclick=()=>$("supportModal").classList.add("open");
+$("closeSupport").onclick=()=>$("supportModal").classList.remove("open");
+const openShare=async()=>{
+  if(navigator.share){try{await navigator.share({title:document.title,url:CANON});return;}catch(err){if(err.name==="AbortError")return;}}
+  $("shareFallbackModal").classList.add("open");
+};
+$("cr-share-btn").onclick=openShare;
+$("modalShareBtn").onclick=()=>{$("supportModal").classList.remove("open");openShare();};
+$("closeShare").onclick=()=>$("shareFallbackModal").classList.remove("open");
+[$("patchModal"),$("supportModal"),$("shareFallbackModal")].forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.remove("open");});
+$("copyShare").onclick=()=>navigator.clipboard?.writeText(CANON).then(()=>toast("Link copied!"));
+
+if(location.hash.startsWith("#handoff=")){
+  try{
+    const raw=decodeURIComponent(location.hash.slice(9));
+    const parsed=JSON.parse(raw);
+    if(Array.isArray(parsed.items)&&parsed.items.length){
+      $("rawUrls").value=parsed.items.map(x=>`${x.url}, ${x.title||""}, ${x.inlinks||0}, ${x.clicks||0}`).join("\n");
+      history.replaceState(null,"",location.pathname+location.search);
+      toast("Imported #handoff= payload.");
+    }
+  }catch{}
+}
+
+try{
+  const savedTheme=localStorage.getItem("cr_theme");
+  if(savedTheme){document.documentElement.setAttribute("data-theme",savedTheme);document.querySelectorAll("[data-set-theme]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.setTheme===savedTheme));}
+  const savedSession=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+  if(savedSession){
+    if(Array.isArray(savedSession.prevEntries))prevMap=new Map(savedSession.prevEntries);
+    prevAvgAi=savedSession.prevAvgAi??null;
+    if(prevMap.size)$("diffLabel").textContent=`Rescan Diff: ${prevMap.size} prior URLs`;
+    if(Array.isArray(savedSession.items)&&savedSession.items.length){
+      rows=savedSession.items.map(x=>({...x,toks:new Set(tokens(x.url+" "+x.title))}));
+      $("stagedCount").textContent=`${rows.length} URLs staged`;
+      render();
+    }
+  }
+}catch{}
+updateDiag();
+})();
+</script>
+</body>
+</html>

@@ -225,3 +225,44 @@
     initShell();
   }
 })();
+
+/* CR_BREADCRUMB_FALLBACK_V1 */
+(function () {
+  if (document.getElementById("cr-breadcrumb") || document.querySelector('nav[aria-label="Breadcrumb"]')) return;
+  const scripts = Array.from(document.querySelectorAll('script[type="application/ld+json"]'));
+  let items = [];
+  for (const s of scripts) {
+    try {
+      const data = JSON.parse(s.textContent || "{}");
+      const graph = Array.isArray(data["@graph"]) ? data["@graph"] : [data];
+      const bc = graph.find((n) => n && n["@type"] === "BreadcrumbList" && Array.isArray(n.itemListElement));
+      if (bc) { items = bc.itemListElement; break; }
+    } catch (_) {}
+  }
+  if (!items.length) return;
+  const nav = document.createElement("nav");
+  nav.id = "cr-breadcrumb";
+  nav.setAttribute("aria-label", "Breadcrumb");
+  nav.style.cssText = "max-width:1160px;margin:0.75rem auto 0;padding:0 1rem;font-size:0.84rem;color:var(--muted,#94A3B8);display:flex;flex-wrap:wrap;gap:0.35rem;";
+  items.slice().sort((a, b) => (a.position || 0) - (b.position || 0)).forEach((item, idx) => {
+    if (idx > 0) {
+      const sep = document.createElement("span");
+      sep.textContent = "\u203A";
+      nav.appendChild(sep);
+    }
+    const isLast = idx === items.length - 1;
+    if (isLast || !item.item) {
+      const span = document.createElement("span");
+      span.setAttribute("aria-current", "page");
+      span.textContent = item.name || "Page";
+      nav.appendChild(span);
+    } else {
+      const a = document.createElement("a");
+      a.href = item.item;
+      a.textContent = item.name || "Link";
+      nav.appendChild(a);
+    }
+  });
+  const target = document.querySelector("main") || document.body.firstElementChild;
+  if (target && target.parentNode) target.parentNode.insertBefore(nav, target);
+})();
