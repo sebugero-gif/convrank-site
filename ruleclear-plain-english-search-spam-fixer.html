@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAQPage &amp; HowTo JSON-LD Schema Studio Guide (Free Validator)</title>
+<meta name="description" content="Build clean FAQPage, HowTo, and @graph JSON-LD schema with our free client-side studio, live lint report, and ISO 8601 duration builder.">
+<link rel="canonical" href="https://www.convrank.com/faqpage-howto-json-ld-schema-studio">
+<link rel="icon" type="image/x-icon" href="/assets/brand/convrank-logo.ico">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/convrank-logo.svg">
+<link rel="apple-touch-icon" href="/assets/brand/convrank-logo.png">
+<link rel="stylesheet" href="/shared/layout.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FAQPage &amp; HowTo JSON-LD Schema Studio Guide (Free Validator)">
+<meta property="og:description" content="Build clean FAQPage, HowTo, and @graph JSON-LD schema with our free client-side studio, live lint report, and ISO 8601 duration builder.">
+<meta property="og:url" content="https://www.convrank.com/faqpage-howto-json-ld-schema-studio">
+<meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FAQPage &amp; HowTo JSON-LD Schema Studio Guide (Free Validator)">
+<meta name="twitter:description" content="Build clean FAQPage, HowTo, and @graph JSON-LD schema with our free client-side studio, live lint report, and ISO 8601 duration builder.">
+<meta name="twitter:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/","logo":{"@type":"ImageObject","url":"https://www.convrank.com/assets/brand/convrank-logo.png"}},
+    {"@type":"Person","@id":"https://www.convrank.com/#author","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/","jobTitle":"SEO Project Manager Technical Specialist"},
+    {"@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},
+      {"@type":"ListItem","position":2,"name":"SEO Software Hub","item":"https://www.convrank.com/seo-software-hub"},
+      {"@type":"ListItem","position":3,"name":"FAQPage HowTo JSON LD Schema Studio","item":"https://www.convrank.com/faqpage-howto-json-ld-schema-studio"}
+    ]},
+    {
+      "@type":"SoftwareApplication",
+      "@id":"https://www.convrank.com/faqpage-howto-json-ld-schema-studio#app",
+      "name":"FAQPage HowTo JSON LD Schema Studio",
+      "url":"https://www.convrank.com/faqpage-howto-json-ld-schema-studio",
+      "applicationCategory":"SEO Software",
+      "operatingSystem":"Web Browser",
+      "dateModified":"2026-12-24",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "author":{"@id":"https://www.convrank.com/#author"},
+      "publisher":{"@id":"https://www.convrank.com/#org"}
+    },
+    {
+      "@type":"Article",
+      "@id":"https://www.convrank.com/faqpage-howto-json-ld-schema-studio#article",
+      "headline":"FAQPage & HowTo JSON-LD Schema Studio: Build Validated Google Structured Data",
+      "description":"Learn how to build error-free FAQPage, HowTo, and @graph JSON-LD markup using a visual form, ISO 8601 duration builder, and allowed-HTML sanitizer.",
+      "datePublished":"2026-12-13",
+      "dateModified":"2026-12-24",
+      "author":{"@id":"https://www.convrank.com/#author"},
+      "publisher":{"@id":"https://www.convrank.com/#org"},
+      "mainEntityOfPage":"https://www.convrank.com/faqpage-howto-json-ld-schema-studio",
+      "image":"https://www.convrank.com/assets/brand/convrank-logo.png"
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://www.convrank.com/faqpage-howto-json-ld-schema-studio#faq",
+      "mainEntity":[
+        {"@type":"Question","name":"Why does hand-written JSON-LD frequently fail Google Rich Results validation?","acceptedAnswer":{"@type":"Answer","text":"Hand-written JSON-LD usually breaks because of unescaped double quotes inside answers, missing commas between array items, or invalid ISO 8601 duration strings in totalTime."}},
+        {"@type":"Question","name":"Should I use FAQPage alone or combine it with HowTo inside an @graph block?","acceptedAnswer":{"@type":"Answer","text":"If a single page includes both a step-by-step tutorial and a Q&A section, combining them inside one @graph array keeps structured data unified and easier to maintain."}},
+        {"@type":"Question","name":"What HTML tags are safe to include inside FAQ answers?","acceptedAnswer":{"@type":"Answer","text":"Stick to basic semantic tags such as a, b, strong, i, em, br, p, ul, ol, and li. Script tags, inline event handlers, and styling attributes should be stripped before serialization."}},
+        {"@type":"Question","name":"How does the ISO 8601 duration format work for HowTo totalTime?","acceptedAnswer":{"@type":"Answer","text":"ISO 8601 durations start with PT followed by hours (H) and minutes (M). For example, 15 minutes is PT15M and 1 hour 30 minutes is PT1H30M."}},
+        {"@type":"Question","name":"Can I paste questions and answers directly from Google Sheets or Excel?","acceptedAnswer":{"@type":"Answer","text":"Yes. The embedded studio accepts Q:/A: text blocks and CSV/TSV rows, automatically normalizing doubled spreadsheet quotes before building JSON-LD."}},
+        {"@type":"Question","name":"Does this studio send my unpublished page drafts to an external server?","acceptedAnswer":{"@type":"Answer","text":"No. The app runs client-side in your browser using DOMParser and localStorage. Any optional BYOK AI key stays strictly in RAM and clears on reload."}},
+        {"@type":"Question","name":"How do I verify my JSON-LD after pasting it into my website?","acceptedAnswer":{"@type":"Answer","text":"Run the live URL or pasted code through Google's Rich Results Test and Schema.org Validator to confirm zero syntax errors and proper entity nesting."}},
+        {"@type":"Question","name":"Where inside my HTML page should I paste the generated script tag?","acceptedAnswer":{"@type":"Answer","text":"You can place the application/ld+json script block inside either the head element or near the end of the body element, ensuring the visible page text matches the markup."}},
+        {"@type":"Question","name":"Why does this article skip XML sitemap crawling inside the schema studio?","acceptedAnswer":{"@type":"Answer","text":"FAQPage and HowTo generation operates on page-level Q&A pairs and step instructions rather than sitewide crawl graphs, so sitemap crawling would add unnecessary noise."}},
+        {"@type":"Question","name":"Can I export my schema audit for clients or developers?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can download ready-to-paste HTML script tags, raw JSON-LD, UTF-8 BOM CSV, Excel (.xlsx), Word (.doc), Print PDF, and cr_handoff_v1 JSON files."}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root,[data-theme="slate"]{--bg:#0b1120;--surface:#111827;--card:#1e293b;--border:#334155;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--ok:#22c55e;--warn:#f59e0b}
+[data-theme="graphite"]{--bg:#141416;--surface:#1c1c1f;--card:#26262a;--border:#3a3a40;--text:#f4f4f5;--muted:#a1a1aa;--accent:#60a5fa}
+[data-theme="light"]{--bg:#f8fafc;--surface:#ffffff;--card:#f1f5f9;--border:#cbd5e1;--text:#0f172a;--muted:#475569;--accent:#0284c7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.cr-wrap{max-width:1120px;margin:0 auto;padding:18px 16px 48px}
+.cr-crumbs{font-size:13px;color:var(--muted);margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px}
+.cr-hero{position:relative;border-radius:18px;padding:42px 28px;margin-bottom:20px;overflow:hidden;border:1px solid var(--border);background:radial-gradient(circle at 12% 20%,rgba(56,189,248,.22),transparent 45%),radial-gradient(circle at 88% 80%,rgba(34,197,94,.16),transparent 45%),linear-gradient(135deg,var(--surface),var(--card))}
+.cr-hero-card{max-width:860px;background:rgba(15,23,42,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:24px 26px}
+[data-theme="light"] .cr-hero-card{background:rgba(255,255,255,.82);border-color:rgba(15,23,42,.12)}
+.cr-hero h1{margin:0 0 10px;font-size:clamp(1.6rem,3vw,2.35rem);line-height:1.18;letter-spacing:-.02em}
+.cr-meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cr-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--accent);color:var(--accent)}
+.cr-tldr{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:16px 20px;margin:16px 0}
+.cr-toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.cr-toc a{font-size:13px;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text)}
+.cr-toc a:hover{border-color:var(--accent);text-decoration:none}
+.cr-privacy{font-size:13px;color:var(--muted);margin:10px 0 26px;padding:10px 14px;background:var(--surface);border:1px dashed var(--border);border-radius:10px}
+section.cr-sec{margin:28px 0;padding:20px 22px;background:var(--surface);border:1px solid var(--border);border-radius:14px}
+section.cr-sec h2{margin:0 0 12px;font-size:1.35rem;letter-spacing:-.01em}
+section.cr-sec h3{margin:16px 0 8px;font-size:1.05rem}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--card);font-weight:700}
+pre{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;overflow:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+details{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+summary{cursor:pointer;font-weight:700}
+.sib-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sib-card{display:block;padding:16px;background:var(--card);border:1px solid var(--border);border-radius:12px;color:var(--text)}
+.sib-card:hover{border-color:var(--accent);text-decoration:none}
+.theme-row{display:flex;gap:8px;margin-left:auto}
+.theme-btn{min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:12px}
+.theme-btn.active{background:var(--accent);color:#0b1120;border-color:transparent;font-weight:700}
+@media (max-width:760px){.faq-grid,.sib-grid{grid-template-columns:1fr}.cr-hero{padding:24px 16px}.cr-hero-card{padding:18px}}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="cr-wrap">
+  <nav class="cr-crumbs" aria-label="Breadcrumb">
+    <a href="https://www.convrank.com/">Home</a><span>›</span>
+    <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a><span>›</span>
+    <span>FAQPage HowTo JSON LD Schema Studio</span>
+  </nav>
+
+  <header class="cr-hero">
+    <div class="cr-hero-card">
+      <h1>FAQPage &amp; HowTo JSON-LD Schema Studio: Build Validated Google Structured Data</h1>
+      <p style="margin:0 0 12px;color:var(--muted)">Turn plain Q&amp;A drafts, Google Sheets rows, and step-by-step guides into clean, syntax-safe JSON-LD markup without chasing missing commas or broken quotes.</p>
+      <div class="cr-meta">
+        <span class="cr-badge">WEB-058 • v2.1 • Free Online ($0)</span>
+        <span>By <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> • 16+ Years in SEO</span>
+        <span>Last Verified: 2026-12-24</span>
+        <div class="theme-row" aria-label="Theme Switcher">
+          <button type="button" class="theme-btn active" data-t="slate">Slate</button>
+          <button type="button" class="theme-btn" data-t="graphite">Graphite</button>
+          <button type="button" class="theme-btn" data-t="light">Light</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <aside class="cr-tldr" aria-label="BLUF Summary">
+    <strong>TL;DR:</strong> Hand-coding <code>FAQPage</code> and <code>HowTo</code> schema breaks easily when quotes, HTML tags, or <code>totalTime</code> durations are mistyped. Use the embedded <strong>FAQPage HowTo JSON LD Schema Studio</strong> below to enter rows visually, run a 0.9s Rich Results lint check, combine entities inside one <code>@graph</code> block, and export copy-ready HTML scripts, CSV, Excel, Word, or PDF reports directly in your browser.
+  </aside>
+
+  <nav class="cr-toc" aria-label="Article Sections">
+    <a href="#cr-app-frame">Live App</a>
+    <a href="#specs">Function Specs</a>
+    <a href="#problems">Problems &amp; Solutions</a>
+    <a href="#competitors">Competitor SWOT</a>
+    <a href="#example">Worked Example</a>
+    <a href="#workflow">Checklist &amp; Diagram</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <a href="#benchmarks">Benchmarks &amp; Glossary</a>
+    <a href="#faqs">FAQs</a>
+  </nav>
+
+  <iframe id="cr-app-frame" src="/apps/faqpage-howto-json-ld-schema-studio.html?embed=1" title="FAQPage HowTo JSON LD Schema Studio" loading="eager" allow="clipboard-write; web-share" style="width:100%;min-height:760px;border:0;border-radius:12px;background:var(--surface,#1E293B);"></iframe>
+
+  <div class="cr-privacy">
+    <strong>Client-Side Privacy Note:</strong> All JSON-LD serialization, allowed-HTML sanitization, CSV/TSV parsing, and exports run locally inside your browser. Nothing is uploaded to a remote server, and any optional BYOK AI key stays strictly in RAM until page reload. Review our <a href="https://www.convrank.com/privacy-policy">Privacy Policy</a> and <a href="https://www.convrank.com/terms-of-service">Terms of Service</a>.
+  </div>
+
+  <section id="specs" class="cr-sec">
+    <h2>Function Specifications &amp; Architecture (WEB-058 v2.1)</h2>
+    <p>WEB-058 is designed as a compact, single-file client-side engine that separates user input, validation logic, and multi-format serialization. Every module works offline without paid APIs or mandatory accounts.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Function / Module</th><th>Technical Role</th><th>Practical Outcome</th></tr></thead>
+        <tbody>
+          <tr><td><code>buildJsonObj()</code></td><td>Serializes <code>FAQPage</code>, <code>HowTo</code>, or merged <code>@graph</code> JSON-LD with <code>@id</code> anchors</td><td>Eliminates trailing commas, bracket mismatches, and malformed arrays</td></tr>
+          <tr><td><code>sanitizeAllowedHtml()</code></td><td>Uses <code>DOMParser</code> to strip scripts/event handlers while keeping safe semantic tags</td><td>Prevents XSS and broken JSON-LD string escaping</td></tr>
+          <tr><td><code>toIso(hours, mins)</code></td><td>Converts numeric hours and minutes into ISO 8601 <code>PT__H__M</code> strings</td><td>Keeps <code>HowTo.totalTime</code> valid for Google Rich Results</td></tr>
+          <tr><td><code>parseCsvRow()</code> &amp; <code>normQuotes()</code></td><td>Parses quoted CSV/TSV rows and normalizes doubled Sheets quotes</td><td>Enables fast bulk imports from Google Sheets or Excel</td></tr>
+          <tr><td><code>runLint()</code> &amp; <code>renderLint()</code></td><td>Scores schema health (0 to 100%) and flags errors/warnings with filter toggles</td><td>Catches missing titles, empty answers, and <code>PT0M</code> durations before publish</td></tr>
+          <tr><td><code>runScan()</code></td><td>900ms progress-bar and 3-step funnel animation synced to validation</td><td>Confirms scan completion visually even on instant calculations</td></tr>
+          <tr><td><code>doExport()</code></td><td>Exports <code>.json</code>, <code>.html</code>, <code>cr_handoff_v1</code>, UTF-8 BOM <code>.csv</code>, <code>.doc</code>, PDF, and <code>.xlsx</code></td><td>Delivers client-ready and developer-ready files in one click</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="problems" class="cr-sec">
+    <h2>Problems, Solutions &amp; SEO Team Benefits</h2>
+    <p>Structured data should not require debugging JSON syntax on a Friday afternoon. The matrix below maps common publishing bottlenecks to the concrete fixes built into WEB-058 and how they compare with <a href="https://www.convrank.com/industry-use-cases-workflows">real-world SEO workflows</a>.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Common Problem</th><th>Studio Solution</th><th>Measurable Benefit</th></tr></thead>
+        <tbody>
+          <tr><td>Unescaped quotes and missing commas break Rich Results</td><td>Programmatic JSON-LD serializer + live lint table</td><td>Faster QA sign-off and fewer production rollbacks</td></tr>
+          <tr><td>Manual entry of 10+ FAQs from Sheets wastes time</td><td>Bulk <code>Q:/A:</code> &amp; CSV/TSV importer + Live Side Sheet</td><td>Cuts markup preparation from minutes to seconds</td></tr>
+          <tr><td>Wrong <code>totalTime</code> format (e.g., "15 mins") fails validation</td><td>Dedicated Hours/Minutes to ISO 8601 builder</td><td>Consistent <code>PT__H__M</code> compliance across guides</td></tr>
+          <tr><td>Paid tools gate exports or upload client drafts</td><td>100% unlocked local execution with multi-format downloads</td><td>Lower tooling cost and stronger client privacy</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="competitors" class="cr-sec">
+    <h2>Top 5 Competitors: SWOT &amp; Content-Gap Analysis</h2>
+    <p>When auditing top-ranking schema generators for our <a href="https://www.convrank.com/compare-saas-alternatives">SaaS alternatives guide</a>, most free utilities stop at single-type forms while paid suites hide exports behind accounts.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Competitor</th><th>Strength</th><th>Weakness / Gap</th><th>ConvRank WEB-058 Advantage</th></tr></thead>
+        <tbody>
+          <tr><td>Merkle Schema Generator</td><td>Trusted brand, simple form</td><td>No <code>@graph</code> merge or bulk CSV paste</td><td>Combined <code>@graph</code> + bulk import + exports</td></tr>
+          <tr><td>TechnicalSEO.com</td><td>Familiar layout</td><td>No HTML sanitizer or ISO duration builder</td><td><code>DOMParser</code> sanitizer + live <code>PT__H__M</code></td></tr>
+          <tr><td>RankRanger Schema</td><td>Agency recognition</td><td>Paid tiers / limited offline files</td><td>Free unlocked <code>$0</code> + <code>.xlsx/.csv/.doc</code></td></tr>
+          <tr><td>Schema.dev</td><td>Clean validation links</td><td>No sibling tool handoff pipeline</td><td><code>cr_handoff_v1</code> JSON chaining</td></tr>
+          <tr><td>Manual LLM Copy-Paste</td><td>Fast text drafting</td><td>Hallucinated commas and quotes</td><td>Deterministic zero-syntax-error serializer</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Sitemap Fit Check:</strong> Unlike internal linking crawlers, FAQPage and HowTo schema operates strictly on single-page content blocks. Skipping XML sitemap crawling here keeps the studio fast, focused, and free of noisy "Unverified Inlinks" tables.</p>
+  </section>
+
+  <section id="example" class="cr-sec">
+    <h2>Worked Example &amp; Copy-Ready JSON-LD Snippet</h2>
+    <p>Below is a minimal valid <code>@graph</code> block combining one <code>FAQPage</code> question and one <code>HowTo</code> guide with an ISO 8601 duration of 15 minutes (<code>PT15M</code>).</p>
+    <pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "How do I validate FAQPage schema?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Paste your code into Google's Rich Results Test and confirm zero syntax errors."}
+      }]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Add Schema to a Landing Page",
+      "totalTime": "PT15M",
+      "step": [{"@type": "HowToStep", "position": 1, "name": "Copy script", "text": "Paste the generated JSON-LD into your page HTML."}]
+    }
+  ]
+}
+&lt;/script&gt;</code></pre>
+  </section>
+
+  <section id="workflow" class="cr-sec">
+    <h2>3-Step Funnel Checklist &amp; Architecture Diagram</h2>
+    <svg viewBox="0 0 760 120" width="100%" role="img" aria-label="3-Step Schema Workflow Diagram" style="margin:8px 0 14px;background:var(--bg);border:1px solid var(--border);border-radius:10px">
+      <rect x="20" y="24" width="210" height="72" rx="10" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="125" y="54" fill="var(--text)" font-size="14" font-weight="700" text-anchor="middle">1. Problem (Input)</text>
+      <text x="125" y="76" fill="var(--muted)" font-size="12" text-anchor="middle">Visual Form / Q:A: / CSV</text>
+      <path d="M232 60 L270 60" stroke="var(--accent)" stroke-width="2.5"/>
+      <rect x="275" y="24" width="210" height="72" rx="10" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="380" y="54" fill="var(--text)" font-size="14" font-weight="700" text-anchor="middle">2. Scan (0.9s Lint)</text>
+      <text x="380" y="76" fill="var(--muted)" font-size="12" text-anchor="middle">HTML Sanitize + ISO 8601</text>
+      <path d="M487 60 L525 60" stroke="var(--accent)" stroke-width="2.5"/>
+      <rect x="530" y="24" width="210" height="72" rx="10" fill="var(--card)" stroke="var(--ok)" stroke-width="2"/>
+      <text x="635" y="54" fill="var(--text)" font-size="14" font-weight="700" text-anchor="middle">3. Answer (Export)</text>
+      <text x="635" y="76" fill="var(--muted)" font-size="12" text-anchor="middle">Script / JSON / XLSX / PDF</text>
+    </svg>
+    <ol>
+      <li><strong>Prepare inputs:</strong> Ensure every FAQ question and HowTo step appears visibly on the target page.</li>
+      <li><strong>Run the 0.9s lint scan:</strong> Resolve any red errors and review yellow warnings such as short answers or <code>PT0M</code> durations.</li>
+      <li><strong>Deploy &amp; test:</strong> Copy the <code>&lt;script&gt;</code> block into your page and verify with Google's Rich Results Test.</li>
+    </ol>
+  </section>
+
+  <section id="troubleshooting" class="cr-sec">
+    <h2>Troubleshooting, Methodology &amp; Verification</h2>
+    <p><strong>Methodology:</strong> Our audit rules follow <a href="https://www.convrank.com/methodology-verification">ConvRank's verification standards</a>, combining deterministic JSON serialization with official Schema.org property checks.</p>
+    <ul>
+      <li><strong>Spreadsheet quotes break formatting:</strong> Paste raw rows into the Bulk Paste box so <code>normQuotes()</code> cleans doubled <code>""</code> quotes before parsing.</li>
+      <li><strong>Sheet edits feel out of sync:</strong> Switch back to Split View or click <em>Validate &amp; Sync</em> to refresh the lint score and generated script tag.</li>
+      <li><strong>Offline Excel export fails:</strong> If SheetJS cannot load from the CDN offline, use the built-in UTF-8 BOM <code>.csv</code> export instead.</li>
+    </ul>
+  </section>
+
+  <section id="benchmarks" class="cr-sec">
+    <h2>Companion Sheet, Benchmarks &amp; Glossary</h2>
+    <p>Use the <strong>Sheet</strong> tab inside the embedded app as a live companion grid with <code>Ctrl/Cmd+V</code> paste support and inline editing. Typical teams prepare a 5-FAQ + 5-step <code>@graph</code> block in roughly 2 minutes compared with 10 to 15 minutes manually.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Term</th><th>Plain-English Definition</th></tr></thead>
+        <tbody>
+          <tr><td><strong>JSON-LD</strong></td><td>A JavaScript data block that explains page content to search engines without changing how the page looks to readers.</td></tr>
+          <tr><td><strong>@graph</strong></td><td>A container array inside JSON-LD that lets you combine multiple schema types (like <code>FAQPage</code> and <code>HowTo</code>) cleanly.</td></tr>
+          <tr><td><strong>ISO 8601 Duration</strong></td><td>A standard time code like <code>PT30M</code> (30 minutes) or <code>PT1H15M</code> (1 hour 15 minutes).</td></tr>
+          <tr><td><strong>cr_handoff_v1</strong></td><td>ConvRank's portable JSON format for passing structured audit data between sibling web apps.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Author Bio &amp; Changelog</h3>
+    <p><strong>Carlo G. Sebugero</strong> is an SEO Project Manager Technical Specialist with 16+ years of experience building scalable technical SEO audits, schema systems, and browser-based utilities at <a href="https://www.convrank.com/">ConvRank</a>. Connect on <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">LinkedIn</a>. <strong>Changelog (2026-12-24):</strong> Wired <code>#lang-sel</code> localization, improved quoted CSV parsing, hardened inline event-handler sanitization, and added the 0.9s 3-step funnel animation. Citations: <a href="https://schema.org/FAQPage" target="_blank" rel="noopener">Schema.org FAQPage</a>, <a href="https://schema.org/HowTo" target="_blank" rel="noopener">Schema.org HowTo</a>, and Google Search Central structured data docs.</p>
+  </section>
+
+  <section id="faqs" class="cr-sec">
+    <h2>Frequently Asked Questions (Article FAQs)</h2>
+    <div class="faq-grid">
+      <details><summary>Why does hand-written JSON-LD frequently fail Google Rich Results validation?</summary><p>Hand-written JSON-LD usually breaks because of unescaped double quotes inside answers, missing commas between array items, or invalid ISO 8601 duration strings in totalTime.</p></details>
+      <details><summary>Should I use FAQPage alone or combine it with HowTo inside an @graph block?</summary><p>If a single page includes both a step-by-step tutorial and a Q&amp;A section, combining them inside one @graph array keeps structured data unified and easier to maintain.</p></details>
+      <details><summary>What HTML tags are safe to include inside FAQ answers?</summary><p>Stick to basic semantic tags such as a, b, strong, i, em, br, p, ul, ol, and li. Script tags, inline event handlers, and styling attributes should be stripped before serialization.</p></details>
+      <details><summary>How does the ISO 8601 duration format work for HowTo totalTime?</summary><p>ISO 8601 durations start with PT followed by hours (H) and minutes (M). For example, 15 minutes is PT15M and 1 hour 30 minutes is PT1H30M.</p></details>
+      <details><summary>Can I paste questions and answers directly from Google Sheets or Excel?</summary><p>Yes. The embedded studio accepts Q:/A: text blocks and CSV/TSV rows, automatically normalizing doubled spreadsheet quotes before building JSON-LD.</p></details>
+      <details><summary>Does this studio send my unpublished page drafts to an external server?</summary><p>No. The app runs client-side in your browser using DOMParser and localStorage. Any optional BYOK AI key stays strictly in RAM and clears on reload.</p></details>
+      <details><summary>How do I verify my JSON-LD after pasting it into my website?</summary><p>Run the live URL or pasted code through Google's Rich Results Test and Schema.org Validator to confirm zero syntax errors and proper entity nesting.</p></details>
+      <details><summary>Where inside my HTML page should I paste the generated script tag?</summary><p>You can place the application/ld+json script block inside either the head element or near the end of the body element, ensuring the visible page text matches the markup.</p></details>
+      <details><summary>Why does this article skip XML sitemap crawling inside the schema studio?</summary><p>FAQPage and HowTo generation operates on page-level Q&amp;A pairs and step instructions rather than sitewide crawl graphs, so sitemap crawling would add unnecessary noise.</p></details>
+      <details><summary>Can I export my schema audit for clients or developers?</summary><p>Yes. You can download ready-to-paste HTML script tags, raw JSON-LD, UTF-8 BOM CSV, Excel (.xlsx), Word (.doc), Print PDF, and cr_handoff_v1 JSON files.</p></details>
+    </div>
+  </section>
+
+  <section class="cr-sec" aria-label="Related Sibling Apps">
+    <h2>Related Live ConvRank Apps</h2>
+    <div class="sib-grid">
+      <a class="sib-card" href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper">
+        <strong>WEB-118 • Google Business Profile &amp; Local SEO Mentor &amp; Helper</strong>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:13px">Optimize local citations, categories, and GBP content workflows.</p>
+      </a>
+      <a class="sib-card" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro">
+        <strong>WEB-116 • GTM Studio Mentor &amp; Helper: Beginner to Pro</strong>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:13px">Plan Google Tag Manager triggers, variables, and conversion tracking.</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="/shared/layout-loader.js" defer></script>
+<script>
+(() => {
+  'use strict';
+  const frame = document.getElementById('cr-app-frame');
+  const setTheme = t => {
+    document.documentElement.dataset.theme = t;
+    document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.t === t));
+    if (frame && frame.contentWindow) frame.contentWindow.postMessage({type:'convrank:theme',theme:t}, location.origin);
+  };
+  document.querySelectorAll('.theme-btn').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.t)));
+  window.addEventListener('message', e => {
+    if (!e.data) return;
+    if (e.data.type === 'convrank:resize' && e.data.height && frame) {
+      frame.style.height = Math.max(760, Number(e.data.height) + 12) + 'px';
+    }
+    if (e.data.type === 'convrank:ready' && frame && frame.contentWindow) {
+      frame.contentWindow.postMessage({type:'convrank:theme',theme:document.documentElement.dataset.theme || 'slate'}, location.origin);
+    }
+  });
+})();
+</script>
+</body>
+</html>

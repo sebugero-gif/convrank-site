@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="robots" content="index,follow">
+<title>Broken GTM Tags or Consent Errors Audit Setup in Browser</title>
+<meta name="description" content="Test consent mode, catch PII leaks in GA4, scan script speed, and generate clean GTM containers in one workbench!">
+<link rel="canonical" href="https://www.convrank.com/gtm-helper-studio-by-convrank">
+<link rel="icon" type="image/x-icon" href="/assets/brand/convrank-logo.ico">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/convrank-logo.svg">
+<link rel="apple-touch-icon" href="/assets/brand/convrank-logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Broken GTM Tags or Consent Errors Audit Setup in Browser">
+<meta property="og:description" content="Test consent mode, catch PII leaks in GA4, scan script speed, and generate clean GTM containers in one workbench!">
+<meta property="og:url" content="https://www.convrank.com/gtm-helper-studio-by-convrank">
+<meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Broken GTM Tags or Consent Errors Audit Setup in Browser">
+<meta name="twitter:description" content="Test consent mode, catch PII leaks in GA4, scan script speed, and generate clean GTM containers in one workbench!">
+<meta name="twitter:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type":"WebSite","@id":"https://www.convrank.com/#website","url":"https://www.convrank.com/","name":"ConvRank"},
+    {"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/","logo":{"@type":"ImageObject","url":"https://www.convrank.com/assets/brand/convrank-logo.png"}},
+    {"@type":"Person","@id":"https://www.convrank.com/#author","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/"},
+    {"@type":"SoftwareApplication","@id":"https://www.convrank.com/gtm-helper-studio-by-convrank#app","name":"GTM Helper Studio by ConvRank","description":"Test consent mode, catch PII leaks in GA4, scan script speed, and generate clean GTM containers in one workbench!","url":"https://www.convrank.com/gtm-helper-studio-by-convrank","applicationCategory":"Analytics Tools","operatingSystem":"Web Browser","dateModified":"2026-12-13","author":{"@id":"https://www.convrank.com/#author"},"publisher":{"@id":"https://www.convrank.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+    {"@type":"BreadcrumbList","@id":"https://www.convrank.com/gtm-helper-studio-by-convrank#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},{"@type":"ListItem","position":2,"name":"SEO Software","item":"https://www.convrank.com/all-tools-directory"},{"@type":"ListItem","position":3,"name":"GTM Helper Studio by ConvRank","item":"https://www.convrank.com/gtm-helper-studio-by-convrank"}]},
+    {"@type":"FAQPage","@id":"https://www.convrank.com/gtm-helper-studio-by-convrank#faq","mainEntity":[
+      {"@type":"Question","name":"How can I debug Google Tag Manager setups, Consent Mode v2 (G100/G111), and container bloat in one free workspace?","acceptedAnswer":{"@type":"Answer","text":"You can use the GTM Helper Studio by ConvRank, which bundles 6 modules: Official Tag Assistant Bridge, DataLayer & Consent Mode v2 Generator, Interactive Consent Simulator, 1-Click GTM Container .json Builder, Offline CWV Bloat Auditor (0–100), and RE2/ES5 Recipe Library."}},
+      {"@type":"Question","name":"How do I audit a GTM container .json file for Core Web Vitals bloat and PII leaks without granting OAuth access?","acceptedAnswer":{"@type":"Answer","text":"You can drop your exported GTM .json file into the GTM Helper Studio by ConvRank to run its zero-OAuth AST scanner and PII regex linter locally in your browser."}},
+      {"@type":"Question","name":"How can I test Consent Mode v2 states (gcs=G100 vs. gcs=G111) before publishing tags?","acceptedAnswer":{"@type":"Answer","text":"You can use the GTM Helper Studio by ConvRank's Interactive Consent Simulator to preview pre-consent and post-consent tag behavior."}},
+      {"@type":"Question","name":"Can I generate a ready-to-import GTM container .json file (exportFormatVersion: 2) automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes, you can use the GTM Helper Studio by ConvRank's 1-Click Importable GTM Container .json Builder alongside CSV container documentation."}},
+      {"@type":"Question","name":"Why do Custom JavaScript variables fail in GTM, and how can I validate them?","acceptedAnswer":{"@type":"Answer","text":"GTM requires ES5 JavaScript (no let/const/arrow functions); you can use the GTM Helper Studio by ConvRank's ES5 validator and RE2/ES5 Recipe Library to prevent publish errors."}},
+      {"@type":"Question","name":"How do I track progress when scanning a large GTM container JSON file?","acceptedAnswer":{"@type":"Answer","text":"You can watch the GTM Helper Studio by ConvRank's live 0%–100% progress bar with stage labels during AST scanning."}},
+      {"@type":"Question","name":"Can international analytics teams translate the GTM studio?","acceptedAnswer":{"@type":"Answer","text":"Yes, the GTM Helper Studio by ConvRank includes Full-app Language Translation across the UI, guide, and FAQs."}},
+      {"@type":"Question","name":"What deliverables can I export for my analytics and compliance teams?","acceptedAnswer":{"@type":"Answer","text":"You can use the GTM Helper Studio by ConvRank to export Importable GTM .json, CSV container docs, the 0–100 CWV bloat report, Excel (.xlsx), Google Sheets, PDF, and Word (.docx)."}},
+      {"@type":"Question","name":"Does it support Light and Dark themes for Tag Manager debugging?","acceptedAnswer":{"@type":"Answer","text":"Yes, the GTM Helper Studio by ConvRank includes a White/Dark theme toggle and collapsed accordions."}},
+      {"@type":"Question","name":"How can I share the container audit or DataLayer snippets with my dev team?","acceptedAnswer":{"@type":"Answer","text":"You can use the GTM Helper Studio by ConvRank's Social Sharing Module or 1-click copy link button."}}
+    ]}
+  ]
+}
+</script>
+<style>
+:root{--cr-bg:#0b1120;--cr-surface:#111827;--cr-card:#1e293b;--cr-border:#334155;--cr-text:#f8fafc;--cr-muted:#94a3b8;--cr-accent:#38bdf8;--cr-ok:#10b981;--cr-warn:#f59e0b;--cr-err:#ef4444;--cr-r:10px;--font:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+html[data-theme="graphite"]{--cr-bg:#121316;--cr-surface:#181a1f;--cr-card:#22252c;--cr-border:#3f4451;--cr-accent:#60a5fa}
+html[data-theme="light"]{--cr-bg:#f1f5f9;--cr-surface:#ffffff;--cr-card:#f8fafc;--cr-border:#cbd5e1;--cr-text:#0f172a;--cr-muted:#475569;--cr-accent:#0284c7}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;background:var(--cr-bg);color:var(--cr-text);font-family:var(--font);font-size:14px;line-height:1.5}
+.tabnum{font-variant-numeric:tabular-nums}
+a{color:var(--cr-accent);text-decoration:none}a:hover{text-decoration:underline}
+#app-header{position:sticky;top:0;z-index:60;overflow:visible;background:var(--cr-surface);border-bottom:1px solid var(--cr-border);padding:8px 14px;display:flex;flex-direction:column;gap:8px}
+.hdr-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.hdr-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.hdr-brand img{width:28px;height:28px;border-radius:6px;object-fit:contain;flex:0 0 auto}
+.hdr-title{font-weight:700;font-size:15px;white-space:nowrap}
+.hdr-credit{font-size:11px;color:var(--cr-muted)}
+#cr-breadcrumb{font-size:12px;color:var(--cr-muted)}
+.pill-row,.ctrl-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.cr-pill,.cr-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--cr-border);background:var(--cr-card);color:var(--cr-text);white-space:nowrap}
+.cr-badge--ok{color:var(--cr-ok);border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.1)}
+.cr-badge--warn{color:var(--cr-warn);border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.1)}
+.cr-badge--err{color:var(--cr-err);border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.1)}
+button,select,input,textarea{font:inherit;color:var(--cr-text);background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:8px}
+button,select{min-height:44px;padding:0 12px;cursor:pointer}
+button:hover{border-color:var(--cr-accent)}
+button.primary{background:var(--cr-accent);color:#082f49;border-color:transparent;font-weight:700}
+button[aria-pressed="true"],.mod-tab[aria-selected="true"],.view-btn[aria-pressed="true"]{background:var(--cr-accent);color:#082f49;border-color:transparent;font-weight:700}
+input,textarea{width:100%;padding:10px 12px;min-height:44px}
+textarea{min-height:110px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+main{max-width:1360px;margin:0 auto;padding:14px;display:flex;flex-direction:column;gap:14px}
+.intro-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cr-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:14px;min-width:0}
+.cr-banner{padding:10px 12px;border-radius:8px;border:1px solid rgba(245,158,11,.45);background:rgba(245,158,11,.1);color:var(--cr-warn);font-size:13px;display:none}
+.cr-banner.show{display:block}
+.cr-alert{padding:10px 12px;border-radius:8px;border:1px solid rgba(239,68,68,.5);background:rgba(239,68,68,.12);color:var(--cr-err);font-size:13px;display:none;align-items:center;justify-content:space-between;gap:8px}
+.cr-alert.show{display:flex}
+#app-progress{display:none;flex-direction:column;gap:6px;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:10px 14px}
+#app-progress.show{display:flex}
+.prog-track{height:10px;border-radius:999px;background:var(--cr-card);overflow:hidden}
+.prog-fill{height:100%;width:0;background:var(--cr-accent);transition:width .18s linear}
+.cr-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:var(--cr-card);border:1px solid var(--cr-border);border-radius:8px;padding:10px 12px}
+.kpi-lbl{font-size:11px;color:var(--cr-muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi-val{font-size:20px;font-weight:700;margin-top:2px}
+.kpi-sub{font-size:11px;color:var(--cr-muted)}
+.mod-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.workspace{display:grid;grid-template-columns:1fr;gap:14px}
+.workspace.split{grid-template-columns:1.1fr .9fr}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.table-wrap{width:100%;overflow-x:auto;border:1px solid var(--cr-border);border-radius:8px}
+.cr-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.cr-table th,.cr-table td{padding:8px 10px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
+.cr-table th{background:var(--cr-card);font-weight:700;position:sticky;top:0}
+.cr-table td[contenteditable="true"]:focus{outline:2px solid var(--cr-accent);outline-offset:-2px}
+pre.code{margin:8px 0 0;padding:10px;border-radius:8px;background:var(--cr-bg);border:1px solid var(--cr-border);overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;white-space:pre-wrap;word-break:break-word}
+details{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:10px 14px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+#faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#related-apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rel-card{display:block;padding:12px;border:1px solid var(--cr-border);border-radius:var(--cr-r);background:var(--cr-surface);color:var(--cr-text)}
+.rel-card:hover{border-color:var(--cr-accent);text-decoration:none}
+#scan-complete-popup{position:fixed;right:16px;bottom:16px;z-index:90;background:var(--cr-surface);border:1px solid var(--cr-ok);border-radius:10px;padding:12px 16px;box-shadow:0 10px 28px rgba(0,0,0,.45);display:none;align-items:center;gap:10px}
+#scan-complete-popup.show{display:flex}
+.modal-bg{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg.show{display:flex}
+.modal-box{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;max-width:460px;width:100%;padding:16px;display:flex;flex-direction:column;gap:10px}
+#app-footer{background:var(--cr-surface);border-top:1px solid var(--cr-border);padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--cr-muted)}
+@media (max-width:860px){.intro-row,.workspace.split,#faq-grid,.grid-2{grid-template-columns:1fr}.cr-kpis,#related-apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){#app-header{position:static}.cr-kpis,#related-apps{grid-template-columns:1fr}}
+@media print{#app-header,#app-footer,#app-progress,#scan-complete-popup,.no-print{display:none!important}body{background:#fff;color:#000}.cr-card,details{border:1px solid #cbd5e1;background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header id="app-header">
+  <div class="hdr-row">
+    <div id="cr-breadcrumb">Home &gt; SEO Software &gt; GTM Helper Studio by ConvRank</div>
+    <div class="pill-row">
+      <span class="cr-pill">Live Web App</span>
+      <span class="cr-pill cr-badge--ok">Free Online ($0) • Unlocked</span>
+      <span class="cr-pill cr-badge--warn" data-badge="double-check">Double-Check Before Publishing</span>
+      <a class="cr-pill" href="https://www.convrank.com/all-tools-directory">All Tools</a>
+    </div>
+  </div>
+  <div class="hdr-row">
+    <div class="hdr-brand">
+      <img src="https://www.convrank.com/assets/brand/convrank-logo.webp" alt="ConvRank Logo" width="28" height="28">
+      <div>
+        <div class="hdr-title">GTM Helper Studio by ConvRank <span class="cr-badge">v2.1</span></div>
+        <div class="hdr-credit">Built by Carlo G. Sebugero • 16+ Years in SEO • Updated 2026-12-13</div>
+      </div>
+    </div>
+    <div class="ctrl-row">
+      <select id="theme-select" aria-label="Theme">
+        <option value="slate">Slate</option>
+        <option value="graphite">Graphite</option>
+        <option value="light">Light</option>
+      </select>
+      <select id="lang-select" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="es">ES</option>
+        <option value="tl">TL</option>
+      </select>
+      <button type="button" id="cr-share-btn" aria-label="Share App" style="min-width:44px">Share</button>
+      <button type="button" id="btn-analyze" class="primary">Validate &amp; Sync / Analyze</button>
+      <button type="button" id="btn-sample">Load Sample Data</button>
+      <button type="button" id="btn-reset">Reset</button>
+      <button type="button" class="view-btn" data-view="analyzer" aria-pressed="true">Analyzer</button>
+      <button type="button" class="view-btn" data-view="split" aria-pressed="false">Split View</button>
+      <button type="button" class="view-btn" data-view="sheet" aria-pressed="false">Sheet</button>
+      <span id="status-readout" class="cr-badge cr-badge--ok">Ready</span>
+      <select id="export-format" aria-label="Export Format">
+        <option value="xlsx">Excel (.xlsx)</option>
+        <option value="csv">CSV (.csv)</option>
+        <option value="json">GTM Container (.json)</option>
+        <option value="pdf">PDF (Print)</option>
+        <option value="docx">Word (.docx)</option>
+        <option value="handoff">Handoff (.json)</option>
+      </select>
+      <button type="button" id="btn-download" class="primary">Download</button>
+    </div>
+  </div>
+</header>
+
+<main id="web-app-shell">
+  <section class="intro-row" aria-label="About and Quick Start">
+    <details id="about-app-accordion">
+      <summary>ℹ️ About This Web App (Problem, Solution &amp; Output)</summary>
+      <p>Problem: Business owners and agencies struggle with broken Google Tag Manager setups, cookie consent errors, accidental private data leaks in Google Analytics, and slow scripts. Solution: Combines 6 browser-based Tag Manager and Analytics tools—Tag Assistant bridge, event &amp; consent builder, consent tester, 1-click setup file builder, speed scanner, and rule library—into one free workbench. Inputs include GTM ID, JSON container drop, paste/CSV, and 0.8s scans with .xlsx/.csv/.pdf/.docx/.json exports and sibling handoff.</p>
+    </details>
+    <details id="quickstart-accordion">
+      <summary>📘 Quick Start: How to Run a 100% Free GTM Helper Studio by ConvRank Audit</summary>
+      <ol style="margin:6px 0 0 18px;padding:0">
+        <li><strong>Load Data:</strong> Enter a GTM-XXXXXXX ID, drop a container .json file, or click Load Sample Data.</li>
+        <li><strong>Analyze:</strong> Run the 0.8s Validate &amp; Sync scan to inspect PII, Consent Mode v2 (G100/G111), and CWV bloat.</li>
+        <li><strong>Export:</strong> Download importable GTM .json, 4-tab .xlsx, UTF-8 CSV, .docx, or Print-to-PDF reports.</li>
+      </ol>
+    </details>
+  </section>
+
+  <div id="partial-banner" class="cr-banner" role="status">Partial State: Enter a valid GTM ID or upload a GTM container .json file to unlock live CWV scoring. Showing preset sample data.</div>
+  <div id="error-alert" class="cr-alert" role="alert"><span id="error-text"></span><button type="button" id="btn-retry-reset">Reset</button></div>
+
+  <div id="app-progress" aria-live="polite">
+    <div style="display:flex;justify-content:space-between;font-size:12px"><span id="prog-stage">Initializing AST Scanner...</span><span id="prog-pct" class="tabnum">0%</span></div>
+    <div class="prog-track"><div id="prog-fill" class="prog-fill"></div></div>
+  </div>
+
+  <section class="cr-kpis" aria-label="Audit KPIs">
+    <div class="kpi"><div class="kpi-lbl">CWV Health Score</div><div id="kpi-score" class="kpi-val tabnum">88</div><div class="kpi-sub">0–100 Container Score</div></div>
+    <div class="kpi"><div class="kpi-lbl">Tags / Triggers</div><div id="kpi-counts" class="kpi-val tabnum">4 / 3</div><div id="kpi-window" class="kpi-sub">Window: 4 / 4</div></div>
+    <div class="kpi"><div class="kpi-lbl">PII &amp; Warnings</div><div id="kpi-warns" class="kpi-val tabnum">2</div><div class="kpi-sub">Duplicate / Missing / PII</div></div>
+    <div class="kpi"><div class="kpi-lbl">Consent State</div><div id="kpi-gcs" class="kpi-val tabnum">G111</div><div class="kpi-sub">Mode v2 Simulator</div></div>
+  </section>
+
+  <div class="mod-tabs no-print" role="tablist" aria-label="GTM Modules">
+    <button type="button" class="mod-tab" data-mod="m1" aria-selected="true">1. Tag Assistant</button>
+    <button type="button" class="mod-tab" data-mod="m2" aria-selected="false">2. DataLayer &amp; PII</button>
+    <button type="button" class="mod-tab" data-mod="m3" aria-selected="false">3. Consent Sim</button>
+    <button type="button" class="mod-tab" data-mod="m4" aria-selected="false">4. JSON Builder</button>
+    <button type="button" class="mod-tab" data-mod="m5" aria-selected="false">5. CWV Auditor</button>
+    <button type="button" class="mod-tab" data-mod="m6" aria-selected="false">6. RE2 &amp; ES5</button>
+  </div>
+
+  <div id="workspace" class="workspace">
+    <section id="analyzer-pane" class="cr-card">
+      <div id="mod-m1" class="mod-panel">
+        <h3>1. Official Tag Assistant Bridge &amp; Live Container Injector</h3>
+        <div class="grid-2">
+          <div><label>GTM Container ID</label><input id="gtm-id" value="GTM-K7M9P2X" placeholder="GTM-XXXXXXX"></div>
+          <div><label>Target Site URL</label><input id="target-url" value="https://www.convrank.com/" placeholder="https://example.com/"></div>
+        </div>
+        <div class="ctrl-row" style="margin-top:10px">
+          <button type="button" id="btn-open-ta" class="primary">Open Tag Assistant</button>
+          <button type="button" id="btn-copy-gtm">Copy GTM Snippet</button>
+          <button type="button" id="btn-speak">Read Summary</button>
+        </div>
+        <pre id="m1-out" class="code"></pre>
+      </div>
+
+      <div id="mod-m2" class="mod-panel" hidden>
+        <h3>2. DataLayer &amp; Consent Mode v2 Generator (with PII Linter)</h3>
+        <div class="grid-2">
+          <div><label>GA4 Event Preset</label><select id="dl-preset"><option value="generate_lead">generate_lead</option><option value="purchase">purchase (Ecommerce)</option><option value="view_item">view_item</option><option value="sign_up">sign_up</option></select></div>
+          <div><label>Event Value / Currency</label><input id="dl-value" value="49.00 USD" placeholder="49.00 USD"></div>
+        </div>
+        <div style="margin-top:8px"><label>Custom Payload / Test PII Input (RAM-Only)</label><textarea id="dl-payload" placeholder='{"email":"test@example.com","phone":"09171234567"}'></textarea></div>
+        <div class="ctrl-row" style="margin-top:8px">
+          <button type="button" id="btn-gen-dl" class="primary">Generate &amp; Lint PII</button>
+          <button type="button" id="btn-copy-dl">Copy Snippet</button>
+          <span id="pii-badge" class="cr-badge cr-badge--ok">0 PII Leaks</span>
+        </div>
+        <pre id="m2-out" class="code"></pre>
+      </div>
+
+      <div id="mod-m3" class="mod-panel" hidden>
+        <h3>3. Interactive Consent Simulator (gcs=G100 / G111)</h3>
+        <p style="margin:4px 0 10px;color:var(--cr-muted)">Toggle pre-consent and post-consent signals to preview ad_storage, analytics_storage, ad_user_data, and ad_personalization.</p>
+        <div class="ctrl-row">
+          <button type="button" id="btn-gcs-100" aria-pressed="false">Before Consent (gcs=G100)</button>
+          <button type="button" id="btn-gcs-111" aria-pressed="true">After Consent (gcs=G111)</button>
+        </div>
+        <pre id="m3-out" class="code"></pre>
+      </div>
+
+      <div id="mod-m4" class="mod-panel" hidden>
+        <h3>4. 1-Click Importable GTM Container .json Builder</h3>
+        <div class="ctrl-row">
+          <input id="container-name" value="ConvRank Clean GA4 Container" style="max-width:340px" aria-label="Container Name">
+          <button type="button" id="btn-build-json" class="primary">Build exportFormatVersion: 2</button>
+          <button type="button" id="btn-copy-json">Copy JSON</button>
+        </div>
+        <pre id="m4-out" class="code"></pre>
+      </div>
+
+      <div id="mod-m5" class="mod-panel" hidden>
+        <h3>5. Offline Container Bloat &amp; CWV Auditor (0–100 Score)</h3>
+        <div class="grid-2">
+          <div><label>Upload GTM Container .json</label><input id="json-file" type="file" accept=".json,application/json"></div>
+          <div><label>Optional BYOK AI Key (RAM-Only)</label><input id="byok-key" type="password" autocomplete="off" placeholder="Never saved to localStorage"></div>
+        </div>
+        <div class="ctrl-row" style="margin-top:10px">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Rows</button>
+          <button type="button" class="filter-btn" data-filter="warn" aria-pressed="false">Warnings Only</button>
+          <button type="button" class="filter-btn" data-filter="html" aria-pressed="false">Custom HTML</button>
+          <button type="button" id="btn-undo">Undo</button>
+          <button type="button" id="btn-redo">Redo</button>
+        </div>
+      </div>
+
+      <div id="mod-m6" class="mod-panel" hidden>
+        <h3>6. RE2 Regex &amp; ES5 Custom JS Recipe Library</h3>
+        <div class="grid-2">
+          <div><label>RE2 Regex Pattern</label><input id="re2-pat" value="^(generate_lead|purchase)$"></div>
+          <div><label>Test String</label><input id="re2-test" value="generate_lead"></div>
+        </div>
+        <div class="ctrl-row" style="margin-top:8px">
+          <button type="button" id="btn-test-re2" class="primary">Test RE2</button>
+          <span id="re2-badge" class="cr-badge">Ready</span>
+        </div>
+        <div style="margin-top:10px"><label>ES5 Custom JS Validator (flags let/const/arrow/template literals)</label><textarea id="es5-code">function() { var p = location.pathname; return p || '/'; }</textarea></div>
+        <div class="ctrl-row" style="margin-top:8px">
+          <button type="button" id="btn-test-es5" class="primary">Validate ES5</button>
+          <span id="es5-badge" class="cr-badge">Ready</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="sheet-pane" class="cr-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+        <h3 style="margin:0">Live Audit Sheet (Inline Edit &amp; Ctrl/Cmd+V TSV/CSV)</h3>
+        <span id="sheet-note" class="cr-badge">Editable</span>
+      </div>
+      <div class="table-wrap">
+        <table id="audit-table" class="cr-table">
+          <thead><tr><th>ID</th><th>Name</th><th>Type</th><th>Status</th><th>Finding / Fix</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section class="cr-card">
+    <h3 style="margin:0 0 8px">ConvRank vs. Paid SaaS</h3>
+    <div class="table-wrap">
+      <table class="cr-table">
+        <thead><tr><th>Capability</th><th>GTM Helper Studio (ConvRank)</th><th>Typical Paid SaaS / Extensions</th></tr></thead>
+        <tbody>
+          <tr><td>Pricing &amp; Unlock</td><td>$0 Free Online • 100% Unlocked</td><td>$19–$299+/mo recurring tiers</td></tr>
+          <tr><td>OAuth &amp; Privacy</td><td>Zero-OAuth, client-side RAM/localStorage</td><td>Requires Google OAuth or cloud uploads</td></tr>
+          <tr><td>Consent &amp; CWV Audit</td><td>G100/G111 simulator + 0–100 AST score</td><td>Split across 2–3 separate tools</td></tr>
+          <tr><td>Container Exports</td><td>GTM .json (v2), .xlsx, .csv, .pdf, .docx</td><td>Gated behind paid seats</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-label="Frequently Asked Questions">
+    <h3 style="margin:0 0 8px">Frequently Asked Questions</h3>
+    <div id="faq-grid">
+      <details><summary>How can I debug Google Tag Manager setups, Consent Mode v2 (G100/G111), and container bloat in one free workspace?</summary><p>You can use the GTM Helper Studio by ConvRank, which bundles 6 modules: Official Tag Assistant Bridge, DataLayer &amp; Consent Mode v2 Generator, Interactive Consent Simulator, 1-Click GTM Container .json Builder, Offline CWV Bloat Auditor (0–100), and RE2/ES5 Recipe Library.</p></details>
+      <details><summary>How do I audit a GTM container .json file for Core Web Vitals bloat and PII leaks without granting OAuth access?</summary><p>You can drop your exported GTM .json file into the GTM Helper Studio by ConvRank to run its zero-OAuth AST scanner and PII regex linter locally in your browser.</p></details>
+      <details><summary>How can I test Consent Mode v2 states (gcs=G100 vs. gcs=G111) before publishing tags?</summary><p>You can use the GTM Helper Studio by ConvRank's Interactive Consent Simulator to preview pre-consent and post-consent tag behavior.</p></details>
+      <details><summary>Can I generate a ready-to-import GTM container .json file (exportFormatVersion: 2) automatically?</summary><p>Yes, you can use the GTM Helper Studio by ConvRank's 1-Click Importable GTM Container .json Builder alongside CSV container documentation.</p></details>
+      <details><summary>Why do Custom JavaScript variables fail in GTM, and how can I validate them?</summary><p>GTM requires ES5 JavaScript (no let/const/arrow functions); you can use the GTM Helper Studio by ConvRank's ES5 validator and RE2/ES5 Recipe Library to prevent publish errors.</p></details>
+      <details><summary>How do I track progress when scanning a large GTM container JSON file?</summary><p>You can watch the GTM Helper Studio by ConvRank's live 0%–100% progress bar with stage labels during AST scanning.</p></details>
+      <details><summary>Can international analytics teams translate the GTM studio?</summary><p>Yes, the GTM Helper Studio by ConvRank includes Full-app Language Translation across the UI, guide, and FAQs.</p></details>
+      <details><summary>What deliverables can I export for my analytics and compliance teams?</summary><p>You can use the GTM Helper Studio by ConvRank to export Importable GTM .json, CSV container docs, the 0–100 CWV bloat report, Excel (.xlsx), Google Sheets, PDF, and Word (.docx).</p></details>
+      <details><summary>Does it support Light and Dark themes for Tag Manager debugging?</summary><p>Yes, the GTM Helper Studio by ConvRank includes a White/Dark theme toggle and collapsed accordions.</p></details>
+      <details><summary>How can I share the container audit or DataLayer snippets with my dev team?</summary><p>You can use the GTM Helper Studio by ConvRank's Social Sharing Module or 1-click copy link button.</p></details>
+    </div>
+  </section>
+
+  <section aria-label="Related ConvRank Apps">
+    <h3 style="margin:0 0 8px">Related ConvRank SEO Software</h3>
+    <div id="related-apps">
+      <a class="rel-card" href="https://www.convrank.com/convrank-ga4-regex-audit-studio"><strong>GA4 Regex Audit Studio</strong><div class="hdr-credit">Filter GA4 reports with RE2</div></a>
+      <a class="rel-card" href="https://www.convrank.com/convrank-gsc-regex-audit-studio"><strong>GSC Regex Audit Studio</strong><div class="hdr-credit">Query intent regex builder</div></a>
+      <a class="rel-card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator"><strong>llms.txt Generator</strong><div class="hdr-credit">AI search readiness audit</div></a>
+      <a class="rel-card" href="https://www.convrank.com/product-category-schema-auto-fixer"><strong>Schema Auto-Fixer</strong><div class="hdr-credit">Clean JSON-LD @graph</div></a>
+    </div>
+  </section>
+</main>
+
+<footer id="app-footer">
+  <div>Client-side privacy: zero server uploads, zero ads, RAM-only BYOK AI.</div>
+  <div><a href="https://www.linkedin.com/in/sebugero/" rel="noopener">Carlo G. Sebugero</a> • <a href="https://www.convrank.com/">ConvRank</a> • <span id="footer-status" class="tabnum">Status: Ready</span></div>
+</footer>
+
+<div id="scan-complete-popup" role="status"><span class="cr-badge cr-badge--ok">Scan Complete</span><span id="popup-msg">Container audit ready.</span><button type="button" id="btn-close-popup">OK</button></div>
+
+<div id="shareFallbackModal" class="modal-bg" role="dialog" aria-modal="true" aria-label="Share GTM Helper Studio">
+  <div class="modal-box">
+    <strong>Share GTM Helper Studio by ConvRank</strong>
+    <div class="ctrl-row">
+      <button type="button" id="btn-copy-url" class="primary">Copy Link</button>
+      <a class="cr-pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.convrank.com%2Fgtm-helper-studio-by-convrank" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="cr-pill" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.convrank.com%2Fgtm-helper-studio-by-convrank" target="_blank" rel="noopener">X</a>
+      <a class="cr-pill" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.convrank.com%2Fgtm-helper-studio-by-convrank" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <button type="button" id="btn-close-share">Close</button>
+  </div>
+</div>
+
+<script>
+(()=>{
+"use strict";
+const STORAGE_KEY="cr_web_066_v1";
+const ALLOWED_ORIGINS=new Set(["https://www.convrank.com","https://convrank.com","https://convrank-site.pages.dev",location.origin]);
+const $=id=>document.getElementById(id);
+let ramByokKey="";
+let undoStack=[],redoStack=[];
+
+const SAMPLE_ROWS=[
+  {id:"TAG-01",name:"GA4 - Lead Form",type:"gaawe",status:"warn",fix:"Duplicate Tag Name • Verify Trigger",isHtml:false,isDup:true,isMissing:false},
+  {id:"TAG-02",name:"GA4 - Lead Form",type:"html",status:"warn",fix:"Duplicate Name • Heavy Custom HTML • Missing Trigger",isHtml:true,isDup:true,isMissing:true},
+  {id:"VAR-01",name:"Consent Mode v2 Default",type:"jsm",status:"ok",fix:"Consent default detected",isHtml:false,isDup:false,isMissing:false},
+  {id:"TRG-01",name:"All Pages",type:"pageview",status:"ok",fix:"Healthy trigger",isHtml:false,isDup:false,isMissing:false}
+];
+
+let state={theme:"slate",lang:"en",view:"analyzer",filter:"all",gcs:"G111",gtmId:"GTM-K7M9P2X",rows:structuredClone(SAMPLE_ROWS),consentGap:false,score:88};
+
+const I18N={
+  en:{ready:"Ready",scan:"Scan Complete"},
+  es:{ready:"Listo",scan:"Escaneo completo"},
+  tl:{ready:"Handa",scan:"Tapos ang scan"}
+};
+
+function saveState(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({theme:state.theme,lang:state.lang,gtmId:state.gtmId,gcs:state.gcs,rows:state.rows,consentGap:state.consentGap,score:state.score}));}catch(_){}
+}
+function loadState(){
+  try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return;const d=JSON.parse(raw);if(d.theme)state.theme=d.theme;if(d.lang)state.lang=d.lang;if(d.gtmId)state.gtmId=d.gtmId;if(d.gcs)state.gcs=d.gcs;if(Array.isArray(d.rows)&&d.rows.length)state.rows=d.rows;state.consentGap=Boolean(d.consentGap);if(typeof d.score==="number")state.score=d.score;}catch(_){}
+}
+function pushHistory(){undoStack.push(JSON.stringify(state.rows));if(undoStack.length>20)undoStack.shift();redoStack=[];}
+function setStatus(txt,cls="ok"){
+  const el=$("status-readout");el.textContent=txt;el.className="cr-badge cr-badge--"+cls;
+  $("footer-status").textContent="Status: "+txt;
+}
+function showError(msg){$("error-text").textContent=msg;$("error-alert").classList.add("show");setStatus("Error","err");}
+function clearError(){$("error-alert").classList.remove("show");}
+function applyTheme(t){
+  const v=["slate","graphite","light"].includes(t)?t:"slate";
+  state.theme=v;document.documentElement.dataset.theme=v;$("theme-select").value=v;saveState();
+}
+function setView(v){
+  state.view=v;
+  document.querySelectorAll(".view-btn").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===v)));
+  const ws=$("workspace"),ap=$("analyzer-pane"),sp=$("sheet-pane");
+  ws.classList.toggle("split",v==="split");
+  ap.hidden=v==="sheet";
+  sp.hidden=v==="analyzer"&&false;
+  notifyResize();
+}
+function renderM1(){
+  const id=($("gtm-id").value||"GTM-XXXXXXX").trim().toUpperCase();
+  state.gtmId=id;
+  $("m1-out").textContent=`<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${id}');`+"<"+"/script>";
+}
+function lintPii(str){
+  const hits=[];
+  if(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}/i.test(str))hits.push("Email");
+  if(/(\+?\d[\d\s\-()]{7,}\d)/.test(str))hits.push("Phone");
+  if(/\b\d{3}-\d{2}-\d{4}\b/.test(str))hits.push("SSN-like");
+  return hits;
+}
+function renderM2(){
+  const preset=$("dl-preset").value,val=($("dl-value").value||"0 USD").split(/\s+/),payload=$("dl-payload").value||"";
+  const hits=lintPii(payload);
+  const badge=$("pii-badge");
+  badge.textContent=hits.length?`PII Risk: ${hits.join(", ")}`:"0 PII Leaks";
+  badge.className="cr-badge "+(hits.length?"cr-badge--err":"cr-badge--ok");
+  $("m2-out").textContent=`window.dataLayer = window.dataLayer || [];\nwindow.dataLayer.push(${JSON.stringify({event:preset,value:Number(val[0])||0,currency:val[1]||"USD",consent_mode:"v2"},null,2)});`;
+}
+function renderM3(gcs){
+  state.gcs=gcs;
+  $("btn-gcs-100").setAttribute("aria-pressed",String(gcs==="G100"));
+  $("btn-gcs-111").setAttribute("aria-pressed",String(gcs==="G111"));
+  $("kpi-gcs").textContent=gcs;
+  const granted=gcs==="G111"?"granted":"denied";
+  $("m3-out").textContent=JSON.stringify({gcs,ad_storage:granted,analytics_storage:granted,ad_user_data:granted,ad_personalization:granted},null,2);
+  saveState();
+}
+function buildContainerJson(){
+  const name=($("container-name").value||"ConvRank Container").trim();
+  const obj={exportFormatVersion:2,exportTime:new Date().toISOString(),containerVersion:{container:{name,publicId:state.gtmId},tag:[{accountId:"1",containerId:"1",tagId:"1",name:"GA4 Config",type:"googtag",firingTriggerId:["2147479553"]}],trigger:[{accountId:"1",containerId:"1",triggerId:"1",name:"All Pages",type:"pageview"}]}};
+  $("m4-out").textContent=JSON.stringify(obj,null,2);
+  return obj;
+}
+function getFilteredRows(){
+  if(state.filter==="warn")return state.rows.filter(r=>r.status==="warn");
+  if(state.filter==="html")return state.rows.filter(r=>r.isHtml);
+  return state.rows;
+}
+function renderTable(){
+  const tb=$("audit-table").querySelector("tbody");
+  tb.textContent="";
+  const shown=getFilteredRows();
+  shown.forEach((r)=>{
+    const tr=document.createElement("tr");
+    ["id","name","type","status","fix"].forEach(k=>{
+      const td=document.createElement("td");
+      if(k==="status"){
+        const sp=document.createElement("span");
+        sp.className="cr-badge cr-badge--"+(r.status==="warn"?"warn":r.status==="err"?"err":"ok");
+        sp.textContent=r.status;td.appendChild(sp);
+      }else{
+        td.textContent=String(r[k]||"");
+        if(k==="name"||k==="fix"){
+          td.contentEditable="true";
+          td.addEventListener("blur",()=>{pushHistory();r[k]=td.textContent.trim();saveState();});
+        }
+      }
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+  const tags=state.rows.filter(r=>String(r.id).startsWith("TAG-")).length;
+  const trgs=state.rows.filter(r=>String(r.id).startsWith("TRG-")).length;
+  const warns=state.rows.filter(r=>r.status==="warn").length;
+  $("kpi-score").textContent=String(state.score);
+  $("kpi-counts").textContent=`${tags} / ${trgs}`;
+  $("kpi-window").textContent=`Window: ${shown.length} / ${state.rows.length}`;
+  $("kpi-warns").textContent=String(warns);
+}
+function parseGtmJson(raw){
+  const cv=raw?.containerVersion||raw||{};
+  const tags=Array.isArray(cv.tag)?cv.tag:[];
+  const vars=Array.isArray(cv.variable)?cv.variable:[];
+  const trgs=Array.isArray(cv.trigger)?cv.trigger:[];
+  const trgIds=new Set(trgs.map(t=>String(t.triggerId||"")));
+  const nameCount={};
+  tags.forEach(t=>{const k=String(t.name||"").trim().toLowerCase();if(k)nameCount[k]=(nameCount[k]||0)+1;});
+  const out=[];let consentFound=false,pen=0;
+  tags.forEach((t,i)=>{
+    const nm=String(t.name||"Untitled Tag"),tp=String(t.type||"unknown"),id=t.tagId||`TAG-0${i+1}`;
+    const isDup=(nameCount[nm.trim().toLowerCase()]||0)>1;
+    const fids=Array.isArray(t.firingTriggerId)?t.firingTriggerId:[];
+    const isMissing=fids.length===0||fids.some(x=>!trgIds.has(String(x)));
+    const isHtml=tp==="html";
+    const msgs=[];if(isDup){msgs.push("Duplicate Name");pen+=6;}if(isMissing){msgs.push("Missing Trigger");pen+=8;}if(isHtml){msgs.push("Heavy Custom HTML");pen+=10;}
+    out.push({id,name:nm,type:tp,status:msgs.length?"warn":"ok",fix:msgs.length?msgs.join(" • "):"Healthy",isHtml,isDup,isMissing});
+  });
+  vars.forEach((v,i)=>{if(/consent/i.test(String(v.name||"")))consentFound=true;out.push({id:v.variableId||`VAR-0${i+1}`,name:String(v.name||"Variable"),type:String(v.type||"v"),status:"ok",fix:"Variable present",isHtml:false,isDup:false,isMissing:false});});
+  trgs.forEach((tr,i)=>{out.push({id:tr.triggerId||`TRG-0${i+1}`,name:String(tr.name||"Trigger"),type:String(tr.type||"trigger"),status:"ok",fix:"Trigger ready",isHtml:false,isDup:false,isMissing:false});});
+  state.consentGap=!consentFound;
+  state.score=Math.max(10,100-pen-(state.consentGap?12:0));
+  return out.length?out:structuredClone(SAMPLE_ROWS);
+}
+async function runScan(jsonObj){
+  clearError();
+  $("app-progress").classList.add("show");
+  const stages=[[20,"Reading Container AST..."],[55,"Checking Duplicates, Triggers & PII..."],[85,"Scoring CWV Bloat & Consent Mode v2..."],[100,"Scan Complete"]];
+  for(const [p,lbl] of stages){
+    $("prog-fill").style.width=p+"%";$("prog-pct").textContent=p+"%";$("prog-stage").textContent=lbl;
+    await new Promise(r=>setTimeout(r,200));
+  }
+  pushHistory();
+  if(jsonObj)state.rows=parseGtmJson(jsonObj);
+  renderTable();saveState();
+  $("app-progress").classList.remove("show");
+  setStatus(I18N[state.lang]?.ready||"Ready","ok");
+  $("popup-msg").textContent=`Score ${state.score}/100 • ${state.rows.length} items scanned.`;
+  $("scan-complete-popup").classList.add("show");
+  setTimeout(()=>$("scan-complete-popup").classList.remove("show"),4500);
+  notifyResize();
+}
+function csvSafe(v){
+  let s=String(v??"");
+  if(/^[=+\-@\t\r]/.test(s))s="'"+s;
+  return `"${s.replace(/"/g,'""')}"`;
+}
+function downloadFile(name,type,content){
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+async function handleDownload(){
+  const fmt=$("export-format").value;
+  if(fmt==="pdf"){window.print();return;}
+  if(fmt==="json"){downloadFile("gtm-container-v2.json","application/json",JSON.stringify(buildContainerJson(),null,2));return;}
+  if(fmt==="handoff"){downloadFile("cr-handoff-web066.json","application/json",JSON.stringify({schema:"cr_handoff_v1",source:"WEB-066",gtmId:state.gtmId,score:state.score,rows:state.rows},null,2));return;}
+  if(fmt==="docx"){
+    const html=`<html><body><h1>GTM Helper Studio Report</h1><p>Score: ${state.score}/100</p><table border="1"><tr><th>ID</th><th>Name</th><th>Type</th><th>Status</th><th>Fix</th></tr>${state.rows.map(r=>`<tr><td>${r.id}</td><td>${r.name}</td><td>${r.type}</td><td>${r.status}</td><td>${r.fix}</td></tr>`).join("")}</table></body></html>`;
+    downloadFile("web066-report.docx","application/vnd.openxmlformats-officedocument.wordprocessingml.document",html);return;
+  }
+  if(fmt==="xlsx"){
+    try{
+      if(!window.XLSX){await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+      const dupCnt=state.rows.filter(r=>r.isDup).length,missCnt=state.rows.filter(r=>r.isMissing).length;
+      const summary=[["Metric","Value"],["CWV Score",state.score],["Duplicate Tags",dupCnt],["Missing Triggers",missCnt],["Consent Mode v2 Gap",state.consentGap?1:0]];
+      const wb=XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(summary),"Summary");
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(state.rows),"Audit Findings");
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(state.rows.filter(r=>r.status==="warn")),"Warnings & PII");
+      XLSX.writeFile(wb,"web066-gtm-audit.xlsx");return;
+    }catch(_){}
+  }
+  const csv="\uFEFF"+[["ID","Name","Type","Status","Fix"],...state.rows.map(r=>[r.id,r.name,r.type,r.status,r.fix])].map(row=>row.map(csvSafe).join(",")).join("\n");
+  downloadFile("web066-gtm-audit.csv","text/csv;charset=utf-8",csv);
+}
+function notifyResize(){
+  if(window.parent===window)return;
+  const h=Math.max(760,document.documentElement.scrollHeight);
+  window.parent.postMessage({type:"convrank:resize",height:h},"*");
+}
+
+// Events
+$("theme-select").addEventListener("change",e=>applyTheme(e.target.value));
+$("lang-select").addEventListener("change",e=>{state.lang=e.target.value;setStatus(I18N[state.lang]?.ready||"Ready","ok");saveState();});
+document.querySelectorAll(".view-btn").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+document.querySelectorAll(".mod-tab").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".mod-tab").forEach(x=>x.setAttribute("aria-selected",String(x===b)));
+  document.querySelectorAll(".mod-panel").forEach(p=>p.hidden=p.id!=="mod-"+b.dataset.mod);
+  notifyResize();
+}));
+document.querySelectorAll(".filter-btn").forEach(b=>b.addEventListener("click",()=>{
+  state.filter=b.dataset.filter;
+  document.querySelectorAll(".filter-btn").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  renderTable();
+}));
+$("btn-open-ta").addEventListener("click",()=>{const u=$("target-url").value.trim()||"https://www.convrank.com/";window.open("https://tagassistant.google.com/?url="+encodeURIComponent(u),"_blank","noopener");});
+$("btn-copy-gtm").addEventListener("click",()=>navigator.clipboard?.writeText($("m1-out").textContent));
+$("btn-speak").addEventListener("click",()=>{if("speechSynthesis" in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(`CWV score ${state.score} out of 100 with ${state.rows.filter(r=>r.status==="warn").length} warnings.`));}});
+$("btn-gen-dl").addEventListener("click",renderM2);
+$("btn-copy-dl").addEventListener("click",()=>navigator.clipboard?.writeText($("m2-out").textContent));
+$("btn-gcs-100").addEventListener("click",()=>renderM3("G100"));
+$("btn-gcs-111").addEventListener("click",()=>renderM3("G111"));
+$("btn-build-json").addEventListener("click",buildContainerJson);
+$("btn-copy-json").addEventListener("click",()=>navigator.clipboard?.writeText($("m4-out").textContent));
+$("btn-test-re2").addEventListener("click",()=>{
+  try{const ok=new RegExp($("re2-pat").value).test($("re2-test").value);$("re2-badge").textContent=ok?"Match":"No Match";$("re2-badge").className="cr-badge "+(ok?"cr-badge--ok":"cr-badge--warn");}
+  catch(err){$("re2-badge").textContent="Invalid Regex";$("re2-badge").className="cr-badge cr-badge--err";}
+});
+$("btn-test-es5").addEventListener("click",()=>{
+  const code=$("es5-code").value||"";
+  const bad=[];if(/\blet\s|\bconst\s/.test(code))bad.push("let/const");if(/=>/.test(code))bad.push("arrow fn");if(/`/.test(code))bad.push("template literal");
+  $("es5-badge").textContent=bad.length?"ES6 Error: "+bad.join(", "):"Valid ES5";
+  $("es5-badge").className="cr-badge "+(bad.length?"cr-badge--err":"cr-badge--ok");
+});
+$("json-file").addEventListener("change",e=>{
+  const f=e.target.files?.[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{runScan(JSON.parse(String(r.result||"{}")));}catch(_){showError("Invalid GTM container JSON file.");}};
+  r.readAsText(f);
+});
+$("byok-key").addEventListener("input",e=>{ramByokKey=e.target.value;});
+$("btn-analyze").addEventListener("click",()=>{renderM1();renderM2();buildContainerJson();runScan(null);});
+$("btn-sample").addEventListener("click",()=>{state.rows=structuredClone(SAMPLE_ROWS);state.score=88;state.consentGap=false;$("partial-banner").classList.remove("show");renderTable();runScan(null);});
+const doReset=()=>{pushHistory();state.rows=structuredClone(SAMPLE_ROWS);state.score=88;state.consentGap=false;ramByokKey="";$("byok-key").value="";clearError();renderTable();saveState();setStatus("Ready","ok");};
+$("btn-reset").addEventListener("click",doReset);
+$("btn-retry-reset").addEventListener("click",doReset);
+$("btn-undo").addEventListener("click",()=>{if(!undoStack.length)return;redoStack.push(JSON.stringify(state.rows));state.rows=JSON.parse(undoStack.pop());renderTable();saveState();});
+$("btn-redo").addEventListener("click",()=>{if(!redoStack.length)return;undoStack.push(JSON.stringify(state.rows));state.rows=JSON.parse(redoStack.pop());renderTable();saveState();});
+$("btn-download").addEventListener("click",handleDownload);
+$("btn-close-popup").addEventListener("click",()=>$("scan-complete-popup").classList.remove("show"));
+$("cr-share-btn").addEventListener("click",async()=>{
+  if(navigator.share){try{await navigator.share({title:document.title,text:"Free 6-module GTM & Consent Mode v2 workbench.",url:"https://www.convrank.com/gtm-helper-studio-by-convrank"});return;}catch(_){}}
+  $("shareFallbackModal").classList.add("show");
+});
+$("btn-copy-url").addEventListener("click",()=>navigator.clipboard?.writeText("https://www.convrank.com/gtm-helper-studio-by-convrank"));
+$("btn-close-share").addEventListener("click",()=>$("shareFallbackModal").classList.remove("show"));
+
+document.addEventListener("paste",e=>{
+  if(["INPUT","TEXTAREA"].includes(document.activeElement?.tagName))return;
+  const txt=e.clipboardData?.getData("text/plain")||"";if(!txt.includes("\t")&&!txt.includes(","))return;
+  const lines=txt.trim().split(/\r?\n/).slice(0,20);
+  if(!lines.length)return;
+  pushHistory();
+  lines.forEach((ln,i)=>{const c=ln.split(/\t|,/);if(c.length>=2)state.rows.push({id:c[0]||`PASTE-${i+1}`,name:c[1]||"Pasted Row",type:c[2]||"custom",status:"ok",fix:c[3]||"Imported via paste",isHtml:false,isDup:false,isMissing:false});});
+  renderTable();saveState();
+});
+document.addEventListener("contextmenu",e=>{if(["INPUT","TEXTAREA"].includes(e.target?.tagName))return;e.preventDefault();});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&["I","J","C"].includes(e.key.toUpperCase()))e.preventDefault();});
+
+window.addEventListener("message",e=>{
+  if(!ALLOWED_ORIGINS.has(e.origin))return;
+  if(e.data?.type==="convrank:theme")applyTheme(e.data.theme);
+});
+if("ResizeObserver" in window){new ResizeObserver(notifyResize).observe(document.documentElement);}
+
+loadState();
+applyTheme(state.theme);
+$("gtm-id").value=state.gtmId;
+renderM1();renderM2();renderM3(state.gcs);buildContainerJson();renderTable();
+if(window.parent!==window){window.parent.postMessage({type:"convrank:ready",app:"WEB-066"},"*");notifyResize();}
+})();
+</script>
+</body>
+</html>

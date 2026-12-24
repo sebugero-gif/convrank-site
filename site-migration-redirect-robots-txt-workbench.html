@@ -6,7 +6,6 @@
 <title>Moving or Redesigning Your Site Prevent SEO Traffic Drops</title>
 <meta name="description" content="Auto-match old URLs to new ones, catch redirect loops, write server redirect rules, and test robots.txt before launch.">
 <link rel="canonical" href="https://www.convrank.com/site-migration-redirect-robots-txt-workbench">
-<link rel="icon" type="image/x-icon" href="/assets/brand/convrank-logo.ico">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/convrank-logo.svg">
 <link rel="apple-touch-icon" href="/assets/brand/convrank-logo.png">
 <meta property="og:type" content="article">
@@ -49,20 +48,53 @@
 }
 </script>
 <style>
-:root,[data-theme="slate"]{--bg:#0b1120;--surface:#111827;--surface2:#1e293b;--border:#334155;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--err:#ef4444}
-[data-theme="graphite"]{--bg:#141414;--surface:#1f1f1f;--surface2:#2a2a2a;--border:#3f3f46;--text:#f4f4f5;--muted:#a1a1aa;--accent:#60a5fa}
-[data-theme="light"]{--bg:#f8fafc;--surface:#ffffff;--surface2:#f1f5f9;--border:#cbd5e1;--text:#0f172a;--muted:#475569;--accent:#0284c7}
+:root,[data-theme="slate"]{
+  --bg:#0b1120;--surface:#111827;--surface2:#1e293b;--border:#334155;
+  --text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--accent2:#22c55e;
+  --hero-glass:rgba(15,23,42,.74);--hero-glow:rgba(56,189,248,.18);--hero-glow2:rgba(34,197,94,.12);
+}
+[data-theme="graphite"]{
+  --bg:#141414;--surface:#1f1f1f;--surface2:#2a2a2a;--border:#3f3f46;
+  --text:#f4f4f5;--muted:#a1a1aa;--accent:#60a5fa;--accent2:#34d399;
+  --hero-glass:rgba(24,24,27,.78);--hero-glow:rgba(96,165,250,.18);--hero-glow2:rgba(52,211,153,.10);
+}
+[data-theme="light"]{
+  --bg:#f8fafc;--surface:#ffffff;--surface2:#f1f5f9;--border:#cbd5e1;
+  --text:#0f172a;--muted:#475569;--accent:#0284c7;--accent2:#15803d;
+  --hero-glass:rgba(255,255,255,.82);--hero-glow:rgba(2,132,199,.12);--hero-glow2:rgba(21,128,61,.08);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .cr-wrap{max-width:1120px;margin:0 auto;padding:16px 20px 56px}
 .crumbs{font-size:13px;color:var(--muted);margin:12px 0 18px}
-.hero{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border);margin-bottom:20px;background:#0b1120}
-.hero img,.hero svg{display:block;width:100%;height:auto}
-.hero-card{position:absolute;inset:auto 24px 24px 24px;max-width:780px;background:rgba(17,24,39,.82);backdrop-filter:blur(10px);border:1px solid rgba(56,189,248,.35);border-radius:12px;padding:18px 22px;color:#f8fafc}
-.hero-card h1{margin:0 0 8px;font-size:clamp(1.35rem,2.5vw,2rem);line-height:1.2}
-.hero-card p{margin:0;font-size:14.5px;color:#cbd5e1}
-@media(max-width:700px){.hero-card{position:static;border:0;border-radius:0}}
+/* Full-width theme-adaptive CSS/HTML Hero Banner Box */
+.hero-banner{
+  position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border);margin-bottom:20px;
+  padding:40px 32px;
+  background:
+    radial-gradient(circle at 88% 18%,var(--hero-glow) 0%,transparent 48%),
+    radial-gradient(circle at 12% 85%,var(--hero-glow2) 0%,transparent 45%),
+    linear-gradient(135deg,var(--surface) 0%,var(--surface2) 100%);
+  display:grid;grid-template-columns:1.45fr .85fr;gap:24px;align-items:center;
+}
+@media(max-width:820px){.hero-banner{grid-template-columns:1fr;padding:24px 18px}}
+.hero-card{
+  background:var(--hero-glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--border);border-radius:14px;padding:24px 26px;
+}
+.hero-kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.hero-card h1{margin:0 0 10px;font-size:clamp(1.4rem,2.5vw,2.05rem);line-height:1.2;color:var(--text)}
+.hero-card p{margin:0;font-size:15px;color:var(--muted)}
+.hero-steps{display:flex;flex-direction:column;gap:10px}
+.hero-step{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;
+  background:var(--hero-glass);border:1px solid var(--border);font-size:13.5px;font-weight:600;color:var(--text);
+}
+.hero-step span{
+  display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;
+  background:var(--accent);color:#0b1120;font-size:13px;font-weight:800;flex-shrink:0;
+}
 .bluf{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:16px 18px;margin:18px 0}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
 .toc a{font-size:13px;padding:6px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--border);color:var(--text)}
@@ -84,7 +116,7 @@ pre{background:var(--surface);border:1px solid var(--border);border-radius:10px;
 @media(max-width:760px){.grid2{grid-template-columns:1fr}}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
 .media-box{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface);margin:14px 0}
-.media-box img,.media-box svg{display:block;width:100%;height:auto}
+.media-box svg{display:block;width:100%;height:auto}
 details.faq{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:10px;padding:0 14px}
 details.faq summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
 details.faq p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
@@ -98,27 +130,16 @@ details.faq p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
     <a href="https://www.convrank.com/">Home</a> &gt; <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a> &gt; <span>Site Migration Redirect Robots txt Workbench</span>
   </nav>
 
-  <header class="hero">
-    <img src="/assets/images/site-migration-redirect-robots-txt-workbench/site-migration-redirect-robots-txt-workbench-hero.webp" width="1200" height="630" alt="Dark slate editorial graphic showing glowing cyan 301 redirect pathways from legacy site URLs to new verified destinations" loading="eager" fetchpriority="high" onload="this.hidden=false;if(this.nextElementSibling)this.nextElementSibling.hidden=true;" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;">
-    <svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Dark slate editorial graphic showing glowing cyan 301 redirect pathways from legacy site URLs to new verified destinations">
-      <defs>
-        <linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1120"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
-        <linearGradient id="gAcc" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#22c55e"/></linearGradient>
-      </defs>
-      <rect width="1200" height="630" fill="url(#gBg)"/>
-      <circle cx="1010" cy="140" r="190" fill="#38bdf8" fill-opacity="0.12"/>
-      <circle cx="190" cy="520" r="210" fill="#22c55e" fill-opacity="0.08"/>
-      <g opacity="0.28" stroke="#38bdf8" stroke-width="1.5" fill="none">
-        <rect x="730" y="92" width="390" height="66" rx="10"/><rect x="730" y="182" width="390" height="66" rx="10"/><rect x="730" y="272" width="390" height="66" rx="10"/>
-      </g>
-      <rect x="730" y="92" width="8" height="66" rx="4" fill="url(#gAcc)"/>
-      <text x="758" y="133" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21" font-weight="700">1. Fuzzy 301 Slug Mapping</text>
-      <text x="758" y="223" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21" font-weight="700">2. Loop &amp; Chain Detection</text>
-      <text x="758" y="313" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21" font-weight="700">3. Robots.txt &amp; Host Exports</text>
-    </svg>
+  <header class="hero-banner">
     <div class="hero-card">
+      <div class="hero-kicker">WEB-056 &bull; Free Online ($0) &bull; Zero-PII</div>
       <h1>Moving or Redesigning Your Site: Prevent SEO Traffic Drops with a Free Redirect &amp; Robots.txt Workbench</h1>
       <p>Auto-match legacy URLs to new ones, flatten redirect loops, test Googlebot and AI crawler rules, and export clean Apache, Nginx, and Cloudflare configs.</p>
+    </div>
+    <div class="hero-steps" aria-label="3-Step Migration Flow">
+      <div class="hero-step"><span>1</span> Fuzzy 301 Slug Mapping</div>
+      <div class="hero-step"><span>2</span> Loop &amp; Chain Detection</div>
+      <div class="hero-step"><span>3</span> Robots.txt &amp; Host Exports</div>
     </div>
   </header>
 
@@ -173,21 +194,20 @@ details.faq p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
     <h2>Tool Comparison: ConvRank vs. Paid Alternatives</h2>
     <p>WEB-056 is designed for fast pre-launch planning, config generation, and access testing without recurring crawl software fees.</p>
     <div class="media-box">
-      <img src="/assets/images/site-migration-redirect-robots-txt-workbench/site-migration-redirect-robots-txt-workbench-comparison.webp" width="1200" height="675" alt="Split graphic contrasting tangled 404 redirect loops in red against clean straight 301 migration pathways in green" loading="lazy" onload="this.hidden=false;if(this.nextElementSibling)this.nextElementSibling.hidden=true;" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;">
-      <svg viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Split graphic contrasting tangled 404 redirect loops in red against clean straight 301 migration pathways in green">
-        <rect width="1200" height="675" fill="#0b1120"/>
-        <rect x="48" y="64" width="520" height="547" rx="14" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
-        <text x="84" y="122" fill="#ef4444" font-family="system-ui,sans-serif" font-size="28" font-weight="700">Before: Risky Launch</text>
-        <text x="84" y="190" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21">&bull; Unmapped legacy URLs return 404</text>
-        <text x="84" y="250" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21">&bull; Multi-hop chains &amp; circular loops</text>
-        <text x="84" y="310" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21">&bull; Accidental Disallow blocks Googlebot</text>
-        <text x="84" y="370" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21">&bull; Hand-typed host rules with typos</text>
-        <rect x="632" y="64" width="520" height="547" rx="14" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
-        <text x="668" y="122" fill="#22c55e" font-family="system-ui,sans-serif" font-size="28" font-weight="700">After: WEB-056 Verified</text>
-        <text x="668" y="190" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21">&bull; Fuzzy-matched 1-hop 301 map</text>
-        <text x="668" y="250" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21">&bull; Graph-checked loop warnings</text>
-        <text x="668" y="310" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21">&bull; Verified Googlebot &amp; AI bot access</text>
-        <text x="668" y="370" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21">&bull; Clean .htaccess, Nginx &amp; Cloudflare</text>
+      <svg viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Before and after comparison of risky redirects versus verified 301 mapping">
+        <rect width="1200" height="420" fill="#0b1120"/>
+        <rect x="44" y="42" width="528" height="336" rx="14" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+        <text x="80" y="96" fill="#ef4444" font-family="system-ui,sans-serif" font-size="26" font-weight="700">Before: Risky Launch</text>
+        <text x="80" y="154" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">&bull; Unmapped legacy URLs return 404</text>
+        <text x="80" y="206" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">&bull; Multi-hop chains &amp; circular loops</text>
+        <text x="80" y="258" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">&bull; Accidental Disallow blocks Googlebot</text>
+        <text x="80" y="310" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">&bull; Hand-typed host rules with typos</text>
+        <rect x="628" y="42" width="528" height="336" rx="14" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+        <text x="664" y="96" fill="#22c55e" font-family="system-ui,sans-serif" font-size="26" font-weight="700">After: WEB-056 Verified</text>
+        <text x="664" y="154" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">&bull; Fuzzy-matched 1-hop 301 map</text>
+        <text x="664" y="206" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">&bull; Graph-checked loop warnings</text>
+        <text x="664" y="258" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">&bull; Verified Googlebot &amp; AI bot access</text>
+        <text x="664" y="310" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">&bull; Clean .htaccess, Nginx &amp; Cloudflare</text>
       </svg>
     </div>
     <p style="font-size:13.5px;color:var(--muted)">See also: <a href="https://www.convrank.com/compare-saas-alternatives">Compare SaaS Alternatives</a>.</p>
@@ -223,27 +243,25 @@ location = /blog/technical-seo-checklist { return 301 https://new.example.com/gu
     <h2>Methodology &amp; 3-Step Migration Flow</h2>
     <p>All mapping and rule evaluations run deterministically in the browser so teams get repeatable results before hitting live HTTP servers. For broader testing practices, visit our <a href="https://www.convrank.com/methodology-verification">Methodology &amp; Verification</a> page.</p>
     <div class="media-box">
-      <img src="/assets/images/site-migration-redirect-robots-txt-workbench/site-migration-redirect-robots-txt-workbench-workflow.webp" width="1200" height="675" alt="Three connected glass cards illustrating Problem URL upload, Scan loop and bot check, and Answer config export" loading="lazy" onload="this.hidden=false;if(this.nextElementSibling)this.nextElementSibling.hidden=true;" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;">
-      <svg viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Three connected glass cards illustrating Problem URL upload, Scan loop and bot check, and Answer config export">
-        <rect width="1200" height="675" fill="#0b1120"/>
-        <text x="600" y="96" text-anchor="middle" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="32" font-weight="700">3-Step Migration Workflow (WEB-056)</text>
-        <rect x="64" y="180" width="320" height="330" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-        <text x="224" y="250" text-anchor="middle" fill="#38bdf8" font-family="system-ui,sans-serif" font-size="28" font-weight="700">1. Problem</text>
-        <text x="224" y="315" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">Paste URLs, upload CSV,</text>
-        <text x="224" y="350" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">or import XML sitemap</text>
-        <text x="224" y="425" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16">Tagged Unverified Inlinks</text>
-        <path d="M396 345 H432" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
-        <rect x="440" y="180" width="320" height="330" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-        <text x="600" y="250" text-anchor="middle" fill="#38bdf8" font-family="system-ui,sans-serif" font-size="28" font-weight="700">2. Scan</text>
-        <text x="600" y="315" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">Fuzzy 301 matching,</text>
-        <text x="600" y="350" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">loop check &amp; robots.txt</text>
-        <text x="600" y="425" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16">Bulk domain &amp; prefix swaps</text>
-        <path d="M772 345 H808" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
-        <rect x="816" y="180" width="320" height="330" rx="16" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
-        <text x="976" y="250" text-anchor="middle" fill="#22c55e" font-family="system-ui,sans-serif" font-size="28" font-weight="700">3. Answer</text>
-        <text x="976" y="315" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">Export host configs &amp;</text>
-        <text x="976" y="350" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">5-tab Excel QA report</text>
-        <text x="976" y="425" fill="#94a3b8" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16">.htaccess &bull; Nginx &bull; Cloudflare</text>
+      <svg viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Three-step Problem Scan Answer migration workflow diagram">
+        <rect width="1200" height="320" fill="#0b1120"/>
+        <rect x="44" y="48" width="336" height="224" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <text x="212" y="106" text-anchor="middle" fill="#38bdf8" font-family="system-ui,sans-serif" font-size="26" font-weight="700">1. Problem</text>
+        <text x="212" y="158" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="19">Paste URLs, upload CSV,</text>
+        <text x="212" y="188" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="19">or import XML sitemap</text>
+        <text x="212" y="236" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="15">Tagged Unverified Inlinks</text>
+        <path d="M392 160 H420" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+        <rect x="432" y="48" width="336" height="224" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <text x="600" y="106" text-anchor="middle" fill="#38bdf8" font-family="system-ui,sans-serif" font-size="26" font-weight="700">2. Scan</text>
+        <text x="600" y="158" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="19">Fuzzy 301 matching,</text>
+        <text x="600" y="188" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="19">loop check &amp; robots.txt</text>
+        <text x="600" y="236" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="15">Bulk domain &amp; prefix swaps</text>
+        <path d="M780 160 H808" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
+        <rect x="820" y="48" width="336" height="224" rx="14" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+        <text x="988" y="106" text-anchor="middle" fill="#22c55e" font-family="system-ui,sans-serif" font-size="26" font-weight="700">3. Answer</text>
+        <text x="988" y="158" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="19">Export host configs &amp;</text>
+        <text x="988" y="188" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="19">5-tab Excel QA report</text>
+        <text x="988" y="236" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="15">.htaccess &bull; Nginx &bull; Cloudflare</text>
       </svg>
     </div>
   </section>
@@ -303,7 +321,7 @@ location = /blog/technical-seo-checklist { return 301 https://new.example.com/gu
     <h2>Author, Verification &amp; Changelog</h2>
     <div class="card">
       <p style="margin:0 0 8px"><strong>Written by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a></strong> &mdash; SEO Project Manager Technical Specialist with 16+ years in technical SEO, site migrations, and browser-based audit tools.</p>
-      <p style="margin:0;font-size:13.5px;color:var(--muted)">Last Verified: 2026-12-24 &bull; v2.1: Integrated bulk domain/prefix rules, RFC 9309 <code>$</code>-anchor testing, sitemap <em>Unverified Inlinks</em> tagging, and auto-swap WebP/SVG visuals. See <a href="https://www.convrank.com/industry-use-cases-workflows">Industry Use Cases</a>, <a href="https://www.convrank.com/privacy-policy">Privacy Policy</a>, and <a href="https://www.convrank.com/terms-of-service">Terms of Service</a>.</p>
+      <p style="margin:0;font-size:13.5px;color:var(--muted)">Last Verified: 2026-12-24 &bull; v2.1: Replaced image hero with theme-adaptive CSS/HTML Hero Banner Box (zero broken images), added bulk domain/prefix rules, and RFC 9309 <code>$</code>-anchor testing. See <a href="https://www.convrank.com/industry-use-cases-workflows">Industry Use Cases</a>, <a href="https://www.convrank.com/privacy-policy">Privacy Policy</a>, and <a href="https://www.convrank.com/terms-of-service">Terms of Service</a>.</p>
     </div>
   </section>
 
