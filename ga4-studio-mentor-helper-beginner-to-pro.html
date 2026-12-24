@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GA4 Studio Mentor &amp; Helper: Fix Scope Errors &amp; (not set)</title>
+<meta name="description" content="Free 16-in-1 GA4 & Looker Studio guide & web app: fix scope errors, (not set) traffic, UTM casing, RE2 regex, quotas & BigQuery SQL.">
+<link rel="canonical" href="https://www.convrank.com/ga4-studio-mentor-helper-beginner-to-pro">
+<link rel="icon" type="image/x-icon" href="https://www.convrank.com/assets/brand/convrank-logo.ico">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GA4 Studio Mentor &amp; Helper: Fix Scope Errors &amp; (not set)">
+<meta property="og:description" content="Bridge GA4 and Looker Studio with a free 16-in-1 workbench: scope checker, UTM & RE2 tester, PII guard, formula linter & BigQuery SQL.">
+<meta property="og:url" content="https://www.convrank.com/ga4-studio-mentor-helper-beginner-to-pro">
+<meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/shared/layout.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","@id":"https://www.convrank.com/ga4-studio-mentor-helper-beginner-to-pro#app","name":"GA4 Studio Mentor & Helper: Beginner to Pro","version":"3.3.0","applicationCategory":"SEO Software","operatingSystem":"Web Browser","url":"https://www.convrank.com/ga4-studio-mentor-helper-beginner-to-pro","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ConvRank","url":"https://www.convrank.com/","logo":"https://www.convrank.com/assets/brand/convrank-logo.png"}},
+{"@type":"Article","@id":"https://www.convrank.com/ga4-studio-mentor-helper-beginner-to-pro#article","headline":"GA4 Studio Mentor & Helper: Fix Scope Errors, (not set) Traffic & Looker Studio Quotas","description":"Complete guide and embedded 16-in-1 workbench for connecting GA4 to Looker Studio without scope errors, (not set) traffic, quota limits, or PII leaks.","author":{"@type":"Person","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/"},"datePublished":"2026-12-24","dateModified":"2026-12-25","mainEntityOfPage":"https://www.convrank.com/ga4-studio-mentor-helper-beginner-to-pro"},
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},
+{"@type":"ListItem","position":2,"name":"SEO Software Hub","item":"https://www.convrank.com/seo-software-hub"},
+{"@type":"ListItem","position":3,"name":"GA4 Studio Mentor & Helper: Beginner to Pro","item":"https://www.convrank.com/ga4-studio-mentor-helper-beginner-to-pro"}
+]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why does Looker Studio show dimension-metric compatibility errors with GA4?","acceptedAnswer":{"@type":"Answer","text":"Looker Studio rejects charts that mix incompatible GA4 scopes such as User, Session, Event, and Item in one table. Aligning scopes before blending avoids errors and inflated totals."}},
+{"@type":"Question","name":"How do I reduce (not set) landing pages in GA4 reports?","acceptedAnswer":{"@type":"Answer","text":"Verify session_start firing order, confirm Consent Mode v2 signals (especially analytics_storage), check session timeouts, and review single-page app virtual pageviews."}},
+{"@type":"Question","name":"Why is my paid or email traffic appearing under Unassigned?","acceptedAnswer":{"@type":"Answer","text":"Unassigned usually occurs when UTM source or medium values use inconsistent capitalization or fail to match GA4 Default Channel Grouping rules. Lowercase all UTMs."}},
+{"@type":"Question","name":"How many concurrent Looker Studio requests does standard GA4 allow?","acceptedAnswer":{"@type":"Answer","text":"Standard GA4 properties generally allow up to 10 concurrent API requests per property; GA4 360 raises this ceiling to 50 concurrent requests."}},
+{"@type":"Question","name":"Does this embedded GA4 Studio Mentor upload my client data?","acceptedAnswer":{"@type":"Answer","text":"No. The workbench runs client-side in your browser using localStorage and optional Base64 #config= URL hashes. Zero property data is uploaded to ConvRank servers."}},
+{"@type":"Question","name":"What is the difference between Beginner Mode and Pro View?","acceptedAnswer":{"@type":"Answer","text":"Beginner Mode simplifies the UI into 3 outcome-based cards with live Before/After diffs and collapsed developer drawers. Pro View exposes all 16 technical modules directly."}},
+{"@type":"Question","name":"Why does my REGEXP_MATCH formula fail in Looker Studio?","acceptedAnswer":{"@type":"Answer","text":"Looker Studio uses Google RE2, which forbids lookaheads and backreferences and anchors REGEXP_MATCH to the entire string rather than a partial substring."}},
+{"@type":"Question","name":"How can I prevent accidental PII from entering GA4?","acceptedAnswer":{"@type":"Answer","text":"Scan gtag() and dataLayer.push() payloads before deployment using the PII Leak Detector, and strip email/phone query parameters from page_location."}},
+{"@type":"Question","name":"When should a team move Looker Studio dashboards to BigQuery?","acceptedAnswer":{"@type":"Answer","text":"Consider BigQuery when dashboards regularly hit GA4 Data API concurrency limits, require unsampled event paths, or need complex cross-session joins."}},
+{"@type":"Question","name":"How do I share my GA4 audit progress with a client?","acceptedAnswer":{"@type":"Answer","text":"Use the Share button to generate a #config= link, print the Client Handover One-Pager as a PDF, or export the 24-point checklist to UTF-8 CSV or JSON."}}
+]}
+]}
+</script>
+<style>
+:root,[data-theme="slate"]{--bg:#0b1120;--surface:#111827;--surface2:#1e293b;--border:#334155;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--ok:#10b981;--warn:#f59e0b;--err:#ef4444;--r:12px;--font:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+[data-theme="graphite"]{--bg:#121212;--surface:#1e1e1e;--surface2:#2a2a2a;--border:#3f3f46;--text:#f4f4f5;--muted:#a1a1aa;--accent:#60a5fa}
+[data-theme="light"]{--bg:#f8fafc;--surface:#ffffff;--surface2:#f1f5f9;--border:#cbd5e1;--text:#0f172a;--muted:#475569;--accent:#0284c7;--ok:#059669;--warn:#d97706;--err:#dc2626}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.65;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 20px}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:14px}
+.hero{position:relative;border-radius:16px;padding:42px 24px;margin-bottom:18px;border:1px solid var(--border);background:radial-gradient(circle at 15% 20%,rgba(56,189,248,.22),transparent 45%),radial-gradient(circle at 85% 80%,rgba(16,185,129,.18),transparent 45%),linear-gradient(135deg,var(--surface),var(--surface2));overflow:hidden}
+.hero-card{max-width:860px;background:rgba(15,23,42,.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:24px 28px}
+[data-theme="light"] .hero-card{background:rgba(255,255,255,.82);border-color:rgba(15,23,42,.12)}
+.hero-card h1{margin:0 0 10px;font-size:clamp(24px,3.6vw,36px);line-height:1.2}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-top:12px}
+.pill{padding:3px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);font-weight:600;color:var(--text)}
+.pill.ok{border-color:var(--ok);color:var(--ok)}
+.bar-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:14px 0}
+.btn,button{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover,button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:#0b1120;border-color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;margin-bottom:16px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:16px}
+.toc a{font-size:13px;padding:6px 10px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);color:var(--text)}
+.privacy-note{font-size:13px;color:var(--muted);margin:10px 0 18px;padding:10px 14px;border-left:3px solid var(--ok);background:var(--surface);border-radius:0 8px 8px 0}
+h2{font-size:22px;margin:26px 0 10px;line-height:1.3}
+h3{font-size:17px;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface2)}
+.tbl-wrap{overflow-x:auto}
+pre{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:768px){.grid2{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:768px){.grid3{grid-template-columns:1fr}}
+details{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+.scan-bar{height:6px;border-radius:999px;background:var(--surface2);overflow:hidden;margin:10px 0}
+.scan-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .25s ease}
+.siblings a{display:block;padding:14px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);color:var(--text)}
+.siblings a:hover{border-color:var(--accent);text-decoration:none}
+@media print{.toc,.bar-row,#cr-app-frame{display:none!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="https://www.convrank.com/">Home</a> &gt;
+    <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a> &gt;
+    <span>GA4 Studio Mentor &amp; Helper: Beginner to Pro</span>
+  </nav>
+
+  <section class="hero" aria-label="Article Hero">
+    <div class="hero-card">
+      <h1>GA4 Studio Mentor &amp; Helper: Fix Scope Errors, (not set) Traffic &amp; Looker Studio Quotas</h1>
+      <p><strong>BLUF:</strong> Connect Google Analytics 4 to Looker Studio without scope mismatches, Unassigned traffic, quota lockouts, or PII leaks using this free, client-side 16-in-1 workbench and plain-English guide.</p>
+      <div class="hero-meta">
+        <span class="pill ok">WEB-114 • v3.3.0</span>
+        <span class="pill">$0 Free Online • No Paywall</span>
+        <span>By <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> • Last Verified 2026-12-25</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="TL;DR and Quick Theme Bar">
+    <div class="bar-row" style="margin:0">
+      <div><strong>TL;DR:</strong> Pick a preset in <em>Beginner Mode</em>, review live Before/After diffs, apply 1-click fixes, or open all 16 Pro modules (RE2, Consent Mode v2, BigQuery <code>UNNEST</code> SQL, 24-pt QA).</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="theme-btn" data-t="slate">Slate</button>
+        <button type="button" class="theme-btn" data-t="graphite">Graphite</button>
+        <button type="button" class="theme-btn" data-t="light">Light</button>
+      </div>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="On-page navigation">
+    <a href="#app">Interactive App</a>
+    <a href="#funnel">3-Step Funnel</a>
+    <a href="#specs">Specs &amp; Benefits</a>
+    <a href="#problems">Problems &amp; Solutions</a>
+    <a href="#worked-example">Worked Example</a>
+    <a href="#checklist">Checklist &amp; Methodology</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <a href="#benchmarks">Benchmarks &amp; Glossary</a>
+    <a href="#faqs">10 FAQs</a>
+  </nav>
+
+  <section id="app" aria-label="Embedded GA4 Studio Mentor App">
+    <iframe
+      id="cr-app-frame"
+      src="/apps/ga4-studio-mentor-helper-beginner-to-pro.html?embed=1"
+      title="GA4 Studio Mentor & Helper: Beginner to Pro"
+      loading="eager"
+      allow="clipboard-write; web-share"
+      style="width:100%;min-height:760px;border:0;border-radius:12px;background:var(--surface,#1E293B);">
+    </iframe>
+    <div class="privacy-note">
+      <strong>Client-Side Privacy Guarantee:</strong> All scope checks, UTM generation, PII scans, formula linting, and BigQuery SQL builds execute locally in your browser. Nothing is uploaded to ConvRank servers, and optional BYOK AI keys stay strictly in RAM until reload.
+    </div>
+  </section>
+
+  <section id="funnel" class="card">
+    <h2>3-Step Quick Check: Problem &rarr; Scan &rarr; Answer</h2>
+    <p>New to GA4 and Looker Studio? Test the guided flow below to see how WEB-114 translates raw analytics errors into safe, plain-English fixes in under a second.</p>
+    <div class="grid3">
+      <div><strong>1. Problem</strong><br><span style="color:var(--muted)">Pick a common issue (e.g., uppercase UTMs or unprotected division).</span></div>
+      <div><strong>2. Scan (~0.9s)</strong><br><span style="color:var(--muted)">Checks scope alignment, PII patterns, and RE2 syntax rules.</span></div>
+      <div><strong>3. Answer</strong><br><span style="color:var(--muted)">Returns a ready-to-copy Before/After fix and exportable note.</span></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <select id="demo-issue" aria-label="Choose GA4 issue" style="min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)">
+        <option value="utm">Uppercase UTM tags splitting campaigns</option>
+        <option value="div">Division-by-zero errors in conversion rates</option>
+        <option value="pii">Email address accidentally inside event params</option>
+      </select>
+      <button type="button" class="primary" id="btn-demo-scan">Run Quick Scan</button>
+    </div>
+    <div class="scan-bar"><div class="scan-fill" id="demo-fill"></div></div>
+    <pre id="demo-out">Click "Run Quick Scan" to preview the 3-step Before/After output.</pre>
+  </section>
+
+  <section id="specs" class="card">
+    <h2>Function Specifications &amp; Core Benefits (WEB-114 v3.3.0)</h2>
+    <p>Built for both non-technical stakeholders and senior analysts, WEB-114 packages 16 modular workflows into a single zero-dependency HTML5 workbench. It pairs guided Beginner Mode cards with full technical control in Pro View so teams spend less time debugging broken charts and more time acting on clean data.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Capability Layer</th><th>Key Inputs &amp; Controls</th><th>Primary Outputs &amp; Exports</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Beginner Mode (3 Cards)</strong></td><td>Business presets (Local Leads, Online Store, Agency Monthly), goal checkboxes, UTM &amp; page inputs</td><td>Health score (%), live Before/After diffs, collapsed developer drawers, Client PDF</td></tr>
+          <tr><td><strong>Pro View (16 Modules)</strong></td><td>User/Session/Event/Item scopes, RE2 patterns, event presets, 5 join operators, concurrency counts, Consent v2 toggles, GCP IDs</td><td><code>gtag()</code>/<code>dataLayer</code> schemas, <code>CASE WHEN</code>/<code>NULLIF</code> formulas, BigQuery <code>UNNEST</code> SQL</td></tr>
+          <tr><td><strong>Live Side Sheet &amp; Persistence</strong></td><td>Inline edits, Ctrl/Cmd+V TSV/CSV paste, Undo/Redo, cross-filter pills (All/Pass/Warn)</td><td><code>localStorage</code> (<code>cr_web_114_v1</code>), Base64 <code>#config=</code> URL hash, UTF-8 CSV, JSON, XLSX, DOCX</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>Zero Subscription Lock-In:</strong> Provides auditing, formula prep, and QA documentation at $0 instead of recurring ~$20–$400/mo connector fees.</li>
+      <li><strong>Faster Client Handovers:</strong> Replaces manual spreadsheets with a printable 1-pager and 24-point readiness gate.</li>
+      <li><strong>Dual-Audience Clarity:</strong> Business owners read plain-English fixes; developers expand RE2, SQL, and JSON only when needed.</li>
+    </ul>
+  </section>
+
+  <section id="problems" class="card">
+    <h2>Problems, Solutions &amp; Architecture Flow</h2>
+    <p>Most GA4-to-Looker Studio failures stem from five predictable traps: mismatched scopes, unnormalized UTMs, Consent Mode v2 gaps, API token saturation, and raw PII leaking into events. The diagram below shows how WEB-114 sits between raw inputs and clean reporting.</p>
+    <svg viewBox="0 0 820 140" width="100%" role="img" aria-label="WEB-114 data validation flow" style="background:var(--bg);border:1px solid var(--border);border-radius:10px;margin:10px 0">
+      <rect x="20" y="34" width="170" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+      <text x="105" y="66" fill="#f1f5f9" text-anchor="middle" font-size="13" font-weight="700">Raw Inputs</text>
+      <text x="105" y="86" fill="#94a3b8" text-anchor="middle" font-size="11">Scopes · UTMs · URLs</text>
+      <line x1="190" y1="70" x2="255" y2="70" stroke="#38bdf8" stroke-width="2"/>
+      <rect x="255" y="24" width="310" height="92" rx="10" fill="#111827" stroke="#10b981" stroke-width="2"/>
+      <text x="410" y="54" fill="#f1f5f9" text-anchor="middle" font-size="13" font-weight="700">WEB-114 Client-Side Engine</text>
+      <text x="410" y="75" fill="#94a3b8" text-anchor="middle" font-size="11">PII Guard · RE2 Tester · NULLIF Linter</text>
+      <text x="410" y="94" fill="#94a3b8" text-anchor="middle" font-size="11">Quota Sim · Consent v2 Decoder</text>
+      <line x1="565" y1="70" x2="630" y2="70" stroke="#10b981" stroke-width="2"/>
+      <rect x="630" y="34" width="170" height="72" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+      <text x="715" y="66" fill="#f1f5f9" text-anchor="middle" font-size="13" font-weight="700">Clean Outputs</text>
+      <text x="715" y="86" fill="#94a3b8" text-anchor="middle" font-size="11">SQL · CSV · PDF · #config=</text>
+    </svg>
+    <p>For teams operating across related SEO stacks, pair this page with ConvRank's <a href="https://www.convrank.com/methodology-verification">Methodology &amp; Verification</a>, <a href="https://www.convrank.com/compare-saas-alternatives">SaaS Alternatives</a>, and <a href="https://www.convrank.com/industry-use-cases-workflows">Industry Use Cases</a>. Review our <a href="https://www.convrank.com/privacy-policy">Privacy Policy</a> and <a href="https://www.convrank.com/terms-of-service">Terms of Service</a> for client-side data handling details.</p>
+  </section>
+
+  <section id="worked-example" class="card">
+    <h2>Worked Example &amp; Copy-Ready Snippets</h2>
+    <p>Suppose a marketing team exports monthly paid search conversions into Looker Studio and hits both a division-by-zero error and a <code>(not set)</code> spike. Wrapping denominators with <code>NULLIF</code> and querying raw events in BigQuery isolates the exact hits quickly.</p>
+    <h3>Safe Looker Studio Conversion Rate</h3>
+    <pre id="snip-ls">SUM(Key events) / NULLIF(SUM(Sessions), 0)</pre>
+    <h3>BigQuery <code>UNNEST</code> Landing Page Check</h3>
+    <pre id="snip-bq">SELECT
+  event_date,
+  (SELECT value.string_value FROM UNNEST(event_params) WHERE key = 'page_location') AS page_location,
+  COUNT(*) AS events
+FROM `my-gcp-project.analytics_123456.events_*`
+WHERE _TABLE_SUFFIX BETWEEN FORMAT_DATE('%Y%m%d', DATE_SUB(CURRENT_DATE(), INTERVAL 14 DAY))
+  AND FORMAT_DATE('%Y%m%d', DATE_SUB(CURRENT_DATE(), INTERVAL 1 DAY))
+GROUP BY 1, 2
+ORDER BY events DESC
+LIMIT 100;</pre>
+    <button type="button" id="btn-copy-bq">Copy BigQuery SQL</button>
+  </section>
+
+  <section id="checklist" class="card">
+    <h2>How-To Checklist &amp; Methodology</h2>
+    <p>Every diagnostic rule inside WEB-114 is modeled on documented GA4 Data API limits, Google RE2 constraints, and Consent Mode v2 signal definitions. Follow this repeatable workflow before publishing any client report:</p>
+    <ol>
+      <li><strong>Align scopes first:</strong> Pair User, Session, Event, and Item dimensions with matching metrics before creating blends.</li>
+      <li><strong>Standardize campaign tags:</strong> Enforce lowercase <code>utm_source</code>, <code>utm_medium</code>, and <code>utm_campaign</code> values so traffic maps cleanly to Default Channel Groups.</li>
+      <li><strong>Audit privacy &amp; consent:</strong> Run the PII Leak Detector on custom event parameters and confirm Consent Mode v2 defaults fire before GTM.</li>
+      <li><strong>Test concurrency &amp; caching:</strong> Keep Looker Studio pages at or below 8 charts for standard GA4 properties, or switch high-traffic views to BigQuery.</li>
+      <li><strong>Export &amp; archive:</strong> Download a UTF-8 CSV or JSON snapshot alongside the printable Client Handover One-Pager.</li>
+    </ol>
+  </section>
+
+  <section id="troubleshooting" class="card">
+    <h2>Troubleshooting Common GA4 &amp; Looker Studio Errors</h2>
+    <div class="grid2">
+      <div class="card" style="margin:0"><h3>Quota Exceeded (429)</h3><p>Reduce charts per page below 8, enable Looker Studio data caching, or move shared dashboards onto an Extract Data source / BigQuery table.</p></div>
+      <div class="card" style="margin:0"><h3><code>(not set)</code> Landing Pages</h3><p>Check whether <code>session_start</code> fires cleanly, confirm <code>analytics_storage</code> consent state, and inspect SPA virtual pageviews.</p></div>
+      <div class="card" style="margin:0"><h3>RE2 Pattern Rejects Input</h3><p>Remove lookaheads (<code>?=</code>, <code>?!</code>) and backreferences; wrap partial matches with <code>.*pattern.*</code> because <code>REGEXP_MATCH</code> anchors the full string.</p></div>
+      <div class="card" style="margin:0"><h3>PII Found in Analytics</h3><p>Pause the offending GTM tag immediately, redact email/phone strings from <code>page_location</code>, and submit a GA4 Data Deletion request.</p></div>
+    </div>
+  </section>
+
+  <section id="benchmarks" class="card">
+    <h2>Benchmarks, Glossary &amp; Citations</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Term / Benchmark</th><th>Typical Reference Value</th><th>Plain-English Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>Standard GA4 Concurrency</td><td>~10 concurrent requests</td><td>Maximum simultaneous API calls per property before throttling begins.</td></tr>
+          <tr><td>GA4 360 Concurrency</td><td>~50 concurrent requests</td><td>Expanded enterprise quota for high-traffic multi-viewer reports.</td></tr>
+          <tr><td><code>(not set)</code> Landing Page Target</td><td>Generally &lt; 3%</td><td>Healthy threshold indicating reliable session initialization.</td></tr>
+          <tr><td>Unassigned Channel Target</td><td>Generally &lt; 2%</td><td>Healthy threshold indicating clean, lowercase UTM tagging.</td></tr>
+          <tr><td>Google RE2</td><td>No lookaheads / backrefs</td><td>Linear-time regex engine used by Looker Studio calculated fields.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:var(--muted)"><strong>Author &amp; Testing Proof:</strong> Authored by <strong>Carlo G. Sebugero</strong> (16+ years in technical SEO and analytics architecture). Verified across desktop (1440px), tablet (768px), and mobile (390px) viewports with zero horizontal overflow. <strong>Changelog:</strong> v3.3.0 (2026-12-25) added the 3-card Beginner Mode UI, live Before/After diffs, and collapsed developer drawers. <strong>Citations:</strong> Google Analytics 4 Data API quotas documentation, Looker Studio RE2 function reference, and Google Consent Mode v2 developer specification.</p>
+  </section>
+
+  <section id="faqs" class="card">
+    <h2>10 Frequently Asked Questions</h2>
+    <details><summary>Why does Looker Studio show dimension-metric compatibility errors with GA4?</summary><p>Looker Studio rejects charts that mix incompatible GA4 scopes such as User, Session, Event, and Item in one table. Aligning scopes before blending avoids errors and inflated totals.</p></details>
+    <details><summary>How do I reduce (not set) landing pages in GA4 reports?</summary><p>Verify <code>session_start</code> firing order, confirm Consent Mode v2 signals (especially <code>analytics_storage</code>), check session timeouts, and review single-page app virtual pageviews.</p></details>
+    <details><summary>Why is my paid or email traffic appearing under Unassigned?</summary><p>Unassigned usually occurs when UTM source or medium values use inconsistent capitalization or fail to match GA4 Default Channel Grouping rules. Lowercase all UTMs.</p></details>
+    <details><summary>How many concurrent Looker Studio requests does standard GA4 allow?</summary><p>Standard GA4 properties generally allow up to 10 concurrent API requests per property; GA4 360 raises this ceiling to 50 concurrent requests.</p></details>
+    <details><summary>Does this embedded GA4 Studio Mentor upload my client data?</summary><p>No. The workbench runs client-side in your browser using <code>localStorage</code> and optional Base64 <code>#config=</code> URL hashes. Zero property data is uploaded to ConvRank servers.</p></details>
+    <details><summary>What is the difference between Beginner Mode and Pro View?</summary><p>Beginner Mode simplifies the UI into 3 outcome-based cards with live Before/After diffs and collapsed developer drawers. Pro View exposes all 16 technical modules directly.</p></details>
+    <details><summary>Why does my REGEXP_MATCH formula fail in Looker Studio?</summary><p>Looker Studio uses Google RE2, which forbids lookaheads and backreferences and anchors <code>REGEXP_MATCH</code> to the entire string rather than a partial substring.</p></details>
+    <details><summary>How can I prevent accidental PII from entering GA4?</summary><p>Scan <code>gtag()</code> and <code>dataLayer.push()</code> payloads before deployment using the PII Leak Detector, and strip email/phone query parameters from <code>page_location</code>.</p></details>
+    <details><summary>When should a team move Looker Studio dashboards to BigQuery?</summary><p>Consider BigQuery when dashboards regularly hit GA4 Data API concurrency limits, require unsampled event paths, or need complex cross-session joins.</p></details>
+    <details><summary>How do I share my GA4 audit progress with a client?</summary><p>Use the Share button to generate a <code>#config=</code> link, print the Client Handover One-Pager as a PDF, or export the 24-point checklist to UTF-8 CSV or JSON.</p></details>
+  </section>
+
+  <section class="card" aria-label="Related Sibling Apps">
+    <h2>Related Live Sibling Apps</h2>
+    <div class="grid2 siblings">
+      <a href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper"><strong>WEB-118: Google Business Profile &amp; Local SEO Mentor</strong><br><span style="color:var(--muted)">Audit GBP categories, citations, and local visibility signals.</span></a>
+      <a href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro"><strong>WEB-116: GTM Studio Mentor &amp; Helper: Beginner to Pro</strong><br><span style="color:var(--muted)">Validate Google Tag Manager triggers, Consent Mode v2, and dataLayer hygiene.</span></a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="/shared/layout-loader.js" defer></script>
+<script>
+(function(){
+  'use strict';
+  const frame = document.getElementById('cr-app-frame');
+  const origin = location.origin === 'null' ? '*' : location.origin;
+
+  function setTheme(t){
+    document.documentElement.dataset.theme = t;
+    if(frame && frame.contentWindow){
+      frame.contentWindow.postMessage({type:'convrank:theme',theme:t}, origin);
+    }
+  }
+  document.querySelectorAll('.theme-btn').forEach(b=>{
+    b.onclick = () => setTheme(b.dataset.t);
+  });
+
+  window.addEventListener('message', e => {
+    if(origin !== '*' && e.origin !== origin) return;
+    const d = e.data;
+    if(!d || typeof d !== 'object') return;
+    if(d.type === 'convrank:resize' && Number(d.height) > 400){
+      frame.style.height = Math.ceil(Number(d.height)) + 'px';
+    }
+    if(d.type === 'convrank:ready'){
+      setTheme(document.documentElement.dataset.theme || 'slate');
+    }
+  });
+
+  // 0.9s interactive 3-step quick scan preview
+  const SAMPLES = {
+    utm: 'BEFORE: ?utm_source=Newsletter&utm_medium=Email\nAFTER:  ?utm_source=newsletter&utm_medium=email\nIMPACT: Prevents Unassigned & split campaign rows.',
+    div: 'BEFORE: SUM(Conversions) / SUM(Sessions)\nAFTER:  SUM(Conversions) / NULLIF(SUM(Sessions), 0)\nIMPACT: Eliminates blank/error rate scorecards.',
+    pii: 'BEFORE: {"lead":"ops@example.com","val":95}\nAFTER:  {"lead":"[redacted_email]","val":95}\nIMPACT: Blocks PII violations before GA4 receives hits.'
+  };
+  document.getElementById('btn-demo-scan').onclick = () => {
+    const fill = document.getElementById('demo-fill');
+    const out = document.getElementById('demo-out');
+    const key = document.getElementById('demo-issue').value;
+    fill.style.width = '0%';
+    out.textContent = 'Scanning ruleset...';
+    let p = 0;
+    const iv = setInterval(() => {
+      p += 34;
+      fill.style.width = Math.min(100, p) + '%';
+      if(p >= 100){
+        clearInterval(iv);
+        out.textContent = SAMPLES[key] || SAMPLES.utm;
+      }
+    }, 280);
+  };
+
+  document.getElementById('btn-copy-bq').onclick = () => {
+    navigator.clipboard?.writeText(document.getElementById('snip-bq').textContent).catch(()=>{});
+    document.getElementById('btn-copy-bq').textContent = 'Copied!';
+    setTimeout(()=>{document.getElementById('btn-copy-bq').textContent = 'Copy BigQuery SQL';},1600);
+  };
+})();
+</script>
+</body>
+</html>

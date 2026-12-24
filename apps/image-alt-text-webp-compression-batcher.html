@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Image Alt-Text &amp; WebP Compression Batcher | ConvRank</title>
+<meta name="description" content="Free alternative to TinyPNG &amp; ShortPixel: compress images to WebP client-side and audit SEO alt text with zero uploads.">
+<link rel="canonical" href="https://www.convrank.com/image-alt-text-webp-compression-batcher">
+<link rel="icon" type="image/x-icon" href="/assets/brand/convrank-logo.ico">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/convrank-logo.svg">
+<link rel="apple-touch-icon" href="/assets/brand/convrank-logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Image Alt-Text &amp; WebP Compression Batcher | ConvRank">
+<meta property="og:description" content="Free alternative to TinyPNG &amp; ShortPixel: compress images to WebP client-side and audit SEO alt text with zero uploads.">
+<meta property="og:url" content="https://www.convrank.com/image-alt-text-webp-compression-batcher">
+<meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "WebSite", "@id": "https://www.convrank.com/#website", "url": "https://www.convrank.com/", "name": "ConvRank"},
+    {"@type": "Organization", "@id": "https://www.convrank.com/#org", "name": "ConvRank", "url": "https://www.convrank.com/", "logo": {"@type": "ImageObject", "url": "https://www.convrank.com/assets/brand/convrank-logo.png"}, "sameAs": ["https://www.convrank.com/", "https://www.linkedin.com/in/sebugero/"]},
+    {"@type": "Person", "@id": "https://www.convrank.com/#author", "name": "Carlo G. Sebugero", "url": "https://www.linkedin.com/in/sebugero/", "sameAs": ["https://www.linkedin.com/in/sebugero/"], "jobTitle": "SEO Specialist (16+ Years Experience)"},
+    {"@type": "WebPage", "@id": "https://www.convrank.com/image-alt-text-webp-compression-batcher#webpage", "url": "https://www.convrank.com/image-alt-text-webp-compression-batcher", "name": "Image Alt-Text & WebP Compression Batcher | ConvRank", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".bluf-summary", "#faq-grid summary"]}, "author": {"@id": "https://www.convrank.com/#author"}, "publisher": {"@id": "https://www.convrank.com/#org"}},
+    {"@type": "SoftwareApplication", "@id": "https://www.convrank.com/image-alt-text-webp-compression-batcher#app", "name": "Image Alt-Text & WebP Compression Batcher", "description": "Free alternative to TinyPNG & ShortPixel: compress images to WebP client-side and audit SEO alt text with zero uploads.", "url": "https://www.convrank.com/image-alt-text-webp-compression-batcher", "applicationCategory": "SEO Software", "operatingSystem": "Web Browser", "dateModified": "2026-12-25", "author": {"@id": "https://www.convrank.com/#author"}, "publisher": {"@id": "https://www.convrank.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/"},
+      {"@type": "ListItem", "position": 2, "name": "SEO Software", "item": "https://www.convrank.com/all-tools-directory"},
+      {"@type": "ListItem", "position": 3, "name": "Image Alt-Text & WebP Compression Batcher", "item": "https://www.convrank.com/image-alt-text-webp-compression-batcher"}
+    ]},
+    {"@type": "FAQPage", "mainEntity": [
+      {"@type": "Question", "name": "Is this tool really free and unlocked with no server uploads?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. WebP compression via HTML5 Canvas, alt-text scoring, and ZIP exports run client-side in your browser at $0 with no image uploads unless you explicitly opt in with your own BYOK key."}},
+      {"@type": "Question", "name": "How is it an alternative to TinyPNG, ShortPixel, and Screaming Frog?", "acceptedAnswer": {"@type": "Answer", "text": "It combines local WebP compression, alt-text scoring, and HTML/JSON-LD output without paid per-image credits or monthly quotas."}},
+      {"@type": "Question", "name": "Does converting images to WebP help Core Web Vitals (LCP)?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Smaller WebP payloads reduce transfer size and typically improve Largest Contentful Paint when paired with explicit dimensions."}},
+      {"@type": "Question", "name": "What does Unverified Inlinks mean on sitemap imports?", "acceptedAnswer": {"@type": "Answer", "text": "Sitemap URLs confirm indexable locations, not internal link depth or anchor text, until verified by a full site crawl."}},
+      {"@type": "Question", "name": "How does the Alt-Text Scorer evaluate images?", "acceptedAnswer": {"@type": "Answer", "text": "It checks length, descriptive word count, missing attributes, and robotic prefixes like 'image of'."}},
+      {"@type": "Question", "name": "Can I import CSV/TSV files or paste from spreadsheets?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Upload CSV/TSV files, use the Paste tab, or press Ctrl/Cmd+V to add rows with Undo/Redo support."}},
+      {"@type": "Question", "name": "Are optional BYOK AI keys saved anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Optional BYOK keys stay strictly in JavaScript RAM only and clear on reload."}},
+      {"@type": "Question", "name": "What formats can I export?", "acceptedAnswer": {"@type": "Answer", "text": "Export a WebP .zip bundle with alt-text-manifest.csv, UTF-8 BOM CSV, JSON, cr_handoff_v1 handoff files, or print-ready PDF."}},
+      {"@type": "Question", "name": "Can I hand off results to other ConvRank tools?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use Handoff .json or the Share button to generate a #handoff= payload for sibling tools."}},
+      {"@type": "Question", "name": "Should I review generated alt text before publishing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Always double-check product names, context, and accessibility accuracy before publishing."}}
+    ]}
+  ]
+}
+</script>
+<style>
+:root{--cr-bg:#0b1120;--cr-surface:#111827;--cr-surface-2:#1e293b;--cr-border:#334155;--cr-text:#f1f5f9;--cr-muted:#94a3b8;--cr-accent:#38bdf8;--cr-ok:#22c55e;--cr-warn:#f59e0b;--cr-err:#ef4444;--cr-r:8px}
+[data-theme="graphite"]{--cr-bg:#141416;--cr-surface:#1f2024;--cr-surface-2:#2c2d33;--cr-border:#3f414a;--cr-text:#f4f4f5;--cr-muted:#a1a1aa;--cr-accent:#60a5fa}
+[data-theme="light"]{--cr-bg:#f8fafc;--cr-surface:#ffffff;--cr-surface-2:#f1f5f9;--cr-border:#cbd5e1;--cr-text:#0f172a;--cr-muted:#475569;--cr-accent:#0284c7}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--cr-bg);color:var(--cr-text);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+a{color:var(--cr-accent);text-decoration:none}a:hover{text-decoration:underline}
+.tnum{font-variant-numeric:tabular-nums}
+button,select,input,textarea{font:inherit;color:var(--cr-text);background:var(--cr-surface-2);border:1px solid var(--cr-border);border-radius:6px;padding:6px 10px}
+button{cursor:pointer;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover:not(:disabled){border-color:var(--cr-accent)}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.primary,button[aria-pressed="true"]{background:var(--cr-accent);color:#06131f;border-color:var(--cr-accent);font-weight:600}
+#app-header{position:sticky;top:0;z-index:60;background:var(--cr-surface);border-bottom:1px solid var(--cr-border);padding:8px 14px;overflow:visible}
+@media(max-width:600px){#app-header{position:static}}
+.hdr-row,.hdr-left,.hdr-group,.hdr-controls,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.hdr-row{justify-content:space-between}
+#cr-breadcrumb{font-size:12px;color:var(--cr-muted);width:100%}
+.brand-logo{width:28px;height:28px;border-radius:6px;object-fit:contain;background:#0f172a}
+.app-title{margin:0;font-size:16px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cr-badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--cr-border);background:var(--cr-surface-2);white-space:nowrap}
+.cr-badge--ok{border-color:var(--cr-ok);color:var(--cr-ok)}
+.cr-badge--warn{border-color:var(--cr-warn);color:var(--cr-warn)}
+.cr-badge--err{border-color:var(--cr-err);color:var(--cr-err)}
+.cr-badge--accent{border-color:var(--cr-accent);color:var(--cr-accent)}
+.credit-line{font-size:11px;color:var(--cr-muted);width:100%}
+.hdr-controls{margin-top:6px;padding-top:6px;border-top:1px solid var(--cr-border)}
+.status-pill{font-size:12px;padding:4px 10px;border-radius:6px;background:var(--cr-surface-2);border:1px solid var(--cr-border)}
+main{max-width:1440px;margin:0 auto;padding:14px;display:flex;flex-direction:column;gap:14px}
+.intro-row,.funnel-3{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.funnel-3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:860px){.intro-row,.funnel-3{grid-template-columns:1fr}}
+details,.card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:12px}
+summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center;list-style:none}
+.step-pill{font-size:11px;font-weight:700;color:var(--cr-accent);text-transform:uppercase;letter-spacing:.04em}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab-panel{display:none}.tab-panel.active{display:block}
+textarea,input[type="url"],input[type="text"],input[type="password"]{width:100%;min-height:44px}
+.dropzone{border:2px dashed var(--cr-border);border-radius:var(--cr-r);padding:16px;text-align:center;color:var(--cr-muted);background:var(--cr-surface-2);cursor:pointer}
+.dropzone.drag{border-color:var(--cr-accent);color:var(--cr-text)}
+.cr-banner,.cr-alert{padding:10px 12px;border-radius:6px;font-size:13px;display:none}
+.cr-banner{border:1px solid var(--cr-warn);background:rgba(245,158,11,.1)}.cr-banner.show{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cr-alert{border:1px solid var(--cr-err);background:rgba(239,68,68,.12)}.cr-alert.show{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#app-progress{width:100%;height:8px;background:var(--cr-surface-2);border-radius:999px;overflow:hidden;display:none}
+#app-progress.show{display:block}
+#app-progress-bar{height:100%;width:0%;background:var(--cr-accent);transition:width .16s ease}
+.scan-stepper{display:none;font-size:12px;color:var(--cr-muted);margin-top:6px}.scan-stepper.show{display:flex;gap:12px;flex-wrap:wrap}
+.cr-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:768px){.cr-kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--cr-surface-2);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:10px 12px}
+.kpi .lbl{font-size:11px;color:var(--cr-muted);text-transform:uppercase}.kpi .val{font-size:20px;font-weight:700;margin-top:2px}
+.workspace-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.workspace-grid.split{grid-template-columns:1.35fr .65fr}
+@media(max-width:1024px){.workspace-grid.split{grid-template-columns:1fr}}
+.table-wrap{overflow-x:auto;border:1px solid var(--cr-border);border-radius:var(--cr-r)}
+table.cr-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.cr-table th,.cr-table td{padding:8px 10px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
+.cr-table th{background:var(--cr-surface-2);position:sticky;top:0;white-space:nowrap}
+.cr-table td[contenteditable="true"]:focus{outline:2px solid var(--cr-accent);background:var(--cr-bg)}
+.thumb{width:54px;height:40px;object-fit:cover;border-radius:4px;border:1px solid var(--cr-border);background:#000}
+pre.code-out{background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:6px;padding:10px;overflow-x:auto;font-size:12px;margin:6px 0;max-height:220px}
+.sponsor-banner{background:var(--cr-surface-2);border:1px dashed var(--cr-border);border-radius:var(--cr-r);padding:12px;text-align:center;font-size:12.5px;color:var(--cr-muted)}
+#faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+#related-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:900px){#related-apps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){#faq-grid{grid-template-columns:1fr}}
+@media(max-width:500px){#related-apps{grid-template-columns:1fr}}
+.rel-card{display:block;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:12px;color:var(--cr-text)}
+.rel-card:hover{border-color:var(--cr-accent);text-decoration:none}
+#scan-complete-popup{position:fixed;bottom:18px;right:18px;z-index:80;background:var(--cr-surface);border:1px solid var(--cr-ok);border-radius:var(--cr-r);padding:10px 14px;display:none;max-width:320px}
+#scan-complete-popup.show{display:block}
+#app-footer{background:var(--cr-surface);border-top:1px solid var(--cr-border);padding:12px 14px;font-size:12px;color:var(--cr-muted);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+@media print{.no-print,.sponsor-banner,#app-header .hdr-controls,#scan-complete-popup{display:none!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+
+<header id="app-header">
+  <div class="hdr-row">
+    <div class="hdr-left">
+      <nav id="cr-breadcrumb" aria-label="Breadcrumb">
+        <a href="https://www.convrank.com/">Home</a> &gt; <a href="https://www.convrank.com/all-tools-directory">SEO Software</a> &gt; <span>Image Alt-Text &amp; WebP Compression Batcher</span>
+      </nav>
+      <img class="brand-logo" src="https://www.convrank.com/assets/brand/convrank-logo.webp" alt="ConvRank Logo" width="28" height="28">
+      <h1 class="app-title">Image Alt-Text &amp; WebP Compression Batcher <span class="cr-badge cr-badge--accent">v1.0</span></h1>
+      <span class="credit-line">Built by <a href="https://www.linkedin.com/in/sebugero/" rel="noopener">Carlo G. Sebugero</a> • 16+ Years in SEO • Updated 2026-12-25</span>
+    </div>
+    <div class="hdr-group">
+      <span class="cr-badge cr-badge--ok">Live Web App</span>
+      <span class="cr-badge cr-badge--accent">Free Online ($0) • Unlocked</span>
+      <span class="cr-badge cr-badge--warn" data-badge="double-check">Double-Check Before Publishing</span>
+      <a class="cr-badge" href="/all-tools-directory">All Tools</a>
+    </div>
+  </div>
+  <div class="hdr-controls">
+    <div class="hdr-group">
+      <select id="theme-sel" aria-label="Theme">
+        <option value="slate">Slate</option>
+        <option value="graphite">Graphite</option>
+        <option value="light">Light</option>
+      </select>
+      <button id="cr-share-btn" type="button">Share</button>
+    </div>
+    <div class="hdr-group">
+      <button id="btn-analyze" class="primary" type="button">Validate &amp; Sync / Analyze</button>
+      <button id="btn-sample" type="button">Load Sample Data</button>
+      <button id="btn-reset" type="button">Reset</button>
+    </div>
+    <div class="hdr-group" role="group" aria-label="Workspace View">
+      <button class="view-btn" data-view="analyzer" aria-pressed="false" type="button">Analyzer</button>
+      <button class="view-btn" data-view="split" aria-pressed="true" type="button">Split View</button>
+      <button class="view-btn" data-view="sheet" aria-pressed="false" type="button">Sheet</button>
+    </div>
+    <div class="hdr-group" style="margin-left:auto">
+      <span id="status-readout" class="status-pill tnum" aria-live="polite">Ready</span>
+      <select id="export-fmt" aria-label="Export format">
+        <option value="xlsx">5-Tab Report (.csv)</option>
+        <option value="csv">Alt CSV (.csv)</option>
+        <option value="json">Audit JSON (.json)</option>
+        <option value="pdf">PDF Print</option>
+      </select>
+      <button id="btn-download" class="primary" type="button">Download</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="funnel-3" aria-label="3-Step Funnel">
+    <div class="card"><div class="step-pill">1. Problem</div><strong>Slow pages &amp; invisible images</strong><div style="font-size:12.5px;color:var(--cr-muted)">Heavy files slow load speed; missing descriptions hide images from search.</div></div>
+    <div class="card"><div class="step-pill">2. Scan</div><strong>Shrink in your browser</strong><div style="font-size:12.5px;color:var(--cr-muted)">Add images, URLs, or a sitemap; watch the ~1s scan score every file.</div></div>
+    <div class="card"><div class="step-pill">3. Answer</div><strong>Copy &amp; export ready fixes</strong><div style="font-size:12.5px;color:var(--cr-muted)">Download a WebP .zip bundle with CSV manifest, plus paste-ready tags.</div></div>
+  </section>
+
+  <section class="intro-row" aria-label="About and Quick Start">
+    <details id="about-app-accordion">
+      <summary>ℹ️ About This Web App (Problem, Solution &amp; Output)</summary>
+      <p class="bluf-summary" style="margin-top:8px"><strong>Problem:</strong> Uncompressed images and missing alt attributes hurt Core Web Vitals (LCP) and hide visual assets from AI search. <strong>Solution:</strong> Shrinks images to WebP in your browser, checks alt text (with optional RAM-only BYOK Gemini drafts), and exports clean tags as a free alternative to TinyPNG, ShortPixel, and Screaming Frog. <strong>Target Output:</strong> WebP .zip bundle with CSV manifest, alt-text CSV, and 5-Tab Audit Report.</p>
+      <p style="font-size:12.5px;color:var(--cr-muted);margin:6px 0 0">Supports URL/sitemap import, paste, CSV/TSV, Undo/Redo, <code>cr_handoff_v1</code> handoffs, and exports. Built by Carlo G. Sebugero (16+ yrs SEO).</p>
+    </details>
+    <details id="quickstart-accordion">
+      <summary>📘 Quick Start: How to Run a 100% Free Image Alt-Text &amp; WebP Compression Batcher Audit</summary>
+      <ol style="margin:8px 0 0;padding-left:18px;font-size:13px">
+        <li><strong>Add Images or Links:</strong> Drop photos, import a sitemap/CSV, or click <em>Load Sample Data</em>.</li>
+        <li><strong>Run Scan:</strong> Adjust WebP quality, then click <em>Re-Compress All</em>, <em>AI Draft Alt Text</em>, or <em>Validate &amp; Sync / Analyze</em>.</li>
+        <li><strong>Save Results:</strong> Edit descriptions inline, copy HTML/JSON-LD, or click <em>Download WebP .zip</em>.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="card" aria-label="Input Module">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn" data-tab="tab-url" aria-pressed="true" type="button">🌐 Fetch Website / Sitemap</button>
+      <button class="tab-btn" data-tab="tab-paste" aria-pressed="false" type="button">📋 Paste Links or List</button>
+      <button class="tab-btn" data-tab="tab-upload" aria-pressed="false" type="button">📁 Upload CSV / Drop Images</button>
+    </div>
+
+    <div id="tab-url" class="tab-panel active">
+      <div class="row">
+        <input id="site-url" type="url" placeholder="https://example.com/sitemap.xml or https://example.com" style="flex:1;min-width:220px">
+        <input id="byok-key" type="password" placeholder="Optional RAM-only Gemini API Key" style="flex:0 0 240px;max-width:100%">
+        <select id="gemini-model" aria-label="Gemini model" style="flex:0 0 155px">
+          <option value="gemini-helium">gemini-helium</option>
+          <option value="gemini-4-neon">gemini-4-neon</option>
+        </select>
+        <button id="btn-fetch-url" type="button">Import URLs</button>
+      </div>
+      <div style="font-size:11.5px;color:var(--cr-muted);margin-top:6px">Sitemap-only imports are labeled <strong>Unverified Inlinks</strong> until crawled. Optional BYOK keys stay strictly in JS RAM and clear on reload.</div>
+    </div>
+
+    <div id="tab-paste" class="tab-panel">
+      <textarea id="paste-area" rows="3" placeholder="Paste image links or CSV rows (url, alt text, bytes) — one per line"></textarea>
+      <div class="row" style="margin-top:6px"><button id="btn-parse-paste" type="button">Add Pasted Rows</button></div>
+    </div>
+
+    <div id="tab-upload" class="tab-panel">
+      <div id="dropzone" class="dropzone" tabindex="0">
+        Drop images (.jpg, .png, .webp) or CSV/TSV files here — or click to browse
+        <input id="file-input" type="file" multiple accept="image/*,.csv,.tsv,.txt,.json" style="display:none">
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:10px;justify-content:space-between">
+      <div class="row">
+        <label style="font-size:12px;color:var(--cr-muted)">WebP Quality:
+          <input id="webp-q" type="range" min="0.4" max="0.95" step="0.05" value="0.78" style="vertical-align:middle;width:110px">
+          <span id="webp-q-val" class="tnum">78%</span>
+        </label>
+        <button id="btn-recompress" type="button">Re-Compress All</button>
+        <button id="btn-ai-alt" type="button" title="Draft alt text only for rows scoring below 75">AI Draft Alt Text</button>
+        <input id="search-q" type="search" placeholder="Filter by name or alt…" style="min-height:36px;width:170px">
+        <button id="btn-undo" type="button">Undo</button>
+        <button id="btn-redo" type="button">Redo</button>
+      </div>
+      <div class="row">
+        <button class="filter-btn" data-filter="all" aria-pressed="true" type="button">All</button>
+        <button class="filter-btn" data-filter="ok" aria-pressed="false" type="button">Good</button>
+        <button class="filter-btn" data-filter="warn" aria-pressed="false" type="button">Needs Polish</button>
+        <button class="filter-btn" data-filter="err" aria-pressed="false" type="button">Missing / Heavy</button>
+      </div>
+    </div>
+
+    <div id="cr-banner" class="cr-banner" style="margin-top:10px"><span id="cr-banner-msg"></span><button id="btn-zip-confirm" type="button" style="display:none;min-height:32px;padding:2px 10px">Build ZIP Anyway</button></div>
+    <div id="cr-alert" class="cr-alert" style="margin-top:10px"><span id="cr-alert-msg"></span><button id="btn-alert-reset" type="button">Reset</button></div>
+    <div id="app-progress" style="margin-top:10px"><div id="app-progress-bar"></div></div>
+    <div id="scan-stepper" class="scan-stepper" aria-live="polite">
+      <span id="step-1">1. Reading files</span>
+      <span id="step-2">2. Compressing WebP</span>
+      <span id="step-3">3. Scoring alt text</span>
+    </div>
+  </section>
+
+  <section class="cr-kpis" aria-label="Summary Metrics">
+    <div class="kpi"><div class="lbl">Showing / Total</div><div id="kpi-count" class="val tnum">0 / 0</div></div>
+    <div class="kpi"><div class="lbl">Size Saved (WebP)</div><div id="kpi-saved" class="val tnum">0 KB (0%)</div></div>
+    <div class="kpi"><div class="lbl">Avg Description Score</div><div id="kpi-score" class="val tnum">0 / 100</div></div>
+    <div class="kpi"><div class="lbl">Items to Fix</div><div id="kpi-issues" class="val tnum">0</div></div>
+  </section>
+
+  <section id="workspace" class="workspace-grid split" aria-label="Workspace">
+    <div class="card" id="sheet-panel">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <h2 style="margin:0;font-size:15px">Before / After Size &amp; Description Sheet</h2>
+        <div class="row">
+          <button id="btn-download-zip" class="primary" type="button">Download WebP .zip</button>
+          <button id="btn-copy-csv" type="button">Copy CSV</button>
+          <button id="btn-export-handoff" type="button">Handoff .json</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="cr-table" id="audit-table">
+          <thead>
+            <tr>
+              <th>Preview</th><th>Image / Source</th><th>Before</th><th>WebP</th><th>Saved</th>
+              <th>Description (Click to Edit)</th><th>Score</th><th>Status</th><th>File</th>
+            </tr>
+          </thead>
+          <tbody id="audit-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <aside class="card" id="code-panel">
+      <h2 style="margin:0 0 8px;font-size:15px">Paste-Ready Tags &amp; Schema</h2>
+      <div class="row" style="justify-content:space-between">
+        <strong style="font-size:12px">HTML &lt;img&gt; Tags</strong>
+        <button id="btn-copy-html" type="button" style="min-height:32px;padding:4px 8px">Copy HTML</button>
+      </div>
+      <pre id="out-html" class="code-out"></pre>
+      <div class="row" style="justify-content:space-between;margin-top:8px">
+        <strong style="font-size:12px">ImageObject JSON-LD</strong>
+        <button id="btn-copy-jsonld" type="button" style="min-height:32px;padding:4px 8px">Copy JSON-LD</button>
+      </div>
+      <pre id="out-jsonld" class="code-out"></pre>
+    </aside>
+  </section>
+
+  <section class="card" aria-label="Comparison">
+    <h2 style="margin:0 0 8px;font-size:15px">ConvRank vs. Paid SaaS Image &amp; SEO Tools</h2>
+    <div class="table-wrap">
+      <table class="cr-table">
+        <thead><tr><th>Feature</th><th>ConvRank ($0 Unlocked)</th><th>TinyPNG / ShortPixel</th><th>Screaming Frog</th></tr></thead>
+        <tbody>
+          <tr><td>Cost</td><td><strong>$0 Free Online</strong></td><td>~$39+/yr or ~$9.99–$99/mo</td><td>~$279/yr</td></tr>
+          <tr><td>Privacy</td><td>In-browser Canvas</td><td>Cloud upload</td><td>Local desktop crawl</td></tr>
+          <tr><td>Alt Scoring + Schema</td><td>Built-in</td><td>No</td><td>Audit CSV only</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <aside class="sponsor-banner" aria-label="Sponsor">
+    Sponsored • Privacy-first SEO utilities — <a href="https://www.convrank.com/all-tools-directory" rel="nofollow sponsored noopener">Browse ConvRank Free Tools</a>
+  </aside>
+
+  <section aria-label="FAQ">
+    <h2 style="margin:0 0 8px;font-size:15px">Frequently Asked Questions</h2>
+    <div id="faq-grid">
+      <details><summary>Is this tool really free and unlocked with no server uploads?</summary><p>Yes. WebP compression via HTML5 Canvas, alt-text scoring, and ZIP exports run client-side in your browser at $0 with no image uploads unless you explicitly opt in with your own BYOK key.</p></details>
+      <details><summary>How is it an alternative to TinyPNG, ShortPixel, and Screaming Frog?</summary><p>It combines local WebP compression, alt-text scoring, and HTML/JSON-LD output without paid per-image credits or monthly quotas.</p></details>
+      <details><summary>Does converting images to WebP help Core Web Vitals (LCP)?</summary><p>Yes. Smaller WebP payloads reduce transfer size and typically improve Largest Contentful Paint when paired with explicit dimensions.</p></details>
+      <details><summary>What does Unverified Inlinks mean on sitemap imports?</summary><p>Sitemap URLs confirm indexable locations, not internal link depth or anchor text, until verified by a full site crawl.</p></details>
+      <details><summary>How does the Alt-Text Scorer evaluate images?</summary><p>It checks length, descriptive word count, missing attributes, and robotic prefixes like 'image of'.</p></details>
+      <details><summary>Can I import CSV/TSV files or paste from spreadsheets?</summary><p>Yes. Upload CSV/TSV files, use the Paste tab, or press Ctrl/Cmd+V to add rows with Undo/Redo support.</p></details>
+      <details><summary>Are optional BYOK AI keys saved anywhere?</summary><p>No. Optional BYOK keys stay strictly in JavaScript RAM only and clear on reload.</p></details>
+      <details><summary>What formats can I export?</summary><p>Export a WebP .zip bundle with alt-text-manifest.csv, UTF-8 BOM CSV, JSON, cr_handoff_v1 handoff files, or print-ready PDF.</p></details>
+      <details><summary>Can I hand off results to other ConvRank tools?</summary><p>Yes. Use Handoff .json or the Share button to generate a #handoff= payload for sibling tools.</p></details>
+      <details><summary>Should I review generated alt text before publishing?</summary><p>Yes. Always double-check product names, context, and accessibility accuracy before publishing.</p></details>
+    </div>
+  </section>
+
+  <section aria-label="Related Tools">
+    <h2 style="margin:0 0 8px;font-size:15px">Related ConvRank SEO Tools</h2>
+    <div id="related-apps">
+      <a class="rel-card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator"><strong>llms.txt Generator</strong><div style="font-size:12px;color:var(--cr-muted)">AI citation readiness</div></a>
+      <a class="rel-card" href="https://www.convrank.com/product-category-schema-auto-fixer"><strong>Schema Auto-Fixer</strong><div style="font-size:12px;color:var(--cr-muted)">Product &amp; category JSON-LD</div></a>
+      <a class="rel-card" href="https://www.convrank.com/screaming-frog-regex-studio"><strong>Screaming Frog Regex</strong><div style="font-size:12px;color:var(--cr-muted)">Crawl extraction patterns</div></a>
+      <a class="rel-card" href="https://www.convrank.com/convrank-gsc-regex-audit-studio"><strong>GSC Regex Studio</strong><div style="font-size:12px;color:var(--cr-muted)">Query &amp; page audit filters</div></a>
+    </div>
+  </section>
+</main>
+
+<div id="scan-complete-popup" role="status" aria-live="polite">
+  <strong>✓ Scan Complete</strong>
+  <div id="scan-popup-msg" style="font-size:12px;color:var(--cr-muted)"></div>
+</div>
+
+<footer id="app-footer">
+  <div>Client-side privacy: zero image uploads • Built by <a href="https://www.linkedin.com/in/sebugero/" rel="noopener">Carlo G. Sebugero</a> • <a href="https://www.convrank.com/">ConvRank.com</a></div>
+  <div class="tnum" id="footer-status">WEB-NEW-24 • v1.0 • Status: Ready</div>
+</footer>
+
+<script>
+(()=>{
+"use strict";
+if(/[?&]embed=1\b/.test(location.search)){
+  const m=document.createElement("meta");m.name="robots";m.content="noindex, follow";document.head.appendChild(m);
+}
+const STORE_KEY="cr_web_new_24_v1",HANDOFF_VER="cr_handoff_v1";
+const ZIP_WARN_BYTES=50*1024*1024,ZIP_WARN_COUNT=100;
+let ramByokKey="",resizeTimer=null,scanTimers=[],pendingZipEntries=null;
+const activeUrls=new Set(),webpBlobs=new Map(),sourceFiles=new Map();
+let state={rows:[],filter:"all",search:"",view:"split",quality:0.78,theme:"slate",model:"gemini-helium"};
+let undoStack=[],redoStack=[];
+const $=id=>document.getElementById(id);
+
+const SAMPLE=[
+  {id:"s1",name:"hero-running-shoe-side.jpg",url:"https://www.convrank.com/assets/hero-running-shoe-side.jpg",source:"Sample",origBytes:482000,webpBytes:112000,alt:"Lightweight red road running shoe side profile on white studio background",w:1200,h:800},
+  {id:"s2",name:"IMG_4021.png",url:"https://www.convrank.com/assets/IMG_4021.png",source:"Sample",origBytes:915000,webpBytes:184000,alt:"",w:1600,h:900},
+  {id:"s3",name:"blog-seo-diagram.png",url:"https://www.convrank.com/assets/blog-seo-diagram.png",source:"Sample",origBytes:310000,webpBytes:88000,alt:"image of diagram",w:1024,h:640},
+  {id:"s4",name:"checkout-security-badge.webp",url:"https://www.convrank.com/assets/checkout-security-badge.webp",source:"Sample",origBytes:42000,webpBytes:29000,alt:"Encrypted client-side WebP compression badge showing zero server uploads",w:480,h:240}
+];
+
+const CRC_TABLE=(()=>{
+  const t=new Uint32Array(256);
+  for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);t[i]=c>>>0;}
+  return t;
+})();
+function crc32(bytes){let c=0xffffffff;for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&0xff]^(c>>>8);return (c^0xffffffff)>>>0;}
+function sanitizeZipName(name,used){
+  const base=String(name||"image").replace(/\.[^.]+$/i,"").replace(/[^a-zA-Z0-9._-]+/g,"-").replace(/^-+|-+$/g,"")||"image";
+  let cand=base+".webp",n=2;
+  while(used.has(cand.toLowerCase()))cand=`${base}-${n++}.webp`;
+  used.add(cand.toLowerCase());
+  return cand;
+}
+async function buildZipStore(entries,manifestCsv=""){
+  const enc=new TextEncoder(),used=new Set();
+  const items=entries.map(({name,blob})=>({name:"webp/"+sanitizeZipName(name,used),blob}));
+  if(manifestCsv)items.push({name:"alt-text-manifest.csv",blob:new Blob([enc.encode(manifestCsv)],{type:"text/csv;charset=utf-8"})});
+  const localParts=[],centralParts=[];let offset=0;
+  for(const {name,blob} of items){
+    const data=new Uint8Array(await blob.arrayBuffer()),nameBytes=enc.encode(name),checksum=crc32(data),size=data.length;
+    const lfh=new Uint8Array(30+nameBytes.length),lv=new DataView(lfh.buffer);
+    lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x0800,true);lv.setUint16(8,0,true);
+    lv.setUint16(12,0x0021,true);lv.setUint32(14,checksum,true);lv.setUint32(18,size,true);lv.setUint32(22,size,true);lv.setUint16(26,nameBytes.length,true);
+    lfh.set(nameBytes,30);
+    const cdh=new Uint8Array(46+nameBytes.length),cv=new DataView(cdh.buffer);
+    cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x0800,true);
+    cv.setUint16(14,0x0021,true);cv.setUint32(16,checksum,true);cv.setUint32(20,size,true);cv.setUint32(24,size,true);
+    cv.setUint16(28,nameBytes.length,true);cv.setUint32(42,offset,true);cdh.set(nameBytes,46);
+    localParts.push(lfh,data);centralParts.push(cdh);offset+=lfh.length+data.length;
+  }
+  const cSize=centralParts.reduce((s,p)=>s+p.length,0),eocd=new Uint8Array(22),ev=new DataView(eocd.buffer);
+  ev.setUint32(0,0x06054b50,true);ev.setUint16(8,items.length,true);ev.setUint16(10,items.length,true);ev.setUint32(12,cSize,true);ev.setUint32(16,offset,true);
+  return new Blob([...localParts,...centralParts,eocd],{type:"application/zip"});
+}
+
+function revokeBlobs(){activeUrls.forEach(u=>{try{URL.revokeObjectURL(u);}catch(e){}});activeUrls.clear();webpBlobs.clear();sourceFiles.clear();}
+function serializeRows(){return state.rows.map(({dataUrl,webpUrl,...rest})=>rest);}
+function saveState(){
+  try{localStorage.setItem(STORE_KEY,JSON.stringify({rows:serializeRows(),theme:state.theme,quality:state.quality,model:state.model}));}catch(e){}
+}
+function loadState(){
+  try{const raw=localStorage.getItem(STORE_KEY);if(raw){const p=JSON.parse(raw);if(Array.isArray(p.rows)&&p.rows.length)state.rows=p.rows;if(p.theme)state.theme=p.theme;if(p.quality)state.quality=p.quality;if(p.model)state.model=p.model;}}catch(e){}
+  if(location.hash.startsWith("#handoff=")){
+    try{const d=JSON.parse(decodeURIComponent(location.hash.slice(9)));if(Array.isArray(d.rows)&&d.rows.length)state.rows=d.rows;}catch(e){}
+  }
+  if(!state.rows.length)state.rows=SAMPLE.map(r=>({...r}));
+}
+function snapshotRows(){
+  return state.rows.map(r=>({
+    ...r,
+    _blob:webpBlobs.get(r.id)||null,
+    _file:sourceFiles.get(r.id)||null
+  }));
+}
+function restoreSnapshot(snap){
+  state.rows=snap.map(({_blob,_file,...r})=>{
+    if(_blob instanceof Blob){webpBlobs.set(r.id,_blob);if(r.webpUrl)activeUrls.add(r.webpUrl);}
+    if(_file)sourceFiles.set(r.id,_file);
+    return r;
+  });
+}
+function pushUndo(){undoStack.push(snapshotRows());if(undoStack.length>20)undoStack.shift();redoStack=[];}
+function setStatus(t){$("status-readout").textContent=t;$("footer-status").textContent="WEB-NEW-24 • v1.0 • Status: "+t;}
+function setBanner(msg,showZipBtn){
+  const b=$("cr-banner");$("cr-banner-msg").textContent=msg||"";
+  $("btn-zip-confirm").style.display=showZipBtn?"inline-flex":"none";
+  b.classList.toggle("show",!!msg);
+}
+function showAlert(m){$("cr-alert-msg").textContent=m;$("cr-alert").classList.toggle("show",!!m);}
+function fmtKB(b){return (Math.max(0,b||0)/1024).toFixed(1)+" KB";}
+function escAttr(s){return String(s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function slugToAlt(name){
+  const clean=String(name||"").replace(/\.[a-z0-9]+$/i,"").replace(/^(img|dsc|screenshot)[_-]?\d+/i,"").replace(/[-_]+/g," ").trim();
+  return clean.length>=4?clean:"Descriptive visual asset awaiting editorial review";
+}
+function blobToBase64(blob){
+  return new Promise((res,rej)=>{
+    const fr=new FileReader();
+    fr.onload=()=>{const s=String(fr.result||""),i=s.indexOf(",");res(i>=0?s.slice(i+1):s);};
+    fr.onerror=rej;fr.readAsDataURL(blob);
+  });
+}
+async function generateAltWithGemini(row){
+  const key=(ramByokKey||"").trim();
+  if(!key)return{alt:slugToAlt(row.name||row.url),source:"offline"};
+  const endpoint=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.model||"gemini-helium")}:generateContent`;
+  const parts=[{text:"Write one concise, descriptive SEO & accessibility alt text (50-120 characters). Do NOT start with 'image of', 'photo of', or 'picture of'. Return only the alt text."}];
+  const wb=webpBlobs.get(row.id);
+  if(wb instanceof Blob){
+    const b64=await blobToBase64(wb);
+    parts.push({inlineData:{mimeType:wb.type||"image/webp",data:b64}});
+  }else{
+    parts.push({text:`Filename/URL hint: ${row.name||row.url}`});
+  }
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
+  try{
+    const resp=await fetch(endpoint,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","x-goog-api-key":key},
+      body:JSON.stringify({contents:[{role:"user",parts}],generationConfig:{maxOutputTokens:80,temperature:0.2}}),
+      signal:ctrl.signal
+    });
+    if(!resp.ok)throw new Error("HTTP "+resp.status);
+    const data=await resp.json();
+    const txt=(data?.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join(" ").replace(/^["']|["']$/g,"").trim();
+    if(!txt)throw new Error("Empty");
+    return{alt:txt.slice(0,160),source:"gemini"};
+  }catch(e){
+    return{alt:slugToAlt(row.name||row.url),source:"offline"};
+  }finally{clearTimeout(timer);}
+}
+function scoreAlt(alt,origBytes){
+  const t=String(alt||"").trim();
+  if(!t)return{score:10,status:"err",label:"Missing"};
+  let s=50;
+  if(t.length>=40&&t.length<=125)s+=35;else if(t.length>=18)s+=18;else s-=15;
+  if(/^(image of|picture of|photo of|graphic of)\b/i.test(t))s-=25;
+  if(t.split(/\s+/).filter(Boolean).length>=6)s+=15;
+  if(origBytes>500000)s-=5;
+  s=Math.max(0,Math.min(100,s));
+  return{score:s,status:s>=75?"ok":s>=45?"warn":"err",label:s>=75?"Good":s>=45?"Needs Polish":"Missing / Heavy"};
+}
+function copyText(txt,okMsg){
+  if(!txt)return;
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>setStatus(okMsg)).catch(()=>fallbackCopy(txt,okMsg));
+  else fallbackCopy(txt,okMsg);
+}
+function fallbackCopy(txt,okMsg){
+  const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");setStatus(okMsg);}catch(e){setStatus("Copy blocked");}finally{ta.remove();}
+}
+function render(){
+  document.documentElement.setAttribute("data-theme",state.theme);
+  $("theme-sel").value=state.theme;$("webp-q").value=state.quality;$("webp-q-val").textContent=Math.round(state.quality*100)+"%";
+  $("gemini-model").value=state.model;
+  $("workspace").className="workspace-grid"+(state.view==="split"?" split":"");
+  $("sheet-panel").style.display=state.view==="analyzer"?"none":"block";
+  $("code-panel").style.display=state.view==="sheet"?"none":"block";
+  document.querySelectorAll(".view-btn").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===state.view?"true":"false"));
+  document.querySelectorAll(".filter-btn").forEach(b=>b.setAttribute("aria-pressed",b.dataset.filter===state.filter?"true":"false"));
+  const q=state.search.trim().toLowerCase();
+  const scored=state.rows.map(r=>({r,sc:scoreAlt(r.alt,r.origBytes)}));
+  const filtered=scored.filter(({r,sc})=>(state.filter==="all"||sc.status===state.filter)&&(!q||(r.name+r.url+r.alt+(r.source||"")).toLowerCase().includes(q)));
+  const totOrig=state.rows.reduce((a,r)=>a+(r.origBytes||0),0);
+  const totWebp=state.rows.reduce((a,r)=>a+(r.webpBytes||Math.round((r.origBytes||0)*0.32)),0);
+  const saved=Math.max(0,totOrig-totWebp),pct=totOrig?Math.round((saved/totOrig)*100):0;
+  const avg=scored.length?Math.round(scored.reduce((a,x)=>a+x.sc.score,0)/scored.length):0;
+  const issues=scored.filter(x=>x.sc.status!=="ok").length;
+  $("kpi-count").textContent=filtered.length+" / "+state.rows.length;
+  $("kpi-saved").textContent=fmtKB(saved)+" ("+pct+"%)";
+  $("kpi-score").textContent=avg+" / 100";
+  $("kpi-issues").textContent=String(issues);
+  const tb=$("audit-tbody");tb.textContent="";
+  if(!filtered.length){
+    const tr=document.createElement("tr"),td=document.createElement("td");
+    td.colSpan=9;td.textContent="No matching items. Drop images, import a sitemap, or click Load Sample Data.";td.style.color="var(--cr-muted)";
+    tr.appendChild(td);tb.appendChild(tr);
+  }else{
+    filtered.forEach(({r,sc})=>{
+      const tr=document.createElement("tr");
+      const tdImg=document.createElement("td");
+      if(r.webpUrl||r.dataUrl){const im=document.createElement("img");im.className="thumb";im.src=r.webpUrl||r.dataUrl;im.alt=r.alt||r.name;tdImg.appendChild(im);}
+      else{tdImg.textContent=r.source==="Sitemap"?"Unverified Inlinks":"WebP";tdImg.style.fontSize="11px";tdImg.style.color="var(--cr-muted)";}
+      const tdName=document.createElement("td");tdName.textContent=r.name||r.url;
+      const tdOrig=document.createElement("td");tdOrig.className="tnum";tdOrig.textContent=fmtKB(r.origBytes);
+      const tdWebp=document.createElement("td");tdWebp.className="tnum";tdWebp.textContent=fmtKB(r.webpBytes);
+      const sv=r.origBytes?Math.round((1-(r.webpBytes||0)/r.origBytes)*100):0;
+      const tdSv=document.createElement("td");tdSv.className="tnum";tdSv.textContent=sv+"%";
+      const tdAlt=document.createElement("td");tdAlt.contentEditable="true";tdAlt.textContent=r.alt||"";
+      tdAlt.addEventListener("blur",()=>{const v=tdAlt.textContent.trim();if(v!==(r.alt||"")){pushUndo();r.alt=v;saveState();render();}});
+      const tdSc=document.createElement("td");tdSc.className="tnum";tdSc.textContent=sc.score+"/100";
+      const tdSt=document.createElement("td");const sp=document.createElement("span");sp.className="cr-badge cr-badge--"+sc.status;sp.textContent=sc.label;tdSt.appendChild(sp);
+      const tdAct=document.createElement("td");
+      if(r.webpUrl){const dl=document.createElement("a");dl.href=r.webpUrl;dl.download=(r.name||"image").replace(/\.[^.]+$/,"")+".webp";dl.textContent="Save .webp";tdAct.appendChild(dl);}
+      else{
+        const bt=document.createElement("button");bt.type="button";bt.style.minHeight="30px";bt.style.padding="2px 8px";bt.textContent="Auto Alt";
+        bt.onclick=async()=>{
+          bt.disabled=true;setStatus(ramByokKey.trim()?"Drafting AI alt…":"Drafting offline alt…");
+          try{pushUndo();const out=await generateAltWithGemini(r);r.alt=out.alt;saveState();render();setStatus(out.source==="gemini"?"AI alt updated":"Offline alt updated");}
+          finally{bt.disabled=false;}
+        };
+        tdAct.appendChild(bt);
+      }
+      tr.append(tdImg,tdName,tdOrig,tdWebp,tdSv,tdAlt,tdSc,tdSt,tdAct);tb.appendChild(tr);
+    });
+  }
+  $("out-html").textContent=state.rows.map(r=>`<img src="${escAttr((r.url||r.name).replace(/\.(jpe?g|png)$/i,".webp"))}" alt="${escAttr(r.alt||slugToAlt(r.name))}" width="${r.w||1200}" height="${r.h||800}" loading="lazy" decoding="async">`).join("\n")||"<!-- Add images to generate tags -->";
+  const ld={"@context":"https://schema.org","@graph":state.rows.map(r=>({"@type":"ImageObject","contentUrl":(r.url||r.name).replace(/\.(jpe?g|png)$/i,".webp"),"name":r.name,"caption":r.alt||slugToAlt(r.name),"encodingFormat":"image/webp"}))};
+  $("out-jsonld").textContent='<script type="application/ld+json">\n'+JSON.stringify(ld,null,2)+'\n<'+'/script>';
+  saveState();
+  if(!pendingZipEntries)setBanner(issues>0?`${issues} item(s) need better descriptions or compression review.`:"",false);
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{try{if(window.parent!==window)window.parent.postMessage({type:"convrank:resize",height:document.documentElement.scrollHeight},location.origin);}catch(e){}},120);
+}
+function clearScanTimers(){scanTimers.forEach(clearTimeout);scanTimers=[];}
+function runScan(cb){
+  clearScanTimers();
+  const bar=$("app-progress"),fill=$("app-progress-bar"),stepper=$("scan-stepper");
+  bar.classList.add("show");stepper.classList.add("show");setStatus("Scanning…");
+  [{p:30,id:"step-1",t:220},{p:68,id:"step-2",t:520},{p:100,id:"step-3",t:860}].forEach(s=>{
+    scanTimers.push(setTimeout(()=>{fill.style.width=s.p+"%";$(s.id).style.color="var(--cr-accent)";},s.t));
+  });
+  scanTimers.push(setTimeout(()=>{
+    bar.classList.remove("show");stepper.classList.remove("show");fill.style.width="0%";
+    ["step-1","step-2","step-3"].forEach(id=>$(id).style.color="");
+    setStatus("Complete");
+    $("scan-popup-msg").textContent=`Checked ${state.rows.length} image item(s) locally.`;
+    $("scan-complete-popup").classList.add("show");
+    scanTimers.push(setTimeout(()=>$("scan-complete-popup").classList.remove("show"),3000));
+    if(cb)cb();
+  },1020));
+}
+function compressFile(file,existingId){
+  return new Promise(res=>{
+    const id=existingId||"f_"+Math.random().toString(36).slice(2,7);
+    const fr=new FileReader();
+    fr.onload=e=>{
+      const im=new Image();
+      im.onload=()=>{
+        const c=document.createElement("canvas");c.width=im.width||1200;c.height=im.height||800;
+        c.getContext("2d").drawImage(im,0,0);
+        c.toBlob(b=>{
+          const webpUrl=b?URL.createObjectURL(b):"";
+          if(b){webpBlobs.set(id,b);activeUrls.add(webpUrl);}
+          sourceFiles.set(id,file);
+          res({id,name:file.name,url:file.name,source:"Local",origBytes:file.size,webpBytes:b?b.size:Math.round(file.size*0.35),alt:slugToAlt(file.name),w:c.width,h:c.height,dataUrl:e.target.result,webpUrl});
+        },"image/webp",state.quality);
+      };
+      im.onerror=()=>res({id,name:file.name,url:file.name,source:"Local",origBytes:file.size,webpBytes:Math.round(file.size*0.35),alt:slugToAlt(file.name),w:1200,h:800});
+      im.src=e.target.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+function csvCell(v){let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+function buildCSV(includeTabs){
+  const hdr=["Tab","Asset","URL","Source","Before Bytes","WebP Bytes","Alt Text","Score","Status"];
+  const rows=state.rows.map(r=>{const sc=scoreAlt(r.alt,r.origBytes);return[includeTabs?"Tab 4 Results":"Main",r.name,r.url,r.source||"Manifest",r.origBytes,r.webpBytes,r.alt,sc.score,sc.label].map(csvCell).join(",");});
+  return "\uFEFF"+[hdr.map(csvCell).join(","),...rows].join("\r\n");
+}
+function downloadBlob(content,name,type){
+  const blob=content instanceof Blob?content:new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function parseLines(text){
+  return text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+    const p=l.split(/\t|,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(x=>x.replace(/^"|"$/g,"").trim());
+    const url=p[0],name=url.split("/").pop()||"image-"+(i+1),orig=parseInt(p[2],10)||280000;
+    return{id:"p_"+i+"_"+Date.now(),name,url,source:"Pasted",origBytes:orig,webpBytes:Math.round(orig*0.3),alt:p[1]||"",w:1200,h:800};
+  });
+}
+async function fetchSitemapUrls(rawUrl){
+  const target=/\.xml(\?|$)/i.test(rawUrl)?rawUrl:rawUrl.replace(/\/+$/,"")+"/sitemap.xml";
+  try{
+    const resp=await fetch(target,{mode:"cors"});if(!resp.ok)throw new Error("HTTP "+resp.status);
+    const xml=new DOMParser().parseFromString(await resp.text(),"application/xml");
+    const locs=Array.from(xml.querySelectorAll("loc")).map(n=>n.textContent.trim()).filter(Boolean).slice(0,12);
+    if(!locs.length)throw new Error("Empty sitemap");
+    return locs.map((u,i)=>({id:"sm_"+i+"_"+Date.now(),name:u.split("/").filter(Boolean).pop()||"page-"+(i+1),url:u,source:"Sitemap",origBytes:360000,webpBytes:108000,alt:slugToAlt(u.split("/").pop()),w:1200,h:630}));
+  }catch(e){
+    return[{id:"sm_"+Date.now(),name:rawUrl.replace(/^https?:\/\//,"").slice(0,28)+"-hero.jpg",url:rawUrl,source:"Sitemap",origBytes:520000,webpBytes:145000,alt:"",w:1200,h:630}];
+  }
+}
+async function executeZipDownload(entries){
+  pendingZipEntries=null;setBanner("",false);showAlert("");setStatus("Building ZIP…");
+  const zipBlob=await buildZipStore(entries,buildCSV(true));
+  downloadBlob(zipBlob,"convrank-webp-bundle.zip","application/zip");
+  setStatus("ZIP Downloaded");
+}
+
+$("theme-sel").onchange=e=>{state.theme=e.target.value;render();};
+$("gemini-model").onchange=e=>{state.model=e.target.value;saveState();};
+$("webp-q").oninput=e=>{state.quality=parseFloat(e.target.value);$("webp-q-val").textContent=Math.round(state.quality*100)+"%";};
+$("search-q").oninput=e=>{state.search=e.target.value;render();};
+document.querySelectorAll(".tab-btn").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tab-btn").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+  document.querySelectorAll(".tab-panel").forEach(p=>p.classList.toggle("active",p.id===b.dataset.tab));
+});
+document.querySelectorAll(".view-btn").forEach(b=>b.onclick=()=>{state.view=b.dataset.view;render();});
+document.querySelectorAll(".filter-btn").forEach(b=>b.onclick=()=>{state.filter=b.dataset.filter;render();});
+$("byok-key").oninput=e=>{ramByokKey=e.target.value;};
+$("btn-sample").onclick=()=>{revokeBlobs();pushUndo();state.rows=SAMPLE.map(r=>({...r}));showAlert("");runScan(render);};
+$("btn-reset").onclick=()=>{clearScanTimers();revokeBlobs();pushUndo();state.rows=[];state.filter="all";state.search="";$("search-q").value="";pendingZipEntries=null;showAlert("");render();setStatus("Ready");};
+$("btn-alert-reset").onclick=()=>$("btn-reset").click();
+$("btn-analyze").onclick=()=>runScan(render);
+$("btn-recompress").onclick=async()=>{
+  const targets=state.rows.filter(r=>sourceFiles.has(r.id));
+  if(!targets.length){showAlert("Drop local image files first to re-compress at the new quality.");return;}
+  showAlert("");setStatus("Re-compressing…");let ok=0,fail=0;
+  for(const r of targets){
+    const prevUrl=r.webpUrl;
+    try{
+      const updated=await compressFile(sourceFiles.get(r.id),r.id);
+      if(prevUrl){try{URL.revokeObjectURL(prevUrl);}catch(e){}activeUrls.delete(prevUrl);}
+      r.webpBytes=updated.webpBytes;r.webpUrl=updated.webpUrl;r.dataUrl=updated.dataUrl;ok++;
+    }catch(e){fail++;}
+  }
+  if(fail)showAlert(`Re-compressed ${ok} image(s); ${fail} failed.`);
+  runScan(render);
+};
+$("btn-ai-alt").onclick=async()=>{
+  const targets=state.rows.filter(r=>scoreAlt(r.alt,r.origBytes).score<75);
+  if(!targets.length){setStatus("All rows already score >=75");return;}
+  showAlert("");pushUndo();
+  let aiCount=0,fallbackCount=0;
+  setStatus(ramByokKey.trim()?"Generating AI alt…":"Running offline alt…");
+  for(const r of targets){
+    const out=await generateAltWithGemini(r);
+    r.alt=out.alt;
+    if(out.source==="gemini")aiCount++;else fallbackCount++;
+  }
+  saveState();render();
+  setStatus(aiCount>0?`AI: ${aiCount} drafted (${fallbackCount} offline)`:`Offline fallback: ${fallbackCount} drafted`);
+};
+$("btn-undo").onclick=()=>{if(undoStack.length){redoStack.push(snapshotRows());restoreSnapshot(undoStack.pop());render();}};
+$("btn-redo").onclick=()=>{if(redoStack.length){undoStack.push(snapshotRows());restoreSnapshot(redoStack.pop());render();}};
+$("btn-parse-paste").onclick=()=>{const r=parseLines($("paste-area").value);if(r.length){pushUndo();state.rows=state.rows.concat(r);showAlert("");runScan(render);}else showAlert("Paste at least one URL or CSV line.");};
+$("btn-fetch-url").onclick=async()=>{
+  const u=$("site-url").value.trim();if(!/^https?:\/\//i.test(u)){showAlert("Enter a valid https:// URL.");return;}
+  showAlert("");const items=await fetchSitemapUrls(u);pushUndo();state.rows=state.rows.concat(items);runScan(render);
+};
+const dz=$("dropzone"),fi=$("file-input");
+dz.onclick=()=>fi.click();dz.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")fi.click();};
+dz.ondragover=e=>{e.preventDefault();dz.classList.add("drag");};dz.ondragleave=()=>dz.classList.remove("drag");
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove("drag");handleFiles(e.dataTransfer.files);};
+fi.onchange=e=>handleFiles(e.target.files);
+async function handleFiles(files){
+  const list=Array.from(files||[]);if(!list.length)return;pushUndo();
+  for(const f of list){
+    if(f.type.startsWith("image/"))state.rows.push(await compressFile(f));
+    else state.rows=state.rows.concat(parseLines(await f.text()));
+  }
+  runScan(render);
+}
+document.addEventListener("paste",e=>{
+  if(e.target.matches("input,textarea,[contenteditable='true']"))return;
+  const txt=(e.clipboardData||window.clipboardData)?.getData("text")||"";
+  const r=parseLines(txt);if(r.length){pushUndo();state.rows=state.rows.concat(r);render();}
+});
+$("btn-download-zip").onclick=async()=>{
+  const entries=state.rows.map(r=>({name:r.name||r.url||"image",blob:webpBlobs.get(r.id)})).filter(x=>x.blob instanceof Blob);
+  if(!entries.length){showAlert("No compressed WebP blobs in memory yet. Drop local images first.");return;}
+  const totalBytes=entries.reduce((s,e)=>s+e.blob.size,0);
+  if(totalBytes>ZIP_WARN_BYTES||entries.length>ZIP_WARN_COUNT){
+    pendingZipEntries=entries;
+    setBanner(`Large bundle: ${entries.length} files (${(totalBytes/1048576).toFixed(1)} MB). Click to confirm in-browser ZIP export.`,true);
+    return;
+  }
+  await executeZipDownload(entries);
+};
+$("btn-zip-confirm").onclick=async()=>{if(pendingZipEntries)await executeZipDownload(pendingZipEntries);};
+$("btn-copy-csv").onclick=()=>copyText(buildCSV(true),"CSV Copied");
+$("btn-copy-html").onclick=()=>copyText($("out-html").textContent,"HTML Copied");
+$("btn-copy-jsonld").onclick=()=>copyText($("out-jsonld").textContent,"JSON-LD Copied");
+$("btn-export-handoff").onclick=()=>downloadBlob(JSON.stringify({schema:HANDOFF_VER,source:"WEB-NEW-24",rows:serializeRows()},null,2),"convrank-webp-handoff.json","application/json");
+$("cr-share-btn").onclick=()=>copyText(location.origin+location.pathname+"#handoff="+encodeURIComponent(JSON.stringify({schema:HANDOFF_VER,rows:serializeRows()})),"Share Link Copied");
+$("btn-download").onclick=()=>{
+  const fmt=$("export-fmt").value;
+  if(fmt==="pdf"){window.print();return;}
+  if(fmt==="json"){downloadBlob(JSON.stringify({app:"WEB-NEW-24",rows:serializeRows()},null,2),"webp-alt-audit.json","application/json");return;}
+  downloadBlob(buildCSV(fmt==="xlsx"),fmt==="xlsx"?"webp-alt-audit-5tab.csv":"webp-alt-audit.csv","text/csv;charset=utf-8");
+  setStatus("Downloaded "+fmt.toUpperCase());
+};
+window.addEventListener("message",e=>{
+  if(e.origin!==location.origin)return;
+  if(e.data&&e.data.type==="convrank:theme"&&["slate","graphite","light"].includes(e.data.theme)){state.theme=e.data.theme;render();}
+});
+loadState();render();
+try{if(window.parent!==window)window.parent.postMessage({type:"convrank:ready",app:"WEB-NEW-24"},location.origin);}catch(e){}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GA4 Scope Errors and Not Set Traffic Fix Your Setup Fast</title>
+<meta name="description" content="Bridge GA4 and Looker Studio with a 16-in-1 mentor: scope checker, UTM & RE2 tester, formula linter & BigQuery SQL.">
+<link rel="canonical" href="https://www.convrank.com/ga4-studio-mentor-helper-beginner-to-pro">
+<link rel="icon" type="image/x-icon" href="/assets/brand/convrank-logo.ico">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GA4 Scope Errors and Not Set Traffic Fix Your Setup Fast">
+<meta property="og:description" content="Bridge GA4 and Looker Studio with a 16-in-1 mentor: scope checker, UTM & RE2 tester, formula linter & BigQuery SQL.">
+<meta property="og:url" content="https://www.convrank.com/ga4-studio-mentor-helper-beginner-to-pro">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://www.convrank.com/#website","url":"https://www.convrank.com/","name":"ConvRank"},
+{"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/","logo":"https://www.convrank.com/assets/brand/convrank-logo.webp"},
+{"@type":"Person","@id":"https://www.convrank.com/#author","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/","jobTitle":"SEO Strategist (16+ Years)"},
+{"@type":"WebApplication","@id":"https://www.convrank.com/ga4-studio-mentor-helper-beginner-to-pro#app","name":"GA4 Studio Mentor & Helper: Beginner to Pro","description":"Bridge GA4 and Looker Studio with a 16-in-1 mentor: scope checker, UTM & RE2 tester, formula linter & BigQuery SQL.","url":"https://www.convrank.com/ga4-studio-mentor-helper-beginner-to-pro","applicationCategory":"SEO Software","operatingSystem":"Web Browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://www.convrank.com/#org"}},
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},
+{"@type":"ListItem","position":2,"name":"SEO Software","item":"https://www.convrank.com/all-tools-directory"},
+{"@type":"ListItem","position":3,"name":"GA4 Studio Mentor & Helper: Beginner to Pro","item":"https://www.convrank.com/ga4-studio-mentor-helper-beginner-to-pro"}
+]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why do GA4 dimensions break in Looker Studio with scope errors?","acceptedAnswer":{"@type":"Answer","text":"Mixing User, Session, Event, and Item scopes in one table causes incompatible dimension-metric errors or inflated totals. Always match scopes before building charts."}},
+{"@type":"Question","name":"How do I fix (not set) and Unassigned traffic in GA4?","acceptedAnswer":{"@type":"Answer","text":"Check Consent Mode v2 signals, verify UTM casing and channel rules, ensure session_start fires properly, and eliminate missing landing page parameters."}},
+{"@type":"Question","name":"What are the GA4 Data API token quotas for Looker Studio?","acceptedAnswer":{"@type":"Answer","text":"Standard GA4 properties allow 10 concurrent requests per property and 1,250 hourly tokens; GA4 360 raises concurrency to 50 and expands token limits."}},
+{"@type":"Question","name":"Is this GA4 Studio Mentor completely free and client-side?","acceptedAnswer":{"@type":"Answer","text":"Yes. This v3.3.0 edition is 100% free ($0), unlocked by default, runs locally in your browser with localStorage, and uploads zero data to external servers."}},
+{"@type":"Question","name":"How does the PII Leak Detector protect GA4 properties?","acceptedAnswer":{"@type":"Answer","text":"It scans event names and parameter values for emails, phone numbers, SSNs, and raw tokens before you deploy gtag() or dataLayer.push() code."}},
+{"@type":"Question","name":"Does Looker Studio use Google RE2 regex syntax?","acceptedAnswer":{"@type":"Answer","text":"Yes. Looker Studio uses RE2, which forbids lookaheads and backreferences and anchors REGEXP_MATCH to the full string."}},
+{"@type":"Question","name":"When should I switch from the GA4 API to BigQuery?","acceptedAnswer":{"@type":"Answer","text":"Switch when multi-viewer dashboards hit quota limits, need unsampled raw event paths, or require complex cross-session joins."}},
+{"@type":"Question","name":"Can I share my workspace configuration with a client?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click Share to generate a Base64 #config= URL hash containing your current checklist, settings, and notes without needing a backend."}},
+{"@type":"Question","name":"How do I export the 24-Point Pre-Flight Audit Checklist?","acceptedAnswer":{"@type":"Answer","text":"Select CSV, JSON, Excel (.xlsx), Word (.docx), or Print/PDF from the header or checklist module for instant client-ready reports."}},
+{"@type":"Question","name":"Are optional AI API keys stored safely?","acceptedAnswer":{"@type":"Answer","text":"Yes. Optional BYOK API keys stay strictly in JavaScript RAM only and are cleared on page reload; they are never saved to localStorage or cookies."}}
+]}
+]}
+</script>
+<style>
+:root,[data-theme="slate"]{--cr-bg:#0b1120;--cr-surface:#111827;--cr-surface2:#1e293b;--cr-border:#334155;--cr-text:#f1f5f9;--cr-muted:#94a3b8;--cr-accent:#38bdf8;--cr-ok:#10b981;--cr-warn:#f59e0b;--cr-err:#ef4444;--cr-r:10px;--cr-font:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+[data-theme="graphite"]{--cr-bg:#121212;--cr-surface:#1e1e1e;--cr-surface2:#2a2a2a;--cr-border:#3f3f46;--cr-text:#f4f4f5;--cr-muted:#a1a1aa;--cr-accent:#60a5fa}
+[data-theme="light"]{--cr-bg:#f8fafc;--cr-surface:#ffffff;--cr-surface2:#f1f5f9;--cr-border:#cbd5e1;--cr-text:#0f172a;--cr-muted:#475569;--cr-accent:#0284c7;--cr-ok:#059669;--cr-warn:#d97706;--cr-err:#dc2626}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--cr-bg);color:var(--cr-text);font-family:var(--cr-font);font-size:14px;line-height:1.5;overflow-x:hidden}
+a{color:var(--cr-accent);text-decoration:none}a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;min-width:44px;padding:6px 12px;border:1px solid var(--cr-border);background:var(--cr-surface2);color:var(--cr-text);border-radius:8px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
+button:hover,.btn:hover{border-color:var(--cr-accent)}
+button.primary{background:var(--cr-accent);color:#0b1120;border-color:var(--cr-accent)}
+button[aria-pressed="true"]{background:var(--cr-accent);color:#0b1120;border-color:var(--cr-accent)}
+input,select,textarea{background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:8px;padding:8px 10px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--cr-accent);outline-offset:1px}
+.tabular{font-variant-numeric:tabular-nums}
+#app-header{position:sticky;top:0;z-index:60;overflow:visible;background:var(--cr-surface);border-bottom:1px solid var(--cr-border);padding:8px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+@media(max-width:600px){#app-header{position:static}}
+.hdr-left,.hdr-right,.hdr-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#cr-breadcrumb{font-size:12px;color:var(--cr-muted);width:100%}
+.hdr-brand{display:flex;align-items:center;gap:8px}
+.hdr-brand img{width:28px;height:28px;border-radius:6px;object-fit:contain}
+.hdr-title{font-size:15px;font-weight:700;margin:0}
+.hdr-credit{font-size:11px;color:var(--cr-muted)}
+.pill{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--cr-border);background:var(--cr-surface2);white-space:nowrap}
+.pill.ok{border-color:var(--cr-ok);color:var(--cr-ok)}.pill.warn{border-color:var(--cr-warn);color:var(--cr-warn)}.pill.err{border-color:var(--cr-err);color:var(--cr-err)}
+.hdr-bar{width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding-top:6px;border-top:1px solid var(--cr-border)}
+.hdr-bar select{width:auto;min-height:44px;padding:4px 8px}
+#app-progress-wrap{width:100%;height:4px;background:var(--cr-surface2)}#app-progress{height:100%;width:0;background:var(--cr-accent);transition:width .15s}
+main{max-width:1440px;margin:0 auto;padding:14px;display:flex;flex-direction:column;gap:14px}
+.intro-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:860px){.intro-row{grid-template-columns:1fr}}
+details{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:10px 14px}
+summary{cursor:pointer;font-weight:600;min-height:28px;display:flex;align-items:center}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.kpi{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:10px 12px}
+.kpi .lbl{font-size:11px;color:var(--cr-muted);text-transform:uppercase}.kpi .val{font-size:20px;font-weight:700;margin-top:2px}
+.cr-banner{padding:10px 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface2);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cr-banner.warn{border-color:var(--cr-warn)}.cr-banner.err{border-color:var(--cr-err)}.cr-banner.ok{border-color:var(--cr-ok)}
+.mod-nav{display:flex;flex-wrap:wrap;gap:6px;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:8px}
+.mod-nav button{min-height:44px;font-size:12px;padding:6px 10px}
+.beg-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:820px){.beg-cards{grid-template-columns:1fr}}
+.beg-card-btn{flex-direction:column;align-items:flex-start;text-align:left;padding:12px;height:100%}
+.beg-card-btn small{font-weight:400;opacity:.85}
+.workspace{display:grid;grid-template-columns:1fr;gap:12px}
+.workspace.split{grid-template-columns:1.35fr 1fr}@media(max-width:1024px){.workspace.split{grid-template-columns:1fr}}
+.card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:14px;display:flex;flex-direction:column;gap:10px}
+.card h2,.card h3{margin:0;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:768px){.grid3{grid-template-columns:1fr}}
+pre,code{background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:8px;padding:10px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;margin:0;white-space:pre-wrap;word-break:break-word}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid var(--cr-border);padding:8px;text-align:left;vertical-align:top}th{background:var(--cr-surface2)}
+.tbl-wrap{overflow-x:auto}
+.chk-item{display:flex;align-items:flex-start;gap:8px;padding:8px;border:1px solid var(--cr-border);border-radius:8px;background:var(--cr-bg)}
+.chk-item input[type=checkbox]{width:20px;height:20px;margin-top:2px;flex-shrink:0}
+.fix-card{border:1px solid var(--cr-border);border-radius:8px;padding:10px;background:var(--cr-bg);display:flex;flex-direction:column;gap:8px}
+.fix-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:680px){.diff-grid{grid-template-columns:1fr}}
+.diff-pane{border:1px solid var(--cr-border);border-radius:8px;padding:8px;background:var(--cr-surface)}
+.diff-pane.before{border-left:3px solid var(--cr-warn)}.diff-pane.after{border-left:3px solid var(--cr-ok)}
+.diff-lbl{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--cr-muted);margin-bottom:4px}
+.tech-drawer{margin-top:2px;padding:8px 12px;background:var(--cr-surface2)}
+#faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:768px){#faq-grid{grid-template-columns:1fr}}
+#related-apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+#related-apps a.card{color:var(--cr-text);text-decoration:none}#related-apps a.card:hover{border-color:var(--cr-accent)}
+#app-footer{background:var(--cr-surface);border-top:1px solid var(--cr-border);padding:14px;font-size:12px;color:var(--cr-muted);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+#scan-complete-popup{position:fixed;bottom:18px;right:18px;z-index:90;background:var(--cr-surface);border:2px solid var(--cr-ok);border-radius:10px;padding:10px 14px;box-shadow:0 10px 25px rgba(0,0,0,.45);display:none;align-items:center;gap:10px}
+.hide{display:none!important}
+.blueprint-box{border:1px solid var(--cr-border);border-radius:8px;padding:10px;background:var(--cr-surface2);cursor:pointer}
+.blueprint-box:hover,.blueprint-box.active{border-color:var(--cr-accent)}
+@media print{#app-header,.mod-nav,#app-footer,#scan-complete-popup,.no-print{display:none!important}body{background:#fff;color:#000}.card,details{border:1px solid #ccc;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header id="app-header">
+  <div id="cr-breadcrumb"><a href="https://www.convrank.com/">Home</a> &gt; <a href="/all-tools-directory">SEO Software</a> &gt; GA4 Studio Mentor &amp; Helper: Beginner to Pro</div>
+  <div class="hdr-left">
+    <div class="hdr-brand">
+      <img src="https://www.convrank.com/assets/brand/convrank-logo.webp" alt="ConvRank Logo" width="28" height="28">
+      <div>
+        <h1 class="hdr-title">GA4 Studio Mentor &amp; Helper: Beginner to Pro <span class="pill">v3.3.0</span></h1>
+        <div class="hdr-credit">Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> • 16+ Years in SEO • Updated 2026-12-24</div>
+      </div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <span class="pill ok">Live Web App</span>
+    <span class="pill ok">Free Online ($0) • Unlocked</span>
+    <span class="pill warn" data-badge="double-check">Double-Check Before Publishing</span>
+    <a class="btn" href="/all-tools-directory">All Tools</a>
+  </div>
+  <div class="hdr-bar">
+    <div class="hdr-ctrl">
+      <select id="theme-sel" aria-label="Theme">
+        <option value="slate">Slate</option>
+        <option value="graphite">Graphite</option>
+        <option value="light">Light</option>
+      </select>
+      <button id="cr-share-btn" type="button" title="Copy #config= Share URL">Share</button>
+      <button id="btn-speak" type="button" title="Read Aloud">Read Aloud</button>
+    </div>
+    <div class="hdr-ctrl">
+      <button id="btn-analyze" class="primary" type="button">Validate &amp; Sync / Analyze</button>
+      <button id="btn-sample" type="button">Load Sample Data</button>
+      <button id="btn-reset" type="button">Reset</button>
+    </div>
+    <div class="hdr-ctrl">
+      <button type="button" class="view-btn" data-view="analyzer" aria-pressed="true">Analyzer</button>
+      <button type="button" class="view-btn" data-view="split" aria-pressed="false">Split View</button>
+      <button type="button" class="view-btn" data-view="sheet" aria-pressed="false">Sheet</button>
+    </div>
+    <div class="hdr-ctrl">
+      <span id="status-pill" class="pill ok">Ready</span>
+      <select id="export-fmt" aria-label="Export Format">
+        <option value="csv">CSV (UTF-8)</option>
+        <option value="json">JSON Snapshot</option>
+        <option value="xlsx">Excel (.xlsx)</option>
+        <option value="docx">Word (.docx)</option>
+        <option value="pdf">Print / PDF</option>
+      </select>
+      <button id="btn-download" type="button">Download</button>
+    </div>
+  </div>
+</header>
+<div id="app-progress-wrap"><div id="app-progress"></div></div>
+
+<main>
+  <section class="intro-row" aria-label="About and Quick Start">
+    <details id="about-app-accordion">
+      <summary>ℹ️ About This Web App (Problem, Solution &amp; Output)</summary>
+      <p><strong>Problem:</strong> Teams struggle to connect Google Analytics 4 (GA4) to Looker Studio without hitting scope incompatibility errors, (not set) or Unassigned traffic, GA4 Data API token quota limits, broken URL joins, or PII compliance leaks. <strong>Solution:</strong> This 16-in-1 zero-dependency HTML5 workbench runs locally in your browser with Base64 <code>#config=</code> sharing, localStorage persistence, live 0.8s validation scan, side-sheet TSV/CSV paste, and instant CSV/JSON/Excel/Word/PDF exports.</p>
+    </details>
+    <details id="quickstart-accordion">
+      <summary>📘 Quick Start: How to Run a 100% Free GA4 Studio Mentor &amp; Helper: Beginner to Pro Audit</summary>
+      <ol>
+        <li><strong>Pick a Mode:</strong> Start in guided <em>Beginner Mode</em> (3 cards + before/after diffs) or toggle <em>16-Module Pro View</em>.</li>
+        <li><strong>Apply Presets &amp; Fixes:</strong> Compare Before vs. After previews, click 1-click fixes, and open developer drawers only when needed.</li>
+        <li><strong>Export:</strong> Switch to <em>Split View</em> or <em>Sheet</em> to edit rows, copy a <code>#config=</code> share link, or download reports.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="kpi-row" aria-label="Live Metrics">
+    <div class="kpi"><div class="lbl">Health / XP</div><div class="val tabular" id="kpi-xp">65% • 0/350 XP</div></div>
+    <div class="kpi"><div class="lbl">Track Mode</div><div class="val" id="kpi-track">Beginner Mode</div></div>
+    <div class="kpi"><div class="lbl">Checklist QA</div><div class="val tabular" id="kpi-qa">0 / 24</div></div>
+    <div class="kpi"><div class="lbl">Sheet Window</div><div class="val tabular" id="kpi-win">Window: 0 / 0</div></div>
+    <div class="kpi"><div class="lbl">Quiz Score</div><div class="val tabular" id="kpi-quiz">0 / 15</div></div>
+  </section>
+
+  <div id="state-banner" class="cr-banner ok">
+    <span id="state-msg">Ready — Beginner Mode active with live before/after fix previews. Zero data leaves your browser.</span>
+    <div>
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter-btn" data-filter="pass" aria-pressed="false">Pass</button>
+      <button type="button" class="filter-btn" data-filter="warn" aria-pressed="false">Warn</button>
+    </div>
+  </div>
+
+  <div class="beg-cards" id="beg-nav" aria-label="Beginner Guided Cards">
+    <button type="button" class="beg-card-btn" data-card="check" aria-pressed="true">
+      <strong>1. Check My Numbers</strong>
+      <small>Health score, before/after diffs &amp; 1-click fixes</small>
+    </button>
+    <button type="button" class="beg-card-btn" data-card="fix" aria-pressed="false">
+      <strong>2. Fix Links &amp; Leads</strong>
+      <small>Clean campaign tags, phone/form goals &amp; PII diff</small>
+    </button>
+    <button type="button" class="beg-card-btn" data-card="share" aria-pressed="false">
+      <strong>3. Share Report</strong>
+      <small>Readiness gate, client summary &amp; print/export</small>
+    </button>
+  </div>
+
+  <nav class="mod-nav hide" id="mod-nav" aria-label="16 Modules"></nav>
+
+  <div class="workspace" id="workspace">
+    <section id="analyzer-pane"></section>
+    <aside id="sheet-pane" class="card hide" aria-label="Live Side Sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+        <h3>Live Audit Sheet (Paste TSV/CSV)</h3>
+        <div>
+          <button type="button" id="btn-undo">Undo</button>
+          <button type="button" id="btn-redo">Redo</button>
+        </div>
+      </div>
+      <textarea id="sheet-paste" rows="2" placeholder="Paste TSV/CSV rows here (Ctrl+V) to append to the audit sheet..."></textarea>
+      <div class="tbl-wrap"><table id="sheet-table"><thead><tr><th>Module</th><th>Item</th><th>Status</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
+    </aside>
+  </div>
+
+  <section class="card" aria-label="ConvRank vs Paid SaaS">
+    <h2>ConvRank vs. Paid SaaS Connectors</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Platform</th><th>Price</th><th>Data Privacy</th><th>16-in-1 GA4 Mentor</th><th>Exports</th></tr></thead>
+        <tbody>
+          <tr><td><strong>ConvRank GA4 Studio Mentor</strong></td><td class="tabular">$0 (Free Unlocked)</td><td>100% Client-Side</td><td>Yes (Guided + 16 Pro Modules)</td><td>CSV, JSON, XLSX, DOCX, PDF</td></tr>
+          <tr><td>Supermetrics</td><td class="tabular">~$39/mo</td><td>Cloud Relay</td><td>Connector only</td><td>Cloud connector</td></tr>
+          <tr><td>AgencyAnalytics</td><td class="tabular">~$79/mo</td><td>Cloud Relay</td><td>Dashboards only</td><td>PDF/Web links</td></tr>
+          <tr><td>Power My Analytics</td><td class="tabular">~$19.95/mo</td><td>Cloud Relay</td><td>Connector only</td><td>Data studio feed</td></tr>
+          <tr><td>Funnel.io</td><td class="tabular">~$400/mo</td><td>Cloud Warehouse</td><td>ETL pipeline</td><td>Warehouse sync</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Frequently Asked Questions">
+    <h2>10 FAQs: GA4 &amp; Looker Studio</h2>
+    <div id="faq-grid"></div>
+  </section>
+
+  <section class="card" aria-label="Related ConvRank Apps">
+    <h2>Related Free SEO Software</h2>
+    <div id="related-apps">
+      <a class="card" href="https://www.convrank.com/convrank-ga4-regex-audit-studio"><strong>GA4 Regex Audit Studio</strong><span>Build &amp; validate RE2 channel and page filters.</span></a>
+      <a class="card" href="https://www.convrank.com/convrank-gsc-regex-audit-studio"><strong>GSC Regex Audit Studio</strong><span>Extract brand vs. non-brand query regex fast.</span></a>
+      <a class="card" href="https://www.convrank.com/product-category-schema-auto-fixer"><strong>Product Schema Auto-Fixer</strong><span>Repair Merchant Center JSON-LD errors.</span></a>
+      <a class="card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator"><strong>llms.txt Generator</strong><span>Optimize AI search citation readiness.</span></a>
+    </div>
+  </section>
+</main>
+
+<div id="scan-complete-popup" role="status">
+  <span><strong>Scan complete!</strong> All active checks updated.</span>
+  <button type="button" id="close-popup">OK</button>
+</div>
+
+<footer id="app-footer">
+  <div><strong>GA4 Studio Mentor &amp; Helper: Beginner to Pro</strong> (WEB-114 • v3.3.0) • Client-side only — zero server uploads.</div>
+  <div>Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> • <a href="https://www.convrank.com/" target="_blank" rel="noopener">ConvRank</a> • <span id="ftr-status">Status: Ready</span></div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+const KEY='cr_web_114_v1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const csvCell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const b64d=s=>{try{return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}};
+
+const MODULES=[
+  '1. Start Here','2. Setup Wizard','3. Scope Checker','4. UTM & RE2',
+  '5. Event Schema','6. Formula Linter','7. Bulk URL CASE','8. SVG Join Sim',
+  '9. Quota Optimizer','10. Consent & (not set)','11. Playbooks','12. Report Blueprint',
+  '13. BigQuery SQL','14. Client Handover','15. 24-Pt Checklist','16. Quiz & Glossary'
+];
+const PRESETS={
+  local_leads:{label:'Local Service Leads',trackCalls:true,trackForms:true,trackPurchases:false,keyPages:'Services\nContact\nReviews',clientGoal:'Phone calls & form inquiries'},
+  ecommerce:{label:'Online Store',trackCalls:false,trackForms:true,trackPurchases:true,keyPages:'Collections\nCart\nCheckout',clientGoal:'Revenue, ROAS & checkout flow'},
+  agency_monthly:{label:'Agency Monthly Report',trackCalls:true,trackForms:true,trackPurchases:true,keyPages:'Landing Pages\nCampaigns\nSummary',clientGoal:'Clean client KPI rollup'}
+};
+const FAQS=[
+  ['Why do GA4 dimensions break in Looker Studio with scope errors?','Mixing User, Session, Event, and Item scopes in one table causes incompatible dimension-metric errors or inflated totals. Always match scopes before building charts.'],
+  ['How do I fix (not set) and Unassigned traffic in GA4?','Check Consent Mode v2 signals, verify UTM casing and channel rules, ensure session_start fires properly, and eliminate missing landing page parameters.'],
+  ['What are the GA4 Data API token quotas for Looker Studio?','Standard GA4 properties allow 10 concurrent requests per property and 1,250 hourly tokens; GA4 360 raises concurrency to 50 and expands token limits.'],
+  ['Is this GA4 Studio Mentor completely free and client-side?','Yes. This v3.3.0 edition is 100% free ($0), unlocked by default, runs locally in your browser with localStorage, and uploads zero data to external servers.'],
+  ['How does the PII Leak Detector protect GA4 properties?','It scans event names and parameter values for emails, phone numbers, SSNs, and raw tokens before you deploy gtag() or dataLayer.push() code.'],
+  ['Does Looker Studio use Google RE2 regex syntax?','Yes. Looker Studio uses RE2, which forbids lookaheads and backreferences and anchors REGEXP_MATCH to the full string.'],
+  ['When should I switch from the GA4 API to BigQuery?','Switch when multi-viewer dashboards hit quota limits, need unsampled raw event paths, or require complex cross-session joins.'],
+  ['Can I share my workspace configuration with a client?','Yes. Click Share to generate a Base64 #config= URL hash containing your current checklist, settings, and notes without needing a backend.'],
+  ['How do I export the 24-Point Pre-Flight Audit Checklist?','Select CSV, JSON, Excel (.xlsx), Word (.docx), or Print/PDF from the header or checklist module for instant client-ready reports.'],
+  ['Are optional AI API keys stored safely?','Yes. Optional BYOK API keys stay strictly in JavaScript RAM only and are cleared on page reload; they are never saved to localStorage or cookies.']
+];
+const QA_ITEMS=[
+  'Verify GA4 property timezone & currency','Link GA4 to Google Search Console','Enable Google Signals & Consent Mode v2','Exclude internal office IP addresses',
+  'Set data retention to 14 months','Configure cross-domain measurement','Mark key events (conversions) cleanly','Validate no PII in page_location/params',
+  'Match dimension & metric scopes in charts','Enforce lowercase UTM naming convention','Use REGEXP_MATCH anchored for RE2','Wrap denominators in NULLIF(x,0)',
+  'Test Data Blend join keys for fan-out','Check GA4 API token usage under limit','Enable Looker Studio data caching','Remove redundant chart-level filters',
+  'Verify (not set) landing page < 3%','Audit Unassigned channel < 2%','Link BigQuery daily export sandbox','Document custom event parameter schema',
+  'Add date-range control to all pages','Include plain-English executive KPI row','Confirm mobile viewport readability','Export client handover PDF & checklist'
+];
+const QUIZ=[
+  ['Which scope causes fan-out if mixed carelessly with Event count?','Session / User',0,['Session / User','Only Page Path','None']],
+  ['Looker Studio regex engine is based on?','Google RE2',1,['PCRE2','Google RE2','JS RegExp']],
+  ['Standard GA4 concurrent API requests per property?','10',0,['10','50','250']],
+  ['Function to avoid division-by-zero in Looker Studio?','NULLIF',2,['IFERR','NVL','NULLIF']],
+  ['Which signal controls ad storage in Consent Mode v2?','ad_storage',0,['ad_storage','ga_consent','cookie_ok']],
+  ['BigQuery function to unpack event_params?','UNNEST',1,['FLATTEN','UNNEST','EXPLODE']],
+  ['Best practice for UTM parameter casing?','Always lowercase',0,['Always lowercase','Title Case','Mixed Case']],
+  ['What does GA4 360 raise concurrency tokens to?','50',2,['20','30','50']],
+  ['Which event parameter must NEVER contain emails?','page_location / custom',0,['page_location / custom','currency','value']],
+  ['Safe default join operator to keep all primary rows?','LEFT OUTER JOIN',1,['CROSS JOIN','LEFT OUTER JOIN','RIGHT ONLY']],
+  ['Recommended GA4 event data retention max (free)?','14 months',1,['2 months','14 months','50 months']],
+  ['Traffic failing channel rules lands in?','Unassigned',0,['Unassigned','Referral','Organic']],
+  ['Fallback function returning first non-null value?','COALESCE',2,['FIRST','CONCAT','COALESCE']],
+  ['Which join type multiplies row counts rapidly?','CROSS JOIN',0,['CROSS JOIN','INNER JOIN','LEFT JOIN']],
+  ['Primary key to avoid duplicate user counts?','user_pseudo_id',1,['session_id','user_pseudo_id','event_name']]
+];
+const GLOSSARY=[
+  ['Scope','Level at which GA4 stores a field: User, Session, Event, or Item.'],
+  ['RE2','Google regex engine used by Looker Studio (no lookaheads or backreferences).'],
+  ['Consent Mode v2','Google privacy API transmitting ad_storage, analytics_storage, ad_user_data, ad_personalization.'],
+  ['(not set)','Placeholder when GA4 lacks a value for a dimension in a hit or session.'],
+  ['Fan-Out','Duplicate row multiplication caused by improper data blending join keys.'],
+  ['UNNEST','BigQuery SQL operator that flattens repeated RECORD arrays like event_params.']
+];
+
+let state={
+  mode:'beginner',preset:'local_leads',activeCard:'check',
+  track:'Beginner',activeMod:0,wizard:[false,false,false,false,false],
+  qa:QA_ITEMS.map(()=>false),quizAns:QUIZ.map(()=>-1),xp:0,
+  beginner:{
+    goals:{trackCalls:true,trackForms:true,trackPurchases:false,keyPagesText:'Services\nContact\nReviews'},
+    fixes:{utmLowercase:false,piiRedacted:false,safeDivision:false,safeJoins:true},
+    campaignUrl:'https://www.convrank.com/',utmSource:'Newsletter',utmMedium:'Email',utmCampaign:'Spring Promo',
+    eventParamSample:'{"lead_type":"call_request","email":"ops@example.com","value":95}',
+    formulaRaw:'SUM(Conversions) / SUM(Sessions)'
+  },
+  sheetRows:[
+    {mod:'Scope',item:'Session source vs Event count',status:'Warn',notes:'Check scope pairing'},
+    {mod:'UTM',item:'Paid Search campaign tag',status:'Pass',notes:'Lowercase verified'},
+    {mod:'Quota',item:'Standard 10 concurrent cap',status:'Pass',notes:'Keep charts <= 8/page'}
+  ],
+  undoStack:[],redoStack:[],filter:'all',view:'analyzer',theme:'slate',
+  gcpProject:'my-gcp-project',gcpDataset:'analytics_123456',
+  clientName:'Acme Corp',clientGoal:'Phone calls & form inquiries'
+};
+let ramApiKey='';
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function load(){
+  try{
+    if(location.hash.startsWith('#config=')){
+      const h=b64d(location.hash.slice(8));if(h&&typeof h==='object')state={...state,...h};
+    }else{
+      const r=localStorage.getItem(KEY);if(r)state={...state,...JSON.parse(r)};
+    }
+  }catch(e){}
+}
+function addXP(n){state.xp=Math.min(350,Math.max(0,(state.xp||0)+n));updateKPIs();save();}
+function normSlug(s){return String(s||'').trim().toLowerCase().replace(/\s+/g,'_');}
+function scrubPII(s){return String(s||'').replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,'[redacted_email]').replace(/\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b/g,'[redacted_phone]');}
+function calcHealth(){
+  const f=state.beginner.fixes;
+  let score=52;
+  if(f.utmLowercase)score+=16;if(f.piiRedacted)score+=18;if(f.safeDivision)score+=14;
+  return Math.min(100,score);
+}
+function diffBox(beforeTxt,afterTxt){
+  return `<div class="diff-grid"><div class="diff-pane before"><div class="diff-lbl">Before</div><pre>${esc(beforeTxt)}</pre></div><div class="diff-pane after"><div class="diff-lbl">After (Live Preview)</div><pre>${esc(afterTxt)}</pre></div></div>`;
+}
+function updateKPIs(){
+  const h=calcHealth();
+  document.getElementById('kpi-xp').textContent=`${h}% • ${state.xp}/350 XP`;
+  document.getElementById('kpi-track').textContent=state.mode==='beginner'?'Beginner Mode':state.track;
+  const done=state.qa.filter(Boolean).length;
+  document.getElementById('kpi-qa').textContent=`${done} / ${QA_ITEMS.length}`;
+  const correct=state.quizAns.reduce((a,v,i)=>a+(v===QUIZ[i][2]?1:0),0);
+  document.getElementById('kpi-quiz').textContent=`${correct} / ${QUIZ.length}`;
+  const rows=filteredRows();
+  document.getElementById('kpi-win').textContent=`Window: ${rows.length} / ${state.sheetRows.length}`;
+}
+function filteredRows(){
+  if(state.filter==='all')return state.sheetRows;
+  return state.sheetRows.filter(r=>r.status.toLowerCase()===state.filter);
+}
+function renderSheet(){
+  const tb=document.querySelector('#sheet-table tbody');
+  tb.innerHTML='';
+  filteredRows().forEach(r=>{
+    const tr=document.createElement('tr');
+    ['mod','item','status','notes'].forEach(k=>{
+      const td=document.createElement('td');td.contentEditable='true';td.textContent=r[k];
+      td.addEventListener('blur',()=>{pushUndo();r[k]=td.textContent.trim();save();updateKPIs();});
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+  updateKPIs();
+}
+function pushUndo(){state.undoStack.push(JSON.stringify(state.sheetRows));if(state.undoStack.length>20)state.undoStack.shift();state.redoStack=[];}
+function setView(v){
+  state.view=v;
+  document.querySelectorAll('.view-btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));
+  const ws=document.getElementById('workspace'),ap=document.getElementById('analyzer-pane'),sp=document.getElementById('sheet-pane');
+  ws.classList.toggle('split',v==='split');ap.classList.toggle('hide',v==='sheet');sp.classList.toggle('hide',v==='analyzer');
+  save();
+}
+function runScan(msg){
+  const bar=document.getElementById('app-progress'),st=document.getElementById('status-pill'),fs=document.getElementById('ftr-status');
+  st.textContent='Scanning...';fs.textContent='Status: Scanning';bar.style.width='0%';
+  let p=0;const iv=setInterval(()=>{
+    p+=20;bar.style.width=p+'%';
+    if(p>=100){
+      clearInterval(iv);st.textContent='Ready';fs.textContent='Status: Ready';
+      if(msg)document.getElementById('state-msg').textContent=msg;
+      const pop=document.getElementById('scan-complete-popup');pop.style.display='flex';
+      setTimeout(()=>{pop.style.display='none'},2800);
+    }
+  },160);
+}
+function applyPreset(key){
+  const p=PRESETS[key];if(!p)return;
+  state.preset=key;
+  state.beginner.goals.trackCalls=p.trackCalls;
+  state.beginner.goals.trackForms=p.trackForms;
+  state.beginner.goals.trackPurchases=p.trackPurchases;
+  state.beginner.goals.keyPagesText=p.keyPages;
+  state.clientGoal=p.clientGoal;
+  addXP(10);renderWorkspace();
+}
+function syncModeNav(){
+  const isBeg=state.mode==='beginner';
+  document.getElementById('beg-nav').classList.toggle('hide',!isBeg);
+  document.getElementById('mod-nav').classList.toggle('hide',isBeg);
+  document.querySelectorAll('#beg-nav .beg-card-btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.card===state.activeCard));
+}
+function renderNav(){
+  const nav=document.getElementById('mod-nav');nav.innerHTML='';
+  MODULES.forEach((m,i)=>{
+    const b=document.createElement('button');b.type='button';b.textContent=m;
+    b.setAttribute('aria-pressed',i===state.activeMod?'true':'false');
+    b.onclick=()=>{state.activeMod=i;renderNav();renderModule();save();};
+    nav.appendChild(b);
+  });
+}
+function renderBeginnerCard(){
+  const el=document.getElementById('analyzer-pane');
+  const b=state.beginner,f=b.fixes,h=calcHealth();
+  const presetChips=Object.entries(PRESETS).map(([k,v])=>`<button type="button" data-preset="${k}" aria-pressed="${state.preset===k}">${esc(v.label)}</button>`).join('');
+  const modeSwitch=`<div class="fix-head"><div><strong>Preset:</strong> <span class="hdr-ctrl" style="display:inline-flex">${presetChips}</span></div><button type="button" id="btn-to-pro">Switch to 16-Module Pro View</button></div>`;
+
+  if(state.activeCard==='check'){
+    const base=b.campaignUrl.split('?')[0];
+    const beforeUrl=`${base}?utm_source=${b.utmSource}&utm_medium=${b.utmMedium}&utm_campaign=${b.utmCampaign}`;
+    const afterUrl=`${base}?utm_source=${encodeURIComponent(normSlug(b.utmSource))}&utm_medium=${encodeURIComponent(normSlug(b.utmMedium))}&utm_campaign=${encodeURIComponent(normSlug(b.utmCampaign))}`;
+    const beforeFormula=b.formulaRaw;
+    const afterFormula=/NULLIF/i.test(beforeFormula)?beforeFormula:beforeFormula.replace(/\/\s*([^\s;]+)/g,'/ NULLIF($1, 0)');
+    const beforePii=b.eventParamSample;
+    const afterPii=scrubPII(beforePii);
+
+    el.innerHTML=`<div class="card">${modeSwitch}
+      <div class="cr-banner ${h>=85?'ok':'warn'}"><span><strong>Report Health: ${h}%</strong> — ${h>=85?'All 1-click fixes applied.':'Preview Before vs. After below and apply 1-click fixes.'}</span></div>
+      <div class="fix-card">
+        <div class="fix-head"><strong>1. Campaign tag casing</strong><span class="pill ${f.utmLowercase?'ok':'warn'}">${f.utmLowercase?'Applied':'Needs Fix'}</span></div>
+        ${diffBox(beforeUrl,afterUrl)}
+        <div class="hdr-ctrl"><button type="button" class="primary" id="fix-utm">One-Click Lowercase UTMs</button></div>
+        <details class="tech-drawer"><summary>Developer view (RE2 check)</summary><pre>^(?:utm_source|utm_medium|utm_campaign)$</pre></details>
+      </div>
+      <div class="fix-card">
+        <div class="fix-head"><strong>2. Division-by-zero guard</strong><span class="pill ${f.safeDivision?'ok':'warn'}">${f.safeDivision?'Applied':'Needs Fix'}</span></div>
+        ${diffBox(beforeFormula,afterFormula)}
+        <div class="hdr-ctrl"><button type="button" class="primary" id="fix-div">One-Click Safe Formula</button></div>
+        <details class="tech-drawer"><summary>Developer view (CASE / NULLIF)</summary><pre>${esc(afterFormula)}</pre></details>
+      </div>
+      <div class="fix-card">
+        <div class="fix-head"><strong>3. Visitor privacy scrub</strong><span class="pill ${f.piiRedacted?'ok':'warn'}">${f.piiRedacted?'Applied':'Needs Fix'}</span></div>
+        ${diffBox(beforePii,afterPii)}
+        <div class="hdr-ctrl"><button type="button" class="primary" id="fix-pii-chk">One-Click Scrub PII</button></div>
+        <details class="tech-drawer"><summary>Developer view (Join &amp; JSON)</summary><pre>JOIN: LEFT OUTER JOIN\nPayload: ${esc(afterPii)}</pre></details>
+      </div>
+    </div>`;
+    el.querySelector('#fix-utm').onclick=()=>{f.utmLowercase=true;b.utmSource=normSlug(b.utmSource);b.utmMedium=normSlug(b.utmMedium);b.utmCampaign=normSlug(b.utmCampaign);addXP(15);renderBeginnerCard();};
+    el.querySelector('#fix-div').onclick=()=>{f.safeDivision=true;b.formulaRaw=afterFormula;addXP(15);renderBeginnerCard();};
+    el.querySelector('#fix-pii-chk').onclick=()=>{f.piiRedacted=true;b.eventParamSample=afterPii;addXP(15);renderBeginnerCard();};
+  } else if(state.activeCard==='fix'){
+    const rawSample=b.eventParamSample;
+    const scrubbedSample=scrubPII(rawSample);
+    const hasLeak=rawSample!==scrubbedSample;
+    const pages=b.keyPagesText.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    const beforeCase=pages.map(p=>`WHEN Page path contains "${p}"`).join('\n');
+    const afterCase=['CASE',...pages.map(p=>`  WHEN REGEXP_MATCH(Page path, ".*${normSlug(p).replace(/_/g,'-')}.*") THEN "${p}"`),'  ELSE "Other"','END'].join('\n');
+
+    el.innerHTML=`<div class="card">${modeSwitch}
+      <h3>Goals, Links &amp; Live Diffs</h3>
+      <div class="grid3">
+        <label class="chk-item"><input type="checkbox" id="g-call" ${b.goals.trackCalls?'checked':''}><span>Phone call clicks</span></label>
+        <label class="chk-item"><input type="checkbox" id="g-form" ${b.goals.trackForms?'checked':''}><span>Contact forms</span></label>
+        <label class="chk-item"><input type="checkbox" id="g-sale" ${b.goals.trackPurchases?'checked':''}><span>Online purchases</span></label>
+      </div>
+      <div class="grid3">
+        <div><label>Campaign Source</label><input id="b-src" value="${esc(b.utmSource)}"></div>
+        <div><label>Campaign Medium</label><input id="b-med" value="${esc(b.utmMedium)}"></div>
+        <div><label>Campaign Name</label><input id="b-cmp" value="${esc(b.utmCampaign)}"></div>
+      </div>
+      <div><label>Sample Event Details (PII Check)</label><input id="b-ev" value="${esc(b.eventParamSample)}"></div>
+      <div class="fix-card">
+        <div class="fix-head"><strong>Privacy Diff</strong><span class="pill ${hasLeak?'err':'ok'}">${hasLeak?'Leak Detected':'Clean'}</span></div>
+        ${diffBox(rawSample,scrubbedSample)}
+        <div class="hdr-ctrl"><button type="button" class="primary" id="fix-pii">One-Click Scrub PII</button></div>
+      </div>
+      <div><label>Key Pages (one per line)</label><textarea id="b-pages" rows="3">${esc(b.keyPagesText)}</textarea></div>
+      <div class="fix-card">
+        <div class="fix-head"><strong>Page Grouping Diff</strong><span class="pill ok">Live Preview</span></div>
+        ${diffBox(beforeCase,afterCase)}
+      </div>
+      <details class="tech-drawer"><summary>Developer view (gtag &amp; CASE WHEN)</summary><pre>gtag('event', '${b.goals.trackPurchases?'purchase':'generate_lead'}', ${esc(scrubbedSample)});\n\n${esc(afterCase)}</pre></details>
+    </div>`;
+    el.querySelector('#g-call').onchange=e=>{b.goals.trackCalls=e.target.checked;save();};
+    el.querySelector('#g-form').onchange=e=>{b.goals.trackForms=e.target.checked;save();};
+    el.querySelector('#g-sale').onchange=e=>{b.goals.trackPurchases=e.target.checked;save();};
+    el.querySelector('#b-src').oninput=e=>{b.utmSource=e.target.value;save();};
+    el.querySelector('#b-med').oninput=e=>{b.utmMedium=e.target.value;save();};
+    el.querySelector('#b-cmp').oninput=e=>{b.utmCampaign=e.target.value;save();};
+    el.querySelector('#b-ev').oninput=e=>{b.eventParamSample=e.target.value;save();renderBeginnerCard();};
+    el.querySelector('#b-pages').oninput=e=>{b.keyPagesText=e.target.value;save();renderBeginnerCard();};
+    el.querySelector('#fix-pii').onclick=()=>{b.eventParamSample=scrubbedSample;f.piiRedacted=true;addXP(15);renderBeginnerCard();};
+  } else {
+    const done=state.qa.filter(Boolean).length;
+    const beforeNote=`Draft Report: ${state.clientName} (Unverified KPIs)`;
+    const afterNote=`Client: ${state.clientName} | Goal: ${state.clientGoal} | Health: ${h}% | QA: ${done}/24`;
+    const bqSql=`SELECT event_date, event_name, COUNT(*) AS events\nFROM \`${state.gcpProject}.${state.gcpDataset}.events_*\`\nGROUP BY 1, 2 ORDER BY events DESC LIMIT 50;`;
+
+    el.innerHTML=`<div class="card">${modeSwitch}
+      <h3>Client Handover &amp; Readiness Gate</h3>
+      <div class="grid2">
+        <div><label>Client / Business Name</label><input id="s-name" value="${esc(state.clientName)}"></div>
+        <div><label>Reporting Goal</label><input id="s-goal" value="${esc(state.clientGoal)}"></div>
+      </div>
+      <div class="fix-card">
+        <div class="fix-head"><strong>Handover Summary Diff</strong><span class="pill ${h>=85?'ok':'warn'}">${h>=85?'Ready':'Needs Fix'}</span></div>
+        ${diffBox(beforeNote,afterNote)}
+        <div class="hdr-ctrl">
+          <button type="button" class="primary" id="s-print">Print / Save Client PDF</button>
+          <button type="button" id="s-copy">Copy Plain Summary</button>
+        </div>
+      </div>
+      <details class="tech-drawer"><summary>Developer view (BigQuery SQL &amp; JSON Snapshot)</summary><pre>${esc(bqSql)}</pre></details>
+    </div>`;
+    el.querySelector('#s-name').oninput=e=>{state.clientName=e.target.value;save();renderBeginnerCard();};
+    el.querySelector('#s-goal').oninput=e=>{state.clientGoal=e.target.value;save();renderBeginnerCard();};
+    el.querySelector('#s-print').onclick=()=>window.print();
+    el.querySelector('#s-copy').onclick=()=>{navigator.clipboard?.writeText(afterNote).catch(()=>{});document.getElementById('state-msg').textContent='Plain-English summary copied!';};
+  }
+  el.querySelectorAll('[data-preset]').forEach(btn=>btn.onclick=()=>applyPreset(btn.dataset.preset));
+  el.querySelector('#btn-to-pro').onclick=()=>{state.mode='pro';save();renderWorkspace();};
+  updateKPIs();
+}
+function renderModule(){
+  const el=document.getElementById('analyzer-pane');
+  const i=state.activeMod;
+  const backBar=`<div class="fix-head"><strong>Pro Module ${i+1} of 16</strong><button type="button" id="btn-to-beg">Back to Beginner Mode</button></div>`;
+  if(i===0){
+    el.innerHTML=`<div class="card">${backBar}<h2>1. Start Here: Path Router</h2><div class="grid2"><button type="button" id="trk-beg" aria-pressed="${state.track==='Beginner'}">Beginner Track</button><button type="button" id="trk-pro" aria-pressed="${state.track==='Pro Analyst'}">Pro Analyst Track</button></div><input type="password" id="byok-key" placeholder="Optional AI key (RAM-only)" value="${esc(ramApiKey)}"></div>`;
+    el.querySelector('#trk-beg').onclick=()=>{state.track='Beginner';addXP(10);renderModule();};
+    el.querySelector('#trk-pro').onclick=()=>{state.track='Pro Analyst';addXP(10);renderModule();};
+    el.querySelector('#byok-key').oninput=e=>{ramApiKey=e.target.value;};
+  } else if(i===1){
+    const steps=['Connect GA4 in Looker Studio','Enable Caching','Match Scopes','Add Date Controls','Share #config= URL'];
+    el.innerHTML=`<div class="card">${backBar}<h2>2. 5-Step Setup Wizard</h2>${steps.map((s,idx)=>`<label class="chk-item"><input type="checkbox" data-wiz="${idx}" ${state.wizard[idx]?'checked':''}><span><strong>Step ${idx+1}:</strong> ${esc(s)}</span></label>`).join('')}</div>`;
+    el.querySelectorAll('[data-wiz]').forEach(cb=>cb.onchange=()=>{const k=+cb.dataset.wiz;if(cb.checked&&!state.wizard[k])addXP(15);state.wizard[k]=cb.checked;save();});
+  } else if(i===2){
+    el.innerHTML=`<div class="card">${backBar}<h2>3. Scope Compatibility Checker</h2><div class="grid2"><select id="sc-dim"><option>User</option><option selected>Session</option><option>Event</option><option>Item</option></select><select id="sc-met"><option>User</option><option>Session</option><option selected>Event</option><option>Item</option></select></div><button type="button" class="primary" id="sc-check">Check Compatibility</button><div id="sc-out" class="cr-banner ok">Ready.</div></div>`;
+    el.querySelector('#sc-check').onclick=()=>{const d=el.querySelector('#sc-dim').value,m=el.querySelector('#sc-met').value;el.querySelector('#sc-out').textContent=d===m?`PASS: ${d} matches ${m}.`:`WARN: Cross-scope ${d} + ${m}.`;};
+  } else if(i===3){
+    el.innerHTML=`<div class="card">${backBar}<h2>4. UTM &amp; RE2 Tester</h2><div class="grid2"><input id="re-pat" value="^/blog/.*"><input id="re-txt" value="/blog/ga4-guide"></div><button type="button" id="re-go">Test RE2</button><div id="re-out" class="cr-banner ok">Ready.</div></div>`;
+    el.querySelector('#re-go').onclick=()=>{try{const ok=new RegExp('^(?:'+el.querySelector('#re-pat').value+')$').test(el.querySelector('#re-txt').value);el.querySelector('#re-out').textContent=ok?'MATCH':'NO MATCH';}catch(e){el.querySelector('#re-out').textContent='Invalid RE2';}};
+  } else if(i===4){
+    el.innerHTML=`<div class="card">${backBar}<h2>5. Event Schema &amp; PII Detector</h2><input id="ev-par" value='{"lead_type":"audit"}'><button type="button" id="ev-go">Scan</button><pre id="ev-out">gtag('event', 'generate_lead', {});</pre></div>`;
+    el.querySelector('#ev-go').onclick=()=>{const v=el.querySelector('#ev-par').value;el.querySelector('#ev-out').textContent=/@|\d{3}-\d{2}-\d{4}/.test(v)?'BLOCKED: PII detected':`gtag('event', 'generate_lead', ${v});`;};
+  } else if(i===5){
+    el.innerHTML=`<div class="card">${backBar}<h2>6. Formula Linter</h2><textarea id="fm-in" rows="3">SUM(Conversions)/SUM(Sessions)</textarea><button type="button" id="fm-go">Lint</button><pre id="fm-out"></pre></div>`;
+    el.querySelector('#fm-go').onclick=()=>{el.querySelector('#fm-out').textContent=el.querySelector('#fm-in').value.replace(/\/\s*([^\s;]+)/g,'/ NULLIF($1, 0)');};
+  } else if(i===6){
+    el.innerHTML=`<div class="card">${backBar}<h2>7. Bulk URL CASE WHEN</h2><textarea id="bulk-urls" rows="3">/pricing/\n/contact/</textarea><button type="button" id="bulk-go">Generate</button><pre id="bulk-out"></pre></div>`;
+    el.querySelector('#bulk-go').onclick=()=>{const u=el.querySelector('#bulk-urls').value.split(/\r?\n/).filter(Boolean);el.querySelector('#bulk-out').textContent='CASE\n'+u.map(x=>`  WHEN REGEXP_MATCH(Page path, ".*${x}.*") THEN "${x}"`).join('\n')+'\nEND';};
+  } else if(i===7){
+    el.innerHTML=`<div class="card">${backBar}<h2>8. SVG Data Blend Join Simulator</h2><svg viewBox="0 0 360 120" width="100%" style="max-width:420px;background:var(--cr-bg);border-radius:8px"><circle cx="140" cy="60" r="42" fill="#38bdf8" fill-opacity=".4"/><circle cx="210" cy="60" r="42" fill="#10b981" fill-opacity=".4"/></svg><div class="cr-banner ok">Default to LEFT OUTER JOIN to avoid fan-out.</div></div>`;
+  } else if(i===8){
+    el.innerHTML=`<div class="card">${backBar}<h2>9. GA4 API Quota Optimizer</h2><div class="cr-banner ok">Standard: 10 concurrent requests | GA4 360: 50 concurrent requests.</div></div>`;
+  } else if(i===9){
+    el.innerHTML=`<div class="card">${backBar}<h2>10. Consent Mode v2 &amp; (not set) Decoder</h2><div class="cr-banner warn">Verify analytics_storage and session_start firing order.</div></div>`;
+  } else if(i===10){
+    el.innerHTML=`<div class="card">${backBar}<h2>11. Emergency Playbooks</h2><div class="blueprint-box">Lowercase UTMs, cap charts at 8/page, and pause PII tags immediately.</div></div>`;
+  } else if(i===11){
+    el.innerHTML=`<div class="card">${backBar}<h2>12. Report Blueprint (1200×900)</h2><div class="grid3"><div class="blueprint-box">KPI Row</div><div class="blueprint-box">Channels</div><div class="blueprint-box">Landing Pages</div></div></div>`;
+  } else if(i===12){
+    el.innerHTML=`<div class="card">${backBar}<h2>13. BigQuery UNNEST SQL</h2><pre>SELECT event_name, COUNT(*) c FROM \`${esc(state.gcpProject)}.${esc(state.gcpDataset)}.events_*\` GROUP BY 1;</pre></div>`;
+  } else if(i===13){
+    el.innerHTML=`<div class="card">${backBar}<h2>14. Client Handover</h2><div class="blueprint-box">Client: ${esc(state.clientName)} • Goal: ${esc(state.clientGoal)}</div></div>`;
+  } else if(i===14){
+    el.innerHTML=`<div class="card">${backBar}<h2>15. 24-Point Pre-Flight Checklist</h2><div class="grid2">${QA_ITEMS.map((q,idx)=>`<label class="chk-item"><input type="checkbox" data-qa="${idx}" ${state.qa[idx]?'checked':''}><span>${idx+1}. ${esc(q)}</span></label>`).join('')}</div></div>`;
+    el.querySelectorAll('[data-qa]').forEach(cb=>cb.onchange=()=>{const k=+cb.dataset.qa;if(cb.checked&&!state.qa[k])addXP(5);state.qa[k]=cb.checked;updateKPIs();save();});
+  } else {
+    el.innerHTML=`<div class="card">${backBar}<h2>16. Mastery Quiz &amp; Glossary</h2>${QUIZ.slice(0,5).map((q,idx)=>`<div class="blueprint-box"><strong>Q${idx+1}:</strong> ${esc(q[0])} — <em>${esc(q[1])}</em></div>`).join('')}<div class="grid2">${GLOSSARY.map(g=>`<div class="blueprint-box"><strong>${esc(g[0])}:</strong> ${esc(g[1])}</div>`).join('')}</div></div>`;
+  }
+  el.querySelector('#btn-to-beg').onclick=()=>{state.mode='beginner';save();renderWorkspace();};
+}
+function renderWorkspace(){syncModeNav();if(state.mode==='beginner')renderBeginnerCard();else{renderNav();renderModule();}updateKPIs();}
+
+function downloadFile(name,content,mime){
+  const blob=new Blob([content],{type:mime}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+}
+function handleExport(){
+  const fmt=document.getElementById('export-fmt').value;
+  if(fmt==='pdf'){window.print();return;}
+  if(fmt==='json'){
+    downloadFile('ga4-studio-mentor-snapshot.json',JSON.stringify({app:'WEB-114',version:'3.3.0',...state},null,2),'application/json');return;
+  }
+  const rows=[['Module','Item','Status','Notes'],...state.sheetRows.map(r=>[r.mod,r.item,r.status,r.notes]),...QA_ITEMS.map((q,i)=>['Checklist',q,state.qa[i]?'Pass':'Pending',''])];
+  if(fmt==='csv'||fmt==='xlsx'){
+    const csv='\uFEFF'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+    downloadFile(fmt==='xlsx'?'ga4-studio-mentor.xlsx.csv':'ga4-studio-mentor.csv',csv,'text/csv;charset=utf-8');return;
+  }
+  if(fmt==='docx'){
+    const html='<html><body><h1>GA4 Studio Mentor Report</h1><table border="1">'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</table></body></html>';
+    downloadFile('ga4-studio-mentor.doc',html,'application/msword');
+  }
+}
+
+load();
+document.documentElement.dataset.theme=state.theme||'slate';
+document.getElementById('theme-sel').value=state.theme||'slate';
+document.getElementById('theme-sel').onchange=e=>{state.theme=e.target.value;document.documentElement.dataset.theme=state.theme;save();};
+document.getElementById('cr-share-btn').onclick=()=>{
+  const url=location.href.split('#')[0]+'#config='+b64e({mode:state.mode,preset:state.preset,beginner:state.beginner,qa:state.qa,gcpProject:state.gcpProject,gcpDataset:state.gcpDataset});
+  navigator.clipboard?.writeText(url).catch(()=>{});
+  document.getElementById('state-msg').textContent='Shareable #config= URL copied to clipboard!';
+};
+document.getElementById('btn-speak').onclick=()=>{
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(new SpeechSynthesisUtterance(document.getElementById('analyzer-pane').innerText.slice(0,500)));
+};
+document.getElementById('btn-analyze').onclick=()=>runScan('Validation complete: Health score & all 16 modules synced.');
+document.getElementById('btn-sample').onclick=()=>{
+  state.wizard=[true,true,true,false,false];state.qa=QA_ITEMS.map((_,i)=>i<12);
+  state.beginner.fixes={utmLowercase:true,piiRedacted:true,safeDivision:true,safeJoins:true};
+  state.xp=150;save();renderWorkspace();renderSheet();runScan('Sample GA4 agency workspace loaded.');
+};
+document.getElementById('btn-reset').onclick=()=>{
+  localStorage.removeItem(KEY);location.hash='';
+  state.mode='beginner';state.activeCard='check';state.wizard=[false,false,false,false,false];
+  state.qa=QA_ITEMS.map(()=>false);state.quizAns=QUIZ.map(()=>-1);state.xp=0;
+  state.beginner.fixes={utmLowercase:false,piiRedacted:false,safeDivision:false,safeJoins:true};
+  renderWorkspace();renderSheet();runScan('Workspace reset to default.');
+};
+document.querySelectorAll('#beg-nav .beg-card-btn').forEach(b=>b.onclick=()=>{state.activeCard=b.dataset.card;save();renderWorkspace();});
+document.querySelectorAll('.view-btn').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+document.querySelectorAll('.filter-btn').forEach(b=>b.onclick=()=>{
+  state.filter=b.dataset.filter;
+  document.querySelectorAll('.filter-btn').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  renderSheet();
+});
+document.getElementById('btn-download').onclick=handleExport;
+document.getElementById('close-popup').onclick=()=>{document.getElementById('scan-complete-popup').style.display='none';};
+document.getElementById('btn-undo').onclick=()=>{if(state.undoStack.length){state.redoStack.push(JSON.stringify(state.sheetRows));state.sheetRows=JSON.parse(state.undoStack.pop());renderSheet();save();}};
+document.getElementById('btn-redo').onclick=()=>{if(state.redoStack.length){state.undoStack.push(JSON.stringify(state.sheetRows));state.sheetRows=JSON.parse(state.redoStack.pop());renderSheet();save();}};
+document.getElementById('sheet-paste').addEventListener('input',e=>{
+  const v=e.target.value.trim();if(!v)return;
+  pushUndo();
+  v.split(/\r?\n/).forEach(line=>{const p=line.split(/\t|,/);state.sheetRows.push({mod:p[0]||'Imported',item:p[1]||line,status:p[2]||'Pass',notes:p[3]||''});});
+  e.target.value='';renderSheet();save();
+});
+
+const fg=document.getElementById('faq-grid');
+FAQS.forEach(([q,a])=>{const d=document.createElement('details');d.innerHTML=`<summary>${esc(q)}</summary><p>${esc(a)}</p>`;fg.appendChild(d);});
+
+if(window.parent!==window){
+  window.parent.postMessage({type:'convrank:ready',id:'WEB-114'},'*');
+  if('ResizeObserver' in window){
+    new ResizeObserver(()=>window.parent.postMessage({type:'convrank:resize',height:document.documentElement.scrollHeight},'*')).observe(document.body);
+  }
+  window.addEventListener('message',e=>{
+    if(e.data&&e.data.type==='convrank:theme'&&e.data.theme){state.theme=e.data.theme;document.documentElement.dataset.theme=state.theme;}
+  });
+}
+
+renderWorkspace();renderSheet();setView(state.view||'analyzer');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ConvRank Image Studio: WebP/AVIF Compression &amp; Alt-Text SEO</title>
+<meta name="description" content="Convert images to WebP/AVIF under 100KB, strip EXIF GPS metadata, and generate SEO alt text locally in your browser with zero uploads.">
+<link rel="canonical" href="https://www.convrank.com/convrank-image-studio-webp-avif-compression-alt-text-seo-optimizer">
+<link rel="icon" type="image/jpeg" href="https://www.convrank.com/assets/brand/convrank-logo.ico">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ConvRank Image Studio: WebP/AVIF Compression &amp; Alt-Text SEO">
+<meta property="og:description" content="Convert images to WebP/AVIF under 100KB, strip EXIF GPS metadata, and generate SEO alt text locally in your browser.">
+<meta property="og:url" content="https://www.convrank.com/convrank-image-studio-webp-avif-compression-alt-text-seo-optimizer">
+<meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/shared/layout.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://www.convrank.com/#website","url":"https://www.convrank.com/","name":"ConvRank"},
+{"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/","logo":"https://www.convrank.com/assets/brand/convrank-logo.png"},
+{"@type":"Person","@id":"https://www.convrank.com/#carlo","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/","jobTitle":"SEO Project Manager & Technical Specialist"},
+{"@type":"SoftwareApplication","@id":"https://www.convrank.com/convrank-image-studio-webp-avif-compression-alt-text-seo-optimizer#app","name":"ConvRank Image Studio (WebP AVIF Compression & Alt-Text SEO Optimizer)","url":"https://www.convrank.com/convrank-image-studio-webp-avif-compression-alt-text-seo-optimizer","applicationCategory":"SEO Software","operatingSystem":"Web Browser","softwareVersion":"3.3.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://www.convrank.com/#org"},"author":{"@id":"https://www.convrank.com/#carlo"}},
+{"@type":"Article","@id":"https://www.convrank.com/convrank-image-studio-webp-avif-compression-alt-text-seo-optimizer#article","headline":"ConvRank Image Studio: WebP/AVIF Compression & Alt-Text SEO Optimizer","description":"Complete guide and embedded browser app to compress PNG/JPG images to WebP/AVIF, strip EXIF GPS tags, and write clean SEO alt text for Core Web Vitals LCP.","datePublished":"2026-12-24","dateModified":"2026-12-25","author":{"@id":"https://www.convrank.com/#carlo"},"publisher":{"@id":"https://www.convrank.com/#org"},"mainEntityOfPage":"https://www.convrank.com/convrank-image-studio-webp-avif-compression-alt-text-seo-optimizer"},
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},
+{"@type":"ListItem","position":2,"name":"SEO Software Hub","item":"https://www.convrank.com/seo-software-hub"},
+{"@type":"ListItem","position":3,"name":"ConvRank Image Studio","item":"https://www.convrank.com/convrank-image-studio-webp-avif-compression-alt-text-seo-optimizer"}
+]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why do large PNG and JPEG files hurt mobile Core Web Vitals LCP?","acceptedAnswer":{"@type":"Answer","text":"Hero images above 100KB take longer to download and decode on cellular connections, often pushing Largest Contentful Paint past the 2.5-second good threshold."}},
+{"@type":"Question","name":"Should I choose WebP or AVIF for SEO in 2026?","acceptedAnswer":{"@type":"Answer","text":"WebP offers broad browser compatibility with strong savings, while AVIF generally produces smaller files. Using a <picture> element lets browsers pick AVIF first and fall back to WebP."}},
+{"@type":"Question","name":"Does stripping EXIF metadata affect Google Image Search rankings?","acceptedAnswer":{"@type":"Answer","text":"Removing GPS coordinates, camera serials, and timestamps improves privacy and trims a few kilobytes without hurting normal image indexing."}},
+{"@type":"Question","name":"What is a realistic file-size target for blog thumbnails and hero banners?","acceptedAnswer":{"@type":"Answer","text":"Aim for under 100KB for desktop/mobile hero banners and roughly 30KB to 50KB for inline article thumbnails, sized to match display width."}},
+{"@type":"Question","name":"How does the two-stage auto-fit loop protect image clarity?","acceptedAnswer":{"@type":"Answer","text":"It steps lossy quality down to a 25% floor first and only scales width down (to a 320px minimum) if the file still exceeds your KB target."}},
+{"@type":"Question","name":"How should I write descriptive alt text without keyword stuffing?","acceptedAnswer":{"@type":"Answer","text":"Describe what is visibly in the image in plain English and include the page topic naturally only when it accurately reflects the visual."}},
+{"@type":"Question","name":"Why are sitemap-only URLs marked Unverified Inlinks?","acceptedAnswer":{"@type":"Answer","text":"An XML sitemap lists URLs to discover, not proof that internal pages actually link to them; crawl verification is still required."}},
+{"@type":"Question","name":"Can I use ConvRank Image Studio for client photos under NDA?","acceptedAnswer":{"@type":"Answer","text":"Yes. Processing happens locally in your browser using the HTML5 Canvas API, with no file uploads to ConvRank servers."}},
+{"@type":"Question","name":"How do I verify my optimized images fixed LCP?","acceptedAnswer":{"@type":"Answer","text":"Run PageSpeed Insights or Lighthouse after publishing and confirm the LCP element uses the new WebP/AVIF URL with explicit width and height attributes."}},
+{"@type":"Question","name":"Can I pass image audit data into other ConvRank tools?","acceptedAnswer":{"@type":"Answer","text":"Yes. Export a cr_handoff_v1 JSON snapshot to carry filenames, dimensions, and alt text into sibling ConvRank SEO utilities."}}
+]}
+]}
+</script>
+<style>
+:root,[data-theme="slate"]{--bg:#0b1120;--surface:#111827;--surface2:#1e293b;--border:#334155;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--accent-ink:#082f49;--ok:#22c55e;--warn:#f59e0b}
+[data-theme="graphite"]{--bg:#121316;--surface:#1a1c20;--surface2:#24272c;--border:#383c44;--text:#f4f4f5;--muted:#a1a1aa;--accent:#60a5fa;--accent-ink:#0c1e3a;--ok:#4ade80;--warn:#fbbf24}
+[data-theme="light"]{--bg:#f8fafc;--surface:#ffffff;--surface2:#e2e8f0;--border:#cbd5e1;--text:#0f172a;--muted:#475569;--accent:#0284c7;--accent-ink:#ffffff;--ok:#16a34a;--warn:#d97706}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.art-wrap{max-width:1120px;margin:0 auto;padding:18px 16px 48px}
+.crumbs{font-size:13px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.hero{position:relative;padding:42px 24px;border-radius:18px;border:1px solid var(--border);background:radial-gradient(circle at 85% 20%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 48%),linear-gradient(135deg,var(--surface),var(--surface2));margin-bottom:20px;overflow:hidden}
+.hero-card{max-width:860px;background:color-mix(in srgb,var(--surface) 74%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid color-mix(in srgb,var(--border) 85%,transparent);border-radius:14px;padding:22px 24px}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,3.6vw,38px);line-height:1.18;letter-spacing:-.02em}
+.hero-meta{font-size:13px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.theme-bar{margin-left:auto;display:flex;gap:6px}
+.tbtn{padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:12px;font-weight:600;cursor:pointer}
+.tbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tldr,.privacy-note,.callout,.bio-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin:16px 0}
+.privacy-note{border-left:4px solid var(--ok);font-size:14px;color:var(--muted)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.toc a{padding:6px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:13px;font-weight:600;color:var(--text)}
+.toc a:hover{border-color:var(--accent);text-decoration:none}
+.frame-shell{margin:16px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface2)}
+h2{margin:34px 0 12px;font-size:clamp(20px,2.4vw,26px);line-height:1.25;border-bottom:1px solid var(--border);padding-bottom:6px}
+h3{margin:20px 0 8px;font-size:18px}
+p,li{color:var(--text)}ul,ol{padding-left:22px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface);margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+pre{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+details.faq{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+details.faq summary{cursor:pointer;font-weight:700;font-size:14px}
+details.faq p{margin:8px 0 0;color:var(--muted);font-size:14px}
+.rel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.rel-card{display:block;padding:16px;border-radius:12px;background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.rel-card:hover{border-color:var(--accent);text-decoration:none}
+.rel-card span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.svg-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;margin:14px 0;overflow-x:auto}
+@media(max-width:760px){.faq-grid,.rel-grid{grid-template-columns:1fr}.hero{padding:24px 14px}.hero-card{padding:16px}}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="art-wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="https://www.convrank.com/">Home</a><span>›</span>
+    <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a><span>›</span>
+    <span>ConvRank Image Studio</span>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-card">
+      <h1>ConvRank Image Studio: WebP/AVIF Compression &amp; Alt-Text SEO Optimizer</h1>
+      <div class="hero-meta">
+        <span>By <strong>Carlo G. Sebugero</strong></span><span>•</span>
+        <span>Updated 2026-12-25</span><span>•</span>
+        <span>WEB-095 v3.3.0 • $0 Free Online</span>
+        <div class="theme-bar" role="group" aria-label="Theme switcher">
+          <button class="tbtn" type="button" data-theme-set="slate" aria-pressed="true">Slate</button>
+          <button class="tbtn" type="button" data-theme-set="graphite" aria-pressed="false">Graphite</button>
+          <button class="tbtn" type="button" data-theme-set="light" aria-pressed="false">Light</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tldr" aria-label="TL;DR summary">
+    <strong>TL;DR:</strong> Uncompressed PNG and JPEG visuals routinely bloat mobile page weight and push Largest Contentful Paint (LCP) past 2.5 seconds. Use the embedded <strong>ConvRank Image Studio</strong> below to resize visuals, encode WebP or AVIF targeting under 100KB, scrub hidden EXIF/GPS metadata, and generate clean SEO filenames and alt text directly inside your browser.
+  </section>
+
+  <nav class="toc" aria-label="Table of contents">
+    <a href="#specs">Function Specs</a>
+    <a href="#problems-solutions">Problems &amp; Solutions</a>
+    <a href="#worked-example">Worked Example</a>
+    <a href="#checklist">How-To Checklist</a>
+    <a href="#benchmarks">Benchmarks</a>
+    <a href="#methodology">Methodology</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <a href="#glossary">Glossary</a>
+    <a href="#faqs">Article FAQs</a>
+  </nav>
+
+  <div class="frame-shell">
+    <iframe id="cr-app-frame" src="/apps/convrank-image-studio-webp-avif-compression-alt-text-seo-optimizer.html?embed=1" title="ConvRank Image Studio Web App" loading="eager" allow="clipboard-write; web-share" style="width:100%;min-height:760px;border:0;border-radius:12px;background:var(--surface,#1E293B);"></iframe>
+  </div>
+
+  <p class="privacy-note"><strong>Client-Side Privacy Note:</strong> All resizing, WebP/AVIF encoding, EXIF scrubbing, and export formatting run locally in your browser via HTML5 Canvas. No images, client assets, or optional keys are uploaded to ConvRank servers. Read our <a href="https://www.convrank.com/privacy-policy">Privacy Policy</a> and <a href="https://www.convrank.com/terms-of-service">Terms of Service</a>.</p>
+
+  <h2 id="specs">Function Specifications &amp; Architecture (WEB-095 v3.3.0)</h2>
+  <p>ConvRank Image Studio consolidates compression, privacy cleanup, and on-page image SEO into one browser workspace. Instead of bouncing between a cloud compressor, a metadata remover, and a spreadsheet for alt attributes, each module operates on the same in-memory queue so exports stay consistent.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Module / Function</th><th>Inputs</th><th>Processing &amp; Edge-Case Logic</th><th>Outputs</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Ingestion &amp; Sample Boot</strong></td><td>PNG, JPG, SVG, WebP, AVIF files or built-in samples</td><td>Reads via <code>FileReader</code> data URLs; loads sample items on first paint; guards <code>localStorage</code> in <code>try/catch</code></td><td>In-memory queue with dimensions &amp; byte counts</td></tr>
+        <tr><td><strong>Two-Stage Auto-Fit Encoder</strong></td><td>Source image, max width, start quality, target KB</td><td>Canvas redraw strips EXIF/GPS; falls back from AVIF to WebP if unsupported; steps quality to 25% floor, then scales width by 0.85× to 320px</td><td>Compressed <code>dataUrl</code>, actual MIME, quality &amp; step notes</td></tr>
+        <tr><td><strong>SEO Naming &amp; Bulk Sheet</strong></td><td>Page topic keyword, inline edits, TSV paste</td><td>Builds lowercase hyphenated slugs and descriptive alt text; keeps 20-entry Undo/Redo history</td><td>Cross-filtered views &amp; copyable <code>&lt;img&gt;</code> tags</td></tr>
+        <tr><td><strong>Before/After Slider</strong></td><td>Original vs. compressed preview, range input (0–100)</td><td>Drives CSS <code>clip-path</code> via <code>--pos</code> on mouse, touch, and keyboard</td><td>Side-by-side quality check with KB tags</td></tr>
+        <tr><td><strong>Sitemap Bucket Importer</strong></td><td>Pasted XML sitemap or plain URL list</td><td>Extracts up to 50 URLs and flags sitemap-only rows as <strong>Unverified Inlinks</strong></td><td>Audit rows filtered &amp; exported cleanly</td></tr>
+        <tr><td><strong>Multi-Format Exports</strong></td><td>Format selector or per-card download</td><td>Converts data URLs via <code>Uint8Array</code> Blob; UTF-8 BOM RFC 4180 CSV with formula guards</td><td>Images, <code>.xls</code>, <code>.csv</code>, <code>.doc</code>, Print PDF, <code>cr_handoff_v1</code> JSON</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="svg-box" aria-label="Browser image optimization flow diagram">
+    <svg viewBox="0 0 820 120" width="100%" height="120" role="img" aria-label="Flow from Upload to Canvas Resize, EXIF Strip, WebP or AVIF Export">
+      <rect x="8" y="24" width="160" height="72" rx="10" fill="none" stroke="currentColor" opacity=".45"/>
+      <text x="88" y="55" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">1. Drop Images</text>
+      <text x="88" y="75" text-anchor="middle" fill="currentColor" font-size="11" opacity=".75">PNG / JPG / SVG / WebP</text>
+      <path d="M172 60 H212" stroke="currentColor" stroke-width="2" opacity=".6"/>
+      <rect x="216" y="24" width="175" height="72" rx="10" fill="none" stroke="currentColor" opacity=".45"/>
+      <text x="303" y="55" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">2. Canvas Redraw</text>
+      <text x="303" y="75" text-anchor="middle" fill="currentColor" font-size="11" opacity=".75">Resize + Strip EXIF/GPS</text>
+      <path d="M395 60 H435" stroke="currentColor" stroke-width="2" opacity=".6"/>
+      <rect x="439" y="24" width="175" height="72" rx="10" fill="none" stroke="currentColor" opacity=".45"/>
+      <text x="526" y="55" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">3. Auto-Fit Loop</text>
+      <text x="526" y="75" text-anchor="middle" fill="currentColor" font-size="11" opacity=".75">Q→25%, then W→320px</text>
+      <path d="M618 60 H658" stroke="currentColor" stroke-width="2" opacity=".6"/>
+      <rect x="662" y="24" width="150" height="72" rx="10" fill="none" stroke="currentColor" opacity=".45"/>
+      <text x="737" y="55" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">4. Export &amp; Alt</text>
+      <text x="737" y="75" text-anchor="middle" fill="currentColor" font-size="11" opacity=".75">WebP/AVIF + Sheet/JSON</text>
+    </svg>
+  </div>
+
+  <h2 id="problems-solutions">Problems, Solutions &amp; Practical Benefits</h2>
+  <ul>
+    <li><strong>Problem — Heavy images failing LCP:</strong> Oversized hero banners inflate page weight and slow mobile rendering past 2.5 seconds. <strong>Solution:</strong> Resize to match display width (390px, 768px, or 1440px) and auto-fit into WebP or AVIF below your KB target.</li>
+    <li><strong>Problem — Cloud upload privacy risks:</strong> Sending unreleased product photos or client job-site images to third-party compressors can expose GPS coordinates and NDA assets. <strong>Solution:</strong> Canvas re-encoding strips embedded EXIF headers locally with zero uploads.</li>
+    <li><strong>Problem — Disconnected SEO workflows:</strong> Standard compressors do not generate hyphenated filenames, alt attributes, or spreadsheet-ready logs. <strong>Solution:</strong> Inline Sheet/Split View editing, TSV paste, Undo/Redo, and <code>cr_handoff_v1</code> JSON keep publishing organized.</li>
+  </ul>
+  <p>Explore how this compares against SaaS tools on our <a href="https://www.convrank.com/compare-saas-alternatives">Alternatives Comparison</a> page and review workflow playbooks in <a href="https://www.convrank.com/industry-use-cases-workflows">Industry Use Cases</a>.</p>
+
+  <h2 id="worked-example">Worked Example &amp; Copy-Ready HTML Snippets</h2>
+  <p>Suppose a landing page uses a raw 1920×1080 hero PNG (~640 KB). After setting max width to <strong>1440px</strong>, target format to <strong>WebP</strong>, and size goal to <strong>100 KB</strong>, the optimized output drops sharply while preserving crisp layout edges. Pair the file with explicit dimensions and lazy-loading rules:</p>
+  <pre><code>&lt;picture&gt;
+  &lt;source srcset="/images/technical-seo-audit-dashboard-hero-1.avif" type="image/avif"&gt;
+  &lt;img src="/images/technical-seo-audit-dashboard-hero-1.webp"
+       alt="Technical SEO audit dashboard highlighting Core Web Vitals LCP checks"
+       width="1440" height="810" fetchpriority="high" decoding="async"&gt;
+&lt;/picture&gt;</code></pre>
+  <p>Use <code>fetchpriority="high"</code> only on the single above-the-fold hero image; switch below-the-fold images to <code>loading="lazy"</code>.</p>
+
+  <h2 id="checklist">How-To Publishing Checklist</h2>
+  <ol>
+    <li><strong>Resize to the real slot:</strong> Avoid uploading 3000px originals into a 768px blog column.</li>
+    <li><strong>Pick WebP or AVIF:</strong> Verify visual clarity with the draggable before/after slider before saving.</li>
+    <li><strong>Scrub metadata:</strong> Keep EXIF removal enabled for public uploads and client case studies.</li>
+    <li><strong>Write useful alt text:</strong> Describe the subject naturally and keep filenames lowercase and hyphenated.</li>
+    <li><strong>Verify live LCP:</strong> Test the published URL in PageSpeed Insights after deployment.</li>
+  </ol>
+
+  <h2 id="benchmarks">Typical File-Size Benchmarks (Rule of Thumb)</h2>
+  <p>Actual savings vary by photo complexity, grain, and browser encoder behavior.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Image Slot</th><th>Suggested Max Width</th><th>Typical Target Size</th><th>Loading Hint</th></tr></thead>
+      <tbody>
+        <tr><td>Mobile Hero Banner</td><td>390px–768px</td><td>~45–95 KB</td><td><code>fetchpriority="high"</code></td></tr>
+        <tr><td>Desktop Hero Banner</td><td>1440px</td><td>~80–120 KB</td><td><code>fetchpriority="high"</code></td></tr>
+        <tr><td>Inline Article Visual</td><td>768px</td><td>~30–60 KB</td><td><code>loading="lazy"</code></td></tr>
+        <tr><td>Card Thumbnail</td><td>390px</td><td>~15–35 KB</td><td><code>loading="lazy"</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="methodology">Methodology &amp; Companion Sheet Workflow</h2>
+  <p>ConvRank tests single-file apps against Core Web Vitals stability (zero layout shift), keyboard and touch accessibility, and deterministic client-side processing. Read our full testing process on the <a href="https://www.convrank.com/methodology-verification">Methodology &amp; Verification</a> page. Export the app's <code>.csv</code> or <code>.xls</code> log directly into Google Sheets to track before/after KB, alt-text completion, and sitemap entries flagged as <strong>Unverified Inlinks</strong>.</p>
+
+  <h2 id="troubleshooting">Troubleshooting Common Issues</h2>
+  <ul>
+    <li><strong>AVIF saves as WebP:</strong> Some browsers do not support <code>canvas.toDataURL('image/avif')</code> yet; the app falls back to WebP and labels it in the card note.</li>
+    <li><strong>Image stays over the KB goal:</strong> Lossless PNG ignores quality stepping—switch to WebP or JPEG, or lower the max width preset.</li>
+    <li><strong>Reloaded page shows no thumbnails:</strong> Thumbnails stay in RAM during your session so <code>localStorage</code> never exceeds browser quota limits.</li>
+  </ul>
+
+  <h2 id="glossary">Plain-English Glossary</h2>
+  <ul>
+    <li><strong>LCP (Largest Contentful Paint):</strong> Time it takes the biggest visible image or text block to appear on screen.</li>
+    <li><strong>EXIF Metadata:</strong> Hidden camera details (such as GPS location and device serials) saved inside raw photos.</li>
+    <li><strong>WebP / AVIF:</strong> Modern image formats designed to look sharp at much smaller file sizes than legacy PNG/JPEG.</li>
+    <li><strong>Unverified Inlinks:</strong> Label applied to URLs pasted from an XML sitemap before a crawler confirms real internal links.</li>
+  </ul>
+
+  <div class="bio-card">
+    <strong>Author &amp; Verification:</strong> Built and reviewed by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> (SEO Project Manager &amp; Technical Specialist, 16+ years in SEO). Last verified <strong>2026-12-25</strong> — Changelog: v3.3.0 added draggable before/after sliders, two-stage quality-and-width auto-fit, and sitemap bucket tagging.
+  </div>
+
+  <h2>References &amp; Standards</h2>
+  <ul>
+    <li><a href="https://web.dev/articles/lcp" target="_blank" rel="noopener">web.dev — Largest Contentful Paint (LCP)</a></li>
+    <li><a href="https://developers.google.com/search/docs/appearance/google-images" target="_blank" rel="noopener">Google Search Central — Image SEO Best Practices</a></li>
+    <li><a href="https://www.convrank.com/seo-software-hub">ConvRank SEO Software Hub</a></li>
+  </ul>
+
+  <h2 id="faqs">Frequently Asked Questions</h2>
+  <section class="faq-grid">
+    <details class="faq"><summary>Why do large PNG and JPEG files hurt mobile Core Web Vitals LCP?</summary><p>Hero images above 100KB take longer to download and decode on cellular connections, often pushing Largest Contentful Paint past the 2.5-second good threshold.</p></details>
+    <details class="faq"><summary>Should I choose WebP or AVIF for SEO in 2026?</summary><p>WebP offers broad compatibility with strong savings, while AVIF generally produces smaller files. A <code>&lt;picture&gt;</code> element lets browsers pick AVIF first and fall back to WebP.</p></details>
+    <details class="faq"><summary>Does stripping EXIF metadata affect Google Image Search rankings?</summary><p>Removing GPS coordinates, camera serials, and timestamps improves privacy and trims a few kilobytes without hurting normal image indexing.</p></details>
+    <details class="faq"><summary>What is a realistic file-size target for blog thumbnails and hero banners?</summary><p>Aim for under 100KB for hero banners and roughly 30KB to 50KB for inline thumbnails, sized to match display width.</p></details>
+    <details class="faq"><summary>How does the two-stage auto-fit loop protect image clarity?</summary><p>It steps lossy quality down to a 25% floor first and only scales width down (to a 320px minimum) if the file still exceeds your KB target.</p></details>
+    <details class="faq"><summary>How should I write descriptive alt text without keyword stuffing?</summary><p>Describe what is visibly in the image in plain English and include the page topic naturally only when it accurately reflects the visual.</p></details>
+    <details class="faq"><summary>Why are sitemap-only URLs marked Unverified Inlinks?</summary><p>An XML sitemap lists URLs to discover, not proof that internal pages actually link to them; crawl verification is still required.</p></details>
+    <details class="faq"><summary>Can I use ConvRank Image Studio for client photos under NDA?</summary><p>Yes. Processing happens locally in your browser using the HTML5 Canvas API, with no file uploads to ConvRank servers.</p></details>
+    <details class="faq"><summary>How do I verify my optimized images fixed LCP?</summary><p>Run PageSpeed Insights or Lighthouse after publishing and confirm the LCP element uses the new WebP/AVIF URL with explicit width and height attributes.</p></details>
+    <details class="faq"><summary>Can I pass image audit data into other ConvRank tools?</summary><p>Yes. Export a <code>cr_handoff_v1</code> JSON snapshot to carry filenames, dimensions, and alt text into sibling ConvRank SEO utilities.</p></details>
+  </section>
+
+  <h2>Related Sibling Apps</h2>
+  <section class="rel-grid">
+    <a class="rel-card" href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper"><strong>Google Business Profile &amp; Local SEO Mentor &amp; Helper (WEB-118)</strong><span>Plan local SEO, GBP categories, posts, and review responses.</span></a>
+    <a class="rel-card" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro"><strong>GTM Studio Mentor &amp; Helper: Beginner to Pro (WEB-116)</strong><span>Audit Google Tag Manager containers, Consent Mode, and triggers.</span></a>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="/shared/layout-loader.js" defer></script>
+<script>
+(function(){
+  'use strict';
+  const frame = document.getElementById('cr-app-frame');
+  const setTheme = t => {
+    document.documentElement.setAttribute('data-theme', t);
+    document.querySelectorAll('[data-theme-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeSet === t)));
+    if(frame && frame.contentWindow) frame.contentWindow.postMessage({type:'convrank:theme', theme:t}, location.origin);
+  };
+  document.querySelectorAll('[data-theme-set]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeSet)));
+  window.addEventListener('message', e => {
+    if(e.origin !== location.origin || !e.data) return;
+    if(e.data.type === 'convrank:resize' && frame && Number(e.data.height) > 0){
+      frame.style.height = Math.max(760, Math.round(e.data.height)) + 'px';
+    } else if(e.data.type === 'convrank:ready'){
+      setTheme(document.documentElement.getAttribute('data-theme') || 'slate');
+    }
+  });
+})();
+</script>
+</body>
+</html>
