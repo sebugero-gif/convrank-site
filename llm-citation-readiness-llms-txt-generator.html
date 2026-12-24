@@ -1,309 +1,464 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="slate">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LLM Citation Readiness llms.txt Generator | ConvRank</title>
-  <meta name="description" content="Free client-side generator for /llms.txt, /llms-full.txt, and Organization JSON-LD to improve AI search discovery and LLM citation readiness." />
-  <link rel="canonical" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator" />
-  <meta property="og:title" content="LLM Citation Readiness llms.txt Generator | ConvRank" />
-  <meta property="og:description" content="Generate /llms.txt, /llms-full.txt, and structured JSON-LD locally in your browser with zero data upload." />
-  <meta property="og:url" content="https://www.convrank.com/llm-citation-readiness-llms-txt-generator" />
-  <meta property="og:type" content="website" />
-  <link rel="stylesheet" href="/shared/layout.css" />
-  <style>
-    :root {
-      --cr-bg: #0b1120;
-      --cr-surface: #111827;
-      --cr-border: #1e293b;
-      --cr-text: #f8fafc;
-      --cr-muted: #94a3b8;
-      --cr-accent: #38bdf8;
-    }
-    html[data-theme="light"] {
-      --cr-bg: #f8fafc;
-      --cr-surface: #ffffff;
-      --cr-border: #cbd5e1;
-      --cr-text: #0f172a;
-      --cr-muted: #475569;
-      --cr-accent: #0284c7;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--cr-bg);
-      color: var(--cr-text);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      line-height: 1.65;
-    }
-    .cr-container {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 28px 20px 64px;
-    }
-    .cr-hero h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.75rem, 3vw, 2.35rem);
-      line-height: 1.2;
-    }
-    .cr-byline {
-      color: var(--cr-muted);
-      font-size: 0.92rem;
-      margin-bottom: 18px;
-    }
-    .cr-byline a { color: var(--cr-accent); text-decoration: none; }
-    .cr-byline a:hover { text-decoration: underline; }
-    .cr-embed-shell {
-      margin: 24px 0 40px;
-      border: 1px solid var(--cr-border);
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--cr-surface);
-    }
-    #convrank-app-frame {
-      width: 100%;
-      min-height: 760px;
-      border: 0;
-      display: block;
-    }
-    .cr-article {
-      max-width: 820px;
-    }
-    .cr-article h2 {
-      margin: 34px 0 12px;
-      font-size: 1.45rem;
-      border-bottom: 1px solid var(--cr-border);
-      padding-bottom: 6px;
-    }
-    .cr-article h3 {
-      margin: 20px 0 8px;
-      font-size: 1.1rem;
-    }
-    .cr-article p, .cr-article li {
-      color: var(--cr-text);
-    }
-    .cr-note {
-      background: var(--cr-surface);
-      border-left: 4px solid var(--cr-accent);
-      padding: 14px 16px;
-      border-radius: 0 8px 8px 0;
-      margin: 18px 0;
-      color: var(--cr-muted);
-      font-size: 0.95rem;
-    }
-    .cr-faq details {
-      background: var(--cr-surface);
-      border: 1px solid var(--cr-border);
-      border-radius: 10px;
-      padding: 12px 16px;
-      margin-bottom: 12px;
-    }
-    .cr-faq summary {
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .cr-related {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
-    }
-    .cr-related a {
-      display: block;
-      background: var(--cr-surface);
-      border: 1px solid var(--cr-border);
-      border-radius: 10px;
-      padding: 14px;
-      color: var(--cr-text);
-      text-decoration: none;
-    }
-    .cr-related a:hover { border-color: var(--cr-accent); }
-    .cr-related span {
-      display: block;
-      color: var(--cr-muted);
-      font-size: 0.85rem;
-      margin-top: 4px;
-    }
-  </style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://www.convrank.com/#organization",
-        "name": "ConvRank",
-        "url": "https://www.convrank.com/",
-        "founder": {
-          "@type": "Person",
-          "@id": "https://www.convrank.com/#author",
-          "name": "Carlo G. Sebugero",
-          "jobTitle": "SEO Project Manager Technical Specialist",
-          "sameAs": "https://www.linkedin.com/in/sebugero/"
-        }
-      },
-      {
-        "@type": "WebApplication",
-        "name": "LLM Citation Readiness llms.txt Generator",
-        "url": "https://www.convrank.com/llm-citation-readiness-llms-txt-generator",
-        "applicationCategory": "SEOApplication",
-        "operatingSystem": "Any",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "author": { "@id": "https://www.convrank.com/#author" },
-        "publisher": { "@id": "https://www.convrank.com/#organization" }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is the difference between /llms.txt and /llms-full.txt?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "/llms.txt provides a concise, structured index of your brand summary and priority URLs for AI crawlers and agents, while /llms-full.txt expands those entries with contextual notes and verification details."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does this tool upload my URLs or site data to a server?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. All parsing, formatting, and JSON-LD generation run locally in your browser via client-side JavaScript."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where should I deploy llms.txt on my site?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Place llms.txt and llms-full.txt at your domain root (https://yourdomain.com/llms.txt) and serve them as UTF-8 plain text or Markdown."
-            }
-          }
-        ]
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM Citation Readiness &amp; llms.txt Generator (Free Tool)</title>
+<meta name="description" content="Generate /llms.txt, /llms-full.txt, and Organization JSON-LD client-side. Audit AI bots, tokens, and sitemaps free.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator">
+<link rel="icon" type="image/x-icon" href="https://www.convrank.com/assets/brand/convrank-logo.ico">
+<link rel="icon" type="image/png" href="https://www.convrank.com/assets/brand/convrank-logo.png">
+<link rel="apple-touch-icon" href="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LLM Citation Readiness &amp; llms.txt Generator (Free Tool)">
+<meta property="og:description" content="Create clean /llms.txt, /llms-full.txt, and Organization JSON-LD files in your browser with zero server uploads.">
+<meta property="og:url" content="https://www.convrank.com/llm-citation-readiness-llms-txt-generator">
+<meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LLM Citation Readiness &amp; llms.txt Generator (Free Tool)">
+<meta name="twitter:description" content="Build validated /llms.txt bundles for AI search engines client-side. Free, unlocked, and ad-free.">
+<meta name="twitter:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<link rel="stylesheet" href="/shared/layout.css">
+<script defer src="/shared/layout-loader.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.convrank.com/#website",
+      "url": "https://www.convrank.com/",
+      "name": "ConvRank"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.convrank.com/#organization",
+      "name": "ConvRank",
+      "url": "https://www.convrank.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.convrank.com/assets/brand/convrank-logo.png"
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.convrank.com/#author",
+      "name": "Carlo G. Sebugero",
+      "jobTitle": "SEO Project Manager Technical Specialist",
+      "url": "https://www.linkedin.com/in/sebugero/",
+      "sameAs": ["https://www.linkedin.com/in/sebugero/"]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.convrank.com/llm-citation-readiness-llms-txt-generator#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/"},
+        {"@type": "ListItem", "position": 2, "name": "SEO Software Hub", "item": "https://www.convrank.com/seo-software-hub"},
+        {"@type": "ListItem", "position": 3, "name": "LLM Citation Readiness llms txt Generator", "item": "https://www.convrank.com/llm-citation-readiness-llms-txt-generator"}
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.convrank.com/llm-citation-readiness-llms-txt-generator#software",
+      "name": "LLM Citation Readiness llms txt Generator",
+      "applicationCategory": "SEO Software",
+      "operatingSystem": "Web Browser",
+      "softwareVersion": "2.1",
+      "dateModified": "2026-12-24",
+      "url": "https://www.convrank.com/llm-citation-readiness-llms-txt-generator",
+      "author": {"@id": "https://www.convrank.com/#author"},
+      "publisher": {"@id": "https://www.convrank.com/#organization"},
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.convrank.com/llm-citation-readiness-llms-txt-generator#article",
+      "headline": "LLM Citation Readiness & llms.txt Generator: Complete Guide",
+      "description": "How to structure /llms.txt, /llms-full.txt, and Organization JSON-LD for AI search tools using ConvRank WEB-007.",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-24",
+      "mainEntityOfPage": "https://www.convrank.com/llm-citation-readiness-llms-txt-generator",
+      "isPartOf": {"@id": "https://www.convrank.com/#website"},
+      "author": {"@id": "https://www.convrank.com/#author"},
+      "publisher": {"@id": "https://www.convrank.com/#organization"},
+      "image": "https://www.convrank.com/assets/brand/convrank-logo.png"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.convrank.com/llm-citation-readiness-llms-txt-generator#faq",
+      "mainEntity": [
+        {"@type": "Question", "name": "Where should I upload my generated /llms.txt file on my website?", "acceptedAnswer": {"@type": "Answer", "text": "Place llms.txt and llms-full.txt at your site root so they resolve at https://yourdomain.com/llms.txt and https://yourdomain.com/llms-full.txt as UTF-8 plain text."}},
+        {"@type": "Question", "name": "Does /llms.txt replace sitemap.xml or robots.txt?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sitemaps list indexable URLs for discovery and robots.txt manages crawler access, while /llms.txt gives AI agents a concise, curated summary."}},
+        {"@type": "Question", "name": "Does publishing /llms.txt guarantee AI search citations?", "acceptedAnswer": {"@type": "Answer", "text": "No. Clear Markdown, accurate Organization schema, and intentional bot permissions reduce misquotes, but citations depend on retrieval and authority."}},
+        {"@type": "Question", "name": "Why keep /llms.txt concise under roughly 2,000 tokens?", "acceptedAnswer": {"@type": "Answer", "text": "Shorter indexes fit retrieval windows cleanly. Keep core links in /llms.txt and move long FAQs, pricing tables, or docs into /llms-full.txt."}},
+        {"@type": "Question", "name": "What happens if robots.txt blocks GPTBot or ClaudeBot?", "acceptedAnswer": {"@type": "Answer", "text": "Compliant AI crawlers honor Disallow rules and may skip fetching your root or /llms.txt resources. Audit each user-agent deliberately."}},
+        {"@type": "Question", "name": "Why are sitemap-only URLs labeled Unverified Inlinks?", "acceptedAnswer": {"@type": "Answer", "text": "A sitemap entry confirms discovery, not internal linking. Pair sitemap imports with crawl or Search Console data to verify real inlinks."}},
+        {"@type": "Question", "name": "How often should I re-run an llms.txt readiness audit?", "acceptedAnswer": {"@type": "Answer", "text": "Re-run after pricing changes, new service launches, CMS migrations, or robots.txt edits, and upload llms-bundle.json to track fixed items."}},
+        {"@type": "Question", "name": "Can local service businesses use /llms.txt?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Consolidating service areas, core offerings, warranties, and contact URLs helps AI assistants answer local buyer questions accurately."}},
+        {"@type": "Question", "name": "Do I need custom backend code for WordPress, Shopify, or Cloudflare Pages?", "acceptedAnswer": {"@type": "Answer", "text": "Usually no. Upload static files to the public root or configure a rewrite/plugin, then verify HTTP 200 in an incognito tab."}},
+        {"@type": "Question", "name": "Does WEB-007 send company inputs to ConvRank servers?", "acceptedAnswer": {"@type": "Answer", "text": "No. Processing runs client-side in your browser using cr_web_007_v1 local storage, with optional BYOK keys kept strictly in RAM."}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root,[data-theme="slate"]{--bg:#0b1120;--surface:#111827;--surface-2:#0f172a;--border:#1e293b;--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--ok:#10b981;--warn:#f59e0b;--err:#ef4444}
+[data-theme="graphite"]{--bg:#18181b;--surface:#27272a;--surface-2:#1f1f23;--border:#3f3f46;--text:#fafafa;--muted:#a1a1aa;--accent:#60a5fa;--ok:#34d399;--warn:#fbbf24;--err:#f87171}
+[data-theme="light"]{--bg:#f8fafc;--surface:#ffffff;--surface-2:#f1f5f9;--border:#cbd5e1;--text:#0f172a;--muted:#475569;--accent:#0284c7;--ok:#059669;--warn:#d97706;--err:#dc2626}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.68;overflow-x:clip}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.art-wrap{max-width:1160px;margin:0 auto;padding:1.25rem 1rem 3rem}
+.crumbs{font-size:.82rem;color:var(--muted);display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.hero-box{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border);margin-bottom:1.25rem;background:var(--surface-2)}
+.hero-box svg{display:block;width:100%;height:auto;max-height:360px}
+.hero-card{position:absolute;inset:auto 1.5rem 1.5rem 1.5rem;background:rgba(15,23,42,.82);backdrop-filter:blur(10px);border:1px solid rgba(56,189,248,.35);border-radius:12px;padding:1.15rem 1.35rem}
+[data-theme="light"] .hero-card{background:rgba(255,255,255,.9);border-color:rgba(2,132,199,.35)}
+.hero-card h1{margin:0 0 .4rem;font-size:clamp(1.35rem,2.6vw,2.05rem);line-height:1.2}
+.hero-meta{font-size:.82rem;color:var(--muted);margin:0}
+.bluf-box,.privacy-note,.toc-box,.author-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;margin:1rem 0}
+.bluf-box{border-left:4px solid var(--ok)}
+.privacy-note{border-left:4px solid var(--accent);font-size:.88rem;color:var(--muted)}
+.toc-box ul{margin:.4rem 0 0;padding-left:1.2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.25rem .9rem;font-size:.9rem}
+.app-shell{margin:1.25rem 0;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface)}
+.app-shell-bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.55rem .9rem;border-bottom:1px solid var(--border);background:var(--surface-2);font-size:.82rem}
+.theme-pills{display:flex;gap:.35rem}
+.theme-pills button{min-height:36px;padding:0 .7rem;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-size:.78rem;font-weight:600}
+.theme-pills button[aria-pressed="true"]{background:var(--accent);color:#0f172a;border-color:var(--accent)}
+#cr-app-frame{display:block;width:100%;min-height:760px;border:0;border-radius:0;background:var(--surface,#1E293B)}
+.frame-note{display:none;padding:.75rem 1rem;font-size:.84rem;color:var(--warn);border-top:1px solid var(--border)}
+.frame-note.show{display:block}
+section.art-sec{margin:2rem 0}
+section.art-sec h2{font-size:1.38rem;margin:0 0 .65rem;padding-bottom:.35rem;border-bottom:1px solid var(--border)}
+section.art-sec h3{font-size:1.06rem;margin:1.1rem 0 .4rem}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:.9rem 0}
+table.art-tbl{width:100%;border-collapse:collapse;font-size:.88rem;min-width:620px}
+table.art-tbl th,table.art-tbl td{padding:.65rem .75rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+table.art-tbl th{background:var(--surface-2);font-weight:700}
+pre.snip{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem;overflow-x:auto;font-size:.83rem;line-height:1.5;position:relative}
+.copy-btn{position:absolute;top:.5rem;right:.5rem;min-height:32px;padding:0 .65rem;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.75rem;font-weight:600;cursor:pointer}
+.faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+details.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.15rem .9rem}
+details.faq-item summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:.9rem}
+details.faq-item p{margin:0 0 .8rem;font-size:.86rem;color:var(--muted)}
+.sib-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin-top:.8rem}
+.sib-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.9rem;display:flex;flex-direction:column;gap:.3rem}
+.sib-card h3{margin:0;font-size:.92rem}.sib-card p{margin:0;font-size:.8rem;color:var(--muted)}
+.diagram-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem;margin:1rem 0;text-align:center}
+@media(max-width:900px){.sib-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.faq-grid{grid-template-columns:1fr}.hero-card{position:static;border-radius:0;border:0;border-top:1px solid var(--border)}}
+@media(max-width:560px){.sib-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <div id="shared-header"></div>
+<div id="site-header"></div>
 
-  <main class="cr-container">
-    <header class="cr-hero">
-      <h1>LLM Citation Readiness <code>llms.txt</code> Generator</h1>
-      <p class="cr-byline">
-        By <a href="https://www.linkedin.com/in/sebugero/" rel="noopener">Carlo G. Sebugero</a> · SEO Project Manager Technical Specialist · 16+ Years in SEO
-      </p>
-      <p>
-        Create clean, machine-readable <code>/llms.txt</code>, <code>/llms-full.txt</code>, and <code>Organization</code> JSON-LD files directly in your browser to help AI search engines and answer engines discover, summarize, and cite your priority pages accurately.
-      </p>
-    </header>
+<main class="art-wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="https://www.convrank.com/">Home</a><span>&rsaquo;</span>
+    <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a><span>&rsaquo;</span>
+    <span aria-current="page">LLM Citation Readiness llms txt Generator</span>
+  </nav>
 
-    <section class="cr-embed-shell" aria-label="Interactive llms.txt Generator">
-      <iframe
-        id="convrank-app-frame"
-        src="/apps/llm-citation-readiness-llms-txt-generator.html?embed=1"
-        title="LLM Citation Readiness llms.txt Generator App"
-        loading="eager"
-        sandbox="allow-scripts allow-same-origin allow-downloads"
-      ></iframe>
-    </section>
+  <header class="hero-box">
+    <svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Brand pages converted into validated /llms.txt, /llms-full.txt, and Organization JSON-LD">
+      <defs>
+        <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0b1120"/>
+          <stop offset="55%" stop-color="#111827"/>
+          <stop offset="100%" stop-color="#0f2942"/>
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="630" fill="url(#hg)"/>
+      <g opacity="0.18" stroke="#38bdf8" stroke-width="1">
+        <line x1="0" y1="120" x2="1200" y2="120"/><line x1="0" y1="240" x2="1200" y2="240"/>
+        <line x1="260" y1="0" x2="260" y2="630"/><line x1="600" y1="0" x2="600" y2="630"/><line x1="940" y1="0" x2="940" y2="630"/>
+      </g>
+      <g transform="translate(82,88)" fill="none" stroke-linecap="round">
+        <rect x="0" y="0" width="230" height="120" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <text x="24" y="48" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="22" font-weight="700">Brand Specs</text>
+        <text x="24" y="82" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16">Services &bull; Pricing &bull; FAQs</text>
+        <path d="M250 60 L345 60" stroke="#10b981" stroke-width="4" stroke-dasharray="6 6"/>
+        <rect x="365" y="0" width="250" height="120" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+        <text x="390" y="48" fill="#10b981" font-family="system-ui,sans-serif" font-size="22" font-weight="700">WEB-007 Engine</text>
+        <text x="390" y="82" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16">Lint &bull; Tokens &bull; Bots</text>
+        <path d="M635 60 L730 60" stroke="#38bdf8" stroke-width="4"/>
+        <rect x="750" y="0" width="275" height="120" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+        <text x="774" y="48" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="22" font-weight="700">/llms.txt + JSON-LD</text>
+        <text x="774" y="82" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16">AI-Ready Citation Bundle</text>
+      </g>
+    </svg>
+    <div class="hero-card">
+      <h1>LLM Citation Readiness &amp; llms.txt Generator: Complete Guide</h1>
+      <p class="hero-meta">By <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a> (SEO Project Manager Technical Specialist) &bull; Updated December 24, 2026 &bull; WEB-007 v2.1</p>
+    </div>
+  </header>
 
-    <article class="cr-article">
-      <h2>Why <code>llms.txt</code> Matters for AI Search &amp; GEO</h2>
-      <p>
-        Traditional XML sitemaps tell crawlers which URLs exist, not which pages best represent your brand, methodology, or primary conversion offers. A concise <code>/llms.txt</code> file acts as a curated Markdown directory that helps large language models locate your authoritative resources without wading through navigation chrome or boilerplate.
-      </p>
-      <div class="cr-note">
-        <strong>Best practice:</strong> Pair <code>/llms.txt</code> with clean canonical URLs, accurate <code>robots.txt</code> rules, and matching <code>Organization</code> / <code>WebApplication</code> JSON-LD so search and answer engines see consistent entity signals across your domain.
+  <section class="bluf-box" aria-label="Bottom line summary">
+    <p style="margin:0"><strong>TL;DR:</strong> AI search tools frequently misread cluttered landing pages, outdated pricing tiers, and unverified crawler rules. The free <strong>ConvRank LLM Citation Readiness llms txt Generator (WEB-007)</strong> compiles your core business specs, optional XML sitemap, and <code>robots.txt</code> policy into validated <code>/llms.txt</code>, <code>/llms-full.txt</code>, and <code>Organization</code> JSON-LD files client-side with zero uploads.</p>
+  </section>
+
+  <nav class="toc-box" aria-label="On this page">
+    <strong>On This Page</strong>
+    <ul>
+      <li><a href="#why-llms-txt">Why AI Search Needs /llms.txt</a></li>
+      <li><a href="#competitor-gaps">Competitor Gaps &amp; Positioning</a></li>
+      <li><a href="#deliverables">Deliverables &amp; File Matrix</a></li>
+      <li><a href="#worked-example">Worked Example &amp; Copy Snippets</a></li>
+      <li><a href="#workflow-diagram">4-Stage Pipeline Diagram</a></li>
+      <li><a href="#checklist">How-To Deployment Checklist</a></li>
+      <li><a href="#methodology">Scoring Methodology &amp; Benchmarks</a></li>
+      <li><a href="#troubleshooting">Troubleshooting Common Errors</a></li>
+      <li><a href="#glossary">Plain-English Glossary</a></li>
+      <li><a href="#author-proof">Author Bio &amp; Changelog</a></li>
+      <li><a href="#article-faqs">10 Unique Article FAQs</a></li>
+    </ul>
+  </nav>
+
+  <div class="app-shell" aria-label="Embedded interactive generator">
+    <div class="app-shell-bar">
+      <span><strong>Live Tool:</strong> WEB-007 &bull; Free Online ($0) &bull; Unlocked &amp; Ad-Free</span>
+      <div class="theme-pills" role="group" aria-label="Sync app theme">
+        <button type="button" data-sync-theme="slate" aria-pressed="true">Slate</button>
+        <button type="button" data-sync-theme="graphite" aria-pressed="false">Graphite</button>
+        <button type="button" data-sync-theme="light" aria-pressed="false">Light</button>
       </div>
+    </div>
+    <iframe id="cr-app-frame" src="/apps/llm-citation-readiness-llms-txt-generator.html?embed=1" loading="eager" allow="clipboard-write; web-share" title="ConvRank LLM Citation Readiness llms txt Generator" style="width:100%;min-height:760px;border:0;border-radius:12px;background:var(--surface,#1E293B);"></iframe>
+    <div class="frame-note" id="frame-fallback">Embedded app frame is still initializing or blocked in local preview. Open <a href="/apps/llm-citation-readiness-llms-txt-generator.html?embed=1" target="_blank" rel="noopener noreferrer">the standalone app</a> directly.</div>
+  </div>
 
-      <h2>Deployment Checklist</h2>
-      <ol>
-        <li>Generate both <code>llms.txt</code> (concise index) and <code>llms-full.txt</code> (expanded notes and attribution).</li>
-        <li>Upload both files to your site root so they resolve at <code>https://yourdomain.com/llms.txt</code> and <code>https://yourdomain.com/llms-full.txt</code>.</li>
-        <li>Validate that your CDN or hosting headers serve them with <code>text/plain; charset=utf-8</code> and HTTP <code>200</code>.</li>
-        <li>Add the generated <code>Organization</code> JSON-LD to your homepage or key hub template without duplicating conflicting <code>@id</code> entities.</li>
-      </ol>
+  <p class="privacy-note"><strong>Client-Side Privacy:</strong> All parsing, token estimation, and exports run inside your browser (<code>cr_web_007_v1</code> local storage; optional BYOK keys in RAM only). Nothing is uploaded to ConvRank servers. See our <a href="https://www.convrank.com/privacy-policy">Privacy Policy</a> and <a href="https://www.convrank.com/terms-of-service">Terms of Service</a>.</p>
 
-      <h2>Frequently Asked Questions</h2>
-      <div class="cr-faq">
-        <details>
-          <summary>What is the difference between /llms.txt and /llms-full.txt?</summary>
-          <p><code>/llms.txt</code> gives AI systems a compact summary and list of priority links. <code>/llms-full.txt</code> appends page descriptions, attribution, and verification links for deeper context.</p>
-        </details>
-        <details>
-          <summary>Does this replace sitemap.xml or robots.txt?</summary>
-          <p>No. Keep <code>sitemap.xml</code> for full crawl discovery and <code>robots.txt</code> for crawler permissions. Use <code>llms.txt</code> as a curated entity and content map.</p>
-        </details>
-        <details>
-          <summary>Is my data sent anywhere?</summary>
-          <p>No. Everything runs client-side in your browser.</p>
-        </details>
-      </div>
+  <section class="art-sec" id="why-llms-txt">
+    <h2>Why AI Search Needs a Clean /llms.txt File</h2>
+    <p>Search engines crawl full HTML documents and map authority through links and structured data, whereas AI answer engines work within tight retrieval budgets. Heavy navigation menus, scripts, and scattered pricing blocks can crowd out the facts a buyer needs most.</p>
+    <p>Following the <code>/llms.txt</code> v2.1 specification, a root-level Markdown index gives agents a concise H1 title, summary blockquote, optional <code>Base URL:</code> context, and curated H2 link sections. Pairing it with <code>/llms-full.txt</code> and matching <code>Organization</code> JSON-LD keeps brand facts consistent across crawlers. Read how ConvRank tests these outputs on our <a href="https://www.convrank.com/methodology-verification">Methodology &amp; Verification page</a>.</p>
+  </section>
 
-      <h2>Related ConvRank Tools</h2>
-      <div class="cr-related">
-        <a href="/seo-internal-linking-orphan-page-assistant">
-          <strong>SEO Internal Linking &amp; Orphan Page Assistant</strong>
-          <span>Map orphan URLs and build contextual internal links.</span>
-        </a>
-        <a href="/generative-engine-optimization-geo-visibility-gap-analyzer">
-          <strong>GEO Visibility Gap Analyzer</strong>
-          <span>Audit AI search citation gaps across priority pages.</span>
-        </a>
-        <a href="/all-tools-directory">
-          <strong>All Tools Directory</strong>
-          <span>Browse the full ConvRank SEO &amp; GEO suite.</span>
-        </a>
-      </div>
-    </article>
-  </main>
+  <section class="art-sec" id="competitor-gaps">
+    <h2>Competitor Gaps &amp; How ConvRank WEB-007 Fits</h2>
+    <p>Existing tools solve individual parts of the workflow rather than the full pre-publish loop. Plugin-based generators fit CMS-bound sites, citation trackers focus on post-launch monitoring, and validators emphasize CI/endpoint checks.</p>
+    <div class="tbl-wrap">
+      <table class="art-tbl">
+        <thead>
+          <tr><th>Option</th><th>Strength</th><th>Common Gap</th><th>ConvRank WEB-007 Advantage</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Yoast SEO</td><td>Built-in CMS auto-refresh</td><td>Tied to WP/Shopify ecosystems</td><td>Works for static, headless, and agency audits</td></tr>
+          <tr><td>LLMrefs</td><td>AI citation monitoring funnel</td><td>Separate from schema &amp; diff sheets</td><td>Combines Markdown, JSON-LD, and diff snapshots</td></tr>
+          <tr><td>llms-txt.io</td><td>CI/CD &amp; validator focus</td><td>Less focused on inline 8-col triage</td><td>Includes editable sheet, Undo/Redo, and exports</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>See more comparisons on <a href="https://www.convrank.com/compare-saas-alternatives">Compare SaaS Alternatives</a> and workflows on <a href="https://www.convrank.com/industry-use-cases-workflows">Industry Use Cases &amp; Workflows</a>.</p>
+  </section>
 
-  <div id="shared-footer"></div>
+  <section class="art-sec" id="deliverables">
+    <h2>Deliverables &amp; Companion Sheet Matrix</h2>
+    <div class="tbl-wrap">
+      <table class="art-tbl">
+        <thead>
+          <tr><th>Deliverable</th><th>Format</th><th>Primary Role</th><th>Deployment Target</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>/llms.txt</code></td><td>Markdown (<code>.txt</code>)</td><td>Concise index (~2,000-token target)</td><td>Site root directory</td></tr>
+          <tr><td><code>/llms-full.txt</code></td><td>Markdown (<code>.txt</code>)</td><td>Expanded services, pricing &amp; FAQs</td><td>Site root directory</td></tr>
+          <tr><td><code>Organization</code> JSON-LD</td><td>Schema snippet</td><td>Entity &amp; logo reinforcement</td><td>Homepage <code>&lt;head&gt;</code></td></tr>
+          <tr><td><code>llms-bundle.json</code></td><td>JSON (<code>cr_handoff_v1</code>)</td><td>Rescan diffing &amp; sibling handoff</td><td>Re-uploaded on next audit</td></tr>
+          <tr><td>8-Column Audit Sheet</td><td><code>.xlsx</code>, <code>.csv</code>, <code>.docx</code>, <code>.pdf</code></td><td>Remediation owner &amp; status log</td><td>Team/client handoff</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-  <script src="/shared/layout.js" defer></script>
-  <script>
-    (function () {
-      const iframe = document.getElementById('convrank-app-frame');
-      const ALLOWED_ORIGIN = window.location.origin;
+  <section class="art-sec" id="worked-example">
+    <h2>Worked Example &amp; Copy-Ready Snippets</h2>
+    <h3>Sample <code>/llms.txt</code> Output</h3>
+    <pre class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><code># Metro Garage Coatings
+&gt; Residential and commercial epoxy and polyaspartic floor coatings in Phoenix, AZ.
 
-      function sendTheme() {
-        if (!iframe || !iframe.contentWindow) return;
-        const theme = document.documentElement.getAttribute('data-theme') || 'dark';
-        iframe.contentWindow.postMessage({ type: 'convrank:theme', theme }, ALLOWED_ORIGIN);
-      }
+## Core Services
+- [Garage Floor Coating](https://example.com/garage-floor-coatings): One-day polyaspartic flake systems with moisture checks.
+- [Concrete Polishing](https://example.com/concrete-polishing): Low-maintenance indoor slab grinding and sealing.
 
-      window.addEventListener('message', function (event) {
-        if (event.origin !== ALLOWED_ORIGIN) return;
-        const data = event.data;
-        if (!data || typeof data !== 'object') return;
+## Pricing
+- Free on-site slab inspection and written estimate</code></pre>
+    <h3>Sample Paired <code>Organization</code> JSON-LD</h3>
+    <pre class="snip"><button type="button" class="copy-btn" data-copy>Copy</button><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Metro Garage Coatings",
+  "url": "https://example.com/",
+  "description": "Residential and commercial epoxy and polyaspartic floor coatings in Phoenix, AZ."
+}
+&lt;/script&gt;</code></pre>
+  </section>
 
-        if (data.type === 'convrank:resize' && typeof data.height === 'number') {
-          iframe.style.height = Math.max(760, Math.ceil(data.height)) + 'px';
-        }
+  <section class="art-sec" id="workflow-diagram">
+    <h2>4-Stage Client-Side Pipeline Diagram</h2>
+    <div class="diagram-box">
+      <svg viewBox="0 0 880 150" width="880" height="150" style="max-width:100%;height:auto" role="img" aria-label="4-stage workflow from inputs to diffable exports">
+        <rect x="10" y="25" width="185" height="96" rx="10" fill="var(--surface-2)" stroke="#38bdf8" stroke-width="2"/>
+        <text x="102" y="64" text-anchor="middle" fill="var(--text)" font-size="15" font-weight="700">1. Load Inputs</text>
+        <text x="102" y="88" text-anchor="middle" fill="var(--muted)" font-size="12">Profile, Sitemap, CSV</text>
+        <path d="M200 73 L230 73" stroke="#10b981" stroke-width="3"/>
+        <rect x="235" y="25" width="185" height="96" rx="10" fill="var(--surface-2)" stroke="#10b981" stroke-width="2"/>
+        <text x="327" y="64" text-anchor="middle" fill="var(--text)" font-size="15" font-weight="700">2. Audit &amp; Lint</text>
+        <text x="327" y="88" text-anchor="middle" fill="var(--muted)" font-size="12">Tokens &amp; robots.txt</text>
+        <path d="M425 73 L455 73" stroke="#10b981" stroke-width="3"/>
+        <rect x="460" y="25" width="185" height="96" rx="10" fill="var(--surface-2)" stroke="#f59e0b" stroke-width="2"/>
+        <text x="552" y="64" text-anchor="middle" fill="var(--text)" font-size="15" font-weight="700">3. Generate Files</text>
+        <text x="552" y="88" text-anchor="middle" fill="var(--muted)" font-size="12">llms.txt + JSON-LD</text>
+        <path d="M650 73 L680 73" stroke="#10b981" stroke-width="3"/>
+        <rect x="685" y="25" width="185" height="96" rx="10" fill="var(--surface-2)" stroke="#38bdf8" stroke-width="2"/>
+        <text x="777" y="64" text-anchor="middle" fill="var(--text)" font-size="15" font-weight="700">4. Export &amp; Diff</text>
+        <text x="777" y="88" text-anchor="middle" fill="var(--muted)" font-size="12">.xlsx, .csv, .json</text>
+      </svg>
+    </div>
+    <p>Chain WEB-007 with <a href="https://www.convrank.com/product-category-schema-auto-fixer">Product Category Schema Auto-Fixer</a> and your GSC regex studios for a complete pre-publish QA pass.</p>
+  </section>
 
-        if (data.type === 'convrank:event' && data.name) {
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({
-            event: data.name,
-            tool: 'llm-citation-readiness-llms-txt-generator',
-            ...(data.payload && typeof data.payload === 'object' ? data.payload : {})
-          });
-        }
+  <section class="art-sec" id="checklist">
+    <h2>How-To Deployment Checklist</h2>
+    <ol>
+      <li><strong>Confirm canonical URLs:</strong> Verify every linked service URL returns HTTP 200 without redirect chains.</li>
+      <li><strong>Audit AI user-agents:</strong> Review <code>GPTBot</code>, <code>OAI-SearchBot</code>, <code>ClaudeBot</code>, and <code>PerplexityBot</code> in <code>robots.txt</code>.</li>
+      <li><strong>Cap token bloat:</strong> Keep <code>/llms.txt</code> concise and move lengthy documentation to <code>/llms-full.txt</code>.</li>
+      <li><strong>Publish to root:</strong> Serve both files as UTF-8 plain text and test in an incognito tab.</li>
+      <li><strong>Archive baseline:</strong> Save <code>llms-bundle.json</code> so future rescans mark resolved issues as Fixed.</li>
+    </ol>
+  </section>
 
-        if (data.type === 'convrank:ready') {
-          sendTheme();
-        }
-      });
+  <section class="art-sec" id="methodology">
+    <h2>Methodology &amp; Benchmarks</h2>
+    <div class="tbl-wrap">
+      <table class="art-tbl">
+        <thead>
+          <tr><th>Metric</th><th>Target</th><th>Watch Threshold</th><th>Fix</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>/llms.txt</code> Tokens</td><td>~300–1,800</td><td>&gt; 2,000</td><td>Move deep FAQs to <code>/llms-full.txt</code></td></tr>
+          <tr><td>URL Validity</td><td>100% valid HTTPS</td><td>&lt; 95%</td><td>Normalize relative or broken URLs</td></tr>
+          <tr><td>Blocked AI Bots</td><td>0 unintended</td><td>&ge; 1 unintended</td><td>Update <code>robots.txt</code> rules</td></tr>
+          <tr><td>Sitemap Imports</td><td>Matched w/ crawl</td><td>Unverified Inlinks</td><td>Cross-check with GSC/crawl export</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-      const observer = new MutationObserver(sendTheme);
-      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    })();
-  </script>
+  <section class="art-sec" id="troubleshooting">
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>Sitemap fetch blocked (CORS / 429):</strong> Upload a local sitemap XML or GSC Pages CSV file instead.</li>
+      <li><strong>Browser downloads <code>/llms.txt</code>:</strong> Set <code>Content-Type: text/plain; charset=utf-8</code> on your origin/CDN.</li>
+      <li><strong>Excel fallback:</strong> If SheetJS CDN is blocked, WEB-007 exports a UTF-8 BOM RFC 4180 CSV.</li>
+    </ul>
+  </section>
+
+  <section class="art-sec" id="glossary">
+    <h2>Glossary</h2>
+    <ul>
+      <li><strong><code>/llms.txt</code>:</strong> Root-level Markdown index summarizing key pages for AI agents.</li>
+      <li><strong><code>/llms-full.txt</code>:</strong> Expanded Markdown bundle for detailed specs and FAQs.</li>
+      <li><strong>Unverified Inlinks:</strong> Sitemap-discovered URLs not yet confirmed by crawl or GSC link graphs.</li>
+    </ul>
+  </section>
+
+  <section class="art-sec author-box" id="author-proof">
+    <h2>Author Bio, Testing Proof &amp; Changelog</h2>
+    <p><strong>Carlo G. Sebugero</strong> is an SEO Project Manager Technical Specialist with 16+ years of technical SEO experience and creator of <a href="https://www.convrank.com/">ConvRank</a>. Connect on <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+    <p><strong>Last Verified &amp; Changelog:</strong> <code>2026-12-24</code> — Rebuilt v2.1 App-to-Article page with root <code>WebSite</code> node, iframe fallback notice, origin-locked <code>postMessage</code> sync, and current competitor gap table.</p>
+  </section>
+
+  <section class="art-sec" id="article-faqs">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-grid">
+      <details class="faq-item"><summary>Where should I upload my generated /llms.txt file on my website?</summary><p>Place llms.txt and llms-full.txt at your site root so they resolve at https://yourdomain.com/llms.txt and https://yourdomain.com/llms-full.txt as UTF-8 plain text.</p></details>
+      <details class="faq-item"><summary>Does /llms.txt replace sitemap.xml or robots.txt?</summary><p>No. Sitemaps list indexable URLs for discovery and robots.txt manages crawler access, while /llms.txt gives AI agents a concise, curated summary.</p></details>
+      <details class="faq-item"><summary>Does publishing /llms.txt guarantee AI search citations?</summary><p>No. Clear Markdown, accurate Organization schema, and intentional bot permissions reduce misquotes, but citations depend on retrieval and authority.</p></details>
+      <details class="faq-item"><summary>Why keep /llms.txt concise under roughly 2,000 tokens?</summary><p>Shorter indexes fit retrieval windows cleanly. Keep core links in /llms.txt and move long FAQs, pricing tables, or docs into /llms-full.txt.</p></details>
+      <details class="faq-item"><summary>What happens if robots.txt blocks GPTBot or ClaudeBot?</summary><p>Compliant AI crawlers honor Disallow rules and may skip fetching your root or /llms.txt resources. Audit each user-agent deliberately.</p></details>
+      <details class="faq-item"><summary>Why are sitemap-only URLs labeled Unverified Inlinks?</summary><p>A sitemap entry confirms discovery, not internal linking. Pair sitemap imports with crawl or Search Console data to verify real inlinks.</p></details>
+      <details class="faq-item"><summary>How often should I re-run an llms.txt readiness audit?</summary><p>Re-run after pricing changes, new service launches, CMS migrations, or robots.txt edits, and upload llms-bundle.json to track fixed items.</p></details>
+      <details class="faq-item"><summary>Can local service businesses use /llms.txt?</summary><p>Yes. Consolidating service areas, core offerings, warranties, and contact URLs helps AI assistants answer local buyer questions accurately.</p></details>
+      <details class="faq-item"><summary>Do I need custom backend code for WordPress, Shopify, or Cloudflare Pages?</summary><p>Usually no. Upload static files to the public root or configure a rewrite/plugin, then verify HTTP 200 in an incognito tab.</p></details>
+      <details class="faq-item"><summary>Does WEB-007 send company inputs to ConvRank servers?</summary><p>No. Processing runs client-side in your browser using cr_web_007_v1 local storage, with optional BYOK keys kept strictly in RAM.</p></details>
+    </div>
+  </section>
+
+  <section class="art-sec" aria-labelledby="refs-h">
+    <h2 id="refs-h">Official Specifications &amp; References</h2>
+    <ul>
+      <li><a href="https://llmstxt.org/" target="_blank" rel="noopener noreferrer">llms.txt v2.1 Specification</a></li>
+      <li><a href="https://schema.org/Organization" target="_blank" rel="noopener noreferrer">Schema.org Organization Reference</a></li>
+      <li><a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro" target="_blank" rel="noopener noreferrer">Google Search Central: robots.txt Intro</a></li>
+    </ul>
+  </section>
+
+  <section class="art-sec" aria-labelledby="sib-h">
+    <h2 id="sib-h">Related Live Sibling Apps</h2>
+    <div class="sib-grid">
+      <a class="sib-card" href="https://www.convrank.com/product-category-schema-auto-fixer"><h3>Product Category Schema Auto-Fixer</h3><p>Validate and repair Product, Offer, and BreadcrumbList JSON-LD client-side.</p></a>
+      <a class="sib-card" href="https://www.convrank.com/convrank-gsc-regex-audit-studio"><h3>GSC Regex Audit Studio</h3><p>Filter Search Console queries into intent and question buckets fast.</p></a>
+      <a class="sib-card" href="https://www.convrank.com/convrank-ga4-regex-audit-studio"><h3>GA4 Regex Audit Studio</h3><p>Build clean GA4 exploration and channel-grouping regex patterns.</p></a>
+      <a class="sib-card" href="https://www.convrank.com/screaming-frog-regex-studio"><h3>Screaming Frog Regex Studio</h3><p>Generate custom extraction and include/exclude crawl filters.</p></a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script>
+(()=>{
+"use strict";
+const frame=document.getElementById("cr-app-frame");
+const fallback=document.getElementById("frame-fallback");
+const themeBtns=Array.from(document.querySelectorAll("[data-sync-theme]"));
+let readyReceived=false;
+
+function applyTheme(t){
+  if(!["slate","graphite","light"].includes(t))return;
+  document.documentElement.setAttribute("data-theme",t);
+  themeBtns.forEach(b=>b.setAttribute("aria-pressed",b.dataset.syncTheme===t?"true":"false"));
+  if(frame&&frame.contentWindow){
+    try{frame.contentWindow.postMessage({type:"convrank:theme",theme:t},window.location.origin)}catch{}
+  }
+}
+
+themeBtns.forEach(b=>b.addEventListener("click",()=>applyTheme(b.dataset.syncTheme)));
+
+window.addEventListener("message",e=>{
+  if(e.origin!==window.location.origin)return;
+  const d=e.data;
+  if(!d||typeof d!=="object")return;
+  if(d.type==="convrank:resize"&&typeof d.height==="number"&&d.height>=400&&frame){
+    frame.style.height=Math.max(760,Math.ceil(d.height)+24)+"px";
+  }else if(d.type==="convrank:ready"){
+    readyReceived=true;
+    if(fallback)fallback.classList.remove("show");
+    applyTheme(document.documentElement.getAttribute("data-theme")||"slate");
+  }
+});
+
+setTimeout(()=>{if(!readyReceived&&fallback)fallback.classList.add("show");},4000);
+
+document.querySelectorAll("[data-copy]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const code=btn.parentElement.querySelector("code");
+    if(!code)return;
+    navigator.clipboard?.writeText(code.textContent).then(()=>{
+      const old=btn.textContent;btn.textContent="Copied!";
+      setTimeout(()=>btn.textContent=old,1500);
+    }).catch(()=>{});
+  });
+});
+})();
+</script>
 </body>
 </html>

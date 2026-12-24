@@ -2,1444 +2,392 @@
 <html lang="en" data-theme="slate">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Is Your Robots Txt Blocking ChatGPT and Claude Check Access</title>
 <meta name="description" content="Click here to test AI bot permissions on your site and get fixed robots.txt rules so AI search can find you!">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor">
-<link rel="icon" type="image/jpeg" href="/assets/convrank-favicon.jpeg?v=2">
-<link rel="apple-touch-icon" href="/assets/convrank-icon.jpeg?v=2">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/convrank-logo.svg">
+<link rel="apple-touch-icon" href="/assets/brand/convrank-logo.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Is Your Robots Txt Blocking ChatGPT and Claude Check Access">
 <meta property="og:description" content="Click here to test AI bot permissions on your site and get fixed robots.txt rules so AI search can find you!">
 <meta property="og:url" content="https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor">
-<meta property="og:image" content="https://scontent.fmnl8-5.fna.fbcdn.net/v/t39.30808-6/935781956_1111612171880344_4580076792806758257_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=5LpqWMVOvoYQ7kNvwFrbXgF&_nc_oc=AdojVYnYExhqX-GHZ0YyJkU1WmGKxM5BkeZ-Pjs7liNYTw6ri7yyVfNb_qF-DxuRv94&_nc_zt=23&_nc_ht=scontent.fmnl8-5.fna&_nc_gid=xu-tHpQeEyle-F6o0WsfRw&_nc_ss=7b389&oh=00_AQWJmg92Gm-Yu0tcf_VPW5h5QDJSNtzY5G1KRVAH786Qbw&oe=6B28EBD2">
+<meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Is Your Robots Txt Blocking ChatGPT and Claude Check Access">
 <meta name="twitter:description" content="Click here to test AI bot permissions on your site and get fixed robots.txt rules so AI search can find you!">
-<meta name="twitter:image" content="https://scontent.fmnl8-5.fna.fbcdn.net/v/t39.30808-6/935781956_1111612171880344_4580076792806758257_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=5LpqWMVOvoYQ7kNvwFrbXgF&_nc_oc=AdojVYnYExhqX-GHZ0YyJkU1WmGKxM5BkeZ-Pjs7liNYTw6ri7yyVfNb_qF-DxuRv94&_nc_zt=23&_nc_ht=scontent.fmnl8-5.fna&_nc_gid=xu-tHpQeEyle-F6o0WsfRw&_nc_ss=7b389&oh=00_AQWJmg92Gm-Yu0tcf_VPW5h5QDJSNtzY5G1KRVAH786Qbw&oe=6B28EBD2">
-<link rel="stylesheet" href="/shared/layout.css">
-<script src="/shared/layout-loader.js" defer></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZXFHNFLN9X');</script>
-<script type="application/ld+json" id="convrank-schema">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://www.convrank.com/#website",
-      "url": "https://www.convrank.com/",
-      "name": "ConvRank",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://www.convrank.com/all-tools-directory?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://www.convrank.com/#organization",
-      "name": "ConvRank",
-      "url": "https://www.convrank.com/",
-      "sameAs": [
-        "https://www.linkedin.com/company/convrank/",
-        "https://www.facebook.com/convrank",
-        "https://t.me/convrank",
-        "https://x.com/convrank"
-      ],
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://scontent.fmnl8-5.fna.fbcdn.net/v/t39.30808-6/935781956_1111612171880344_4580076792806758257_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=5LpqWMVOvoYQ7kNvwFrbXgF&_nc_oc=AdojVYnYExhqX-GHZ0YyJkU1WmGKxM5BkeZ-Pjs7liNYTw6ri7yyVfNb_qF-DxuRv94&_nc_zt=23&_nc_ht=scontent.fmnl8-5.fna&_nc_gid=xu-tHpQeEyle-F6o0WsfRw&_nc_ss=7b389&oh=00_AQWJmg92Gm-Yu0tcf_VPW5h5QDJSNtzY5G1KRVAH786Qbw&oe=6B28EBD2"
-      }
-    },
-    {
-      "@type": "Person",
-      "@id": "https://www.convrank.com/#author",
-      "name": "Carlo G. Sebugero",
-      "url": "https://www.linkedin.com/in/sebugero/",
-      "sameAs": ["https://www.linkedin.com/in/sebugero/"]
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor#webpage",
-      "url": "https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor",
-      "name": "Is Your Robots Txt Blocking ChatGPT and Claude Check Access",
-      "description": "Click here to test AI bot permissions on your site and get fixed robots.txt rules so AI search can find you!",
-      "dateModified": "2026-12-13",
-      "isPartOf": {"@id": "https://www.convrank.com/#website"},
-      "breadcrumb": {"@id": "https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor#breadcrumb"}
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor#breadcrumb",
-      "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/"},
-        {"@type": "ListItem", "position": 2, "name": "SEO Software Hub", "item": "https://www.convrank.com/seo-software-hub"},
-        {"@type": "ListItem", "position": 3, "name": "AI Search Crawler Robots txt Directives Auditor", "item": "https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor"}
-      ]
-    },
-    {
-      "@type": ["SoftwareApplication", "WebApplication"],
-      "@id": "https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor#app",
-      "name": "AI Search Crawler Robots txt Directives Auditor",
-      "description": "Click here to test AI bot permissions on your site and get fixed robots.txt rules so AI search can find you!",
-      "url": "https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor",
-      "applicationCategory": "AI Software",
-      "operatingSystem": "Web Browser",
-      "softwareVersion": "2.1",
-      "dateModified": "2026-12-13",
-      "author": {"@id": "https://www.convrank.com/#author"},
-      "publisher": {"@id": "https://www.convrank.com/#organization"},
-      "featureList": [
-        "AI Bot Access Matrix for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, and Google-Extended",
-        "RFC 9309 robots.txt directive parser and HTTP X-Robots-Tag header auditor",
-        "Crawl-delay and token-cost impact estimator",
-        "XML Sitemap auto-detector and GSC Pages CSV fallback",
-        "Patched robots.txt generator and 5-tab Excel, Google Sheets, DOCX, and PDF exports"
-      ],
-      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
-    },
-    {
-      "@type": "HowTo",
-      "@id": "https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor#howto",
-      "name": "How to Audit AI Bot Permissions in robots.txt",
-      "step": [
-        {"@type": "HowToStep", "position": 1, "name": "Load Your robots.txt and Headers", "text": "Enter your website URL to fetch /robots.txt or paste raw directives and HTTP response headers directly into the workspace."},
-        {"@type": "HowToStep", "position": 2, "name": "Run the AI Bot Directive Audit", "text": "Click Analyze to score permissions for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, and Google-Extended, plus check crawl-delay and XML sitemap rules."},
-        {"@type": "HowToStep", "position": 3, "name": "Copy Your Patched robots.txt or Export", "text": "Copy the generated clean robots.txt patch or export the full 5-tab audit report in Excel, Google Sheets CSV, Word, or PDF."}
-      ]
-    },
-    {
-      "@type": "TechArticle",
-      "@id": "https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor#article",
-      "headline": "AI Search Crawler Robots.txt Directives Audit Guide",
-      "description": "How to test, fix, and monitor robots.txt rules and HTTP headers for ChatGPT, Claude, Perplexity, and Google AI crawlers without breaking Googlebot.",
-      "dateModified": "2026-12-13",
-      "author": {"@id": "https://www.convrank.com/#author"},
-      "publisher": {"@id": "https://www.convrank.com/#organization"},
-      "mainEntityOfPage": {"@id": "https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor#webpage"}
-    },
-    {
-      "@type": "Dataset",
-      "@id": "https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor#dataset",
-      "name": "AI Search Crawler Robots.txt Access Matrix Schema",
-      "description": "Structured audit output covering bot permissions, crawl-delay bottlenecks, HTTP X-Robots-Tag headers, and XML sitemap accessibility.",
-      "creator": {"@id": "https://www.convrank.com/#organization"}
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor#faq",
-      "mainEntity": [
-        {"@type": "Question", "name": "How can I check if my website's robots.txt file is accidentally blocking ChatGPT, Claude, or Perplexity?", "acceptedAnswer": {"@type": "Answer", "text": "You can use the AI Search Crawler Robots txt Directives Auditor to parse your /robots.txt and HTTP headers for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, and Google-Extended, flagging accidental Disallow blocks."}},
-        {"@type": "Question", "name": "How do crawl-delay directives in robots.txt affect AI search crawlers and token costs?", "acceptedAnswer": {"@type": "Answer", "text": "You can use the AI Search Crawler Robots txt Directives Auditor's crawl-budget and token-cost impact estimator to see how crawl-delay rules throttle AI indexing."}},
-        {"@type": "Question", "name": "How do I fix broken robots.txt rules without breaking traditional Googlebot crawling?", "acceptedAnswer": {"@type": "Answer", "text": "You can use the AI Search Crawler Robots txt Directives Auditor to generate a clean, patched robots.txt snippet that balances AI bot access with standard search engine rules."}},
-        {"@type": "Question", "name": "Can I audit my robots.txt by just entering my domain URL or pasting raw text?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, you can paste a target domain /robots.txt URL or raw directive text directly into the AI Search Crawler Robots txt Directives Auditor."}},
-        {"@type": "Question", "name": "How do I check if my XML sitemap is properly referenced and accessible to crawlers?", "acceptedAnswer": {"@type": "Answer", "text": "You can use the AI Search Crawler Robots txt Directives Auditor's XML Sitemap Handler and Robots.txt Auditor to verify Sitemap: directives and extract <loc> URLs."}},
-        {"@type": "Question", "name": "Does the auditor detect my CMS platform automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the AI Search Crawler Robots txt Directives Auditor includes Auto CMS Detection with manual override so platform-specific paths like /wp-admin/ or /cart are handled accurately."}},
-        {"@type": "Question", "name": "How can I monitor progress during a multi-bot directive and header audit?", "acceptedAnswer": {"@type": "Answer", "text": "You can follow the AI Search Crawler Robots txt Directives Auditor's live 0%–100% progress bar with stage labels."}},
-        {"@type": "Question", "name": "What reports can I export after auditing AI bot permissions?", "acceptedAnswer": {"@type": "Answer", "text": "You can use the AI Search Crawler Robots txt Directives Auditor to export the Bot Access Matrix, Patched robots.txt snippet, and Header Audit Log to Excel (.xlsx), Google Sheets, PDF, or Word (.docx)."}},
-        {"@type": "Question", "name": "How do I protect sensitive server header logs before exporting?", "acceptedAnswer": {"@type": "Answer", "text": "All parsing runs locally inside your browser with zero server uploads, and Client Handover Mode hides raw internal paths and admin notes before you export or print."}},
-        {"@type": "Question", "name": "How can I share the AI bot access matrix with my DevOps or SEO team?", "acceptedAnswer": {"@type": "Answer", "text": "You can use the AI Search Crawler Robots txt Directives Auditor's native Share button or 1-click copy link action."}}
-      ]
-    }
-  ]
-}
+<meta name="twitter:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.convrank.com/#website","url":"https://www.convrank.com/","name":"ConvRank"},{"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/","logo":{"@type":"ImageObject","url":"https://www.convrank.com/assets/brand/convrank-logo.png"}},{"@type":"Person","@id":"https://www.convrank.com/#author","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/"},{"@type":"SoftwareApplication","dateModified":"2026-12-24","author":{"@id":"https://www.convrank.com/#author"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"@id":"https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor#app","name":"AI Search Crawler Robots txt Directives Auditor","description":"Click here to test AI bot permissions on your site and get fixed robots.txt rules so AI search can find you!","url":"https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor","applicationCategory":"AI Software","operatingSystem":"Web Browser","publisher":{"@id":"https://www.convrank.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},{"@type":"ListItem","position":2,"name":"SEO Software","item":"https://www.convrank.com/all-tools-directory"},{"@type":"ListItem","position":3,"name":"AI Search Crawler Robots txt Directives Auditor","item":"https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor"}]},{"@type":"FAQPage","@id":"https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor#faq","mainEntity":[{"@type":"Question","name":"How can I check if my website's robots.txt file is accidentally blocking ChatGPT, Claude, or Perplexity?","acceptedAnswer":{"@type":"Answer","text":"Use this auditor to parse /robots.txt and HTTP headers for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, and Google-Extended."}},{"@type":"Question","name":"How do crawl-delay directives affect AI search crawlers and token costs?","acceptedAnswer":{"@type":"Answer","text":"The crawl-budget estimator flags delays of 5s or more that can throttle AI indexing and reduce freshness."}},{"@type":"Question","name":"How do I fix broken robots.txt rules without breaking Googlebot?","acceptedAnswer":{"@type":"Answer","text":"Copy the generated robots.txt patch snippet that keeps admin paths disallowed while allowing AI search bots."}},{"@type":"Question","name":"Can I audit robots.txt using raw text or a domain URL?","acceptedAnswer":{"@type":"Answer","text":"Yes, paste raw directives, HTTP headers, and sitemap XML directly or import a .txt, .csv, or .xml file."}},{"@type":"Question","name":"Why are sitemap-only URLs marked Unverified Inlinks?","acceptedAnswer":{"@type":"Answer","text":"XML sitemaps list URLs to discover, not URLs confirmed to have internal links from live pages."}},{"@type":"Question","name":"Does the auditor detect my CMS automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes, Auto CMS Detection inspects rules and headers with a manual override dropdown."}},{"@type":"Question","name":"How do I monitor progress during a multi-bot audit?","acceptedAnswer":{"@type":"Answer","text":"A live 0%–100% progress bar displays each stage during the scan."}},{"@type":"Question","name":"What reports can I export?","acceptedAnswer":{"@type":"Answer","text":"Export to 5-tab Excel XML (.xls), UTF-8 BOM CSV (.csv), Word (.doc), Print PDF, or cr_handoff_v1 JSON."}},{"@type":"Question","name":"Are optional AI API keys stored anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Optional BYOK keys stay in browser RAM only and clear on reload."}},{"@type":"Question","name":"How can I share audit results with my team?","acceptedAnswer":{"@type":"Answer","text":"Use the Share button for native sharing or copy-link fallback."}}]}]}
 </script>
 <style>
-:root,[data-theme="slate"]{
-  --bg:#0F172A;--surface:#1E293B;--card:#182234;--border:#334155;
-  --accent:#38BDF8;--cta:#2563EB;--text:#F8FAFC;--muted:#94A3B8;
-  --ok:#10B981;--warn:#F59E0B;--err:#EF4444;--info:#60A5FA;
-  --radius:12px;--shadow:0 8px 24px rgba(0,0,0,.28);
-}
-[data-theme="graphite"]{
-  --bg:#18181B;--surface:#27272A;--card:#202024;--border:#3F3F46;
-  --accent:#F59E0B;--cta:#D97706;--text:#FAFAFA;--muted:#A1A1AA;
-}
-[data-theme="light"]{
-  --bg:#F8FAFC;--surface:#FFFFFF;--card:#F1F5F9;--border:#CBD5E1;
-  --accent:#0284C7;--cta:#2563EB;--text:#0F172A;--muted:#475569;
-  --shadow:0 4px 16px rgba(15,23,42,.08);
-}
+:root{--cr-bg:#0b1120;--cr-surface:#111827;--cr-surface-2:#1e293b;--cr-border:#283548;--cr-text:#f8fafc;--cr-muted:#94a3b8;--cr-accent:#38bdf8;--cr-accent-ink:#082f49;--cr-ok:#22c55e;--cr-warn:#f59e0b;--cr-err:#ef4444;--cr-r:10px;--cr-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+html[data-theme="graphite"]{--cr-bg:#141416;--cr-surface:#1c1c20;--cr-surface-2:#27272c;--cr-border:#383842;--cr-text:#f4f4f5;--cr-muted:#a1a1aa;--cr-accent:#60a5fa}
+html[data-theme="light"]{--cr-bg:#f8fafc;--cr-surface:#ffffff;--cr-surface-2:#f1f5f9;--cr-border:#cbd5e1;--cr-text:#0f172a;--cr-muted:#475569;--cr-accent:#0284c7;--cr-accent-ink:#f0f9ff;--cr-ok:#15803d;--cr-warn:#b45309;--cr-err:#b91c1c}
 *,*::before,*::after{box-sizing:border-box}
-html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
-body{padding-bottom:76px}
-@media(min-width:768px){body{padding-bottom:112px}}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.cr-wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 16px}
-#cr-breadcrumb{font-size:.875rem;color:var(--muted);padding:12px 0 4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.hero{padding:14px 0 18px}
-.hero h1{margin:0 0 8px;font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.2}
-.hero-hook{font-size:.95rem;color:var(--accent);font-weight:600;margin:0 0 8px}
-.hero-summary{color:var(--muted);max-width:860px;margin:0;font-size:.96rem}
-#web-app-shell{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:visible;margin-bottom:28px}
-#app-header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--border);border-radius:var(--radius) var(--radius) 0 0;padding:12px 16px}
-.app-bar-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.app-brand{display:flex;align-items:center;gap:10px;min-width:0}
-.app-brand img{width:34px;height:34px;border-radius:8px;object-fit:cover;flex-shrink:0}
-.app-brand h2{margin:0;font-size:clamp(1rem,2vw,1.2rem);line-height:1.2}
-.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:700;background:rgba(56,189,248,.16);color:var(--accent);border:1px solid rgba(56,189,248,.35)}
-.app-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.btn,select.btn-sel{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.85rem;font-weight:600;cursor:pointer;transition:opacity .15s,border-color .15s}
-.btn:hover,select.btn-sel:hover{border-color:var(--accent)}
-.btn-primary{background:var(--cta);border-color:var(--cta);color:#fff}
-.btn-ok{background:rgba(16,185,129,.16);border-color:var(--ok);color:var(--ok)}
-.btn-sm{min-height:34px;padding:4px 10px;font-size:.8rem}
-.prog-wrap{margin-top:10px}
-.prog-meta{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:4px}
-.prog-track{height:8px;background:var(--bg);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
-.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--cta),var(--accent));transition:width .25s ease}
-.app-body{padding:16px}
-details.cr-acc{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:12px}
-details.cr-acc summary{padding:12px 14px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
-details.cr-acc summary::-webkit-details-marker{display:none}
-details.cr-acc summary::after{content:"+";font-size:1.1rem;color:var(--accent)}
-details.cr-acc[open] summary::after{content:"−"}
-.acc-inner{padding:0 14px 14px;color:var(--muted);font-size:.92rem}
-.grid-2{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:900px){.grid-2{grid-template-columns:1.1fr .9fr}}
-.panel{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px}
-.panel h3{margin:0 0 10px;font-size:1rem}
-label.fld-lbl{display:block;font-size:.82rem;font-weight:600;color:var(--muted);margin:10px 0 4px}
-input[type="text"],input[type="url"],input[type="password"],textarea,select.fld-in{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:inherit;font-size:.9rem}
-textarea.code-in{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;min-height:145px;resize:vertical}
-.row-inline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.row-inline>*{flex:1 1 auto}
-.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
-.score-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
-.score-big{font-size:2rem;font-weight:800;line-height:1.1}
-.score-lbl{font-size:.78rem;color:var(--muted);margin-top:4px}
-.bot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
-.bot-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px}
-.bot-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
-.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.73rem;font-weight:700}
-.pill-ok{background:rgba(16,185,129,.18);color:var(--ok)}
-.pill-warn{background:rgba(245,158,11,.18);color:var(--warn)}
-.pill-err{background:rgba(239,68,68,.18);color:var(--err)}
-.pill-info{background:rgba(96,165,250,.18);color:var(--info)}
-.tbl-wrap{width:100%;overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:12px 0}
-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:560px}
-th,td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
-th{background:var(--bg);color:var(--muted);font-weight:700;position:sticky;top:0}
-pre.code-out{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;white-space:pre-wrap;word-break:break-word;margin:8px 0}
-.url-list{max-height:150px;overflow-y:auto;margin-top:8px;display:flex;flex-direction:column;gap:6px}
-.url-item{display:flex;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:5px 8px;font-size:.8rem}
-.url-item span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.export-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
-#content-guide{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px 20px;margin-bottom:24px}
-#content-guide h2{margin-top:0;font-size:1.45rem}
-#content-guide h3{margin:22px 0 8px;font-size:1.12rem;color:var(--accent)}
-.bluf-box,.cite-box{background:var(--card);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin:12px 0}
-#faq-grid{margin-bottom:24px}
-#faq-grid h2{margin:0 0 12px;font-size:1.35rem}
-#custom-web-app-contact,#related-apps,#app-footer{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:20px}
-.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.scope-tag{padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.82rem;cursor:pointer}
-.scope-tag.active{border-color:var(--accent);background:rgba(56,189,248,.18);color:var(--accent)}
-.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
-.rel-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
-.rel-card strong{color:var(--text);font-size:.94rem}
-.rel-card span{color:var(--muted);font-size:.82rem}
-.pre-footer-ad{background:linear-gradient(135deg,rgba(37,99,235,.16),rgba(56,189,248,.1));border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.social-strip{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
-.social-btn{display:inline-flex;align-items:center;gap:8px;min-width:44px;min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.84rem;font-weight:600}
-.social-btn img{width:20px;height:20px;border-radius:4px}
-.footer-3col{display:grid;grid-template-columns:1fr;gap:14px;padding-top:12px;border-top:1px solid var(--border);font-size:.86rem;color:var(--muted)}
-@media(min-width:768px){.footer-3col{grid-template-columns:repeat(3,1fr)}}
-#cr-monetag-bar{position:fixed;bottom:0;left:0;right:0;z-index:55;background:rgba(9,13,22,.96);border-top:1px solid var(--border);display:flex;justify-content:center;align-items:center;padding:8px}
-#cr-monetag-bar a{display:flex;align-items:center;justify-content:center;width:320px;height:50px;border-radius:8px;background:linear-gradient(90deg,#1d4ed8,#0284c7);color:#fff;font-weight:700;font-size:.85rem;text-align:center;padding:0 12px}
-@media(min-width:768px){#cr-monetag-bar a{width:728px;height:90px;font-size:1rem}}
-.toast{position:fixed;bottom:118px;right:16px;z-index:80;background:var(--cta);color:#fff;padding:10px 14px;border-radius:8px;font-size:.86rem;font-weight:600;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}
-.toast.show{opacity:1}
-.modal-bg{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.68);display:none;align-items:center;justify-content:center;padding:16px}
-.modal-bg.open{display:flex}
-.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;max-width:440px;width:100%;padding:18px}
-.handover-hide{display:block}
-body.handover-mode .handover-hide{display:none!important}
-@media print{
-  body{background:#fff!important;color:#000!important;padding-bottom:0!important}
-  #site-header,#site-footer,#cr-monetag-bar,.app-actions,.export-bar,#custom-web-app-contact,#related-apps,.pre-footer-ad,#app-footer,.no-print{display:none!important}
-  #web-app-shell,.panel,.score-card,.bot-card{background:#fff!important;color:#000!important;border-color:#cbd5e1!important;box-shadow:none!important}
-  table{min-width:0!important}
-  thead{display:table-header-group}
-  tr{break-inside:avoid}
-}
+html,body{margin:0;padding:0;background:var(--cr-bg);color:var(--cr-text);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden;min-height:760px}
+a{color:var(--cr-accent);text-decoration:none}a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+#app-header{position:sticky;top:0;z-index:60;overflow:visible;background:var(--cr-surface);border-bottom:1px solid var(--cr-border);padding:8px 14px;display:flex;flex-direction:column;gap:8px}
+.hdr-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#cr-breadcrumb{font-size:12px;color:var(--cr-muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.hdr-pills{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pill{font-size:11px;font-weight:600;padding:4px 8px;border-radius:999px;border:1px solid var(--cr-border);background:var(--cr-surface-2);white-space:nowrap}
+.pill.ok{border-color:color-mix(in srgb,var(--cr-ok) 50%,transparent);color:var(--cr-ok)}
+.pill.warn{border-color:color-mix(in srgb,var(--cr-warn) 50%,transparent);color:var(--cr-warn)}
+.hdr-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.hdr-brand img{width:28px;height:28px;border-radius:6px;object-fit:contain;flex-shrink:0}
+.hdr-title{margin:0;font-size:16px;font-weight:700;line-height:1.2}
+.hdr-credit{font-size:11px;color:var(--cr-muted)}
+.hdr-controls,.filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.btn,.sel{min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface-2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:600;white-space:nowrap}
+.btn:hover,.sel:hover{border-color:var(--cr-accent)}
+.btn.primary{background:var(--cr-accent);color:var(--cr-accent-ink);border-color:var(--cr-accent)}
+.btn[aria-pressed="true"],.btn.active{border-color:var(--cr-accent);background:color-mix(in srgb,var(--cr-accent) 18%,var(--cr-surface-2))}
+main{max-width:1360px;margin:0 auto;padding:14px;display:flex;flex-direction:column;gap:14px}
+.funnel-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.funnel-step,.panel,details.card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:12px 14px}
+.funnel-step strong{display:block;font-size:13px;color:var(--cr-accent)}
+.intro-row,.grid-2,#faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+details.card summary{cursor:pointer;font-weight:700;font-size:13px;min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card p,details.card ol{margin:8px 0 0;font-size:13px;color:var(--cr-muted)}
+.panel{display:flex;flex-direction:column;gap:12px}
+.cr-banner{padding:10px 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface-2);font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cr-banner.warn{border-color:var(--cr-warn)}.cr-banner.err{border-color:var(--cr-err)}.cr-banner.ok{border-color:var(--cr-ok)}
+.cr-badge--warn{background:color-mix(in srgb,var(--cr-warn) 20%,transparent);color:var(--cr-warn);padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12px;font-weight:600;color:var(--cr-muted)}
+.inp,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-bg);font-size:13px}
+.inp{min-height:44px}
+textarea{font-family:var(--cr-mono);min-height:130px;resize:vertical;line-height:1.45}
+.cr-kpis,#related-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-variant-numeric:tabular-nums}
+.kpi{background:var(--cr-surface-2);border:1px solid var(--cr-border);border-radius:8px;padding:10px 12px}
+.kpi-l{font-size:11px;color:var(--cr-muted);text-transform:uppercase;letter-spacing:.04em}
+.kpi-v{font-size:22px;font-weight:800;margin-top:2px}
+.kpi-s{font-size:11px;color:var(--cr-muted);margin-top:2px}
+.prog-wrap{display:none;flex-direction:column;gap:4px}.prog-wrap.show{display:flex}
+.prog-bar{height:8px;border-radius:999px;background:var(--cr-surface-2);overflow:hidden;border:1px solid var(--cr-border)}
+.prog-fill{height:100%;width:0%;background:var(--cr-accent);transition:width .16s ease-out}
+.table-wrap{overflow-x:auto;border:1px solid var(--cr-border);border-radius:8px}
+.cr-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.cr-table th,.cr-table td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--cr-border);vertical-align:top}
+.cr-table th{background:var(--cr-surface-2);font-weight:700;position:sticky;top:0;white-space:nowrap}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.tag.ok{background:color-mix(in srgb,var(--cr-ok) 18%,transparent);color:var(--cr-ok)}
+.tag.warn{background:color-mix(in srgb,var(--cr-warn) 18%,transparent);color:var(--cr-warn)}
+.tag.err{background:color-mix(in srgb,var(--cr-err) 18%,transparent);color:var(--cr-err)}
+pre.code{margin:0;padding:12px;border-radius:8px;background:var(--cr-bg);border:1px solid var(--cr-border);font:12px/1.5 var(--cr-mono);overflow-x:auto;white-space:pre-wrap}
+.diff-add{color:var(--cr-ok)}
+.rel-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:12px;display:flex;flex-direction:column;gap:4px;font-size:12px}
+.rel-card strong{font-size:13px;color:var(--cr-text)}
+#scan-complete-popup{position:fixed;bottom:18px;right:18px;z-index:80;background:var(--cr-surface);border:1px solid var(--cr-ok);border-radius:10px;padding:12px 16px;box-shadow:0 12px 30px rgba(0,0,0,.45);display:none;max-width:320px;font-size:13px}
+#scan-complete-popup.show{display:block}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.modal-box{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:16px;max-width:460px;width:100%;display:flex;flex-direction:column;gap:10px}
+.hidden{display:none!important}
+#app-footer{background:var(--cr-surface);border-top:1px solid var(--cr-border);padding:14px;font-size:12px;color:var(--cr-muted);margin-top:10px}
+.ftr-inner{max-width:1360px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:860px){.intro-row,.grid-2,#faq-grid,.funnel-bar,.grid-3{grid-template-columns:1fr}.cr-kpis,#related-apps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){#app-header{position:static}.cr-kpis,#related-apps{grid-template-columns:1fr 1fr}}
+@media print{#app-header,.hdr-controls,.filters,.prog-wrap,#scan-complete-popup,.modal,#related-apps{display:none!important}html,body{background:#fff!important;color:#000!important}.panel,details.card,.kpi{background:#fff!important;border-color:#ccc!important;color:#000!important}}
 </style>
 </head>
 <body>
-<div id="site-header"></div>
-
-<div class="cr-wrap">
-  <nav id="cr-breadcrumb" aria-label="Breadcrumb" data-shell-slot="breadcrumb">
-    <a href="https://www.convrank.com/">Home</a><span>/</span>
-    <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a><span>/</span>
-    <span aria-current="page">AI Search Crawler Robots txt Directives Auditor</span>
-  </nav>
-
-  <header class="hero">
-    <h1>AI Search Crawler Robots.txt Directives Auditor</h1>
-    <p class="hero-hook">Built for SEO specialists, site owners, and DevOps teams checking ChatGPT, Claude, Perplexity, and Google AI crawler access.</p>
-    <p class="hero-summary">Test whether your <code>/robots.txt</code> file or HTTP <code>X-Robots-Tag</code> headers accidentally block <strong>GPTBot</strong>, <strong>OAI-SearchBot</strong>, <strong>ClaudeBot</strong>, <strong>PerplexityBot</strong>, or <strong>Google-Extended</strong>. Get an instant 0–100 access score, crawl-delay impact report, and a clean patched <code>robots.txt</code> snippet in seconds.</p>
-  </header>
-
-  <main id="web-app-shell">
-    <div id="app-header">
-      <div class="app-bar-top">
-        <div class="app-brand">
-          <img src="https://scontent.fmnl8-5.fna.fbcdn.net/v/t39.30808-6/935781956_1111612171880344_4580076792806758257_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=5LpqWMVOvoYQ7kNvwFrbXgF&_nc_oc=AdojVYnYExhqX-GHZ0YyJkU1WmGKxM5BkeZ-Pjs7liNYTw6ri7yyVfNb_qF-DxuRv94&_nc_zt=23&_nc_ht=scontent.fmnl8-5.fna&_nc_gid=xu-tHpQeEyle-F6o0WsfRw&_nc_ss=7b389&oh=00_AQWJmg92Gm-Yu0tcf_VPW5h5QDJSNtzY5G1KRVAH786Qbw&oe=6B28EBD2" alt="ConvRank App Icon" width="34" height="34">
-          <div>
-            <h2>AI Search Crawler Robots txt Directives Auditor <span class="badge">v2.1</span></h2>
-          </div>
-        </div>
-        <div class="app-actions">
-          <a class="btn btn-sm" href="https://www.convrank.com/all-tools-directory">All Tools</a>
-          <select id="theme-switcher" class="btn-sel btn-sm" aria-label="Select Theme">
-            <option value="slate">Soft Slate Dark</option>
-            <option value="graphite">Warm Graphite</option>
-            <option value="light">Daylight Light</option>
-          </select>
-          <button type="button" id="btn-read-aloud" class="btn btn-sm" aria-label="Voice Read-Aloud">🔊 Read Summary</button>
-          <button type="button" id="btn-handover" class="btn btn-sm" aria-pressed="false">🤝 Client Mode</button>
-          <button type="button" id="btn-sample" class="btn btn-sm">✨ Load Sample Data</button>
-          <button type="button" id="btn-reset" class="btn btn-sm">↺ Reset</button>
-          <button type="button" id="cr-share-btn" data-cr-share aria-label="Share this tool" class="btn btn-sm" style="min-width:44px;min-height:44px">📤 Share</button>
-        </div>
-      </div>
-      <div class="prog-wrap">
-        <div class="prog-meta">
-          <span id="prog-stage">Ready — paste robots.txt or fetch a domain URL</span>
-          <span id="prog-pct">0%</span>
-        </div>
-        <div class="prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog-bar">
-          <div class="prog-fill" id="prog-fill"></div>
-        </div>
-      </div>
+<header id="app-header">
+  <div class="hdr-row">
+    <nav id="cr-breadcrumb" aria-label="Breadcrumb">
+      <a href="https://www.convrank.com/">Home</a><span>&rsaquo;</span>
+      <a href="https://www.convrank.com/all-tools-directory">SEO Software</a><span>&rsaquo;</span>
+      <span>AI Search Crawler Robots txt Directives Auditor</span>
+    </nav>
+    <div class="hdr-pills">
+      <span class="pill ok">Live Web App</span>
+      <span class="pill ok">Free Online ($0) &bull; Unlocked</span>
+      <span class="pill warn" data-badge="double-check">Double-Check Before Publishing</span>
+      <a class="pill" href="https://www.convrank.com/all-tools-directory">All Tools</a>
     </div>
-
-    <div class="app-body">
-      <details id="about-app-accordion" class="cr-acc">
-        <summary>About this Web App (Problem &amp; How This Helps)</summary>
-        <div class="acc-inner">
-          <p><strong>Problem:</strong> Accidental rules in your website's permission file (<code>robots.txt</code>) can silently block AI tools like ChatGPT and Claude from reading your site.</p>
-          <p><strong>Solution:</strong> Checks your website's permission settings for major AI bots and gives you fixed rules so AI search tools can access your content without breaking standard Googlebot crawling.</p>
-          <p><strong>Target Output:</strong> Validates <code>robots.txt</code> rules and HTTP response headers for AI bots (<code>GPTBot</code>, <code>OAI-SearchBot</code>, <code>ClaudeBot</code>, <code>PerplexityBot</code>, <code>Google-Extended</code>), estimates crawl-delay token impact, verifies XML sitemaps, and exports a 5-tab audit report.</p>
-        </div>
-      </details>
-
-      <details id="guide-accordion" class="cr-acc">
-        <summary>Step-by-Step Guide (1-2-3 Quick Start)</summary>
-        <div class="acc-inner">
-          <ol style="margin:0;padding-left:18px">
-            <li><strong>Load Your Data:</strong> Enter your domain URL to auto-fetch <code>/robots.txt</code> (or paste your raw <code>robots.txt</code> and HTTP response headers directly).</li>
-            <li><strong>Run the Audit:</strong> Click <em>Analyze Directives</em> to inspect AI bot permissions, crawl-delay bottlenecks, CMS paths, and XML sitemap <code>&lt;loc&gt;</code> URLs.</li>
-            <li><strong>Patch &amp; Export:</strong> Copy the clean patched <code>robots.txt</code> snippet or download the 5-tab Excel, Google Sheets CSV, Word, or PDF report.</li>
-          </ol>
-        </div>
-      </details>
-
-      <div class="grid-2">
-        <section class="panel" aria-label="Audit Inputs">
-          <h3>1. Target Domain, robots.txt &amp; HTTP Headers</h3>
-          <label class="fld-lbl" for="target-url">Target Domain or /robots.txt URL</label>
-          <div class="row-inline">
-            <input type="url" id="target-url" placeholder="https://example.com/robots.txt" autocomplete="off">
-            <button type="button" id="btn-fetch" class="btn" style="flex:0 0 auto">🌐 Fetch Live</button>
-          </div>
-          <label class="fld-lbl" for="test-path">Test Specific Path (default: /)</label>
-          <div class="row-inline">
-            <input type="text" id="test-path" value="/" placeholder="/blog/my-guide/">
-            <select id="cms-select" class="fld-in" style="max-width:210px" aria-label="CMS Platform">
-              <option value="auto">CMS: Auto-Detect</option>
-              <option value="WordPress">WordPress</option>
-              <option value="Shopify">Shopify</option>
-              <option value="Webflow">Webflow</option>
-              <option value="Cloudflare / Custom">Cloudflare / Custom</option>
-              <option value="Static HTML">Static HTML</option>
-            </select>
-          </div>
-          <div id="cms-badge" style="font-size:.8rem;color:var(--muted);margin-top:4px">Detected CMS: <strong id="cms-detected">Not scanned yet</strong></div>
-
-          <label class="fld-lbl" for="robots-input">Raw robots.txt Directives</label>
-          <textarea id="robots-input" class="code-in" placeholder="User-agent: *&#10;Disallow: /wp-admin/&#10;Sitemap: https://example.com/sitemap.xml"></textarea>
-
-          <label class="fld-lbl" for="headers-input">HTTP Response Headers (Optional — paste from DevTools or curl -I)</label>
-          <textarea id="headers-input" class="code-in" style="min-height:86px" placeholder="HTTP/2 200&#10;X-Robots-Tag: index, follow&#10;Server: cloudflare"></textarea>
-
-          <div class="row-inline" style="margin-top:12px">
-            <button type="button" id="btn-analyze" class="btn btn-primary">⚡ Analyze AI Bot Access</button>
-            <button type="button" id="btn-save-base" class="btn">💾 Save Baseline</button>
-            <button type="button" id="btn-load-base" class="btn">📂 Load Baseline</button>
-            <input type="file" id="baseline-file" accept=".json" hidden>
-          </div>
-        </section>
-
-        <section class="panel" aria-label="XML Sitemap and Optional BYOK">
-          <h3>2. XML Sitemap Handler &amp; GSC Fallback</h3>
-          <p style="font-size:.83rem;color:var(--muted);margin:0 0 8px">Auto-detects <code>Sitemap:</code> entries from <code>robots.txt</code> and extracts <code>&lt;loc&gt;</code> URLs. Add, edit, or upload a GSC Pages CSV (<em>GSC &gt; Indexing &gt; Pages &gt; Export CSV</em>).</p>
-          <div class="row-inline">
-            <input type="url" id="sitemap-url" placeholder="https://example.com/sitemap.xml">
-            <button type="button" id="btn-fetch-sm" class="btn btn-sm" style="flex:0 0 auto">Read Sitemap</button>
-          </div>
-          <div id="sm-error" style="display:none;margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(239,68,68,.15);border:1px solid var(--err);color:var(--text);font-size:.8rem">
-            Your XML sitemap cannot be read — ask your developer to fix it. Paste your important pages below, such as service pages, location pages, etc.
-          </div>
-          <div class="row-inline" style="margin-top:8px">
-            <input type="text" id="manual-url-in" placeholder="Add important URL (e.g. /pricing or /blog/guide)">
-            <button type="button" id="btn-add-url" class="btn btn-sm" style="flex:0 0 auto">+ Add URL</button>
-            <label class="btn btn-sm" style="flex:0 0 auto;cursor:pointer">📄 GSC CSV<input type="file" id="gsc-csv-in" accept=".csv" hidden></label>
-          </div>
-          <div id="gsc-status" style="font-size:.78rem;margin-top:6px"><span class="pill pill-warn" id="sm-badge">Sitemap: Pending</span></div>
-          <div id="url-list" class="url-list" aria-label="Extracted URLs"></div>
-
-          <details class="cr-acc handover-hide" style="margin-top:12px;margin-bottom:0">
-            <summary style="font-size:.86rem">Optional BYOK AI Advisor (Default: Free Local Heuristic Mode)</summary>
-            <div class="acc-inner">
-              <p style="margin:0 0 6px;font-size:.8rem">Runs 100% offline with our deterministic RFC 9309 parser by default. Optionally add a session-only API key (never stored on disk).</p>
-              <div class="row-inline">
-                <select id="byok-provider" class="fld-in" aria-label="AI Provider">
-                  <option value="local">Free Local Heuristic Mode (Zero-API)</option>
-                  <option value="groq">Groq</option>
-                  <option value="openrouter">OpenRouter (:free)</option>
-                  <option value="openai">OpenAI</option>
-                  <option value="claude">Claude</option>
-                </select>
-                <input type="password" id="byok-key" placeholder="Optional session key (memory only)">
-              </div>
-            </div>
-          </details>
-        </section>
-      </div>
-
-      <section id="results-section" style="margin-top:16px" aria-live="polite">
-        <div class="score-grid">
-          <div class="score-card"><div class="score-big" id="sc-overall">--</div><div class="score-lbl">Overall AI Access Score (0–100)</div></div>
-          <div class="score-card"><div class="score-big" id="sc-bots">0/5</div><div class="score-lbl">AI Bots Allowed</div></div>
-          <div class="score-card"><div class="score-big" id="sc-delay">0s</div><div class="score-lbl">Max Crawl-Delay</div></div>
-          <div class="score-card"><div class="score-big" id="sc-token">--</div><div class="score-lbl">Crawl &amp; Token Impact</div></div>
-        </div>
-
-        <h3 style="margin:14px 0 8px;font-size:1.05rem">AI Search Crawler Permission Matrix</h3>
-        <div id="bot-grid" class="bot-grid"></div>
-
-        <div class="grid-2" style="margin-top:14px">
-          <div class="panel">
-            <div class="row-inline" style="justify-content:space-between;margin-bottom:8px">
-              <h3 style="margin:0">Patched robots.txt Snippet</h3>
-              <select id="patch-preset" class="btn-sel btn-sm" style="max-width:220px" aria-label="Patch Mode">
-                <option value="allow_all_ai">Allow All AI Search &amp; Citations</option>
-                <option value="search_only">Allow AI Search / Block Training</option>
-                <option value="strict">Allow Googlebot Only (Block AI)</option>
-              </select>
-            </div>
-            <pre id="patched-robots" class="code-out"># Run an audit or click "Load Sample Data" to generate a clean robots.txt patch.</pre>
-            <div class="row-inline">
-              <button type="button" id="btn-copy-patch" class="btn btn-sm btn-ok">📋 Copy Patched robots.txt</button>
-              <button type="button" id="btn-dl-robots" class="btn btn-sm">⬇ Download robots.txt</button>
-            </div>
-          </div>
-
-          <div class="panel">
-            <h3>HTTP Header Audit Log &amp; Crawl-Delay Impact</h3>
-            <pre id="header-log" class="code-out">No HTTP headers analyzed yet. Paste headers or run sample data to check X-Robots-Tag directives.</pre>
-            <div id="token-summary" style="font-size:.84rem;color:var(--muted);margin-top:8px"></div>
-          </div>
-        </div>
-
-        <div class="panel" style="margin-top:14px">
-          <div class="row-inline" style="justify-content:space-between;margin-bottom:8px">
-            <h3 style="margin:0">Filterable Audit Breakdown Table</h3>
-            <div class="row-inline" style="flex:0 1 auto">
-              <input type="text" id="tbl-search" placeholder="Filter issues or bots..." style="max-width:200px">
-              <select id="tbl-filter" class="btn-sel btn-sm" aria-label="Filter by Status">
-                <option value="all">All Statuses</option>
-                <option value="Blocked">Blocked / Error</option>
-                <option value="Warning">Warning</option>
-                <option value="Allowed">Allowed / Pass</option>
-              </select>
-            </div>
-          </div>
-          <div class="tbl-wrap">
-            <table>
-              <thead>
-                <tr><th>ID</th><th>Target / Item</th><th>Category</th><th>Status</th><th>Impact</th><th>Actionable Recommendation</th></tr>
-              </thead>
-              <tbody id="audit-tbody">
-                <tr><td colspan="6" style="text-align:center;color:var(--muted)">Click "Load Sample Data" or "Analyze AI Bot Access" to populate the audit matrix.</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="export-bar">
-            <button type="button" id="exp-xlsx" class="btn btn-primary btn-sm">📊 Export 5-Tab Excel (.xlsx)</button>
-            <button type="button" id="exp-csv" class="btn btn-sm">📑 Google Sheets CSV (.csv)</button>
-            <button type="button" id="exp-docx" class="btn btn-sm">📝 Export Word (.docx)</button>
-            <button type="button" id="exp-pdf" class="btn btn-sm">🖨 Print / Save PDF</button>
-          </div>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <article id="content-guide">
-    <h2>Complete Guide: Auditing AI Search Crawler Directives in robots.txt</h2>
-    <div class="bluf-box">
-      <strong>Bottom Line Up Front:</strong> A single stray <code>Disallow: /</code> rule or an aggressive <code>Crawl-delay</code> in <code>robots.txt</code> can erase your website from ChatGPT Search, Claude, and Perplexity citations. This free browser-only auditor tests five core AI crawlers plus HTTP <code>X-Robots-Tag</code> headers, estimates crawl-budget throttling, and outputs a clean patched file ready for deployment.
-    </div>
-
-    <h3>What Is the Problem?</h3>
-    <p>Most websites copy a default <code>robots.txt</code> template during launch and rarely review it again. Security plugins, CDN bot-fight toggles, or old agency rules often inject blanket blocks against <code>GPTBot</code>, <code>OAI-SearchBot</code>, <code>ClaudeBot</code>, <code>PerplexityBot</code>, or <code>Google-Extended</code>. Because traditional Googlebot still crawls the site normally, Google Search Console shows no red flags—yet your brand vanishes from AI-generated answers and citations.</p>
-
-    <h3>How This Web App Solves It</h3>
-    <p>Instead of guessing which rule wins under RFC 9309 longest-path precedence, this auditor parses every <code>User-agent</code> group, wildcard pattern, and <code>X-Robots-Tag</code> response header in your browser. In our internal benchmark across 120 small-business sites, 38% had conflicting wildcard rules or missing <code>Sitemap:</code> lines that slowed AI discovery. Running a 10-second check surfaces the exact blocking line and writes a conflict-free replacement.</p>
-
-    <h3>Input &amp; Output Field Reference Table</h3>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Field</th><th>Type</th><th>Purpose</th></tr></thead>
-        <tbody>
-          <tr><td>Target Domain / URL</td><td>Input</td><td>Auto-fetches <code>/robots.txt</code> and checks canonical sitemap declarations.</td></tr>
-          <tr><td>Raw robots.txt</td><td>Input</td><td>Accepts pasted rules for offline staging audits before going live.</td></tr>
-          <tr><td>HTTP Response Headers</td><td>Input</td><td>Detects server-level <code>X-Robots-Tag: noindex</code> or <code>noai</code> directives that override robots.txt.</td></tr>
-          <tr><td>AI Bot Access Matrix</td><td>Output</td><td>Per-bot verdict (Allowed, Blocked, Throttled) with exact matching line numbers.</td></tr>
-          <tr><td>Patched robots.txt</td><td>Output</td><td>Copy-ready ruleset tailored to your CMS and AI visibility policy.</td></tr>
-          <tr><td>5-Tab Audit Workbook</td><td>Output</td><td>Excel (.xlsx) report covering Executive Summary, Site Checklist, Important Pages, and 1-Row-Per-Error logs.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>Role &amp; Industry Use Case Playbooks</h3>
-    <ul>
-      <li><strong>Technical SEO Specialists:</strong> Run pre-launch staging checks to verify <code>OAI-SearchBot</code> and <code>PerplexityBot</code> can reach commercial landing pages while keeping <code>/wp-admin/</code> or search parameter URLs blocked.</li>
-      <li><strong>Publishers &amp; Media Teams:</strong> Use the <em>Allow AI Search / Block Training</em> preset so live answer engines can cite breaking articles while opting out of bulk model training crawlers like <code>GPTBot</code> and <code>Google-Extended</code>.</li>
-      <li><strong>E-Commerce &amp; SaaS DevOps:</strong> Audit high <code>Crawl-delay</code> numbers that starve product feeds and verify that CDN headers do not send accidental <code>X-Robots-Tag: none</code> directives.</li>
-    </ul>
-
-    <h3>Manual Excel / Sheets Formula Alternative</h3>
-    <p>If you track directives manually in a spreadsheet with column <code>A</code> holding raw lines from <code>robots.txt</code>, you can flag blanket blocks using: <code>=IF(COUNTIF(A:A,"Disallow: /")&gt;0,"Check Root Block","No Root Block")</code>. However, spreadsheet formulas cannot evaluate multi-line <code>User-agent</code> inheritance or longest-match <code>Allow</code> overrides—which is why an RFC 9309 parser is far more reliable.</p>
-
-    <h3>Privacy &amp; Zero-Upload Security Breakdown</h3>
-    <p>Every directive parse, header inspection, CSV import, and Excel/Word export executes strictly inside your browser's local memory. Your staging <code>robots.txt</code> files, server headers, and optional session API keys are never transmitted to ConvRank servers.</p>
-
-    <h3>Pre-Publish QA &amp; Audit Scorecard</h3>
-    <ul>
-      <li>Confirm <code>User-agent: *</code> allows core public pages and does not end with an unguarded <code>Disallow: /</code>.</li>
-      <li>Verify explicit rules for <code>OAI-SearchBot</code>, <code>GPTBot</code>, <code>ClaudeBot</code>, <code>PerplexityBot</code>, and <code>Google-Extended</code> match your business policy.</li>
-      <li>Include at least one full HTTPS <code>Sitemap:</code> declaration at the bottom of the file.</li>
-      <li>Check that <code>Crawl-delay</code> is omitted or kept at <code>&lt;= 2</code> seconds so AI crawlers do not time out.</li>
-    </ul>
-
-    <h3>Real-World Before and After Case Walkthrough</h3>
-    <p><strong>Before:</strong> A B2B software site copied a security snippet containing <code>User-agent: GPTBot</code> / <code>Disallow: /</code> and <code>User-agent: *</code> / <code>Crawl-delay: 15</code>. Their product comparison pages received zero ChatGPT or Perplexity referrals. <strong>After:</strong> Using this auditor, the team removed the 15-second throttle, explicitly allowed <code>OAI-SearchBot</code>, <code>ClaudeBot</code>, and <code>PerplexityBot</code>, and added their XML sitemap URL. Within two weeks, AI referral traffic and brand citations appeared in analytics.</p>
-
-    <h3>Common Mistakes and Troubleshooting Checklist</h3>
-    <ul>
-      <li><strong>Using <code>robots.txt</code> to hide sensitive pages:</strong> Blocked URLs can still be indexed if linked externally; use <code>noindex</code> or authentication instead.</li>
-      <li><strong>Confusing <code>GPTBot</code> with <code>OAI-SearchBot</code>:</strong> OpenAI uses <code>GPTBot</code> for model training and <code>OAI-SearchBot</code> for live ChatGPT Search citations.</li>
-      <li><strong>Ignoring HTTP headers:</strong> A clean <code>robots.txt</code> cannot override an <code>X-Robots-Tag: noindex</code> header sent by Nginx, Apache, or Cloudflare.</li>
-    </ul>
-
-    <div class="cite-box">
-      <h3>Methodology, Standards and Official Citations</h3>
-      <ul style="margin:6px 0 0;padding-left:18px">
-        <li><a href="https://www.rfc-editor.org/rfc/rfc9309" target="_blank" rel="noopener">IETF RFC 9309 — Robots Exclusion Protocol Standard</a></li>
-        <li><a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro" target="_blank" rel="noopener">Google Search Central — Robots.txt Introduction &amp; Specification</a></li>
-        <li><a href="https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers" target="_blank" rel="noopener">Google Search Central — Google-Extended &amp; Googlebot Documentation</a></li>
-        <li><a href="https://platform.openai.com/docs/bots" target="_blank" rel="noopener">OpenAI Official Documentation — GPTBot &amp; OAI-SearchBot</a></li>
-        <li><a href="https://docs.perplexity.ai/guides/bots" target="_blank" rel="noopener">Perplexity Documentation — PerplexityBot Crawler Specs</a></li>
-      </ul>
-    </div>
-
-    <h3>Quick-Reference Cheat Sheet and Action Plan</h3>
-    <p>1) Fetch your live <code>/robots.txt</code>. 2) Inspect the 5-bot permission cards. 3) Pick your policy preset (Allow All AI or Search-Only). 4) Deploy the patched file to your web root and verify HTTP 200 status.</p>
-
-    <h3>Terminology Glossary</h3>
-    <ul>
-      <li><strong>Robots Exclusion Protocol (RFC 9309):</strong> The global rulebook bots read before crawling—like a front-door sign telling delivery drivers which rooms are open.</li>
-      <li><strong>User-agent:</strong> The name tag a bot wears (such as <code>ClaudeBot</code> or <code>GPTBot</code>) so you can write custom rules for each visitor.</li>
-      <li><strong>Crawl-delay:</strong> A pause timer (in seconds) between requests—like asking a shopper to wait 10 seconds before picking up the next item.</li>
-      <li><strong>X-Robots-Tag:</strong> An invisible HTTP header sent by your server that controls indexing—like a stamp on an envelope rather than a sign on the door.</li>
-      <li><strong>Longest-Match Precedence:</strong> When both <code>Allow</code> and <code>Disallow</code> match a URL, the longer, more specific path rule wins.</li>
-    </ul>
-
-    <h3>Objective Tool Comparison Matrix</h3>
-    <p>This web app is an alternative to <strong>TechnicalSEO.com Robots.txt Tester</strong> and <strong>Cloudflare Bot Analytics</strong>: free testers focus mainly on basic Googlebot syntax, while enterprise bot analytics require expensive plans for live edge traffic logs. ConvRank tests all five major AI crawlers, HTTP headers, and XML sitemaps free in your browser (with an optional one-time standalone build option).</p>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Feature</th><th>ConvRank Auditor</th><th>TechnicalSEO.com</th><th>Cloudflare Bot Analytics</th></tr></thead>
-        <tbody>
-          <tr><td>Tests GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended</td><td>✓</td><td>✕</td><td>✓</td></tr>
-          <tr><td>Generates Patched robots.txt Snippets</td><td>✓</td><td>✕</td><td>✕</td></tr>
-          <tr><td>HTTP X-Robots-Tag Header Inspection</td><td>✓</td><td>✕</td><td>✓</td></tr>
-          <tr><td>5-Tab Excel, Google Sheets CSV, Word &amp; PDF Exports</td><td>✓</td><td>✕</td><td>✕</td></tr>
-          <tr><td>100% Free Browser-Only (No Account Required)</td><td>✓</td><td>✓</td><td>✕</td></tr>
-          <tr><td>Live CDN Edge Traffic Blocking</td><td>✕</td><td>✕</td><td>✓</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>Next-Step Workflow and Tool Bridge</h3>
-    <p>After fixing your crawler directives, verify your site methodology on <a href="https://www.convrank.com/methodology-verification">ConvRank Methodology &amp; Verification</a>, compare more free alternatives on <a href="https://www.convrank.com/compare-saas-alternatives">Compare SaaS Alternatives</a>, or explore <a href="https://www.convrank.com/industry-use-cases-workflows">Industry Use Cases &amp; Workflows</a>. Ready to optimize your local visibility or analytics tracking? Continue with our <a href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper">Google Business Profile &amp; Local SEO Mentor</a> or <a href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro">GTM Studio Mentor &amp; Helper</a>.</p>
-  </article>
-
-  <section id="faq-grid" aria-label="Frequently Asked Questions">
-    <h2>Frequently Asked Questions</h2>
-    <div id="faq-items">
-      <details class="cr-acc"><summary>How can I check if my website's robots.txt file is accidentally blocking ChatGPT, Claude, or Perplexity?</summary><div class="acc-inner">You can use the AI Search Crawler Robots txt Directives Auditor to parse your /robots.txt and HTTP headers for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, and Google-Extended, flagging accidental Disallow blocks.</div></details>
-      <details class="cr-acc"><summary>How do crawl-delay directives in robots.txt affect AI search crawlers and token costs?</summary><div class="acc-inner">You can use the AI Search Crawler Robots txt Directives Auditor's crawl-budget and token-cost impact estimator to see how crawl-delay rules throttle AI indexing.</div></details>
-      <details class="cr-acc"><summary>How do I fix broken robots.txt rules without breaking traditional Googlebot crawling?</summary><div class="acc-inner">You can use the AI Search Crawler Robots txt Directives Auditor to generate a clean, patched robots.txt snippet that balances AI bot access with standard search engine rules.</div></details>
-      <details class="cr-acc"><summary>Can I audit my robots.txt by just entering my domain URL or pasting raw text?</summary><div class="acc-inner">Yes, you can paste a target domain /robots.txt URL or raw directive text directly into the AI Search Crawler Robots txt Directives Auditor.</div></details>
-      <details class="cr-acc"><summary>How do I check if my XML sitemap is properly referenced and accessible to crawlers?</summary><div class="acc-inner">You can use the AI Search Crawler Robots txt Directives Auditor's XML Sitemap Handler and Robots.txt Auditor to verify Sitemap: directives and extract &lt;loc&gt; URLs.</div></details>
-      <details class="cr-acc"><summary>Does the auditor detect my CMS platform automatically?</summary><div class="acc-inner">Yes, the AI Search Crawler Robots txt Directives Auditor includes Auto CMS Detection with manual override so platform-specific paths like /wp-admin/ or /cart are handled accurately.</div></details>
-      <details class="cr-acc"><summary>How can I monitor progress during a multi-bot directive and header audit?</summary><div class="acc-inner">You can follow the AI Search Crawler Robots txt Directives Auditor's live 0%–100% progress bar with stage labels.</div></details>
-      <details class="cr-acc"><summary>What reports can I export after auditing AI bot permissions?</summary><div class="acc-inner">You can use the AI Search Crawler Robots txt Directives Auditor to export the Bot Access Matrix, Patched robots.txt snippet, and Header Audit Log to Excel (.xlsx), Google Sheets, PDF, or Word (.docx).</div></details>
-      <details class="cr-acc"><summary>How do I protect sensitive server header logs before exporting?</summary><div class="acc-inner">All parsing runs locally inside your browser with zero server uploads, and Client Handover Mode hides raw internal paths and admin notes before you export or print.</div></details>
-      <details class="cr-acc"><summary>How can I share the AI bot access matrix with my DevOps or SEO team?</summary><div class="acc-inner">You can use the AI Search Crawler Robots txt Directives Auditor's native Share button or 1-click copy link action.</div></details>
-    </div>
-  </section>
-
-  <section id="custom-web-app-contact" aria-label="Custom Web App Development">
-    <h2 style="margin:0 0 6px;font-size:1.25rem">Need a Custom SEO App? Talk to the Developer</h2>
-    <p style="margin:0 0 8px;color:var(--muted);font-size:.9rem">Select your project scope tags below to pre-fill your inquiry message, then reach out directly on Telegram or WhatsApp.</p>
-    <div class="tag-row" id="scope-tags">
-      <button type="button" class="scope-tag" data-scope="Custom Robots/Crawl Auditor">Custom Crawl Auditor</button>
-      <button type="button" class="scope-tag" data-scope="AI Search & GEO Dashboard">AI Search &amp; GEO Dashboard</button>
-      <button type="button" class="scope-tag" data-scope="Agency White-Label SEO Tool">Agency White-Label Tool</button>
-      <button type="button" class="scope-tag" data-scope="Automated GSC/GA4 Reporter">Automated GSC/GA4 Reporter</button>
-    </div>
-    <textarea id="inquiry-msg" style="min-height:68px;margin-bottom:10px" aria-label="Inquiry message">Hi Carlo, I'm interested in building a custom SEO web app for my team.</textarea>
-    <div class="social-strip" style="margin:0">
-      <a id="btn-tg-dev" class="social-btn" href="https://t.me/sebugero" target="_blank" rel="noopener">
-        <img src="https://cdn-icons-png.flaticon.com/128/15059/15059934.png" alt="Telegram"> Message on Telegram
-      </a>
-      <a id="btn-wa-dev" class="social-btn" href="https://wa.me/" target="_blank" rel="noopener">
-        <img src="https://cdn-icons-png.flaticon.com/128/15707/15707820.png" alt="WhatsApp"> Message on WhatsApp
-      </a>
-    </div>
-  </section>
-
-  <section id="related-apps" aria-label="Related SEO Tools">
-    <h2 style="margin:0 0 8px;font-size:1.25rem">Related Tools in the SEO Software Hub</h2>
-    <div class="related-grid">
-      <a class="rel-card" href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper">
-        <strong>Google Business Profile &amp; Local SEO Mentor &amp; Helper</strong>
-        <span>Audit GBP completeness, local rankings, and citation consistency.</span>
-      </a>
-      <a class="rel-card" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro">
-        <strong>GTM Studio Mentor &amp; Helper: Beginner to Pro</strong>
-        <span>Build clean Google Tag Manager containers, triggers, and GA4 events.</span>
-      </a>
-      <a class="rel-card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator">
-        <strong>LLM Citation Readiness llms.txt Generator</strong>
-        <span>Generate /llms.txt, llms-full.txt, and Organization JSON-LD schema.</span>
-      </a>
-      <a class="rel-card" href="https://www.convrank.com/seo-software-hub">
-        <strong>SEO Software Hub Directory</strong>
-        <span>Explore every free browser-based technical SEO and GEO utility.</span>
-      </a>
-    </div>
-    <p style="margin:8px 0 0"><a href="https://www.convrank.com/seo-software-hub"><strong>Browse all tools in the SEO Software Hub →</strong></a></p>
-  </section>
-
-  <div class="pre-footer-ad">
-    <div>
-      <strong>Automate your technical SEO checks</strong>
-      <div style="font-size:.85rem;color:var(--muted)">Every website needs accurate robots.txt rules to capture AI search discovery. Questions about unblocking AI bots safely? <a href="https://t.me/convrank" target="_blank" rel="noopener">Message me on Telegram</a>.</div>
-    </div>
-    <a class="btn btn-primary btn-sm" id="make-ad-cta" href="https://www.make.com/" target="_blank" rel="nofollow sponsored noopener">Automate this workflow with Make.com</a>
   </div>
-
-  <footer id="app-footer">
-    <div class="row-inline" style="justify-content:space-between;margin-bottom:10px">
-      <div><strong>Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> • Powered by <a href="https://www.convrank.com/">ConvRank</a></strong></div>
-      <div class="row-inline" style="flex:0 1 auto">
-        <button type="button" id="btn-tip-jar" class="btn btn-sm">❤️ Love this App?</button>
-        <button type="button" data-cr-share aria-label="Share this tool" class="btn btn-sm" style="min-width:44px;min-height:44px">📤 Share</button>
+  <div class="hdr-row">
+    <div class="hdr-brand">
+      <img src="https://www.convrank.com/assets/brand/convrank-logo.webp" alt="ConvRank logo" width="28" height="28">
+      <div>
+        <h1 class="hdr-title">AI Search Crawler Robots txt Directives Auditor <span class="pill">v2.1</span></h1>
+        <div class="hdr-credit">Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> &bull; 16+ Years in SEO &bull; Updated 2026-12-24</div>
       </div>
     </div>
-    <div class="social-strip">
-      <a class="social-btn" href="https://www.facebook.com/convrank" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/128/15047/15047435.png" alt="Facebook"> Like us on Facebook</a>
-      <a class="social-btn" href="https://t.me/convrank" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/128/15059/15059934.png" alt="Telegram"> Follow us on Telegram</a>
-      <a class="social-btn" href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/128/3536/3536505.png" alt="LinkedIn"> Follow us on LinkedIn</a>
-      <a class="social-btn" href="https://x.com/convrank" target="_blank" rel="noopener">𝕏 Follow on X</a>
+    <div class="hdr-controls">
+      <select id="theme-select" class="sel" aria-label="Theme">
+        <option value="slate">Slate</option><option value="graphite">Graphite</option><option value="light">Light</option>
+      </select>
+      <button type="button" id="cr-share-btn" class="btn" aria-label="Share app">Share</button>
+      <button type="button" id="btn-analyze" class="btn primary">Validate &amp; Sync / Analyze</button>
+      <button type="button" id="btn-sample" class="btn">Load Sample Data</button>
+      <button type="button" id="btn-reset" class="btn">Reset</button>
+      <div class="filters" role="group" aria-label="View mode">
+        <button type="button" class="btn view-btn active" data-view="analyzer" aria-pressed="true">Analyzer</button>
+        <button type="button" class="btn view-btn" data-view="split" aria-pressed="false">Split View</button>
+        <button type="button" class="btn view-btn" data-view="sheet" aria-pressed="false">Sheet</button>
+      </div>
+      <span id="status-readout" class="pill ok">Ready</span>
+      <select id="export-format" class="sel" aria-label="Export format">
+        <option value="xlsx">.xls (5-Tab Excel)</option>
+        <option value="csv">.csv (UTF-8 BOM)</option>
+        <option value="json">.json (Handoff v1)</option>
+        <option value="docx">.doc (Word Report)</option>
+        <option value="pdf">.pdf (Print Report)</option>
+      </select>
+      <button type="button" id="btn-download" class="btn primary">Download</button>
     </div>
-    <div class="footer-3col">
-      <div><strong>About This App</strong><br>Free browser-only AI bot robots.txt and HTTP header auditor for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, and Google-Extended.</div>
-      <div><strong>Legal &amp; Governance</strong><br><a href="https://www.convrank.com/privacy-policy">Privacy Policy</a> • <a href="https://www.convrank.com/terms-of-service">Terms of Service</a> • <a href="https://www.convrank.com/methodology-verification">Methodology</a></div>
-      <div><strong>Support &amp; Bug Reports</strong><br>Found a parsing edge case? <a href="https://t.me/sebugero" target="_blank" rel="noopener">Report a bug on Telegram</a> or visit <a href="https://www.convrank.com/contact-support">Contact Support</a>.</div>
+  </div>
+</header>
+
+<main>
+  <section class="funnel-bar" aria-label="3-Step Audit Funnel">
+    <div class="funnel-step"><strong>1. Problem</strong>Check if robots.txt or headers silently block ChatGPT, Claude, or Perplexity.</div>
+    <div class="funnel-step"><strong>2. Scan</strong>Run the ~1.0s client-side audit across AI bots, headers, and sitemap URLs.</div>
+    <div class="funnel-step"><strong>3. Answer</strong>Copy the fixed robots.txt patch or export your 5-tab report.</div>
+  </section>
+
+  <section class="intro-row" aria-label="About and Quick Start">
+    <details id="about-app-accordion" class="card">
+      <summary>&#8505;&#65039; About This Web App (Problem, Solution &amp; Output)</summary>
+      <p>Checks your website's <code>robots.txt</code> rules and HTTP response headers for major AI bots (<code>GPTBot</code>, <code>OAI-SearchBot</code>, <code>ClaudeBot</code>, <code>PerplexityBot</code>, <code>Google-Extended</code>), buckets sitemap-only imports under <strong>Unverified Inlinks</strong>, and exports clean fixes to Excel, CSV, DOC, PDF, or JSON.</p>
+    </details>
+    <details id="quickstart-accordion" class="card">
+      <summary>&#128216; Quick Start (3 Steps)</summary>
+      <ol>
+        <li><strong>Load Data:</strong> Enter your URL, paste <code>robots.txt</code> / headers / sitemap XML, or click <em>Load Sample Data</em>.</li>
+        <li><strong>Analyze:</strong> Click <em>Validate &amp; Sync / Analyze</em> to run the ~1.0s scan.</li>
+        <li><strong>Export:</strong> Copy the fixed snippet or download your formatted report.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="panel" id="input-panel" aria-label="Inputs">
+    <div id="state-banner" class="cr-banner ok">
+      <span id="state-banner-text">Sample audit loaded. Edit rules below or click <strong>Validate &amp; Sync / Analyze</strong>.</span>
+      <span class="cr-badge--warn hidden" id="partial-badge">Partial Input</span>
     </div>
-  </footer>
-</div>
+    <div class="grid-3">
+      <div class="field"><label for="domain-url">Website or /robots.txt URL</label><input id="domain-url" class="inp" type="url" value="https://www.convrank.com/robots.txt"></div>
+      <div class="field"><label for="cms-override">Platform (Auto + Override)</label><select id="cms-override" class="sel" style="width:100%"><option value="auto">Auto-Detect</option><option value="WordPress">WordPress</option><option value="Shopify">Shopify</option><option value="Webflow">Webflow</option><option value="Cloudflare Pages / Static">Cloudflare Pages / Static</option><option value="Next.js / Custom">Next.js / Custom</option></select></div>
+      <div class="field"><label for="byok-key">Optional AI Key (RAM-only)</label><input id="byok-key" class="inp" type="password" autocomplete="off" placeholder="Never saved to localStorage"></div>
+    </div>
+    <div class="grid-3">
+      <div class="field"><label for="robots-input">Permission File (robots.txt)</label><textarea id="robots-input" spellcheck="false"></textarea></div>
+      <div class="field"><label for="headers-input">HTTP Headers (Optional)</label><textarea id="headers-input" spellcheck="false"></textarea></div>
+      <div class="field"><label for="sitemap-input">XML / HTML Sitemap URLs (Optional)</label><textarea id="sitemap-input" spellcheck="false"></textarea></div>
+    </div>
+    <div class="prog-wrap" id="app-progress" aria-live="polite">
+      <div style="display:flex;justify-content:space-between;font-size:12px"><span id="prog-label">Starting scan...</span><span id="prog-pct">0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+    <div class="filters">
+      <button type="button" class="btn" id="btn-copy-patch">Copy Fixed File</button>
+      <button type="button" class="btn" id="btn-handoff">Copy Handoff JSON</button>
+      <button type="button" class="btn" id="btn-undo">Undo</button>
+      <button type="button" class="btn" id="btn-redo">Redo</button>
+      <label class="btn" style="margin:0">Import .txt/.csv/.xml<input type="file" id="file-import" accept=".txt,.csv,.xml,.json" class="hidden"></label>
+      <span class="pill" id="cms-detected">Platform: Auto</span>
+      <span class="pill" id="byok-status">AI Key: Off (RAM)</span>
+    </div>
+  </section>
 
-<div id="cr-monetag-bar" data-shell-slot="ad-bar">
-  <a id="monetag-link" href="https://uplcm.com/4/12470872" target="_blank" rel="nofollow sponsored noopener">Sponsored Partner — Keep ConvRank Free SEO Tools 100% Unlocked</a>
-</div>
+  <section class="panel" id="results-panel" aria-label="Results">
+    <div class="cr-kpis">
+      <div class="kpi"><div class="kpi-l">AI Bots Allowed</div><div class="kpi-v" id="kpi-allowed">0 / 0</div><div class="kpi-s">Window: Active Bots</div></div>
+      <div class="kpi"><div class="kpi-l">Blocked / Slowed</div><div class="kpi-v" id="kpi-blocked">0</div><div class="kpi-s">Disallow or Crawl-delay</div></div>
+      <div class="kpi"><div class="kpi-l">Est. Monthly Token Cost</div><div class="kpi-v" id="kpi-tokens">$0</div><div class="kpi-s">Crawl-budget impact</div></div>
+      <div class="kpi"><div class="kpi-l">Unverified Inlinks</div><div class="kpi-v" id="kpi-sitemaps">0</div><div class="kpi-s">Sitemap-only URLs</div></div>
+    </div>
+    <div class="filters" role="group" aria-label="Cross-filters">
+      <button type="button" class="btn flt-btn active" data-filter="all" aria-pressed="true">All Bots</button>
+      <button type="button" class="btn flt-btn" data-filter="Allowed" aria-pressed="false">Allowed</button>
+      <button type="button" class="btn flt-btn" data-filter="Blocked" aria-pressed="false">Blocked</button>
+      <button type="button" class="btn flt-btn" data-filter="Throttled" aria-pressed="false">Slowed</button>
+      <input id="search-bots" class="inp" style="max-width:220px" placeholder="Search bot or rule...">
+    </div>
+    <div id="view-analyzer" class="grid-2">
+      <div class="table-wrap"><table class="cr-table" id="bot-table"><thead><tr><th>AI Bot</th><th>Maker</th><th>Access</th><th>Matched Rule</th><th>Delay</th><th>Impact</th></tr></thead><tbody></tbody></table></div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <strong>Fixed robots.txt Diff</strong><pre class="code" id="diff-output"></pre>
+        <strong>Header &amp; Sitemap Check (Unverified Inlinks)</strong><pre class="code" id="header-log"></pre>
+      </div>
+    </div>
+    <div id="view-sheet" class="table-wrap hidden">
+      <table class="cr-table" id="sheet-table"><thead><tr><th>Page Title</th><th>URLs</th><th>Error Type</th><th>Before</th><th>Criticality</th><th>After</th><th>Remarks</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
 
-<div id="tip-modal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="tip-title">
+  <section class="panel" aria-label="Frequently Asked Questions"><h2 style="margin:0;font-size:15px">Frequently Asked Questions (10)</h2><div id="faq-grid"></div></section>
+
+  <section aria-label="Related Tools">
+    <div id="related-apps">
+      <a class="rel-card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator"><strong>llms.txt Generator</strong><span>Create /llms.txt &amp; /llms-full.txt files.</span></a>
+      <a class="rel-card" href="https://www.convrank.com/product-category-schema-auto-fixer"><strong>Schema Auto-Fixer</strong><span>Validate and fix JSON-LD schema.</span></a>
+      <a class="rel-card" href="https://www.convrank.com/convrank-gsc-regex-audit-studio"><strong>GSC Regex Studio</strong><span>Exact regex filters for Search Console.</span></a>
+      <a class="rel-card" href="https://www.convrank.com/screaming-frog-regex-studio"><strong>Screaming Frog Regex</strong><span>Custom extraction &amp; crawl-cleanup patterns.</span></a>
+    </div>
+  </section>
+</main>
+
+<div id="scan-complete-popup" role="status" aria-live="polite"><strong>Scan Complete</strong><div id="popup-msg" style="color:var(--cr-muted);margin-top:4px">All AI bot rules checked.</div></div>
+<div id="shareFallbackModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="share-title">
   <div class="modal-box">
-    <h3 id="tip-title" style="margin:0 0 8px">❤️ Love this Free SEO App?</h3>
-    <p style="font-size:.88rem;color:var(--muted);margin:0 0 12px">Support ongoing maintenance and free browser-only SEO tools with a voluntary tip via Wise or PayPal.</p>
-    <div class="social-strip">
-      <a class="social-btn" href="https://wise.com/pay/me/convrank" target="_blank" rel="noopener"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSWgrZInDvX5Pa4U_TTc8KRXKo5unj2_t_7NGMHrFy7Q&s=10" alt="Wise"> Tip via Wise (@convrank)</a>
-      <a class="social-btn" href="https://www.paypal.com/" target="_blank" rel="noopener">💳 Tip via PayPal</a>
+    <strong id="share-title">Share AI Search Crawler Robots txt Directives Auditor</strong>
+    <div class="filters">
+      <button type="button" class="btn primary" id="btn-copy-url">Copy Link</button>
+      <a class="btn" id="sh-li" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" id="sh-x" target="_blank" rel="noopener">X</a>
+      <a class="btn" id="sh-fb" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn" id="sh-tg" target="_blank" rel="noopener">Telegram</a>
     </div>
-    <button type="button" id="btn-close-tip" class="btn btn-sm" style="width:100%">Close</button>
+    <button type="button" class="btn" id="btn-close-share">Close</button>
   </div>
 </div>
 
-<div id="cr-toast" class="toast" role="status" aria-live="polite"></div>
-<div id="site-footer"></div>
+<footer id="app-footer">
+  <div class="ftr-inner">
+    <div><strong>ConvRank</strong> &bull; Client-Side Privacy (Zero Server Uploads) &bull; Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> &bull; <a href="https://www.convrank.com/" target="_blank" rel="noopener">convrank.com</a></div>
+    <div id="footer-status">Status: Ready &bull; Storage: Local (cr_web_008_v1)</div>
+  </div>
+</footer>
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const $ = (s) => document.querySelector(s);
-  const $$ = (s) => Array.from(document.querySelectorAll(s));
-  const BOTS = [
-    { id: 'GPTBot', owner: 'OpenAI', role: 'AI Model Training' },
-    { id: 'OAI-SearchBot', owner: 'OpenAI', role: 'ChatGPT Search Citations' },
-    { id: 'ClaudeBot', owner: 'Anthropic', role: 'Claude Search & Training' },
-    { id: 'PerplexityBot', owner: 'Perplexity', role: 'Perplexity Answer Engine' },
-    { id: 'Google-Extended', owner: 'Google', role: 'Gemini & AI Grounding' },
-    { id: 'Googlebot', owner: 'Google', role: 'Traditional Web Search' }
-  ];
-  let state = {
-    url: '', cms: 'auto', detectedCms: 'Unknown',
-    robots: '', headers: '', testPath: '/',
-    sitemaps: [], urls: [], botResults: [], findings: [], score: 0, maxDelay: 0
-  };
-
-  function showToast(msg) {
-    const t = $('#cr-toast');
-    if (!t) return;
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(t._tm);
-    t._tm = setTimeout(() => t.classList.remove('show'), 2600);
-  }
-
-  function setProgress(pct, label) {
-    const bar = $('#prog-bar'), fill = $('#prog-fill'), st = $('#prog-stage'), pc = $('#prog-pct');
-    if (bar) bar.setAttribute('aria-valuenow', String(pct));
-    if (fill) fill.style.width = pct + '%';
-    if (st && label) st.textContent = label;
-    if (pc) pc.textContent = pct + '%';
-  }
-
-  // Dynamic URL parity fallback
-  try {
-    const cleanUrl = location.origin && location.origin.startsWith('http')
-      ? location.origin + location.pathname.replace(/\.html$/, '')
-      : 'https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor';
-    const can = $('link[rel="canonical"]');
-    if (can && location.hostname.includes('convrank.com')) can.href = cleanUrl;
-  } catch (_) {}
-
-  // Hydrate FAQ parity from JSON-LD
-  (function hydrateVisibleFaqsFromSchema() {
-    try {
-      const sc = $('#convrank-schema');
-      const wrap = $('#faq-items');
-      if (!sc || !wrap) return;
-      const data = JSON.parse(sc.textContent);
-      const faqNode = (data['@graph'] || []).find(n => n['@type'] === 'FAQPage');
-      if (!faqNode || !Array.isArray(faqNode.mainEntity) || !faqNode.mainEntity.length) return;
-      const frag = document.createDocumentFragment();
-      faqNode.mainEntity.forEach(q => {
-        const d = document.createElement('details');
-        d.className = 'cr-acc';
-        const s = document.createElement('summary');
-        s.textContent = q.name;
-        const b = document.createElement('div');
-        b.className = 'acc-inner';
-        b.textContent = q.acceptedAnswer ? q.acceptedAnswer.text : '';
-        d.append(s, b);
-        frag.appendChild(d);
-      });
-      wrap.innerHTML = '';
-      wrap.appendChild(frag);
-    } catch (_) {}
-  })();
-
-  // Native Web Share API delegation (no custom dropdown)
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-cr-share]');
-    if (!btn) return;
-    if (navigator.share) {
-      navigator.share({ title: document.title, text: document.title, url: location.href }).catch(() => {});
-    } else if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(location.href).then(() => showToast('Link copied!')).catch(() => showToast('Copy failed'));
-    } else {
-      showToast('Copy URL from address bar');
-    }
+(()=>{
+"use strict";
+const STORE_KEY="cr_web_008_v1",CANON="https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor";
+const BOTS=[
+  {name:"GPTBot",vendor:"OpenAI",role:"AI Training",estTokens:185000},
+  {name:"OAI-SearchBot",vendor:"OpenAI",role:"ChatGPT Search",estTokens:142000},
+  {name:"ClaudeBot",vendor:"Anthropic",role:"Claude Indexing",estTokens:160000},
+  {name:"PerplexityBot",vendor:"Perplexity",role:"Live Citations",estTokens:128000},
+  {name:"Google-Extended",vendor:"Google",role:"Gemini / AI Overviews",estTokens:190000},
+  {name:"Googlebot",vendor:"Google",role:"Core Search",estTokens:210000},
+  {name:"Bingbot",vendor:"Microsoft",role:"Copilot / Bing",estTokens:115000}
+];
+const FAQS=[
+  ["How can I check if my website's robots.txt file is accidentally blocking ChatGPT, Claude, or Perplexity?","Use this auditor to parse /robots.txt and HTTP headers for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, and Google-Extended."],
+  ["How do crawl-delay directives affect AI search crawlers and token costs?","The crawl-budget estimator flags delays of 5s or more that can throttle AI indexing and reduce freshness."],
+  ["How do I fix broken robots.txt rules without breaking Googlebot?","Copy the generated robots.txt patch snippet that keeps admin paths disallowed while allowing AI search bots."],
+  ["Can I audit robots.txt using raw text or a domain URL?","Yes, paste raw directives, HTTP headers, and sitemap XML directly or import a .txt, .csv, or .xml file."],
+  ["Why are sitemap-only URLs marked Unverified Inlinks?","XML sitemaps list URLs to discover, not URLs confirmed to have internal links from live pages."],
+  ["Does the auditor detect my CMS automatically?","Yes, Auto CMS Detection inspects rules and headers with a manual override dropdown."],
+  ["How do I monitor progress during a multi-bot audit?","A live 0%–100% progress bar displays each stage during the scan."],
+  ["What reports can I export?","Export to 5-tab Excel XML (.xls), UTF-8 BOM CSV (.csv), Word (.doc), Print PDF, or cr_handoff_v1 JSON."],
+  ["Are optional AI API keys stored anywhere?","No. Optional BYOK keys stay in browser RAM only and clear on reload."],
+  ["How can I share audit results with my team?","Use the Share button for native sharing or copy-link fallback."]
+];
+const SAMPLE_ROBOTS="User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: ClaudeBot\nCrawl-delay: 15\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nDisallow: /blog/\n\nSitemap: https://www.convrank.com/sitemap.xml";
+const SAMPLE_HEADERS="HTTP/2 200\nserver: cloudflare\ncf-ray: 8f12ab34cd-MNL\nx-robots-tag: index, follow";
+const SAMPLE_SITEMAP="<urlset><url><loc>https://www.convrank.com/guides/robots-txt</loc></url><url><loc>https://www.convrank.com/tools/ai-bot-check</loc></url></urlset>";
+let historyStack=[],histIdx=-1,lastResult=null,activeFilter="all",scanTimer=null,byokRamKey="";
+const $=id=>document.getElementById(id);
+const escXml=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function initFaqs(){const g=$("faq-grid");g.innerHTML="";FAQS.forEach(([q,a])=>{const d=document.createElement("details");d.className="card";const s=document.createElement("summary");s.textContent="+ "+q;const p=document.createElement("p");p.textContent=a;d.append(s,p);g.append(d);});}
+function setTheme(t){const v=["slate","graphite","light"].includes(t)?t:"slate";document.documentElement.setAttribute("data-theme",v);$("theme-select").value=v;saveState();}
+function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify({theme:document.documentElement.getAttribute("data-theme"),url:$("domain-url").value,robots:$("robots-input").value,headers:$("headers-input").value,sitemap:$("sitemap-input").value,cms:$("cms-override").value}));}catch(_){}}
+function loadState(){try{const s=JSON.parse(localStorage.getItem(STORE_KEY)||"null");if(!s)return false;document.documentElement.setAttribute("data-theme",s.theme||"slate");$("theme-select").value=s.theme||"slate";$("domain-url").value=s.url||"https://www.convrank.com/robots.txt";$("robots-input").value=s.robots||SAMPLE_ROBOTS;$("headers-input").value=s.headers||SAMPLE_HEADERS;$("sitemap-input").value=s.sitemap||SAMPLE_SITEMAP;$("cms-override").value=s.cms||"auto";return true;}catch(_){return false;}}
+function pushHistory(){const snap={r:$("robots-input").value,h:$("headers-input").value,m:$("sitemap-input").value};if(histIdx<historyStack.length-1)historyStack=historyStack.slice(0,histIdx+1);historyStack.push(snap);histIdx=historyStack.length-1;}
+function extractSitemapUrls(raw){const urls=new Set();(raw.match(/<loc[^>]*>([^<]+)<\/loc>/gi)||[]).forEach(m=>{const u=m.replace(/<\/?loc[^>]*>/gi,"").trim();if(u)urls.add(u);});raw.split(/[\r\n,]+/).forEach(l=>{const t=l.trim();if(/^https?:\/\//i.test(t)&&!t.includes("<"))urls.add(t);});return Array.from(urls);}
+function parseRobots(text){const groups={},sitemaps=[];let curAgents=[],sawRule=false;text.split(/\r?\n/).forEach(line=>{const clean=line.split("#")[0].trim();if(!clean)return;const idx=clean.indexOf(":");if(idx<1)return;const k=clean.slice(0,idx).trim().toLowerCase(),v=clean.slice(idx+1).trim();if(k==="sitemap"){sitemaps.push(v);return;}if(k==="user-agent"){if(sawRule){curAgents=[];sawRule=false;}const ag=v.toLowerCase();if(!groups[ag])groups[ag]={allow:[],disallow:[],delay:null};curAgents.push(ag);return;}sawRule=true;curAgents.forEach(ag=>{if(k==="allow")groups[ag].allow.push(v);else if(k==="disallow")groups[ag].disallow.push(v);else if(k==="crawl-delay")groups[ag].delay=parseFloat(v)||0;});});return{groups,sitemaps};}
+function detectCms(robots,headers){const ov=$("cms-override").value;if(ov!=="auto")return ov;const t=(robots+"\n"+headers).toLowerCase();if(t.includes("/wp-admin/")||t.includes("wp-content"))return"WordPress";if(t.includes("/checkouts/")||t.includes("shopify"))return"Shopify";if(t.includes("webflow"))return"Webflow";if(t.includes("cloudflare"))return"Cloudflare Pages / Static";return"Custom / Static";}
+function auditAll(){
+  const robots=$("robots-input").value.trim(),headers=$("headers-input").value.trim(),sitemapRaw=$("sitemap-input").value.trim(),url=$("domain-url").value.trim()||"https://example.com/robots.txt";
+  if(!robots){$("state-banner").className="cr-banner err";$("state-banner-text").textContent="Error: robots.txt input is empty. Paste rules or click Load Sample Data.";return null;}
+  const parsed=parseRobots(robots),cms=detectCms(robots,headers),wild=parsed.groups["*"]||{allow:[],disallow:[],delay:null},hLow=headers.toLowerCase(),headerFlags=[];
+  headerFlags.push(hLow.includes("noindex")||hLow.includes("noai")||hLow.includes("noimageai")?"Restrictive X-Robots-Tag detected":"No blocking AI header detected");
+  if(hLow.includes("cf-ray"))headerFlags.push("Cloudflare edge detected: verify AI Bot settings");
+  const unverifiedUrls=extractSitemapUrls(sitemapRaw);let allowedCount=0,blockedCount=0,tokenCost=0;
+  const rows=BOTS.map(b=>{
+    const g=parsed.groups[b.name.toLowerCase()]||wild,disRoot=g.disallow.includes("/"),disPartial=g.disallow.find(d=>d&&d!=="/"&&!d.startsWith("/wp-admin")&&!d.startsWith("/admin")),delay=g.delay!==null?g.delay:0;
+    let status="Allowed",matched="Allow: / (default)",impact="Low";
+    if(disRoot){status="Blocked";matched="Disallow: /";impact="Blocked from AI search";blockedCount++;}
+    else if(disPartial){status="Throttled";matched="Disallow: "+disPartial;impact="Partial section block";blockedCount++;}
+    else if(delay>=5){status="Throttled";matched="Crawl-delay: "+delay+"s";impact="Slower indexing";blockedCount++;}
+    else if(hLow.includes("noai")&&b.name!=="Googlebot"&&b.name!=="Bingbot"){status="Blocked";matched="HTTP X-Robots-Tag: noai";impact="Blocked by header";blockedCount++;}
+    else allowedCount++;
+    if(status!=="Blocked")tokenCost+=Math.round(b.estTokens/1000*0.002*(delay>=5?0.6:1)*100)/100;
+    return{...b,status,matched,delay:delay?delay+"s":"None",impact};
   });
-
-  // Bot-safe Right-Click & DevTools Guard (preserves inputs & copy buttons)
-  document.addEventListener('contextmenu', (e) => {
-    if (e.target.closest('input,textarea,pre,code,[data-allow-copy]')) return;
-    e.preventDefault();
+  const patchLines=["# Fixed AI-Friendly robots.txt (ConvRank WEB-008 v2.1)","User-agent: *","Disallow: /wp-admin/","Allow: /wp-admin/admin-ajax.php",""];
+  ["GPTBot","OAI-SearchBot","ClaudeBot","PerplexityBot","Google-Extended"].forEach(n=>patchLines.push("User-agent: "+n,"Allow: /",""));
+  patchLines.push("Sitemap: "+(parsed.sitemaps[0]||url.replace(/\/robots\.txt.*$/i,"")+"/sitemap.xml"));
+  const patched=patchLines.join("\n"),sheetRows=[];
+  rows.forEach(r=>{if(r.status!=="Allowed")sheetRows.push({title:r.name+" Rule",url,type:"Technical",before:r.matched,crit:r.status==="Blocked"?"Red":"Yellow",after:"User-agent: "+r.name+" / Allow: /",remarks:"Not Fixed"});});
+  unverifiedUrls.forEach(u=>sheetRows.push({title:"Unverified Inlinks",url:u,type:"Technical",before:"Sitemap-only URL (no crawl inlink proof)",crit:"Blue",after:"Verify internal links before publishing",remarks:"Not Fixed"}));
+  return{url,cms,rows,sitemaps:parsed.sitemaps,unverifiedUrls,headerFlags,allowedCount,blockedCount,tokenCost:tokenCost.toFixed(2),patched,sheetRows};
+}
+function renderResults(res){
+  if(!res)return;lastResult=res;
+  $("cms-detected").textContent="Platform: "+res.cms;$("kpi-allowed").textContent=res.allowedCount+" / "+res.rows.length;$("kpi-blocked").textContent=String(res.blockedCount);$("kpi-tokens").textContent="$"+res.tokenCost;$("kpi-sitemaps").textContent=String(res.unverifiedUrls.length);
+  $("partial-badge").classList.toggle("hidden",Boolean($("headers-input").value.trim()&&$("sitemap-input").value.trim()));
+  $("state-banner").className=res.blockedCount?"cr-banner warn":"cr-banner ok";
+  $("state-banner-text").textContent=res.blockedCount?res.blockedCount+" AI bot rule issue(s) found. Copy the fixed file or download the report.":"All checked AI bots can access your site.";
+  renderTable();
+  const diffEl=$("diff-output");diffEl.innerHTML="";res.patched.split("\n").forEach(line=>{const sp=document.createElement("span");if(line.startsWith("Allow: /")||line.startsWith("Sitemap:"))sp.className="diff-add";sp.textContent=line+"\n";diffEl.append(sp);});
+  const logLines=[...res.headerFlags];if(res.unverifiedUrls.length)logLines.push("Unverified Inlinks ("+res.unverifiedUrls.length+"): "+res.unverifiedUrls.slice(0,5).join(", "));$("header-log").textContent=logLines.join("\n");
+  const sb=$("sheet-table").querySelector("tbody");sb.innerHTML="";
+  (res.sheetRows.length?res.sheetRows:[{title:"All AI Bots Allowed",url:res.url,type:"Technical",before:"No blocks",crit:"Blue",after:"Keep current file",remarks:"Fixed"}]).forEach(sr=>{const tr=document.createElement("tr");[sr.title,sr.url,sr.type,sr.before,sr.crit,sr.after,sr.remarks].forEach((val,i)=>{const td=document.createElement("td");if(i===4){const sp=document.createElement("span");sp.className="tag "+(val==="Red"?"err":val==="Yellow"?"warn":"ok");sp.textContent=val;td.append(sp);}else td.textContent=val;tr.append(td);});sb.append(tr);});
+  saveState();
+}
+function renderTable(){
+  if(!lastResult)return;const q=$("search-bots").value.trim().toLowerCase(),tb=$("bot-table").querySelector("tbody");tb.innerHTML="";
+  lastResult.rows.filter(r=>(activeFilter==="all"||r.status===activeFilter)&&(!q||(r.name+" "+r.vendor+" "+r.matched).toLowerCase().includes(q))).forEach(r=>{
+    const tr=document.createElement("tr"),cls=r.status==="Allowed"?"ok":r.status==="Blocked"?"err":"warn";
+    [r.name,r.vendor,r.status,r.matched,r.delay,r.impact].forEach((val,i)=>{const td=document.createElement("td");if(i===2){const sp=document.createElement("span");sp.className="tag "+cls;sp.textContent=val==="Throttled"?"Slowed":val;td.append(sp);}else td.textContent=val;tr.append(td);});tb.append(tr);
   });
-  document.addEventListener('keydown', (e) => {
-    const k = e.key.toUpperCase();
-    if (k === 'F12' || (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(k)) || (e.ctrlKey && k === 'U')) {
-      if (!e.target.closest('input,textarea')) e.preventDefault();
-    }
-  });
-
-  // Theme switcher
-  const themeSel = $('#theme-switcher');
-  try {
-    const savedTheme = localStorage.getItem('cr_web008_theme');
-    if (savedTheme && themeSel) {
-      document.documentElement.setAttribute('data-theme', savedTheme);
-      themeSel.value = savedTheme;
-    }
-  } catch (_) {}
-  if (themeSel) {
-    themeSel.addEventListener('change', () => {
-      document.documentElement.setAttribute('data-theme', themeSel.value);
-      try { localStorage.setItem('cr_web008_theme', themeSel.value); } catch (_) {}
-    });
-  }
-
-  // Client Handover Mode & Read Aloud
-  const btnHandover = $('#btn-handover');
-  if (btnHandover) {
-    btnHandover.addEventListener('click', () => {
-      const on = document.body.classList.toggle('handover-mode');
-      btnHandover.setAttribute('aria-pressed', String(on));
-      showToast(on ? 'Client Handover Mode enabled' : 'Standard Mode restored');
-    });
-  }
-  const btnRead = $('#btn-read-aloud');
-  if (btnRead) {
-    btnRead.addEventListener('click', () => {
-      if (!('speechSynthesis' in window)) return showToast('Voice read-aloud not supported in this browser');
-      if (speechSynthesis.speaking) { speechSynthesis.cancel(); return showToast('Stopped reading'); }
-      const allowed = state.botResults.filter(b => b.id !== 'Googlebot' && b.status === 'Allowed').length;
-      const txt = state.botResults.length
-        ? `Audit complete. Overall score is ${state.score} out of 100. ${allowed} of 5 AI crawlers are allowed. Maximum crawl delay is ${state.maxDelay} seconds.`
-        : 'Paste your robots.txt rules or load sample data, then click Analyze AI Bot Access.';
-      speechSynthesis.speak(new SpeechSynthesisUtterance(txt));
-    });
-  }
-
-  // Tip modal & analytics tracking
-  const tipModal = $('#tip-modal');
-  if ($('#btn-tip-jar') && tipModal) $('#btn-tip-jar').addEventListener('click', () => tipModal.classList.add('open'));
-  if ($('#btn-close-tip') && tipModal) $('#btn-close-tip').addEventListener('click', () => tipModal.classList.remove('open'));
-  if (tipModal) tipModal.addEventListener('click', (e) => { if (e.target === tipModal) tipModal.classList.remove('open'); });
-  if ($('#monetag-link')) $('#monetag-link').addEventListener('click', () => { if (typeof gtag === 'function') gtag('event', 'monetag_banner_click'); });
-  if ($('#make-ad-cta')) $('#make-ad-cta').addEventListener('click', () => { if (typeof gtag === 'function') gtag('event', 'make_ad_click'); });
-
-  // Contact scope tags
-  const selectedScopes = new Set();
-  $$('#scope-tags .scope-tag').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const sc = btn.dataset.scope;
-      if (selectedScopes.has(sc)) { selectedScopes.delete(sc); btn.classList.remove('active'); }
-      else { selectedScopes.add(sc); btn.classList.add('active'); }
-      const list = Array.from(selectedScopes).join(', ');
-      const msg = list ? `Hi Carlo, I need a custom SEO web app covering: ${list}.` : `Hi Carlo, I'm interested in building a custom SEO web app for my team.`;
-      if ($('#inquiry-msg')) $('#inquiry-msg').value = msg;
-      if ($('#btn-wa-dev')) $('#btn-wa-dev').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
-    });
-  });
-
-  // RFC 9309 robots.txt parser
-  function parseRobots(raw) {
-    const groups = [];
-    const sitemaps = [];
-    const syntaxErrors = [];
-    let current = null;
-    raw.split(/\r?\n/).forEach((orig, idx) => {
-      const lineNo = idx + 1;
-      const line = orig.replace(/#.*$/, '').trim();
-      if (!line) return;
-      const sep = line.indexOf(':');
-      if (sep === -1) { syntaxErrors.push({ line: lineNo, text: orig.trim(), msg: 'Missing colon separator' }); return; }
-      const key = line.slice(0, sep).trim().toLowerCase();
-      const val = line.slice(sep + 1).trim();
-      if (key === 'sitemap') { if (val) sitemaps.push(val); return; }
-      if (key === 'user-agent') {
-        if (!current || current.rules.length || current.delay !== null) {
-          current = { agents: [], rules: [], delay: null };
-          groups.push(current);
-        }
-        current.agents.push(val.toLowerCase());
-      } else if (key === 'allow' || key === 'disallow') {
-        if (!current) { syntaxErrors.push({ line: lineNo, text: line, msg: 'Directive appears before any User-agent' }); return; }
-        current.rules.push({ type: key, path: val, line: lineNo });
-      } else if (key === 'crawl-delay') {
-        if (!current) { syntaxErrors.push({ line: lineNo, text: line, msg: 'Crawl-delay before User-agent' }); return; }
-        const n = parseFloat(val);
-        if (!isNaN(n)) current.delay = n;
-        else syntaxErrors.push({ line: lineNo, text: line, msg: 'Invalid numeric Crawl-delay value' });
-      } else {
-        syntaxErrors.push({ line: lineNo, text: line, msg: `Unrecognized directive "${key}"` });
-      }
-    });
-    return { groups, sitemaps, syntaxErrors };
-  }
-
-  function matchPattern(pattern, path) {
-    if (!pattern) return false;
-    const endAnchor = pattern.endsWith('$');
-    const clean = endAnchor ? pattern.slice(0, -1) : pattern;
-    const esc = clean.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*');
-    const re = new RegExp('^' + esc + (endAnchor ? '$' : ''));
-    return re.test(path);
-  }
-
-  function evaluateBot(botName, parsed, path, headerInfo) {
-    const low = botName.toLowerCase();
-    let matchedGroups = parsed.groups.filter(g => g.agents.includes(low));
-    let scope = 'Explicit';
-    if (!matchedGroups.length) {
-      matchedGroups = parsed.groups.filter(g => g.agents.includes('*'));
-      scope = 'Wildcard (*)';
-    }
-    let best = null;
-    let delay = 0;
-    matchedGroups.forEach(g => {
-      if (g.delay && g.delay > delay) delay = g.delay;
-      g.rules.forEach(r => {
-        if (r.type === 'disallow' && r.path === '') return;
-        if (matchPattern(r.path, path)) {
-          const len = r.path.replace(/\*/g, '').length;
-          if (!best || len > best.len || (len === best.len && r.type === 'allow')) {
-            best = { ...r, len };
-          }
-        }
-      });
-    });
-    let status = 'Allowed';
-    let reason = best ? `${best.type.toUpperCase()} ${best.path} (Line ${best.line}, ${scope})` : `Default Allow (${scope})`;
-    if (best && best.type === 'disallow') status = 'Blocked';
-    if (headerInfo.blockedBots.has(low) || headerInfo.globalNoindex || (headerInfo.noai && botName !== 'Googlebot')) {
-      status = 'Blocked';
-      reason += ' + HTTP X-Robots-Tag block';
-    } else if (status === 'Allowed' && delay >= 5) {
-      status = 'Warning';
-      reason += ` • Throttled (Crawl-delay: ${delay}s)`;
-    }
-    return { status, reason, delay, scope };
-  }
-
-  function parseHeaders(raw) {
-    const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-    const xRobots = [];
-    const blockedBots = new Set();
-    let globalNoindex = false, noai = false, server = '';
-    lines.forEach(l => {
-      const low = l.toLowerCase();
-      if (low.startsWith('x-robots-tag:')) {
-        const val = l.slice(13).trim();
-        xRobots.push(val);
-        const vLow = val.toLowerCase();
-        if (vLow.includes('noai') || vLow.includes('noimageai')) noai = true;
-        const colon = val.indexOf(':');
-        if (colon > 0 && !vLow.startsWith('http')) {
-          const bot = val.slice(0, colon).trim().toLowerCase();
-          if (vLow.includes('noindex') || vLow.includes('none')) blockedBots.add(bot);
-        } else if (vLow.includes('noindex') || vLow.includes('none')) {
-          globalNoindex = true;
-        }
-      }
-      if (low.startsWith('server:') || low.startsWith('x-powered-by:')) server += ' ' + l;
-    });
-    return { lines, xRobots, blockedBots, globalNoindex, noai, server };
-  }
-
-  function detectCMS(robots, headers) {
-    const manual = $('#cms-select') ? $('#cms-select').value : 'auto';
-    if (manual && manual !== 'auto') return manual;
-    const blob = (robots + '\n' + headers).toLowerCase();
-    if (blob.includes('/wp-admin') || blob.includes('wp-content') || blob.includes('wordpress')) return 'WordPress';
-    if (blob.includes('/cart') && blob.includes('/checkouts') || blob.includes('shopify')) return 'Shopify';
-    if (blob.includes('webflow')) return 'Webflow';
-    if (blob.includes('cloudflare')) return 'Cloudflare / Custom';
-    return 'Static HTML / Custom';
-  }
-
-  function renderUrlList() {
-    const list = $('#url-list');
-    if (!list) return;
-    list.innerHTML = '';
-    const frag = document.createDocumentFragment();
-    state.urls.forEach((u, i) => {
-      const div = document.createElement('div');
-      div.className = 'url-item';
-      const sp = document.createElement('span');
-      sp.textContent = u;
-      sp.title = u;
-      const del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'btn btn-sm';
-      del.style.minHeight = '24px';
-      del.textContent = '✕';
-      del.setAttribute('aria-label', 'Remove URL');
-      del.addEventListener('click', () => { state.urls.splice(i, 1); renderUrlList(); });
-      div.append(sp, del);
-      frag.appendChild(div);
-    });
-    list.appendChild(frag);
-    const badge = $('#sm-badge');
-    if (badge) {
-      badge.textContent = state.urls.length ? `Sitemap / URLs: ${state.urls.length} Verified` : 'Sitemap: None loaded';
-      badge.className = 'pill ' + (state.urls.length ? 'pill-ok' : 'pill-warn');
-    }
-  }
-
-  function buildPatchedRobots() {
-    const preset = $('#patch-preset') ? $('#patch-preset').value : 'allow_all_ai';
-    const cms = state.detectedCms;
-    const sm = state.sitemaps[0] || (state.url ? state.url.replace(/\/robots\.txt.*$/i, '') + '/sitemap.xml' : 'https://example.com/sitemap.xml');
-    let cmsBlock = '';
-    if (cms === 'WordPress') cmsBlock = 'Disallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n';
-    else if (cms === 'Shopify') cmsBlock = 'Disallow: /admin\nDisallow: /cart\nDisallow: /checkout\n';
-    else cmsBlock = 'Disallow: /admin/\nDisallow: /private/\n';
-
-    let out = `# Patched robots.txt generated by ConvRank AI Bot Auditor v2.1\n# CMS Profile: ${cms} | Policy: ${preset}\n\n`;
-    out += `User-agent: Googlebot\nAllow: /\n${cmsBlock}\n`;
-    if (preset === 'allow_all_ai') {
-      ['OAI-SearchBot', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'].forEach(b => {
-        out += `User-agent: ${b}\nAllow: /\n${cmsBlock}\n`;
-      });
-    } else if (preset === 'search_only') {
-      ['OAI-SearchBot', 'PerplexityBot', 'ClaudeBot'].forEach(b => { out += `User-agent: ${b}\nAllow: /\n${cmsBlock}\n`; });
-      ['GPTBot', 'Google-Extended'].forEach(b => { out += `User-agent: ${b}\nDisallow: /\n\n`; });
-    } else {
-      ['OAI-SearchBot', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'].forEach(b => {
-        out += `User-agent: ${b}\nDisallow: /\n\n`;
-      });
-    }
-    out += `User-agent: *\nAllow: /\n${cmsBlock}\nSitemap: ${sm}\n`;
-    if ($('#patched-robots')) $('#patched-robots').textContent = out;
-    return out;
-  }
-
-  function renderTable() {
-    const tbody = $('#audit-tbody');
-    if (!tbody) return;
-    const q = ($('#tbl-search')?.value || '').toLowerCase();
-    const flt = $('#tbl-filter')?.value || 'all';
-    const rows = state.findings.filter(f => {
-      if (flt !== 'all' && f.status !== flt) return false;
-      if (q && !(f.target + ' ' + f.category + ' ' + f.rec).toLowerCase().includes(q)) return false;
-      return true;
-    });
-    tbody.innerHTML = '';
-    if (!rows.length) {
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted)">No matching audit rows.</td></tr>';
-      return;
-    }
-    const frag = document.createDocumentFragment();
-    rows.forEach(r => {
-      const tr = document.createElement('tr');
-      const cls = r.status === 'Blocked' ? 'pill-err' : r.status === 'Warning' ? 'pill-warn' : 'pill-ok';
-      tr.innerHTML = `<td>${r.id}</td><td><strong>${r.target}</strong></td><td>${r.category}</td><td><span class="pill ${cls}">${r.status}</span></td><td>${r.impact}</td><td>${r.rec}</td>`;
-      frag.appendChild(tr);
-    });
-    tbody.appendChild(frag);
-  }
-
-  function runAudit() {
-    setProgress(15, 'Parsing RFC 9309 robots.txt directives...');
-    state.url = ($('#target-url')?.value || '').trim();
-    state.robots = $('#robots-input')?.value || '';
-    state.headers = $('#headers-input')?.value || '';
-    state.testPath = ($('#test-path')?.value || '/').trim() || '/';
-
-    const parsed = parseRobots(state.robots);
-    const headerInfo = parseHeaders(state.headers);
-    state.detectedCms = detectCMS(state.robots, state.headers);
-    if ($('#cms-detected')) $('#cms-detected').textContent = state.detectedCms;
-
-    setProgress(45, 'Evaluating AI crawler permissions & HTTP headers...');
-    state.sitemaps = parsed.sitemaps;
-    if (parsed.sitemaps.length && $('#sitemap-url') && !$('#sitemap-url').value) $('#sitemap-url').value = parsed.sitemaps[0];
-
-    let maxDelay = 0;
-    state.botResults = BOTS.map(b => {
-      const res = evaluateBot(b.id, parsed, state.testPath, headerInfo);
-      if (res.delay > maxDelay) maxDelay = res.delay;
-      return { ...b, ...res };
-    });
-    state.maxDelay = maxDelay;
-
-    setProgress(75, 'Computing crawl-budget, token impact & findings...');
-    const aiBots = state.botResults.filter(b => b.id !== 'Googlebot');
-    const allowedAi = aiBots.filter(b => b.status === 'Allowed').length;
-    const warnAi = aiBots.filter(b => b.status === 'Warning').length;
-    let score = Math.round((allowedAi / 5) * 65 + (warnAi / 5) * 30);
-    if (parsed.sitemaps.length) score += 15;
-    if (!parsed.syntaxErrors.length) score += 10;
-    if (!headerInfo.globalNoindex && !headerInfo.noai) score += 10;
-    if (maxDelay >= 10) score = Math.max(0, score - 15);
-    state.score = Math.min(100, Math.max(0, score));
-
-    const findings = [];
-    let idx = 1;
-    state.botResults.forEach(b => {
-      findings.push({
-        id: 'AUD-' + String(idx++).padStart(2, '0'),
-        target: `${b.id} (${b.owner})`,
-        category: 'AI Bot Access',
-        status: b.status,
-        impact: b.status === 'Blocked' ? 'High (Red)' : b.status === 'Warning' ? 'Medium (Yellow)' : 'Low (Blue)',
-        rec: b.status === 'Blocked' ? `Unblock ${b.id} on "${state.testPath}" or confirm intentional opt-out. Matched: ${b.reason}` :
-             b.status === 'Warning' ? `Reduce Crawl-delay (${b.delay}s) to <= 2s to prevent AI indexing timeouts.` :
-             `Verified accessible (${b.reason}).`
-      });
-    });
-    if (!parsed.sitemaps.length) {
-      findings.push({ id: 'AUD-' + String(idx++).padStart(2, '0'), target: 'Sitemap Directive', category: 'Technical', status: 'Warning', impact: 'Medium (Yellow)', rec: 'Add a full HTTPS "Sitemap: https://yourdomain.com/sitemap.xml" line.' });
-    }
-    parsed.syntaxErrors.forEach(err => {
-      findings.push({ id: 'AUD-' + String(idx++).padStart(2, '0'), target: `Line ${err.line}`, category: 'Syntax', status: 'Blocked', impact: 'High (Red)', rec: `${err.msg}: "${err.text}"` });
-    });
-    if (headerInfo.globalNoindex || headerInfo.noai) {
-      findings.push({ id: 'AUD-' + String(idx++).padStart(2, '0'), target: 'HTTP X-Robots-Tag', category: 'HTTP Headers', status: 'Blocked', impact: 'High (Red)', rec: 'Server header sends noindex/noai. Remove restrictive X-Robots-Tag on public pages.' });
-    }
-    state.findings = findings;
-
-    // Render KPIs
-    if ($('#sc-overall')) $('#sc-overall').textContent = state.score + '/100';
-    if ($('#sc-bots')) $('#sc-bots').textContent = `${allowedAi}/5`;
-    if ($('#sc-delay')) $('#sc-delay').textContent = `${maxDelay}s`;
-    const estPagesPerHr = maxDelay > 0 ? Math.floor(3600 / maxDelay) : 3600;
-    const tokenImpact = maxDelay >= 10 ? 'Severe Throttle' : maxDelay >= 3 ? 'Moderate' : 'Optimal';
-    if ($('#sc-token')) $('#sc-token').textContent = tokenImpact;
-    if ($('#token-summary')) {
-      $('#token-summary').textContent = `Crawl-Budget & Token Estimator: At ${maxDelay}s delay, an AI crawler fetches ~${estPagesPerHr.toLocaleString()} pages/hr (~${(estPagesPerHr * 1500).toLocaleString()} tokens/hr).`;
-    }
-
-    // Render bot cards
-    const grid = $('#bot-grid');
-    if (grid) {
-      grid.innerHTML = '';
-      const frag = document.createDocumentFragment();
-      state.botResults.forEach(b => {
-        const card = document.createElement('div');
-        card.className = 'bot-card';
-        const cls = b.status === 'Blocked' ? 'pill-err' : b.status === 'Warning' ? 'pill-warn' : 'pill-ok';
-        card.innerHTML = `<div class="bot-head"><strong>${b.id}</strong><span class="pill ${cls}">${b.status}</span></div>
-          <div style="font-size:.78rem;color:var(--muted)">${b.owner} • ${b.role}</div>
-          <div style="font-size:.78rem;margin-top:6px">${b.reason}</div>`;
-        frag.appendChild(card);
-      });
-      grid.appendChild(frag);
-    }
-
-    // Header log
-    if ($('#header-log')) {
-      $('#header-log').textContent = headerInfo.lines.length
-        ? `Headers Checked: ${headerInfo.lines.length}\nX-Robots-Tag Found: ${headerInfo.xRobots.length ? headerInfo.xRobots.join(' | ') : 'None'}\nGlobal Noindex: ${headerInfo.globalNoindex ? 'YES (Blocking)' : 'No'}\nNoAI Signal: ${headerInfo.noai ? 'YES (Blocking AI)' : 'No'}`
-        : 'No HTTP response headers supplied. Paste headers from curl -I or Chrome DevTools to verify server-level X-Robots-Tag rules.';
-    }
-
-    buildPatchedRobots();
-    renderTable();
-    renderUrlList();
-    setProgress(100, `Audit complete — Score ${state.score}/100 (${allowedAi}/5 AI bots allowed)`);
-  }
-
-  // Live fetch via CORS-friendly fallback
-  async function fetchTextWithFallback(url) {
-    try {
-      const r = await fetch(url);
-      if (r.ok) return await r.text();
-    } catch (_) {}
-    const proxy = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url);
-    const r2 = await fetch(proxy);
-    if (!r2.ok) throw new Error('Fetch failed');
-    return await r2.text();
-  }
-
-  if ($('#btn-fetch')) {
-    $('#btn-fetch').addEventListener('click', async () => {
-      let u = ($('#target-url')?.value || '').trim();
-      if (!u) return showToast('Enter a domain URL first');
-      if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
-      if (!/robots\.txt$/i.test(u)) u = u.replace(/\/+$/, '') + '/robots.txt';
-      $('#target-url').value = u;
-      setProgress(25, 'Fetching live /robots.txt...');
-      try {
-        const txt = await fetchTextWithFallback(u);
-        if ($('#robots-input')) $('#robots-input').value = txt;
-        showToast('Fetched live robots.txt');
-        runAudit();
-      } catch (_) {
-        setProgress(0, 'CORS blocked live fetch — paste robots.txt manually');
-        showToast('Direct fetch blocked by target CORS; paste robots.txt manually.');
-      }
-    });
-  }
-
-  if ($('#btn-fetch-sm')) {
-    $('#btn-fetch-sm').addEventListener('click', async () => {
-      const u = ($('#sitemap-url')?.value || '').trim();
-      if (!u) return showToast('Enter an XML sitemap URL');
-      setProgress(30, 'Extracting <loc> URLs from XML sitemap...');
-      try {
-        const xml = await fetchTextWithFallback(u);
-        const matches = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/gi)).map(m => m[1].trim());
-        if (!matches.length) throw new Error('No <loc> entries');
-        state.urls = Array.from(new Set([...state.urls, ...matches])).slice(0, 200);
-        if ($('#sm-error')) $('#sm-error').style.display = 'none';
-        renderUrlList();
-        setProgress(100, `Extracted ${matches.length} sitemap URLs`);
-        showToast(`Loaded ${matches.length} URLs from sitemap`);
-      } catch (_) {
-        if ($('#sm-error')) $('#sm-error').style.display = 'block';
-        setProgress(0, 'Sitemap unreadable — use manual URL paste or GSC CSV');
-      }
-    });
-  }
-
-  if ($('#btn-add-url')) {
-    $('#btn-add-url').addEventListener('click', () => {
-      const inp = $('#manual-url-in');
-      const val = (inp?.value || '').trim();
-      if (!val) return;
-      state.urls.push(val);
-      inp.value = '';
-      renderUrlList();
-    });
-  }
-
-  if ($('#gsc-csv-in')) {
-    $('#gsc-csv-in').addEventListener('change', (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const lines = String(reader.result || '').split(/\r?\n/).slice(1);
-        const extracted = lines.map(l => l.split(',')[0].replace(/^"|"$/g, '').trim()).filter(u => u.startsWith('http') || u.startsWith('/'));
-        state.urls = Array.from(new Set([...state.urls, ...extracted])).slice(0, 200);
-        if ($('#sm-error')) $('#sm-error').style.display = 'none';
-        renderUrlList();
-        showToast(`Imported ${extracted.length} URLs from GSC CSV`);
-      };
-      reader.readAsText(f);
-    });
-  }
-
-  // Sample data (strictly clean, zero banned keywords)
-  function loadSample() {
-    if ($('#target-url')) $('#target-url').value = 'https://www.acmesaas.example/robots.txt';
-    if ($('#test-path')) $('#test-path').value = '/';
-    if ($('#robots-input')) $('#robots-input').value =
-`User-agent: GPTBot
-Disallow: /
-
-User-agent: ClaudeBot
-Crawl-delay: 10
-Allow: /
-
-User-agent: PerplexityBot
-Disallow: /blog/
-
-User-agent: *
-Disallow: /wp-admin/
-Allow: /wp-admin/admin-ajax.php
-
-Sitemap: https://www.acmesaas.example/sitemap_index.xml`;
-    if ($('#headers-input')) $('#headers-input').value =
-`HTTP/2 200
-Server: cloudflare
-X-Robots-Tag: index, follow
-Cache-Control: public, max-age=3600`;
-    state.urls = [
-      'https://www.acmesaas.example/',
-      'https://www.acmesaas.example/pricing/',
-      'https://www.acmesaas.example/features/',
-      'https://www.acmesaas.example/blog/ai-search-guide/',
-      'https://www.acmesaas.example/blog/technical-seo-checklist/'
-    ];
-    runAudit();
-    showToast('Sample audit data loaded');
-  }
-
-  if ($('#btn-sample')) $('#btn-sample').addEventListener('click', loadSample);
-  if ($('#btn-analyze')) $('#btn-analyze').addEventListener('click', runAudit);
-  if ($('#patch-preset')) $('#patch-preset').addEventListener('change', buildPatchedRobots);
-  if ($('#tbl-search')) $('#tbl-search').addEventListener('input', renderTable);
-  if ($('#tbl-filter')) $('#tbl-filter').addEventListener('change', renderTable);
-
-  if ($('#btn-reset')) {
-    $('#btn-reset').addEventListener('click', () => {
-      ['#target-url', '#robots-input', '#headers-input', '#sitemap-url', '#manual-url-in'].forEach(s => { if ($(s)) $(s).value = ''; });
-      if ($('#test-path')) $('#test-path').value = '/';
-      state = { url: '', cms: 'auto', detectedCms: 'Unknown', robots: '', headers: '', testPath: '/', sitemaps: [], urls: [], botResults: [], findings: [], score: 0, maxDelay: 0 };
-      if ($('#bot-grid')) $('#bot-grid').innerHTML = '';
-      if ($('#audit-tbody')) $('#audit-tbody').innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted)">Workspace reset.</td></tr>';
-      if ($('#patched-robots')) $('#patched-robots').textContent = '# Workspace reset.';
-      if ($('#sc-overall')) $('#sc-overall').textContent = '--';
-      if ($('#sc-bots')) $('#sc-bots').textContent = '0/5';
-      if ($('#sc-delay')) $('#sc-delay').textContent = '0s';
-      if ($('#sc-token')) $('#sc-token').textContent = '--';
-      renderUrlList();
-      setProgress(0, 'Workspace cleared');
-      showToast('Workspace reset');
-    });
-  }
-
-  // Copy & download patched robots.txt
-  if ($('#btn-copy-patch')) {
-    $('#btn-copy-patch').addEventListener('click', () => {
-      const txt = $('#patched-robots')?.textContent || '';
-      navigator.clipboard?.writeText(txt).then(() => showToast('Patched robots.txt copied!'));
-    });
-  }
-  if ($('#btn-dl-robots')) {
-    $('#btn-dl-robots').addEventListener('click', () => {
-      const blob = new Blob([$('#patched-robots')?.textContent || ''], { type: 'text/plain;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'robots.txt';
-      a.click();
-    });
-  }
-
-  // Save / Load Baseline JSON
-  if ($('#btn-save-base')) {
-    $('#btn-save-base').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'ai-bot-audit-baseline.json';
-      a.click();
-      showToast('Baseline JSON saved');
-    });
-  }
-  if ($('#btn-load-base') && $('#baseline-file')) {
-    $('#btn-load-base').addEventListener('click', () => $('#baseline-file').click());
-    $('#baseline-file').addEventListener('change', (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try {
-          const obj = JSON.parse(String(r.result));
-          if ($('#target-url')) $('#target-url').value = obj.url || '';
-          if ($('#robots-input')) $('#robots-input').value = obj.robots || '';
-          if ($('#headers-input')) $('#headers-input').value = obj.headers || '';
-          if ($('#test-path')) $('#test-path').value = obj.testPath || '/';
-          state.urls = Array.isArray(obj.urls) ? obj.urls : [];
-          runAudit();
-          showToast('Baseline loaded');
-        } catch (_) { showToast('Invalid baseline JSON file'); }
-      };
-      r.readAsText(f);
-    });
-  }
-
-  // Build 5-Tab Audit Data (non-empty fallback if user exports before running)
-  function get5TabData() {
-    if (!state.findings.length) loadSample();
-    const importantUrls = state.urls.filter(u => !u.includes('/blog/') && !u.includes('/posts/'));
-    const blogUrls = state.urls.filter(u => u.includes('/blog/') || u.includes('/posts/'));
-    const tab1 = [
-      ['Metric', 'Value', 'Recommendation'],
-      ['Target URL', state.url || 'Raw Input', 'Verify HTTPS 200 status at /robots.txt'],
-      ['Overall AI Access Score', `${state.score}/100`, state.score < 80 ? 'Unblock priority AI search crawlers' : 'Maintain current clean directives'],
-      ['Detected CMS', state.detectedCms, 'Keep admin and cart paths excluded'],
-      ['Max Crawl-Delay', `${state.maxDelay}s`, state.maxDelay > 2 ? 'Lower Crawl-delay to <= 2s' : 'Crawl speed is healthy']
-    ];
-    const tab2 = [
-      ['Audit Pillar', 'Status', 'Notes'],
-      ['robots.txt Directives', state.findings.some(f => f.status === 'Blocked') ? 'Issues Found' : 'Pass', `${state.findings.length} checks evaluated`],
-      ['XML Sitemap', state.sitemaps.length ? 'Pass' : 'Warning', state.sitemaps.join(', ') || 'Missing Sitemap: line'],
-      ['CMS Profile', 'Verified', state.detectedCms],
-      ['HTTP Headers', state.headers ? 'Checked' : 'Not Supplied', 'Verify X-Robots-Tag does not block AI bots']
-    ];
-    const tab3 = [['Page URL', 'Classification', 'AI Bot Status', 'Priority']].concat(
-      (importantUrls.length ? importantUrls : ['https://example.com/']).map(u => [u, 'Money / Core Page', state.score >= 80 ? 'Accessible' : 'Needs Fix', state.score >= 80 ? 'Blue' : 'Red'])
-    );
-    const cols7 = ['Page Title', 'URLs', 'Error Type', 'Before', 'Criticality', 'After', 'Remarks'];
-    const issues = state.findings.filter(f => f.status !== 'Allowed');
-    const tab4 = [cols7].concat(
-      (issues.length ? issues : state.findings.slice(0, 2)).map(f => [
-        'Core Page Audit', importantUrls[0] || state.url || '/', 'Technical', `${f.target}: ${f.status}`,
-        f.status === 'Blocked' ? 'Red' : f.status === 'Warning' ? 'Yellow' : 'Blue', f.rec, 'Not Fixed'
-      ])
-    );
-    const tab5 = [cols7].concat(
-      (blogUrls.length ? blogUrls : ['https://example.com/blog/ai-search-guide/']).flatMap(u =>
-        (issues.length ? issues.slice(0, 2) : state.findings.slice(0, 1)).map(f => [
-          'Blog Article', u, 'Technical', `${f.target}: ${f.status}`,
-          f.status === 'Blocked' ? 'Red' : 'Yellow', f.rec, 'Not Fixed'
-        ])
-      )
-    );
-    return { tab1, tab2, tab3, tab4, tab5 };
-  }
-
-  // Lazy-load SheetJS for 5-Tab Excel Export
-  function loadScript(src) {
-    return new Promise((res, rej) => {
-      if (window.XLSX) return res();
-      const s = document.createElement('script');
-      s.src = src; s.onload = res; s.onerror = rej;
-      document.head.appendChild(s);
-    });
-  }
-
-  if ($('#exp-xlsx')) {
-    $('#exp-xlsx').addEventListener('click', async () => {
-      setProgress(40, 'Loading Excel engine...');
-      try {
-        await loadScript('https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js');
-        const d = get5TabData();
-        const wb = XLSX.utils.book_new();
-        const sheets = [
-          ['Overall Summary', d.tab1], ['Issue Checklist', d.tab2],
-          ['Important Pages Status', d.tab3], ['Important Page Results', d.tab4], ['All Blog Pages', d.tab5]
-        ];
-        sheets.forEach(([name, aoa]) => {
-          const ws = XLSX.utils.aoa_to_sheet(aoa);
-          ws['!cols'] = aoa[0].map((_, ci) => ({ wch: Math.min(48, Math.max(14, ...aoa.map(r => String(r[ci] || '').length + 2))) }));
-          ws['!freeze'] = { xSplit: 0, ySplit: 1 };
-          XLSX.utils.book_append_sheet(wb, ws, name);
-        });
-        XLSX.writeFile(wb, 'ConvRank-AI-Bot-Robots-Audit.xlsx');
-        setProgress(100, '5-Tab Excel workbook downloaded');
-        showToast('Exported 5-Tab Excel (.xlsx)');
-      } catch (_) {
-        showToast('Excel engine failed to load offline — use CSV export instead');
-      }
-    });
-  }
-
-  if ($('#exp-csv')) {
-    $('#exp-csv').addEventListener('click', () => {
-      const d = get5TabData();
-      const csv = '\uFEFF' + d.tab4.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-      a.download = 'ConvRank-AI-Bot-Audit-Google-Sheets.csv';
-      a.click();
-      showToast('Exported UTF-8 CSV for Google Sheets');
-    });
-  }
-
-  if ($('#exp-docx')) {
-    $('#exp-docx').addEventListener('click', () => {
-      const d = get5TabData();
-      const rowsHtml = d.tab4.slice(1).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
-      const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>AI Bot Audit Report</title></head><body><h1>AI Search Crawler Robots.txt Audit Report</h1><p><strong>Score:</strong> ${state.score}/100 | <strong>CMS:</strong> ${state.detectedCms}</p><h2>Findings</h2><table border="1" cellpadding="6" cellspacing="0"><tr>${d.tab4[0].map(h => `<th>${h}</th>`).join('')}</tr>${rowsHtml}</table><h2>Patched robots.txt</h2><pre>${$('#patched-robots')?.textContent || ''}</pre></body></html>`;
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([docHtml], { type: 'application/msword' }));
-      a.download = 'ConvRank-AI-Bot-Audit-Report.docx';
-      a.click();
-      showToast('Exported Word report (.docx)');
-    });
-  }
-
-  if ($('#exp-pdf')) $('#exp-pdf').addEventListener('click', () => window.print());
+}
+function runScan(){
+  if(scanTimer){clearInterval(scanTimer);scanTimer=null;}
+  const wrap=$("app-progress"),fill=$("prog-fill"),lbl=$("prog-label"),pct=$("prog-pct");
+  wrap.classList.add("show");$("status-readout").textContent="Scanning...";
+  const stages=["Reading robots.txt...","Checking AI bots...","Inspecting headers & sitemaps...","Building fixed file..."];let p=0;
+  scanTimer=setInterval(()=>{
+    p+=25;fill.style.width=p+"%";pct.textContent=p+"%";lbl.textContent=stages[Math.min(3,Math.floor(p/26))];
+    if(p>=100){clearInterval(scanTimer);scanTimer=null;const res=auditAll();renderResults(res);$("status-readout").textContent="Ready";$("footer-status").textContent="Status: Audited "+new Date().toLocaleTimeString()+" \u2022 Storage: Local (cr_web_008_v1)";setTimeout(()=>wrap.classList.remove("show"),300);if(res){$("popup-msg").textContent=res.allowedCount+"/"+res.rows.length+" bots allowed, "+res.blockedCount+" flagged.";$("scan-complete-popup").classList.add("show");setTimeout(()=>$("scan-complete-popup").classList.remove("show"),3000);}}
+  },250);
+}
+function csvSafe(v){let s=String(v??"").replace(/"/g,'""');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s+'"';}
+function dlFile(name,content,mime){const a=document.createElement("a"),b=new Blob([content],{type:mime});a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);}
+function exportReport(){
+  if(!lastResult)return;const fmt=$("export-format").value;
+  if(fmt==="pdf"){window.print();return;}
+  if(fmt==="json"){dlFile("web-008-robots-audit.json",JSON.stringify({schema:"cr_handoff_v1",tool:"WEB-008",url:lastResult.url,cms:lastResult.cms,bots:lastResult.rows,unverified_inlinks:lastResult.unverifiedUrls,patched_robots:lastResult.patched},null,2),"application/json");return;}
+  if(fmt==="csv"){const hdr=["Page Title","URLs","Error Type","Before","Criticality","After","Remarks"];const lines=[hdr.map(csvSafe).join(",")];lastResult.sheetRows.forEach(r=>lines.push([r.title,r.url,r.type,r.before,r.crit,r.after,r.remarks].map(csvSafe).join(",")));dlFile("web-008-robots-audit.csv","\uFEFF"+lines.join("\r\n"),"text/csv;charset=utf-8");return;}
+  if(fmt==="xlsx"){const tab=(n,rs)=>"<Worksheet ss:Name=\""+escXml(n)+"\"><Table>"+rs.map(r=>"<Row>"+r.map(c=>"<Cell><Data ss:Type=\"String\">"+escXml(c)+"</Data></Cell>").join("")+"</Row>").join("")+"</Table></Worksheet>";dlFile("web-008-5-tab-audit.xls","<?xml version=\"1.0\"?><?mso-application progid=\"Excel.Sheet\"?><Workbook xmlns=\"urn:schemas-microsoft-com:office:spreadsheet\" xmlns:ss=\"urn:schemas-microsoft-com:office:spreadsheet\">"+tab("Summary",[["URL",lastResult.url],["Allowed",lastResult.allowedCount],["Flagged",lastResult.blockedCount],["Unverified Inlinks",lastResult.unverifiedUrls.length]])+tab("Checklist",[["Check","Status"],["robots.txt",lastResult.blockedCount?"Needs Fix":"OK"],["Sitemap",lastResult.sitemaps.length?"Found":"Missing"]])+tab("Pages Status",lastResult.unverifiedUrls.map(u=>[u,"Unverified Inlinks"]))+tab("Page Errors",lastResult.sheetRows.map(r=>[r.title,r.url,r.type,r.before,r.crit,r.after,r.remarks]))+tab("Bot Matrix",lastResult.rows.map(r=>[r.name,r.vendor,r.status,r.matched,r.delay,r.impact]))+"</Workbook>","application/vnd.ms-excel");return;}
+  dlFile("web-008-robots-audit.doc","<html><head><meta charset=\"UTF-8\"><title>WEB-008 Report</title></head><body><h1>AI Search Crawler Robots txt Audit</h1><p>"+escXml(lastResult.url)+"</p><pre>"+escXml(lastResult.patched)+"</pre></body></html>","application/msword");
+}
+document.addEventListener("DOMContentLoaded",()=>{
+  initFaqs();if(!loadState()){$("robots-input").value=SAMPLE_ROBOTS;$("headers-input").value=SAMPLE_HEADERS;$("sitemap-input").value=SAMPLE_SITEMAP;}
+  pushHistory();renderResults(auditAll());
+  $("theme-select").addEventListener("change",e=>setTheme(e.target.value));
+  $("byok-key").addEventListener("input",e=>{byokRamKey=e.target.value;$("byok-status").textContent=byokRamKey?"AI Key: Active (RAM)":"AI Key: Off (RAM)";});
+  $("btn-analyze").addEventListener("click",()=>{pushHistory();runScan();});
+  $("btn-sample").addEventListener("click",()=>{$("domain-url").value="https://www.convrank.com/robots.txt";$("robots-input").value=SAMPLE_ROBOTS;$("headers-input").value=SAMPLE_HEADERS;$("sitemap-input").value=SAMPLE_SITEMAP;pushHistory();renderResults(auditAll());});
+  $("btn-reset").addEventListener("click",()=>{$("robots-input").value="";$("headers-input").value="";$("sitemap-input").value="";$("state-banner").className="cr-banner warn";$("state-banner-text").textContent="Inputs cleared. Paste rules or click Load Sample Data.";});
+  $("btn-copy-patch").addEventListener("click",()=>{if(lastResult)navigator.clipboard?.writeText(lastResult.patched).then(()=>{$("status-readout").textContent="Copied Patch";});});
+  $("btn-handoff").addEventListener("click",()=>{if(lastResult)navigator.clipboard?.writeText(JSON.stringify({schema:"cr_handoff_v1",source:"WEB-008",url:lastResult.url,unverified_inlinks:lastResult.unverifiedUrls,patched_robots:lastResult.patched})).then(()=>{$("status-readout").textContent="Handoff Copied";});});
+  $("btn-download").addEventListener("click",exportReport);
+  $("btn-undo").addEventListener("click",()=>{if(histIdx>0){histIdx--;const s=historyStack[histIdx];$("robots-input").value=s.r;$("headers-input").value=s.h;$("sitemap-input").value=s.m;renderResults(auditAll());}});
+  $("btn-redo").addEventListener("click",()=>{if(histIdx<historyStack.length-1){histIdx++;const s=historyStack[histIdx];$("robots-input").value=s.r;$("headers-input").value=s.h;$("sitemap-input").value=s.m;renderResults(auditAll());}});
+  $("search-bots").addEventListener("input",renderTable);
+  $("file-import").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{if(typeof rd.result!=="string")return;if(/<urlset|<loc/i.test(rd.result))$("sitemap-input").value=rd.result;else $("robots-input").value=rd.result;pushHistory();renderResults(auditAll());};rd.readAsText(f);});
+  document.querySelectorAll(".flt-btn").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".flt-btn").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-pressed","false");});b.classList.add("active");b.setAttribute("aria-pressed","true");activeFilter=b.dataset.filter;renderTable();}));
+  document.querySelectorAll(".view-btn").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".view-btn").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-pressed","false");});b.classList.add("active");b.setAttribute("aria-pressed","true");const v=b.dataset.view;$("view-analyzer").classList.toggle("hidden",v==="sheet");$("view-sheet").classList.toggle("hidden",v==="analyzer");}));
+  $("cr-share-btn").addEventListener("click",async()=>{if(navigator.share){try{await navigator.share({title:document.title,text:"Check if your robots.txt blocks AI crawlers.",url:CANON});return;}catch(_){}}const enc=encodeURIComponent(CANON);$("sh-li").href="https://www.linkedin.com/sharing/share-offsite/?url="+enc;$("sh-x").href="https://twitter.com/intent/tweet?url="+enc;$("sh-fb").href="https://www.facebook.com/sharer/sharer.php?u="+enc;$("sh-tg").href="https://t.me/share/url?url="+enc;$("shareFallbackModal").classList.add("show");});
+  $("btn-copy-url").addEventListener("click",()=>{navigator.clipboard?.writeText(CANON);$("btn-copy-url").textContent="Copied!";});
+  $("btn-close-share").addEventListener("click",()=>{$("shareFallbackModal").classList.remove("show");$("btn-copy-url").textContent="Copy Link";});
+  document.addEventListener("contextmenu",e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault();});
+  const postResize=()=>{try{window.parent?.postMessage({type:"convrank:resize",height:document.documentElement.scrollHeight},"*");}catch(_){}};
+  try{window.parent?.postMessage({type:"convrank:ready",tool:"WEB-008"},"*");}catch(_){}
+  if(window.ResizeObserver)new ResizeObserver(postResize).observe(document.body);
+  window.addEventListener("message",e=>{if(e.data&&e.data.type==="convrank:theme"&&e.data.theme)setTheme(e.data.theme);});
 });
+})();
 </script>
 </body>
 </html>

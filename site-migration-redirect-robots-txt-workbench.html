@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moving or Redesigning Your Site Prevent SEO Traffic Drops</title>
+<meta name="description" content="Auto-match old URLs to new ones, catch redirect loops, write server redirect rules, and test robots.txt before launch.">
+<link rel="canonical" href="https://www.convrank.com/site-migration-redirect-robots-txt-workbench">
+<link rel="icon" type="image/x-icon" href="/assets/brand/convrank-logo.ico">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/convrank-logo.svg">
+<link rel="apple-touch-icon" href="/assets/brand/convrank-logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Moving or Redesigning Your Site Prevent SEO Traffic Drops">
+<meta property="og:description" content="Free client-side workbench for fuzzy 301 redirect mapping, loop detection, server config export, and robots.txt AI-bot testing.">
+<meta property="og:url" content="https://www.convrank.com/site-migration-redirect-robots-txt-workbench">
+<meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Moving or Redesigning Your Site Prevent SEO Traffic Drops">
+<meta name="twitter:description" content="Map 301 redirects, catch loops, export .htaccess/Nginx/Cloudflare rules, and test robots.txt locally.">
+<meta name="twitter:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<link rel="stylesheet" href="/shared/layout.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type":"WebSite","@id":"https://www.convrank.com/#website","url":"https://www.convrank.com/","name":"ConvRank"},
+    {"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/","logo":{"@type":"ImageObject","url":"https://www.convrank.com/assets/brand/convrank-logo.png"}},
+    {"@type":"Person","@id":"https://www.convrank.com/#author","name":"Carlo G. Sebugero","jobTitle":"SEO Project Manager Technical Specialist","url":"https://www.linkedin.com/in/sebugero/"},
+    {"@type":"BreadcrumbList","@id":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench#breadcrumb","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},
+      {"@type":"ListItem","position":2,"name":"SEO Software Hub","item":"https://www.convrank.com/seo-software-hub"},
+      {"@type":"ListItem","position":3,"name":"Site Migration Redirect Robots txt Workbench","item":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench"}
+    ]},
+    {"@type":"SoftwareApplication","@id":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench#app","name":"Site Migration Redirect Robots txt Workbench","applicationCategory":"SEO Software","operatingSystem":"Web Browser","url":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench","dateModified":"2026-12-24","author":{"@id":"https://www.convrank.com/#author"},"publisher":{"@id":"https://www.convrank.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+    {"@type":"Article","@id":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench#article","headline":"Moving or Redesigning Your Site: Complete 301 Redirect & Robots.txt Workbench Guide","description":"How to fuzzy-match old URLs to new ones, catch redirect loops, export server configs, and test robots.txt for Googlebot and AI crawlers.","author":{"@id":"https://www.convrank.com/#author"},"publisher":{"@id":"https://www.convrank.com/#org"},"datePublished":"2026-12-13","dateModified":"2026-12-24","mainEntityOfPage":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench","image":"https://www.convrank.com/assets/brand/convrank-logo.png"},
+    {"@type":"FAQPage","@id":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench#faq","mainEntity":[
+      {"@type":"Question","name":"How far ahead of launch should I prepare my 301 redirect map?","acceptedAnswer":{"@type":"Answer","text":"Generally 2 to 4 weeks before launch, once staging URLs are locked, so engineering has time to load rules and QA high-value pages."}},
+      {"@type":"Question","name":"Why do sitemap-only imports show Unverified Inlinks?","acceptedAnswer":{"@type":"Answer","text":"XML sitemaps list URLs without crawl link-graph data, so they cannot confirm whether a page receives real internal links until crawled."}},
+      {"@type":"Question","name":"Should I redirect removed pages with zero traffic to the homepage?","acceptedAnswer":{"@type":"Answer","text":"Usually no. Redirecting unrelated pages to the homepage can be treated as a soft 404. Map to the closest relevant live page or return 410/404."}},
+      {"@type":"Question","name":"Can Apache .htaccess, Nginx, and Cloudflare _redirects use the same CSV?","acceptedAnswer":{"@type":"Answer","text":"Yes. Load one clean old-to-new map in WEB-056 and export syntax tailored to Apache, Nginx, or Cloudflare Pages."}},
+      {"@type":"Question","name":"Why test GPTBot and ClaudeBot alongside Googlebot in robots.txt?","acceptedAnswer":{"@type":"Answer","text":"Modern migrations often change path structures; testing both search and AI crawlers prevents accidentally blocking citations or indexing."}},
+      {"@type":"Question","name":"How many hops are acceptable in a redirect chain?","acceptedAnswer":{"@type":"Answer","text":"Aim for 1 direct 301 hop. Flatten any chain of 2 or more hops directly to the final live destination URL."}},
+      {"@type":"Question","name":"Does the workbench send my private staging URLs to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Mapping, loop detection, robots.txt parsing, and exports run locally in your browser under Zero-PII client-side mode."}},
+      {"@type":"Question","name":"What is the fastest way to migrate thousands of blog URLs?","acceptedAnswer":{"@type":"Answer","text":"Use bulk domain-swap and path-prefix rewrite rules (for example, /blog/ to /guides/) before manually reviewing remaining 404 rows."}},
+      {"@type":"Question","name":"How do I verify redirects immediately after launch?","acceptedAnswer":{"@type":"Answer","text":"Spot-check top traffic URLs from Google Search Console, crawl the live site for 4xx/5xx errors, and resubmit updated XML sitemaps."}},
+      {"@type":"Question","name":"Is WEB-056 completely free without export watermarks?","acceptedAnswer":{"@type":"Answer","text":"Yes. WEB-056 is published as a $0 Free Online unlocked edition with no ads, paywalls, or export gates."}}
+    ]}
+  ]
+}
+</script>
+<style>
+:root,[data-theme="slate"]{--bg:#0b1120;--surface:#111827;--surface2:#1e293b;--border:#334155;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--err:#ef4444}
+[data-theme="graphite"]{--bg:#141414;--surface:#1f1f1f;--surface2:#2a2a2a;--border:#3f3f46;--text:#f4f4f5;--muted:#a1a1aa;--accent:#60a5fa}
+[data-theme="light"]{--bg:#f8fafc;--surface:#ffffff;--surface2:#f1f5f9;--border:#cbd5e1;--text:#0f172a;--muted:#475569;--accent:#0284c7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.cr-wrap{max-width:1120px;margin:0 auto;padding:16px 20px 56px}
+.crumbs{font-size:13px;color:var(--muted);margin:12px 0 18px}
+.hero{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border);margin-bottom:20px;background:#0b1120}
+.hero img,.hero svg{display:block;width:100%;height:auto}
+.hero-card{position:absolute;inset:auto 24px 24px 24px;max-width:780px;background:rgba(17,24,39,.82);backdrop-filter:blur(10px);border:1px solid rgba(56,189,248,.35);border-radius:12px;padding:18px 22px;color:#f8fafc}
+.hero-card h1{margin:0 0 8px;font-size:clamp(1.35rem,2.5vw,2rem);line-height:1.2}
+.hero-card p{margin:0;font-size:14.5px;color:#cbd5e1}
+@media(max-width:700px){.hero-card{position:static;border:0;border-radius:0}}
+.bluf{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:16px 18px;margin:18px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.toc a{font-size:13px;padding:6px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.toc a:hover{border-color:var(--accent);text-decoration:none}
+.theme-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:8px 0 12px;font-size:13px;color:var(--muted)}
+.theme-bar button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer;font-weight:600}
+.theme-bar button[aria-pressed="true"]{background:var(--accent);color:#0b1120;border-color:var(--accent)}
+.privacy{font-size:13.5px;color:var(--muted);background:var(--surface);border:1px dashed var(--border);border-radius:10px;padding:12px 16px;margin:14px 0 28px}
+section.art{margin:34px 0}
+section.art h2{font-size:1.38rem;margin:0 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface)}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface2);font-weight:600}
+tr:last-child td{border-bottom:0}
+pre{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.5}
+.copy-btn{margin-bottom:8px;padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.media-box{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface);margin:14px 0}
+.media-box img,.media-box svg{display:block;width:100%;height:auto}
+details.faq{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:10px;padding:0 14px}
+details.faq summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+details.faq p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="cr-wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="https://www.convrank.com/">Home</a> &gt; <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a> &gt; <span>Site Migration Redirect Robots txt Workbench</span>
+  </nav>
+
+  <header class="hero">
+    <img src="/assets/images/site-migration-redirect-robots-txt-workbench/site-migration-redirect-robots-txt-workbench-hero.webp" width="1200" height="630" alt="Dark slate editorial graphic showing glowing cyan 301 redirect pathways from legacy site URLs to new verified destinations" loading="eager" fetchpriority="high" onload="this.hidden=false;if(this.nextElementSibling)this.nextElementSibling.hidden=true;" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;">
+    <svg viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Dark slate editorial graphic showing glowing cyan 301 redirect pathways from legacy site URLs to new verified destinations">
+      <defs>
+        <linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1120"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
+        <linearGradient id="gAcc" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#22c55e"/></linearGradient>
+      </defs>
+      <rect width="1200" height="630" fill="url(#gBg)"/>
+      <circle cx="1010" cy="140" r="190" fill="#38bdf8" fill-opacity="0.12"/>
+      <circle cx="190" cy="520" r="210" fill="#22c55e" fill-opacity="0.08"/>
+      <g opacity="0.28" stroke="#38bdf8" stroke-width="1.5" fill="none">
+        <rect x="730" y="92" width="390" height="66" rx="10"/><rect x="730" y="182" width="390" height="66" rx="10"/><rect x="730" y="272" width="390" height="66" rx="10"/>
+      </g>
+      <rect x="730" y="92" width="8" height="66" rx="4" fill="url(#gAcc)"/>
+      <text x="758" y="133" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21" font-weight="700">1. Fuzzy 301 Slug Mapping</text>
+      <text x="758" y="223" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21" font-weight="700">2. Loop &amp; Chain Detection</text>
+      <text x="758" y="313" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21" font-weight="700">3. Robots.txt &amp; Host Exports</text>
+    </svg>
+    <div class="hero-card">
+      <h1>Moving or Redesigning Your Site: Prevent SEO Traffic Drops with a Free Redirect &amp; Robots.txt Workbench</h1>
+      <p>Auto-match legacy URLs to new ones, flatten redirect loops, test Googlebot and AI crawler rules, and export clean Apache, Nginx, and Cloudflare configs.</p>
+    </div>
+  </header>
+
+  <div class="bluf">
+    <strong>TL;DR:</strong> Website redesigns and domain moves usually lose organic traffic from broken 301 redirects, hidden loops, or accidental <code>robots.txt</code> blocks. Use the unlocked <strong>Site Migration Redirect Robots txt Workbench (WEB-056 v2.1)</strong> below to map old-to-new URLs, run bulk domain/prefix swaps, audit crawler access, and export deployment-ready files in minutes.
+  </div>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#specs">Specs &amp; Benefits</a>
+    <a href="#comparison">Tool Comparison</a>
+    <a href="#worked-example">Worked Example</a>
+    <a href="#checklist">Launch Checklist</a>
+    <a href="#methodology">Methodology</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <a href="#companion">5-Tab Export Spec</a>
+    <a href="#benchmarks">Benchmarks</a>
+    <a href="#glossary">Glossary</a>
+    <a href="#faqs">Article FAQs</a>
+  </nav>
+
+  <div class="theme-bar">
+    <span>Interactive Workbench &mdash; synced with article theme:</span>
+    <div>
+      <button type="button" data-cr-theme="slate" aria-pressed="true">Slate</button>
+      <button type="button" data-cr-theme="graphite" aria-pressed="false">Graphite</button>
+      <button type="button" data-cr-theme="light" aria-pressed="false">Light</button>
+    </div>
+  </div>
+
+  <iframe id="cr-app-frame" src="/apps/site-migration-redirect-robots-txt-workbench.html?embed=1" loading="eager" allow="clipboard-write; web-share" style="width:100%;min-height:760px;border:0;border-radius:12px;background:var(--surface,#1E293B);" title="Site Migration Redirect Robots txt Workbench"></iframe>
+
+  <p class="privacy"><strong>Client-Side Privacy:</strong> Redirect maps, staging URLs, and <code>robots.txt</code> checks run locally in your browser under Zero-PII mode. Nothing is stored on ConvRank servers; optional BYOK keys remain in RAM only.</p>
+
+  <section class="art" id="specs">
+    <h2>Function Specifications: Problems, Solutions &amp; Benefits</h2>
+    <p>WEB-056 streamlines pre-launch technical SEO QA into a single Problem &rarr; Scan &rarr; Answer workbench built for both site owners and engineering leads.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Module / Function</th><th>Problem It Solves</th><th>Solution Inside WEB-056</th><th>Practical Benefit</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Slug &amp; Redirect Matcher</strong></td><td>Manually pairing hundreds of old URLs to new slugs takes hours and invites typos.</td><td>Levenshtein + token Jaccard similarity pairs old and new URLs automatically.</td><td>Cuts mapping prep time before launch.</td></tr>
+          <tr><td><strong>Loop &amp; Chain Detector</strong></td><td>Multi-hop chains and circular loops waste crawl budget and break indexing.</td><td>Host-aware graph traversal flags <code>LOOP</code> cycles and chains of 2+ hops.</td><td>Clean 1-hop 301 rules ready for DevOps.</td></tr>
+          <tr><td><strong>Bulk Domain &amp; Prefix Swap</strong></td><td>Large migrations repeat the same folder moves (e.g., <code>/blog/</code> &rarr; <code>/guides/</code>).</td><td>Fill-empty or overwrite bulk rules rewrite origins and prefixes in one click.</td><td>Handles large migrations without spreadsheets breaking.</td></tr>
+          <tr><td><strong>RFC 9309 Robots.txt Tester</strong></td><td>A stray <code>Disallow: /</code> can block Googlebot or AI search crawlers silently.</td><td>Tests <code>Allow</code>/<code>Disallow</code>, <code>$</code> anchors, and AI bots (<code>GPTBot</code>, <code>ClaudeBot</code>).</td><td>Protects both organic rankings and AI citations.</td></tr>
+          <tr><td><strong>Sitemap &amp; CSV Ingestion</strong></td><td>Teams often lack a desktop crawl export at the start of a redesign.</td><td>Reads XML/HTML sitemaps (labeled <em>Unverified Inlinks</em>) and RFC 4180 CSV/TSV files.</td><td>Works immediately with GSC, Screaming Frog, or raw URLs.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="art" id="comparison">
+    <h2>Tool Comparison: ConvRank vs. Paid Alternatives</h2>
+    <p>WEB-056 is designed for fast pre-launch planning, config generation, and access testing without recurring crawl software fees.</p>
+    <div class="media-box">
+      <img src="/assets/images/site-migration-redirect-robots-txt-workbench/site-migration-redirect-robots-txt-workbench-comparison.webp" width="1200" height="675" alt="Split graphic contrasting tangled 404 redirect loops in red against clean straight 301 migration pathways in green" loading="lazy" onload="this.hidden=false;if(this.nextElementSibling)this.nextElementSibling.hidden=true;" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;">
+      <svg viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Split graphic contrasting tangled 404 redirect loops in red against clean straight 301 migration pathways in green">
+        <rect width="1200" height="675" fill="#0b1120"/>
+        <rect x="48" y="64" width="520" height="547" rx="14" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+        <text x="84" y="122" fill="#ef4444" font-family="system-ui,sans-serif" font-size="28" font-weight="700">Before: Risky Launch</text>
+        <text x="84" y="190" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21">&bull; Unmapped legacy URLs return 404</text>
+        <text x="84" y="250" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21">&bull; Multi-hop chains &amp; circular loops</text>
+        <text x="84" y="310" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21">&bull; Accidental Disallow blocks Googlebot</text>
+        <text x="84" y="370" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21">&bull; Hand-typed host rules with typos</text>
+        <rect x="632" y="64" width="520" height="547" rx="14" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+        <text x="668" y="122" fill="#22c55e" font-family="system-ui,sans-serif" font-size="28" font-weight="700">After: WEB-056 Verified</text>
+        <text x="668" y="190" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21">&bull; Fuzzy-matched 1-hop 301 map</text>
+        <text x="668" y="250" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21">&bull; Graph-checked loop warnings</text>
+        <text x="668" y="310" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21">&bull; Verified Googlebot &amp; AI bot access</text>
+        <text x="668" y="370" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="21">&bull; Clean .htaccess, Nginx &amp; Cloudflare</text>
+      </svg>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted)">See also: <a href="https://www.convrank.com/compare-saas-alternatives">Compare SaaS Alternatives</a>.</p>
+  </section>
+
+  <section class="art" id="worked-example">
+    <h2>Worked Example: Copy-Ready Server Redirect Snippets</h2>
+    <p>Once old URLs are matched and loop-free, WEB-056 exports clean syntax for Apache, Nginx, and Cloudflare Pages.</p>
+    <button type="button" class="copy-btn" data-copy="snippet1">Copy Redirect Rules</button>
+    <pre id="snippet1"># Apache .htaccess
+RewriteEngine On
+Redirect 301 /blog/technical-seo-checklist https://new.example.com/guides/technical-seo-checklist
+
+# Nginx
+location = /blog/technical-seo-checklist { return 301 https://new.example.com/guides/technical-seo-checklist; }
+
+# Cloudflare Pages (_redirects)
+/blog/technical-seo-checklist https://new.example.com/guides/technical-seo-checklist 301</pre>
+  </section>
+
+  <section class="art" id="checklist">
+    <h2>How-To Launch Checklist</h2>
+    <ol>
+      <li>Export top-traffic URLs from Google Search Console (<em>Indexing &gt; Pages &gt; Export CSV</em>) or your XML sitemap.</li>
+      <li>Load old and new URLs into WEB-056 and run <strong>Validate &amp; Sync / Analyze</strong>.</li>
+      <li>Use Bulk Rules to swap origins or folder prefixes (e.g., <code>/blog/</code> &rarr; <code>/guides/</code>), then resolve any remaining <code>404</code> or <code>LOOP</code> rows.</li>
+      <li>Test your staging <code>robots.txt</code> against <code>Googlebot</code>, <code>GPTBot</code>, <code>OAI-SearchBot</code>, and <code>ClaudeBot</code>.</li>
+      <li>Export <code>.htaccess</code>, Nginx, or Cloudflare <code>_redirects</code> plus the 5-tab Excel report for engineering QA.</li>
+    </ol>
+  </section>
+
+  <section class="art" id="methodology">
+    <h2>Methodology &amp; 3-Step Migration Flow</h2>
+    <p>All mapping and rule evaluations run deterministically in the browser so teams get repeatable results before hitting live HTTP servers. For broader testing practices, visit our <a href="https://www.convrank.com/methodology-verification">Methodology &amp; Verification</a> page.</p>
+    <div class="media-box">
+      <img src="/assets/images/site-migration-redirect-robots-txt-workbench/site-migration-redirect-robots-txt-workbench-workflow.webp" width="1200" height="675" alt="Three connected glass cards illustrating Problem URL upload, Scan loop and bot check, and Answer config export" loading="lazy" onload="this.hidden=false;if(this.nextElementSibling)this.nextElementSibling.hidden=true;" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;">
+      <svg viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Three connected glass cards illustrating Problem URL upload, Scan loop and bot check, and Answer config export">
+        <rect width="1200" height="675" fill="#0b1120"/>
+        <text x="600" y="96" text-anchor="middle" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="32" font-weight="700">3-Step Migration Workflow (WEB-056)</text>
+        <rect x="64" y="180" width="320" height="330" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <text x="224" y="250" text-anchor="middle" fill="#38bdf8" font-family="system-ui,sans-serif" font-size="28" font-weight="700">1. Problem</text>
+        <text x="224" y="315" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">Paste URLs, upload CSV,</text>
+        <text x="224" y="350" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">or import XML sitemap</text>
+        <text x="224" y="425" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16">Tagged Unverified Inlinks</text>
+        <path d="M396 345 H432" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+        <rect x="440" y="180" width="320" height="330" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <text x="600" y="250" text-anchor="middle" fill="#38bdf8" font-family="system-ui,sans-serif" font-size="28" font-weight="700">2. Scan</text>
+        <text x="600" y="315" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">Fuzzy 301 matching,</text>
+        <text x="600" y="350" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">loop check &amp; robots.txt</text>
+        <text x="600" y="425" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16">Bulk domain &amp; prefix swaps</text>
+        <path d="M772 345 H808" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
+        <rect x="816" y="180" width="320" height="330" rx="16" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+        <text x="976" y="250" text-anchor="middle" fill="#22c55e" font-family="system-ui,sans-serif" font-size="28" font-weight="700">3. Answer</text>
+        <text x="976" y="315" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">Export host configs &amp;</text>
+        <text x="976" y="350" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="20">5-tab Excel QA report</text>
+        <text x="976" y="425" fill="#94a3b8" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16">.htaccess &bull; Nginx &bull; Cloudflare</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="art" id="troubleshooting">
+    <h2>Troubleshooting Common Migration Errors</h2>
+    <div class="grid2">
+      <div class="card"><strong>Redirect loop detected:</strong> Two URLs point back at each other (A &rarr; B &rarr; A). Remove the return rule and point both to the single live destination.</div>
+      <div class="card"><strong>Live sitemap fetch blocked:</strong> WAF or CORS rules often block browser fetches. Download your XML sitemap or GSC Pages CSV and upload it via Tab 3.</div>
+      <div class="card"><strong>AI bots blocked by mistake:</strong> Check whether a <code>User-agent: *</code> wildcard rule overrides your intended <code>Allow:</code> paths for <code>GPTBot</code> or <code>OAI-SearchBot</code>.</div>
+      <div class="card"><strong>Large migration takes too long:</strong> Apply Bulk Domain-Swap and Path Prefix rules first, then manually edit only remaining <code>404</code> rows.</div>
+    </div>
+  </section>
+
+  <section class="art" id="companion">
+    <h2>5-Tab Audit Report Companion Sheet Spec</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Tab</th><th>Purpose</th><th>Key Layout</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Overall Summary</strong></td><td>Executive health snapshot</td><td>Totals for 301s, 404s, CMS, and source type</td></tr>
+          <tr><td><strong>2. Issue Checklist</strong></td><td>Site-wide readiness check</td><td>PageSpeed, Sitemap, robots.txt, CMS, Language, Brand</td></tr>
+          <tr><td><strong>3. Important Pages Status</strong></td><td>Key landing page roll-up</td><td>URL, status, match score, and loop flag</td></tr>
+          <tr><td><strong>4. Important Page Results</strong></td><td>1-row-per-error action sheet</td><td>7 columns: Title, URL, Error Type, Before, Criticality, After, Remarks</td></tr>
+          <tr><td><strong>5. All Blog Pages</strong></td><td>1-row-per-error blog sheet</td><td>Same 7-column urgency-sorted format for editorial URLs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="art" id="benchmarks">
+    <h2>Migration Redirect Benchmarks</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Metric</th><th>Target Range</th><th>Why It Matters</th></tr></thead>
+        <tbody>
+          <tr><td>Direct 1-hop 301s</td><td>95%+ of legacy traffic URLs</td><td>Preserves link equity and keeps crawl latency low</td></tr>
+          <tr><td>Redirect loops</td><td>0</td><td>Loops stop both users and bots from reaching content</td></tr>
+          <tr><td>Chain depth</td><td>1 hop (flatten 2+ hops)</td><td>Reduces wasted crawl budget on large sites</td></tr>
+          <tr><td>Googlebot &amp; AI bot access</td><td>Allowed on public money/blog pages</td><td>Prevents sudden de-indexing or lost citations</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="art" id="glossary">
+    <h2>Quick Glossary</h2>
+    <div class="grid2">
+      <div class="card"><strong>301 Redirect:</strong> Permanent server redirect signaling search engines to transfer ranking signals to a new URL.</div>
+      <div class="card"><strong>Redirect Chain:</strong> Two or more consecutive redirects (A &rarr; B &rarr; C) that should be flattened directly to A &rarr; C.</div>
+      <div class="card"><strong>RFC 9309:</strong> The standard specification governing <code>robots.txt</code> parsing, wildcards, and path matching.</div>
+      <div class="card"><strong>Unverified Inlinks:</strong> Label applied to sitemap-only imports whose real internal link counts have not been crawled yet.</div>
+    </div>
+  </section>
+
+  <section class="art" id="author">
+    <h2>Author, Verification &amp; Changelog</h2>
+    <div class="card">
+      <p style="margin:0 0 8px"><strong>Written by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a></strong> &mdash; SEO Project Manager Technical Specialist with 16+ years in technical SEO, site migrations, and browser-based audit tools.</p>
+      <p style="margin:0;font-size:13.5px;color:var(--muted)">Last Verified: 2026-12-24 &bull; v2.1: Integrated bulk domain/prefix rules, RFC 9309 <code>$</code>-anchor testing, sitemap <em>Unverified Inlinks</em> tagging, and auto-swap WebP/SVG visuals. See <a href="https://www.convrank.com/industry-use-cases-workflows">Industry Use Cases</a>, <a href="https://www.convrank.com/privacy-policy">Privacy Policy</a>, and <a href="https://www.convrank.com/terms-of-service">Terms of Service</a>.</p>
+    </div>
+  </section>
+
+  <section class="art" id="citations">
+    <h2>References &amp; Standards</h2>
+    <ul>
+      <li>IETF RFC 9309 &mdash; Robots Exclusion Protocol (standard crawler rule evaluation).</li>
+      <li>Google Search Central &mdash; Site Moves with URL Changes (301 redirect and sitemap best practices).</li>
+      <li>Schema.org Vocabulary &mdash; <code>SoftwareApplication</code>, <code>Article</code>, <code>FAQPage</code>, <code>BreadcrumbList</code>.</li>
+    </ul>
+  </section>
+
+  <section class="art" id="faqs">
+    <h2>Article FAQs</h2>
+    <details class="faq"><summary>How far ahead of launch should I prepare my 301 redirect map?</summary><p>Generally 2 to 4 weeks before launch, once staging URLs are locked, so engineering has time to load rules and QA high-value pages.</p></details>
+    <details class="faq"><summary>Why do sitemap-only imports show Unverified Inlinks?</summary><p>XML sitemaps list URLs without crawl link-graph data, so they cannot confirm whether a page receives real internal links until crawled.</p></details>
+    <details class="faq"><summary>Should I redirect removed pages with zero traffic to the homepage?</summary><p>Usually no. Redirecting unrelated pages to the homepage can be treated as a soft 404. Map to the closest relevant live page or return 410/404.</p></details>
+    <details class="faq"><summary>Can Apache .htaccess, Nginx, and Cloudflare _redirects use the same CSV?</summary><p>Yes. Load one clean old-to-new map in WEB-056 and export syntax tailored to Apache, Nginx, or Cloudflare Pages.</p></details>
+    <details class="faq"><summary>Why test GPTBot and ClaudeBot alongside Googlebot in robots.txt?</summary><p>Modern migrations often change path structures; testing both search and AI crawlers prevents accidentally blocking citations or indexing.</p></details>
+    <details class="faq"><summary>How many hops are acceptable in a redirect chain?</summary><p>Aim for 1 direct 301 hop. Flatten any chain of 2 or more hops directly to the final live destination URL.</p></details>
+    <details class="faq"><summary>Does the workbench send my private staging URLs to a server?</summary><p>No. Mapping, loop detection, robots.txt parsing, and exports run locally in your browser under Zero-PII client-side mode.</p></details>
+    <details class="faq"><summary>What is the fastest way to migrate thousands of blog URLs?</summary><p>Use bulk domain-swap and path-prefix rewrite rules (for example, /blog/ to /guides/) before manually reviewing remaining 404 rows.</p></details>
+    <details class="faq"><summary>How do I verify redirects immediately after launch?</summary><p>Spot-check top traffic URLs from Google Search Console, crawl the live site for 4xx/5xx errors, and resubmit updated XML sitemaps.</p></details>
+    <details class="faq"><summary>Is WEB-056 completely free without export watermarks?</summary><p>Yes. WEB-056 is published as a $0 Free Online unlocked edition with no ads, paywalls, or export gates.</p></details>
+  </section>
+
+  <section class="art" id="related">
+    <h2>Related Live Sibling Apps</h2>
+    <div class="grid2">
+      <a class="card" href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper"><strong>WEB-118: Google Business Profile &amp; Local SEO Mentor &amp; Helper</strong><br><span style="font-size:13.5px;color:var(--muted)">Guided local SEO checklists and GBP optimization prompts.</span></a>
+      <a class="card" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro"><strong>WEB-116: GTM Studio Mentor &amp; Helper: Beginner to Pro</strong><br><span style="font-size:13.5px;color:var(--muted)">Structured tag, trigger, and variable debugging workflows.</span></a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="/shared/layout-loader.js" defer></script>
+<script>
+(function(){
+  "use strict";
+  const frame=document.getElementById("cr-app-frame");
+  const ALLOWED_ORIGIN=window.location.origin;
+  window.addEventListener("message",function(e){
+    if(e.origin!==ALLOWED_ORIGIN||!e.data)return;
+    if(e.data.type==="convrank:resize"&&typeof e.data.height==="number"&&frame){
+      frame.style.height=Math.max(760,Math.ceil(e.data.height))+"px";
+    }
+  });
+  document.querySelectorAll("[data-cr-theme]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      const theme=btn.getAttribute("data-cr-theme");
+      document.documentElement.setAttribute("data-theme",theme);
+      document.querySelectorAll("[data-cr-theme]").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
+      if(frame&&frame.contentWindow){frame.contentWindow.postMessage({type:"convrank:theme",theme:theme},ALLOWED_ORIGIN);}
+    });
+  });
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      const el=document.getElementById(btn.getAttribute("data-copy"));
+      if(!el)return;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(el.textContent).then(function(){btn.textContent="Copied!";setTimeout(function(){btn.textContent="Copy Redirect Rules";},1800);});
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
