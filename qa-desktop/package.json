@@ -1,0 +1,44 @@
+{
+  "name": "convrank-qa-desktop",
+  "productName": "ConvRank QA Drop Runner",
+  "version": "1.0.0",
+  "description": "Drag-and-drop Windows desktop QA runner for ConvRank HTML web apps using static guards and Playwright.",
+  "author": {
+    "name": "Carlo G. Sebugero",
+    "url": "https://www.linkedin.com/in/sebugero/"
+  },
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --win --dir",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.convrank.qa.drop.runner",
+    "productName": "ConvRank QA Drop Runner",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ConvRank QA Drop Runner"
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  }
+}
