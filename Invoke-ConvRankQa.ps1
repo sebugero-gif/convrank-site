@@ -1,6 +1,9 @@
 [CmdletBinding()]
 param(
-  [string[]]$AppFiles = @(),
+  [string[]]$AppFiles = @(,
+  [switch]$Fix,
+  [switch]$DryRun
+),
   [string[]]$Urls = @(),
   [string]$UrlFile = "",
   [int]$Port = 4173,
@@ -26,6 +29,18 @@ function Get-RelativePathCompat([string]$BaseDir, [string]$TargetPath) {
 }
 
 $ArtifactsDir = Join-Path $RepoRoot "qa-artifacts"
+
+if ($Fix -or $DryRun) {
+  foreach ($rel in $AppFiles) {
+    $full = Join-Path $RepoRoot $rel
+    if (Test-Path $full) {
+      $res = Repair-HtmlFooterScriptIssues -FilePath $full -WhatIf:$DryRun
+      if ($res.Changed) {
+        Write-Host "[FIX] $($rel) (DryRun=$($DryRun.IsPresent))" -ForegroundColor Yellow
+      }
+    }
+  }
+}
 New-Item -ItemType Directory -Force -Path $ArtifactsDir | Out-Null
 
 # 1. Static Guard
@@ -73,7 +88,10 @@ $targetUrls = New-Object System.Collections.Generic.List[string]
 
 function Start-ConvRankServer([string]$RootDir, [int]$ListenPort) {
   $jobScript = {
-    param($root, $port)
+    param($root, $port,
+  [switch]$Fix,
+  [switch]$DryRun
+)
     $listener = [System.Net.HttpListener]::new()
     $listener.Prefixes.Add("http://127.0.0.1:$port/")
     $listener.Start()
@@ -148,5 +166,35 @@ try {
   if ($serverJob) {
     Stop-Job -Job $serverJob -ErrorAction SilentlyContinue | Out-Null
     Remove-Job -Job $serverJob -Force -ErrorAction SilentlyContinue | Out-Null
+  }
+}
+function Repair-HtmlFooterScriptIssues([string]$FilePath, [switch]$WhatIf) {
+  $enc = [Text.UTF8Encoding]::new($false)
+  $raw = [IO.File]::ReadAllText($FilePath, $enc)
+  $updated = [regex]::Replace($raw, '(?is)(<script(?![^>]*application/ld\+json)[^>]*>)(.*?)(</script>)', {
+    param($m)
+    $open = $m.Groups[1].Value
+    $body = $m.Groups[2].Value -replace '(?i)</script>', '<\/script>'
+    $close = $m.Groups[3].Value
+    return $open + $body + $close
+  })
+  $changed = ($updated -ne $raw)
+  if ($changed -and -not $WhatIf) {
+    Copy-Item -Path $FilePath -Destination "$FilePath.bak" -Force
+    [IO.File]::WriteAllText($FilePath, $updated, $enc)
+  }
+  return [PSCustomObject]@{ File = $FilePath; Changed = $changed }
+}
+
+if ($Fix -or $DryRun) {
+  foreach ($rel in $AppFiles) {
+    $full = Join-Path $siteRoot $rel
+    if (-not (Test-Path $full)) { $full = Join-Path (Get-Location) $rel }
+    if (Test-Path $full) {
+      $res = Repair-HtmlFooterScriptIssues -FilePath $full -WhatIf:$DryRun
+      if ($res.Changed) {
+        Write-Host "[FIX] $rel (DryRun=$($DryRun.IsPresent))" -ForegroundColor Yellow
+      }
+    }
   }
 }

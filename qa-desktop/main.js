@@ -29,7 +29,7 @@ function findFreePort(startPort = 4173, maxTries = 30) {
       server.unref();
       server.on('error', (err) => {
         server.close(() => {
-          if (err.code === 'EADDRINUSE' && offset < maxTries) {
+          if ((err.code === 'EADDRINUSE' || err.code === 'EACCES') && offset < maxTries) {
             offset += 1;
             tryPort();
           } else {
@@ -43,6 +43,25 @@ function findFreePort(startPort = 4173, maxTries = 30) {
     };
     tryPort();
   });
+}
+
+function collectHtmlFiles(entryPaths, siteRoot) {
+const results = [];
+const walk = (target) => {
+if (!fs.existsSync(target)) return;
+const stat = fs.statSync(target);
+if (stat.isDirectory()) {
+  for (const name of fs.readdirSync(target)) {
+    if (name === 'node_modules' || name === '.git') continue;
+    walk(path.join(target, name));
+  }
+} else if (target.toLowerCase().endsWith('.html')) {
+  const rel = path.relative(siteRoot, target);
+  if (rel && !rel.startsWith('..') && !path.isAbsolute(rel)) results.push(rel);
+}
+};
+for (const p of entryPaths) walk(p);
+return [...new Set(results)];
 }
 
 const SITE_ROOT = resolveSiteRoot();
@@ -65,6 +84,10 @@ function createWindow() {
   mainWindow.loadFile('index.html');
 }
 
+const cacheRoot = path.join(require('node:os').tmpdir(), 'convrank-qa-cache');
+fs.mkdirSync(cacheRoot, { recursive: true });
+app.setPath('userData', cacheRoot);
+app.commandLine.appendSwitch('disk-cache-dir', cacheRoot);
 app.whenReady().then(createWindow);
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
@@ -75,7 +98,7 @@ function psQuote(value) {
 }
 
 ipcMain.handle('run-qa', async (_event, payload) => {
-  const { files = [], includeEmbed = true, screenshotAll = false, failOnWarn = false } = payload;
+  const { files = [], includeEmbed = true, screenshotAll = false, failOnWarn = false, autoFix = false } = payload;
 
   if (!fs.existsSync(PS_SCRIPT)) {
     return { ok: false, error: `Missing runner script: ${PS_SCRIPT}` };
@@ -99,7 +122,7 @@ ipcMain.handle('run-qa', async (_event, payload) => {
   const arrayLiteral = `@(${relFiles.map(psQuote).join(',')})`;
   const flags = [
     `-Port ${port}`,
-    includeEmbed ? '-IncludeEmbed' : '',
+    includeEmbed ? '-IncludeEmbed' : '',\n    autoFix ? '-Fix' : '',
     screenshotAll ? '-ScreenshotAll' : '',
     failOnWarn ? '-FailOnWarn' : '',
   ]

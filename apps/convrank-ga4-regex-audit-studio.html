@@ -17,8 +17,8 @@
 <meta name="twitter:title" content="Get Deeper GA4 Landing Page Insights Audit With 33 Presets">
 <meta name="twitter:description" content="Connect GA4 API or CSVs in-browser to spot conversion leaks, apply 33 RE2 regex presets, and export audit workbooks!">
 <meta name="twitter:image" content="https://www.convrank.com/">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZXFHNFLN9X');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"><\/script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-ZXFHNFLN9X');<\/script>
 <style>
 :root,[data-theme="slate"]{--bg:#0F172A;--surface:#1E293B;--surface2:#182234;--border:#334155;--text:#F8FAFC;--muted:#94A3B8;--accent:#38BDF8;--ok:#22C55E;--warn:#F59E0B;--bad:#EF4444;--r:10px;--font:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 [data-theme="graphite"]{--bg:#18181B;--surface:#27272A;--surface2:#202024;--border:#3F3F46;--text:#FAFAFA;--muted:#A1A1AA;--accent:#F59E0B;--ok:#22C55E;--warn:#F59E0B;--bad:#EF4444}
@@ -88,7 +88,7 @@ td[contenteditable="true"]:focus{outline:2px solid var(--accent);background:rgba
 @media(max-width:600px){#app-header{position:static}.grid2{grid-template-columns:1fr}}
 @media print{#app-header,#diag-bar,.sheet-tb,.exp-wrap,.funnel-strip,.toast{display:none!important}body{background:#fff;color:#000}.panel,.tbl-wrap{max-height:none;overflow:visible;border-color:#999}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ConvRank GA4 Regex Audit Studio","applicationCategory":"SEO Software","operatingSystem":"Web Browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://www.convrank.com/convrank-ga4-regex-audit-studio"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ConvRank GA4 Regex Audit Studio","applicationCategory":"SEO Software","operatingSystem":"Web Browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://www.convrank.com/convrank-ga4-regex-audit-studio"}<\/script>
 </head>
 <body>
 <section id="web-app-shell">
@@ -445,7 +445,7 @@ function exportXLS(){
 }
 function exportHTMLReport(){
   const rowsHtml=viewRows.map(r=>{const l=leakOf(r),d=diffOf(r);return `<tr><td>${xmlEsc(r.url)}</td><td>${xmlEsc(r.channel)}</td><td>${r.sessions}</td><td>${d.delta}</td><td>${xmlEsc(l)}</td><td>${xmlEsc(d.status)}</td><td>${xmlEsc(FIX_MAP[l]||'')}</td></tr>`;}).join('');
-  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>ConvRank GA4 Audit Report</title><style>body{font-family:system-ui,sans-serif;margin:2rem;color:#0f172a}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:.5rem;text-align:left;font-size:13px}th{background:#f1f5f9}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ConvRank GA4 Regex Audit Studio","applicationCategory":"SEO Software","operatingSystem":"Web Browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://www.convrank.com/convrank-ga4-regex-audit-studio"}</script>
+  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>ConvRank GA4 Audit Report</title><style>body{font-family:system-ui,sans-serif;margin:2rem;color:#0f172a}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:.5rem;text-align:left;font-size:13px}th{background:#f1f5f9}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ConvRank GA4 Regex Audit Studio","applicationCategory":"SEO Software","operatingSystem":"Web Browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://www.convrank.com/convrank-ga4-regex-audit-studio"}<\/script>
 </head><body><h1>ConvRank GA4 Regex Audit Report</h1><p>${xmlEsc($('exec-summary-text').textContent)}</p><table><thead><tr><th>Landing Page</th><th>Channel</th><th>Sessions</th><th>Delta</th><th>Leak</th><th>Diff</th><th>Recommended Fix</th></tr></thead><tbody>${rowsHtml}</tbody></table></body></html>`;
   dlBlob('ga4-audit-report.html','text/html;charset=utf-8',html);
 }
@@ -482,6 +482,6 @@ $('csv-prev').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>parse
 if(!loadState()){rows=SAMPLE.map(x=>{prevMap.set(x.url,{sessions:x.prevSessions,leak:x.prevLeak});return {...x};});}
 analyze();
 })();
-</script>
+<\/script>
 </body>
 </html>
