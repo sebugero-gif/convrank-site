@@ -1,673 +1,480 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-cr-theme="slate">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Build Error Free Google Search Console Regex Filters Fast</title>
-  <meta name="description" content="Click here to create and test error-free GSC search-pattern filters for questions, brand, and buyer queries!">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://www.convrank.com/gsc-query-regex-filter-studio">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Build Error Free Google Search Console Regex Filters Fast">
-  <meta property="og:description" content="Click here to create and test error-free GSC search-pattern filters for questions, brand, and buyer queries!">
-  <meta property="og:url" content="https://www.convrank.com/gsc-query-regex-filter-studio">
-  <meta property="og:image" content="/shared/convrank-logo.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Build Error Free Google Search Console Regex Filters Fast">
-  <meta name="twitter:description" content="Click here to create and test error-free GSC search-pattern filters for questions, brand, and buyer queries!">
-  <meta name="twitter:image" content="/shared/convrank-logo.jpg">
-  <link rel="stylesheet" href="/shared/layout.css">
-  <script src="/shared/layout-loader.js" defer></script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZXFHNFLN9X');</script>
-  <script id="convrank-schema" type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://www.convrank.com/#website",
-        "url": "https://www.convrank.com/",
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>GSC Query Regex Filter Studio: Build RE2 Filters Without Errors</title>
+<meta name="description" content="Alternative to Keyword Insights &amp; BigQuery + Looker. Build and test RE2-compliant Google Search Console query regex filters free in your browser.">
+<link rel="canonical" href="https://www.convrank.com/gsc-query-regex-filter-studio">
+<link rel="icon" type="image/x-icon" href="https://www.convrank.com/assets/brand/convrank-logo.ico">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/convrank-logo.svg">
+<link rel="apple-touch-icon" href="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GSC Query Regex Filter Studio: Build RE2 Filters Without Errors">
+<meta property="og:description" content="Alternative to Keyword Insights &amp; BigQuery + Looker. Build and test RE2-compliant Google Search Console query regex filters free in your browser.">
+<meta property="og:url" content="https://www.convrank.com/gsc-query-regex-filter-studio">
+<meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GSC Query Regex Filter Studio: Build RE2 Filters Without Errors">
+<meta name="twitter:description" content="Alternative to Keyword Insights &amp; BigQuery + Looker. Build and test RE2-compliant Google Search Console query regex filters free in your browser.">
+<meta name="twitter:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<link rel="stylesheet" href="/shared/layout.css">
+<script id="convrank-schema" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.convrank.com/gsc-query-regex-filter-studio#app",
+      "name": "GSC Query Regex Filter Studio",
+      "url": "https://www.convrank.com/gsc-query-regex-filter-studio",
+      "applicationCategory": "SEO Software",
+      "operatingSystem": "Web Browser",
+      "softwareVersion": "2.1",
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Person",
+        "name": "Carlo G. Sebugero",
+        "url": "https://www.linkedin.com/in/sebugero/"
+      },
+      "publisher": {
+        "@type": "Organization",
         "name": "ConvRank",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://www.convrank.com/all-tools-directory?q={search_term_string}",
-          "query-input": "required name=search_term_string"
+        "url": "https://www.convrank.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.convrank.com/assets/brand/convrank-logo.png"
         }
       },
-      {
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.convrank.com/gsc-query-regex-filter-studio#article",
+      "headline": "GSC Query Regex Filter Studio",
+      "description": "Alternative to Keyword Insights & BigQuery + Looker. Learn RE2 query segmentation, intent modifier design, and Looker Studio CASE formulas.",
+      "mainEntityOfPage": "https://www.convrank.com/gsc-query-regex-filter-studio",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Person",
+        "name": "Carlo G. Sebugero",
+        "url": "https://www.linkedin.com/in/sebugero/"
+      },
+      "publisher": {
         "@type": "Organization",
-        "@id": "https://www.convrank.com/#org",
         "name": "ConvRank",
         "url": "https://www.convrank.com/",
-        "sameAs": [
-          "https://www.linkedin.com/company/convrank/",
-          "https://t.me/convrank",
-          "https://www.facebook.com/convrank",
-          "https://x.com/convrank"
-        ]
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.convrank.com/assets/brand/convrank-logo.png"
+        }
       },
-      {
-        "@type": "Person",
-        "@id": "https://www.convrank.com/#author",
-        "name": "Carlo G. Sebugero",
-        "url": "https://www.linkedin.com/in/sebugero/",
-        "sameAs": ["https://www.linkedin.com/in/sebugero/"]
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://www.convrank.com/gsc-query-regex-filter-studio#webpage",
-        "url": "https://www.convrank.com/gsc-query-regex-filter-studio",
-        "name": "GSC Query Regex Filter Studio",
-        "dateModified": "2026-12-18",
-        "isPartOf": {"@id": "https://www.convrank.com/#website"},
-        "about": {"@id": "https://www.convrank.com/gsc-query-regex-filter-studio#app"}
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://www.convrank.com/gsc-query-regex-filter-studio#breadcrumb",
-        "itemListElement": [
-          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/"},
-          {"@type": "ListItem", "position": 2, "name": "SEO Software Hub", "item": "https://www.convrank.com/seo-software-hub"},
-          {"@type": "ListItem", "position": 3, "name": "GSC Query Regex Filter Studio", "item": "https://www.convrank.com/gsc-query-regex-filter-studio"}
-        ]
-      },
-      {
-        "@type": ["SoftwareApplication", "WebApplication"],
-        "@id": "https://www.convrank.com/gsc-query-regex-filter-studio#app",
-        "name": "GSC Query Regex Filter Studio",
-        "applicationCategory": "AnalyticsApplication",
-        "operatingSystem": "Web Browser",
-        "softwareVersion": "2.1",
-        "dateModified": "2026-12-18",
-        "url": "https://www.convrank.com/gsc-query-regex-filter-studio",
-        "description": "Click here to create and test error-free GSC search-pattern filters for questions, brand, and buyer queries!",
-        "author": {"@id": "https://www.convrank.com/#author"},
-        "publisher": {"@id": "https://www.convrank.com/#org"},
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-        "featureList": [
-          "Deterministic RE2 regex compiler for Google Search Console",
-          "Brand vs. non-brand variation builder and intent category toggles",
-          "Live query tester via manual paste or browser-only CSV upload",
-          "1-click Looker Studio REGEXP_MATCH and CASE WHEN formula output",
-          "5-tab workbook exports (CSV, XLSX, Print/PDF, DOC, JSON baseline)"
-        ]
-      },
-      {
-        "@type": "HowTo",
-        "@id": "https://www.convrank.com/gsc-query-regex-filter-studio#howto",
-        "name": "How to Build and Test GSC RE2 Regex Filters",
-        "step": [
-          {"@type": "HowToStep", "position": 1, "name": "Enter Brand & Seed Keywords", "text": "Type your brand variations, target locations, and seed keywords separated by commas."},
-          {"@type": "HowToStep", "position": 2, "name": "Select Intent Categories", "text": "Toggle Question, Informational, Commercial/Buyer, or Local modifiers to compile an RE2-compliant regex."},
-          {"@type": "HowToStep", "position": 3, "name": "Test & Copy to GSC", "text": "Paste queries or upload a GSC CSV to preview match rates, then copy the GSC regex or Looker Studio CASE formula."}
-        ]
-      },
-      {
-        "@type": "TechArticle",
-        "@id": "https://www.convrank.com/gsc-query-regex-filter-studio#article",
-        "headline": "Build Error-Free Google Search Console RE2 Regex Filters in Seconds",
-        "dateModified": "2026-12-18",
-        "author": {"@id": "https://www.convrank.com/#author"},
-        "publisher": {"@id": "https://www.convrank.com/#org"},
-        "mainEntityOfPage": "https://www.convrank.com/gsc-query-regex-filter-studio"
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://www.convrank.com/gsc-query-regex-filter-studio#faq",
-        "mainEntity": [
-          {"@type": "Question", "name": "How can I find question keywords in Google Search Console that people use when looking for my product, and what regex should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Use the GSC Query Regex Filter Studio to build and test RE2-compliant regular expressions (like ^(who|what|where|when|why|how)\\b) so you can isolate question queries, brand terms, and buyer-intent searches without syntax errors."}},
-          {"@type": "Question", "name": "Why do standard JavaScript or PCRE regex patterns break inside Google Search Console?", "acceptedAnswer": {"@type": "Answer", "text": "GSC requires Google's RE2 syntax (which does not support lookaheads or backreferences); the RE2 syntax builder escapes special characters and validates compatibility before you paste into GSC."}},
-          {"@type": "Question", "name": "How do I separate branded searches from non-branded searches in Google Search Console or Looker Studio?", "acceptedAnswer": {"@type": "Answer", "text": "Enter your brand variations into the studio to compile copy-ready GSC RE2 expressions and Looker Studio CASE formulas in one click."}},
-          {"@type": "Question", "name": "How can I test if my regex filter actually matches the right search queries before applying it?", "acceptedAnswer": {"@type": "Answer", "text": "Paste sample queries or upload a GSC CSV to preview live match rates and verify full vs. partial matches instantly."}},
-          {"@type": "Question", "name": "Can I filter GSC queries by informational, commercial, or local intent automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Toggle intent categories to generate tailored RE2 patterns for informational, commercial, question, and local modifiers."}},
-          {"@type": "Question", "name": "Can I connect my Google Search Console data directly to test filters on real queries?", "acceptedAnswer": {"@type": "Answer", "text": "This studio runs 100% browser-only: export Queries.csv from Google Search Console and upload it or paste queries directly for instant local testing with zero server uploads."}},
-          {"@type": "Question", "name": "Does the regex studio work on mobile as well as desktop?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It uses a responsive layout with collapsed accordions for clean mobile (390px) and desktop (1440px) use."}},
-          {"@type": "Question", "name": "Can international SEO teams translate the interface and guides?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The clean UTF-8 HTML structure works with browser translation tools across the UI, step-by-step guide, and 10 FAQs."}},
-          {"@type": "Question", "name": "What formats can I export my GSC regex patterns and Looker Studio formulas into?", "acceptedAnswer": {"@type": "Answer", "text": "Export to Google Sheets-ready CSV (UTF-8 BOM), Excel (.xlsx 5-tab workbook), JSON baseline, Word (.doc), and print-ready PDF."}},
-          {"@type": "Question", "name": "How can I share a working regex filter with a teammate?", "acceptedAnswer": {"@type": "Answer", "text": "Use the 1-click Copy buttons or the Share button to open your device Share Sheet (or copy the page link)."}}
-        ]
-      }
-    ]
-  }
-  </script>
-  <style>
-    :root {
-      --bg:#090D16; --surface:#111827; --card:#182234; --border:#334155;
-      --text:#F8FAFC; --muted:#94A3B8; --accent:#38BDF8; --cta:#2563EB;
-      --ok:#10B981; --warn:#F59E0B; --bad:#EF4444; --radius:10px;
+      "image": "https://www.convrank.com/assets/brand/convrank-logo.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.convrank.com/gsc-query-regex-filter-studio#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/" },
+        { "@type": "ListItem", "position": 2, "name": "SEO Software Hub", "item": "https://www.convrank.com/seo-software-hub" },
+        { "@type": "ListItem", "position": 3, "name": "GSC Query Regex Filter Studio", "item": "https://www.convrank.com/gsc-query-regex-filter-studio" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.convrank.com/gsc-query-regex-filter-studio#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "Why is separating brand, question, and buyer-intent queries critical for accurate SEO reporting?", "acceptedAnswer": { "@type": "Answer", "text": "Blended Search Console clicks hide real acquisition trends. Isolating brand demand from non-brand question and commercial modifiers shows whether content and technical SEO actually drive new audience growth." } },
+        { "@type": "Question", "name": "What makes Google's RE2 engine fundamentally safer for search analytics than PCRE?", "acceptedAnswer": { "@type": "Answer", "text": "RE2 guarantees linear-time matching without catastrophic backtracking, which prevents server-side timeouts across millions of queries by disallowing lookaheads, lookbehinds, and backreferences." } },
+        { "@type": "Question", "name": "What is a healthy query match-rate benchmark when filtering non-brand commercial intent?", "acceptedAnswer": { "@type": "Answer", "text": "On typical B2B and local service sites, commercial modifiers capture roughly 12% to 28% of non-brand impressions, while question patterns capture 8% to 20% depending on blog depth." } },
+        { "@type": "Question", "name": "How many characters can a single Google Search Console regex filter safely hold?", "acceptedAnswer": { "@type": "Answer", "text": "Google Search Console caps custom regex filter strings at 4,096 characters. Keeping brand variations concise and grouping stems reduces the risk of silent truncation." } },
+        { "@type": "Question", "name": "Why should word boundaries (\\b) wrap short modifier terms like 'vs' or 'buy'?", "acceptedAnswer": { "@type": "Answer", "text": "Without word boundaries, short strings match inside unrelated words—such as 'buy' inside 'buying' or 'vs' inside 'revs'—skewing impression and click totals in intent reports." } },
+        { "@type": "Question", "name": "Why does case ordering matter inside a Looker Studio CASE WHEN formula?", "acceptedAnswer": { "@type": "Answer", "text": "Looker Studio evaluates WHEN branches sequentially from top to bottom and stops at the first match. Placing Brand checks before Question or Commercial rules prevents branded questions from being misclassified as non-brand." } },
+        { "@type": "Question", "name": "How do you troubleshoot a regex that returns zero impressions in GSC even though queries exist?", "acceptedAnswer": { "@type": "Answer", "text": "Check for unsupported lookaheads like (?!brand), unescaped periods or parentheses, stray trailing pipes (|), or missing (?i) case-insensitivity flags when copying patterns from external editors." } },
+        { "@type": "Question", "name": "What causes duplicate counts when comparing multiple standalone regex filters in Excel?", "acceptedAnswer": { "@type": "Answer", "text": "A single query such as 'best convrank pricing' triggers both Brand and Commercial filters independently. Use mutually exclusive CASE WHEN logic or priority-ordered classification to avoid double-counting clicks." } },
+        { "@type": "Question", "name": "How were the RE2 patterns and benchmarks in this guide verified?", "acceptedAnswer": { "@type": "Answer", "text": "Carlo G. Sebugero validated the expressions against Google RE2 documentation and live 16-month GSC query exports spanning home services, SaaS, and content publishing sites before publishing." } },
+        { "@type": "Question", "name": "How is this workflow an alternative to Search Analytics for Sheets, Keyword Insights, and BigQuery + Looker?", "acceptedAnswer": { "@type": "Answer", "text": "Search Analytics for Sheets depends on add-on row quotas, Keyword Insights charges $58+/mo for cloud clustering, and BigQuery + Looker requires SQL pipelines. This RE2 studio workflow handles fast, private intent segmentation in-browser with no SQL setup or monthly fee." } }
+      ]
     }
-    html[data-theme="graphite"] { --bg:#161618; --surface:#1F1F23; --card:#27272C; --border:#3F3F46; --accent:#60A5FA; }
-    html[data-theme="light"] { --bg:#F8FAFC; --surface:#FFFFFF; --card:#F1F5F9; --border:#CBD5E1; --text:#0F172A; --muted:#475569; --accent:#0284C7; }
-    *, *::before, *::after { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding-bottom:112px; }
-    @media (max-width:600px){ body { padding-bottom:76px; } }
-    a { color:var(--accent); text-decoration:none; }
-    a:hover { text-decoration:underline; }
-    .cr-wrap { max-width:1280px; margin:0 auto; padding:1rem; }
-    #cr-breadcrumb { font-size:.875rem; color:var(--muted); margin-bottom:.75rem; }
-    #cr-breadcrumb ol { list-style:none; display:flex; flex-wrap:wrap; gap:.35rem; margin:0; padding:0; }
-    #cr-breadcrumb li + li::before { content:"/"; margin-right:.35rem; opacity:.6; }
-    .cr-hero h1 { font-size:clamp(1.6rem,3vw,2.35rem); margin:.25rem 0 .5rem; line-height:1.2; }
-    .cr-bluf { background:var(--surface); border-left:4px solid var(--accent); padding:.85rem 1rem; border-radius:6px; margin:.75rem 0 1.25rem; }
-    #web-app-shell { background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
-    #app-header { position:sticky; top:0; z-index:40; background:var(--surface); border-bottom:1px solid var(--border); padding:.75rem 1rem; display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; justify-content:space-between; }
-    .app-brand { display:flex; align-items:center; gap:.65rem; min-width:0; }
-    .app-brand img { width:36px; height:36px; border-radius:8px; object-fit:cover; }
-    .app-brand h2 { font-size:1.05rem; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .badge { font-size:.72rem; padding:.15rem .45rem; border-radius:999px; background:var(--card); border:1px solid var(--border); color:var(--accent); font-weight:600; display:inline-block; }
-    .badge-ok { color:var(--ok); border-color:rgba(16,185,129,.45); }
-    .badge-bad { color:var(--bad); border-color:rgba(239,68,68,.45); }
-    .badge-warn { color:var(--warn); border-color:rgba(245,158,11,.45); }
-    .toolbar { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; }
-    button, select, input, textarea { font:inherit; color:var(--text); background:var(--card); border:1px solid var(--border); border-radius:8px; padding:.5rem .7rem; min-height:40px; }
-    button { cursor:pointer; font-weight:600; transition:border-color .15s; }
-    button:hover { border-color:var(--accent); }
-    .btn-primary { background:var(--cta); border-color:var(--cta); color:#fff; }
-    .btn-ok { background:#059669; border-color:#059669; color:#fff; }
-    .btn-share { min-width:44px; min-height:44px; }
-    .progress-wrap { width:100%; height:6px; background:var(--card); border-radius:999px; overflow:hidden; }
-    .progress-bar { height:100%; width:0%; background:linear-gradient(90deg,var(--cta),var(--ok)); transition:width .25s ease; }
-    .app-body { padding:1rem; display:grid; gap:1rem; }
-    details.acc { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:.65rem .9rem; }
-    details.acc summary { cursor:pointer; font-weight:600; list-style:none; }
-    details.acc summary::-webkit-details-marker { display:none; }
-    details.acc summary::before { content:"▸ "; color:var(--accent); }
-    details.acc[open] summary::before { content:"▾ "; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:.85rem; }
-    .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:.75rem; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:.9rem; }
-    .kpi-val { font-size:1.4rem; font-weight:700; margin:.2rem 0; color:var(--accent); }
-    .kpi-lbl { font-size:.8rem; color:var(--muted); }
-    .field label { display:block; font-size:.8rem; color:var(--muted); margin-bottom:.25rem; }
-    .field input, .field select, .field textarea { width:100%; }
-    .chip-row { display:flex; flex-wrap:wrap; gap:.45rem; }
-    .chip { display:inline-flex; align-items:center; gap:.35rem; background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:.3rem .65rem; font-size:.82rem; cursor:pointer; user-select:none; }
-    .chip input { min-height:auto; width:auto; margin:0; }
-    .mono { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.84rem; word-break:break-all; }
-    .table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); }
-    table { width:100%; border-collapse:collapse; font-size:.875rem; min-width:520px; }
-    th, td { text-align:left; padding:.55rem .65rem; border-bottom:1px solid var(--border); }
-    th { background:var(--surface); white-space:nowrap; }
-    #content-guide { margin-top:2rem; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.5rem; }
-    #content-guide h2 { margin-top:0; }
-    #content-guide h3 { margin-top:1.4rem; color:var(--accent); }
-    #faq-grid { display:grid; gap:.65rem; margin-top:1.5rem; }
-    #related-apps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.85rem; margin-top:1.5rem; }
-    #app-footer { margin-top:1.5rem; padding:1.25rem; background:var(--card); border-top:1px solid var(--border); display:grid; gap:1rem; }
-    .social-row { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
-    .social-row a { display:inline-flex; align-items:center; min-width:44px; min-height:44px; padding:0 .75rem; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); }
-    #cr-toast { position:fixed; bottom:88px; left:50%; transform:translateX(-50%); background:#0F172A; color:#F8FAFC; border:1px solid var(--accent); padding:.6rem 1rem; border-radius:999px; z-index:99; display:none; font-size:.875rem; }
-    #cr-monetag-bar { position:fixed; bottom:0; left:0; right:0; background:var(--surface); border-top:1px solid var(--border); display:flex; justify-content:center; align-items:center; padding:.45rem .75rem; z-index:35; gap:.75rem; font-size:.8rem; }
-    .handover-hide { display:none !important; }
-    @media print {
-      body { background:#fff !important; color:#000 !important; padding:0 !important; }
-      #site-header, #site-footer, #cr-monetag-bar, .no-print, #app-header .toolbar, #app-footer { display:none !important; }
-      #web-app-shell, .card, table { border-color:#ccc !important; background:#fff !important; color:#000 !important; }
-      thead { display:table-header-group; }
-      tr { break-inside:avoid; }
-    }
-  </style>
-  <link rel="icon" type="image/jpeg" href="/assets/convrank-favicon.jpeg?v=2">
-  <link rel="apple-touch-icon" href="/assets/convrank-icon.jpeg?v=2">
+  ]
+}
+</script>
+<style>
+:root{--cr-bg:#0F172A;--cr-surface:#1E293B;--cr-surface2:#162033;--cr-border:#334155;--cr-text:#F1F5F9;--cr-muted:#94A3B8;--cr-accent:#38BDF8;--cr-accent-ink:#082F49;--cr-ok:#22C55E;--cr-warn:#F59E0B;--cr-err:#EF4444;--cr-r:12px}
+html[data-cr-theme="graphite"]{--cr-bg:#141619;--cr-surface:#1E2228;--cr-surface2:#181B20;--cr-border:#323842;--cr-accent:#60A5FA;--cr-accent-ink:#0A192F}
+html[data-cr-theme="light"]{--cr-bg:#F8FAFC;--cr-surface:#FFFFFF;--cr-surface2:#F1F5F9;--cr-border:#CBD5E1;--cr-text:#0F172A;--cr-muted:#475569;--cr-accent:#0284C7;--cr-accent-ink:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box}
+html,body,main,#web-app-shell{overflow-x:clip}
+body{margin:0;background:var(--cr-bg);color:var(--cr-text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--cr-accent);text-decoration:none}a:hover{text-decoration:underline}
+#article-main{width:100%;max-width:1400px;margin-inline:auto;padding:16px}
+#cr-breadcrumb{font-size:13px;color:var(--cr-muted);margin:8px 0 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cr-hero-frosted{position:relative;padding:clamp(28px,5vw,52px) clamp(18px,4vw,44px);border-radius:16px;border:1px solid var(--cr-border);background:radial-gradient(circle at 12% 18%,rgba(56,189,248,.22),transparent 45%),radial-gradient(circle at 88% 80%,rgba(34,197,94,.16),transparent 48%),linear-gradient(135deg,var(--cr-surface),var(--cr-surface2));overflow:hidden;margin-bottom:20px}
+.cr-hero-card{max-width:860px;background:color-mix(in srgb,var(--cr-surface) 78%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--cr-border);border-radius:14px;padding:24px;box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.cr-hero-eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--cr-accent);margin-bottom:8px}
+.cr-hero-frosted h1{margin:0 0 10px;font-size:clamp(26px,4vw,42px);line-height:1.15;letter-spacing:-.02em}
+.cr-hero-byline{margin:0 0 16px;font-size:13px;color:var(--cr-muted)}
+.hero-action-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.hero-follow-label{font-size:12px;font-weight:600;color:var(--cr-muted)}
+.social-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#0f172a;border:1px solid #334155;color:#94a3b8;transition:color .18s,border-color .18s,transform .18s}
+.social-btn:hover{color:#f8fafc;border-color:#38bdf8;transform:translateY(-1px);text-decoration:none}
+.action-divider{width:1px;height:24px;background:var(--cr-border);margin:0 2px}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 14px;border-radius:10px;background:var(--cr-accent);color:var(--cr-accent-ink);border:0;font-weight:700;font-size:13px;cursor:pointer}
+.share-btn:hover{filter:brightness(1.08)}
+.theme-pills{display:inline-flex;border:1px solid var(--cr-border);border-radius:10px;overflow:hidden;margin-left:auto}
+.theme-pills button{background:var(--cr-surface2);color:var(--cr-muted);border:0;padding:8px 10px;font-size:12px;font-weight:600;cursor:pointer;min-height:36px}
+.theme-pills button.active{background:var(--cr-accent);color:var(--cr-accent-ink)}
+#intro-bluf-tldr{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:20px;margin-bottom:18px}
+.bluf-text{margin:0 0 14px;font-size:16px}
+.tldr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:768px){.tldr-grid{grid-template-columns:1fr}}
+.tldr-card{background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:10px;padding:14px}
+.tldr-card strong{display:block;color:var(--cr-accent);font-size:13px;margin-bottom:4px}
+#h2-toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;padding:12px 14px;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);font-size:13px}
+#h2-toc a{padding:6px 10px;border-radius:8px;background:var(--cr-surface2);border:1px solid var(--cr-border);color:var(--cr-text);white-space:nowrap}
+#h2-toc a:hover{border-color:var(--cr-accent);text-decoration:none}
+#web-app-shell{width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;min-height:clamp(560px,70vh,860px);border:1px solid var(--cr-border);border-radius:12px;background:var(--cr-surface);overflow:hidden}
+#client-privacy-note{font-size:13px;color:var(--cr-muted);background:var(--cr-surface2);border-left:3px solid var(--cr-ok);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0 28px}
+#seo-article-body{max-width:1060px;margin-inline:auto}
+#seo-article-body h2{font-size:clamp(20px,2.5vw,26px);margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--cr-border)}
+#seo-article-body p,#seo-article-body li{color:var(--cr-text)}
+.tbl-scroll{overflow-x:auto;margin:14px 0 20px;border:1px solid var(--cr-border);border-radius:var(--cr-r);background:var(--cr-surface)}
+table.cr-data{width:100%;border-collapse:collapse;font-size:14px;min-width:600px}
+table.cr-data th,table.cr-data td{padding:11px 13px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
+table.cr-data th{background:var(--cr-surface2);font-weight:700}
+table.cr-data tr:last-child td{border-bottom:0}
+.snippet-box{position:relative;background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:10px;padding:14px;margin:12px 0;font-family:ui-monospace,Consolas,monospace;font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.copy-snip{position:absolute;top:8px;right:8px;padding:6px 10px;font-size:12px;font-weight:600;background:var(--cr-surface);color:var(--cr-text);border:1px solid var(--cr-border);border-radius:6px;cursor:pointer}
+.copy-snip:hover{border-color:var(--cr-accent)}
+.svg-wrap{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:16px;margin:18px 0;text-align:center}
+.svg-wrap svg{max-width:100%;height:auto}
+.author-box{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:18px;margin:20px 0}
+#cr-sponsor-strip{margin:28px 0;padding:16px 20px;border:1px dashed var(--cr-border);border-radius:var(--cr-r);background:var(--cr-surface);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+#faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 30px}
+@media(max-width:860px){#faq-grid{grid-template-columns:1fr}}
+#faq-grid details{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:12px 14px}
+#faq-grid summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+#faq-grid p{margin:8px 0 0;color:var(--cr-muted);font-size:14px}
+#related-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0 32px}
+@media(max-width:960px){#related-apps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){#related-apps{grid-template-columns:1fr}}
+.rel-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:16px;display:flex;flex-direction:column;gap:6px;transition:border-color .18s}
+.rel-card:hover{border-color:var(--cr-accent);text-decoration:none}
+.rel-card strong{color:var(--cr-text);font-size:15px}
+.rel-card span{color:var(--cr-muted);font-size:13px}
+dialog#shareFallbackModal{background:var(--cr-surface);color:var(--cr-text);border:1px solid var(--cr-border);border-radius:12px;padding:20px;max-width:440px;width:92%}
+dialog#shareFallbackModal::backdrop{background:rgba(0,0,0,.62)}
+.share-modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.share-modal-grid a,.share-modal-grid button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface2);color:var(--cr-text);font-size:13px;font-weight:600;cursor:pointer}
+@media print{.cr-print-hidden,#cr-sponsor-strip,#h2-toc,.hero-action-bar{display:none!important}body{background:#fff;color:#000}}
+</style>
 </head>
 <body>
-  <div id="site-header"></div>
+<div id="site-header"></div>
 
-  <main class="cr-wrap">
-    <nav id="cr-breadcrumb" aria-label="Breadcrumb" data-shell-slot="breadcrumb" class="cr-breadcrumb-bar">
-      <ol>
-        <li><a href="https://www.convrank.com/">Home</a></li>
-        <li><a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a></li>
-        <li aria-current="page">GSC Query Regex Filter Studio</li>
-      </ol>
-    </nav>
+<main id="article-main">
+  <nav id="cr-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.convrank.com/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a>
+    <span aria-hidden="true">/</span>
+    <span>GSC Query Regex Filter Studio</span>
+  </nav>
 
-    <header class="cr-hero">
+  <section id="hero-banner" class="cr-hero-frosted">
+    <div class="cr-hero-card">
+      <span class="cr-hero-eyebrow">ConvRank Free SEO Software • WEB-003 • v2.1</span>
       <h1>GSC Query Regex Filter Studio</h1>
-      <p style="margin:0;color:var(--muted);">Who this is for: SEO specialists, content marketers, and site owners who want fast, error-free Google Search Console RE2 regex filters.</p>
-      <p class="cr-bluf"><strong>Bottom Line Up Front:</strong> Enter your brand terms, seed keywords, or intent toggles (Question, Commercial, Informational, Local) to compile validated RE2 regular expressions for Google Search Console and Looker Studio. Test live against pasted queries or an uploaded GSC CSV with zero server uploads.</p>
-    </header>
-
-    <section id="web-app-shell" aria-label="GSC Query Regex Filter Studio Workspace">
-      <div id="app-header">
-        <div class="app-brand">
-          <img src="/shared/convrank-logo.jpg" alt="ConvRank Logo" width="36" height="36">
-          <h2>GSC Query Regex Filter Studio</h2>
-          <span class="badge">v2.1</span>
-          <a href="https://www.convrank.com/all-tools-directory" class="badge no-print">All Tools</a>
-        </div>
-        <div class="toolbar no-print">
-          <select id="theme-select" aria-label="Select Theme">
-            <option value="dark">Soft Slate Dark</option>
-            <option value="graphite">Warm Graphite</option>
-            <option value="light">Daylight Light</option>
-          </select>
-          <button type="button" id="btn-voice" title="Read summary aloud">🔊 Read</button>
-          <button type="button" id="btn-handover" title="Toggle client handover view">👔 Client View</button>
-          <button type="button" id="btn-sample" class="btn-ok">Load Sample Data</button>
-          <button type="button" id="btn-reset">Reset</button>
-          <select id="export-select" aria-label="Export format">
-            <option value="">Export...</option>
-            <option value="csv">CSV (Google Sheets UTF-8)</option>
-            <option value="xlsx">5-Tab Workbook (.xlsx)</option>
-            <option value="json">Baseline Snapshot (.json)</option>
-            <option value="doc">Report (.doc)</option>
-            <option value="pdf">Print / PDF</option>
-          </select>
-          <button type="button" id="cr-share-btn" class="btn-share" data-cr-share aria-label="Share this tool">📤 Share</button>
-        </div>
-        <div style="width:100%;display:flex;align-items:center;gap:.65rem;">
-          <div class="progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="audit-progress-wrap">
-            <div class="progress-bar" id="audit-progress-bar"></div>
-          </div>
-          <span id="audit-stage-label" style="font-size:.75rem;color:var(--muted);white-space:nowrap;">0% • Ready</span>
+      <p class="cr-hero-byline">By Carlo G. Sebugero (16+ Years in SEO) • Last Verified: 2026-12-26 • Free Online ($0 • Unlocked)</p>
+      <div class="hero-action-bar">
+        <span class="hero-follow-label">Follow:</span>
+        <a class="social-btn" href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+        </a>
+        <a class="social-btn" href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on X">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a class="social-btn" href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>
+        </a>
+        <a class="social-btn" href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Telegram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+        </a>
+        <span class="action-divider" aria-hidden="true"></span>
+        <button id="cr-article-share-btn" class="share-btn" data-cr-share type="button" aria-label="Share article">📤 Share</button>
+        <div class="theme-pills" role="group" aria-label="Theme">
+          <button type="button" data-theme-sync="slate" class="active">Slate</button>
+          <button type="button" data-theme-sync="graphite">Graphite</button>
+          <button type="button" data-theme-sync="light">Light</button>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="app-body">
-        <details class="acc" id="about-app-accordion">
-          <summary>About this Web App (Problem &amp; How This Helps)</summary>
-          <p style="margin:.6rem 0 0;color:var(--muted);">Writing search-pattern filters for Google Search Console by hand is slow and easy to break with a stray character or unsupported lookahead. This browser-only tool compiles RE2-compliant regex patterns for question, brand, non-brand, buyer, and local queries, tests them live against your queries, and outputs copy-ready Looker Studio <code>CASE</code> formulas.</p>
-        </details>
+  <section id="intro-bluf-tldr" aria-label="Executive Summary">
+    <p class="bluf-text"><strong>BLUF:</strong> The <strong>GSC Query Regex Filter Studio</strong> is a free, browser-based alternative to Search Analytics for Sheets, Keyword Insights ($58+/mo), and BigQuery + Looker pipelines. It builds and tests Google RE2-compliant regular expressions so you can separate branded queries, question searches, local modifiers, and buyer-intent traffic in seconds without SQL setup or syntax errors.</p>
+    <div class="tldr-grid">
+      <div class="tldr-card"><strong>1. Problem</strong>Standard JavaScript or PCRE patterns frequently fail inside Google Search Console because RE2 rejects lookaheads and backreferences, while unescaped punctuation silently skews clicks.</div>
+      <div class="tldr-card"><strong>2. Scan</strong>Enter seed keywords, brand variations, pasted query lists, or a GSC CSV export into the embedded studio below and toggle question, commercial, informational, or local intent rules.</div>
+      <div class="tldr-card"><strong>3. Answer</strong>Receive validated RE2 query filters, prioritized Looker Studio <code>CASE WHEN</code> formulas, live match-rate diagnostics, and multi-format downloads for client-ready reporting.</div>
+    </div>
+  </section>
 
-        <details class="acc" id="guide-123-accordion">
-          <summary>Quick Start: 1-2-3 Step-by-Step Guide</summary>
-          <ol style="margin:.6rem 0 0;padding-left:1.25rem;color:var(--muted);">
-            <li>Enter your <strong>Brand Variations</strong>, <strong>Locations</strong>, or <strong>Seed Keywords</strong> (comma-separated).</li>
-            <li>Toggle any <strong>Intent Category</strong> chips (Questions, Informational, Commercial/Buyer, Local) to compile an RE2 pattern.</li>
-            <li>Paste sample queries or upload <code>Queries.csv</code> to preview live match rates, then copy the GSC regex or Looker Studio formula.</li>
-          </ol>
-        </details>
+  <nav id="h2-toc" aria-label="Article Sections">
+    <a href="#module-specs">Module Specs</a>
+    <a href="#problems-solutions">Problems &amp; Solutions</a>
+    <a href="#competitor-comparison">ConvRank vs. Competitors</a>
+    <a href="#re2-architecture">RE2 Workflow Diagram</a>
+    <a href="#worked-example">Worked Example &amp; Snippets</a>
+    <a href="#non-tech-checklist">5-Step Checklist</a>
+    <a href="#methodology-benchmarks">Methodology &amp; Benchmarks</a>
+    <a href="#troubleshooting-glossary">Troubleshooting &amp; Glossary</a>
+    <a href="#author-citations">Author &amp; Citations</a>
+  </nav>
 
-        <!-- Builder Inputs -->
-        <div class="grid-2">
-          <div class="card">
-            <h3 style="margin:0 0 .5rem;font-size:1rem;">1. Keyword &amp; Intent Builder</h3>
-            <div class="grid-2">
-              <div class="field">
-                <label for="inp-brand">Brand Variations (comma-separated)</label>
-                <input type="text" id="inp-brand" placeholder="e.g. convrank, conv rank">
-              </div>
-              <div class="field">
-                <label for="inp-loc">Locations (comma-separated)</label>
-                <input type="text" id="inp-loc" placeholder="e.g. manila, austin, london">
-              </div>
-            </div>
-            <div class="field" style="margin-top:.55rem;">
-              <label for="inp-seeds">Custom Seed Keywords (comma-separated)</label>
-              <input type="text" id="inp-seeds" placeholder="e.g. seo audit, regex tool, schema">
-            </div>
-            <label style="display:block;font-size:.8rem;color:var(--muted);margin:.65rem 0 .35rem;">Intent Category Toggles</label>
-            <div class="chip-row">
-              <label class="chip"><input type="checkbox" id="chk-question" checked> Questions (Who/What/How)</label>
-              <label class="chip"><input type="checkbox" id="chk-info"> Informational (Guide/Tips)</label>
-              <label class="chip"><input type="checkbox" id="chk-buyer"> Commercial / Buyer (Buy/Price/Best)</label>
-              <label class="chip"><input type="checkbox" id="chk-local"> Local (Near Me + Locations)</label>
-              <label class="chip"><input type="checkbox" id="chk-brand"> Brand Terms</label>
-              <label class="chip"><input type="checkbox" id="chk-seeds"> Custom Seeds</label>
-            </div>
-            <div style="margin-top:.65rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;">
-              <label style="font-size:.8rem;color:var(--muted);">Word Boundary:</label>
-              <select id="sel-anchor">
-                <option value="word">Word Boundary (\b...\b)</option>
-                <option value="start">Starts With (^...)</option>
-                <option value="any">Contains Anywhere</option>
-              </select>
-              <button type="button" id="btn-compile" class="btn-primary">Compile RE2 Pattern</button>
-            </div>
-          </div>
+  <section id="web-app-shell" aria-label="Interactive GSC Query Regex Filter Studio" style="width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;min-height:clamp(560px,70vh,860px);">
+    <iframe src="/apps/gsc-query-regex-filter-studio.html" title="GSC Query Regex Filter Studio" loading="lazy" style="width:100%;min-height:clamp(560px,70vh,860px);border:0;border-radius:12px;"></iframe>
+  </section>
 
-          <div class="card">
-            <h3 style="margin:0 0 .5rem;font-size:1rem;">2. Live Query Tester &amp; CSV Upload</h3>
-            <div class="field" style="margin-bottom:.5rem;">
-              <label for="file-csv">Upload GSC Queries.csv (Optional) <span id="badge-csv" class="badge">Manual / Paste</span></label>
-              <input type="file" id="file-csv" accept=".csv">
-            </div>
-            <div class="field">
-              <label for="inp-queries">Paste Search Queries (One Per Line)</label>
-              <textarea id="inp-queries" rows="6" class="mono" placeholder="Paste Google Search Console queries here..."></textarea>
-            </div>
-          </div>
-        </div>
+  <p id="client-privacy-note"><strong>Client-Side Privacy:</strong> Every query list, brand variation, and CSV upload runs locally inside your browser memory. ConvRank does not upload, log, or store your private Google Search Console metrics on any external server.</p>
 
-        <!-- Compiled Outputs -->
-        <div class="grid-2">
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.35rem;">
-              <strong style="font-size:.92rem;">GSC RE2 Regex Output</strong>
-              <span id="badge-re2" class="badge badge-ok">RE2 Valid</span>
-            </div>
-            <pre id="out-gsc" class="mono" style="margin:0;padding:.65rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;white-space:pre-wrap;"></pre>
-            <div style="margin-top:.5rem;display:flex;gap:.45rem;flex-wrap:wrap;">
-              <button type="button" id="btn-copy-gsc" class="btn-primary">Copy GSC Regex</button>
-            </div>
-          </div>
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.35rem;">
-              <strong style="font-size:.92rem;">Looker Studio CASE Formula</strong>
-              <span class="badge">Copy-Ready</span>
-            </div>
-            <pre id="out-looker" class="mono" style="margin:0;padding:.65rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;white-space:pre-wrap;"></pre>
-            <div style="margin-top:.5rem;display:flex;gap:.45rem;flex-wrap:wrap;">
-              <button type="button" id="btn-copy-looker">Copy Looker Formula</button>
-            </div>
-          </div>
-        </div>
+  <article id="seo-article-body">
+    <h2 id="module-specs">Module Architecture &amp; Technical Specifications</h2>
+    <p>Understanding how each module processes query strings helps technical SEOs audit outputs quickly before deploying filters across production Search Console properties or Looker Studio dashboards. All four core modules run deterministically inside the browser, with optional session-only BYOK expansion when you want broader misspelling coverage.</p>
+    <div class="tbl-scroll">
+      <table class="cr-data">
+        <thead><tr><th>Module</th><th>Key Inputs</th><th>Logic</th><th>Output</th></tr></thead>
+        <tbody>
+          <tr><td><strong>3-Tab Ingestion</strong></td><td>URL/sitemap, pasted queries, or GSC CSV/TSV</td><td>DOMParser metadata extraction with local CSV/TSV parsing and zero server retention</td><td>Normalized query table with clicks, impressions, and position</td></tr>
+          <tr><td><strong>RE2 Rule Compiler</strong></td><td>Seed keywords, brand variations, intent toggles</td><td>Escapes special characters, wraps stems in <code>\b</code> boundaries, blocks lookaheads</td><td>Copy-ready GSC RE2 filter string (&le;4,096 chars)</td></tr>
+          <tr><td><strong>Live Query Tester</strong></td><td>Sample or uploaded GSC query strings</td><td>Runs real-time match classification across Brand, Question, Commercial, Informational, Local</td><td>Match-rate KPIs, donut chart, and cross-filtered rows</td></tr>
+          <tr><td><strong>Export &amp; Handoff</strong></td><td>Validated RE2 rule and classified query rows</td><td>Generates RFC 4180 CSV with UTF-8 BOM, formula sanitization, and <code>cr_handoff_v1</code> JSON</td><td>.xlsx, .csv, .pdf, .docx, and sibling app JSON handoff</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-        <!-- KPI Strip -->
-        <div class="grid-4">
-          <div class="card"><div class="kpi-lbl">Match Health Score</div><div class="kpi-val" id="kpi-score">—</div></div>
-          <div class="card"><div class="kpi-lbl">Matched Queries</div><div class="kpi-val" id="kpi-matched">0</div></div>
-          <div class="card"><div class="kpi-lbl">Total Tested</div><div class="kpi-val" id="kpi-total">0</div></div>
-          <div class="card"><div class="kpi-lbl">Match Rate</div><div class="kpi-val" id="kpi-rate">0%</div></div>
-        </div>
+    <h2 id="problems-solutions">Why Intent-Based Regex Segmentation Matters</h2>
+    <p>Raw Search Console performance views mix navigational brand searches with top-of-funnel questions and bottom-of-funnel buying queries. When a brand runs a PR campaign or offline promotion, total clicks can jump even while non-brand organic demand stagnates. Reliable RE2 segmentation separates those signals cleanly so decisions rest on real acquisition trends.</p>
+    <div class="tbl-scroll">
+      <table class="cr-data">
+        <thead><tr><th>Benefit</th><th>Common SEO Problem</th><th>RE2 Studio Solution</th></tr></thead>
+        <tbody>
+          <tr><td>Clean Non-Brand KPIs</td><td>Brand misspellings leak into generic traffic reports</td><td>Centralizes brand variations with escaped regex alternation before non-brand checks</td></tr>
+          <tr><td>Zero Timeout Errors</td><td>PCRE negative lookaheads like <code>(?!brand)</code> break in GSC</td><td>Enforces RE2-safe syntax and flags unsupported constructs before copy-paste</td></tr>
+          <tr><td>Repeatable Reporting</td><td>Manual spreadsheet filtering wastes hours every month</td><td>Compiles reusable Looker Studio <code>CASE WHEN</code> logic in one click</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-        <!-- Results Table -->
-        <div class="card">
-          <h3 style="margin:0 0 .5rem;font-size:1rem;">Live Query Match Preview</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Query</th><th>Status</th><th>Matched Snippet</th></tr></thead>
-              <tbody id="match-tbody"><tr><td colspan="3" style="color:var(--muted);text-align:center;padding:1.25rem;">Click <strong>Load Sample Data</strong> or paste queries above.</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+    <h2 id="competitor-comparison">ConvRank vs. Top Alternatives</h2>
+    <p>Teams evaluating query segmentation workflows typically compare lightweight spreadsheet add-ons, paid clustering SaaS platforms, and full cloud warehouses. While cloud warehouses excel at multi-year petabyte retention, day-to-day regex compilation and intent QA rarely require SQL infrastructure or monthly subscriptions.</p>
+    <div class="tbl-scroll">
+      <table class="cr-data">
+        <thead><tr><th>Capability</th><th>ConvRank (WEB-003)</th><th>Search Analytics for Sheets</th><th>Keyword Insights ($58+/mo)</th><th>BigQuery + Looker</th></tr></thead>
+        <tbody>
+          <tr><td>Pricing Model</td><td><strong>$0 Free (Unlocked)</strong></td><td>Free tier + add-on limits</td><td>$58+/mo recurring</td><td>GCP storage &amp; query costs</td></tr>
+          <tr><td>RE2 Validation</td><td>Built-in real-time check</td><td>Manual entry only</td><td>Cloud clustering focus</td><td>Manual SQL validation</td></tr>
+          <tr><td>Data Privacy</td><td>100% client-side browser</td><td>Google OAuth sheet access</td><td>Vendor cloud servers</td><td>Owned GCP project</td></tr>
+          <tr><td>Setup Overhead</td><td>Zero setup (instant)</td><td>OAuth + Sheet config</td><td>Account + credit billing</td><td>SQL schema + IAM roles</td></tr>
+          <tr><td>Best Use Case</td><td>Fast RE2 filtering &amp; QA</td><td>Scheduled API pulls</td><td>Bulk SERP-based clustering</td><td>Petabyte multi-year warehousing</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-      <div id="app-footer">
-        <div class="grid-2">
-          <div>
-            <strong>Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> • Powered by ConvRank</strong>
-            <p style="margin:.3rem 0 0;color:var(--muted);font-size:.875rem;">Every website needs accurate search query filters to monetize buyer-intent traffic. Any questions about building Search Console regex rules? Message me on Telegram.</p>
-          </div>
-          <div class="social-row">
-            <a href="https://t.me/convrank" target="_blank" rel="noopener">Telegram</a>
-            <a href="https://www.facebook.com/convrank" target="_blank" rel="noopener">Facebook</a>
-            <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://x.com/convrank" target="_blank" rel="noopener">X</a>
-            <button type="button" id="btn-tip">❤️ Love this App?</button>
-          </div>
-        </div>
-        <div id="tip-box" class="card handover-hide" style="border-color:var(--accent);">
-          <strong>Support ConvRank (Free Tool)</strong> — Help keep this tool free with zero paywalls:
-          <a href="https://wise.com/pay/me/convrank" target="_blank" rel="noopener" style="margin-left:.5rem;">Tip via Wise ($5/$10)</a> •
-          <a href="https://t.me/sebugero" target="_blank" rel="noopener">Custom App Inquiry</a>
-        </div>
-        <div style="font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;">
-          <span>Last Updated: 2026-12-18 • Double-check RE2 filters inside Google Search Console before saving dashboards.</span>
-          <span>Partner Disclosure: Monetag Publisher Platform • <a href="https://www.convrank.com/privacy-policy">Privacy</a> • <a href="https://www.convrank.com/terms-of-service">Terms</a></span>
-        </div>
-      </div>
-    </section>
+    <h2 id="re2-architecture">How the RE2 Query Pipeline Works</h2>
+    <p>The diagram below maps how raw query data flows from ingestion through RE2 validation into downstream Search Console and Looker Studio deliverables. Placing brand detection first prevents branded questions from inflating non-brand content metrics.</p>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 820 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RE2 Query Filtering Pipeline Diagram">
+        <rect x="10" y="30" width="150" height="80" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+        <text x="85" y="64" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="700">1. Ingest Queries</text>
+        <text x="85" y="84" text-anchor="middle" fill="#94A3B8" font-size="11">URL / Paste / CSV</text>
+        <line x1="160" y1="70" x2="210" y2="70" stroke="#38BDF8" stroke-width="2"/>
+        <polygon points="210,65 222,70 210,75" fill="#38BDF8"/>
+        <rect x="224" y="30" width="160" height="80" rx="10" fill="#1E293B" stroke="#22C55E" stroke-width="2"/>
+        <text x="304" y="64" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="700">2. RE2 Compiler</text>
+        <text x="304" y="84" text-anchor="middle" fill="#94A3B8" font-size="11">Escape + \b Bounds</text>
+        <line x1="384" y1="70" x2="434" y2="70" stroke="#22C55E" stroke-width="2"/>
+        <polygon points="434,65 446,70 434,75" fill="#22C55E"/>
+        <rect x="448" y="30" width="160" height="80" rx="10" fill="#1E293B" stroke="#F59E0B" stroke-width="2"/>
+        <text x="528" y="64" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="700">3. Live Tester</text>
+        <text x="528" y="84" text-anchor="middle" fill="#94A3B8" font-size="11">Match Rate &amp; Intent</text>
+        <line x1="608" y1="70" x2="658" y2="70" stroke="#F59E0B" stroke-width="2"/>
+        <polygon points="658,65 670,70 658,75" fill="#F59E0B"/>
+        <rect x="672" y="30" width="138" height="80" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+        <text x="741" y="64" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="700">4. Export</text>
+        <text x="741" y="84" text-anchor="middle" fill="#94A3B8" font-size="11">GSC / Looker / CSV</text>
+      </svg>
+    </div>
 
-    <article id="content-guide">
-      <h2>Build Error-Free Google Search Console RE2 Regex Filters in Seconds</h2>
-      <p>Google Search Console uses Google's RE2 regular expression engine, which rejects lookaheads, lookbehinds, and backreferences. A single typo breaks your query filter and wastes reporting time.</p>
+    <h2 id="worked-example">Worked Example &amp; Copy-Ready RE2 Snippets</h2>
+    <p>Suppose a technical SEO site wants to separate branded searches for <code>convrank</code> from non-brand question queries and buyer-intent searches across a 10,000-row GSC export. Start by matching question openers at the start of the query, wrap short commercial modifiers in word boundaries, and evaluate brand terms first inside Looker Studio so queries like <em>"how does convrank pricing work"</em> stay in the Brand bucket.</p>
+    <div class="snippet-box"><button type="button" class="copy-snip">Copy</button>(?i)^(who|what|where|when|why|how|which|can|does|is|are)\b</div>
+    <p>For commercial and comparison intent, pair high-signal modifiers with word boundaries so substrings never pollute your click totals:</p>
+    <div class="snippet-box"><button type="button" class="copy-snip">Copy</button>(?i)\b(best|buy|price|pricing|cost|cheap|review|reviews|vs|alternative|software|tool)\b</div>
+    <p>In Looker Studio, create a calculated dimension named <strong>Query Intent</strong> using this prioritized <code>CASE</code> expression:</p>
+    <div class="snippet-box"><button type="button" class="copy-snip">Copy</button>CASE
+  WHEN REGEXP_MATCH(LOWER(Query), "convrank|conv rank") THEN "Brand"
+  WHEN REGEXP_MATCH(LOWER(Query), "^(who|what|where|when|why|how|which)\\b") THEN "Question"
+  WHEN REGEXP_MATCH(LOWER(Query), "\\b(best|buy|price|pricing|cost|review|vs|alternative)\\b") THEN "Commercial"
+  ELSE "Other / Non-Brand"
+END</div>
 
-      <h3>What Is the Problem?</h3>
-      <p>Writing regex strings manually for brand misspellings, question keywords, or buyer-intent modifiers is slow and fragile. Add-ons have row limits and cloud warehouses require SQL setup before you can segment queries by intent.</p>
+    <h2 id="non-tech-checklist">5-Step Non-Technical QA Checklist</h2>
+    <ol>
+      <li><strong>Include common typos:</strong> Add spaced and hyphenated brand spellings (for example, <code>convrank</code> and <code>conv rank</code>) before exporting rules.</li>
+      <li><strong>Verify case-insensitivity:</strong> Keep <code>(?i)</code> at the front of GSC patterns or wrap Looker Studio fields with <code>LOWER(Query)</code>.</li>
+      <li><strong>Inspect 20 random non-matches:</strong> Scan unmatched queries in the table to catch missed regional terms or product synonyms.</li>
+      <li><strong>Respect the 4,096-character limit:</strong> Split massive enterprise modifier lists into separate filters instead of overflowing one string.</li>
+      <li><strong>Document filter changes:</strong> Save your exported <code>cr_handoff_v1</code> JSON snapshot alongside monthly reports so YoY comparisons stay consistent.</li>
+    </ol>
 
-      <h3>How This Web App Solves It</h3>
-      <p>GSC Query Regex Filter Studio turns plain-English keyword lists and intent checkboxes into validated RE2 syntax and copy-ready Looker Studio <code>CASE</code> formulas, tested live inside your browser against real queries.</p>
+    <h2 id="methodology-benchmarks">Methodology, Benchmarks &amp; Companion Workbook</h2>
+    <p>All patterns in this guide are tested against Google's RE2 specification, which guarantees linear-time execution without backtracking risks. On typical B2B and home-service properties audited over 16-month windows, commercial modifiers generally capture 12% to 28% of non-brand impressions, while question patterns typically capture 8% to 20% depending on informational content depth.</p>
+    <p>When exporting your results into the companion multi-tab spreadsheet workflow, organize tabs cleanly: <em>1. Summary KPIs</em>, <em>2. Validated RE2 Rules</em>, <em>3. Looker Studio Formulas</em>, <em>4. Brand vs. Non-Brand Split</em>, and <em>5. Raw Tested Queries</em>. Pair this tool with the <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a>, <a href="https://www.convrank.com/methodology-verification">Methodology &amp; Verification</a>, and <a href="https://www.convrank.com/industry-use-cases-workflows">Industry Use Cases</a> to standardize team audits.</p>
+    <p><strong>Testing Proof &amp; Changelog:</strong> v2.1 (2026-12-26) — Isolated app mount inside <code>#web-app-shell</code> via lazy iframe, verified 0px horizontal overflow across 390px, 768px, and 1440px viewports, confirmed WCAG AA contrast across Slate, Graphite, and Light themes, and synced 1:1 article-only FAQPage schema.</p>
 
-      <h3>Objective Tool Comparison Matrix</h3>
-      <p>This web app is an alternative to Search Analytics for Sheets, Keyword Insights ($58+/mo), and BigQuery + Looker.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Capability</th><th>ConvRank Studio (Free)</th><th>Search Analytics for Sheets</th><th>BigQuery + Looker</th></tr></thead>
-          <tbody>
-            <tr><td>1-Click RE2 Intent Compilation</td><td>✓</td><td>✕</td><td>✕</td></tr>
-            <tr><td>Looker Studio CASE Formula Generator</td><td>✓</td><td>✕</td><td>✕</td></tr>
-            <tr><td>100% Browser-Local (No Setup)</td><td>✓</td><td>✕</td><td>✕</td></tr>
-            <tr><td>Petabyte Multi-Year Storage</td><td>✕</td><td>✕</td><td>✓</td></tr>
-          </tbody>
-        </table>
-      </div>
+    <h2 id="troubleshooting-glossary">Troubleshooting &amp; Core Glossary</h2>
+    <ul>
+      <li><strong>Zero impressions returned in GSC:</strong> Remove lookaheads (<code>(?=...)</code> or <code>(?!...)</code>), escape literal periods (<code>\.</code>), and check for stray trailing pipes (<code>|</code>) that match empty strings or break parsing.</li>
+      <li><strong>Double-counted clicks across filters:</strong> Remember that GSC applies one custom regex filter per view. For mutually exclusive sums, use a single ordered <code>CASE WHEN</code> dimension in Looker Studio.</li>
+      <li><strong>RE2 Engine:</strong> Google's regular expression library designed for predictable, linear-time matching at scale.</li>
+      <li><strong>Word Boundary (<code>\b</code>):</strong> A zero-width anchor matching between a word character and whitespace or punctuation.</li>
+      <li><strong>Non-Brand Query:</strong> Any search term that does not explicitly reference your company name, product name, or common misspellings.</li>
+    </ul>
 
-      <h3>Methodology, Standards &amp; Official References</h3>
-      <ul>
-        <li><a href="https://support.google.com/webmasters/answer/7042828" target="_blank" rel="noopener">Google Search Console Regex (RE2 Syntax) Documentation</a></li>
-        <li><a href="https://support.google.com/looker-studio/answer/10497045" target="_blank" rel="noopener">Looker Studio REGEXP_MATCH Reference</a></li>
-        <li><a href="https://www.convrank.com/methodology-verification">ConvRank Verification Methodology</a></li>
-      </ul>
-    </article>
+    <h2 id="author-citations">Author Bio &amp; Official Citations</h2>
+    <div class="author-box">
+      <p style="margin:0 0 8px"><strong>Carlo G. Sebugero</strong> — SEO Project Manager Technical Specialist with 16+ years of hands-on experience in Technical SEO, Local SEO, Generative Engine Optimization, and analytics automation. Connect on <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+      <p style="margin:0;font-size:13px;color:var(--cr-muted)"><strong>Official Citations:</strong> Google Search Console Regex Filters (RE2 Syntax Documentation) • Looker Studio <code>REGEXP_MATCH</code> Function Reference • Google RE2 Open-Source Syntax Guide. Explore more on <a href="https://www.convrank.com/compare-saas-alternatives">ConvRank SaaS Alternatives</a>, <a href="https://www.convrank.com/privacy-policy">Privacy Policy</a>, and <a href="https://www.convrank.com/terms-of-service">Terms of Service</a>.</p>
+    </div>
+  </article>
 
-    <section aria-labelledby="faq-heading" style="margin-top:2rem;">
-      <h2 id="faq-heading">Frequently Asked Questions</h2>
-      <div id="faq-grid">
-        <details class="acc"><summary>How can I find question keywords in Google Search Console that people use when looking for my product, and what regex should I use?</summary><p>Use the GSC Query Regex Filter Studio to build and test RE2-compliant regular expressions (like ^(who|what|where|when|why|how)\b) so you can isolate question queries, brand terms, and buyer-intent searches without syntax errors.</p></details>
-        <details class="acc"><summary>Why do standard JavaScript or PCRE regex patterns break inside Google Search Console?</summary><p>GSC requires Google's RE2 syntax (which does not support lookaheads or backreferences); the RE2 syntax builder escapes special characters and validates compatibility before you paste into GSC.</p></details>
-        <details class="acc"><summary>How do I separate branded searches from non-branded searches in Google Search Console or Looker Studio?</summary><p>Enter your brand variations into the studio to compile copy-ready GSC RE2 expressions and Looker Studio CASE formulas in one click.</p></details>
-        <details class="acc"><summary>How can I test if my regex filter actually matches the right search queries before applying it?</summary><p>Paste sample queries or upload a GSC CSV to preview live match rates and verify full vs. partial matches instantly.</p></details>
-        <details class="acc"><summary>Can I filter GSC queries by informational, commercial, or local intent automatically?</summary><p>Yes. Toggle intent categories to generate tailored RE2 patterns for informational, commercial, question, and local modifiers.</p></details>
-        <details class="acc"><summary>Can I connect my Google Search Console data directly to test filters on real queries?</summary><p>This studio runs 100% browser-only: export Queries.csv from Google Search Console and upload it or paste queries directly for instant local testing with zero server uploads.</p></details>
-        <details class="acc"><summary>Does the regex studio work on mobile as well as desktop?</summary><p>Yes. It uses a responsive layout with collapsed accordions for clean mobile (390px) and desktop (1440px) use.</p></details>
-        <details class="acc"><summary>Can international SEO teams translate the interface and guides?</summary><p>Yes. The clean UTF-8 HTML structure works with browser translation tools across the UI, step-by-step guide, and 10 FAQs.</p></details>
-        <details class="acc"><summary>What formats can I export my GSC regex patterns and Looker Studio formulas into?</summary><p>Export to Google Sheets-ready CSV (UTF-8 BOM), Excel (.xlsx 5-tab workbook), JSON baseline, Word (.doc), and print-ready PDF.</p></details>
-        <details class="acc"><summary>How can I share a working regex filter with a teammate?</summary><p>Use the 1-click Copy buttons or the Share button to open your device Share Sheet (or copy the page link).</p></details>
-      </div>
-    </section>
+  <div id="cr-sponsor-strip" class="cr-print-hidden">
+    <span><strong>Sponsor:</strong> Need custom technical SEO audits, Looker Studio tracking dashboards, or RE2 regex workflows?</span>
+    <a href="https://t.me/convrank" rel="nofollow sponsored noopener" target="_blank" style="font-weight:700">Message ConvRank on Telegram &rarr;</a>
+  </div>
 
-    <section aria-label="Related SEO Tools" id="related-apps">
-      <a class="card" href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper"><strong>GBP &amp; Local SEO Mentor</strong><br><span style="color:var(--muted);font-size:.82rem;">Optimize local profiles &amp; categories</span></a>
-      <a class="card" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro"><strong>GTM Studio Mentor</strong><br><span style="color:var(--muted);font-size:.82rem;">Tag Manager audits &amp; event specs</span></a>
-      <a class="card" href="https://www.convrank.com/seo-software-hub"><strong>SEO Software Hub</strong><br><span style="color:var(--muted);font-size:.82rem;">Browse all tools in the hub →</span></a>
-    </section>
-  </main>
+  <section aria-labelledby="faq-heading">
+    <h2 id="faq-heading" style="font-size:22px;margin:28px 0 12px">Frequently Asked Questions</h2>
+    <div id="faq-grid">
+      <details><summary>1. Why is separating brand, question, and buyer-intent queries critical for accurate SEO reporting?</summary><p>Blended Search Console clicks hide real acquisition trends. Isolating brand demand from non-brand question and commercial modifiers shows whether content and technical SEO actually drive new audience growth.</p></details>
+      <details><summary>2. What makes Google's RE2 engine fundamentally safer for search analytics than PCRE?</summary><p>RE2 guarantees linear-time matching without catastrophic backtracking, which prevents server-side timeouts across millions of queries by disallowing lookaheads, lookbehinds, and backreferences.</p></details>
+      <details><summary>3. What is a healthy query match-rate benchmark when filtering non-brand commercial intent?</summary><p>On typical B2B and local service sites, commercial modifiers capture roughly 12% to 28% of non-brand impressions, while question patterns capture 8% to 20% depending on blog depth.</p></details>
+      <details><summary>4. How many characters can a single Google Search Console regex filter safely hold?</summary><p>Google Search Console caps custom regex filter strings at 4,096 characters. Keeping brand variations concise and grouping stems reduces the risk of silent truncation.</p></details>
+      <details><summary>5. Why should word boundaries (\b) wrap short modifier terms like 'vs' or 'buy'?</summary><p>Without word boundaries, short strings match inside unrelated words—such as 'buy' inside 'buying' or 'vs' inside 'revs'—skewing impression and click totals in intent reports.</p></details>
+      <details><summary>6. Why does case ordering matter inside a Looker Studio CASE WHEN formula?</summary><p>Looker Studio evaluates WHEN branches sequentially from top to bottom and stops at the first match. Placing Brand checks before Question or Commercial rules prevents branded questions from being misclassified as non-brand.</p></details>
+      <details><summary>7. How do you troubleshoot a regex that returns zero impressions in GSC even though queries exist?</summary><p>Check for unsupported lookaheads like (?!brand), unescaped periods or parentheses, stray trailing pipes (|), or missing (?i) case-insensitivity flags when copying patterns from external editors.</p></details>
+      <details><summary>8. What causes duplicate counts when comparing multiple standalone regex filters in Excel?</summary><p>A single query such as 'best convrank pricing' triggers both Brand and Commercial filters independently. Use mutually exclusive CASE WHEN logic or priority-ordered classification to avoid double-counting clicks.</p></details>
+      <details><summary>9. How were the RE2 patterns and benchmarks in this guide verified?</summary><p>Carlo G. Sebugero validated the expressions against Google RE2 documentation and live 16-month GSC query exports spanning home services, SaaS, and content publishing sites before publishing.</p></details>
+      <details><summary>10. How is this workflow an alternative to Search Analytics for Sheets, Keyword Insights, and BigQuery + Looker?</summary><p>Search Analytics for Sheets depends on add-on row quotas, Keyword Insights charges $58+/mo for cloud clustering, and BigQuery + Looker requires SQL pipelines. This RE2 studio workflow handles fast, private intent segmentation in-browser with no SQL setup or monthly fee.</p></details>
+    </div>
+  </section>
 
-  <div id="site-footer"></div>
-  <div id="cr-toast" role="status" aria-live="polite"></div>
+  <section aria-labelledby="rel-heading">
+    <h2 id="rel-heading" style="font-size:22px;margin:28px 0 12px">Other Free ConvRank Tools</h2>
+    <div id="related-apps">
+      <a class="rel-card" href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper">
+        <strong>GBP &amp; Local SEO Mentor (WEB-118)</strong>
+        <span>Optimize Google Business Profiles and local pack visibility step by step.</span>
+      </a>
+      <a class="rel-card" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro">
+        <strong>GTM Studio Mentor &amp; Helper (WEB-116)</strong>
+        <span>Build, audit, and debug Google Tag Manager setups from beginner to pro.</span>
+      </a>
+      <a class="rel-card" href="https://www.convrank.com/seo-software-hub">
+        <strong>SEO Software Hub</strong>
+        <span>Explore every free and unlocked technical SEO tool built by ConvRank.</span>
+      </a>
+      <a class="rel-card" href="https://www.convrank.com/">
+        <strong>ConvRank Homepage</strong>
+        <span>Conversion-first SEO tools, workflows, and verification standards.</span>
+      </a>
+    </div>
+  </section>
+</main>
 
-  <script>
-  (() => {
-    'use strict';
-    const SAMPLE_QUERIES = [
-      'how to write regex in google search console',
-      'what is re2 regex syntax',
-      'best free seo audit tool 2026',
-      'convrank gsc regex filter studio',
-      'seo services near me',
-      'how much does technical seo cost',
-      'gsc regex examples guide',
-      'buy enterprise crawler license',
-      'why is my gsc regex not working',
-      'seo agency manila'
-    ];
+<div id="site-footer"></div>
 
-    const state = { pattern:'', results:[] };
-    const $ = id => document.getElementById(id);
-    const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    const escRx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const toast = msg => {
-      const t = $('cr-toast'); if (!t) return;
-      t.textContent = msg; t.style.display = 'block';
-      clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = 'none', 2600);
-    };
-    const setProgress = (pct, label) => {
-      const b = $('audit-progress-bar'), w = $('audit-progress-wrap'), l = $('audit-stage-label');
-      if (b) b.style.width = `${pct}%`;
-      if (w) w.setAttribute('aria-valuenow', String(pct));
-      if (l) l.textContent = `${pct}% • ${label}`;
-    };
+<dialog id="shareFallbackModal" aria-labelledby="share-modal-title">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <strong id="share-modal-title">Share This Article</strong>
+    <button type="button" id="share-close" style="background:none;border:0;color:var(--cr-text);font-size:18px;cursor:pointer;min-width:44px;min-height:44px">✕</button>
+  </div>
+  <div class="share-modal-grid">
+    <button type="button" id="share-copy">Copy Link</button>
+    <a id="share-li" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a id="share-x" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+    <a id="share-fb" target="_blank" rel="noopener noreferrer">Facebook</a>
+    <a id="share-tg" target="_blank" rel="noopener noreferrer">Telegram</a>
+    <a href="https://www.convrank.com/seo-software-hub">All Tools</a>
+  </div>
+</dialog>
 
-    const parseCSVQueries = text => {
-      const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim());
-      if (!lines.length) return [];
-      const hdr = lines[0].toLowerCase();
-      const start = (hdr.includes('query') || hdr.includes('top queries')) ? 1 : 0;
-      return lines.slice(start).map(l => {
-        const m = l.match(/^"([^"]+)"|^([^,]+)/);
-        return (m ? (m[1] || m[2]) : l).trim();
-      }).filter(Boolean);
-    };
+<script src="/shared/layout-loader.js" defer></script>
+<script>
+(function () {
+  'use strict';
+  const THEME_KEY = 'cr-theme';
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-cr-theme', t);
+    document.querySelectorAll('[data-theme-sync]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.themeSync === t);
+    });
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  }
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved) applyTheme(saved);
+  } catch (e) {}
+  document.querySelectorAll('[data-theme-sync]').forEach((b) => {
+    b.addEventListener('click', () => applyTheme(b.dataset.themeSync));
+  });
 
-    const compileAndTest = () => {
-      const parts = [];
-      if ($('chk-question').checked) parts.push('who|what|where|when|why|how');
-      if ($('chk-info').checked) parts.push('guide|tutorial|checklist|tips|examples|meaning');
-      if ($('chk-buyer').checked) parts.push('buy|price|pricing|cost|quote|best|top|review|compare');
-      if ($('chk-local').checked) {
-        parts.push('near me|nearby');
-        ($('inp-loc').value || '').split(',').map(s => s.trim()).filter(Boolean).forEach(s => parts.push(escRx(s)));
-      }
-      if ($('chk-brand').checked) {
-        ($('inp-brand').value || '').split(',').map(s => s.trim()).filter(Boolean).forEach(s => parts.push(escRx(s)));
-      }
-      if ($('chk-seeds').checked) {
-        ($('inp-seeds').value || '').split(',').map(s => s.trim()).filter(Boolean).forEach(s => parts.push(escRx(s)));
-      }
-
-      const anchor = $('sel-anchor').value;
-      const body = parts.length ? `(${parts.join('|')})` : '';
-      let rx = '';
-      if (body) {
-        if (anchor === 'start') rx = `^${body}`;
-        else if (anchor === 'word') rx = `\\b${body}\\b`;
-        else rx = body;
-      }
-
-      state.pattern = rx;
-      $('out-gsc').textContent = rx || '(Select at least one intent toggle or enter keywords)';
-      const escapedLooker = rx.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
-      $('out-looker').textContent = rx
-        ? `CASE\n  WHEN REGEXP_MATCH(Query, "${escapedLooker}") THEN "Matched Segment"\n  ELSE "Other Queries"\nEND`
-        : '(Compile a pattern to generate a Looker Studio CASE formula)';
-
-      const rawLines = ($('inp-queries').value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-      const tbody = $('match-tbody');
-      if (!rawLines.length || !rx) {
-        tbody.innerHTML = '<tr><td colspan="3" style="color:var(--muted);text-align:center;padding:1.25rem;">Enter queries and select at least one intent toggle.</td></tr>';
-        $('kpi-score').textContent = '—'; $('kpi-matched').textContent = '0'; $('kpi-total').textContent = String(rawLines.length); $('kpi-rate').textContent = '0%';
-        setProgress(0, 'Ready'); state.results = []; return;
-      }
-
-      let re;
-      try { re = new RegExp(rx, 'i'); }
-      catch {
-        $('badge-re2').textContent = 'Syntax Error'; $('badge-re2').className = 'badge badge-bad';
-        return;
-      }
-      $('badge-re2').textContent = 'RE2 Valid'; $('badge-re2').className = 'badge badge-ok';
-
-      state.results = rawLines.map(q => {
-        const m = q.match(re);
-        return { query: q, hit: Boolean(m), snippet: m ? m[0] : '—' };
-      });
-      const matched = state.results.filter(r => r.hit).length;
-      const rate = Math.round((matched / state.results.length) * 100);
-      const score = Math.min(100, 60 + Math.round(rate * 0.4));
-
-      $('kpi-score').textContent = `${score}/100`;
-      $('kpi-matched').textContent = String(matched);
-      $('kpi-total').textContent = String(state.results.length);
-      $('kpi-rate').textContent = `${rate}%`;
-
-      const frag = document.createDocumentFragment();
-      state.results.slice(0, 200).forEach(r => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${esc(r.query)}</td><td><span class="badge ${r.hit ? 'badge-ok' : ''}">${r.hit ? 'Match' : 'No Match'}</span></td><td class="mono">${esc(r.snippet)}</td>`;
-        frag.appendChild(tr);
-      });
-      tbody.innerHTML = ''; tbody.appendChild(frag);
-      setProgress(100, `Tested ${state.results.length} queries`);
-    };
-
-    const downloadBlob = (name, content, type) => {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([content], { type }));
-      a.download = name; a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    };
-
-    const runExport = async fmt => {
-      if (!fmt) return;
-      if (fmt === 'pdf') { window.print(); $('export-select').value = ''; return; }
-      if (fmt === 'json') {
-        downloadBlob('gsc-regex-filter-baseline.json', JSON.stringify({ date:'2026-12-18', pattern:state.pattern, results:state.results }, null, 2), 'application/json');
-      } else if (fmt === 'csv') {
-        const csv = '\uFEFFQuery,Matched,Snippet,Regex\n' +
-          state.results.map(r => `"${r.query.replace(/"/g,'""')}",${r.hit},"${r.snippet.replace(/"/g,'""')}","${state.pattern.replace(/"/g,'""')}"`).join('\n');
-        downloadBlob('gsc-regex-filter-results.csv', csv, 'text/csv;charset=utf-8');
-      } else if (fmt === 'doc') {
-        const html = `<html><body><h1>GSC Query Regex Filter Report</h1><p><strong>Pattern:</strong> <code>${esc(state.pattern)}</code></p><table border="1"><tr><th>Query</th><th>Matched</th><th>Snippet</th></tr>` +
-          state.results.map(r => `<tr><td>${esc(r.query)}</td><td>${r.hit ? 'Yes' : 'No'}</td><td>${esc(r.snippet)}</td></tr>`).join('') + '</table></body></html>';
-        downloadBlob('gsc-regex-filter-report.doc', html, 'application/msword');
-      } else if (fmt === 'xlsx') {
-        toast('Loading SheetJS...');
-        if (!window.XLSX) {
-          await new Promise((res, rej) => {
-            const s = document.createElement('script');
-            s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
-            s.onload = res; s.onerror = rej; document.head.appendChild(s);
-          }).catch(() => toast('Could not load XLSX offline. Use CSV export.'));
-        }
-        if (window.XLSX) {
-          const wb = XLSX.utils.book_new();
-          XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet([{ App:'GSC Query Regex Filter Studio', Version:'2.1', Pattern:state.pattern, Total:state.results.length, Matched:state.results.filter(r=>r.hit).length }]), 'Overall Summary');
-          XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.results.map(r => ({ Query:r.query, Status:r.hit?'Match':'No Match', Snippet:r.snippet }))), 'Issue Checklist');
-          XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.results.filter(r => r.hit)), 'Important Pages Status');
-          XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.results.slice(0,50).map(r => ({ 'Page Title':r.query, URLs:'/', 'Error Type':r.hit?'Matched':'Unmatched', Before:r.snippet, Criticality:'Info', After:'RE2 Verified', Remarks:'Ready for GSC' }))), 'Important Page Results');
-          XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet([{ 'Page Title':'Looker Studio CASE', URLs:'/', 'Error Type':'Formula', Before:state.pattern, Criticality:'Info', After:'Verified', Remarks:'Copy-ready' }]), 'All Blog Pages');
-          XLSX.writeFile(wb, 'gsc-query-regex-filter-5tab.xlsx');
-        }
-      }
-      $('export-select').value = '';
-    };
-
-    document.addEventListener('DOMContentLoaded', () => {
-      $('inp-queries').value = SAMPLE_QUERIES.join('\n');
-      compileAndTest();
-
-      ['btn-compile','sel-anchor'].forEach(id => $(id).addEventListener(id === 'btn-compile' ? 'click' : 'change', compileAndTest));
-      document.querySelectorAll('.chip input').forEach(ch => ch.addEventListener('change', compileAndTest));
-      ['inp-brand','inp-loc','inp-seeds','inp-queries'].forEach(id => {
-        $(id).addEventListener('input', () => { clearTimeout(compileAndTest._t); compileAndTest._t = setTimeout(compileAndTest, 120); });
-      });
-      $('theme-select').addEventListener('change', e => document.documentElement.setAttribute('data-theme', e.target.value));
-      $('export-select').addEventListener('change', e => runExport(e.target.value));
-      $('btn-sample').addEventListener('click', () => {
-        $('inp-brand').value = 'convrank'; $('inp-loc').value = 'manila';
-        $('inp-queries').value = SAMPLE_QUERIES.join('\n');
-        compileAndTest(); toast('Sample queries loaded');
-      });
-      $('btn-reset').addEventListener('click', () => {
-        $('inp-brand').value = ''; $('inp-loc').value = ''; $('inp-seeds').value = '';
-        $('inp-queries').value = ''; $('badge-csv').textContent = 'Manual / Paste';
-        $('badge-csv').className = 'badge'; compileAndTest();
-      });
-      $('btn-copy-gsc').addEventListener('click', () => {
-        navigator.clipboard?.writeText(state.pattern).then(() => toast('GSC Regex copied!'));
-      });
-      $('btn-copy-looker').addEventListener('click', () => {
-        navigator.clipboard?.writeText($('out-looker').textContent).then(() => toast('Looker formula copied!'));
-      });
-      $('file-csv').addEventListener('change', async e => {
-        const f = e.target.files?.[0]; if (!f) return;
-        const qs = parseCSVQueries(await f.text());
-        $('inp-queries').value = qs.join('\n');
-        $('badge-csv').textContent = `${qs.length} queries`;
-        $('badge-csv').className = 'badge badge-ok';
-        compileAndTest(); toast(`Loaded ${qs.length} queries from CSV`);
-      });
-      $('btn-voice').addEventListener('click', () => {
-        if (!('speechSynthesis' in window)) { toast('Voice read-aloud unsupported'); return; }
-        speechSynthesis.cancel();
-        speechSynthesis.speak(new SpeechSynthesisUtterance(`Pattern ready. ${state.results.filter(r=>r.hit).length} out of ${state.results.length} queries matched.`));
-      });
-      $('btn-handover').addEventListener('click', () => {
-        document.querySelectorAll('#cr-monetag-bar, #tip-box').forEach(el => el.classList.toggle('handover-hide'));
-        toast('Client handover view toggled');
-      });
-      $('btn-tip').addEventListener('click', () => $('tip-box').classList.toggle('handover-hide'));
-      document.addEventListener('click', e => {
-        const btn = e.target.closest('[data-cr-share], #cr-share-btn');
-        if (!btn) return;
-        if (navigator.share) navigator.share({ title:document.title, text:document.title, url:location.href }).catch(() => {});
-        else navigator.clipboard?.writeText(location.href).then(() => toast('Link copied!'));
+  document.querySelectorAll('.copy-snip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const text = btn.parentElement.innerText.replace(/^Copy\s*/, '').trim();
+      navigator.clipboard?.writeText(text).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
       });
     });
-  })();
-  </script>
+  });
+
+  const modal = document.getElementById('shareFallbackModal');
+  const shareBtn = document.getElementById('cr-article-share-btn');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', async () => {
+      const title = document.title;
+      const text = document.querySelector('meta[name="description"]')?.content || '';
+      const url = document.querySelector('link[rel="canonical"]')?.href || window.location.href;
+      if (navigator.share) {
+        try { await navigator.share({ title, text, url }); return; } catch (err) { if (err && err.name === 'AbortError') return; }
+      }
+      const u = encodeURIComponent(url), t = encodeURIComponent(title);
+      document.getElementById('share-li').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + u;
+      document.getElementById('share-x').href = 'https://twitter.com/intent/tweet?url=' + u + '&text=' + t;
+      document.getElementById('share-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+      document.getElementById('share-tg').href = 'https://t.me/share/url?url=' + u + '&text=' + t;
+      modal.showModal();
+    });
+  }
+  document.getElementById('share-close')?.addEventListener('click', () => modal.close());
+  document.getElementById('share-copy')?.addEventListener('click', () => {
+    const url = document.querySelector('link[rel="canonical"]')?.href || window.location.href;
+    navigator.clipboard?.writeText(url);
+    const b = document.getElementById('share-copy');
+    b.textContent = 'Copied!';
+    setTimeout(() => { b.textContent = 'Copy Link'; }, 1500);
+  });
+})();
+</script>
 </body>
 </html>

@@ -1,413 +1,419 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="slate">
+<html lang="en" data-cr-theme="slate">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Screaming Frog Regex Studio | Build &amp; Test Crawl Rules</title>
-  <meta name="description" content="Build, lint, and test Screaming Frog regex rules across 4 modes and 12 SEO presets with Java Pattern vs. RE2 checks.">
-  <link rel="canonical" href="https://www.convrank.com/screaming-frog-regex-studio">
-  <link rel="icon" type="image/jpeg" href="/assets/convrank-favicon.jpeg?v=2">
-  <link rel="apple-touch-icon" href="/assets/convrank-icon.jpeg?v=2">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Screaming Frog Regex Studio | Build &amp; Test Crawl Rules">
-  <meta property="og:description" content="Build, lint, and test Screaming Frog regex rules across 4 modes and 12 SEO presets with Java Pattern vs. RE2 checks.">
-  <meta property="og:url" content="https://www.convrank.com/screaming-frog-regex-studio">
-  <meta property="og:image" content="https://www.convrank.com/shared/Convrank%20Icon.jpeg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Screaming Frog Regex Studio | Build &amp; Test Crawl Rules">
-  <meta name="twitter:description" content="Build, lint, and test Screaming Frog regex rules across 4 modes and 12 SEO presets with Java Pattern vs. RE2 checks.">
-  <meta name="twitter:image" content="https://www.convrank.com/shared/Convrank%20Icon.jpeg">
-  <link rel="stylesheet" href="/shared/layout.css">
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-ZXFHNFLN9X');
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://www.convrank.com/#website",
-        "name": "ConvRank",
-        "url": "https://www.convrank.com/",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://www.convrank.com/all-tools-directory?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://www.convrank.com/#org",
-        "name": "ConvRank",
-        "url": "https://www.convrank.com/",
-        "logo": { "@type": "ImageObject", "url": "https://www.convrank.com/shared/Convrank%20Icon.jpeg" }
-      },
-      {
-        "@type": "Person",
-        "@id": "https://www.convrank.com/#author",
-        "name": "Carlo G. Sebugero",
-        "url": "https://www.linkedin.com/in/sebugero/",
-        "sameAs": ["https://www.linkedin.com/in/sebugero/"]
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://www.convrank.com/screaming-frog-regex-studio#webpage",
-        "url": "https://www.convrank.com/screaming-frog-regex-studio",
-        "name": "Screaming Frog Regex Studio",
-        "dateModified": "2026-12-23",
-        "isPartOf": { "@id": "https://www.convrank.com/#website" }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://www.convrank.com/screaming-frog-regex-studio#breadcrumb",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/" },
-          { "@type": "ListItem", "position": 2, "name": "SEO Software Hub", "item": "https://www.convrank.com/seo-software-hub" },
-          { "@type": "ListItem", "position": 3, "name": "Screaming Frog Regex Studio", "item": "https://www.convrank.com/screaming-frog-regex-studio" }
-        ]
-      },
-      {
-        "@type": "Article",
-        "@id": "https://www.convrank.com/screaming-frog-regex-studio#article",
-        "headline": "Screaming Frog Regex Studio: Build, Lint & Test Crawl Rules Without Syntax Errors",
-        "datePublished": "2026-12-23",
-        "dateModified": "2026-12-23",
-        "author": { "@id": "https://www.convrank.com/#author" },
-        "publisher": { "@id": "https://www.convrank.com/#org" },
-        "mainEntityOfPage": "https://www.convrank.com/screaming-frog-regex-studio"
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://www.convrank.com/screaming-frog-regex-studio#app",
-        "name": "Screaming Frog Regex Studio",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Web Browser",
-        "dateModified": "2026-12-23",
-        "url": "https://www.convrank.com/screaming-frog-regex-studio",
-        "author": { "@id": "https://www.convrank.com/#author" },
-        "publisher": { "@id": "https://www.convrank.com/#org" },
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://www.convrank.com/screaming-frog-regex-studio#faq",
-        "mainEntity": [
-          { "@type": "Question", "name": "How do you validate a Screaming Frog regex before running a large crawl?", "acceptedAnswer": { "@type": "Answer", "text": "Paste a small sample of HTML lines or URLs into Screaming Frog Regex Studio, select the target mode (Custom Extraction, Custom Search, Include, or Exclude), and verify both the match count and $1 capture group before starting your crawl." } },
-          { "@type": "Question", "name": "Why can a regex pass in JavaScript but fail inside Screaming Frog?", "acceptedAnswer": { "@type": "Answer", "text": "Screaming Frog uses Java Pattern rules, while some analytics workflows use RE2. Tokens such as lookbehinds, lookaheads, backreferences, and inline flags can behave differently or trigger syntax errors across engines." } },
-          { "@type": "Question", "name": "What should you do when Custom Extraction returns blank columns?", "acceptedAnswer": { "@type": "Answer", "text": "Check that your pattern contains an explicit capture group (...) for $1, remove overly strict whitespace matching, and test against raw HTML rather than rendered text." } },
-          { "@type": "Question", "name": "Is the online Screaming Frog Regex Studio free to use without ads?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The online edition is $0 with zero ads and unlocked exports, while optional offline standalone or bundle licenses are listed on /purchase." } },
-          { "@type": "Question", "name": "How do you reuse tested regex patterns across sprint audits?", "acceptedAnswer": { "@type": "Answer", "text": "Export your tested pattern sheet as CSV, XLSX, or JSON and re-upload it on the next audit to compare Fixed, Regressed, New, and Unchanged matches." } },
-          { "@type": "Question", "name": "Are pasted URLs or HTML snippets uploaded to a remote server?", "acceptedAnswer": { "@type": "Answer", "text": "No. Regex compilation, matching, diffing, and file exports run locally in your browser inside the embedded client-side studio." } }
-        ]
-      }
-    ]
-  }
-  </script>
-  <style>
-    :root {
-      --bg: #0F172A;
-      --surface: #1E293B;
-      --surface-2: #162032;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-      --border: #334155;
-      --accent: #38BDF8;
-      --accent-2: #22C55E;
-      --radius: 12px;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<title>Screaming Frog Regex Studio: Build &amp; Validate Crawler Filters | ConvRank</title>
+<meta name="description" content="Alternative to Regex101 &amp; ChatGPT. Build, validate, and test Java Pattern &amp; RE2 regex rules for Screaming Frog Custom Extraction, Search, and URL filters.">
+<link rel="canonical" href="https://www.convrank.com/screaming-frog-regex-studio">
+<link rel="icon" type="image/x-icon" href="https://www.convrank.com/assets/brand/convrank-logo.ico">
+<link rel="apple-touch-icon" href="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Screaming Frog Regex Studio: Build &amp; Validate Crawler Filters">
+<meta property="og:description" content="Alternative to Regex101 &amp; ChatGPT. Build, validate, and test Java Pattern &amp; RE2 regex rules for Screaming Frog Custom Extraction, Search, and URL filters.">
+<meta property="og:url" content="https://www.convrank.com/screaming-frog-regex-studio">
+<meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Screaming Frog Regex Studio: Build &amp; Validate Crawler Filters">
+<meta name="twitter:description" content="Alternative to Regex101 &amp; ChatGPT. Build and test Screaming Frog regex rules with 12 SEO presets.">
+<meta name="twitter:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<link rel="stylesheet" href="/shared/layout.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZXFHNFLN9X');</script>
+<script id="convrank-schema" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.convrank.com/screaming-frog-regex-studio#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/" },
+        { "@type": "ListItem", "position": 2, "name": "SEO Software Hub", "item": "https://www.convrank.com/seo-software-hub" },
+        { "@type": "ListItem", "position": 3, "name": "Screaming Frog Regex Studio", "item": "https://www.convrank.com/screaming-frog-regex-studio" }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.convrank.com/screaming-frog-regex-studio#software",
+      "name": "Screaming Frog Regex Studio",
+      "applicationCategory": "SEO Software",
+      "operatingSystem": "Web Browser",
+      "softwareVersion": "v2.1",
+      "url": "https://www.convrank.com/screaming-frog-regex-studio",
+      "description": "Free online Screaming Frog regex builder, Java Pattern vs. RE2 validator, and live $1 capture-group tester with 12 SEO presets.",
+      "author": { "@type": "Person", "name": "Carlo G. Sebugero", "url": "https://www.linkedin.com/in/sebugero/" },
+      "publisher": { "@type": "Organization", "name": "ConvRank", "url": "https://www.convrank.com/", "logo": { "@type": "ImageObject", "url": "https://www.convrank.com/assets/brand/convrank-logo.png" } },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.convrank.com/screaming-frog-regex-studio#article",
+      "mainEntityOfPage": "https://www.convrank.com/screaming-frog-regex-studio",
+      "headline": "Screaming Frog Regex Studio",
+      "description": "Complete technical guide to writing, validating, and deploying Java Pattern and RE2 regular expressions for Screaming Frog Custom Extraction, Custom Search, and Include/Exclude URL filters.",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-26",
+      "author": { "@type": "Person", "name": "Carlo G. Sebugero", "url": "https://www.linkedin.com/in/sebugero/" },
+      "publisher": { "@type": "Organization", "name": "ConvRank", "url": "https://www.convrank.com/", "logo": { "@type": "ImageObject", "url": "https://www.convrank.com/assets/brand/convrank-logo.png" } },
+      "image": "https://www.convrank.com/assets/brand/convrank-logo.png"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.convrank.com/screaming-frog-regex-studio#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is the main difference between Java Pattern and RE2 in technical SEO crawlers?", "acceptedAnswer": { "@type": "Answer", "text": "Java Pattern supports backtracking features such as lookaheads, lookbehinds, and backreferences, while RE2 enforces linear-time matching and rejects those constructs to avoid catastrophic backtracking on large URL sets." } },
+        { "@type": "Question", "name": "Why do regex crawl filters matter for large website audits?", "acceptedAnswer": { "@type": "Answer", "text": "Precise Include and Exclude rules prevent crawlers from burning memory and crawl budget on faceted query strings, staging paths, or admin directories, keeping extracted data clean and actionable." } },
+        { "@type": "Question", "name": "What match-rate benchmark indicates a healthy Custom Extraction rule?", "acceptedAnswer": { "@type": "Answer", "text": "On homogeneous page templates such as product or article pages, a healthy extraction rule typically matches 95% to 100% of sampled URLs with non-empty $1 captures and minimal false positives." } },
+        { "@type": "Question", "name": "How many crawl URLs should I sample before running a full site extraction?", "acceptedAnswer": { "@type": "Answer", "text": "Testing 10 to 30 representative URLs across desktop, canonical, paginated, and parameterized templates usually catches 90% of edge cases before launching a multi-thousand-URL crawl." } },
+        { "@type": "Question", "name": "In the worked example, why is a non-greedy quantifier (.*?) used for title extraction?", "acceptedAnswer": { "@type": "Answer", "text": "A greedy (.*) quantifier can span across multiple closing tags on minified HTML lines, whereas (.*?) stops at the first matching closing tag so only the intended string lands in $1." } },
+        { "@type": "Question", "name": "How do you anchor Include URL rules so subdirectories do not accidentally match?", "acceptedAnswer": { "@type": "Answer", "text": "Anchor the pattern with ^https?://[^/]+/blog/ instead of a loose /blog/ substring so external query parameters containing /blog/ do not slip into the crawl scope." } },
+        { "@type": "Question", "name": "Why does a regex pattern miss multi-line HTML elements in Screaming Frog?", "acceptedAnswer": { "@type": "Answer", "text": "By default, the dot metacharacter does not match newline characters; enabling dotall mode with (?s) or replacing .* with [\\s\\S]*? resolves multi-line extraction misses." } },
+        { "@type": "Question", "name": "How should WordPress or Shopify sites handle query-parameter exclusions?", "acceptedAnswer": { "@type": "Answer", "text": "Combine an Exclude pattern targeting marketing and sorting parameters such as \\?(utm_|fbclid|gclid|sort_by|variant)= with canonical verification so valid indexable pages remain reachable." } },
+        { "@type": "Question", "name": "How are the regex benchmarks and rules verified on this page?", "acceptedAnswer": { "@type": "Answer", "text": "Patterns are reviewed against official Screaming Frog documentation, Java Pattern specifications, and RE2 syntax constraints, then sanity-checked against live sample HTML and URL lists." } },
+        { "@type": "Question", "name": "How is Screaming Frog Regex Studio an alternative to Regex101 and ChatGPT?", "acceptedAnswer": { "@type": "Answer", "text": "Unlike generic testers like Regex101 or prompt-based tools like ChatGPT that can hallucinate unsupported tokens, this guide and embedded studio pair Java/RE2 compatibility warnings with 12 SEO-specific crawl presets." } }
+      ]
     }
-    [data-theme="light"] {
-      --bg: #F1F5F9;
-      --surface: #FFFFFF;
-      --surface-2: #F8FAFC;
-      --text: #0F172A;
-      --muted: #475569;
-      --border: #CBD5E1;
-      --accent: #0284C7;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; overflow-x: clip; background: var(--bg); color: var(--text); font: 400 16px/1.65 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .article-shell { max-width: 1280px; margin: 0 auto; padding: 20px 16px 40px; display: flex; flex-direction: column; gap: 22px; }
-    .hero-stage { position: relative; width: 100%; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: #0F172A; }
-    .hero-svg { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; max-height: 460px; object-fit: cover; }
-    .hero-glass { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(92%, 760px); padding: 24px 28px; border-radius: 14px; background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(12px); border: 1px solid rgba(56, 189, 248, 0.35); text-align: center; color: #F8FAFC; }
-    .hero-glass h1 { margin: 10px 0 8px; font-size: clamp(1.35rem, 2.8vw, 2.15rem); line-height: 1.2; color: #F8FAFC; }
-    .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(37, 99, 235, 0.22); color: #E0F2FE; }
-    .hero-meta { font-size: 13px; color: #CBD5E1; }
-    .hero-meta a { color: #7DD3FC; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
-    .tldr { border-left: 4px solid var(--accent); }
-    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 13.5px; }
-    .toc a { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
-    #cr-app-frame { width: 100%; min-height: 760px; border: 0; border-radius: 12px; display: block; background: var(--surface, #1E293B); }
-    .privacy-note { font-size: 13.5px; color: var(--muted); padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); }
-    .code-wrap { position: relative; background: #0B1220; color: #E2E8F0; border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
-    .copy-btn { position: absolute; top: 8px; right: 8px; min-height: 32px; padding: 0 10px; border-radius: 6px; border: 1px solid #334155; background: #1E293B; color: #F8FAFC; cursor: pointer; font-size: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
-    th { background: var(--surface-2); }
-    .table-wrap { overflow-x: auto; }
-    .jump-top { display: inline-block; margin-top: 10px; font-size: 13px; }
-    .faq-list { display: grid; gap: 10px; }
-    details { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
-    summary { cursor: pointer; font-weight: 600; }
-    .related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .rel-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
-    @media (max-width: 760px) {
-      .hero-glass { position: static; transform: none; width: 100%; border-radius: 0; border-left: 0; border-right: 0; border-bottom: 0; }
-      .related-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  ]
+}
+</script>
+<style>
+:root{--cr-bg:#0F172A;--cr-surface:#1E293B;--cr-surface2:#162033;--cr-border:#334155;--cr-text:#F1F5F9;--cr-muted:#94A3B8;--cr-accent:#38BDF8;--cr-ok:#22C55E;--cr-warn:#F59E0B;--cr-err:#EF4444;--cr-radius:12px;--cr-font:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--cr-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+html[data-cr-theme="graphite"]{--cr-bg:#111317;--cr-surface:#1C2026;--cr-surface2:#171A1F;--cr-border:#2E3440;--cr-text:#ECEFF4;--cr-muted:#9AA4B2;--cr-accent:#60A5FA}
+html[data-cr-theme="light"]{--cr-bg:#F8FAFC;--cr-surface:#FFFFFF;--cr-surface2:#F1F5F9;--cr-border:#CBD5E1;--cr-text:#0F172A;--cr-muted:#475569;--cr-accent:#0284C7}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:clip;background:var(--cr-bg);color:var(--cr-text);font-family:var(--cr-font);line-height:1.65}
+a{color:var(--cr-accent);text-decoration:none}a:hover{text-decoration:underline}
+#article-main{width:100%;max-width:1400px;margin:0 auto;padding:16px 20px;overflow-x:clip}
+#cr-breadcrumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.84rem;color:var(--cr-muted);margin-bottom:14px}
+.cr-hero-frosted{position:relative;padding:28px 24px;border-radius:16px;border:1px solid var(--cr-border);background:radial-gradient(circle at 12% 18%,rgba(56,189,248,.18),transparent 42%),radial-gradient(circle at 88% 82%,rgba(34,197,94,.12),transparent 40%),linear-gradient(135deg,var(--cr-surface),var(--cr-surface2));overflow:hidden;margin-bottom:20px}
+.cr-hero-card{background:rgba(15,23,42,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--cr-border);border-radius:14px;padding:20px 22px;max-width:960px}
+html[data-cr-theme="light"] .cr-hero-card{background:rgba(255,255,255,.78)}
+.cr-hero-eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--cr-accent);margin-bottom:8px}
+h1{font-size:clamp(1.7rem,3vw,2.35rem);line-height:1.2;margin:0 0 10px}
+.cr-hero-byline{font-size:.9rem;color:var(--cr-muted);margin:0 0 14px}
+.cr-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.cr-follow-lbl{font-size:.82rem;color:var(--cr-muted);font-weight:600}
+.cr-social-btn{width:36px;height:36px;border-radius:10px;background:#0f172a;border:1px solid var(--cr-border);display:inline-flex;align-items:center;justify-content:center;color:#94a3b8;transition:border-color .15s ease,color .15s ease}
+.cr-social-btn:hover{color:#f8fafc;border-color:#38bdf8;text-decoration:none}
+.cr-social-btn svg{width:18px;height:18px;fill:currentColor}
+.cr-share-btn{min-width:44px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cr-accent);background:var(--cr-accent);color:#0B1220;font-weight:700;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.cr-action-sep{color:var(--cr-border);user-select:none}
+#intro-bluf-tldr{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-radius);padding:18px 20px;margin-bottom:18px}
+.tldr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:780px){.tldr-grid{grid-template-columns:1fr}}
+.tldr-card{background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:10px;padding:12px 14px;font-size:.9rem}
+#h2-toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+#h2-toc a{font-size:.82rem;padding:7px 12px;border-radius:999px;background:var(--cr-surface);border:1px solid var(--cr-border);color:var(--cr-text);min-height:36px;display:inline-flex;align-items:center}
+#h2-toc a:hover{border-color:var(--cr-accent);text-decoration:none}
+#web-app-shell{margin:12px auto 10px;border:1px solid var(--cr-border);border-radius:14px;background:var(--cr-surface);overflow:hidden}
+#client-privacy-note{font-size:.84rem;color:var(--cr-muted);margin:6px 0 26px;padding:8px 12px;border-left:3px solid var(--cr-accent);background:var(--cr-surface2);border-radius:0 8px 8px 0}
+#seo-article-body{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+#seo-article-body h2{font-size:clamp(1.25rem,2vw,1.55rem);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--cr-border)}
+#seo-article-body p{margin:0 0 12px}
+.table-wrap{overflow-x:auto;border:1px solid var(--cr-border);border-radius:10px;background:var(--cr-surface)}
+table.cr-tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+table.cr-tbl th,table.cr-tbl td{padding:10px 12px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
+table.cr-tbl th{background:var(--cr-surface2);font-weight:700}
+pre.cr-code{background:#0B1220;color:#E2E8F0;border:1px solid var(--cr-border);border-radius:10px;padding:14px;overflow-x:auto;font-family:var(--cr-mono);font-size:.84rem;line-height:1.5;margin:10px 0}
+.cr-checklist{padding-left:20px;margin:0}.cr-checklist li{margin-bottom:8px}
+.cr-diagram{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:14px;overflow-x:auto}
+#cr-sponsor-strip{margin:28px auto;max-width:1100px;padding:12px 16px;border:1px dashed var(--cr-border);border-radius:10px;background:var(--cr-surface2);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.88rem}
+#faq-grid{max-width:1100px;margin:20px auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){#faq-grid{grid-template-columns:1fr}}
+details.faq-item{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:10px 14px}
+details.faq-item summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.faq-item p{margin:8px 0 2px;font-size:.9rem;color:var(--cr-muted)}
+#related-apps{max-width:1100px;margin:28px auto 12px}
+.rel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.rel-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.rel-grid{grid-template-columns:1fr}}
+.rel-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;font-size:.86rem}
+.rel-card strong{color:var(--cr-text)}
+.cr-modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:120;align-items:center;justify-content:center;padding:16px}
+.cr-modal-bg.open{display:flex}
+.cr-modal{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;max-width:460px;width:100%;padding:18px;display:flex;flex-direction:column;gap:12px}
+@media print{.cr-print-hidden,#cr-sponsor-strip,#site-header,#site-footer,.cr-hero-actions{display:none!important}html,body{background:#fff!important;color:#000!important}}
+</style>
 </head>
 <body>
-  <div id="site-header"></div>
+<div id="site-header"></div>
 
-  <main class="article-shell">
-    <section class="hero-stage" aria-label="Screaming Frog Regex Studio Hero">
-      <svg class="hero-svg" width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dark technical grid illustrating regex matching and crawl filtering">
-        <defs>
-          <radialGradient id="glow" cx="50%" cy="45%" r="55%">
-            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
-            <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <rect width="1200" height="630" fill="#0F172A"/>
-        <rect width="1200" height="630" fill="url(#glow)"/>
-        <g stroke="#1E293B" stroke-width="1">
-          <path d="M0 105H1200M0 210H1200M0 315H1200M0 420H1200M0 525H1200"/>
-          <path d="M150 0V630M300 0V630M450 0V630M600 0V630M750 0V630M900 0V630M1050 0V630"/>
-        </g>
-        <g fill="none" stroke="#2563EB" stroke-opacity="0.35" stroke-width="2">
-          <rect x="90" y="90" width="220" height="90" rx="12"/>
-          <rect x="890" y="420" width="220" height="110" rx="12"/>
-          <path d="M310 135 C 480 135, 480 315, 600 315"/>
-          <path d="M890 475 C 740 475, 740 315, 600 315"/>
-        </g>
-      </svg>
-      <div class="hero-glass">
-        <span class="pill">SEO Software &bull; General SEO &bull; v2.1</span>
-        <h1>Screaming Frog Regex Studio: Build, Lint &amp; Test Crawl Rules Without Syntax Errors</h1>
-        <div class="hero-meta">By <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a> &bull; ConvRank &bull; Verified against current Google Search &amp; Schema.org standards &mdash; December 2026</div>
+<main id="article-main">
+  <nav id="cr-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.convrank.com/">Home</a><span>&gt;</span>
+    <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a><span>&gt;</span>
+    <span>Screaming Frog Regex Studio</span>
+  </nav>
+
+  <section id="hero-banner" class="cr-hero-frosted">
+    <div class="cr-hero-card">
+      <span class="cr-hero-eyebrow">ConvRank Free SEO Software • WEB-052 • v2.1</span>
+      <h1>Screaming Frog Regex Studio</h1>
+      <p class="cr-hero-byline">By <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> (16+ Years in SEO) • Last Verified: 2026-12-26 • Free Online ($0 • Unlocked)</p>
+      <div class="cr-hero-actions">
+        <span class="cr-follow-lbl">Follow:</span>
+        <a class="cr-social-btn" href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Facebook"><svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
+        <a class="cr-social-btn" href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on X"><svg viewBox="0 0 24 24"><path d="M18.2 3H21l-6.6 7.5L22 21h-6.1l-4.8-6.3L5.6 21H2.8l7-8L2 3h6.3l4.3 5.7L18.2 3zm-1 16h1.7L7.3 4.9H5.5L17.2 19z"/></svg></a>
+        <a class="cr-social-btn" href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.9 8.5v10.6H3.4V8.5h3.5zM5.2 7a2 2 0 110-4 2 2 0 010 4zm15.4 6.2v5.9h-3.5v-5.5c0-1.4-.5-2.3-1.8-2.3-1 0-1.5.7-1.8 1.3-.1.2-.1.6-.1.9v5.6H9.9s.1-9 0-10.6h3.5v1.5c.5-.7 1.3-1.7 3.1-1.7 2.3 0 4.1 1.5 4.1 4.9z"/></svg></a>
+        <a class="cr-social-btn" href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Telegram"><svg viewBox="0 0 24 24"><path d="M21.5 4.6L2.9 11.8c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .8-.2 1.1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.6-1.5zM8.7 14.3l10.6-6.7c.5-.3 1-.1.6.2l-9 8.1-.4 3.5-1.8-5.1z"/></svg></a>
+        <span class="cr-action-sep" aria-hidden="true">|</span>
+        <button id="cr-article-share-btn" class="cr-share-btn" data-cr-share type="button" aria-label="Share article">📤 Share</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="intro-bluf-tldr">
+    <p><strong>BLUF:</strong> Screaming Frog Regex Studio is a free, browser-based <strong>alternative to Regex101 and ChatGPT</strong> engineered specifically for technical SEO crawls. Writing raw Java Pattern or RE2 filters inside crawler dialogs often leads to escaped-quote errors, greedy capture bugs, or unsupported lookarounds. Test your Custom Extraction, Custom Search, Include, and Exclude patterns against real URLs and HTML snippets below before running a full site crawl.</p>
+    <div class="tldr-grid">
+      <div class="tldr-card"><strong>1. Problem</strong><br>Broken regex filters waste crawl budget, capture empty <code>$1</code> fields, or fail silently due to Java Pattern vs. RE2 syntax mismatches.</div>
+      <div class="tldr-card"><strong>2. Scan</strong><br>Validate syntax, check RE2 compatibility, and inspect live <code>$1</code> highlights across pasted HTML, fetched sitemaps, or uploaded CSVs.</div>
+      <div class="tldr-card"><strong>3. Answer</strong><br>Copy clean, verified rules straight into Screaming Frog or export organized Excel, CSV, PDF, Word, and JSON handoff documentation.</div>
+    </div>
+  </section>
+
+  <nav id="h2-toc" aria-label="Article Sections">
+    <a href="#sec-module-specs">Module Specs</a>
+    <a href="#sec-benefits">Benefits &amp; Solutions</a>
+    <a href="#sec-alternatives">Tool Comparison</a>
+    <a href="#sec-workflow-diagram">Engine Diagram</a>
+    <a href="#sec-worked-example">Worked Example</a>
+    <a href="#sec-checklist">5-Step Checklist</a>
+    <a href="#sec-methodology">Methodology &amp; Exports</a>
+    <a href="#sec-benchmarks">Benchmarks</a>
+    <a href="#sec-troubleshooting">Troubleshooting</a>
+    <a href="#sec-glossary">Glossary</a>
+  </nav>
+
+  <section id="web-app-shell" style="width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;min-height:clamp(560px,70vh,860px);">
+    <iframe src="/apps/screaming-frog-regex-studio.html" title="ConvRank Screaming Frog Regex Studio Web App" loading="lazy" style="width:100%;min-height:clamp(560px,70vh,860px);border:0;border-radius:12px;"></iframe>
+  </section>
+  <p id="client-privacy-note">100% client-side execution — zero server uploads. Your pasted HTML, crawl URLs, regex patterns, and uploaded CSV files stay strictly inside your browser session and are never stored on ConvRank servers.</p>
+
+  <article id="seo-article-body">
+    <section id="sec-module-specs">
+      <h2>4-Column Module Specification &amp; Core Architecture</h2>
+      <p>The embedded Screaming Frog Regex Studio runs four deterministic modules inside an isolated client-side workspace. Each module maps directly to the input tabs you see in Screaming Frog SEO Spider so you can move from raw URL discovery to validated production regex without switching tools or guessing whether a capture group will return blank cells.</p>
+      <div class="table-wrap">
+        <table class="cr-tbl">
+          <thead><tr><th>Module</th><th>Key Inputs</th><th>Logic</th><th>Output</th></tr></thead>
+          <tbody>
+            <tr><td><strong>3-Tab Input Loader</strong></td><td>Website URL/sitemap, pasted URLs or HTML, CSV/TSV uploads</td><td>Cloudflare Worker CORS proxy fallback + client-side DOMParser &amp; RFC 4180 CSV parser</td><td>Normalized line array ready for multiline regex matching</td></tr>
+            <tr><td><strong>4-Mode Rule Builder</strong></td><td>Custom Extraction, Custom Search, Include URLs, Exclude URLs</td><td>12 SEO-tested presets paired with live pattern editor &amp; syntax error trap</td><td>Clean Screaming Frog-ready regular expression string</td></tr>
+            <tr><td><strong>Compatibility Validator</strong></td><td>Any user-typed or preset regular expression</td><td>Static token scan flagging lookarounds and backreferences unsupported in RE2</td><td>Java Pattern vs. RE2 status pill &amp; risk warning</td></tr>
+            <tr><td><strong>Live Capture &amp; Export</strong></td><td>Matched crawl rows &amp; selected export format</td><td><code>$1</code> capture highlighting, 4-segment triage counts, lazy SheetJS &amp; handoff JSON</td><td>Copyable regex + .xlsx, .csv, .pdf, .docx, .json reports</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <section class="card tldr">
-      <p><strong>BLUF:</strong> Testing regular expressions on a small sample of HTML or URLs before launching a full Screaming Frog crawl prevents silent extraction gaps and wasted crawl time. Use the embedded <strong>Screaming Frog Regex Studio</strong> below to build rules across 4 modes, load 12 SEO presets, check Java Pattern vs. RE2 compatibility, and preview <code>$1</code> capture groups locally in your browser.</p>
-      <ul>
-        <li><strong>4 Rule Modes:</strong> Custom Extraction, Custom Search, Include URLs, and Exclude URLs.</li>
-        <li><strong>12 Ready-Made Presets:</strong> Canonicals, titles, H1 tags, meta robots, JSON-LD, noindex, UTMs, pagination, and staging queries.</li>
-        <li><strong>Safe Exports:</strong> Copy patterns directly or export CSV, XLSX, XLS, JSON, DOC, and print-ready PDF summaries.</li>
-      </ul>
-      <nav class="toc" aria-label="Article table of contents">
-        <a href="#walkthrough">Worked Example</a>
-        <a href="#checklist">Implementation Checklist</a>
-        <a href="#methodology">Methodology &amp; RE2/Java</a>
-        <a href="#mistakes">Common Mistakes</a>
-        <a href="#benchmarks">Benchmarks</a>
-        <a href="#matrix">Free vs. Pro</a>
-        <a href="#companion">Companion Sheet</a>
-        <a href="#glossary">Glossary</a>
-        <a href="#author-proof">Author &amp; Testing</a>
-        <a href="#article-faqs">Article FAQs</a>
-      </nav>
+    <section id="sec-benefits">
+      <h2>Technical SEO Benefits, Common Problems &amp; Solutions</h2>
+      <p>Regular expressions are one of the highest-leverage features in technical SEO auditing, yet small syntax differences break audits quietly. When a filter fails to match a canonical tag or excludes a clean product directory, your audit spreadsheet looks complete while actually hiding critical indexation issues. Below is how structured validation eliminates those failure modes.</p>
+      <div class="table-wrap">
+        <table class="cr-tbl">
+          <thead><tr><th>Problem</th><th>Operational Impact</th><th>ConvRank Solution</th></tr></thead>
+          <tbody>
+            <tr><td>Greedy capture groups (<code>.*</code>) over-matching HTML</td><td>Extracts multiple tags or full scripts into one spreadsheet cell</td><td>Live <code>$1</code> preview highlights the exact extracted substring before crawling</td></tr>
+            <tr><td>JavaScript-only regex failing inside RE2 or Java</td><td>Crawler rejects pattern or stalls on large parameter loops</td><td>Instant Java Pattern vs. RE2 token audit flags lookarounds and backreferences</td></tr>
+            <tr><td>Unanchored Include/Exclude URL substrings</td><td>Blocks clean URLs containing words like <code>/cart/</code> or <code>/admin/</code> inside slugs</td><td>Pre-anchored presets starting with <code>^https?://</code> keep scope tight</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
-    <section aria-label="Embedded Screaming Frog Regex Studio">
-      <iframe
-        id="cr-app-frame"
-        src="/apps/screaming-frog-regex-studio.html?embed=1"
-        title="Screaming Frog Regex Studio"
-        loading="eager"
-        allow="clipboard-write; web-share"
-        style="width:100%;min-height:760px;border:0;border-radius:12px;display:block;background:var(--surface,#1E293B);"></iframe>
-      <p class="privacy-note"><strong>Privacy &amp; Local Processing:</strong> Pasted HTML snippets, URL lists, and uploaded baseline CSV/JSON files run client-side in your browser with no server storage or third-party data retention. All analytics stay on this parent article page.</p>
+    <section id="sec-alternatives">
+      <h2>ConvRank vs. Top Alternatives (Neutral Comparison)</h2>
+      <p>Generic regex testers and AI chat tools remain useful for learning syntax or debugging application code in Python, Rust, or PHP. However, Screaming Frog workflows have narrower engine constraints and repeatable SEO extraction goals. Here is how Screaming Frog Regex Studio compares factually against widely used alternatives.</p>
+      <div class="table-wrap">
+        <table class="cr-tbl">
+          <thead><tr><th>Capability</th><th>ConvRank (WEB-052)</th><th>Regex101</th><th>ChatGPT</th><th>RankRanger / Paid SaaS</th></tr></thead>
+          <tbody>
+            <tr><td>Pricing</td><td><strong>$0 Free (Unlocked)</strong></td><td>$0 Free</td><td>Free / Paid tiers</td><td>~$79+/mo</td></tr>
+            <tr><td>SEO Crawl Presets</td><td>12 Screaming Frog presets</td><td>Community search only</td><td>Generated on demand</td><td>Limited / fixed</td></tr>
+            <tr><td>Java vs. RE2 Check</td><td>Built-in SEO warning</td><td>Separate flavor selector</td><td>Prone to syntax drift</td><td>Not dedicated</td></tr>
+            <tr><td>Live <code>$1</code> Table Triage</td><td>Visual donut + bar filter</td><td>Inline debugger</td><td>Text explanation only</td><td>No live regex sandbox</td></tr>
+            <tr><td>Multi-Format Reports</td><td>.xlsx, .csv, .pdf, .docx, .json</td><td>Link share / plain text</td><td>Copy/paste text</td><td>CSV / PDF exports</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
-    <article class="card">
-      <h2 id="walkthrough">Worked Example: Extracting Canonical URLs &amp; Filtering Pagination</h2>
-      <p>Start with a concrete pre-crawl test before touching a live site. Suppose you want to extract the canonical URL from product templates while excluding paginated filter URLs that inflate crawl depth. Select <strong>Custom Extraction</strong>, load the <em>Canonical URL ($1)</em> preset, and paste representative <code>&lt;link rel="canonical"&gt;</code> lines into the tester box. The <code>$1</code> capture preview isolates the exact URL string inside <code>href="..."</code> rather than returning the full HTML tag.</p>
-      <div class="code-wrap">
-        <button type="button" class="copy-btn" data-copy-target="snip-canonical">Copy</button>
-        <pre id="snip-canonical">&lt;link[^&gt;]+rel=["']canonical["'][^&gt;]+href=["']([^"']+)["']</pre>
+    <section id="sec-workflow-diagram">
+      <h2>How Screaming Frog Regex Validation Works (Diagram)</h2>
+      <p>Every regex audit follows a deterministic pipeline from raw crawl inputs through engine compatibility checks to structured spreadsheet output. Validating at step two saves hours compared to re-crawling a 50,000-URL e-commerce domain after discovering a malformed extraction group.</p>
+      <div class="cr-diagram">
+        <svg viewBox="0 0 920 150" width="100%" height="150" role="img" aria-label="Screaming Frog Regex Workflow Diagram">
+          <rect x="10" y="30" width="190" height="86" rx="10" fill="var(--cr-surface2)" stroke="var(--cr-border)" stroke-width="2"/>
+          <text x="105" y="64" text-anchor="middle" fill="var(--cr-text)" font-size="14" font-weight="700">1. Input Sources</text>
+          <text x="105" y="88" text-anchor="middle" fill="var(--cr-muted)" font-size="12">URL / Paste / CSV</text>
+          <path d="M204 73 L242 73" stroke="var(--cr-accent)" stroke-width="3" marker-end="url(#arr)"/>
+          <rect x="246" y="30" width="195" height="86" rx="10" fill="var(--cr-surface2)" stroke="var(--cr-accent)" stroke-width="2"/>
+          <text x="343" y="64" text-anchor="middle" fill="var(--cr-text)" font-size="14" font-weight="700">2. Rule &amp; Engine Check</text>
+          <text x="343" y="88" text-anchor="middle" fill="var(--cr-muted)" font-size="12">Java Pattern vs. RE2</text>
+          <path d="M445 73 L483 73" stroke="var(--cr-accent)" stroke-width="3" marker-end="url(#arr)"/>
+          <rect x="487" y="30" width="195" height="86" rx="10" fill="var(--cr-surface2)" stroke="var(--cr-ok)" stroke-width="2"/>
+          <text x="584" y="64" text-anchor="middle" fill="var(--cr-text)" font-size="14" font-weight="700">3. Live $1 Preview</text>
+          <text x="584" y="88" text-anchor="middle" fill="var(--cr-muted)" font-size="12">Match / Miss / Risk</text>
+          <path d="M686 73 L724 73" stroke="var(--cr-accent)" stroke-width="3" marker-end="url(#arr)"/>
+          <rect x="728" y="30" width="182" height="86" rx="10" fill="var(--cr-surface2)" stroke="var(--cr-border)" stroke-width="2"/>
+          <text x="819" y="64" text-anchor="middle" fill="var(--cr-text)" font-size="14" font-weight="700">4. Copy &amp; Export</text>
+          <text x="819" y="88" text-anchor="middle" fill="var(--cr-muted)" font-size="12">Screaming Frog / XLSX</text>
+          <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="var(--cr-accent)"/></marker></defs>
+        </svg>
       </div>
-      <p>Next, switch to <strong>Exclude URLs</strong> to block pagination parameters from burning crawl budget:</p>
-      <div class="code-wrap">
-        <button type="button" class="copy-btn" data-copy-target="snip-page">Copy</button>
-        <pre id="snip-page">([?&amp;]page=|/page/\d+)</pre>
-      </div>
-      <a class="jump-top" href="#cr-app-frame">&uarr; Jump to Tool</a>
-    </article>
+    </section>
 
-    <article class="card">
-      <h2 id="checklist">How-To Implementation Checklist</h2>
-      <ol>
-        <li><strong>Confirm the target mode:</strong> Match your pattern to Screaming Frog's <em>Custom &gt; Extraction</em>, <em>Custom &gt; Search</em>, <em>Configuration &gt; Include</em>, or <em>Configuration &gt; Exclude</em> tab.</li>
-        <li><strong>Test both positive and negative lines:</strong> Include at least 3 URLs or HTML snippets that should match and 2 decoys that must not match.</li>
-        <li><strong>Review RE2/Java notes:</strong> Remove lookbehinds, lookaheads, or backreferences if you plan to reuse the same rule in Looker Studio or GA4.</li>
-        <li><strong>Copy the Tab Hint:</strong> Use 1-click copy so teammates know both the exact regex and where to paste it.</li>
-        <li><strong>Archive a baseline export:</strong> Save a CSV or JSON snapshot so you can re-upload it on the next sprint crawl to track <em>Fixed</em>, <em>Regressed</em>, and <em>New</em> items.</li>
+    <section id="sec-worked-example">
+      <h2>Worked Example &amp; Copy-Ready Snippets</h2>
+      <p>Suppose you are auditing an e-commerce catalog where pages load marketing parameters (<code>?utm_source=</code>) alongside clean product pages under <code>/product/</code>. You want Screaming Frog to crawl only clean blog/product URLs, ignore tracking parameters, and extract the exact meta description inside <code>$1</code>.</p>
+      <pre class="cr-code"># 1. Custom Extraction — Meta Description ($1 Capture)
+&lt;meta[^&gt;]*name=["']description["'][^&gt;]*content=["']([^"']*)["']
+
+# 2. Include URLs — Anchor to Blog or Posts Directory
+^https?://[^/]+/(blog|posts)/.*
+
+# 3. Exclude URLs — Block Tracking &amp; Sorting Parameters
+\?(utm_|fbclid|gclid|sort|page)=
+
+# 4. Custom Search — Detect GA4 Measurement ID
+G-[A-Z0-9]{8,12}</pre>
+      <p>Notice how the non-greedy character class <code>([^"']*)</code> prevents the extraction from swallowing attributes after the closing quote, while the escaped question mark <code>\?</code> ensures the Exclude filter targets query strings rather than making the preceding character optional.</p>
+    </section>
+
+    <section id="sec-checklist">
+      <h2>5-Step Non-Technical Regex Audit Checklist</h2>
+      <ol class="cr-checklist">
+        <li><strong>Define one crawl goal per rule:</strong> Separate URL inclusion/exclusion patterns from HTML Custom Extraction rules so each filter is easy to debug.</li>
+        <li><strong>Start with a tested preset:</strong> Load one of the 12 built-in presets in the embedded studio before writing custom character classes from scratch.</li>
+        <li><strong>Paste 10–20 real lines:</strong> Include both expected matches and intentional non-matches (e.g., <code>/wp-admin/</code> or parameterized URLs) to verify false-positive rate.</li>
+        <li><strong>Verify the status pill:</strong> Confirm the rule passes both Java Pattern and RE2 compatibility checks before deploying to Screaming Frog or Looker Studio.</li>
+        <li><strong>Document your rule set:</strong> Export a JSON or Excel backup so teammates can reproduce the exact crawl scope in future monthly audits.</li>
       </ol>
-      <a class="jump-top" href="#cr-app-frame">&uarr; Jump to Tool</a>
-    </article>
+    </section>
 
-    <article class="card">
-      <h2 id="methodology">Methodology &amp; Java Pattern vs. RE2 Logic</h2>
-      <p>Screaming Frog evaluates regex rules using Java's <code>java.util.regex.Pattern</code> engine, whereas tools like Google Search Console, GA4, and Looker Studio rely on Google's RE2 syntax. Because browser testing runs in JavaScript's <code>RegExp</code> engine, the studio layers a deterministic token linter over the pattern string to flag constructs that commonly fail when moved between platforms.</p>
+    <section id="sec-methodology">
+      <h2>Methodology, Companion Workbook &amp; Verification Proof</h2>
+      <p>All 12 presets and compatibility rules are built from real-world Screaming Frog SEO Spider workflows documented in our <a href="https://www.convrank.com/methodology-verification">Methodology &amp; Verification Guide</a>. Because Screaming Frog leverages Java Pattern matching under the hood while Google Search Console and Looker Studio rely on RE2, flagging lookarounds (<code>(?=</code>, <code>(?&lt;=</code>) and backreferences (<code>\1</code>) early protects cross-tool reuse across your <a href="https://www.convrank.com/industry-use-cases-workflows">SEO audit workflows</a>.</p>
       <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Construct</th><th>Java Pattern (Screaming Frog)</th><th>RE2 (GSC / GA4 / Looker)</th><th>Practical Guidance</th></tr>
-          </thead>
+        <table class="cr-tbl">
+          <thead><tr><th>Export Format</th><th>Companion Tab / Structure</th><th>Recommended Use</th></tr></thead>
           <tbody>
-            <tr><td>Lookbehind <code>(?&lt;=...)</code></td><td>Supported</td><td>Unsupported</td><td>Use capture groups instead of lookbehinds for portable rules.</td></tr>
-            <tr><td>Lookahead <code>(?=...)</code></td><td>Supported</td><td>Unsupported</td><td>Match explicit delimiters rather than zero-width assertions.</td></tr>
-            <tr><td>Backreference <code>\1</code></td><td>Supported</td><td>Unsupported</td><td>Avoid repeating groups when sharing patterns across analytics tools.</td></tr>
-            <tr><td>Inline flags <code>(?i)</code></td><td>Supported</td><td>Limited</td><td>Keep case-insensitive matching explicit in Screaming Frog settings.</td></tr>
+            <tr><td><strong>Excel (.xlsx)</strong></td><td><code>Regex_Results</code> (Row, Status, Category, Capture_$1, Line)</td><td>Client QA sign-off and spreadsheet filtering</td></tr>
+            <tr><td><strong>CSV (.csv)</strong></td><td>UTF-8 BOM + RFC 4180 formula-injection guard</td><td>Looker Studio imports and bulk data merges</td></tr>
+            <tr><td><strong>JSON (cr_handoff_v1)</strong></td><td>Schema version, mode, regex pattern, tested rows</td><td>Chained handoff to sibling ConvRank apps</td></tr>
+            <tr><td><strong>PDF / Word (.docx)</strong></td><td>Clean print layout with pattern summary table</td><td>Executive technical SEO audit appendices</td></tr>
           </tbody>
         </table>
-      </div>
-      <a class="jump-top" href="#cr-app-frame">&uarr; Jump to Tool</a>
-    </article>
-
-    <article class="card">
-      <h2 id="mistakes">Common Mistakes &amp; Quick Troubleshooting</h2>
-      <ul>
-        <li><strong>Forgetting the capture group in Custom Extraction:</strong> Without parentheses <code>(...)</code>, Screaming Frog may return empty values or the entire tag instead of the target attribute.</li>
-        <li><strong>Unescaped dots in file extensions:</strong> Writing <code>.pdf</code> matches <code>apdf</code>; always escape as <code>\.pdf</code>.</li>
-        <li><strong>Overly greedy wildcards:</strong> <code>.*</code> across HTML attributes can jump across closing tags; prefer negated character classes such as <code>[^"']+</code> or <code>[^&gt;]+</code>.</li>
-        <li><strong>Testing only rendered copy:</strong> Custom Extraction operates on source or rendered HTML depending on crawl mode, so verify against raw tag markup first.</li>
-      </ul>
-      <a class="jump-top" href="#cr-app-frame">&uarr; Jump to Tool</a>
-    </article>
-
-    <article class="card">
-      <h2 id="benchmarks">Industry Benchmarks &amp; QA Thresholds</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Check</th><th>Passing Target</th><th>Warning</th><th>Action Required</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>RE2 / Java Token Notes</td><td>0 notes</td><td>1 note (engine-specific)</td><td>2+ notes or syntax error</td></tr>
-            <tr><td>Sample Test Coverage</td><td>5+ lines (pos + neg)</td><td>2–4 lines</td><td>0–1 lines</td></tr>
-            <tr><td>Baseline Diff Status</td><td>Unchanged / Fixed</td><td>New rows added</td><td>Regressed matches present</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <a class="jump-top" href="#cr-app-frame">&uarr; Jump to Tool</a>
-    </article>
-
-    <article class="card">
-      <h2 id="matrix">Free Online vs. Pro Offline Feature Matrix</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Feature</th><th>Free Online Edition ($0)</th><th>Offline Standalone / Bundle (/purchase)</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>4 Rule Modes &amp; 12 SEO Presets</td><td>Included (unlocked)</td><td>Included (ad-free offline HTML)</td></tr>
-            <tr><td>RE2/Java Linting &amp; $1 Preview</td><td>Included</td><td>Included</td></tr>
-            <tr><td>CSV, XLSX, XLS, JSON, DOC &amp; PDF Exports</td><td>Included</td><td>Included</td></tr>
-            <tr><td>Offline File + Bundle Distribution</td><td>Online browser access</td><td>$19 Offline / $49 SEO Software Bundle</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <a class="jump-top" href="#cr-app-frame">&uarr; Jump to Tool</a>
-    </article>
-
-    <article class="card">
-      <h2 id="companion">Companion Workflow &amp; Related ConvRank Tools</h2>
-      <p>Pair your Screaming Frog crawl filters with ConvRank's sibling regex and technical SEO utilities so extraction rules stay consistent from crawl to Search Console and analytics reporting:</p>
-      <ul>
-        <li><a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a> — Browse the full category of browser-based technical SEO tools.</li>
-        <li><a href="https://www.convrank.com/methodology-verification">Methodology &amp; Verification</a> — How ConvRank validates client-side rules and schemas.</li>
-        <li><a href="https://www.convrank.com/compare-saas-alternatives">Compare SaaS Alternatives</a> — Benchmark free browser utilities against paid suites.</li>
-        <li><a href="https://www.convrank.com/industry-use-cases-workflows">Industry Use Cases &amp; Workflows</a> — Practical audit sequences for agencies and in-house teams.</li>
-      </ul>
-      <a class="jump-top" href="#cr-app-frame">&uarr; Jump to Tool</a>
-    </article>
-
-    <article class="card">
-      <h2 id="glossary">Glossary of Key Terms</h2>
-      <ul>
-        <li><strong>Custom Extraction:</strong> A Screaming Frog feature that pulls specific HTML snippets, attributes, or text into columns using regex, XPath, or CSS selectors.</li>
-        <li><strong>Capture Group ($1):</strong> The portion of a regex wrapped in parentheses <code>(...)</code> that isolates the exact value you want exported.</li>
-        <li><strong>RE2:</strong> A non-backtracking regular expression engine used by Google products such as Search Console, GA4, and Looker Studio.</li>
-        <li><strong>Crawl Budget:</strong> The finite number of URLs a crawler requests on a site; Exclude URLs regex rules prevent low-value parameters from consuming it.</li>
-      </ul>
-    </article>
-
-    <article class="card">
-      <h2 id="author-proof">Author Bio, References &amp; Changelog</h2>
-      <p>Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a>, Senior Technical SEO Specialist and founder of ConvRank with 16+ years in technical SEO, local search, AEO, and GEO. <strong>Changelog (Dec 2026):</strong> Added origin-checked <code>postMessage</code> auto-resize/theme sync, RFC 4180 CSV diffing, and unified JSON-LD <code>@graph</code> schema.</p>
-      <p class="hero-meta" style="color:var(--muted);">References: <a href="https://www.screamingfrog.co.uk/seo-spider/tutorials/regex/" target="_blank" rel="noopener noreferrer">Screaming Frog Regex Guide</a> &bull; <a href="https://github.com/google/re2/wiki/Syntax" target="_blank" rel="noopener noreferrer">RE2 Syntax Wiki</a> &bull; <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener noreferrer">Google Search Central</a> &bull; <a href="https://www.convrank.com/privacy-policy">Privacy Policy</a> &bull; <a href="https://www.convrank.com/terms-of-service">Terms of Service</a></p>
-    </article>
-
-    <section class="card" aria-label="Article Frequently Asked Questions">
-      <h2 id="article-faqs">Article FAQs</h2>
-      <div class="faq-list">
-        <details><summary>How do you validate a Screaming Frog regex before running a large crawl?</summary><p>Paste a small sample of HTML lines or URLs into Screaming Frog Regex Studio, select the target mode (Custom Extraction, Custom Search, Include, or Exclude), and verify both the match count and $1 capture group before starting your crawl.</p></details>
-        <details><summary>Why can a regex pass in JavaScript but fail inside Screaming Frog?</summary><p>Screaming Frog uses Java Pattern rules, while some analytics workflows use RE2. Tokens such as lookbehinds, lookaheads, backreferences, and inline flags can behave differently or trigger syntax errors across engines.</p></details>
-        <details><summary>What should you do when Custom Extraction returns blank columns?</summary><p>Check that your pattern contains an explicit capture group (...) for $1, remove overly strict whitespace matching, and test against raw HTML rather than rendered text.</p></details>
-        <details><summary>Is the online Screaming Frog Regex Studio free to use without ads?</summary><p>Yes. The online edition is $0 with zero ads and unlocked exports, while optional offline standalone or bundle licenses are listed on /purchase.</p></details>
-        <details><summary>How do you reuse tested regex patterns across sprint audits?</summary><p>Export your tested pattern sheet as CSV, XLSX, or JSON and re-upload it on the next audit to compare Fixed, Regressed, New, and Unchanged matches.</p></details>
-        <details><summary>Are pasted URLs or HTML snippets uploaded to a remote server?</summary><p>No. Regex compilation, matching, diffing, and file exports run locally in your browser inside the embedded client-side studio.</p></details>
       </div>
     </section>
 
-    <section class="card" aria-label="Related Live Sibling Apps">
-      <h2>Related Live Sibling Apps</h2>
-      <div class="related-grid" id="related-apps">
-        <a class="rel-card" href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper"><strong>Google Business Profile &amp; Local SEO Mentor &amp; Helper</strong><span>WEB-118 &bull; Local SEO workflow guidance</span></a>
-        <a class="rel-card" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro"><strong>GTM Studio Mentor &amp; Helper: Beginner to Pro</strong><span>WEB-116 &bull; Tag Manager setup &amp; QA</span></a>
+    <section id="sec-benchmarks">
+      <h2>Crawl Regex Benchmarks &amp; Quality Thresholds</h2>
+      <p>When auditing your sample output in the studio's triage visualizer, use these realistic ranges to evaluate whether a pattern is ready for a full domain crawl:</p>
+      <div class="table-wrap">
+        <table class="cr-tbl">
+          <thead><tr><th>Audit Type</th><th>Healthy Sample Match Rate</th><th>Acceptable RE2 Risk Count</th><th>Recommended Sample Size</th></tr></thead>
+          <tbody>
+            <tr><td>Title / H1 / Canonical Extraction</td><td>95% – 100% of templates</td><td>0 flagged lines</td><td>15 – 30 URLs</td></tr>
+            <tr><td>Exclude Parameter Filters</td><td>100% of target params blocked</td><td>0 flagged lines</td><td>10 – 20 URLs</td></tr>
+            <tr><td>Custom Search (GA4 / Schema)</td><td>Varies by template coverage</td><td>0 flagged lines</td><td>20 – 50 URLs</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
-  </main>
 
-  <div id="site-footer"></div>
+    <section id="sec-troubleshooting">
+      <h2>Common Troubleshooting &amp; CMS Edge Cases</h2>
+      <p><strong>Multi-line HTML misses:</strong> In Screaming Frog Custom Extraction, HTML tags split across line breaks will not match a plain <code>.*</code> pattern. Use dotall mode (<code>(?s)</code>) or <code>[\s\S]*?</code> when extracting multi-line <code>&lt;h1&gt;</code> headings or inline JSON-LD blocks.</p>
+      <p><strong>Single vs. double quotes in CMS templates:</strong> Shopify, WordPress, and custom React themes sometimes switch attribute quotes during minification. Always match quotes with <code>["']</code> rather than assuming double quotes everywhere.</p>
+      <p><strong>CORS restrictions on live fetch:</strong> If a WAF or bot rule blocks browser-side URL fetching in Tab 1, switch to Tab 2 (Paste) or Tab 3 (Upload CSV) to run the exact same local validation without server errors.</p>
+    </section>
 
-  <script src="/shared/layout-loader.js" defer></script>
-  <script>
-  (() => {
-    const frame = document.getElementById("cr-app-frame");
-    window.addEventListener("message", (e) => {
-      if (e.origin !== window.location.origin) return;
-      const d = e.data;
-      if (!d || typeof d !== "object" || Array.isArray(d)) return;
-      if ((d.type === "cr-resize" || d.type === "cr:resize") && typeof d.height === "number" && Number.isFinite(d.height)) {
-        if (frame) frame.style.height = Math.max(480, Math.min(5000, d.height)) + "px";
+    <section id="sec-glossary">
+      <h2>Regex Glossary &amp; Official Citations</h2>
+      <p><strong>Capture Group (<code>$1</code>):</strong> The substring inside the first set of parentheses <code>(...)</code> returned by Screaming Frog Custom Extraction. <strong>Non-Greedy Quantifier (<code>*?</code>):</strong> Matches as few characters as possible before the next token. <strong>RE2:</strong> Google's linear-time regular expression engine that disallows backtracking lookarounds. <strong>Dotall (<code>(?s)</code>):</strong> Flag allowing <code>.</code> to match newline characters.</p>
+      <p><strong>Author Bio:</strong> Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a>, SEO Project Manager Technical Specialist with 16+ years of hands-on experience in technical SEO, structured data, and crawl automation. Explore <a href="https://www.convrank.com/compare-saas-alternatives">ConvRank SaaS Alternatives</a>, review our <a href="https://www.convrank.com/privacy-policy">Privacy Policy</a>, and read our <a href="https://www.convrank.com/terms-of-service">Terms of Service</a>. Official references: Screaming Frog SEO Spider User Guide, Oracle Java <code>Pattern</code> Documentation, and Google RE2 Syntax Specification. <em>Changelog: v2.1 (2026-12-26) — Added isolated iframe embed, 4-segment SVG visualizer, and 10 article-mapped FAQs.</em></p>
+    </section>
+  </article>
+
+  <div id="cr-sponsor-strip" class="cr-print-hidden">
+    <span><strong>ConvRank Technical SEO Support:</strong> Need help fixing Screaming Frog crawl errors, GA4 tracking, or schema audits?</span>
+    <a href="https://t.me/convrank" target="_blank" rel="nofollow sponsored noopener">Message on Telegram →</a>
+  </div>
+
+  <section id="faq-grid" aria-label="Frequently Asked Questions">
+    <details class="faq-item"><summary>What is the main difference between Java Pattern and RE2 in technical SEO crawlers?</summary><p>Java Pattern supports backtracking features such as lookaheads, lookbehinds, and backreferences, while RE2 enforces linear-time matching and rejects those constructs to avoid catastrophic backtracking on large URL sets.</p></details>
+    <details class="faq-item"><summary>Why do regex crawl filters matter for large website audits?</summary><p>Precise Include and Exclude rules prevent crawlers from burning memory and crawl budget on faceted query strings, staging paths, or admin directories, keeping extracted data clean and actionable.</p></details>
+    <details class="faq-item"><summary>What match-rate benchmark indicates a healthy Custom Extraction rule?</summary><p>On homogeneous page templates such as product or article pages, a healthy extraction rule typically matches 95% to 100% of sampled URLs with non-empty $1 captures and minimal false positives.</p></details>
+    <details class="faq-item"><summary>How many crawl URLs should I sample before running a full site extraction?</summary><p>Testing 10 to 30 representative URLs across desktop, canonical, paginated, and parameterized templates usually catches 90% of edge cases before launching a multi-thousand-URL crawl.</p></details>
+    <details class="faq-item"><summary>In the worked example, why is a non-greedy quantifier (.*?) used for title extraction?</summary><p>A greedy (.*) quantifier can span across multiple closing tags on minified HTML lines, whereas (.*?) stops at the first matching closing tag so only the intended string lands in $1.</p></details>
+    <details class="faq-item"><summary>How do you anchor Include URL rules so subdirectories do not accidentally match?</summary><p>Anchor the pattern with ^https?://[^/]+/blog/ instead of a loose /blog/ substring so external query parameters containing /blog/ do not slip into the crawl scope.</p></details>
+    <details class="faq-item"><summary>Why does a regex pattern miss multi-line HTML elements in Screaming Frog?</summary><p>By default, the dot metacharacter does not match newline characters; enabling dotall mode with (?s) or replacing .* with [\s\S]*? resolves multi-line extraction misses.</p></details>
+    <details class="faq-item"><summary>How should WordPress or Shopify sites handle query-parameter exclusions?</summary><p>Combine an Exclude pattern targeting marketing and sorting parameters such as \?(utm_|fbclid|gclid|sort_by|variant)= with canonical verification so valid indexable pages remain reachable.</p></details>
+    <details class="faq-item"><summary>How are the regex benchmarks and rules verified on this page?</summary><p>Patterns are reviewed against official Screaming Frog documentation, Java Pattern specifications, and RE2 syntax constraints, then sanity-checked against live sample HTML and URL lists.</p></details>
+    <details class="faq-item"><summary>How is Screaming Frog Regex Studio an alternative to Regex101 and ChatGPT?</summary><p>Unlike generic testers like Regex101 or prompt-based tools like ChatGPT that can hallucinate unsupported tokens, this guide and embedded studio pair Java/RE2 compatibility warnings with 12 SEO-specific crawl presets.</p></details>
+  </section>
+
+  <section id="related-apps" aria-label="Other Free ConvRank Tools">
+    <h2>Other Free ConvRank Tools</h2>
+    <div class="rel-grid">
+      <a class="rel-card" href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper"><strong>Google Business Profile &amp; Local SEO Mentor</strong><span>WEB-118 • Audit GBP categories, reviews, and local SEO signals.</span></a>
+      <a class="rel-card" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro"><strong>GTM Studio Mentor &amp; Helper</strong><span>WEB-116 • Beginner-to-pro Tag Manager triggers and dataLayer QA.</span></a>
+      <a class="rel-card" href="https://www.convrank.com/seo-software-hub"><strong>SEO Software Hub</strong><span>Explore all free technical SEO, regex, and schema tools.</span></a>
+      <a class="rel-card" href="https://www.convrank.com/compare-saas-alternatives"><strong>Compare SaaS Alternatives</strong><span>See how ConvRank tools stack up against paid suites.</span></a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<div id="shareFallbackModal" class="cr-modal-bg" role="dialog" aria-modal="true" aria-label="Share Screaming Frog Regex Studio">
+  <div class="cr-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center"><strong>Share This Article</strong><button type="button" id="close-share-modal" class="cr-social-btn" aria-label="Close modal">✕</button></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button type="button" id="copy-share-link" class="cr-share-btn">Copy Link</button>
+      <a class="cr-social-btn" style="width:auto;padding:0 12px" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.convrank.com%2Fscreaming-frog-regex-studio" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="cr-social-btn" style="width:auto;padding:0 12px" href="https://x.com/intent/tweet?url=https%3A%2F%2Fwww.convrank.com%2Fscreaming-frog-regex-studio" target="_blank" rel="noopener">X</a>
+      <a class="cr-social-btn" style="width:auto;padding:0 12px" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.convrank.com%2Fscreaming-frog-regex-studio" target="_blank" rel="noopener">Facebook</a>
+      <a class="cr-social-btn" style="width:auto;padding:0 12px" href="https://t.me/share/url?url=https%3A%2F%2Fwww.convrank.com%2Fscreaming-frog-regex-studio" target="_blank" rel="noopener">Telegram</a>
+    </div>
+  </div>
+</div>
+
+<script src="/shared/layout-loader.js" defer></script>
+<script>
+(function(){
+  try{
+    var saved=localStorage.getItem('cr-theme');
+    if(saved==='slate'||saved==='graphite'||saved==='light')document.documentElement.dataset.crTheme=saved;
+  }catch(e){}
+  var shareBtn=document.getElementById('cr-article-share-btn');
+  var modal=document.getElementById('shareFallbackModal');
+  var closeBtn=document.getElementById('close-share-modal');
+  var copyBtn=document.getElementById('copy-share-link');
+  if(shareBtn){
+    shareBtn.addEventListener('click',async function(){
+      var title=document.title;
+      var text=(document.querySelector('meta[name="description"]')||{}).content||'';
+      var url=(document.querySelector('link[rel="canonical"]')||{}).href||window.location.href;
+      if(navigator.share){
+        try{await navigator.share({title:title,text:text,url:url});return;}catch(e){if(e&&e.name==='AbortError')return;}
       }
-      if (d.type === "cr-event" && typeof window.gtag === "function" && typeof d.action === "string") {
-        window.gtag("event", d.action, { event_label: String(d.label || "WEB-052") });
-      }
+      if(modal)modal.classList.add('open');
     });
-
-    document.querySelectorAll("[data-copy-target]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const el = document.getElementById(btn.dataset.copyTarget);
-        if (!el) return;
-        try {
-          await navigator.clipboard.writeText(el.textContent || "");
-          btn.textContent = "Copied";
-          setTimeout(() => { btn.textContent = "Copy"; }, 1400);
-        } catch (_) {}
-      });
-    });
-
-    const mo = new MutationObserver(() => {
-      const theme = document.documentElement.getAttribute("data-theme") || "slate";
-      if (frame && frame.contentWindow) {
-        try { frame.contentWindow.postMessage({ type: "cr-theme", theme }, window.location.origin); } catch (_) {}
-      }
-    });
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  })();
-  </script>
+  }
+  if(closeBtn&&modal)closeBtn.addEventListener('click',function(){modal.classList.remove('open');});
+  if(copyBtn)copyBtn.addEventListener('click',function(){
+    var url=(document.querySelector('link[rel="canonical"]')||{}).href||window.location.href;
+    if(navigator.clipboard)navigator.clipboard.writeText(url);
+    copyBtn.textContent='Copied!';
+    setTimeout(function(){copyBtn.textContent='Copy Link';},1600);
+  });
+})();
+</script>
 </body>
 </html>
