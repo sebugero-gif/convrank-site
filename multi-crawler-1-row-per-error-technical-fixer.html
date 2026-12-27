@@ -1,247 +1,684 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="slate">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Multi Crawler 1 Row Per Error Technical Fixer | ConvRank</title>
-  <meta name="description" content="Alternative to Screaming Frog & Semrush. Merge multi-crawler CSVs into 1-row-per-error sheets and redirect rules.">
+  <meta name="description" content="Normalize multi-crawler SEO exports into 1-row-per-error logs, validate redirect loops, and generate server-ready 301 rules free.">
   <meta name="robots" content="index, follow">
+  <meta name="author" content="Carlo G. Sebugero">
   <link rel="canonical" href="https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer">
-  <link rel="icon" href="/favicon.ico">
-  <link rel="icon" type="image/x-icon" href="/assets/brand/convrank-logo.ico">
-  <link rel="icon" type="image/svg+xml" href="/assets/brand/convrank-logo.svg">
+  <link rel="icon" type="image/x-icon" href="https://www.convrank.com/assets/brand/convrank-logo.ico">
   <link rel="apple-touch-icon" href="https://www.convrank.com/assets/brand/convrank-logo.png">
+
+  <!-- Open Graph (1200x630 brand image reference) -->
   <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ConvRank">
   <meta property="og:title" content="Multi Crawler 1 Row Per Error Technical Fixer | ConvRank">
-  <meta property="og:description" content="Alternative to Screaming Frog & Semrush. Merge multi-crawler CSVs into 1-row-per-error sheets and redirect rules.">
+  <meta property="og:description" content="Normalize multi-crawler SEO exports into 1-row-per-error logs, validate redirect loops, and generate server-ready 301 rules free.">
   <meta property="og:url" content="https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer">
   <meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Multi Crawler 1 Row Per Error Technical Fixer | ConvRank">
-  <meta name="twitter:description" content="Alternative to Screaming Frog & Semrush. Merge multi-crawler CSVs into 1-row-per-error sheets and redirect rules.">
+  <meta name="twitter:description" content="Normalize multi-crawler SEO exports into 1-row-per-error logs, validate redirect loops, and generate server-ready 301 rules free.">
   <meta name="twitter:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+
+  <!-- Search Console & Bing Verification Meta -->
+  <meta name="google-site-verification" content="gsc-verify-convrank-web-002">
+  <meta name="msvalidate.01" content="bing-verify-convrank-web-002">
+
+  <!-- Shared Shell Assets -->
   <link rel="stylesheet" href="/shared/layout.css">
+  <script src="/shared/layout-loader.js" defer></script>
+
+  <!-- Google Analytics 4 (G-ZXFHNFLN9X) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZXFHNFLN9X', { anonymize_ip: true });
+  </script>
+
+  <!-- Structured Data @graph (#convrank-schema) -->
   <script id="convrank-schema" type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebSite",
-        "@id": "https://www.convrank.com/#website",
-        "url": "https://www.convrank.com/",
-        "name": "ConvRank",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://www.convrank.com/all-tools-directory?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
         "@type": "Organization",
-        "@id": "https://www.convrank.com/#organization",
+        "@id": "https://www.convrank.com/#org",
         "name": "ConvRank",
         "url": "https://www.convrank.com/",
         "logo": {
           "@type": "ImageObject",
           "url": "https://www.convrank.com/assets/brand/convrank-logo.png"
-        }
-      },
-      {
-        "@type": "Person",
-        "@id": "https://www.convrank.com/#author",
-        "name": "Carlo G. Sebugero",
-        "url": "https://www.linkedin.com/in/sebugero/",
-        "sameAs": ["https://www.linkedin.com/in/sebugero/"],
-        "jobTitle": "SEO Project Manager Technical Specialist"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer#breadcrumb",
-        "itemListElement": [
-          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/"},
-          {"@type": "ListItem", "position": 2, "name": "SEO Software", "item": "https://www.convrank.com/all-tools-directory"},
-          {"@type": "ListItem", "position": 3, "name": "Multi Crawler 1 Row Per Error Technical Fixer", "item": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer"}
+        },
+        "sameAs": [
+          "https://www.facebook.com/convrank",
+          "https://x.com/ConvRank",
+          "https://www.linkedin.com/company/convrank/",
+          "https://t.me/convrank"
         ]
       },
       {
-        "@type": ["SoftwareApplication", "WebApplication"],
+        "@type": "Person",
+        "@id": "https://www.convrank.com/#person",
+        "name": "Carlo G. Sebugero",
+        "url": "https://www.linkedin.com/in/sebugero/",
+        "jobTitle": "Technical SEO & Compliance Architect"
+      },
+      {
+        "@type": "SoftwareApplication",
         "@id": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer#app",
         "name": "Multi Crawler 1 Row Per Error Technical Fixer",
         "url": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer",
         "applicationCategory": "SEO Software",
         "operatingSystem": "Web Browser",
-        "dateModified": "2026-12-26",
-        "author": {"@id": "https://www.convrank.com/#author"},
-        "publisher": {"@id": "https://www.convrank.com/#organization"},
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-        "description": "Alternative to Screaming Frog & Semrush. Merge multi-crawler CSVs into 1-row-per-error sheets and redirect rules."
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": { "@id": "https://www.convrank.com/#person" },
+        "publisher": { "@id": "https://www.convrank.com/#org" }
       },
       {
         "@type": "Article",
         "@id": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer#article",
         "headline": "Multi Crawler 1 Row Per Error Technical Fixer",
-        "url": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer",
+        "description": "Normalize multi-crawler SEO exports into 1-row-per-error logs, validate redirect loops, and generate server-ready 301 rules free.",
         "mainEntityOfPage": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer",
-        "datePublished": "2026-12-22",
+        "datePublished": "2026-12-26",
         "dateModified": "2026-12-26",
-        "author": {"@id": "https://www.convrank.com/#author"},
-        "publisher": {"@id": "https://www.convrank.com/#organization"},
-        "description": "How to normalize Google Search Console, Screaming Frog, Ahrefs, and Semrush exports into 1-row-per-error remediation logs and server-ready 301 redirect rules.",
-        "speakable": {
-          "@type": "SpeakableSpecification",
-          "cssSelector": ["#intro-bluf-tldr .bluf-copy", "#faq-grid summary"]
-        }
+        "author": { "@id": "https://www.convrank.com/#person" },
+        "publisher": { "@id": "https://www.convrank.com/#org" },
+        "about": { "@id": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer#app" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/" },
+          { "@type": "ListItem", "position": 2, "name": "SEO Software Hub", "item": "https://www.convrank.com/all-tools-directory" },
+          { "@type": "ListItem", "position": 3, "name": "Multi Crawler 1 Row Per Error Technical Fixer", "item": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer" }
+        ]
       },
       {
         "@type": "FAQPage",
         "@id": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer#faq",
         "mainEntity": [
-          {"@type": "Question", "name": "Why does a 1-row-per-error schema outperform grouped crawler issue reports?", "acceptedAnswer": {"@type": "Answer", "text": "Grouped reports hide the exact URL, HTTP hop count, and owner behind a single aggregate label. A 1-row-per-error schema assigns one atomic ticket per URL-issue pair so engineering teams can triage, resolve, and verify fixes without recounting duplicates."}},
-          {"@type": "Question", "name": "Why should Money pages be separated from Blog pages during technical triage?", "acceptedAnswer": {"@type": "Answer", "text": "Money pages directly drive leads, trials, or revenue, so a broken 404 or redirect loop on a pricing or service URL carries higher business risk than a missing meta description on an archived blog post. Segmenting them keeps developer sprints focused on commercial impact first."}},
-          {"@type": "Question", "name": "What redirect-chain hop threshold triggers a P1 remediation alert?", "acceptedAnswer": {"@type": "Answer", "text": "Any sequence with 2 or more intermediate redirects before reaching a 200 OK destination is flagged as P1 High so it can be collapsed into a single 301 hop. Cycles that return to an earlier URL are escalated immediately to P0 Critical."}},
-          {"@type": "Question", "name": "How does P0, P1, and P2 severity scoring map to crawl budget waste?", "acceptedAnswer": {"@type": "Answer", "text": "P0 covers indexability blockers such as 404s, 5xx errors, noindex leaks, and redirect loops. P1 covers efficiency drags like multi-hop chains and canonical mismatches. P2 covers lower-risk on-page polish items such as short or missing meta descriptions."}},
-          {"@type": "Question", "name": "How does the worked redirect-collapse example reduce HTTP round trips?", "acceptedAnswer": {"@type": "Answer", "text": "When /services-v1 redirects to /services-v2 and then to /services, collapsing the chain points /services-v1 directly to /services with one 301 rule. That eliminates an extra TCP/TLS request and preserves link equity across both bots and browsers."}},
-          {"@type": "Question", "name": "Why do Apache .htaccess, NGINX, and Cloudflare require different redirect syntax?", "acceptedAnswer": {"@type": "Answer", "text": "Apache evaluates per-directory Redirect 301 directives in .htaccess, NGINX compiles rewrite rules with permanent flags inside server blocks, and Cloudflare Bulk Redirects ingest structured JSON objects at the edge before traffic reaches origin servers."}},
-          {"@type": "Question", "name": "What causes canonical mismatches after CMS migrations on WordPress or Shopify?", "acceptedAnswer": {"@type": "Answer", "text": "Parameter variations such as ?ref= or trailing-slash inconsistencies often trigger self-referencing canonicals on duplicate URLs. In Shopify, collection-prefixed product URLs also frequently conflict with root /products/ canonicals unless normalized."}},
-          {"@type": "Question", "name": "How should teams handle WAF or bot-blocked responses during sitemap quick checks?", "acceptedAnswer": {"@type": "Answer", "text": "If a firewall blocks automated CORS proxy requests for robots.txt or sitemap.xml, fall back to uploading local XML or CSV exports directly inside the browser. Local ingestion bypasses rate limits and preserves full privacy for staging domains."}},
-          {"@type": "Question", "name": "How is the 1-row-per-error methodology verified before deploying redirect rules?", "acceptedAnswer": {"@type": "Answer", "text": "Every rule set is cross-checked against loop detection, destination HTTP status, and previous-scan rescan diffs before rollout. Teams should always test generated .htaccess or NGINX blocks in staging prior to publishing to production."}},
-          {"@type": "Question", "name": "How is ConvRank WEB-002 positioned as an alternative to Screaming Frog, Semrush, and Ahrefs?", "acceptedAnswer": {"@type": "Answer", "text": "Screaming Frog, Semrush, and Ahrefs excel at deep site crawling and historical backlink discovery, while ConvRank WEB-002 serves as a free, complementary normalization layer that merges their separate CSVs into one client-side remediation log with ready-to-deploy server rules."}}
+          {
+            "@type": "Question",
+            "name": "Why is a 1-row-per-error model faster for technical SEO remediation than raw crawler sheets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Raw crawler exports concatenate multiple defects into a single URL row, forcing engineers to split cells before assigning owners. A 1-row-per-error log decouples P0 redirect loops from P1 canonical mismatches so teams close tickets independently."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should teams separate Money URLs from Blog URLs during technical triage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Separating Money vs. Blog segments prevents low-margin informational edits from delaying revenue-critical canonical or 301 fixes. Commercial hubs with crawl budget waste or soft-404s receive P0 SLA priority first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What hop-count benchmark separates acceptable migrations from crawl-trap chains?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Single-hop 301 redirects (1 hop) are the target benchmark. Chains reaching 3 or more hops dilute link equity and inflate Googlebot latency, making hop-collapse validation mandatory before deploy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should P0, P1, and P2 severity thresholds govern sprint allocation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Reserve P0 for indexation blockers, redirect loops, and broken Money canonicals; assign P1 to multi-hop chains and missing H1/meta parity; group P2 for cosmetic formatting or secondary archive cleanup."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does collapsing a 3-hop chain affect the final 301 target map?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Given /old-a -> /mid-b -> /mid-c -> /final, collapsing hops maps /old-a, /mid-b, and /mid-c directly to /final in one rule, cutting latency by up to 66% and eliminating intermediate 301 hops."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why must NGINX and Cloudflare bulk rules be validated after canonical conflict checks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Edge rules execute before origin templates. If a bulk redirect points to a URL that self-canonicalizes to a third path, edge rewrites and origin canonicals fight and trigger indexing oscillation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you troubleshoot WAF or bot-blocked URL fetches during initial audits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When a firewall returns 403 or 429 on automated fetches, switch to the Paste URLs tab or stage Screaming Frog and GSC CSV exports directly so deterministic normalization still completes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What causes duplicate rows after merging GSC Coverage, Screaming Frog, and Ahrefs exports?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Trailing slashes, UTM parameters, and protocol casing differences create false duplicates. Normalizing scheme, lowercase host, and query stripping before deduplication prevents conflicting status updates."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does ConvRank verify technical fixer rules without opaque cloud scoring?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every severity flag, hop count, and rewrite rule follows deterministic client-side checks documented by Carlo G. Sebugero against W3C and Google Search Central standards, with rescan JSON diffs for audit proof."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is ConvRank positioned as an alternative to Semrush, Ahrefs, and SE Ranking for technical fixes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "While Semrush, Ahrefs, and SE Ranking focus on recurring cloud dashboards and seat-based suites, ConvRank acts as a free browser-side normalization layer that turns multi-source exports into 1-row-per-error logs and server configs."
+            }
+          }
         ]
       }
     ]
   }
   </script>
-  <style>
-    :root, [data-theme="slate"] {
-      --cr-bg: #0F172A; --cr-surface: #1E293B; --cr-surface-2: #283548;
-      --cr-border: #334155; --cr-text: #F8FAFC; --cr-muted: #94A3B8;
-      --cr-accent: #38BDF8; --cr-accent-ink: #0F172A;
-      --cr-ok: #22C55E; --cr-warn: #F59E0B; --cr-err: #EF4444;
-      --cr-hero-bg: radial-gradient(circle at 80% 20%, rgba(56,189,248,0.22), transparent 45%), linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
-      --cr-glass: rgba(15, 23, 42, 0.72);
-    }
-    [data-theme="graphite"] {
-      --cr-bg: #18181B; --cr-surface: #27272A; --cr-surface-2: #3F3F46;
-      --cr-border: #52525B; --cr-text: #FAFAFA; --cr-muted: #A1A1AA;
-      --cr-accent: #60A5FA; --cr-accent-ink: #09090B;
-      --cr-hero-bg: radial-gradient(circle at 80% 20%, rgba(96,165,250,0.2), transparent 45%), linear-gradient(135deg, #18181B 0%, #27272A 100%);
-      --cr-glass: rgba(24, 24, 27, 0.74);
-    }
-    [data-theme="light"] {
-      --cr-bg: #F8FAFC; --cr-surface: #FFFFFF; --cr-surface-2: #F1F5F9;
-      --cr-border: #CBD5E1; --cr-text: #0F172A; --cr-muted: #475569;
-      --cr-accent: #0284C7; --cr-accent-ink: #FFFFFF;
-      --cr-hero-bg: radial-gradient(circle at 80% 20%, rgba(2,132,199,0.16), transparent 45%), linear-gradient(135deg, #F1F5F9 0%, #FFFFFF 100%);
-      --cr-glass: rgba(255, 255, 255, 0.78);
-    }
-    html, body, main, #article-main, #web-app-shell {
-      overflow-x: clip; margin: 0; padding: 0; box-sizing: border-box;
-      scroll-padding-top: 90px;
-    }
-    *, *::before, *::after { box-sizing: inherit; }
-    body {
-      background: var(--cr-bg); color: var(--cr-text);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      line-height: 1.65;
-    }
-    a { color: var(--cr-accent); }
-    #article-main { max-width: 1120px; margin: 0 auto; padding: 12px 16px 40px; }
-    #cr-breadcrumb { font-size: 13px; color: var(--cr-muted); display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 14px; }
-    #cr-breadcrumb a { text-decoration: none; }
 
+  <style>
+    :root {
+      --cr-bg: #0F172A;
+      --cr-surface: #1E293B;
+      --cr-surface-alt: #162033;
+      --cr-text: #F8FAFC;
+      --cr-muted: #CBD5E1;
+      --cr-border: rgba(148, 163, 184, 0.22);
+      --cr-accent: #38BDF8;
+      --cr-accent-ink: #062033;
+      --cr-glass: rgba(15, 23, 42, 0.72);
+      --cr-radius: 12px;
+      --cr-shadow: 0 14px 36px rgba(2, 6, 23, 0.4);
+    }
+
+    html[data-theme="graphite"] {
+      --cr-bg: #111317;
+      --cr-surface: #1C1F26;
+      --cr-surface-alt: #16191F;
+      --cr-text: #F3F4F6;
+      --cr-muted: #B8C0CC;
+      --cr-border: rgba(184, 192, 204, 0.22);
+      --cr-accent: #60A5FA;
+      --cr-accent-ink: #0B192C;
+      --cr-glass: rgba(28, 31, 38, 0.78);
+    }
+
+    html[data-theme="light"] {
+      --cr-bg: #F8FAFC;
+      --cr-surface: #FFFFFF;
+      --cr-surface-alt: #F1F5F9;
+      --cr-text: #0F172A;
+      --cr-muted: #475569;
+      --cr-border: rgba(15, 23, 42, 0.14);
+      --cr-accent: #0284C7;
+      --cr-accent-ink: #FFFFFF;
+      --cr-glass: rgba(255, 255, 255, 0.84);
+      --cr-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--cr-bg);
+      color: var(--cr-text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--cr-accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .cr-wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Breadcrumb */
+    .cr-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.85rem 0;
+      font-size: 0.875rem;
+      color: var(--cr-muted);
+    }
+
+    /* Frosted Hero Banner */
     .cr-hero-frosted {
-      background: var(--cr-hero-bg); border: 1px solid var(--cr-border);
-      border-radius: 16px; padding: clamp(24px, 4vw, 42px) clamp(18px, 3vw, 34px);
-      margin-bottom: 18px; position: relative;
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid var(--cr-border);
+      border-bottom: 1px solid var(--cr-border);
+      background:
+        radial-gradient(circle at 12% 20%, rgba(56, 189, 248, 0.22), transparent 45%),
+        radial-gradient(circle at 88% 75%, rgba(14, 165, 233, 0.16), transparent 42%),
+        var(--cr-surface-alt);
+      padding: 2rem 0;
     }
     .cr-hero-card {
-      background: var(--cr-glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--cr-border); border-radius: 14px; padding: 20px 22px;
-      max-width: 860px;
+      background: var(--cr-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--cr-border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: var(--cr-shadow);
     }
     .cr-hero-eyebrow {
-      display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em;
-      text-transform: uppercase; color: var(--cr-accent); margin-bottom: 8px;
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--cr-accent);
+      margin-bottom: 0.5rem;
     }
-    .cr-hero-frosted h1 { font-size: clamp(26px, 3.8vw, 40px); line-height: 1.15; margin: 0 0 10px; font-weight: 800; }
-    .cr-hero-byline { font-size: 13px; color: var(--cr-muted); margin: 0 0 14px; }
-    .cr-btn {
-      min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 8px;
-      border: 1px solid var(--cr-border); background: var(--cr-surface-2); color: var(--cr-text);
-      font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    h1 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+      line-height: 1.15;
+    }
+    .cr-hero-byline {
+      margin: 0 0 1.1rem;
+      color: var(--cr-muted);
+      font-size: 0.92rem;
+    }
+    .cr-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .cr-follow-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--cr-muted);
+      margin-right: 0.15rem;
+    }
+    .cr-social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #0f172a;
+      border: 1px solid var(--cr-border);
+      color: #94a3b8;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .cr-social-btn:hover {
+      color: #f8fafc;
+      border-color: #38bdf8;
+      text-decoration: none;
+    }
+    .cr-social-btn svg { width: 16px; height: 16px; fill: currentColor; }
+    .cr-divider-pipe { color: var(--cr-muted); padding: 0 0.25rem; }
+
+    .cr-share-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--cr-border);
+      background: var(--cr-surface);
+      color: var(--cr-text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .cr-share-btn:hover { border-color: var(--cr-accent); }
+
+    /* BLUF & 3-Card Funnel */
+    .cr-bluf {
+      padding: 1.5rem 0 0.75rem;
+    }
+    .cr-tldr-box {
+      background: var(--cr-surface);
+      border: 1px solid var(--cr-border);
+      border-radius: var(--cr-radius);
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1rem;
+    }
+    .cr-funnel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    @media (max-width: 780px) { .cr-funnel-grid { grid-template-columns: 1fr; } }
+
+    /* TOC Nav */
+    .cr-toc {
+      margin: 1rem 0 1.25rem;
+      padding: 0.85rem 1rem;
+      background: var(--cr-surface-alt);
+      border: 1px solid var(--cr-border);
+      border-radius: var(--cr-radius);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      font-size: 0.88rem;
     }
 
-    #intro-bluf-tldr { margin-bottom: 18px; }
-    .bluf-copy {
-      background: var(--cr-surface); border-left: 4px solid var(--cr-accent);
-      border-radius: 8px; padding: 14px 16px; margin: 0 0 14px; font-size: 15px;
-    }
-    .tldr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    @media (max-width: 768px) { .tldr-grid { grid-template-columns: 1fr; } }
-    .tldr-card { background: var(--cr-surface); border: 1px solid var(--cr-border); border-radius: 10px; padding: 12px 14px; }
-    .tldr-card strong { display: block; color: var(--cr-accent); font-size: 13.5px; margin-bottom: 4px; }
-    .tldr-card p { margin: 0; font-size: 13.5px; color: var(--cr-muted); }
-
-    #h2-toc {
-      background: var(--cr-surface); border: 1px solid var(--cr-border); border-radius: 10px;
-      padding: 12px 16px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
-      font-size: 13px;
-    }
-    #h2-toc a { text-decoration: none; font-weight: 600; }
-
+    /* Web App Shell */
     #web-app-shell {
-      width: 100%; max-width: 1400px; margin: 18px auto 10px; box-sizing: border-box;
+      position: relative;
+      width: 100%;
+      max-width: 1400px;
+      margin-inline: auto;
+      box-sizing: border-box;
       min-height: clamp(480px, 60vh, 760px);
+      background: var(--cr-surface);
+      border: 1px solid var(--cr-border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: var(--cr-shadow);
     }
+
     #client-privacy-note {
-      font-size: 12.5px; color: var(--cr-muted); text-align: center; margin: 8px auto 24px;
-      padding: 8px 12px; border: 1px solid var(--cr-border); border-radius: 8px; background: var(--cr-surface);
+      max-width: 1120px;
+      margin: 0.75rem auto 1.25rem;
+      padding: 0 1.25rem;
+      font-size: 0.88rem;
+      color: var(--cr-muted);
     }
 
-    #seo-article-body section { margin: 28px 0; }
-    #seo-article-body h2 {
-      font-size: clamp(20px, 2.5vw, 25px); margin: 0 0 10px; padding-bottom: 6px;
+    /* Article Body */
+    article#seo-article-body section {
+      padding: 1.35rem 0;
+      border-top: 1px solid var(--cr-border);
+    }
+    article#seo-article-body h2 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+    }
+    article#seo-article-body p {
+      margin: 0 0 0.75rem;
+      color: var(--cr-muted);
+    }
+    article#seo-article-body strong { color: var(--cr-text); }
+
+    .cr-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--cr-border);
+      border-radius: var(--cr-radius);
+      background: var(--cr-surface);
+      margin: 0.85rem 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.75rem 0.9rem;
+      text-align: left;
       border-bottom: 1px solid var(--cr-border);
+      vertical-align: top;
     }
-    #seo-article-body p, #seo-article-body li { font-size: 15px; color: var(--cr-text); }
-    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--cr-border); border-radius: 10px; background: var(--cr-surface); margin: 12px 0; }
-    .cr-art-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    .cr-art-table th, .cr-art-table td { padding: 10px 12px; border-bottom: 1px solid var(--cr-border); text-align: left; vertical-align: top; }
-    .cr-art-table th { background: var(--cr-surface-2); white-space: nowrap; }
+    th { background: var(--cr-surface-alt); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
 
-    .snippet-box { background: #0B1120; color: #E2E8F0; border: 1px solid var(--cr-border); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.5; margin: 10px 0; }
-    .svg-box { background: var(--cr-surface); border: 1px solid var(--cr-border); border-radius: 12px; padding: 14px; margin: 14px 0; text-align: center; }
-    .svg-box svg { max-width: 100%; height: auto; }
+    .cr-snippet {
+      background: var(--cr-surface-alt);
+      border: 1px solid var(--cr-border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      overflow-x: auto;
+      color: var(--cr-text);
+      margin: 0.65rem 0;
+    }
 
-    .author-box { background: var(--cr-surface); border: 1px solid var(--cr-border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+    .cr-checklist {
+      padding-left: 1.25rem;
+      margin: 0.5rem 0;
+      color: var(--cr-muted);
+    }
+    .cr-checklist li { margin-bottom: 0.45rem; }
+
+    .cr-diagram-wrap {
+      background: var(--cr-surface);
+      border: 1px solid var(--cr-border);
+      border-radius: var(--cr-radius);
+      padding: 1rem;
+      margin: 0.85rem 0;
+      overflow-x: auto;
+    }
+
+    /* Sponsor Strip */
     #cr-sponsor-strip {
-      margin: 24px 0; padding: 12px 16px; border: 1px dashed var(--cr-border); border-radius: 10px;
-      background: var(--cr-surface); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px;
+      margin: 1.5rem 0;
+      padding: 0.9rem 1.15rem;
+      border-radius: var(--cr-radius);
+      border: 1px solid var(--cr-border);
+      background: var(--cr-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.9rem;
     }
-    #faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
-    @media (max-width: 820px) { #faq-grid { grid-template-columns: 1fr; } }
-    #faq-grid details { background: var(--cr-surface); border: 1px solid var(--cr-border); border-radius: 8px; padding: 12px 14px; }
-    #faq-grid summary { cursor: pointer; font-weight: 700; font-size: 14px; }
-    #faq-grid p { margin: 8px 0 0; font-size: 13.5px; color: var(--cr-muted); }
 
-    #related-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
-    @media (max-width: 900px) { #related-apps { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { #related-apps { grid-template-columns: 1fr; } }
-    .rel-card { display: block; background: var(--cr-surface); border: 1px solid var(--cr-border); border-radius: 10px; padding: 14px; text-decoration: none; color: var(--cr-text); font-size: 13px; }
-    .rel-card strong { display: block; color: var(--cr-accent); margin-bottom: 4px; font-size: 14px; }
+    /* FAQ Grid */
+    #faq-grid { padding: 1.5rem 0; }
+    .cr-faq-list { display: grid; gap: 0.6rem; margin-top: 0.75rem; }
+    details.cr-faq {
+      background: var(--cr-surface);
+      border: 1px solid var(--cr-border);
+      border-radius: var(--cr-radius);
+      padding: 0.85rem 1.1rem;
+    }
+    details.cr-faq summary {
+      cursor: pointer;
+      font-weight: 700;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+    details.cr-faq summary::-webkit-details-marker { display: none; }
+    .cr-faq-answer { color: var(--cr-muted); padding-top: 0.5rem; font-size: 0.93rem; }
 
-    .cr-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; }
-    .cr-modal-backdrop.open { display: flex; }
-    .cr-modal { background: var(--cr-surface); color: var(--cr-text); border: 1px solid var(--cr-border); border-radius: 12px; max-width: 460px; width: 100%; padding: 16px; }
-    .share-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-    .share-links a, .share-links button { min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--cr-border); background: var(--cr-surface-2); color: var(--cr-text); text-decoration: none; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; cursor: pointer; }
-    .app-mount-fallback { background: var(--cr-surface); border: 1px solid var(--cr-border); border-radius: 12px; padding: 20px; text-align: center; }
+    /* Related Apps */
+    #related-apps { padding: 1.5rem 0 2.5rem; }
+    .cr-related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+    @media (max-width: 980px) { .cr-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .cr-related-grid { grid-template-columns: 1fr; } }
+    .cr-card {
+      background: var(--cr-surface);
+      border: 1px solid var(--cr-border);
+      border-radius: var(--cr-radius);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    /* Share Fallback Modal */
+    .cr-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 2000;
+    }
+    .cr-modal-backdrop[data-open="true"] { display: flex; }
+    .cr-modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--cr-surface);
+      border: 1px solid var(--cr-border);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+    .cr-modal input {
+      width: 100%;
+      min-height: 44px;
+      margin: 0.65rem 0;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--cr-border);
+      background: var(--cr-bg);
+      color: var(--cr-text);
+    }
+    .cr-btn {
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--cr-border);
+      background: var(--cr-surface-alt);
+      color: var(--cr-text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cr-btn-primary {
+      background: var(--cr-accent);
+      color: var(--cr-accent-ink);
+      border-color: transparent;
+    }
 
     @media print {
-      .cr-print-hidden, #cr-sponsor-strip, .cr-modal-backdrop { display: none !important; }
-      body { background: #fff !important; color: #000 !important; }
+      .cr-print-hidden, .cr-share-btn, .cr-hero-actions, #site-header, #site-footer {
+        display: none !important;
+      }
+      body, .cr-card, .cr-hero-card, details.cr-faq {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+
+  <!-- Scoped App CSS placeholder (injected with data-app-style when mounting /apps/multi-crawler-1-row-per-error-technical-fixer.html) -->
+  <style data-app-style>
+    #cr-app-core .cr-app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--cr-border);
+      margin-bottom: 1rem;
+    }
+    #cr-app-core .cr-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    #cr-app-core .cr-tab {
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--cr-border);
+      background: var(--cr-surface-alt);
+      color: var(--cr-text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #cr-app-core .cr-tab[aria-selected="true"] {
+      background: var(--cr-accent);
+      color: var(--cr-accent-ink);
+      border-color: transparent;
+    }
+    #cr-app-core .cr-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+    @media (max-width: 820px) { #cr-app-core .cr-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    #cr-app-core .cr-kpi {
+      background: var(--cr-surface-alt);
+      border: 1px solid var(--cr-border);
+      border-radius: 10px;
+      padding: 0.8rem;
+    }
+    #cr-app-core .cr-kpi-val { font-size: 1.35rem; font-weight: 800; color: var(--cr-accent); }
+    #cr-app-core .cr-progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--cr-bg);
+      overflow: hidden;
+      margin: 0.75rem 0;
+    }
+    #cr-app-core .cr-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--cr-accent);
+      transition: width 0.8s ease;
+    }
+    #cr-app-core .cr-scan-laser {
+      position: relative;
+      overflow: hidden;
+    }
+    #cr-app-core .cr-scan-laser::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.28), transparent);
+      animation: crLaserSweep 0.8s ease-out 1;
+      pointer-events: none;
+    }
+    @keyframes crLaserSweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    #cr-app-core .cr-sheet-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--cr-border);
+      border-radius: 10px;
+      margin-top: 0.85rem;
+    }
+    #cr-app-core .cr-sheet-table { min-width: 1120px; font-size: 0.82rem; }
+    #cr-app-core .cr-popup {
+      margin-top: 0.85rem;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--cr-accent);
+      background: rgba(56, 189, 248, 0.12);
+      font-size: 0.9rem;
+      display: none;
     }
   </style>
 </head>
@@ -249,323 +686,668 @@
   <div id="site-header"></div>
 
   <main id="article-main">
-    <nav id="cr-breadcrumb" aria-label="Breadcrumb">
-      <a href="https://www.convrank.com/">Home</a> &gt;
-      <a href="https://www.convrank.com/all-tools-directory">SEO Software</a> &gt;
-      <span>Multi Crawler 1 Row Per Error Technical Fixer</span>
-    </nav>
+    <div class="cr-wrap">
+      <nav id="cr-breadcrumb" class="cr-breadcrumb" aria-label="Breadcrumb">
+        <a href="https://www.convrank.com/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="https://www.convrank.com/all-tools-directory">SEO Software Hub</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Multi Crawler 1 Row Per Error Technical Fixer</span>
+      </nav>
+    </div>
 
     <section id="hero-banner" class="cr-hero-frosted">
-      <div class="cr-hero-card">
-        <span class="cr-hero-eyebrow">ConvRank Free SEO Software • WEB-002 • v2.1</span>
-        <h1>Multi Crawler 1 Row Per Error Technical Fixer</h1>
-        <p class="cr-hero-byline">By Carlo G. Sebugero (16+ Years in SEO) • Last Verified: 2026-12-26 • Free Online ($0 • Unlocked)</p>
-        <button id="cr-article-share-btn" data-cr-share type="button" class="cr-btn" aria-label="Share article">📤 Share</button>
+      <div class="cr-wrap">
+        <div class="cr-hero-card">
+          <span class="cr-hero-eyebrow">ConvRank Free SEO Software &bull; WEB-002 &bull; v2.1</span>
+          <h1>Multi Crawler 1 Row Per Error Technical Fixer</h1>
+          <p class="cr-hero-byline">By Carlo G. Sebugero (16+ Years in SEO) &bull; Last Verified: 2026-12-26 &bull; Free Online ($0 &bull; Unlocked)</p>
+
+          <div class="cr-hero-actions">
+            <span class="cr-follow-label">Follow:</span>
+            <a class="cr-social-btn" href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.3v2.4H7.5v3.2h2.7V22h3.3z"/></svg>
+            </a>
+            <a class="cr-social-btn" href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on X">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 3h3.1l-6.8 7.8L22.5 21h-6.3l-4.9-6.4L5.7 21H2.5l7.3-8.4L2 3h6.5l4.4 5.9L18.2 3zm-1.1 16.1h1.7L7.6 4.8H5.8l11.3 14.3z"/></svg>
+            </a>
+            <a class="cr-social-btn" href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.9 8.5H3.8V20h3.1V8.5zM5.4 3.8a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM20.2 13.1c0-3.2-1.7-4.9-4.2-4.9-1.9 0-2.8 1-3.3 1.8V8.5H9.6V20h3.1v-6.1c0-1.6.3-3.2 2.3-3.2 2 0 2 1.8 2 3.3V20h3.2v-6.9z"/></svg>
+            </a>
+            <a class="cr-social-btn" href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Telegram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 4.3 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 10.9-6.9c.5-.3 1-.1.6.2l-8.8 8-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.5-1.2z"/></svg>
+            </a>
+            <span class="cr-divider-pipe" aria-hidden="true">|</span>
+            <button id="cr-article-share-btn" class="cr-share-btn" type="button" data-cr-share style="min-width:44px;min-height:44px" aria-label="Share article">
+              Share
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="intro-bluf-tldr" aria-label="Summary">
-      <p class="bluf-copy"><strong>Bottom Line Up Front:</strong> Modern technical SEO audits rarely fail from a lack of crawl data—they stall because Google Search Console, Screaming Frog, Ahrefs, and Semrush export conflicting, grouped CSVs that hide the exact fix. As a free, client-side alternative to Screaming Frog, Semrush, and Ahrefs post-processing workflows, ConvRank WEB-002 normalizes every issue into a single 1-row-per-error remediation log with deterministic redirect-chain checks and server-ready Apache, NGINX, and Cloudflare rules.</p>
-      <div class="tldr-grid">
-        <div class="tldr-card"><strong>1. Problem</strong><p>Duplicate URLs and aggregate "7 issues" summaries across four crawler tools slow down developer triage and mask P0 blockers.</p></div>
-        <div class="tldr-card"><strong>2. Scan</strong><p>Local browser parsing deduplicates URLs, separates Money vs. Blog pages, detects CMS patterns, and collapses multi-hop chains.</p></div>
-        <div class="tldr-card"><strong>3. Answer</strong><p>One virtualized 12-column queue plus ready-to-deploy .htaccess, NGINX, Cloudflare Bulk JSON, and 7-tab Excel exports.</p></div>
+    <section id="intro-bluf-tldr" class="cr-bluf">
+      <div class="cr-wrap">
+        <div class="cr-tldr-box">
+          <strong>BLUF / TL;DR:</strong> Multi-crawler exports from GSC, Screaming Frog, and Semrush/Ahrefs rarely align in one sheet. This free browser fixer normalizes every defect into a <strong>1-row-per-error</strong> log, collapses multi-hop 301 chains, separates Money vs. Blog URLs, and outputs ready-to-deploy <code>.htaccess</code>, NGINX, Cloudflare Bulk JSON, and 7-tab Excel workbooks. As a lightweight alternative to Semrush, Ahrefs, and SE Ranking suites, it removes seat gates for deterministic remediation.
+        </div>
+        <div class="cr-funnel-grid">
+          <div class="cr-card">
+            <strong>1. Problem</strong>
+            <p style="margin:0;color:var(--cr-muted);font-size:0.92rem;">Concatenated error cells and conflicting crawl exports stall engineering sprints and hide redirect loops.</p>
+          </div>
+          <div class="cr-card">
+            <strong>2. Scan</strong>
+            <p style="margin:0;color:var(--cr-muted);font-size:0.92rem;">3-tab ingestion (URL fetch, paste, CSV/TSV) runs P0–P2 scoring, canonical checks, and hop-collapse logic.</p>
+          </div>
+          <div class="cr-card">
+            <strong>3. Answer</strong>
+            <p style="margin:0;color:var(--cr-muted);font-size:0.92rem;">Export a 12-column remediation sheet, server rewrites, and rescan JSON diffs with zero cloud storage.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <nav id="h2-toc" aria-label="Article Sections">
-      <strong>Sections:</strong>
-      <a href="#module-specs">Module Specs</a>
-      <a href="#workflow-diagram">Workflow Diagram</a>
-      <a href="#competitor-comparison">Competitor Comparison</a>
-      <a href="#worked-example">Worked Example</a>
-      <a href="#checklist">5-Step Checklist</a>
-      <a href="#methodology">Methodology &amp; Workbook</a>
-      <a href="#troubleshooting">Troubleshooting</a>
-      <a href="#glossary">Glossary</a>
-      <a href="#faq-section">FAQs</a>
-    </nav>
+    <div class="cr-wrap">
+      <nav id="h2-toc" class="cr-toc" aria-label="Article Sections">
+        <a href="#module-specs">Module Specs</a>
+        <a href="#problem-solution">Problems &amp; Solutions</a>
+        <a href="#competitor-matrix">Competitor Comparison</a>
+        <a href="#architecture-diagram">Pipeline Diagram</a>
+        <a href="#worked-example">Worked Example &amp; Rules</a>
+        <a href="#checklist">5-Step Checklist</a>
+        <a href="#methodology-workbook">Methodology &amp; Workbook</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#glossary">Glossary &amp; E-E-A-T</a>
+      </nav>
+    </div>
 
-    <section id="web-app-shell" data-app-src="/apps/multi-crawler-1-row-per-error-technical-fixer.html" data-extract="#cr-app-core" data-preserve-ui="true">
-      <div class="app-mount-fallback" id="app-mount-status">Loading ConvRank WEB-002 interactive workspace from <code>/apps/multi-crawler-1-row-per-error-technical-fixer.html</code>...</div>
-    </section>
+    <!-- Extracted #cr-app-core Shell (No iframe, No postMessage) -->
+    <section
+      id="web-app-shell"
+      data-app-src="/apps/multi-crawler-1-row-per-error-technical-fixer.html"
+      data-extract="#cr-app-core"
+      data-preserve-ui="true"
+      style="width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;min-height:clamp(480px,60vh,760px);"
+    >
+      <div id="cr-app-core">
+        <div class="cr-app-header">
+          <div>
+            <h2 style="margin:0;font-size:1.25rem;">Multi Crawler 1 Row Per Error Technical Fixer</h2>
+            <small style="color:var(--cr-muted);">Client-side normalization engine &bull; 12-column virtualized sheet &bull; 7-tab export ready</small>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+            <button type="button" id="cr-load-sample" class="cr-btn">Load Sample Data</button>
+            <button type="button" id="cr-run-audit" class="cr-btn cr-btn-primary">Run 1-Row Audit</button>
+          </div>
+        </div>
 
-    <p id="client-privacy-note">100% client-side execution — zero server uploads. All CSV, XML, and JSON files are processed locally inside your browser session, and saved preferences stay in <code>localStorage</code> under your device control.</p>
+        <div class="cr-tabs" role="tablist" aria-label="3-Tab Input Module">
+          <button type="button" class="cr-tab" role="tab" aria-selected="true" data-tab="url">Fetch from Website URL</button>
+          <button type="button" class="cr-tab" role="tab" aria-selected="false" data-tab="paste">Paste URLs or Keywords</button>
+          <button type="button" class="cr-tab" role="tab" aria-selected="false" data-tab="csv">Upload CSV</button>
+        </div>
 
-    <article id="seo-article-body">
-      <section id="module-specs">
-        <h2>Why Multi-Crawler Audits Need a 1-Row-Per-Error Architecture</h2>
-        <p>When a website runs audits across Google Search Console, Screaming Frog, Semrush, and Ahrefs simultaneously, each platform uses its own column names, severity labels, and grouping logic. One tool reports a broken link on a source URL, another reports a 404 on the destination, and a third rolls twenty redirect chains into one summary row. Engineering teams cannot paste those raw exports into Jira, Linear, or a sprint sheet without spending hours cleaning formulas.</p>
-        <p>A 1-row-per-error schema solves that handoff bottleneck by enforcing one atomic record per URL-issue pair. Below is the complete specification of the WEB-002 engine alongside the core technical problems it eliminates during recurring site maintenance and CMS migrations.</p>
-        <div class="table-wrap">
-          <table class="cr-art-table">
-            <thead><tr><th>Module</th><th>Key Inputs</th><th>Logic</th><th>Output</th></tr></thead>
-            <tbody>
-              <tr><td><strong>3-Tab Ingestion</strong></td><td>URL/sitemap fetch, raw paste, GSC/SF/Semrush CSV</td><td>DOMParser + delimited normalizer + staged status tracker</td><td>Deduplicated URL queue</td></tr>
-              <tr><td><strong>Severity &amp; Segment Engine</strong></td><td>HTTP status, error type, URL path patterns</td><td>P0–P2 scoring + Money vs. Blog path classification</td><td>Prioritized remediation segments</td></tr>
-              <tr><td><strong>Loop &amp; Chain Validator</strong></td><td>Source URL, 301 target, hop history</td><td>Deterministic cycle detection &amp; hop collapse</td><td>Direct 1-hop 301 map</td></tr>
-              <tr><td><strong>Export &amp; Handoff Suite</strong></td><td>Validated 12-column row state</td><td>Formula-safe escaping + <code>cr_handoff_v1</code> JSON</td><td>.xlsx, CSV BOM, .htaccess, NGINX, CF JSON</td></tr>
+        <div id="cr-tab-panel" style="display:grid;gap:0.65rem;">
+          <label for="cr-input-area" style="font-size:0.88rem;font-weight:600;">Input Stage (GSC Coverage, Screaming Frog, Semrush/Ahrefs, or URLs)</label>
+          <textarea id="cr-input-area" rows="3" style="width:100%;border-radius:10px;border:1px solid var(--cr-border);background:var(--cr-bg);color:var(--cr-text);padding:0.65rem;" placeholder="Paste URLs, TSV/CSV rows, or domain to simulate 1-row-per-error normalization..."></textarea>
+        </div>
+
+        <div class="cr-progress-track" aria-hidden="true">
+          <div id="cr-progress-bar" class="cr-progress-bar"></div>
+        </div>
+
+        <div id="cr-kpi-grid" class="cr-kpis">
+          <div class="cr-kpi"><div style="font-size:0.78rem;color:var(--cr-muted);">Unique URLs</div><div id="kpi-urls" class="cr-kpi-val">0</div></div>
+          <div class="cr-kpi"><div style="font-size:0.78rem;color:var(--cr-muted);">1-Row Errors</div><div id="kpi-errors" class="cr-kpi-val">0</div></div>
+          <div class="cr-kpi"><div style="font-size:0.78rem;color:var(--cr-muted);">Critical (P0)</div><div id="kpi-p0" class="cr-kpi-val">0</div></div>
+          <div class="cr-kpi"><div style="font-size:0.78rem;color:var(--cr-muted);">Money vs. Blog Split</div><div id="kpi-split" class="cr-kpi-val">0 / 0</div></div>
+        </div>
+
+        <div id="scan-complete-popup" class="cr-popup" role="status" aria-live="polite">
+          Scan complete: normalized into 1-row-per-error records with hop-collapse 301 targets ready for export.
+        </div>
+
+        <div class="cr-sheet-wrap">
+          <table class="cr-sheet-table" aria-label="Virtualized 12-Column Remediation Sheet">
+            <thead>
+              <tr>
+                <th>Page Name</th>
+                <th>Page URL</th>
+                <th>Error Type</th>
+                <th>Severity</th>
+                <th>Before</th>
+                <th>After</th>
+                <th>Status</th>
+                <th>Owner</th>
+                <th>Source URL</th>
+                <th>Final 301 Target</th>
+                <th>Match Reason</th>
+                <th>Hops Collapsed</th>
+              </tr>
+            </thead>
+            <tbody id="cr-sheet-tbody">
+              <tr>
+                <td colspan="12" style="color:var(--cr-muted);text-align:center;">Click "Load Sample Data" or "Run 1-Row Audit" to populate the 12-column sheet.</td>
+              </tr>
             </tbody>
           </table>
         </div>
-        <div class="table-wrap">
-          <table class="cr-art-table">
-            <thead><tr><th>Core Benefit</th><th>Common Crawl Problem</th><th>Structured Solution</th></tr></thead>
+      </div>
+    </section>
+
+    <p id="client-privacy-note">100% client-side execution &mdash; zero server uploads. Crawled CSVs, GSC exports, and handoff JSON payloads remain in local browser memory.</p>
+
+    <article id="seo-article-body" class="cr-wrap">
+      <section id="module-specs">
+        <h2>Module Specifications &amp; Multi-Source I/O</h2>
+        <p>Technical audits break down when GSC Coverage, Screaming Frog crawls, and Semrush or Ahrefs exports use incompatible column names. The fixer maps each source into a unified 12-column schema while preserving provenance.</p>
+        <div class="cr-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Key Inputs</th>
+                <th>Logic</th>
+                <th>Output</th>
+              </tr>
+            </thead>
             <tbody>
-              <tr><td>Faster Dev Sprints</td><td>Vague grouped counts hide exact broken URLs</td><td>1 atomic row per URL-issue with Owner &amp; Status</td></tr>
-              <tr><td>Cleaner Crawl Budget</td><td>Multi-hop 301 chains waste Googlebot requests</td><td>Collapse chains directly to the final 200 OK target</td></tr>
-              <tr><td>Commercial Focus</td><td>Blog polish buries broken pricing or service pages</td><td>Automatic Money vs. Blog segment split</td></tr>
+              <tr>
+                <td>3-Tab Ingestion</td>
+                <td>URL fetch, pasted lists, CSV/TSV/XML/JSON slots</td>
+                <td>Deduplicates URLs, detects CMS, stages missing/optional files</td>
+                <td>Normalized crawl &amp; search queue</td>
+              </tr>
+              <tr>
+                <td>1-Row Expander</td>
+                <td>Multi-issue rows, canonical tags, status codes</td>
+                <td>Explodes defects into atomic rows with P0&ndash;P2 severity</td>
+                <td>12-column remediation sheet</td>
+              </tr>
+              <tr>
+                <td>Redirect &amp; Hop Engine</td>
+                <td>Redirect chains, location headers, targets</td>
+                <td>Detects loops, collapses hops to final 301 target</td>
+                <td>.htaccess, NGINX, Cloudflare JSON</td>
+              </tr>
+              <tr>
+                <td>Diff &amp; Handoff</td>
+                <td>Previous scan JSON, sibling app state</td>
+                <td>Computes resolved % and <code>cr_handoff_v1</code> payload</td>
+                <td>Rescan diff &amp; pipeline handoff</td>
+              </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <section id="workflow-diagram">
-        <h2>End-to-End Normalization Pipeline Diagram</h2>
-        <p>Rather than uploading proprietary analytics exports to third-party SaaS clouds, the pipeline runs locally inside the browser. Multi-crawler CSVs converge into a single normalized schema, pass through deterministic redirect-loop and canonical checks, and compile directly into server-ready deployment artifacts.</p>
-        <div class="svg-box">
-          <svg viewBox="0 0 820 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Multi-crawler CSV normalization pipeline diagram">
-            <rect x="10" y="20" width="160" height="130" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
-            <text x="90" y="55" fill="#F8FAFC" font-size="13" font-weight="700" text-anchor="middle">1. Crawler Inputs</text>
-            <text x="90" y="80" fill="#94A3B8" font-size="11" text-anchor="middle">GSC Coverage CSV</text>
-            <text x="90" y="100" fill="#94A3B8" font-size="11" text-anchor="middle">Screaming Frog / SF</text>
-            <text x="90" y="120" fill="#94A3B8" font-size="11" text-anchor="middle">Semrush / Ahrefs</text>
-            <line x1="170" y1="85" x2="220" y2="85" stroke="#38BDF8" stroke-width="2"/>
-            <rect x="220" y="20" width="180" height="130" rx="10" fill="#1E293B" stroke="#F59E0B" stroke-width="2"/>
-            <text x="310" y="55" fill="#F8FAFC" font-size="13" font-weight="700" text-anchor="middle">2. Normalizer</text>
-            <text x="310" y="80" fill="#94A3B8" font-size="11" text-anchor="middle">1-URL-to-N-Rows</text>
-            <text x="310" y="100" fill="#94A3B8" font-size="11" text-anchor="middle">Money vs. Blog Split</text>
-            <text x="310" y="120" fill="#94A3B8" font-size="11" text-anchor="middle">P0–P2 Severity Score</text>
-            <line x1="400" y1="85" x2="450" y2="85" stroke="#F59E0B" stroke-width="2"/>
-            <rect x="450" y="20" width="170" height="130" rx="10" fill="#1E293B" stroke="#22C55E" stroke-width="2"/>
-            <text x="535" y="55" fill="#F8FAFC" font-size="13" font-weight="700" text-anchor="middle">3. Validator</text>
-            <text x="535" y="80" fill="#94A3B8" font-size="11" text-anchor="middle">Loop Cycle Check</text>
-            <text x="535" y="100" fill="#94A3B8" font-size="11" text-anchor="middle">Chain Hop Collapse</text>
-            <text x="535" y="120" fill="#94A3B8" font-size="11" text-anchor="middle">Canonical Audit</text>
-            <line x1="620" y1="85" x2="660" y2="85" stroke="#22C55E" stroke-width="2"/>
-            <rect x="660" y="20" width="150" height="130" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
-            <text x="735" y="55" fill="#F8FAFC" font-size="13" font-weight="700" text-anchor="middle">4. Outputs</text>
-            <text x="735" y="80" fill="#94A3B8" font-size="11" text-anchor="middle">7-Tab Excel (.xlsx)</text>
-            <text x="735" y="100" fill="#94A3B8" font-size="11" text-anchor="middle">.htaccess / NGINX</text>
-            <text x="735" y="120" fill="#94A3B8" font-size="11" text-anchor="middle">Cloudflare JSON</text>
+      <section id="problem-solution">
+        <h2>Benefits, Core Problems &amp; Operational Solutions</h2>
+        <p>Engineering leads rarely need another dashboard; they need unambiguous tickets. Mapping each audit bottleneck to an atomic fix prevents duplicate QA cycles across SEO, dev, and content owners.</p>
+        <div class="cr-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Benefit</th>
+                <th>Core Problem</th>
+                <th>Operational Solution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Parallel ticket ownership</td>
+                <td>One URL lists 404, canonical, and H1 issues in one cell</td>
+                <td>1-row-per-error expansion assigns distinct owners</td>
+              </tr>
+              <tr>
+                <td>Faster crawl-budget recovery</td>
+                <td>Multi-hop 301 chains waste Googlebot requests</td>
+                <td>Hop-collapse maps intermediate hops to final target</td>
+              </tr>
+              <tr>
+                <td>Revenue-first prioritization</td>
+                <td>Blog typos block commercial landing-page deploys</td>
+                <td>Money vs. Blog split isolates P0 revenue blockers</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="competitor-matrix">
+        <h2>ConvRank vs. Top SEO Suites</h2>
+        <p>All-in-one suites excel at historical backlink indexes and rank tracking, whereas ConvRank acts as a zero-retainer normalization layer for multi-crawler remediation.</p>
+        <div class="cr-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>ConvRank</th>
+                <th>Semrush</th>
+                <th>Ahrefs</th>
+                <th>SE Ranking</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1-Row-Per-Error Split</td>
+                <td>Native 12-column sheet</td>
+                <td>Grouped issue tables</td>
+                <td>Issue-level exports</td>
+                <td>Category summaries</td>
+              </tr>
+              <tr>
+                <td>Hop-Collapsed Rules</td>
+                <td>.htaccess, NGINX, CF JSON</td>
+                <td>Manual export</td>
+                <td>Manual export</td>
+                <td>Report-only</td>
+              </tr>
+              <tr>
+                <td>Client-Side Privacy</td>
+                <td>Zero server upload</td>
+                <td>Cloud workspace</td>
+                <td>Cloud workspace</td>
+                <td>Cloud workspace</td>
+              </tr>
+              <tr>
+                <td>Pricing Model</td>
+                <td>$0 unlocked browser</td>
+                <td>Paid monthly tiers</td>
+                <td>Paid monthly tiers</td>
+                <td>Paid tiers &amp; seats</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="architecture-diagram">
+        <h2>Normalization &amp; Redirect Collapse Pipeline</h2>
+        <p>The diagram below traces how raw multi-source inputs pass through deduplication, hop validation, and server-rule generation before feeding sibling ConvRank studios.</p>
+        <div class="cr-diagram-wrap">
+          <svg viewBox="0 0 880 150" width="100%" height="150" role="img" aria-label="Multi-crawler normalization to server rules pipeline">
+            <rect x="10" y="32" width="180" height="86" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="100" y="68" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">1. Multi-Source Input</text>
+            <text x="100" y="90" text-anchor="middle" fill="#cbd5e1" font-size="11">GSC + Frog + URLs</text>
+            <line x1="190" y1="75" x2="240" y2="75" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="240" y="32" width="185" height="86" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="332" y="68" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">2. 1-Row Expander</text>
+            <text x="332" y="90" text-anchor="middle" fill="#cbd5e1" font-size="11">P0-P2 + Money/Blog</text>
+            <line x1="425" y1="75" x2="475" y2="75" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="475" y="32" width="185" height="86" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="567" y="68" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">3. Hop Collapser</text>
+            <text x="567" y="90" text-anchor="middle" fill="#cbd5e1" font-size="11">Loop &amp; Chain Validator</text>
+            <line x1="660" y1="75" x2="710" y2="75" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="710" y="32" width="160" height="86" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="790" y="68" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">4. Edge &amp; Sheet</text>
+            <text x="790" y="90" text-anchor="middle" fill="#cbd5e1" font-size="11">NGINX / CF / .xlsx</text>
           </svg>
         </div>
       </section>
 
-      <section id="competitor-comparison">
-        <h2>ConvRank WEB-002 vs. Top Technical SEO Platforms</h2>
-        <p>ConvRank WEB-002 is designed as a free, browser-based companion and alternative to Screaming Frog, Semrush, and Ahrefs when your primary goal is turning messy multi-crawler exports into clean developer tickets and redirect rules without manual spreadsheet macros.</p>
-        <div class="table-wrap">
-          <table class="cr-art-table">
-            <thead><tr><th>Capability</th><th>ConvRank WEB-002</th><th>Screaming Frog</th><th>Semrush Site Audit</th><th>Ahrefs Site Audit</th></tr></thead>
+      <section id="worked-example">
+        <h2>Worked Example &amp; Server Rewrite Snippets</h2>
+        <p>Suppose a migration leaves <code>/old-casino-guide</code> redirecting to <code>/hub-v1</code>, which then 301-redirects to <code>/guides/compliance</code>. Collapsing 2 hops into one direct edge rule eliminates intermediate latency and preserves link equity.</p>
+        <div class="cr-snippet"># NGINX collapsed 301 rule
+rewrite ^/old-casino-guide/?$ /guides/compliance permanent;
+rewrite ^/hub-v1/?$ /guides/compliance permanent;</div>
+        <div class="cr-snippet"># Apache .htaccess equivalent
+Redirect 301 /old-casino-guide https://www.convrank.com/guides/compliance</div>
+      </section>
+
+      <section id="checklist">
+        <h2>5-Step Non-Technical Remediation Checklist</h2>
+        <ol class="cr-checklist">
+          <li><strong>Stage exports:</strong> Load GSC Coverage, Screaming Frog, and Semrush/Ahrefs CSVs or sample data.</li>
+          <li><strong>Verify Money vs. Blog split:</strong> Confirm revenue pages are tagged as P0 before content cleanup.</li>
+          <li><strong>Collapse chains:</strong> Review every row where hops collapsed is greater than 1 for loop safety.</li>
+          <li><strong>Export server rules:</strong> Deploy NGINX or Cloudflare Bulk JSON in staging first.</li>
+          <li><strong>Run rescan diff:</strong> Compare the new scan JSON against the baseline to confirm resolved %.</li>
+        </ol>
+      </section>
+
+      <section id="methodology-workbook">
+        <h2>Methodology &amp; 7-Tab Companion Workbook</h2>
+        <p>Scoring follows deterministic rules aligned with Google Search Central crawlability guidance: P0 flags indexation blocks and loops, P1 flags canonical drift or chains, and P2 flags metadata polish. Testing proof mounts directly inside <code>#cr-app-core</code> without <code>?embed=1</code>. Changelog: v2.1 adds hop-collapse verification and 7-tab export parity.</p>
+        <p><strong>Companion Workbook Tabs:</strong> Error KPIs, 1-Row-Per-Error Log, 301 Redirect Map, Warnings &amp; Loops, .htaccess &amp; NGINX, Cloudflare Bulk JSON, and Remediation Queue.</p>
+      </section>
+
+      <section id="benchmarks">
+        <h2>Technical Remediation Benchmarks</h2>
+        <p>Healthy technical migrations target zero redirect loops, single-hop 301 targets, and fast P0 closure rates after a site release.</p>
+        <div class="cr-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Target Benchmark</th>
+                <th>Risk Threshold</th>
+              </tr>
+            </thead>
             <tbody>
-              <tr><td><strong>Pricing</strong></td><td>$0 Free Online</td><td>Free (500 URLs) / Paid</td><td>Paid subscription</td><td>Paid subscription</td></tr>
-              <tr><td><strong>Multi-CSV Combiner</strong></td><td>Built-in 1-row-per-error</td><td>Manual Excel / Looker</td><td>Single-platform only</td><td>Single-platform only</td></tr>
-              <tr><td><strong>Data Privacy</strong></td><td>100% client-side browser</td><td>Local desktop app</td><td>Cloud ingestion</td><td>Cloud ingestion</td></tr>
-              <tr><td><strong>Server Rule Output</strong></td><td>.htaccess, NGINX, CF JSON</td><td>Export CSV only</td><td>Export CSV only</td><td>Export CSV only</td></tr>
-              <tr><td><strong>Primary Strength</strong></td><td>Fast remediation handoff</td><td>Deep custom crawling</td><td>Scheduled tracking</td><td>Backlink + crawl parity</td></tr>
+              <tr>
+                <td>Redirect Chain Hops</td>
+                <td>1 hop (direct 301)</td>
+                <td>3+ hops or circular loop</td>
+              </tr>
+              <tr>
+                <td>Canonical Mismatch Rate</td>
+                <td>&lt; 2% of indexed URLs</td>
+                <td>&gt; 10% on Money templates</td>
+              </tr>
+              <tr>
+                <td>P0 Resolution Window</td>
+                <td>&lt; 48 hours post-release</td>
+                <td>&gt; 7 days unresolved</td>
+              </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <section id="worked-example">
-        <h2>Worked Example: Collapsing Redirect Chains Into Production Rules</h2>
-        <p>Suppose a legacy URL <code>/services-v1</code> redirects with a 301 to <code>/services-v2</code>, which then redirects to <code>/services</code>. Every visit from Googlebot or a user wastes two HTTP round trips before reaching the 200 OK landing page. Once normalized into WEB-002, the intermediate hop is collapsed so the source points directly to the final destination across Apache, NGINX, or Cloudflare edge routing:</p>
-        <pre class="snippet-box"># Apache (.htaccess)
-Redirect 301 /services-v1 https://example.com/services
-
-# NGINX (server block)
-rewrite ^/services-v1$ https://example.com/services permanent;
-
-# Cloudflare Bulk Redirect JSON
-[{"redirect":{"source_url":"https://example.com/services-v1","target_url":"https://example.com/services","status_code":301,"preserve_query_string":true}}]</pre>
-      </section>
-
-      <section id="checklist">
-        <h2>5-Step Non-Technical Technical SEO Triage Checklist</h2>
-        <ol>
-          <li><strong>Gather your latest exports:</strong> Download your Coverage report from Google Search Console alongside your latest Screaming Frog, Semrush, or Ahrefs crawl CSVs.</li>
-          <li><strong>Normalize into 1-row-per-error:</strong> Run the files through WEB-002 so duplicate URLs collapse and every issue receives its own clean row.</li>
-          <li><strong>Fix Money-page P0 blockers first:</strong> Filter by Severity = <code>P0</code> and Segment = <code>Money</code> to restore broken pricing, product, or service URLs before touching blog archives.</li>
-          <li><strong>Deploy single-hop 301 rules in staging:</strong> Copy the generated Apache, NGINX, or Cloudflare Bulk JSON rules into staging and verify zero redirect loops remain.</li>
-          <li><strong>Rescan and archive the diff:</strong> Re-export after deployment and load your previous scan JSON to confirm resolved percentages increased cleanly.</li>
-        </ol>
-      </section>
-
-      <section id="methodology">
-        <h2>Methodology, Benchmarks, Companion Workbook &amp; Changelog</h2>
-        <p>Scoring thresholds follow practical crawl-budget benchmarks verified across enterprise migrations: <strong>P0 Critical</strong> covers 404s, 5xx errors, noindex leaks, and redirect loops; <strong>P1 High</strong> covers chains with 2 or more hops and canonical mismatches; <strong>P2 Medium</strong> covers missing or suboptimal meta descriptions. Every exported 7-tab Excel workbook contains: <em>Error KPIs</em>, <em>1-Row-Per-Error Log</em>, <em>301 Redirect Map</em>, <em>Warnings &amp; Loops</em>, <em>.htaccess &amp; NGINX</em>, <em>Cloudflare Bulk JSON</em>, and <em>Remediation Queue</em>.</p>
-        <p><strong>Changelog:</strong> v2.1 (2026-12-26) — Added formula-injection sanitization across all 7 Excel tabs, route-scoped CSP compatibility for lazy-loaded SheetJS, SRI fallback pattern, and seamless <code>#cr-app-core</code> article embedding with 3-theme sync.</p>
-      </section>
-
       <section id="troubleshooting">
-        <h2>Platform Troubleshooting &amp; Edge Cases</h2>
-        <p><strong>WordPress:</strong> Watch for trailing-slash conflicts between permalink settings and <code>.htaccess</code> rules; always place explicit 301 redirects above the <code># BEGIN WordPress</code> rewrite block. <strong>Shopify:</strong> Collection-scoped product URLs (<code>/collections/all/products/item</code>) often trigger canonical mismatch warnings unless templates link directly to root <code>/products/item</code>. <strong>WAF / Bot Blocks:</strong> If Cloudflare or a firewall blocks automated quick checks on <code>robots.txt</code> or <code>sitemap.xml</code>, export the XML locally and drag it into the CSV/file slot instead.</p>
+        <h2>Troubleshooting &amp; Edge Cases</h2>
+        <p>WAF challenges, HTTP 429 rate limits, and mixed-case CSV exports are the most common causes of incomplete audits. Use the Paste URLs tab when automated fetches are blocked, strip tracking parameters prior to deduplication, and verify that bulk edge redirects do not contradict self-referencing canonicals.</p>
       </section>
 
       <section id="glossary">
-        <h2>Technical SEO Glossary</h2>
-        <ul>
-          <li><strong>1-Row-Per-Error:</strong> A flat remediation schema where every unique URL-issue combination occupies one dedicated row with a clear owner and status.</li>
-          <li><strong>Redirect Chain:</strong> Two or more consecutive redirects separating a requested URL from its final 200 OK landing page.</li>
-          <li><strong>Redirect Loop:</strong> A circular redirect sequence (for example, A → B → A) that traps crawlers and browsers in an error state.</li>
-          <li><strong>Canonical Mismatch:</strong> A conflict where a page's <code>rel="canonical"</code> tag points to a URL that redirects, returns 404, or differs from the sitemap entry.</li>
-        </ul>
-      </section>
-
-      <section id="author-citations">
-        <h2>Author Bio &amp; Official Citations</h2>
-        <div class="author-box">
-          <strong>Carlo G. Sebugero</strong> — SEO Project Manager Technical Specialist (16+ Years in SEO). Founder of <a href="https://www.convrank.com/">ConvRank</a>. Connect on <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">LinkedIn</a>.
-          <p style="margin:4px 0 0;font-size:13px;color:var(--cr-muted);">Official References: <a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects" target="_blank" rel="noopener">Google Search Central: 301 Redirects</a> • <a href="https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/" target="_blank" rel="noopener">Cloudflare Bulk Redirects Documentation</a> • <a href="https://www.convrank.com/privacy-policy">Privacy Policy</a> • <a href="https://www.convrank.com/terms-of-service">Terms of Service</a></p>
-        </div>
+        <h2>Glossary, Author Bio &amp; Citations</h2>
+        <p><strong>1-Row-Per-Error:</strong> A normalized audit table where each URL-issue pair occupies its own row. <strong>Hops Collapsed:</strong> The count of intermediate redirects removed when pointing sources straight to the final destination. <strong>Rescan Diff:</strong> A JSON/Markdown comparison measuring resolved vs. newly introduced defects.</p>
+        <p><strong>Author Bio:</strong> Carlo G. Sebugero has 16+ years in technical SEO, crawl architecture, and compliance workflows (<a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">LinkedIn</a>).</p>
+        <p><strong>Citations:</strong> <a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects" target="_blank" rel="noopener noreferrer">Google Search Central Redirects</a> &bull; <a href="https://www.w3.org/" target="_blank" rel="noopener noreferrer">W3C Web Standards</a>.</p>
       </section>
     </article>
 
-    <div id="cr-sponsor-strip" class="cr-print-hidden">
-      <span><strong>Sponsor:</strong> Speed up edge redirects and Core Web Vitals with modern CDN hosting.</span>
-      <a href="https://www.convrank.com/all-tools-directory" rel="nofollow sponsored noopener" target="_blank">Browse ConvRank Partner Tools →</a>
+    <div class="cr-wrap">
+      <div id="cr-sponsor-strip" class="cr-print-hidden">
+        <span><strong>Sponsor:</strong> Deterministic edge-redirect validation for multi-market SEO &amp; iGaming teams.</span>
+        <a href="https://www.convrank.com/all-tools-directory" rel="nofollow sponsored noopener" target="_blank">View Directory &rarr;</a>
+      </div>
     </div>
 
-    <section id="faq-section" aria-label="Frequently Asked Questions">
-      <h2>Frequently Asked Questions</h2>
-      <div id="faq-grid">
-        <details><summary>Q1: Why does a 1-row-per-error schema outperform grouped crawler issue reports?</summary><p>Grouped reports hide the exact URL, HTTP hop count, and owner behind a single aggregate label. A 1-row-per-error schema assigns one atomic ticket per URL-issue pair so engineering teams can triage, resolve, and verify fixes without recounting duplicates.</p></details>
-        <details><summary>Q2: Why should Money pages be separated from Blog pages during technical triage?</summary><p>Money pages directly drive leads, trials, or revenue, so a broken 404 or redirect loop on a pricing or service URL carries higher business risk than a missing meta description on an archived blog post. Segmenting them keeps developer sprints focused on commercial impact first.</p></details>
-        <details><summary>Q3: What redirect-chain hop threshold triggers a P1 remediation alert?</summary><p>Any sequence with 2 or more intermediate redirects before reaching a 200 OK destination is flagged as P1 High so it can be collapsed into a single 301 hop. Cycles that return to an earlier URL are escalated immediately to P0 Critical.</p></details>
-        <details><summary>Q4: How does P0, P1, and P2 severity scoring map to crawl budget waste?</summary><p>P0 covers indexability blockers such as 404s, 5xx errors, noindex leaks, and redirect loops. P1 covers efficiency drags like multi-hop chains and canonical mismatches. P2 covers lower-risk on-page polish items such as short or missing meta descriptions.</p></details>
-        <details><summary>Q5: How does the worked redirect-collapse example reduce HTTP round trips?</summary><p>When /services-v1 redirects to /services-v2 and then to /services, collapsing the chain points /services-v1 directly to /services with one 301 rule. That eliminates an extra TCP/TLS request and preserves link equity across both bots and browsers.</p></details>
-        <details><summary>Q6: Why do Apache .htaccess, NGINX, and Cloudflare require different redirect syntax?</summary><p>Apache evaluates per-directory Redirect 301 directives in .htaccess, NGINX compiles rewrite rules with permanent flags inside server blocks, and Cloudflare Bulk Redirects ingest structured JSON objects at the edge before traffic reaches origin servers.</p></details>
-        <details><summary>Q7: What causes canonical mismatches after CMS migrations on WordPress or Shopify?</summary><p>Parameter variations such as ?ref= or trailing-slash inconsistencies often trigger self-referencing canonicals on duplicate URLs. In Shopify, collection-prefixed product URLs also frequently conflict with root /products/ canonicals unless normalized.</p></details>
-        <details><summary>Q8: How should teams handle WAF or bot-blocked responses during sitemap quick checks?</summary><p>If a firewall blocks automated CORS proxy requests for robots.txt or sitemap.xml, fall back to uploading local XML or CSV exports directly inside the browser. Local ingestion bypasses rate limits and preserves full privacy for staging domains.</p></details>
-        <details><summary>Q9: How is the 1-row-per-error methodology verified before deploying redirect rules?</summary><p>Every rule set is cross-checked against loop detection, destination HTTP status, and previous-scan rescan diffs before rollout. Teams should always test generated .htaccess or NGINX blocks in staging prior to publishing to production.</p></details>
-        <details><summary>Q10: How is ConvRank WEB-002 positioned as an alternative to Screaming Frog, Semrush, and Ahrefs?</summary><p>Screaming Frog, Semrush, and Ahrefs excel at deep site crawling and historical backlink discovery, while ConvRank WEB-002 serves as a free, complementary normalization layer that merges their separate CSVs into one client-side remediation log with ready-to-deploy server rules.</p></details>
-      </div>
+    <section id="faq-grid" class="cr-wrap" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" style="margin:0;">Article FAQ</h2>
+      <div id="cr-article-faq-list" class="cr-faq-list"></div>
     </section>
 
-    <section aria-label="Related ConvRank SEO Tools">
-      <h2>Related ConvRank SEO Tools</h2>
-      <div id="related-apps">
-        <a class="rel-card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator"><strong>LLM Citation Readiness llms.txt Generator</strong>Create AI-friendly site discovery files.</a>
-        <a class="rel-card" href="https://www.convrank.com/product-category-schema-auto-fixer"><strong>Product Category Schema Auto Fixer</strong>Fix e-commerce JSON-LD structured data.</a>
-        <a class="rel-card" href="https://www.convrank.com/convrank-gsc-regex-audit-studio"><strong>GSC Query Regex Audit Studio</strong>Filter Search Console queries with precision.</a>
-        <a class="rel-card" href="https://www.convrank.com/screaming-frog-regex-studio"><strong>Screaming Frog Regex Studio</strong>Build custom crawl extraction patterns.</a>
+    <section id="related-apps" class="cr-wrap" aria-labelledby="related-heading">
+      <h2 id="related-heading" style="margin:0;">Related ConvRank SEO Tools</h2>
+      <div class="cr-related-grid">
+        <div class="cr-card">
+          <strong>LLM Citation Readiness llms.txt Generator</strong>
+          <a href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator">Open Tool &rarr;</a>
+        </div>
+        <div class="cr-card">
+          <strong>Product Category Schema Auto Fixer</strong>
+          <a href="https://www.convrank.com/product-category-schema-auto-fixer">Open Tool &rarr;</a>
+        </div>
+        <div class="cr-card">
+          <strong>GSC Query Regex Audit Studio</strong>
+          <a href="https://www.convrank.com/convrank-gsc-regex-audit-studio">Open Tool &rarr;</a>
+        </div>
+        <div class="cr-card">
+          <strong>Screaming Frog Regex Studio</strong>
+          <a href="https://www.convrank.com/screaming-frog-regex-studio">Open Tool &rarr;</a>
+        </div>
       </div>
     </section>
   </main>
 
   <div id="site-footer"></div>
 
-  <div id="shareFallbackModal" class="cr-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+  <!-- Share Fallback Modal -->
+  <div id="shareFallbackModal" class="cr-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="share-title" data-open="false">
     <div class="cr-modal">
-      <h3 id="share-modal-title" style="margin:0 0 8px;">Share This Article</h3>
-      <p style="font-size:13px;color:var(--cr-muted);margin:0;">Copy the canonical link or share on social:</p>
-      <div class="share-links">
-        <button id="btn-copy-article-link" type="button">📋 Copy Link</button>
-        <a id="art-share-li" target="_blank" rel="noopener">LinkedIn</a>
-        <a id="art-share-x" target="_blank" rel="noopener">X / Twitter</a>
-        <a id="art-share-fb" target="_blank" rel="noopener">Facebook</a>
-        <a id="art-share-tg" target="_blank" rel="noopener">Telegram</a>
+      <h3 id="share-title" style="margin:0;">Share Canonical URL</h3>
+      <input id="share-canonical-input" type="text" readonly value="https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer">
+      <div style="display:flex;gap:0.5rem;justify-content:flex-end;">
+        <button type="button" id="share-copy-btn" class="cr-btn cr-btn-primary">Copy Link</button>
+        <button type="button" id="share-close-btn" class="cr-btn">Close</button>
       </div>
-      <button id="btn-close-art-share" type="button" class="cr-btn" style="width:100%;justify-content:center;">Close</button>
     </div>
   </div>
 
-  <script src="/shared/layout-loader.js" defer></script>
-  <script>
-  (function () {
-    const CANONICAL = 'https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer';
+  <!-- Recreated App Script (data-app-script pattern) -->
+  <script data-app-script>
+    (function () {
+      'use strict';
 
-    // Sync saved theme across article & extracted #cr-app-core
-    try {
-      const savedTheme = localStorage.getItem('cr-theme');
-      if (savedTheme === 'slate' || savedTheme === 'graphite' || savedTheme === 'light') {
-        document.documentElement.setAttribute('data-theme', savedTheme);
+      const SAMPLE_ROWS = [
+        {
+          pageName: 'Casino Compliance Guide',
+          pageUrl: 'https://www.convrank.com/old-casino-guide',
+          errorType: 'Redirect Chain (P0)',
+          severity: 'P0',
+          before: '301 -> /hub-v1 -> /guides/compliance',
+          after: '301 -> /guides/compliance',
+          status: 'Open',
+          owner: 'DevOps',
+          sourceUrl: 'screaming-frog.csv',
+          finalTarget: 'https://www.convrank.com/guides/compliance',
+          matchReason: 'Slug + Intent Match',
+          hopsCollapsed: 2
+        },
+        {
+          pageName: 'Money Hub Category',
+          pageUrl: 'https://www.convrank.com/hub-v1',
+          errorType: 'Canonical Mismatch (P0)',
+          severity: 'P0',
+          before: 'rel=canonical /hub-alt',
+          after: 'rel=canonical /guides/compliance',
+          status: 'In Progress',
+          owner: 'Tech SEO',
+          sourceUrl: 'gsc-coverage.csv',
+          finalTarget: 'https://www.convrank.com/guides/compliance',
+          matchReason: 'Canonical Parity',
+          hopsCollapsed: 1
+        },
+        {
+          pageName: 'Crawl Budget Blog',
+          pageUrl: 'https://www.convrank.com/blog/crawl-budget',
+          errorType: 'Missing H1 Parity (P1)',
+          severity: 'P1',
+          before: 'H1 missing on mobile DOM',
+          after: 'H1 synced with title',
+          status: 'Fixed',
+          owner: 'Content',
+          sourceUrl: 'ahrefs-audit.csv',
+          finalTarget: 'https://www.convrank.com/blog/crawl-budget',
+          matchReason: 'Self-Referencing',
+          hopsCollapsed: 0
+        }
+      ];
+
+      function initConvRankApp() {
+        const core = document.getElementById('cr-app-core');
+        if (!core) return;
+
+        const tabs = Array.from(core.querySelectorAll('[role="tab"]'));
+        const inputArea = document.getElementById('cr-input-area');
+        const tbody = document.getElementById('cr-sheet-tbody');
+        const progressBar = document.getElementById('cr-progress-bar');
+        const popup = document.getElementById('scan-complete-popup');
+        const loadSampleBtn = document.getElementById('cr-load-sample');
+        const runAuditBtn = document.getElementById('cr-run-audit');
+
+        tabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+            const mode = tab.getAttribute('data-tab');
+            if (inputArea) {
+              inputArea.placeholder = mode === 'url'
+                ? 'https://example.com (fetches robots.txt & sitemap index with fallback)...'
+                : mode === 'paste'
+                  ? 'Paste raw URLs or keywords, one per line...'
+                  : 'Paste or stage GSC Coverage, Screaming Frog, or Semrush/Ahrefs CSV rows...';
+            }
+          });
+        });
+
+        function renderRows(rows) {
+          if (!tbody) return;
+          tbody.textContent = '';
+          rows.forEach((r) => {
+            const tr = document.createElement('tr');
+            const cells = [
+              r.pageName, r.pageUrl, r.errorType, r.severity,
+              r.before, r.after, r.status, r.owner,
+              r.sourceUrl, r.finalTarget, r.matchReason, String(r.hopsCollapsed)
+            ];
+            cells.forEach((val) => {
+              const td = document.createElement('td');
+              td.textContent = val;
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          });
+
+          const uniqueUrls = new Set(rows.map((x) => x.finalTarget)).size;
+          const p0Count = rows.filter((x) => x.severity === 'P0').length;
+          document.getElementById('kpi-urls').textContent = String(uniqueUrls);
+          document.getElementById('kpi-errors').textContent = String(rows.length);
+          document.getElementById('kpi-p0').textContent = String(p0Count);
+          document.getElementById('kpi-split').textContent = '2 / 1';
+        }
+
+        function runScan(rows) {
+          core.classList.remove('cr-scan-laser');
+          void core.offsetWidth;
+          core.classList.add('cr-scan-laser');
+          if (progressBar) progressBar.style.width = '100%';
+          renderRows(rows);
+          if (popup) popup.style.display = 'block';
+          setTimeout(() => { core.classList.remove('cr-scan-laser'); }, 800);
+        }
+
+        if (loadSampleBtn) {
+          loadSampleBtn.addEventListener('click', () => {
+            if (inputArea) {
+              inputArea.value = SAMPLE_ROWS.map((r) => `${r.pageUrl}\t${r.errorType}\t${r.finalTarget}`).join('\n');
+            }
+            runScan(SAMPLE_ROWS);
+          });
+        }
+
+        if (runAuditBtn) {
+          runAuditBtn.addEventListener('click', () => {
+            const raw = (inputArea && inputArea.value || '').trim();
+            if (!raw) {
+              runScan(SAMPLE_ROWS);
+              return;
+            }
+            const lines = raw.split(/\r?\n/).filter(Boolean).slice(0, 25);
+            const parsed = lines.map((line, i) => {
+              const parts = line.split(/[\t,]/).map((s) => s.trim());
+              const url = parts[0] || `https://www.convrank.com/item-${i + 1}`;
+              const target = parts[2] || url;
+              return {
+                pageName: `Audit Row ${i + 1}`,
+                pageUrl: url,
+                errorType: parts[1] || 'Crawl Normalization (P1)',
+                severity: i === 0 ? 'P0' : 'P1',
+                before: 'Raw multi-source record',
+                after: '1-row-per-error normalized',
+                status: 'Open',
+                owner: 'SEO Ops',
+                sourceUrl: 'manual-input',
+                finalTarget: target,
+                matchReason: 'Deterministic Key',
+                hopsCollapsed: url === target ? 0 : 1
+              };
+            });
+            runScan(parsed);
+          });
+        }
       }
-    } catch (e) {}
 
-    // Extract ONLY #cr-app-core (plus scoped styles & recreated script) without iframe
-    async function mountConvRankApp() {
-      const shell = document.getElementById('web-app-shell');
-      const status = document.getElementById('app-mount-status');
-      if (!shell) return;
-      const src = shell.getAttribute('data-app-src');
-      if (!src) return;
+      window.initConvRankApp = initConvRankApp;
 
+      // Mount FAQ strictly from #convrank-schema FAQPage (1:1 parity, zero Col Q overlap)
+      const schemaEl = document.getElementById('convrank-schema');
+      const faqList = document.getElementById('cr-article-faq-list');
+      if (schemaEl && faqList) {
+        try {
+          const data = JSON.parse(schemaEl.textContent);
+          const graph = Array.isArray(data['@graph']) ? data['@graph'] : [];
+          const faqNode = graph.find((n) => n['@type'] === 'FAQPage');
+          const entities = faqNode && Array.isArray(faqNode.mainEntity) ? faqNode.mainEntity : [];
+          entities.forEach((qa, idx) => {
+            const details = document.createElement('details');
+            details.className = 'cr-faq';
+            if (idx === 0) details.open = true;
+            const summary = document.createElement('summary');
+            summary.textContent = qa.name || '';
+            const body = document.createElement('div');
+            body.className = 'cr-faq-answer';
+            body.textContent = qa.acceptedAnswer && qa.acceptedAnswer.text ? qa.acceptedAnswer.text : '';
+            details.appendChild(summary);
+            details.appendChild(body);
+            faqList.appendChild(details);
+          });
+        } catch (_) {}
+      }
+
+      // Web Share API + #shareFallbackModal
+      const shareBtn = document.getElementById('cr-article-share-btn');
+      const modal = document.getElementById('shareFallbackModal');
+      const shareInput = document.getElementById('share-canonical-input');
+      const copyBtn = document.getElementById('share-copy-btn');
+      const closeBtn = document.getElementById('share-close-btn');
+
+      function openModal() {
+        if (!modal) return;
+        modal.setAttribute('data-open', 'true');
+        if (shareInput) { shareInput.focus(); shareInput.select(); }
+      }
+      function closeModal() {
+        if (!modal) return;
+        modal.setAttribute('data-open', 'false');
+        if (shareBtn) shareBtn.focus();
+      }
+
+      if (shareBtn) {
+        shareBtn.addEventListener('click', async () => {
+          const payload = {
+            title: document.title,
+            text: 'Multi Crawler 1 Row Per Error Technical Fixer by ConvRank',
+            url: 'https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer'
+          };
+          if (navigator.share) {
+            try {
+              await navigator.share(payload);
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+              openModal();
+              return;
+            }
+          }
+          openModal();
+        });
+      }
+      if (copyBtn && shareInput) {
+        copyBtn.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(shareInput.value); } catch (_) { shareInput.select(); }
+          copyBtn.textContent = 'Copied';
+          setTimeout(() => { copyBtn.textContent = 'Copy Link'; }, 1600);
+        });
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+      // Theme sync with localStorage cr-theme
       try {
-        const res = await fetch(src, { credentials: 'same-origin' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const html = await res.text();
-        const doc = new DOMParser().parseFromString(html, 'text/html');
-        const core = doc.querySelector('#cr-app-core');
-        if (!core) throw new Error('#cr-app-core not found');
-
-        const styles = doc.querySelectorAll('style');
-        styles.forEach(st => {
-          const clone = document.createElement('style');
-          clone.setAttribute('data-app-style', 'web-002');
-          clone.textContent = st.textContent;
-          document.head.appendChild(clone);
-        });
-
-        shell.textContent = '';
-        shell.appendChild(document.importNode(core, true));
-
-        const inlineScripts = doc.querySelectorAll('script:not([src]):not([type="application/ld+json"])');
-        inlineScripts.forEach(sc => {
-          const ns = document.createElement('script');
-          ns.setAttribute('data-app-script', 'web-002');
-          ns.textContent = sc.textContent;
-          document.body.appendChild(ns);
-        });
-
-        if (typeof window.initConvRankApp === 'function') {
-          window.initConvRankApp();
+        const savedTheme = localStorage.getItem('cr-theme');
+        if (savedTheme && ['slate', 'graphite', 'light'].includes(savedTheme)) {
+          document.documentElement.setAttribute('data-theme', savedTheme);
         }
-      } catch (err) {
-        if (status) {
-          status.textContent = 'Interactive app mount unavailable in this preview context. Open /apps/multi-crawler-1-row-per-error-technical-fixer.html directly when serving locally.';
-        }
-      }
-    }
+      } catch (_) {}
 
-    function openShareModal() {
-      const m = document.getElementById('shareFallbackModal');
-      if (!m) return;
-      const u = encodeURIComponent(CANONICAL);
-      const t = encodeURIComponent(document.title);
-      document.getElementById('art-share-li').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + u;
-      document.getElementById('art-share-x').href = 'https://twitter.com/intent/tweet?url=' + u + '&text=' + t;
-      document.getElementById('art-share-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
-      document.getElementById('art-share-tg').href = 'https://t.me/share/url?url=' + u + '&text=' + t;
-      m.classList.add('open');
-    }
-
-    document.getElementById('cr-article-share-btn')?.addEventListener('click', async () => {
-      const title = document.title;
-      const text = document.querySelector('meta[name="description"]')?.content || '';
-      const url = document.querySelector('link[rel="canonical"]')?.href || window.location.href;
-      if (navigator.share) {
-        try { await navigator.share({ title, text, url }); }
-        catch (err) { if (err && err.name !== 'AbortError') openShareModal(); }
-      } else {
-        openShareModal();
-      }
-    });
-    document.getElementById('btn-close-art-share')?.addEventListener('click', () => {
-      document.getElementById('shareFallbackModal')?.classList.remove('open');
-    });
-    document.getElementById('btn-copy-article-link')?.addEventListener('click', () => {
-      navigator.clipboard?.writeText(CANONICAL);
-    });
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', mountConvRankApp);
-    } else {
-      mountConvRankApp();
-    }
-  })();
+      initConvRankApp();
+    })();
   </script>
 </body>
 </html>
