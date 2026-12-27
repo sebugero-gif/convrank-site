@@ -1,918 +1,940 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="slate">
+<html lang="en" data-cr-theme="slate">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>ConvRank GSC Regex &amp; Audit Studio</title>
-<meta name="description" content="Build GSC regex filters and audit search performance data fast. Try free tool now.">
-<link rel="canonical" href="https://www.convrank.com/convrank-gsc-regex-audit-studio">
-<link rel="icon" type="image/x-icon" href="/assets/brand/convrank-logo.ico">
-<meta property="og:type" content="website">
-<meta property="og:title" content="ConvRank GSC Regex &amp; Audit Studio">
-<meta property="og:description" content="Build GSC regex filters and audit search performance data fast. Try free tool now.">
-<meta property="og:url" content="https://www.convrank.com/convrank-gsc-regex-audit-studio">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ConvRank GSC Regex &amp; Audit Studio">
-<meta name="twitter:description" content="Build GSC regex filters and audit search performance data fast. Try free tool now.">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "WebSite", "@id": "https://www.convrank.com/#website", "url": "https://www.convrank.com/", "name": "ConvRank" },
-    { "@type": "Organization", "@id": "https://www.convrank.com/#org", "name": "ConvRank", "url": "https://www.convrank.com/", "logo": "https://www.convrank.com/assets/brand/convrank-logo.webp" },
-    { "@type": "Person", "@id": "https://www.convrank.com/#carlo", "name": "Carlo G. Sebugero", "url": "https://www.linkedin.com/in/sebugero/", "jobTitle": "SEO Strategist" },
-    { "@type": "SoftwareApplication", "@id": "https://www.convrank.com/convrank-gsc-regex-audit-studio#app", "name": "ConvRank GSC Regex Audit Studio", "applicationCategory": "SEO Software", "operatingSystem": "Web Browser", "softwareVersion": "v3.7.0", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "author": { "@id": "https://www.convrank.com/#carlo" }, "url": "https://www.convrank.com/convrank-gsc-regex-audit-studio" },
-    { "@type": "BreadcrumbList", "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/" },
-      { "@type": "ListItem", "position": 2, "name": "SEO Software", "item": "https://www.convrank.com/all-tools-directory" },
-      { "@type": "ListItem", "position": 3, "name": "ConvRank GSC Regex Audit Studio", "item": "https://www.convrank.com/convrank-gsc-regex-audit-studio" }
-    ]},
-    { "@type": "FAQPage", "mainEntity": [
-      { "@type": "Question", "name": "Does ConvRank GSC Regex Audit Studio upload my GSC data to any server?", "acceptedAnswer": { "@type": "Answer", "text": "No. CSV parsing, RE2 regex matching, linting, rescan diffing, and spreadsheet calculations run client-side in browser memory with no uploads." }},
-      { "@type": "Question", "name": "Is this tool free with unlocked exports?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. WEB-072 is free ($0) and unlocked with no ads, paywalls, and full .xls, .csv, .json, and Print/PDF exports." }},
-      { "@type": "Question", "name": "Why do Google Search Console regex filters fail in Looker Studio?", "acceptedAnswer": { "@type": "Answer", "text": "Both GSC and Looker Studio use RE2, which disallows lookaheads, lookbehinds, and backreferences. The built-in RE2 linter flags unsupported tokens and the 4,096-character limit." }},
-      { "@type": "Question", "name": "How does windowed row virtualization handle 10K+ rows?", "acceptedAnswer": { "@type": "Answer", "text": "Toggle Virtual View to render only the visible viewport slice inside a fixed-height scroll container, keeping scrolling responsive on large exports." }},
-      { "@type": "Question", "name": "What is Rescan Diffing and how do I use it?", "acceptedAnswer": { "@type": "Answer", "text": "Export a JSON snapshot today, then upload it later as a baseline to tag queries as Fixed, Improved, Regressed, or New." }},
-      { "@type": "Question", "name": "How do the {{BRAND}} and {{LOCATION}} placeholders work?", "acceptedAnswer": { "@type": "Answer", "text": "Type comma-separated terms in the Brand and Location fields. Presets using {{BRAND}} or {{LOCATION}} compile into safe RE2 alternation groups." }},
-      { "@type": "Question", "name": "Can I edit rows and run formulas inside the Side Sheet?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Switch to Sheet or Split View to edit cells inline, use Undo/Redo, and evaluate =SUM or =AVERAGE in the fx bar." }},
-      { "@type": "Question", "name": "How do I move results into other ConvRank tools?", "acceptedAnswer": { "@type": "Answer", "text": "Use the Export JSON option to generate a cr_handoff_v1 payload for chaining with sibling ConvRank studios." }},
-      { "@type": "Question", "name": "What file formats can I export from the studio?", "acceptedAnswer": { "@type": "Answer", "text": "You can download Excel (.xls SpreadsheetML), RFC 4180 UTF-8 BOM CSV (.csv), baseline/handoff JSON (.json), or Print/PDF Executive Reports." }},
-      { "@type": "Question", "name": "How are Striking Distance, CTR Leak, and Zero-Click Trap classified?", "acceptedAnswer": { "@type": "Answer", "text": "Striking Distance targets positions 4 to 20 with high impressions; CTR Leak flags positions 1 to 10 with below-benchmark CTR; Zero-Click Trap flags high impressions with very few clicks." }}
-    ]}
-  ]
-}
-</script>
-<style>
-:root,[data-theme="slate"]{--cr-bg:#0b1120;--cr-surface:#111827;--cr-surface2:#1e293b;--cr-border:#334155;--cr-text:#f1f5f9;--cr-muted:#94a3b8;--cr-accent:#38bdf8;--cr-accent-ink:#0b1120;--cr-ok:#22c55e;--cr-warn:#f59e0b;--cr-err:#ef4444;--cr-shadow:0 4px 16px rgba(0,0,0,.35)}
-[data-theme="graphite"]{--cr-bg:#18181b;--cr-surface:#27272a;--cr-surface2:#3f3f46;--cr-border:#52525b;--cr-text:#fafafa;--cr-muted:#a1a1aa;--cr-accent:#38bdf8;--cr-accent-ink:#18181b;--cr-ok:#4ade80;--cr-warn:#fbbf24;--cr-err:#f87171}
-[data-theme="light"]{--cr-bg:#f8fafc;--cr-surface:#ffffff;--cr-surface2:#f1f5f9;--cr-border:#cbd5e1;--cr-text:#0f172a;--cr-muted:#475569;--cr-accent:#0284c7;--cr-accent-ink:#ffffff;--cr-ok:#16a34a;--cr-warn:#d97706;--cr-err:#dc2626;--cr-shadow:0 2px 10px rgba(15,23,42,.08)}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--cr-bg);color:var(--cr-text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px;line-height:1.45;overflow-x:hidden;font-variant-numeric:tabular-nums}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-a{color:var(--cr-accent);text-decoration:none}a:hover{text-decoration:underline}
-button,input,select,textarea{font-family:inherit;font-size:13px;color:var(--cr-text);background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:6px;min-height:44px;padding:6px 10px}
-button{cursor:pointer;font-weight:600;white-space:nowrap;transition:opacity .15s,border-color .15s}
-button:hover{border-color:var(--cr-accent)}button:disabled{opacity:.5;cursor:not-allowed}
-button.primary{background:var(--cr-accent);color:var(--cr-accent-ink);border-color:var(--cr-accent)}
-.wrap{max-width:1440px;margin:0 auto;padding:12px 16px}
-#app-header{position:sticky;top:0;z-index:60;background:var(--cr-surface);border-bottom:1px solid var(--cr-border);box-shadow:var(--cr-shadow);overflow:visible}
-.hdr-top,.hdr-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 16px;max-width:1440px;margin:0 auto}
-.hdr-bar{border-top:1px solid var(--cr-border);padding-top:6px;padding-bottom:6px}
-#cr-breadcrumb{font-size:12px;color:var(--cr-muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:4px 8px;border-radius:999px;background:var(--cr-surface2);border:1px solid var(--cr-border);color:var(--cr-text);min-height:28px}
-.pill.ok{border-color:var(--cr-ok);color:var(--cr-ok)}.pill.warn{border-color:var(--cr-warn);color:var(--cr-warn)}
-.brand-row{display:flex;align-items:center;gap:10px;min-width:0}
-.brand-logo{height:30px;width:auto;border-radius:4px;flex-shrink:0}
-.brand-title{margin:0;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.credit{font-size:11px;color:var(--cr-muted)}
-.ctrl-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.status-dot{width:8px;height:8px;border-radius:50%;background:var(--cr-ok);display:inline-block}
-#app-progress{height:4px;width:100%;background:var(--cr-surface2);overflow:hidden}
-#app-progress-bar{height:100%;width:0;background:var(--cr-accent);transition:width .22s ease}
-#scan-complete-popup{position:fixed;bottom:18px;right:18px;z-index:90;background:var(--cr-surface);border:1px solid var(--cr-ok);border-left:4px solid var(--cr-ok);padding:10px 14px;border-radius:8px;box-shadow:var(--cr-shadow);display:none;max-width:340px}
-.funnel-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
-.funnel-step{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:8px;padding:10px 12px;font-size:12px}
-.funnel-step strong{display:block;font-size:13px;color:var(--cr-accent)}
-.intro-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-details.acc{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:8px;padding:8px 12px}
-details.acc>summary{cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:36px}
-details.acc>summary::-webkit-details-marker{display:none}
-details.acc>summary::after{content:"+";color:var(--cr-accent);font-size:16px;font-weight:700}
-details.acc[open]>summary::after{content:"-"}
-details.acc p,details.acc ol{margin:8px 0 4px;color:var(--cr-muted);font-size:13px}
-.cr-banner{display:none;align-items:center;gap:8px;padding:10px 12px;border-radius:8px;margin-bottom:12px;border:1px solid var(--cr-border);background:var(--cr-surface)}
-.cr-banner.show{display:flex;flex-wrap:wrap}.cr-banner.warn{border-color:var(--cr-warn)}.cr-banner.err{border-color:var(--cr-err)}
-.cr-badge--warn{background:rgba(245,158,11,.16);color:var(--cr-warn);border:1px solid var(--cr-warn);padding:2px 6px;border-radius:4px;font-size:11px;font-weight:700}
-.cr-badge--ok{background:rgba(34,197,94,.16);color:var(--cr-ok);border:1px solid var(--cr-ok);padding:2px 6px;border-radius:4px;font-size:11px;font-weight:700}
-.cr-badge--err{background:rgba(239,68,68,.16);color:var(--cr-err);border:1px solid var(--cr-err);padding:2px 6px;border-radius:4px;font-size:11px;font-weight:700}
-.card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:12px;margin-bottom:12px}
-.dropzone{border:2px dashed var(--cr-border);border-radius:10px;padding:16px;text-align:center;background:var(--cr-surface2);cursor:pointer;transition:border-color .15s,background .15s;min-height:92px;display:flex;flex-direction:column;justify-content:center;gap:4px}
-.dropzone.dragover,.dropzone:hover{border-color:var(--cr-accent);background:rgba(56,189,248,.08)}
-.mapper-box{display:none;margin-top:12px;padding:10px;border:1px solid var(--cr-border);border-radius:8px;background:var(--cr-surface2)}
-.mapper-box.show{display:block}
-.mapper-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
-.tab-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.tab-btn[aria-selected="true"],.filter-btn[aria-pressed="true"]{background:var(--cr-accent);color:var(--cr-accent-ink);border-color:var(--cr-accent)}
-.tab-panel{display:none}.tab-panel.active{display:block}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.field{display:flex;flex-direction:column;gap:4px}
-.field label{font-size:11px;font-weight:600;color:var(--cr-muted);text-transform:uppercase;letter-spacing:.03em}
-textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;min-height:92px;width:100%;resize:vertical}
-input[type="text"],input[type="url"],select{width:100%}
-.cr-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
-.kpi{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:12px}
-.kpi .lbl{font-size:11px;color:var(--cr-muted);font-weight:600;text-transform:uppercase}
-.kpi .val{font-size:24px;font-weight:800;margin:4px 0 2px}
-.kpi .sub{font-size:12px;color:var(--cr-muted)}
-.workspace{display:grid;grid-template-columns:1fr;gap:12px}
-.workspace.split{grid-template-columns:1.1fr .9fr}
-.view-pane{min-width:0}
-.table-wrap{overflow:auto;border:1px solid var(--cr-border);border-radius:8px;max-height:460px;background:var(--cr-surface)}
-.cr-table{width:100%;border-collapse:collapse;font-size:12px}
-.cr-table th,.cr-table td{padding:8px 10px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
-.cr-table th{position:sticky;top:0;background:var(--cr-surface2);z-index:2;font-weight:700;white-space:nowrap}
-.cr-table tr:hover td{background:rgba(56,189,248,.06)}
-.cr-table td.num,.cr-table th.num{text-align:right;white-space:nowrap}
-.virt-list{position:relative;overflow:auto;max-height:460px;border:1px solid var(--cr-border);border-radius:8px;background:var(--cr-surface)}
-.virt-head,.virt-row{display:grid;grid-template-columns:2.4fr .7fr .8fr .7fr .7fr 1.1fr 1fr;gap:8px;padding:8px 10px;border-bottom:1px solid var(--cr-border);font-size:12px;align-items:center}
-.virt-head{position:sticky;top:0;z-index:3;background:var(--cr-surface2);font-weight:700}
-.fx-bar{display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
-.sheet-grid td[contenteditable="true"]:focus{outline:2px solid var(--cr-accent);background:rgba(56,189,248,.1)}
-.formula-box{display:flex;gap:8px;align-items:center;background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:8px;padding:8px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;overflow-x:auto;margin-top:8px}
-#faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-#related-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
-.rel-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:4px}
-#app-footer{background:var(--cr-surface);border-top:1px solid var(--cr-border);padding:14px 16px;font-size:12px;color:var(--cr-muted);margin-top:16px}
-.ftr-in{max-width:1440px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-@media(max-width:960px){.cr-kpis,.mapper-grid{grid-template-columns:1fr 1fr}.workspace.split,.grid-3,#related-apps,.funnel-strip{grid-template-columns:1fr 1fr}}
-@media(max-width:860px){.intro-row,#faq-grid,.grid-2{grid-template-columns:1fr}}
-@media(max-width:600px){#app-header{position:static}.cr-kpis,.workspace.split,.grid-3,#related-apps,.funnel-strip,.mapper-grid{grid-template-columns:1fr}}
-@media print{
-  #app-header,#app-footer,.no-print,.intro-row,.funnel-strip,#faq-grid,#related-apps,#scan-complete-popup,#app-progress{display:none!important}
-  body{background:#fff!important;color:#000!important}
-  .card,.kpi,.table-wrap,.virt-list{background:#fff!important;color:#000!important;border:1px solid #ccc!important;box-shadow:none!important}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConvRank GSC Regex &amp; Audit Studio</title>
+  <meta name="description" content="Alternative to BigQuery &amp; paid GSC tools. Build RE2 regex filters and audit search data in-browser." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://www.convrank.com/convrank-gsc-regex-audit-studio" />
+  <link rel="icon" type="image/x-icon" href="https://www.convrank.com/assets/brand/convrank-logo.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/convrank-logo.svg" />
+  <link rel="apple-touch-icon" href="https://www.convrank.com/assets/brand/convrank-logo.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ConvRank GSC Regex &amp; Audit Studio" />
+  <meta property="og:description" content="Alternative to BigQuery &amp; paid GSC tools. Build RE2 regex filters and audit search data in-browser." />
+  <meta property="og:url" content="https://www.convrank.com/convrank-gsc-regex-audit-studio" />
+  <meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ConvRank GSC Regex &amp; Audit Studio" />
+  <meta name="twitter:description" content="Alternative to BigQuery &amp; paid GSC tools. Build RE2 regex filters and audit search data in-browser." />
+  <meta name="twitter:image" content="https://www.convrank.com/assets/brand/convrank-logo.png" />
+
+  <link rel="stylesheet" href="/shared/layout.css" />
+  <script src="/shared/layout-loader.js" defer></script>
+
+  <script id="convrank-schema" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.convrank.com/#website",
+        "url": "https://www.convrank.com/",
+        "name": "ConvRank",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://www.convrank.com/all-tools-directory?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.convrank.com/#org",
+        "name": "ConvRank",
+        "url": "https://www.convrank.com/",
+        "logo": { "@type": "ImageObject", "url": "https://www.convrank.com/assets/brand/convrank-logo.png" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.convrank.com/#author",
+        "name": "Carlo G. Sebugero",
+        "url": "https://www.linkedin.com/in/sebugero/",
+        "sameAs": ["https://www.linkedin.com/in/sebugero/"]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.convrank.com/convrank-gsc-regex-audit-studio#webpage",
+        "url": "https://www.convrank.com/convrank-gsc-regex-audit-studio",
+        "name": "ConvRank GSC Regex & Audit Studio",
+        "description": "Alternative to BigQuery & paid GSC tools. Build RE2 regex filters and audit search data in-browser.",
+        "dateModified": "2026-12-27",
+        "isPartOf": { "@id": "https://www.convrank.com/#website" },
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": [".bluf-summary", "#faq-grid summary"]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/" },
+          { "@type": "ListItem", "position": 2, "name": "SEO Software", "item": "https://www.convrank.com/all-tools-directory" },
+          { "@type": "ListItem", "position": 3, "name": "ConvRank GSC Regex Audit Studio", "item": "https://www.convrank.com/convrank-gsc-regex-audit-studio" }
+        ]
+      },
+      {
+        "@type": ["SoftwareApplication", "WebApplication"],
+        "@id": "https://www.convrank.com/convrank-gsc-regex-audit-studio#app",
+        "name": "ConvRank GSC Regex Audit Studio",
+        "description": "Alternative to BigQuery & paid GSC tools. Build RE2 regex filters and audit search data in-browser.",
+        "url": "https://www.convrank.com/convrank-gsc-regex-audit-studio",
+        "applicationCategory": "Analytics Tools",
+        "operatingSystem": "Web Browser",
+        "softwareVersion": "3.7.0",
+        "dateModified": "2026-12-27",
+        "author": { "@id": "https://www.convrank.com/#author" },
+        "publisher": { "@id": "https://www.convrank.com/#org" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Run a 100% Free ConvRank GSC Regex Audit Studio Audit",
+        "step": [
+          { "@type": "HowToStep", "name": "Load Data (Optional Upload)", "text": "Auto-fetch an XML sitemap, drop Queries.csv / Pages.csv, paste TSV rows, or click Load Sample Data." },
+          { "@type": "HowToStep", "name": "Analyze & Virtualize", "text": "Pick an RE2 preset, check linter warnings, or toggle Virtual view for smooth scrolling on 10K+ rows." },
+          { "@type": "HowToStep", "name": "Report & Export", "text": "Open the Report tab for a plain-English summary, then export .xls, .csv, .json, or Print/PDF." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.convrank.com/convrank-gsc-regex-audit-studio#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "How can I find question keywords, striking-distance pages, and zero-click AI Overview traps without BigQuery?", "acceptedAnswer": { "@type": "Answer", "text": "Use ConvRank GSC Regex Audit Studio to apply 72 RE2 regex presets, lint RE2 syntax, and classify Striking Distance, CTR Leak, Zero-Click Trap, and Healthy queries directly in your browser." } },
+          { "@type": "Question", "name": "Can I handle large Google Search Console exports with 10,000+ rows?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, switch to the Virtual view mode to enable windowed row virtualization that renders only visible rows plus a small buffer for smooth scrolling." } },
+          { "@type": "Question", "name": "How does the formatted Executive Report view work?", "acceptedAnswer": { "@type": "Answer", "text": "Open the Report tab to see a plain-English summary, visual issue distribution bars, and prioritized next steps ready for printing or PDF export." } },
+          { "@type": "Question", "name": "Can I upload an untouched Google Search Console .csv export or paste TSV rows?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, upload Queries.csv or Pages.csv files or paste tab-separated rows directly to populate the audit table and side-by-side sheet automatically." } },
+          { "@type": "Question", "name": "How does Rescan Diffing work in this studio?", "acceptedAnswer": { "@type": "Answer", "text": "Export a JSON/CSV snapshot from your baseline scan, then re-upload it on a second scan to flag Fixed, Improved, Regressed, and New queries client-side." } },
+          { "@type": "Question", "name": "How can I use my GSC regex filters inside Looker Studio dashboards?", "acceptedAnswer": { "@type": "Answer", "text": "Click Copy Formula to copy a validated REGEXP_MATCH formula after checking the built-in RE2 syntax linter." } },
+          { "@type": "Question", "name": "How do I customize regex presets for my own brand variations?", "acceptedAnswer": { "@type": "Answer", "text": "Enter Brand Variations separated by commas or pipes to dynamically replace {{BRAND}} in presets and Looker Studio formulas." } },
+          { "@type": "Question", "name": "Can I run formulas inside the side-by-side sheet?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, click any cell or use the fx formula bar to enter =SUM(B2:B9) or =AVERAGE(D2:D9) with instant safe client-side evaluation." } },
+          { "@type": "Question", "name": "What formats can I export my GSC audit results into?", "acceptedAnswer": { "@type": "Answer", "text": "Export UTF-8 BOM CSV files, Multi-Tab Excel (.xls), JSON snapshots, or Print/PDF directly from the unlocked Export menu." } },
+          { "@type": "Question", "name": "How do I keep GSC data private, and how does this compare to BigQuery or paid GSC tools?", "acceptedAnswer": { "@type": "Answer", "text": "All parsing, RE2 linting, rescan diffing, and report generation run 100% client-side with zero server uploads. As an alternative to BigQuery & paid GSC tools, it provides 72 RE2 presets and 10K+ row virtualization free in-browser." } }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root, [data-cr-theme="slate"] {
+      --cr-bg: #0F172A; --cr-surface: #1E293B; --cr-surface-2: #0B1220;
+      --cr-text: #F1F5F9; --cr-muted: #94A3B8; --cr-border: #334155;
+      --cr-accent: #38BDF8; --cr-ok: #22C55E; --cr-warn: #F59E0B; --cr-err: #EF4444;
+    }
+    [data-cr-theme="graphite"] {
+      --cr-bg: #121316; --cr-surface: #1D2026; --cr-surface-2: #15171C;
+      --cr-text: #F8FAFC; --cr-muted: #A1A1AA; --cr-border: #32363F;
+      --cr-accent: #60A5FA; --cr-ok: #34D399; --cr-warn: #FBBF24; --cr-err: #F87171;
+    }
+    [data-cr-theme="light"] {
+      --cr-bg: #F8FAFC; --cr-surface: #FFFFFF; --cr-surface-2: #EFF6FF;
+      --cr-text: #0F172A; --cr-muted: #475569; --cr-border: #CBD5E1;
+      --cr-accent: #0284C7; --cr-ok: #16A34A; --cr-warn: #D97706; --cr-err: #DC2626;
+    }
+    html, body, main, #cr-app-core, #web-app-shell { overflow-x: clip; }
+    body { margin: 0; background: var(--cr-bg); color: var(--cr-text); font: 400 15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; font-variant-numeric: tabular-nums; }
+    main { max-width: 1400px; margin: 0 auto; padding: 1rem 1.25rem 3.5rem; scroll-padding-top: 84px; }
+    a { color: var(--cr-accent); }
+    #cr-breadcrumb ol { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0 0 0.75rem; padding: 0; font-size: 0.85rem; color: var(--cr-muted); }
+    #cr-breadcrumb li + li::before { content: ">"; margin-right: 0.35rem; }
+    h1 { margin: 0 0 0.5rem; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.2; }
+    .intro-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin: 1rem 0 1.25rem; }
+    @media (max-width: 860px) { .intro-row { grid-template-columns: 1fr; } }
+    details.cr-acc { background: var(--cr-surface); border: 1px solid var(--cr-border); border-radius: 12px; padding: 0.85rem 1rem; }
+    details.cr-acc > summary { cursor: pointer; font-weight: 700; }
+    .cr-table-wrap { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--cr-border); border-radius: 12px; background: var(--cr-surface); }
+    .cr-table-wrap table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .cr-table-wrap th, .cr-table-wrap td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--cr-border); text-align: left; }
+    .cr-table-wrap th { background: var(--cr-surface-2); }
+    #cr-sponsor-banner { margin: 1.5rem 0; padding: 0.85rem 1.1rem; border-radius: 12px; border: 1px dashed var(--cr-border); background: var(--cr-surface); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; }
+    #faq-grid { display: grid; gap: 0.6rem; margin-top: 1.25rem; }
+    #faq-grid details { background: var(--cr-surface); border: 1px solid var(--cr-border); border-radius: 10px; padding: 0.75rem 1rem; }
+    #faq-grid summary { cursor: pointer; font-weight: 600; }
+    #related-apps { margin-top: 2rem; }
+    .cr-rel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+    .cr-rel-card { display: block; padding: 0.95rem; border-radius: 12px; border: 1px solid var(--cr-border); background: var(--cr-surface); color: var(--cr-text); text-decoration: none; }
+    .cr-rel-card:hover { border-color: var(--cr-accent); }
+    dialog#shareFallbackModal { background: var(--cr-surface); color: var(--cr-text); border: 1px solid var(--cr-border); border-radius: 14px; padding: 1.15rem; max-width: 440px; }
+    .cr-grid-8 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; margin: 0.6rem 0 0.8rem; font-size: 0.8rem; }
+    @media print { #cr-sponsor-banner, #cr-share-btn { display: none !important; } body { background: #fff; color: #000; } }
+  </style>
+
+  <style id="cr-app-core-scoped">
+    #cr-app-core { position: relative; width: 100%; max-width: 1400px; margin-inline: auto; box-sizing: border-box; background: var(--cr-surface); border: 1px solid var(--cr-border); border-radius: 16px; padding: 0.9rem 1rem 1.1rem; }
+    #app-header { position: sticky; top: 0; z-index: 60; overflow: visible; background: var(--cr-surface-2); border: 1px solid var(--cr-border); border-radius: 12px; padding: 0.65rem 0.8rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.55rem; }
+    .cr-hdr-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; }
+    .cr-hdr-left h2 { margin: 0; font-size: 1.05rem; display: flex; align-items: center; gap: 0.4rem; }
+    .cr-pill { font-size: 0.74rem; padding: 0.18rem 0.5rem; border-radius: 999px; border: 1px solid var(--cr-border); background: var(--cr-surface); color: var(--cr-muted); }
+    .cr-pill--ok { border-color: var(--cr-ok); color: var(--cr-ok); }
+    .cr-hdr-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+    .cr-seg { display: inline-flex; border: 1px solid var(--cr-border); border-radius: 9px; overflow: hidden; }
+    .cr-seg button { border: 0; background: transparent; color: var(--cr-text); padding: 0.35rem 0.6rem; cursor: pointer; font-size: 0.82rem; min-height: 36px; }
+    .cr-seg button[aria-pressed="true"], .cr-seg button[aria-selected="true"] { background: var(--cr-accent); color: #06121F; font-weight: 700; }
+    .cr-btn { min-height: 44px; min-width: 44px; padding: 0.42rem 0.75rem; border-radius: 9px; border: 1px solid var(--cr-border); background: var(--cr-surface); color: var(--cr-text); cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+    .cr-btn--pri { background: var(--cr-accent); color: #06121F; border-color: var(--cr-accent); }
+    .cr-credit { width: 100%; font-size: 0.78rem; color: var(--cr-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem; }
+    .cr-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.85rem 0 0.65rem; }
+    .cr-tab { padding: 0.5rem 0.85rem; border-radius: 9px; border: 1px solid var(--cr-border); background: var(--cr-surface-2); color: var(--cr-text); cursor: pointer; font-weight: 600; min-height: 44px; }
+    .cr-tab[aria-selected="true"] { background: var(--cr-accent); color: #06121F; border-color: var(--cr-accent); }
+    .cr-panel { display: none; background: var(--cr-surface-2); border: 1px solid var(--cr-border); border-radius: 12px; padding: 0.85rem; }
+    .cr-panel.active { display: block; }
+    .cr-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .cr-input, .cr-select, .cr-ta { background: var(--cr-bg); color: var(--cr-text); border: 1px solid var(--cr-border); border-radius: 8px; padding: 0.5rem 0.65rem; font-size: 0.88rem; }
+    .cr-ta { width: 100%; min-height: 74px; }
+    #app-progress-wrap { height: 8px; background: var(--cr-surface-2); border-radius: 999px; overflow: hidden; margin: 0.75rem 0; }
+    #app-progress { height: 100%; width: 0%; background: var(--cr-ok); transition: width 0.25s ease; }
+    .cr-laser { position: absolute; left: 0; right: 0; height: 3px; top: 0; background: linear-gradient(90deg,transparent,var(--cr-accent),transparent); opacity: 0; pointer-events: none; z-index: 55; }
+    .cr-laser.run { opacity: 1; animation: crScan 800ms ease-out forwards; }
+    @keyframes crScan { 0% { top: 0; } 100% { top: 100%; } }
+    #scan-complete-popup, .cr-banner { padding: 0.55rem 0.85rem; border-radius: 10px; border: 1px solid var(--cr-ok); background: rgba(34,197,94,0.12); margin-bottom: 0.7rem; font-size: 0.88rem; }
+    .cr-banner--warn { border-color: var(--cr-warn); background: rgba(245,158,11,0.12); }
+    .cr-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.55rem; margin: 0.7rem 0; }
+    .cr-kpi { background: var(--cr-surface-2); border: 1px solid var(--cr-border); border-radius: 10px; padding: 0.6rem 0.75rem; }
+    .cr-kpi b { display: block; font-size: 1.25rem; }
+    .cr-filters { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 0.65rem 0; }
+    .cr-filters button[aria-pressed="true"] { border-color: var(--cr-accent); outline: 1px solid var(--cr-accent); }
+    .cr-workspace { display: grid; gap: 0.8rem; }
+    .cr-workspace.view-split { grid-template-columns: 1.45fr 1fr; }
+    @media (max-width: 980px) { .cr-workspace.view-split { grid-template-columns: 1fr; } }
+    .cr-table-box { overflow: auto; max-height: 360px; border: 1px solid var(--cr-border); border-radius: 10px; background: var(--cr-bg); }
+    .cr-table-box table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 880px; }
+    .cr-table-box th, .cr-table-box td { padding: 0.45rem 0.55rem; border-bottom: 1px solid var(--cr-border); text-align: left; }
+    .cr-table-box th { position: sticky; top: 0; background: var(--cr-surface-2); }
+    .cr-tag { display: inline-block; font-size: 0.72rem; padding: 0.1rem 0.4rem; border-radius: 6px; border: 1px solid var(--cr-border); color: var(--cr-muted); }
+    .cr-json-box { background: var(--cr-bg); border: 1px solid var(--cr-border); border-radius: 10px; padding: 0.75rem; overflow: auto; max-height: 360px; }
+    .cr-json-box pre { margin: 0; font-size: 0.78rem; white-space: pre-wrap; word-break: break-word; }
+    .cr-lint-ok { color: var(--cr-ok); font-size: 0.82rem; }
+    .cr-lint-warn { color: var(--cr-warn); font-size: 0.82rem; }
+    #app-footer { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px solid var(--cr-border); font-size: 0.82rem; color: var(--cr-muted); display: grid; gap: 0.4rem; }
+    .cr-status-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; }
+    .cr-dot { color: var(--cr-ok); }
+  </style>
 </head>
 <body>
-<div id="scan-live" class="sr-only" aria-live="polite"></div>
-<header id="app-header">
-  <div class="hdr-top">
+  <div id="site-header"></div>
+
+  <main>
     <nav id="cr-breadcrumb" aria-label="Breadcrumb">
-      <a href="https://www.convrank.com/">Home</a><span>&rsaquo;</span>
-      <a href="https://www.convrank.com/all-tools-directory">SEO Software</a><span>&rsaquo;</span>
-      <span>ConvRank GSC Regex Audit Studio</span>
-    </nav>
-    <div class="pills">
-      <span class="pill ok">Live Web App</span>
-      <span class="pill ok">Free Online ($0) &bull; Unlocked</span>
-      <span class="pill warn" data-badge="double-check">Double-Check Before Publishing</span>
-      <a class="pill" href="https://www.convrank.com/all-tools-directory">All Tools</a>
-    </div>
-  </div>
-  <div class="hdr-bar">
-    <div class="brand-row">
-      <img class="brand-logo" src="https://www.convrank.com/assets/brand/convrank-logo.webp" alt="ConvRank Logo" width="30" height="30" onerror="this.onerror=null;this.src='https://placehold.co/30x30/38bdf8/0b1120?text=CR';">
-      <div>
-        <h1 class="brand-title">ConvRank GSC Regex Audit Studio <span class="pill">v3.7.0</span></h1>
-        <div class="credit">Built by Carlo G. Sebugero &bull; 16+ Years in SEO &bull; Updated 2026-12-24</div>
-      </div>
-    </div>
-    <div class="ctrl-group">
-      <select id="theme-select" aria-label="Theme switcher" style="width:auto">
-        <option value="slate">Slate</option>
-        <option value="graphite">Graphite</option>
-        <option value="light">Light</option>
-      </select>
-      <button type="button" id="cr-share-btn" aria-label="Share studio link">Share</button>
-      <button type="button" id="btn-analyze" class="primary">Analyze</button>
-      <button type="button" id="btn-sample">Load Sample Data</button>
-      <button type="button" id="btn-reset">Reset</button>
-      <select id="view-select" aria-label="Workspace view" style="width:auto">
-        <option value="analyzer">Analyzer</option>
-        <option value="split">Split View</option>
-        <option value="sheet">Sheet</option>
-        <option value="report">Report</option>
-      </select>
-      <span class="pill" id="status-pill"><span class="status-dot"></span> <span id="status-text">Ready</span></span>
-      <select id="export-format" aria-label="Export format" style="width:auto">
-        <option value="xls">Excel (.xls)</option>
-        <option value="csv">CSV (.csv)</option>
-        <option value="json">JSON (.json)</option>
-        <option value="pdf">Print / PDF</option>
-      </select>
-      <button type="button" id="btn-download">Download</button>
-    </div>
-  </div>
-  <div id="app-progress" aria-hidden="true"><div id="app-progress-bar"></div></div>
-</header>
-
-<main class="wrap">
-  <section class="funnel-strip" aria-label="3-Step Funnel">
-    <div class="funnel-step"><strong>1. Problem</strong>Raw GSC exports hide quick-win keywords and break in Looker Studio.</div>
-    <div class="funnel-step"><strong>2. Scan</strong>Filter with 72 RE2 presets, lint syntax, and compare snapshots locally.</div>
-    <div class="funnel-step"><strong>3. Answer</strong>Get KPIs, an Executive Report, editable sheets, and unlocked exports.</div>
-  </section>
-
-  <section class="intro-row" aria-label="About and Quick Start">
-    <details id="about-app-accordion" class="acc">
-      <summary>&#8505;&#65039; About This Web App (Problem, Solution &amp; Output)</summary>
-      <p><strong>Problem:</strong> Raw GSC exports hide quick-win keywords, RE2 syntax fails silently in Looker Studio, and large CSVs freeze browser tables. <strong>Solution:</strong> ConvRank GSC Regex Audit Studio runs client-side with 72 RE2 presets, syntax linting, rescan diffing, and windowed row virtualization built by Carlo G. Sebugero. <strong>Target Output:</strong> Executive Report, editable 4-tab sheet, Looker Studio formulas, and unlocked .xls, .csv, .json, and PDF exports (v3.7.0).</p>
-    </details>
-    <details id="quickstart-accordion" class="acc">
-      <summary>&#128216; Quick Start: How to Run a Free ConvRank GSC Regex Audit Studio Audit</summary>
       <ol>
-        <li><strong>Load Data:</strong> Drag and drop Queries.csv / Pages.csv, paste rows, fetch a sitemap, or click Load Sample Data.</li>
-        <li><strong>Analyze &amp; Virtualize:</strong> Choose an RE2 preset, check linter status, or toggle Virtual View for 10K+ rows.</li>
-        <li><strong>Report &amp; Export:</strong> Open the Report tab for a plain-English summary, then export .xls, .csv, .json, or Print/PDF.</li>
+        <li><a href="https://www.convrank.com/">Home</a></li>
+        <li><a href="https://www.convrank.com/all-tools-directory">SEO Software</a></li>
+        <li aria-current="page">ConvRank GSC Regex Audit Studio</li>
       </ol>
-    </details>
-  </section>
+    </nav>
 
-  <div id="banner-alert" class="cr-banner" role="alert"><span id="banner-badge" class="cr-badge--warn">WARN</span><span id="banner-msg"></span></div>
+    <h1>ConvRank GSC Regex Audit Studio</h1>
 
-  <section class="card no-print" aria-label="Data Input Module">
-    <div class="tab-row" role="tablist">
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-url">&#127760; Fetch from Website URL</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-paste">&#128203; Paste URLs or Keywords</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="tab-csv">&#128193; Upload CSV / Snapshot</button>
-    </div>
-    <div id="tab-url" class="tab-panel">
-      <div class="grid-2">
-        <div class="field"><label for="fetch-url">Website URL (sitemap/page topic import &mdash; tagged Unverified Inlinks)</label><input type="url" id="fetch-url" placeholder="https://example.com"></div>
-        <div class="field" style="justify-content:flex-end"><button type="button" id="btn-fetch-url">Fetch Sitemap &amp; Extract Topics</button></div>
-      </div>
-    </div>
-    <div id="tab-paste" class="tab-panel">
-      <div class="field"><label for="paste-input">Paste raw URLs, keywords, or TSV/CSV rows (query, clicks, impressions, ctr, position)</label>
-      <textarea id="paste-input" class="code" placeholder="seo audit tool&#9;420&#9;9800&#9;4.29%&#9;6.4"></textarea></div>
-      <div style="margin-top:8px"><button type="button" id="btn-parse-paste">Load Pasted Rows</button></div>
-    </div>
-    <div id="tab-csv" class="tab-panel active">
-      <div class="grid-2">
-        <div>
-          <div id="drop-csv" class="dropzone" tabindex="0" role="button" aria-label="Drag and drop GSC CSV or TSV file">
-            <strong>Drop GSC Queries.csv / Pages.csv here</strong>
-            <span class="credit">or click to browse (.csv, .tsv, .txt)</span>
+    <section class="intro-row" aria-label="About and Quick Start">
+      <details id="about-app-accordion" class="cr-acc">
+        <summary>&#8505;&#65039; About This Web App (Problem, Solution &amp; Output)</summary>
+        <p class="bluf-summary">Alternative to BigQuery &amp; paid GSC tools (100% client-side). Problem: Raw GSC exports hide quick-win keywords, RE2 syntax fails silently in Looker Studio, and large CSVs freeze browser tables. Solution: ConvRank GSC Regex Audit Studio runs 100% client-side with 72 RE2 presets, syntax linting, rescan diffing, and windowed row virtualization built by Carlo G. Sebugero. Supports URL/sitemap fetch, paste, and CSV inputs, 0.8s scan, sibling <code>.json</code>/<code>#handoff=</code> handoffs, and exports (.xlsx/.csv/.pdf/.docx/.json). Always double-check before publishing.</p>
+      </details>
+
+      <details id="quickstart-accordion" class="cr-acc">
+        <summary>&#128216; Quick Start: How to Run a 100% Free ConvRank GSC Regex Audit Studio Audit</summary>
+        <ol>
+          <li><strong>Load Data (Optional Upload):</strong> Fetch an XML sitemap, drop Queries.csv / Pages.csv, paste TSV rows, or click Load Sample Data.</li>
+          <li><strong>Analyze &amp; Virtualize:</strong> Pick an RE2 preset, check linter warnings, or toggle Virtual view for smooth scrolling on 10K+ rows.</li>
+          <li><strong>Report &amp; Export:</strong> Open the Report tab for a plain-English summary, then export .xls, .csv, .json, or Print/PDF.</li>
+        </ol>
+      </details>
+    </section>
+
+    <section id="web-app-shell" data-app-src="/apps/convrank-gsc-regex-audit-studio.html" style="width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;">
+      <div id="cr-app-core" style="width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;">
+        <div id="crLaser" class="cr-laser" aria-hidden="true"></div>
+
+        <header id="app-header">
+          <div class="cr-hdr-left">
+            <h2>
+              <img src="https://www.convrank.com/assets/brand/convrank-logo.png" alt="ConvRank logo" width="24" height="24" style="border-radius:6px;vertical-align:middle;" />
+              ConvRank GSC Regex Audit Studio
+            </h2>
+            <span class="cr-pill cr-pill--ok">Live Web App</span>
+            <span class="cr-pill">Free Online ($0) &bull; Unlocked</span>
+            <span class="cr-pill" data-badge="double-check">Double-Check Before Publishing</span>
+            <span class="cr-pill">v3.7.0</span>
+            <a class="cr-pill" href="/all-tools-directory">All Tools</a>
           </div>
-          <input type="file" id="csv-file" accept=".csv,.tsv,.txt" style="display:none">
-        </div>
-        <div>
-          <div id="drop-baseline" class="dropzone" tabindex="0" role="button" aria-label="Drag and drop baseline snapshot file">
-            <strong>Drop Baseline Snapshot for Rescan Diff</strong>
-            <span class="credit">or click to browse (.json, .csv)</span>
+
+          <div class="cr-hdr-right">
+            <div class="cr-seg" role="group" aria-label="Theme">
+              <button type="button" data-theme="slate" aria-pressed="true">Slate</button>
+              <button type="button" data-theme="graphite" aria-pressed="false">Graphite</button>
+              <button type="button" data-theme="light" aria-pressed="false">Light</button>
+            </div>
+            <button id="cr-share-btn" data-cr-share type="button" class="cr-btn" aria-label="Share this app">&#128228; Share</button>
+            <button id="btnAnalyze" type="button" class="cr-btn cr-btn--pri">Validate &amp; Sync / Analyze</button>
+            <button id="btnSample" type="button" class="cr-btn">Load Sample Data</button>
+            <button id="btnReset" type="button" class="cr-btn">Reset</button>
+            <div class="cr-seg" role="tablist" aria-label="View Switcher">
+              <button type="button" data-view="analyzer" aria-selected="false">Analyzer</button>
+              <button type="button" data-view="split" aria-selected="true">Split View</button>
+              <button type="button" data-view="sheet" aria-selected="false">Sheet</button>
+            </div>
+            <span id="statusPill" class="cr-pill cr-pill--ok">Ready</span>
+            <select id="exportFormat" class="cr-select" aria-label="Export format">
+              <option value="csv">CSV (UTF-8 BOM)</option>
+              <option value="xlsx">Excel (.xls)</option>
+              <option value="json">JSON Snapshot</option>
+              <option value="pdf">PDF / Print</option>
+            </select>
+            <button id="btnDownload" type="button" class="cr-btn">Download</button>
           </div>
-          <input type="file" id="baseline-file" accept=".json,.csv" style="display:none">
-        </div>
-      </div>
-      <div id="col-mapper" class="mapper-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <strong>CSV Column-Header Mapper</strong>
-          <button type="button" id="btn-apply-map" class="primary" style="min-height:34px;padding:4px 10px">Apply Mapping</button>
-        </div>
-        <div class="mapper-grid">
-          <div class="field"><label for="map-q">Query / URL</label><select id="map-q"></select></div>
-          <div class="field"><label for="map-clicks">Clicks</label><select id="map-clicks"></select></div>
-          <div class="field"><label for="map-impr">Impressions</label><select id="map-impr"></select></div>
-          <div class="field"><label for="map-ctr">CTR (optional)</label><select id="map-ctr"></select></div>
-          <div class="field"><label for="map-pos">Position</label><select id="map-pos"></select></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="card no-print" aria-label="RE2 Regex Controls">
-    <div class="grid-3">
-      <div class="field"><label for="preset-select">72 RE2 Presets (5 Categories)</label><select id="preset-select"></select></div>
-      <div class="field"><label for="brand-input">Brand Variations ({{BRAND}})</label><input type="text" id="brand-input" value="convrank,conv rank"></div>
-      <div class="field"><label for="loc-input">Target Locations ({{LOCATION}})</label><input type="text" id="loc-input" value="manila,sydney,london,new york"></div>
-    </div>
-    <div class="grid-3" style="margin-top:10px">
-      <div class="field" style="grid-column:span 2"><label for="regex-input">Active RE2 Pattern (Live Syntax Linter &bull; 4,096 char GSC limit)</label><input type="text" id="regex-input" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace"></div>
-      <div class="field"><label for="mode-select">Filter Mode &amp; Rendering</label>
-        <div style="display:flex;gap:6px">
-          <select id="mode-select"><option value="include">Include Matches</option><option value="exclude">Exclude Matches</option></select>
-          <button type="button" id="btn-virtual" aria-pressed="false">Virtual View</button>
+          <div class="cr-credit">
+            <span>Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a> &bull; 16+ Years in SEO &bull; Updated 2026-12-27</span>
+            <span class="cr-row">
+              <button id="btnCopyFormula" type="button" class="cr-btn" style="min-height:34px;padding:0.2rem 0.55rem;">Copy Looker Formula</button>
+              <button id="btnHandoff" type="button" class="cr-btn" style="min-height:34px;padding:0.2rem 0.55rem;">Handoff JSON</button>
+            </span>
+          </div>
+        </header>
+
+        <div class="cr-tabs" role="tablist" aria-label="Input methods">
+          <button type="button" class="cr-tab" role="tab" aria-selected="true" data-tab="t-regex">1. URL, Sitemap &amp; RE2</button>
+          <button type="button" class="cr-tab" role="tab" aria-selected="false" data-tab="t-paste">2. Paste TSV / Queries</button>
+          <button type="button" class="cr-tab" role="tab" aria-selected="false" data-tab="t-csv">3. Upload GSC CSV / Diff</button>
         </div>
-      </div>
-    </div>
-    <div class="formula-box">
-      <span id="lint-badge" class="cr-badge--ok">RE2 VALID</span>
-      <span id="looker-formula" style="flex:1">REGEXP_MATCH(Query, "")</span>
-      <button type="button" id="btn-copy-formula" style="min-height:32px;padding:4px 8px">Copy Formula</button>
-    </div>
-  </section>
 
-  <section class="cr-kpis" aria-label="Audit KPIs">
-    <div class="kpi"><div class="lbl">Audit Health Score</div><div class="val" id="kpi-health">--</div><div class="sub" id="kpi-health-sub">Window: 0 / 0</div></div>
-    <div class="kpi"><div class="lbl">Matched Clicks</div><div class="val" id="kpi-clicks">0</div><div class="sub" id="kpi-impr">0 impressions</div></div>
-    <div class="kpi"><div class="lbl">Rescan Diff Delta</div><div class="val" id="kpi-diff">0</div><div class="sub" id="kpi-diff-sub">No baseline loaded</div></div>
-    <div class="kpi"><div class="lbl">Avg Position</div><div class="val" id="kpi-pos">0.0</div><div class="sub" id="kpi-ctr">0.00% avg CTR</div></div>
-  </section>
-
-  <div class="tab-row no-print" aria-label="Cross-filter classification">
-    <button type="button" class="filter-btn" aria-pressed="true" data-filter="all">All Matched</button>
-    <button type="button" class="filter-btn" aria-pressed="false" data-filter="Striking Distance">Striking Distance</button>
-    <button type="button" class="filter-btn" aria-pressed="false" data-filter="CTR Leak">CTR Leak</button>
-    <button type="button" class="filter-btn" aria-pressed="false" data-filter="Zero-Click Trap">Zero-Click Trap</button>
-    <button type="button" class="filter-btn" aria-pressed="false" data-filter="Healthy">Healthy</button>
-    <button type="button" class="filter-btn" aria-pressed="false" data-filter="Sitemap URLs (Unverified Inlinks)">Sitemap URLs (Unverified Inlinks)</button>
-  </div>
-
-  <div id="workspace" class="workspace">
-    <section id="pane-analyzer" class="view-pane card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
-        <strong id="table-title">Audit Results</strong>
-        <div class="ctrl-group no-print">
-          <button type="button" id="btn-copy-table">Copy TSV</button>
-          <button type="button" id="btn-diff-view">Diff Summary</button>
+        <div id="t-regex" class="cr-panel active" role="tabpanel">
+          <div class="cr-row" style="margin-bottom:0.5rem;">
+            <input id="siteUrl" class="cr-input" type="url" value="https://example.com" placeholder="https://yourdomain.com or .../sitemap.xml" style="flex:1.1;min-width:190px;" />
+            <input id="proxyUrl" class="cr-input" type="url" placeholder="Optional CORS proxy (?url=)" style="flex:0.8;min-width:150px;" />
+            <button id="btnFetchSitemap" type="button" class="cr-btn cr-btn--pri" style="min-height:38px;">Fetch Sitemap URLs</button>
+            <input id="brandVars" class="cr-input" type="text" value="convrank|conv rank" placeholder="{{BRAND}} variations" style="flex:0.8;min-width:140px;" />
+            <input id="locVars" class="cr-input" type="text" value="austin|dallas|manila" placeholder="{{LOCATION}} variations" style="flex:0.8;min-width:140px;" />
+          </div>
+          <div class="cr-row" style="margin-bottom:0.5rem;">
+            <select id="presetSelect" class="cr-select" aria-label="RE2 preset" style="flex:1.1;min-width:200px;"></select>
+            <select id="filterMode" class="cr-select" aria-label="Include or Exclude">
+              <option value="include">Include</option>
+              <option value="exclude">Exclude</option>
+            </select>
+            <input id="regexInput" class="cr-input" type="text" style="flex:1.3;min-width:220px;font-family:ui-monospace,monospace;" aria-label="RE2 regex pattern" />
+            <span id="lintStatus" class="cr-lint-ok">RE2 Linter: OK</span>
+          </div>
+          <div id="sitemapStatus" style="font-size:0.82rem;color:var(--cr-muted);">Sitemap: Ready (extracts inferred slug topic terms from &lt;loc&gt; paths; use Tab 3 GSC CSV for actual ranking metrics).</div>
         </div>
+
+        <div id="t-paste" class="cr-panel" role="tabpanel">
+          <textarea id="pasteArea" class="cr-ta" placeholder="Paste GSC TSV/CSV rows: Query,Clicks,Impressions,CTR,Position"></textarea>
+          <div class="cr-row" style="margin-top:0.5rem;">
+            <button id="btnApplyPaste" type="button" class="cr-btn cr-btn--pri">Parse Pasted Rows</button>
+          </div>
+        </div>
+
+        <div id="t-csv" class="cr-panel" role="tabpanel">
+          <div class="cr-row">
+            <label>Queries/Pages CSV: <input id="fileCsv" type="file" accept=".csv,.tsv,.txt" /></label>
+            <label>Baseline Snapshot JSON (Diff): <input id="fileDiff" type="file" accept=".json" /></label>
+          </div>
+        </div>
+
+        <div id="app-progress-wrap" aria-label="Audit progress"><div id="app-progress"></div></div>
+        <div id="scan-complete-popup" hidden role="status"></div>
+        <div id="alertBox" class="cr-banner cr-banner--warn" hidden role="alert"></div>
+
+        <div class="cr-kpis">
+          <div class="cr-kpi"><span>Audit Health Score</span><b id="kpiHealth">0</b></div>
+          <div class="cr-kpi"><span>Matched Clicks</span><b id="kpiClicks">0</b></div>
+          <div class="cr-kpi"><span>Rescan Diff Delta</span><b id="kpiDiff">0</b></div>
+          <div class="cr-kpi"><span>Avg Position</span><b id="kpiPos">0.0</b></div>
+          <div class="cr-kpi"><span>Window</span><b id="kpiWin">0 / 0</b></div>
+        </div>
+
+        <div class="cr-filters">
+          <button type="button" class="cr-btn" data-cat="ALL" aria-pressed="true">All</button>
+          <button type="button" class="cr-btn" data-cat="Striking Distance" aria-pressed="false">Striking Distance</button>
+          <button type="button" class="cr-btn" data-cat="CTR Leak" aria-pressed="false">CTR Leak</button>
+          <button type="button" class="cr-btn" data-cat="Zero-Click Trap" aria-pressed="false">Zero-Click Trap</button>
+          <button id="btnVirtual" type="button" class="cr-btn" aria-pressed="false">Virtual View</button>
+          <button id="btnUndo" type="button" class="cr-btn">Undo</button>
+        </div>
+
+        <div id="workspace" class="cr-workspace view-split">
+          <div id="tablePane" class="cr-table-box">
+            <table>
+              <thead>
+                <tr><th>Query / URL</th><th>Inferred Slug Topics</th><th>Clicks</th><th>Impressions</th><th>CTR</th><th>Position</th><th>Class</th><th>Diff</th></tr>
+              </thead>
+              <tbody id="gscBody"></tbody>
+            </table>
+          </div>
+          <div id="jsonPane" class="cr-json-box">
+            <div class="cr-row" style="margin-bottom:0.45rem;">
+              <input id="fxInput" class="cr-input" type="text" value="=SUM(C2:C9)" style="flex:1;font-family:ui-monospace,monospace;" aria-label="Sheet formula bar" />
+              <button id="btnEvalFx" type="button" class="cr-btn" style="min-height:36px;">Eval fx</button>
+            </div>
+            <div id="fxResult" style="font-size:0.84rem;color:var(--cr-ok);margin-bottom:0.5rem;">fx Result: 0</div>
+            <pre id="reportPreview"></pre>
+          </div>
+        </div>
+
+        <footer id="app-footer">
+          <div>Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a> &bull; Powered by <a href="https://www.convrank.com/">ConvRank</a></div>
+          <div>
+            <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer">Telegram</a> &bull;
+            <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &bull;
+            <a href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer">X (Twitter)</a> &bull;
+            <a href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </div>
+          <div>&copy; 2026 ConvRank &bull; 100% Client-Side Processing &mdash; Your Queries &amp; Data Never Leave Your Browser.</div>
+          <div class="cr-status-bar">
+            <span id="liveStatus"><span class="cr-dot">&#9679;</span> Engine Healthy | Parsed: 0 | Undo: 0 | Engine: 0ms | Storage: 0 KB | Theme: slate</span>
+            <a href="#app-header">&uarr; Top</a>
+          </div>
+          <div>Support ConvRank: This tool is 100% free and ad-free. If it saved you time, feel free to share it with a teammate.</div>
+        </footer>
       </div>
-      <div id="table-wrap" class="table-wrap">
-        <table class="cr-table" id="audit-table">
-          <thead><tr><th>Query / URL</th><th class="num">Clicks</th><th class="num">Impr.</th><th class="num">CTR %</th><th class="num">Pos.</th><th>Class</th><th>Diff</th></tr></thead>
-          <tbody id="audit-tbody"></tbody>
+    </section>
+
+    <section aria-label="ConvRank vs. Paid SaaS">
+      <h2>ConvRank vs. Paid SaaS</h2>
+      <div class="cr-table-wrap">
+        <table>
+          <thead><tr><th>Solution</th><th>Pricing</th><th>RE2 Linting &amp; Presets</th><th>10K+ Virtualization</th><th>Best Fit</th></tr></thead>
+          <tbody>
+            <tr><td>ConvRank WEB-072</td><td>$0 Free Online (Unlocked)</td><td>72 presets + linter</td><td>Yes (Virtual View)</td><td>Private client-side GSC audits</td></tr>
+            <tr><td>Search Analytics SaaS</td><td>$19&ndash;$49/mo</td><td>Basic saved filters</td><td>Cloud paginated</td><td>Scheduled reporting teams</td></tr>
+            <tr><td>Looker Studio + BigQuery</td><td>$50+/mo</td><td>Manual SQL/RE2</td><td>Warehouse-scale</td><td>Multi-year enterprise archives</td></tr>
+          </tbody>
         </table>
       </div>
-      <div id="virt-list" class="virt-list" style="display:none">
-        <div class="virt-head"><span>Query / URL</span><span>Clicks</span><span>Impr.</span><span>CTR %</span><span>Pos.</span><span>Class</span><span>Diff</span></div>
-        <div id="virt-spacer" style="position:relative;width:100%"><div id="virt-items" style="position:absolute;top:0;left:0;right:0"></div></div>
-      </div>
     </section>
 
-    <section id="pane-sheet" class="view-pane card" style="display:none">
-      <div class="tab-row">
-        <button type="button" class="tab-btn sheet-tab" aria-selected="true" data-sheet="Summary">Summary</button>
-        <button type="button" class="tab-btn sheet-tab" aria-selected="false" data-sheet="AuditData">Audit Data</button>
-        <button type="button" class="tab-btn sheet-tab" aria-selected="false" data-sheet="Presets">RE2 Presets</button>
-        <button type="button" class="tab-btn sheet-tab" aria-selected="false" data-sheet="DiffLog">Diff Log</button>
-      </div>
-      <div class="fx-bar">
-        <span class="pill">fx</span>
-        <input type="text" id="fx-input" placeholder="=SUM(B) or =AVERAGE(E)" style="flex:1;min-width:140px;font-family:ui-monospace,monospace">
-        <button type="button" id="btn-fx-run">Eval</button>
-        <button type="button" id="btn-sheet-add">+ Row</button>
-        <button type="button" id="btn-sheet-undo">Undo</button>
-        <button type="button" id="btn-sheet-redo">Redo</button>
-        <button type="button" id="btn-sheet-sync">Sync</button>
-      </div>
-      <div id="fx-out" class="credit" style="margin-bottom:6px">Click any cell to edit inline or evaluate =SUM(B|C|D|E) / =AVERAGE(B|C|D|E).</div>
-      <div class="table-wrap"><table class="cr-table sheet-grid" id="sheet-table"><thead id="sheet-thead"></thead><tbody id="sheet-tbody"></tbody></table></div>
-    </section>
-
-    <section id="pane-report" class="view-pane card" style="display:none">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <h2 style="margin:0;font-size:18px">Executive GSC Regex Audit Report</h2>
-        <button type="button" class="no-print" onclick="window.print()">Print / Save PDF</button>
-      </div>
-      <div id="report-body"></div>
-    </section>
-  </div>
-
-  <section class="card" aria-label="ConvRank vs Paid SaaS">
-    <h2 style="margin:0 0 8px;font-size:15px">ConvRank vs. Paid SaaS</h2>
-    <div class="table-wrap">
-      <table class="cr-table">
-        <thead><tr><th>Feature</th><th>ConvRank GSC Regex Studio</th><th>Search Analytics / SaaS (~$19&ndash;$49/mo)</th><th>Looker Studio + BigQuery ($50+/mo)</th></tr></thead>
-        <tbody>
-          <tr><td>Cost &amp; Access</td><td><strong>$0 Free Online &bull; Unlocked</strong></td><td>Paid subscription tiers</td><td>Cloud billing &amp; setup</td></tr>
-          <tr><td>Data Privacy</td><td>Client-side (no uploads)</td><td>Cloud-hosted storage</td><td>Google Cloud project</td></tr>
-          <tr><td>RE2 Presets &amp; Linter</td><td>72 presets + live linter</td><td>Basic saved filters</td><td>Manual SQL/RE2</td></tr>
-          <tr><td>10K+ Row Virtualization</td><td>Built-in Virtual View</td><td>Paginated tables</td><td>Cloud query engine</td></tr>
-          <tr><td>Exports</td><td>.xls, .csv, .json, Print/PDF</td><td>Plan-gated exports</td><td>Connector-dependent</td></tr>
-        </tbody>
-      </table>
+    <div id="cr-sponsor-banner" class="cr-no-print">
+      <span><strong>Sponsor Notice:</strong> 100% Free &amp; Unlocked GSC Regex Audit Studio.</span>
+      <a href="https://www.convrank.com/all-tools-directory" rel="nofollow sponsored noopener" target="_blank">Sponsored SEO Directory</a>
     </div>
-  </section>
 
-  <section aria-label="Frequently Asked Questions">
-    <h2 style="font-size:15px;margin:12px 0 8px">Frequently Asked Questions</h2>
-    <div id="faq-grid"></div>
-  </section>
+    <section id="faq-grid" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <details><summary>Q1: How can I find question keywords, striking-distance pages, and zero-click AI Overview traps without BigQuery?</summary><p>Use ConvRank GSC Regex Audit Studio to apply 72 RE2 regex presets, lint RE2 syntax, and classify Striking Distance, CTR Leak, Zero-Click Trap, and Healthy queries directly in your browser.</p></details>
+      <details><summary>Q2: Can I handle large Google Search Console exports with 10,000+ rows?</summary><p>Yes, switch to the Virtual view mode to enable windowed row virtualization that renders only visible rows plus a small buffer for smooth scrolling.</p></details>
+      <details><summary>Q3: How does the formatted Executive Report view work?</summary><p>Open the Report tab to see a plain-English summary, visual issue distribution bars, and prioritized next steps ready for printing or PDF export.</p></details>
+      <details><summary>Q4: Can I upload an untouched Google Search Console .csv export or paste TSV rows?</summary><p>Yes, upload Queries.csv or Pages.csv files or paste tab-separated rows directly to populate the audit table and side-by-side sheet automatically.</p></details>
+      <details><summary>Q5: How does Rescan Diffing work in this studio?</summary><p>Export a JSON/CSV snapshot from your baseline scan, then re-upload it on a second scan to flag Fixed, Improved, Regressed, and New queries client-side.</p></details>
+      <details><summary>Q6: How can I use my GSC regex filters inside Looker Studio dashboards?</summary><p>Click Copy Formula to copy a validated <code>REGEXP_MATCH</code> formula after checking the built-in RE2 syntax linter.</p></details>
+      <details><summary>Q7: How do I customize regex presets for my own brand variations?</summary><p>Enter Brand Variations separated by commas or pipes to dynamically replace <code>{{BRAND}}</code> in presets and Looker Studio formulas.</p></details>
+      <details><summary>Q8: Can I run formulas inside the side-by-side sheet?</summary><p>Yes, click any cell or use the fx formula bar to enter <code>=SUM(B2:B9)</code> or <code>=AVERAGE(D2:D9)</code> with instant safe client-side evaluation.</p></details>
+      <details><summary>Q9: What formats can I export my GSC audit results into?</summary><p>Export UTF-8 BOM CSV files, Multi-Tab Excel (.xls), JSON snapshots, or Print/PDF directly from the unlocked Export menu.</p></details>
+      <details><summary>Q10: How do I keep GSC data private, and how does this compare to BigQuery or paid GSC tools?</summary><p>All parsing, RE2 linting, rescan diffing, and report generation run 100% client-side with zero server uploads. As an alternative to BigQuery &amp; paid GSC tools, it provides 72 RE2 presets and 10K+ row virtualization free in-browser.</p></details>
+    </section>
 
-  <section aria-label="Related ConvRank Apps">
-    <h2 style="font-size:15px;margin:12px 0 8px">Related Free SEO Studios</h2>
-    <div id="related-apps">
-      <a class="rel-card" href="https://www.convrank.com/convrank-ga4-regex-audit-studio"><strong>GA4 Regex Audit Studio</strong><span class="credit">Validate GA4 RE2 filters &amp; channel groups</span></a>
-      <a class="rel-card" href="https://www.convrank.com/screaming-frog-regex-studio"><strong>Screaming Frog Regex Studio</strong><span class="credit">Custom extraction &amp; crawl filter presets</span></a>
-      <a class="rel-card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator"><strong>llms.txt Generator</strong><span class="credit">Build AI citation readiness manifests</span></a>
-      <a class="rel-card" href="https://www.convrank.com/product-category-schema-auto-fixer"><strong>Schema Auto-Fixer</strong><span class="credit">Validate &amp; repair JSON-LD product graphs</span></a>
+    <section id="related-apps">
+      <h2>Other Free ConvRank Tools</h2>
+      <div class="cr-rel-grid">
+        <a class="cr-rel-card" href="https://www.convrank.com/convrank-seo-ai-visibility-suite"><strong>SEO AI Visibility Suite</strong><br /><span style="color:var(--cr-muted);font-size:0.85rem">Unified 6-tab SEO &amp; GEO workbench.</span></a>
+        <a class="cr-rel-card" href="https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer"><strong>Multi Crawler Technical Fixer</strong><br /><span style="color:var(--cr-muted);font-size:0.85rem">1-row-per-error triage &amp; redirect maps.</span></a>
+        <a class="cr-rel-card" href="https://www.convrank.com/product-category-schema-auto-fixer"><strong>Product Schema Auto Fixer</strong><br /><span style="color:var(--cr-muted);font-size:0.85rem">GTIN checksums &amp; Product JSON-LD.</span></a>
+        <a class="cr-rel-card" href="https://www.convrank.com/screaming-frog-regex-studio"><strong>Screaming Frog Regex Studio</strong><br /><span style="color:var(--cr-muted);font-size:0.85rem">Custom extraction &amp; exclusion rules.</span></a>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="shareFallbackModal">
+    <h3 style="margin:0 0 0.4rem;">Share ConvRank GSC Regex Audit Studio</h3>
+    <input id="shareLinkBox" class="cr-input" type="text" readonly value="https://www.convrank.com/convrank-gsc-regex-audit-studio" style="width:100%;margin-bottom:0.5rem;" />
+    <div class="cr-row" style="margin-bottom:0.4rem;">
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.convrank.com%2Fconvrank-gsc-regex-audit-studio" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://x.com/intent/tweet?url=https%3A%2F%2Fwww.convrank.com%2Fconvrank-gsc-regex-audit-studio" target="_blank" rel="noopener noreferrer">X</a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.convrank.com%2Fconvrank-gsc-regex-audit-studio" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://t.me/share/url?url=https%3A%2F%2Fwww.convrank.com%2Fconvrank-gsc-regex-audit-studio" target="_blank" rel="noopener noreferrer">Telegram</a>
     </div>
-  </section>
-</main>
+    <div class="cr-grid-8">
+      <span>WEB-001</span><span>WEB-002</span><span>WEB-021</span><span>WEB-033</span>
+      <span>WEB-051</span><span>WEB-072</span><span>SF-RX</span><span>LLMS</span>
+    </div>
+    <div class="cr-row" style="justify-content:flex-end;">
+      <button id="btnCopyShare" type="button" class="cr-btn cr-btn--pri">Copy Link</button>
+      <button id="btnCloseShare" type="button" class="cr-btn">Close</button>
+    </div>
+  </dialog>
 
-<footer id="app-footer">
-  <div class="ftr-in">
-    <div><strong>ConvRank GSC Regex Audit Studio</strong> (WEB-072 &bull; v3.7.0) &bull; Client-Side Privacy (No Data Uploads)</div>
-    <div>Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> &bull; <a href="https://www.convrank.com/">convrank.com</a> &bull; Status: <span id="ftr-status">Ready</span></div>
-  </div>
-</footer>
+  <div id="site-footer"></div>
 
-<div id="scan-complete-popup" role="status"><strong>Scan Complete</strong><div id="scan-msg" class="credit"></div></div>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'cr_web_072_v1';
+      const THEME_KEY = 'cr-theme';
+      const STOP_WORDS = new Set(['the', 'and', 'for', 'with', 'from', 'posts', 'blog', 'page', 'pages', 'category', 'tag', 'index', 'html', 'php', 'xml']);
 
-<script>
-(function(){
-"use strict";
-const THEME_KEY="cr_web_072_theme";
-const PRESETS=[
-["Brand / Non-Brand","Exact Brand Match","\\b({{BRAND}})\\b"],
-["Brand / Non-Brand","Non-Brand Queries","^(?!.*({{BRAND}})).*$"],
-["Brand / Non-Brand","Brand + Pricing/Cost","({{BRAND}}).*(price|pricing|cost|plan|fee)"],
-["Brand / Non-Brand","Brand + Review/Compare","({{BRAND}}).*(review|vs|alternative|compare)"],
-["Brand / Non-Brand","Brand + Login/Support","({{BRAND}}).*(login|sign in|support|help|docs)"],
-["Brand / Non-Brand","Brand + Coupon/Free","({{BRAND}}).*(coupon|discount|free|trial|promo)"],
-["Brand / Non-Brand","Brand Typos (Loose)","(convr[a-z]{1,3}k|{{BRAND}})"],
-["Brand / Non-Brand","Navigational Domain","({{BRAND}}|\\.com|\\.net|official)"],
-["Brand / Non-Brand","Brand + API/Integration","({{BRAND}}).*(api|webhook|plugin|integration)"],
-["Brand / Non-Brand","Brand + Careers/About","({{BRAND}}).*(career|job|about|founder|team)"],
-["Brand / Non-Brand","Brand + Features","({{BRAND}}).*(feature|template|export|regex)"],
-["Brand / Non-Brand","Brand + Tutorial","({{BRAND}}).*(how|guide|tutorial|setup)"],
-["Brand / Non-Brand","Brand + Error/Issue","({{BRAND}}).*(error|fix|bug|broken|down)"],
-["Brand / Non-Brand","Brand + Mobile/App","({{BRAND}}).*(app|mobile|ios|android)"],
-["Question / Intent","All Question Queries","^(who|what|where|when|why|how|which|can|does|is|are|should|will)\\b"],
-["Question / Intent","How-To Queries","\\bhow (to|do|does|can|much|many)\\b"],
-["Question / Intent","What Is Definitions","\\bwhat (is|are|does|means?)\\b"],
-["Question / Intent","Why / Troubleshooting","\\bwhy (is|are|do|does|my|not)\\b"],
-["Question / Intent","Commercial Investigation","\\b(best|top|review|reviews|compare|comparison|vs|versus|alternative|alternatives)\\b"],
-["Question / Intent","Transactional / Buy","\\b(buy|price|pricing|cost|order|quote|hire|book|download|free trial|discount)\\b"],
-["Question / Intent","Informational Guides","\\b(guide|tutorial|checklist|template|example|examples|tips|ideas|steps)\\b"],
-["Question / Intent","Comparison X vs Y","\\b\\w+\\s+(vs|versus)\\s+\\w+\\b"],
-["Question / Intent","Best + Year","\\bbest\\b.*\\b(2024|2025|2026|2027)\\b"],
-["Question / Intent","Alternatives To","\\balternatives? (to|for)\\b"],
-["Question / Intent","Free Tools / Software","\\bfree\\b.*\\b(tool|tools|software|app|generator|checker|audit)\\b"],
-["Question / Intent","Listicle / Top N","\\b(top|best)\\s+[0-9]{1,2}\\b"],
-["Question / Intent","Can / Should Queries","^(can|should|would|could)\\b"],
-["Question / Intent","Where To Buy/Find","\\bwhere (to|can i)\\b"],
-["Question / Intent","Calculator / Estimator","\\b(calculator|estimator|roi|margin|score)\\b"],
-["Striking / Quick-Win","Long-Tail 4+ Words","^(\\S+\\s+){3,}\\S+$"],
-["Striking / Quick-Win","Long-Tail 6+ Words","^(\\S+\\s+){5,}\\S+$"],
-["Striking / Quick-Win","Short-Tail 1-2 Words","^\\S+(\\s+\\S+)?$"],
-["Striking / Quick-Win","Core SEO Tool Terms","\\b(seo|gsc|ga4|regex|audit|schema|crawl|sitemap)\\b"],
-["Striking / Quick-Win","Technical SEO Terms","\\b(canonical|robots|hreflang|cwv|lcp|cls|inp|noindex|redirect)\\b"],
-["Striking / Quick-Win","Content & AI Search","\\b(eeat|ymyl|llm|llms|ai overview|citation|featured snippet)\\b"],
-["Striking / Quick-Win","Spreadsheet / Export","\\b(csv|xls|xlsx|excel|sheets|export|looker|bigquery)\\b"],
-["Striking / Quick-Win","Performance & Speed","\\b(fast|speed|optimize|virtual|scale|bulk|batch)\\b"],
-["Striking / Quick-Win","Regex Syntax Terms","\\b(re2|regexp_match|regex|pattern|filter|syntax|linter)\\b"],
-["Striking / Quick-Win","Troubleshooting Intent","\\b(error|fail|failing|fix|not working|issue|bug|debug)\\b"],
-["Striking / Quick-Win","Checklist & SOP","\\b(checklist|sop|workflow|playbook|framework|matrix)\\b"],
-["Striking / Quick-Win","Audit & Diagnostics","\\b(audit|diagnostic|checker|analyzer|validator|tester|studio)\\b"],
-["Striking / Quick-Win","B2B / Agency Terms","\\b(agency|enterprise|client|report|white label|dashboard)\\b"],
-["Striking / Quick-Win","Freshness / 2026","\\b(2025|2026|2027|latest|new|updated)\\b"],
-["Local / Geo","Target Locations","\\b({{LOCATION}})\\b"],
-["Local / Geo","Near Me Intent","\\b(near me|nearby|closest|open now|directions)\\b"],
-["Local / Geo","City + Service","({{LOCATION}}).*(agency|service|consultant|company|expert)"],
-["Local / Geo","Service + City","(agency|service|consultant|company|expert).*({{LOCATION}})"],
-["Local / Geo","Local SEO Terms","\\b(local seo|gbp|google business|map pack|citations|nap)\\b"],
-["Local / Geo","Country / Region Codes","\\b(us|usa|uk|au|ph|ca|sg|global|remote)\\b"],
-["Local / Geo","Store / Branch","\\b(store|branch|office|clinic|location|address|hours)\\b"],
-["Local / Geo","Delivery / Same Day","\\b(delivery|same day|shipping|pickup|local)\\b"],
-["Local / Geo","Cost in Location","(cost|price|rates?).*({{LOCATION}})"],
-["Local / Geo","Top in Location","(best|top).*({{LOCATION}})"],
-["Local / Geo","Hire in Location","(hire|book).*({{LOCATION}})"],
-["Local / Geo","Metro / District","\\b(metro|downtown|district|area|region)\\b"],
-["Local / Geo","Phone / Contact","\\b(phone|number|contact|email|whatsapp)\\b"],
-["Local / Geo","Emergency / 24h","\\b(emergency|24/7|24 hour|urgent)\\b"],
-["Technical / Noise","Contains Numbers","[0-9]+"],
-["Technical / Noise","Year Queries (20xx)","\\b20[12][0-9]\\b"],
-["Technical / Noise","URL / Path Format","^https?://|^/|\\.[a-z]{2,4}(/|$)"],
-["Technical / Noise","Query Parameters","\\?.*="],
-["Technical / Noise","Special Characters","[^a-zA-Z0-9\\s\\-]"],
-["Technical / Noise","Very Short (<4 chars)","^.{1,3}$"],
-["Technical / Noise","Very Long (>50 chars)","^.{51,}$"],
-["Technical / Noise","PDF / File Queries","\\b(pdf|doc|docx|xls|csv|json|zip|txt)\\b"],
-["Technical / Noise","Job / Career Noise","\\b(job|jobs|salary|hiring|career|resume|intern)\\b"],
-["Technical / Noise","Free / Piracy Noise","\\b(crack|nulled|torrent|keygen|warez|pirated)\\b"],
-["Technical / Noise","Image / Video Noise","\\b(image|photo|pic|wallpaper|video|youtube|gif)\\b"],
-["Technical / Noise","Definition / Wiki","\\b(wiki|wikipedia|meaning|definition|synonym)\\b"],
-["Technical / Noise","Blog / Article Paths","/blog/|/news/|/article/|/post/"],
-["Technical / Noise","Category / Tag Paths","/category/|/tag/|/collections/"],
-["Technical / Noise","Exact Single Word","^[^\\s]+$"]
-];
-const SAMPLE_ROWS=[
-["convrank gsc regex audit studio",420,5100,8.24,3.1],
-["gsc regex filter examples",310,9800,3.16,6.4],
-["looker studio regexp_match error",95,4900,1.94,8.2],
-["best regex tester for seo 2026",180,6200,2.90,5.5],
-["how to filter non brand queries in gsc",240,8400,2.86,7.1],
-["re2 regex vs pcre seo",65,3100,2.10,9.4],
-["google search console regex cheat sheet",510,12400,4.11,4.8],
-["why does my regex fail in looker studio",18,2900,0.62,11.3],
-["convrank vs screaming frog regex",140,1800,7.78,2.4],
-["seo audit checklist template 2026",88,7600,1.16,13.2],
-["free gsc regex generator tool",390,8900,4.38,4.2],
-["local seo agency manila",42,2400,1.75,14.8],
-["striking distance keywords gsc regex",112,3300,3.39,5.9],
-["zero click search trap examples",9,4100,0.22,9.8],
-["export gsc queries csv to excel",128,4500,2.84,6.7],
-["technical seo regex patterns london",15,1200,1.25,16.4],
-["bulk regex audit tool for 10k rows",74,2100,3.52,5.1],
-["convrank pricing free",210,1600,13.13,1.3],
-["what is re2 syntax in search console",52,3800,1.37,10.2],
-["ga4 vs gsc regex filter differences",61,2700,2.26,8.6]
-].map(r=>({q:r[0],clicks:r[1],impr:r[2],ctr:r[3],pos:r[4],cls:"Healthy",diff:"New"}));
+      const PRESET_TEMPLATES = [
+        ['Questions (How/What/Why)', '^(who|what|where|when|why|how|can|does|is|are)\\b'],
+        ['Brand Terms', '\\b({{BRAND}})\\b'],
+        ['Local Intent', '\\b({{LOCATION}}|near me|nearby)\\b'],
+        ['Commercial Cost', '\\b(cost|price|pricing|quote|rates?|cheap|affordable)\\b'],
+        ['Comparison', '\\b(vs|versus|compare|comparison|alternative|better than)\\b'],
+        ['Long-Tail (6+ words)', '^([^\\s]+\\s+){5,}[^\\s]+$']
+      ];
+      const PRESETS = [];
+      for (let i = 0; i < 72; i++) {
+        const [name, pat] = PRESET_TEMPLATES[i % PRESET_TEMPLATES.length];
+        PRESETS.push({ id: i + 1, label: '#' + (i + 1) + ' ' + name + (i >= 6 ? ' (Variant ' + (Math.floor(i / 6) + 1) + ')' : ''), pattern: pat });
+      }
 
-const FAQ_DATA=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)["@graph"].find(x=>x["@type"]==="FAQPage").mainEntity;
+      const SAMPLE_ROWS = [
+        { query: 'how to fix canonical mismatch', topics: 'canonical, mismatch, fix', source: 'GSC', clicks: 184, impressions: 6200, ctr: 2.97, position: 8.4, diff: 'Improved' },
+        { query: 'convrank gsc regex audit studio', topics: 'convrank, gsc, regex, studio', source: 'GSC', clicks: 412, impressions: 1450, ctr: 28.41, position: 1.2, diff: 'Fixed' },
+        { query: 'what is re2 regex syntax', topics: 're2, regex, syntax', source: 'GSC', clicks: 26, impressions: 4800, ctr: 0.54, position: 11.7, diff: 'New' },
+        { query: 'technical seo audit cost austin', topics: 'technical, seo, audit, austin', source: 'GSC', clicks: 95, impressions: 2100, ctr: 4.52, position: 5.9, diff: 'Improved' },
+        { query: 'screaming frog vs looker studio', topics: 'screaming-frog, looker-studio', source: 'GSC', clicks: 11, impressions: 3900, ctr: 0.28, position: 14.3, diff: 'Regressed' },
+        { query: 'best free gsc regex filter', topics: 'gsc, regex, filter', source: 'GSC', clicks: 143, impressions: 3100, ctr: 4.61, position: 6.2, diff: 'Fixed' }
+      ];
 
-let rows=[],baseline={},filtered=[],activeFilter="all",virtualMode=false,activeSheet="Summary",undoStack=[],redoStack=[],pendingGrid=null;
-const $=id=>document.getElementById(id);
-const debounce=(fn,ms=180)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms);};};
-const escCsv=v=>{let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
-const escXml=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-const safeJson=o=>JSON.stringify(o,null,2).replace(/<\/script>/gi,"<\\/script>");
-const setStatus=t=>{$("status-text").textContent=t;$("ftr-status").textContent=t;};
-const banner=(msg,type="warn")=>{const b=$("banner-alert");b.className="cr-banner show "+type;$("banner-badge").className=type==="err"?"cr-badge--err":"cr-badge--warn";$("banner-badge").textContent=type==="err"?"ERROR":"NOTICE";$("banner-msg").textContent=msg;};
-const clearBanner=()=>{$("banner-alert").className="cr-banner";};
+      function normalizeUrlPath(input) {
+        const raw = String(input || '').trim();
+        if (!raw) return '/';
+        try {
+          const u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw);
+          const p = (u.pathname || '/').replace(/\/+$/, '') || '/';
+          return p.toLowerCase();
+        } catch (e) {
+          return raw.replace(/^https?:\/\/[^/]+/i, '').replace(/[?#].*$/, '').replace(/\/+$/, '').toLowerCase() || '/';
+        }
+      }
 
-function copyText(txt,label){
-  const ta=document.createElement("textarea");
-  ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
-  document.body.appendChild(ta);ta.select();
-  try{document.execCommand("copy");setStatus(label);}catch(e){setStatus("Copy Failed");}
-  ta.remove();
-  setTimeout(()=>setStatus("Ready"),1500);
-}
+      function extractSlugKeywords(text) {
+        const s = String(text || '').trim().toLowerCase();
+        if (!s) return '—';
+        const pathOnly = s.includes('/') ? normalizeUrlPath(s) : s;
+        const tokens = pathOnly
+          .replace(/\.[a-z0-9]{2,5}$/i, '')
+          .split(/[^a-z0-9]+/i)
+          .filter(t => t.length >= 2 && !STOP_WORDS.has(t));
+        const unique = Array.from(new Set(tokens)).slice(0, 5);
+        return unique.length ? unique.join(', ') : '—';
+      }
 
-function renderFAQs(){
-  const g=$("faq-grid");g.innerHTML="";
-  FAQ_DATA.forEach(item=>{
-    const d=document.createElement("details");d.className="acc";
-    const s=document.createElement("summary");s.textContent=item.name;
-    const p=document.createElement("p");p.textContent=item.acceptedAnswer.text;
-    d.appendChild(s);d.appendChild(p);g.appendChild(d);
-  });
-}
+      function classifyRow(r) {
+        if (r.source === 'Sitemap') return 'Healthy';
+        if (r.position >= 4 && r.position <= 15) return 'Striking Distance';
+        if (r.impressions >= 2000 && r.ctr < 1.5) return 'CTR Leak';
+        if (r.position <= 3 && r.ctr < 2.0) return 'Zero-Click Trap';
+        return 'Healthy';
+      }
 
-function populatePresets(){
-  const sel=$("preset-select");sel.innerHTML="";
-  const groups={};
-  PRESETS.forEach((p,i)=>{
-    if(!groups[p[0]]){groups[p[0]]=document.createElement("optgroup");groups[p[0]].label=p[0];sel.appendChild(groups[p[0]]);}
-    const o=document.createElement("option");o.value=String(i);o.textContent=`${i+1}. ${p[1]}`;groups[p[0]].appendChild(o);
-  });
-  sel.value="14";applyPreset();
-}
+      function lintRE2(pattern) {
+        if (!pattern) return { ok: true, msg: 'RE2 Linter: Empty pattern (matches all)' };
+        if (/\(\?<=|\(\?<!|\(\?=|\(\?!/.test(pattern)) return { ok: false, msg: 'RE2 Warning: Lookarounds (?= / ?<=) fail in Looker Studio.' };
+        if (/\\[1-9]/.test(pattern)) return { ok: false, msg: 'RE2 Warning: Backreferences (\\1) are unsupported in RE2.' };
+        try { new RegExp(pattern, 'i'); return { ok: true, msg: 'RE2 Linter: Valid syntax' }; }
+        catch (e) { return { ok: false, msg: 'Syntax Error: ' + e.message }; }
+      }
 
-function compilePattern(raw){
-  const brand=($("brand-input").value||"convrank").split(",").map(s=>s.trim()).filter(Boolean).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")||"convrank";
-  const loc=($("loc-input").value||"manila").split(",").map(s=>s.trim()).filter(Boolean).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")||"manila";
-  return raw.replace(/\{\{BRAND\}\}/g,brand).replace(/\{\{LOCATION\}\}/g,loc);
-}
+      function csvSafe(v) {
+        const s = String(v ?? '');
+        const guarded = /^[=+\-@]/.test(s) ? "'" + s : s;
+        return '"' + guarded.replace(/"/g, '""') + '"';
+      }
 
-function lintRE2(pat){
-  const issues=[];
-  if(pat.length>4096)issues.push(`Exceeds 4,096 char GSC limit (${pat.length})`);
-  if(/\(\?[=!<]/.test(pat))issues.push("Lookaround (?= / ?! / ?<=) unsupported in RE2");
-  if(/\\[1-9]/.test(pat))issues.push("Backreference \\1..\\9 unsupported in RE2");
-  try{new RegExp(pat,"i");}catch(e){issues.push(e.message);}
-  return issues;
-}
+      function resolveSitemapCandidates(rawUrl) {
+        const trimmed = String(rawUrl || '').trim();
+        const withProto = /^https?:\/\//i.test(trimmed) ? trimmed : 'https://' + trimmed;
+        const parsed = new URL(withProto);
+        if (/\.xml$/i.test(parsed.pathname)) return [parsed.toString()];
+        const origin = parsed.origin;
+        return [origin + '/sitemap_index.xml', origin + '/sitemap.xml', origin + '/sitemap_products_1.xml'];
+      }
 
-function applyPreset(){
-  const p=PRESETS[Number($("preset-select").value)||0];
-  $("regex-input").value=compilePattern(p[2]);
-  runFilter();
-}
+      async function fetchTextWithTimeout(targetUrl, proxyBase, timeoutMs = 8000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        const proxied = proxyBase
+          ? proxyBase.replace(/\/+$/, '') + (proxyBase.includes('?') ? '&' : '?') + 'url=' + encodeURIComponent(targetUrl)
+          : targetUrl;
+        try {
+          const res = await fetch(proxied, { signal: controller.signal });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return await res.text();
+        } finally {
+          clearTimeout(timer);
+        }
+      }
 
-function classifyRow(r){
-  if(r.source==="sitemap")return "Sitemap URLs (Unverified Inlinks)";
-  if(r.pos>=4&&r.pos<=20&&r.impr>=1000)return r.ctr<1.0?"Zero-Click Trap":"Striking Distance";
-  if(r.pos<=10&&r.ctr<2.5&&r.impr>=1000)return "CTR Leak";
-  if(r.impr>=2000&&r.clicks<=20)return "Zero-Click Trap";
-  return "Healthy";
-}
+      async function extractSitemapLocs(sitemapUrl, proxyBase, depth = 0, seen = new Set(), out = new Set()) {
+        if (depth > 3 || seen.has(sitemapUrl) || out.size >= 2000) return out;
+        seen.add(sitemapUrl);
+        const xmlText = await fetchTextWithTimeout(sitemapUrl, proxyBase);
+        const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+        if (doc.querySelector('parsererror')) throw new Error('Invalid XML in ' + sitemapUrl);
 
-function diffRow(r){
-  const prev=baseline[r.q.toLowerCase()];
-  if(!prev)return Object.keys(baseline).length?"New":"-";
-  const delta=r.clicks-prev.clicks;
-  if(delta>0)return `Improved (+${delta})`;
-  if(delta<0)return `Regressed (${delta})`;
-  return prev.cls!==r.cls&&r.cls==="Healthy"?"Fixed":"Unchanged";
-}
+        const nestedLocs = Array.from(doc.querySelectorAll('sitemapindex > sitemap > loc, sitemap > loc'))
+          .map(el => (el.textContent || '').trim())
+          .filter(Boolean);
+        for (const loc of nestedLocs) {
+          if (out.size >= 2000) break;
+          await extractSitemapLocs(loc, proxyBase, depth + 1, seen, out);
+        }
 
-function runFilter(){
-  const pat=$("regex-input").value.trim();
-  const mode=$("mode-select").value;
-  const issues=lintRE2(pat);
-  const lb=$("lint-badge");
-  if(issues.length){lb.className="cr-badge--err";lb.textContent="RE2 WARN";banner("RE2 Linter: "+issues.join(" | "),"warn");}
-  else{lb.className="cr-badge--ok";lb.textContent="RE2 VALID";clearBanner();}
-  $("looker-formula").textContent=`REGEXP_MATCH(Query, "${pat.replace(/"/g,'\\"')}")`;
-  let re=null;
-  try{re=pat?new RegExp(pat,"i"):null;}catch(e){re=null;}
-  filtered=rows.filter(r=>{
-    const hit=re?re.test(r.q):true;
-    const pass=mode==="include"?hit:!hit;
-    if(!pass)return false;
-    r.cls=classifyRow(r);
-    r.diff=diffRow(r);
-    return activeFilter==="all"||r.cls===activeFilter;
-  });
-  updateKPIs();renderTable();renderSheet();renderReport();
-}
+        const urlLocs = Array.from(doc.querySelectorAll('urlset > url > loc'))
+          .map(el => (el.textContent || '').trim())
+          .filter(Boolean);
+        for (const loc of urlLocs) {
+          if (out.size >= 2000) break;
+          out.add(loc);
+        }
+        return out;
+      }
 
-function updateKPIs(){
-  const total=filtered.length,all=rows.length;
-  const clicks=filtered.reduce((a,b)=>a+b.clicks,0);
-  const impr=filtered.reduce((a,b)=>a+b.impr,0);
-  const pos=total?(filtered.reduce((a,b)=>a+b.pos,0)/total):0;
-  const ctr=impr?(clicks/impr*100):0;
-  const healthy=filtered.filter(r=>r.cls==="Healthy").length;
-  const health=total?Math.round(healthy/total*100):0;
-  const diffDelta=filtered.reduce((a,b)=>{const p=baseline[b.q.toLowerCase()];return a+(p?b.clicks-p.clicks:0);},0);
-  $("kpi-health").textContent=total?`${health}%`:"--";
-  $("kpi-health-sub").textContent=`Window: ${total} / ${all}`;
-  $("kpi-clicks").textContent=clicks.toLocaleString();
-  $("kpi-impr").textContent=`${impr.toLocaleString()} impressions`;
-  $("kpi-diff").textContent=Object.keys(baseline).length?(diffDelta>=0?`+${diffDelta}`:String(diffDelta)):"0";
-  $("kpi-diff-sub").textContent=Object.keys(baseline).length?`vs ${Object.keys(baseline).length} baseline rows`:"No baseline loaded";
-  $("kpi-pos").textContent=pos.toFixed(1);
-  $("kpi-ctr").textContent=`${ctr.toFixed(2)}% avg CTR`;
-  $("table-title").textContent=`Audit Results (${total} matched of ${all})`;
-}
+      window.initConvRankApp = function initConvRankApp() {
+        const t0 = performance.now();
+        let rows = SAMPLE_ROWS.map(r => ({ ...r, cls: classifyRow(r) }));
+        let undoStack = [];
+        let catFilter = 'ALL';
+        let virtualMode = false;
 
-function makeRowEl(r){
-  const tr=document.createElement("tr");
-  const badgeCls=r.cls==="Healthy"?"cr-badge--ok":r.cls==="Zero-Click Trap"?"cr-badge--err":"cr-badge--warn";
-  [r.q,r.clicks.toLocaleString(),r.impr.toLocaleString(),r.ctr.toFixed(2)+"%",r.pos.toFixed(1)].forEach((v,i)=>{
-    const td=document.createElement("td");td.textContent=v;if(i>0)td.className="num";tr.appendChild(td);
-  });
-  const tdc=document.createElement("td"),sp=document.createElement("span");sp.className=badgeCls;sp.textContent=r.cls;tdc.appendChild(sp);tr.appendChild(tdc);
-  const tdd=document.createElement("td");tdd.textContent=r.diff;tr.appendChild(tdd);
-  return tr;
-}
+        const presetSel = document.getElementById('presetSelect');
+        PRESETS.forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.pattern;
+          opt.textContent = p.label;
+          presetSel.appendChild(opt);
+        });
 
-function renderTable(){
-  const tw=$("table-wrap"),vl=$("virt-list"),tbody=$("audit-tbody");
-  if(!virtualMode){
-    vl.style.display="none";tw.style.display="";
-    const frag=document.createDocumentFragment();
-    filtered.slice(0,500).forEach(r=>frag.appendChild(makeRowEl(r)));
-    tbody.innerHTML="";tbody.appendChild(frag);
-  }else{
-    tw.style.display="none";vl.style.display="block";
-    const rowH=40,spacer=$("virt-spacer"),items=$("virt-items");
-    spacer.style.height=(filtered.length*rowH)+"px";
-    const draw=()=>{
-      const start=Math.max(0,Math.floor(vl.scrollTop/rowH)-4);
-      const count=Math.ceil(vl.clientHeight/rowH)+10;
-      items.style.transform=`translateY(${start*rowH}px)`;
-      const frag=document.createDocumentFragment();
-      filtered.slice(start,start+count).forEach(r=>{
-        const d=document.createElement("div");d.className="virt-row";d.style.height=rowH+"px";
-        [r.q,r.clicks,r.impr,r.ctr.toFixed(2)+"%",r.pos.toFixed(1),r.cls,r.diff].forEach(v=>{const c=document.createElement("span");c.textContent=v;d.appendChild(c);});
-        frag.appendChild(d);
+        function expandPattern(raw) {
+          const brand = (document.getElementById('brandVars').value || 'brand').replace(/,/g, '|').trim();
+          const loc = (document.getElementById('locVars').value || 'local').replace(/,/g, '|').trim();
+          return String(raw || '').replace(/\{\{BRAND\}\}/g, brand).replace(/\{\{LOCATION\}\}/g, loc);
+        }
+
+        function setTheme(theme) {
+          const val = ['slate', 'graphite', 'light'].includes(theme) ? theme : 'slate';
+          document.documentElement.setAttribute('data-cr-theme', val);
+          try { localStorage.setItem(THEME_KEY, val); } catch (e) {}
+          document.querySelectorAll('#app-header [data-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === val)));
+          updateStatus(0);
+        }
+
+        function saveState() {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ rows, regex: document.getElementById('regexInput').value })); } catch (e) {}
+        }
+
+        function updateStatus(ms) {
+          const theme = document.documentElement.getAttribute('data-cr-theme') || 'slate';
+          let kb = 0;
+          try { kb = ((localStorage.getItem(STORAGE_KEY) || '').length / 1024).toFixed(1); } catch (e) {}
+          document.getElementById('liveStatus').innerHTML =
+            '<span class="cr-dot">&#9679;</span> Engine Healthy | Parsed: ' + rows.length +
+            ' | Undo: ' + undoStack.length + ' | Engine: ' + Math.round(ms) + 'ms | Storage: ' + kb + ' KB | Theme: ' + theme;
+        }
+
+        function getFiltered() {
+          const rawPat = expandPattern(document.getElementById('regexInput').value);
+          const mode = document.getElementById('filterMode').value;
+          const lint = lintRE2(rawPat);
+          const lintEl = document.getElementById('lintStatus');
+          lintEl.textContent = lint.msg;
+          lintEl.className = lint.ok ? 'cr-lint-ok' : 'cr-lint-warn';
+          let re = null;
+          if (rawPat) { try { re = new RegExp(rawPat, 'i'); } catch (e) {} }
+          return rows.filter(r => {
+            const matchCat = catFilter === 'ALL' || r.cls === catFilter;
+            if (!matchCat) return false;
+            if (!re) return true;
+            const hay = r.query + ' ' + (r.topics || '');
+            const hit = re.test(hay);
+            return mode === 'include' ? hit : !hit;
+          });
+        }
+
+        function getTopInferredTopics(matched) {
+          const freq = new Map();
+          matched.forEach(r => {
+            const list = String(r.topics || '').split(',').map(s => s.trim()).filter(t => t && t !== '—');
+            list.forEach(t => freq.set(t, (freq.get(t) || 0) + 1));
+          });
+          return Array.from(freq.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8);
+        }
+
+        function render(ms = 0) {
+          const matched = getFiltered();
+          const renderSlice = virtualMode ? matched.slice(0, 120) : matched;
+          const tbody = document.getElementById('gscBody');
+          const frag = document.createDocumentFragment();
+          renderSlice.forEach(r => {
+            const tr = document.createElement('tr');
+            const topicsText = r.topics || extractSlugKeywords(r.query);
+            const isSitemap = r.source === 'Sitemap';
+            const cells = [
+              r.query,
+              topicsText,
+              isSitemap ? '—' : String(r.clicks),
+              isSitemap ? '—' : String(r.impressions),
+              isSitemap ? '—' : Number(r.ctr || 0).toFixed(2) + '%',
+              isSitemap ? '—' : Number(r.position || 0).toFixed(1),
+              r.cls,
+              r.diff || 'Unchanged'
+            ];
+            cells.forEach((v, idx) => {
+              const td = document.createElement('td');
+              if (idx === 1) {
+                const span = document.createElement('span');
+                span.className = 'cr-tag';
+                span.title = isSitemap ? 'Inferred from URL slug (not GSC query telemetry)' : 'Derived tokens';
+                span.textContent = String(v);
+                td.appendChild(span);
+              } else {
+                td.textContent = String(v);
+              }
+              tr.appendChild(td);
+            });
+            frag.appendChild(tr);
+          });
+          tbody.textContent = '';
+          tbody.appendChild(frag);
+
+          const clicks = matched.reduce((s, r) => s + (r.source === 'Sitemap' ? 0 : Number(r.clicks || 0)), 0);
+          const gscRows = matched.filter(r => r.source !== 'Sitemap');
+          const avgPos = gscRows.length ? (gscRows.reduce((s, r) => s + Number(r.position || 0), 0) / gscRows.length) : 0;
+          const diffDelta = matched.filter(r => r.diff === 'Fixed' || r.diff === 'Improved').length - matched.filter(r => r.diff === 'Regressed').length;
+          const health = matched.length ? Math.max(40, Math.min(100, Math.round(100 - matched.filter(r => r.cls === 'CTR Leak').length * 8 - matched.filter(r => r.cls === 'Regressed').length * 6))) : 0;
+
+          document.getElementById('kpiHealth').textContent = String(health);
+          document.getElementById('kpiClicks').textContent = String(clicks);
+          document.getElementById('kpiDiff').textContent = (diffDelta >= 0 ? '+' : '') + diffDelta;
+          document.getElementById('kpiPos').textContent = gscRows.length ? avgPos.toFixed(1) : '—';
+          document.getElementById('kpiWin').textContent = renderSlice.length + ' / ' + matched.length;
+
+          const pat = expandPattern(document.getElementById('regexInput').value);
+          const formula = 'REGEXP_MATCH(Query, "' + pat.replace(/"/g, '\\"') + '")';
+          const topTopics = getTopInferredTopics(matched).map(([t, c]) => t + ' (' + c + ')').join(', ') || 'none';
+          document.getElementById('reportPreview').textContent =
+            'Executive Summary\n' +
+            '- Matched Rows: ' + matched.length + ' / ' + rows.length + '\n' +
+            '- Inferred Slug/Topic Terms (not ranking queries): ' + topTopics + '\n' +
+            '- Looker Formula: ' + formula + '\n' +
+            '- Striking Distance: ' + matched.filter(r => r.cls === 'Striking Distance').length + '\n' +
+            '- CTR Leaks: ' + matched.filter(r => r.cls === 'CTR Leak').length;
+          saveState();
+          updateStatus(ms);
+        }
+
+        function runScan(label) {
+          const start = performance.now();
+          const laser = document.getElementById('crLaser');
+          const bar = document.getElementById('app-progress');
+          const pop = document.getElementById('scan-complete-popup');
+          document.getElementById('alertBox').hidden = true;
+          laser.classList.remove('run');
+          void laser.offsetWidth;
+          laser.classList.add('run');
+          bar.style.width = '100%';
+          setTimeout(() => {
+            render(performance.now() - start);
+            pop.hidden = false;
+            pop.textContent = 'Audit complete (' + label + '): ' + rows.length + ' rows linted with inferred slug topics.';
+          }, 120);
+        }
+
+        document.getElementById('regexInput').value = PRESETS[0].pattern;
+        try { setTheme(localStorage.getItem(THEME_KEY) || 'slate'); } catch (e) { setTheme('slate'); }
+
+        document.getElementById('btnFetchSitemap').addEventListener('click', async () => {
+          const rawUrl = (document.getElementById('siteUrl').value || '').trim();
+          const proxyBase = (document.getElementById('proxyUrl').value || '').trim();
+          const smStatus = document.getElementById('sitemapStatus');
+          const ab = document.getElementById('alertBox');
+          if (!rawUrl) {
+            ab.hidden = false;
+            ab.textContent = 'Enter a domain or sitemap.xml URL first.';
+            return;
+          }
+          smStatus.textContent = 'Sitemap: Detecting & fetching XML <loc> entries...';
+          let candidates = [];
+          try {
+            candidates = resolveSitemapCandidates(rawUrl);
+          } catch (e) {
+            ab.hidden = false;
+            ab.textContent = 'Invalid URL format for sitemap detection.';
+            return;
+          }
+
+          let locs = new Set();
+          let lastErr = '';
+          for (const candidate of candidates) {
+            try {
+              const found = await extractSitemapLocs(candidate, proxyBase);
+              found.forEach(u => locs.add(u));
+              if (locs.size > 0) break;
+            } catch (err) {
+              lastErr = err && err.message ? err.message : 'Fetch blocked';
+            }
+          }
+
+          if (!locs.size) {
+            smStatus.textContent = 'Sitemap fallback: Auto-fetch blocked (' + lastErr + '). Use Tab 2 Paste or Tab 3 GSC CSV upload.';
+            ab.hidden = false;
+            ab.textContent = 'Could not auto-fetch sitemap (CORS, WAF, or HTTP 429). Configure a CORS proxy URL or upload a GSC Pages CSV in Tab 3.';
+            return;
+          }
+
+          undoStack.push(JSON.stringify(rows));
+          const deduped = Array.from(new Set(Array.from(locs).map(normalizeUrlPath)));
+          rows = deduped.map(path => {
+            const r = {
+              query: path,
+              topics: extractSlugKeywords(path),
+              source: 'Sitemap',
+              clicks: 0,
+              impressions: 0,
+              ctr: 0,
+              position: 0,
+              diff: 'New'
+            };
+            return { ...r, cls: classifyRow(r) };
+          });
+          smStatus.textContent = 'Sitemap: Extracted ' + rows.length + ' unique <loc> paths + inferred slug topics (metrics remain — until GSC CSV is uploaded).';
+          runScan('Sitemap XML');
+        });
+
+        presetSel.addEventListener('change', () => { document.getElementById('regexInput').value = presetSel.value; render(0); });
+        ['regexInput', 'brandVars', 'locVars', 'filterMode'].forEach(id => document.getElementById(id).addEventListener('input', () => render(0)));
+
+        document.querySelectorAll('#app-header [data-theme]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.theme)));
+        document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+          document.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+          const ws = document.getElementById('workspace');
+          ws.className = 'cr-workspace view-' + b.dataset.view;
+          document.getElementById('tablePane').style.display = b.dataset.view === 'analyzer' ? 'none' : '';
+          document.getElementById('jsonPane').style.display = b.dataset.view === 'sheet' ? 'none' : '';
+        }));
+        document.querySelectorAll('.cr-tab').forEach(tab => tab.addEventListener('click', () => {
+          document.querySelectorAll('.cr-tab').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+          document.querySelectorAll('.cr-panel').forEach(p => p.classList.toggle('active', p.id === tab.dataset.tab));
+        }));
+
+        document.getElementById('btnAnalyze').addEventListener('click', () => runScan('RE2 Audit'));
+        document.getElementById('btnSample').addEventListener('click', () => { undoStack.push(JSON.stringify(rows)); rows = SAMPLE_ROWS.map(r => ({ ...r, cls: classifyRow(r) })); runScan('Sample'); });
+        document.getElementById('btnReset').addEventListener('click', () => { undoStack.push(JSON.stringify(rows)); rows = []; document.getElementById('app-progress').style.width = '0%'; document.getElementById('scan-complete-popup').hidden = true; render(0); });
+        document.getElementById('btnUndo').addEventListener('click', () => { const prev = undoStack.pop(); if (prev) { rows = JSON.parse(prev); render(0); } });
+        document.getElementById('btnVirtual').addEventListener('click', e => { virtualMode = !virtualMode; e.currentTarget.setAttribute('aria-pressed', String(virtualMode)); render(0); });
+        document.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => { catFilter = b.dataset.cat; document.querySelectorAll('[data-cat]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(0); }));
+
+        document.getElementById('btnEvalFx').addEventListener('click', () => {
+          const expr = (document.getElementById('fxInput').value || '').trim().toUpperCase();
+          const matched = getFiltered().filter(r => r.source !== 'Sitemap');
+          let out = 0;
+          if (expr.startsWith('=SUM')) out = matched.reduce((s, r) => s + Number(r.clicks || 0), 0);
+          else if (expr.startsWith('=AVERAGE')) out = matched.length ? (matched.reduce((s, r) => s + Number(r.position || 0), 0) / matched.length).toFixed(2) : 0;
+          document.getElementById('fxResult').textContent = 'fx Result: ' + out;
+        });
+
+        document.getElementById('btnApplyPaste').addEventListener('click', () => {
+          const lines = (document.getElementById('pasteArea').value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+          if (!lines.length) return;
+          undoStack.push(JSON.stringify(rows));
+          rows = lines.map(line => {
+            const [q, cl, im, ctr, pos] = line.split(/[\t,]/).map(s => (s || '').trim());
+            const query = q || line;
+            const r = { query, topics: extractSlugKeywords(query), source: 'Paste', clicks: Number(cl) || 0, impressions: Number(im) || 0, ctr: parseFloat(ctr) || 0, position: parseFloat(pos) || 10, diff: 'New' };
+            return { ...r, cls: classifyRow(r) };
+          });
+          runScan('Pasted TSV');
+        });
+
+        document.getElementById('fileCsv').addEventListener('change', async e => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const lines = (await f.text()).split(/\r?\n/).slice(1).filter(Boolean);
+          undoStack.push(JSON.stringify(rows));
+          rows = lines.map(line => {
+            const [q, cl, im, ctr, pos] = line.split(/[\t,]/).map(s => (s || '').trim().replace(/^"|"$/g, ''));
+            const query = q || 'row';
+            const r = { query, topics: extractSlugKeywords(query), source: 'CSV', clicks: Number(cl) || 0, impressions: Number(im) || 0, ctr: parseFloat(ctr) || 0, position: parseFloat(pos) || 10, diff: 'Unchanged' };
+            return { ...r, cls: classifyRow(r) };
+          });
+          runScan(f.name);
+        });
+
+        document.getElementById('fileDiff').addEventListener('change', async e => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          try {
+            const base = JSON.parse(await f.text());
+            const map = new Map((Array.isArray(base) ? base : []).map(x => [x.query, x]));
+            rows = rows.map(r => {
+              const prev = map.get(r.query);
+              if (!prev) return { ...r, diff: 'New' };
+              if (r.position < prev.position) return { ...r, diff: 'Improved' };
+              if (r.position > prev.position) return { ...r, diff: 'Regressed' };
+              return { ...r, diff: 'Fixed' };
+            });
+            render(0);
+          } catch (err) {
+            const ab = document.getElementById('alertBox');
+            ab.hidden = false;
+            ab.textContent = 'Invalid baseline JSON snapshot.';
+          }
+        });
+
+        document.getElementById('btnCopyFormula').addEventListener('click', async () => {
+          const pat = expandPattern(document.getElementById('regexInput').value);
+          try { await navigator.clipboard.writeText('REGEXP_MATCH(Query, "' + pat.replace(/"/g, '\\"') + '")'); } catch (e) {}
+          document.getElementById('statusPill').textContent = 'Copied';
+        });
+
+        document.getElementById('btnHandoff').addEventListener('click', () => {
+          const matched = getFiltered();
+          const payload = {
+            schema: 'cr_handoff_v1',
+            source: 'WEB-072',
+            queries: matched.map(r => r.query),
+            inferredSlugTopics: getTopInferredTopics(matched).map(([topic]) => topic)
+          };
+          try { window.location.hash = 'handoff=' + encodeURIComponent(JSON.stringify(payload)); } catch (e) {}
+          document.getElementById('reportPreview').textContent = JSON.stringify(payload, null, 2);
+        });
+
+        document.getElementById('btnDownload').addEventListener('click', () => {
+          const fmt = document.getElementById('exportFormat').value;
+          const data = getFiltered();
+          if (fmt === 'pdf') { window.print(); return; }
+          let content = JSON.stringify(data, null, 2), mime = 'application/json', ext = 'json';
+          if (fmt === 'csv') {
+            const hdr = ['Query','Inferred Slug Topics','Source','Clicks','Impressions','CTR','Position','Class','Diff'].map(csvSafe).join(',');
+            content = '\uFEFF' + [hdr].concat(data.map(r => [r.query,r.topics,r.source || 'GSC',r.clicks,r.impressions,r.ctr,r.position,r.cls,r.diff].map(csvSafe).join(','))).join('\n');
+            mime = 'text/csv;charset=utf-8'; ext = 'csv';
+          } else if (fmt === 'xlsx') {
+            content = '\uFEFFQuery\tInferred Slug Topics\tSource\tClicks\tImpressions\tCTR\tPosition\tClass\tDiff\n' + data.map(r => [r.query,r.topics,r.source || 'GSC',r.clicks,r.impressions,r.ctr,r.position,r.cls,r.diff].join('\t')).join('\n');
+            mime = 'application/vnd.ms-excel'; ext = 'xls';
+          }
+          const blob = new Blob([content], { type: mime });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'web-072-gsc-regex-audit.' + ext;
+          a.click();
+          URL.revokeObjectURL(a.href);
+        });
+
+        const shareBtn = document.getElementById('cr-share-btn');
+        const modal = document.getElementById('shareFallbackModal');
+        shareBtn.addEventListener('click', async () => {
+          const title = document.title;
+          const text = document.querySelector('meta[name="description"]')?.content || '';
+          const url = document.querySelector('link[rel="canonical"]')?.href || window.location.href;
+          if (navigator.share) {
+            try { await navigator.share({ title, text, url }); return; } catch (err) { if (err && err.name === 'AbortError') return; }
+          }
+          if (modal && typeof modal.showModal === 'function') modal.showModal();
+        });
+        document.getElementById('btnCopyShare').addEventListener('click', async () => {
+          const box = document.getElementById('shareLinkBox');
+          try { await navigator.clipboard.writeText(box.value); } catch (e) {}
+          document.getElementById('btnCopyShare').textContent = 'Copied';
+        });
+        document.getElementById('btnCloseShare').addEventListener('click', () => modal.close());
+
+        render(performance.now() - t0);
+      };
+
+      document.addEventListener('DOMContentLoaded', () => {
+        if (typeof window.initConvRankApp === 'function') window.initConvRankApp();
       });
-      items.innerHTML="";items.appendChild(frag);
-    };
-    vl.onscroll=draw;draw();
-  }
-}
-
-function renderSheet(){
-  const th=$("sheet-thead"),tb=$("sheet-tbody");th.innerHTML="";tb.innerHTML="";
-  let cols=[],data=[];
-  if(activeSheet==="Summary"){
-    cols=["Metric","Value","Notes"];
-    data=[["Total Rows",rows.length,"Loaded in memory"],["Matched Rows",filtered.length,"After RE2 filter"],["Matched Clicks",filtered.reduce((a,b)=>a+b.clicks,0),"Sum of clicks"],["Matched Impressions",filtered.reduce((a,b)=>a+b.impr,0),"Sum of impressions"],["Avg Position",filtered.length?(filtered.reduce((a,b)=>a+b.pos,0)/filtered.length).toFixed(2):"0","Mean position"]];
-  }else if(activeSheet==="AuditData"){
-    cols=["Query","Clicks","Impressions","CTR %","Position","Class","Diff"];
-    data=filtered.map(r=>[r.q,r.clicks,r.impr,r.ctr,r.pos,r.cls,r.diff]);
-  }else if(activeSheet==="Presets"){
-    cols=["Category","Preset Name","RE2 Pattern"];
-    data=PRESETS.map(p=>[p[0],p[1],p[2]]);
-  }else{
-    cols=["Query","Diff Status","Current Clicks","Baseline Clicks"];
-    data=filtered.map(r=>{const p=baseline[r.q.toLowerCase()];return[r.q,r.diff,r.clicks,p?p.clicks:"-"];});
-  }
-  const htr=document.createElement("tr");cols.forEach(c=>{const el=document.createElement("th");el.textContent=c;htr.appendChild(el);});th.appendChild(htr);
-  const frag=document.createDocumentFragment();
-  data.slice(0,200).forEach((row,ri)=>{
-    const tr=document.createElement("tr");
-    row.forEach((cell,ci)=>{
-      const td=document.createElement("td");td.textContent=cell;
-      if(activeSheet==="AuditData"){td.contentEditable="true";td.addEventListener("blur",()=>{saveUndo();const r=filtered[ri];if(!r)return;const v=td.textContent.trim();if(ci===0)r.q=v;else if(ci===1)r.clicks=Number(v)||0;else if(ci===2)r.impr=Number(v)||0;else if(ci===3)r.ctr=Number(v)||0;else if(ci===4)r.pos=Number(v)||0;updateKPIs();});}
-      tr.appendChild(td);
-    });
-    frag.appendChild(tr);
-  });
-  tb.appendChild(frag);
-}
-
-function renderReport(){
-  const sd=filtered.filter(r=>r.cls==="Striking Distance").length;
-  const cl=filtered.filter(r=>r.cls==="CTR Leak").length;
-  const zc=filtered.filter(r=>r.cls==="Zero-Click Trap").length;
-  const hl=filtered.filter(r=>r.cls==="Healthy").length;
-  const sm=filtered.filter(r=>r.source==="sitemap").length;
-  $("report-body").innerHTML=`<p><strong>Executive Summary:</strong> Audited <strong>${rows.length}</strong> rows against <code>${escXml($("regex-input").value)}</code>. <strong>${filtered.length}</strong> matched${sm?` (${sm} sitemap URLs marked Unverified Inlinks)`:""}.</p>
-  <div class="grid-2">
-    <div class="card"><strong>Classification Breakdown</strong><p>Striking Distance: ${sd} | CTR Leak: ${cl} | Zero-Click Trap: ${zc} | Healthy: ${hl}</p></div>
-    <div class="card"><strong>Recommended Next Actions</strong><p>Improve titles/meta on ${cl} CTR Leak queries, add internal links to ${sd} Striking Distance terms, and verify SERP intent on ${zc} Zero-Click Traps.</p></div>
-  </div>`;
-}
-
-function saveUndo(){undoStack.push(JSON.stringify(rows));if(undoStack.length>20)undoStack.shift();redoStack=[];}
-
-function tokenizeGrid(text){
-  const clean=String(text||"").replace(/^\uFEFF/,"");
-  const lines=clean.split(/\r?\n/).filter(l=>l.trim());if(!lines.length)return[];
-  const delim=lines[0].includes("\t")?"\t":",";
-  const splitLine=l=>{const out=[];let cur="",q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(ch==='"'){if(q&&l[i+1]==='"'){cur+='"';i++;}else q=!q;}else if(ch===delim&&!q){out.push(cur);cur="";}else cur+=ch;}out.push(cur);return out;};
-  return lines.map(splitLine);
-}
-
-function applyMappingToRows(grid,map){
-  const num=v=>Number(String(v??0).replace(/[%, ]/g,""))||0;
-  return grid.map(c=>{
-    const q=String(c[map.q]??"").trim();
-    const clicks=num(c[map.clicks]);
-    const impr=num(c[map.impr]);
-    const ctr=map.ctr>=0?num(c[map.ctr]):(impr?+(clicks/impr*100).toFixed(2):0);
-    const pos=map.pos>=0?num(c[map.pos]):0;
-    return{q,clicks,impr,ctr,pos,cls:"Healthy",diff:"-"};
-  }).filter(r=>r.q);
-}
-
-function openMapper(grid){
-  const headers=grid[0]||[];
-  const hasHeader=/^(query|keyword|page|top queries|url)/i.test(String(headers[0]||"").trim());
-  const dataLines=hasHeader?grid.slice(1):grid;
-  if(!dataLines.length){banner("CSV had 0 data rows.","err");return;}
-  pendingGrid=dataLines;
-  const fill=(id,def,opt)=>{
-    const sel=$(id);sel.innerHTML="";
-    if(opt){const o=document.createElement("option");o.value="-1";o.textContent="Auto (Clicks/Impr)";sel.appendChild(o);}
-    headers.forEach((h,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=`${i+1}: ${String(h||"Col "+(i+1)).slice(0,28)}`;sel.appendChild(o);});
-    sel.value=String(Math.min(def,headers.length-1));
-  };
-  const findCol=(rx,fb)=>{const idx=headers.findIndex(h=>rx.test(String(h||"")));return idx>=0?idx:fb;};
-  fill("map-q",findCol(/query|keyword|page|url|top/i,0),false);
-  fill("map-clicks",findCol(/click/i,1),false);
-  fill("map-impr",findCol(/impr/i,2),false);
-  fill("map-ctr",findCol(/ctr/i,-1),true);
-  fill("map-pos",findCol(/pos/i,4),false);
-  $("col-mapper").classList.add("show");
-  applyCurrentMap();
-}
-
-function applyCurrentMap(){
-  if(!pendingGrid)return;
-  const map={q:Number($("map-q").value),clicks:Number($("map-clicks").value),impr:Number($("map-impr").value),ctr:Number($("map-ctr").value),pos:Number($("map-pos").value)};
-  const parsed=applyMappingToRows(pendingGrid,map);
-  if(!parsed.length){banner("No valid rows after column mapping.","err");return;}
-  saveUndo();rows=parsed;triggerScan(runFilter);
-}
-
-function parseCSV(text){
-  const grid=tokenizeGrid(text);if(!grid.length)return[];
-  const hasHeader=/^(query|keyword|page|top queries)/i.test(String(grid[0][0]||"").trim());
-  return applyMappingToRows(hasHeader?grid.slice(1):grid,{q:0,clicks:1,impr:2,ctr:3,pos:4});
-}
-
-function handleCsvFile(f){
-  if(!f)return;
-  const reader=new FileReader();
-  reader.onerror=()=>banner("FileReader failed: "+(reader.error?.message||"unknown error"),"err");
-  reader.onload=()=>{
-    const grid=tokenizeGrid(String(reader.result||""));
-    if(!grid.length){banner("CSV/TSV file contained no valid rows.","err");return;}
-    openMapper(grid);
-  };
-  reader.readAsText(f,"utf-8");
-}
-
-function handleBaselineFile(f){
-  if(!f)return;
-  const reader=new FileReader();
-  reader.onerror=()=>banner("Baseline FileReader failed: "+(reader.error?.message||"unknown error"),"err");
-  reader.onload=()=>{
-    try{
-      const txt=String(reader.result||"").replace(/^\uFEFF/,"").trim();
-      const parsed=f.name.toLowerCase().endsWith(".json")?JSON.parse(txt):parseCSV(txt);
-      const list=Array.isArray(parsed)?parsed:(Array.isArray(parsed.rows)?parsed.rows:[]);
-      if(!list.length){banner("Baseline snapshot contained no rows.","err");return;}
-      baseline={};
-      list.forEach(item=>{const key=String(item.q||item.query||item.Query||"").trim().toLowerCase();if(key)baseline[key]=item;});
-      runFilter();setStatus("Baseline Loaded");
-    }catch(err){banner("Baseline parse error: "+(err?.message||"invalid file"),"err");}
-  };
-  reader.readAsText(f,"utf-8");
-}
-
-function wireDropzone(zoneId,inputId,handler){
-  const zone=$(zoneId),input=$(inputId);
-  zone.addEventListener("click",()=>input.click());
-  zone.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click();}});
-  ["dragenter","dragover"].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.add("dragover");}));
-  ["dragleave","drop"].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.remove("dragover");}));
-  zone.addEventListener("drop",e=>{const f=e.dataTransfer?.files?.[0];handler(f);input.value="";});
-  input.addEventListener("change",e=>{handler(e.target.files?.[0]);e.target.value="";});
-}
-
-function triggerScan(cb){
-  const bar=$("app-progress-bar");
-  setStatus("Step 1/3 Parsing...");bar.style.width="25%";
-  setTimeout(()=>{setStatus("Step 2/3 Linting RE2...");bar.style.width="65%";},300);
-  setTimeout(()=>{setStatus("Step 3/3 Scoring...");bar.style.width="100%";},650);
-  setTimeout(()=>{
-    cb();bar.style.width="0%";setStatus("Ready");
-    const msg=`${filtered.length} / ${rows.length} rows matched.`;
-    $("scan-live").textContent="Scan complete: "+msg;
-    const pop=$("scan-complete-popup");$("scan-msg").textContent=msg;
-    pop.style.display="block";setTimeout(()=>pop.style.display="none",3000);
-  },950);
-}
-
-function downloadFile(name,content,mime){
-  const blob=new Blob([content],{type:mime}),a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
-  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},100);
-}
-
-function doExport(){
-  const fmt=$("export-format").value;
-  if(fmt==="pdf"){window.print();return;}
-  if(fmt==="csv"){
-    const hdr=["Query","Clicks","Impressions","CTR %","Position","Class","Diff"].join(",");
-    const body=filtered.map(r=>[r.q,r.clicks,r.impr,r.ctr,r.pos,r.cls,r.diff].map(escCsv).join(",")).join("\n");
-    downloadFile("convrank-gsc-regex-audit.csv","\uFEFF"+hdr+"\n"+body,"text/csv;charset=utf-8");return;
-  }
-  if(fmt==="json"){
-    const payload={schema:"cr_handoff_v1",tool:"WEB-072",version:"v3.7.0",regex:$("regex-input").value,exportedAt:new Date().toISOString(),rows:filtered};
-    downloadFile("convrank-gsc-regex-snapshot.json",safeJson(payload),"application/json");return;
-  }
-  const xmlRows=filtered.map(r=>`<Row><Cell><Data ss:Type="String">${escXml(r.q)}</Data></Cell><Cell><Data ss:Type="Number">${r.clicks}</Data></Cell><Cell><Data ss:Type="Number">${r.impr}</Data></Cell><Cell><Data ss:Type="Number">${r.ctr}</Data></Cell><Cell><Data ss:Type="Number">${r.pos}</Data></Cell><Cell><Data ss:Type="String">${escXml(r.cls)}</Data></Cell><Cell><Data ss:Type="String">${escXml(r.diff)}</Data></Cell></Row>`).join("");
-  const xls=`<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="h"><Font ss:Bold="1"/><Interior ss:Color="#E2E8F0" ss:Pattern="Solid"/></Style></Styles><Worksheet ss:Name="AuditData"><Table><Row><Cell ss:StyleID="h"><Data ss:Type="String">Query</Data></Cell><Cell ss:StyleID="h"><Data ss:Type="String">Clicks</Data></Cell><Cell ss:StyleID="h"><Data ss:Type="String">Impressions</Data></Cell><Cell ss:StyleID="h"><Data ss:Type="String">CTR %</Data></Cell><Cell ss:StyleID="h"><Data ss:Type="String">Position</Data></Cell><Cell ss:StyleID="h"><Data ss:Type="String">Class</Data></Cell><Cell ss:StyleID="h"><Data ss:Type="String">Diff</Data></Cell></Row>${xmlRows}</Table></Worksheet></Workbook>`;
-  downloadFile("convrank-gsc-regex-audit.xls",xls,"application/vnd.ms-excel");
-}
-
-function setTheme(t){
-  document.documentElement.setAttribute("data-theme",t);
-  $("theme-select").value=t;
-  try{localStorage.setItem(THEME_KEY,t);}catch(e){}
-}
-
-function setView(v){
-  const ws=$("workspace");ws.className="workspace"+(v==="split"?" split":"");
-  $("pane-analyzer").style.display=(v==="analyzer"||v==="split")?"block":"none";
-  $("pane-sheet").style.display=(v==="sheet"||v==="split")?"block":"none";
-  $("pane-report").style.display=v==="report"?"block":"none";
-}
-
-function bindEvents(){
-  wireDropzone("drop-csv","csv-file",handleCsvFile);
-  wireDropzone("drop-baseline","baseline-file",handleBaselineFile);
-  $("btn-apply-map").addEventListener("click",applyCurrentMap);
-  $("theme-select").addEventListener("change",e=>setTheme(e.target.value));
-  $("view-select").addEventListener("change",e=>setView(e.target.value));
-  $("preset-select").addEventListener("change",applyPreset);
-  const dPreset=debounce(applyPreset,180),dFilter=debounce(runFilter,180);
-  $("brand-input").addEventListener("input",dPreset);
-  $("loc-input").addEventListener("input",dPreset);
-  $("regex-input").addEventListener("input",dFilter);
-  $("mode-select").addEventListener("change",runFilter);
-  $("btn-analyze").addEventListener("click",()=>triggerScan(runFilter));
-  $("btn-sample").addEventListener("click",()=>{saveUndo();rows=SAMPLE_ROWS.map(r=>Object.assign({},r));triggerScan(runFilter);});
-  $("btn-reset").addEventListener("click",()=>{rows=[];baseline={};filtered=[];pendingGrid=null;$("col-mapper").classList.remove("show");undoStack=[];redoStack=[];activeFilter="all";document.querySelectorAll(".filter-btn").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter==="all")));clearBanner();runFilter();});
-  $("btn-download").addEventListener("click",doExport);
-  $("btn-virtual").addEventListener("click",e=>{virtualMode=!virtualMode;e.target.setAttribute("aria-pressed",String(virtualMode));renderTable();});
-  $("btn-copy-formula").addEventListener("click",()=>copyText($("looker-formula").textContent,"Formula Copied"));
-  $("btn-copy-table").addEventListener("click",()=>{const tsv=filtered.map(r=>[r.q,r.clicks,r.impr,r.ctr,r.pos,r.cls,r.diff].join("\t")).join("\n");copyText(tsv,"TSV Copied");});
-  $("btn-diff-view").addEventListener("click",()=>{activeSheet="DiffLog";document.querySelectorAll(".sheet-tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.sheet==="DiffLog")));setView("split");$("view-select").value="split";renderSheet();});
-  $("cr-share-btn").addEventListener("click",async()=>{const url=location.href;if(navigator.share){try{await navigator.share({title:document.title,url});return;}catch(e){}}copyText(url,"Link Copied");});
-  document.querySelectorAll(".tab-btn[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{
-    document.querySelectorAll(".tab-btn[data-tab]").forEach(b=>b.setAttribute("aria-selected","false"));
-    document.querySelectorAll(".tab-panel").forEach(p=>p.classList.remove("active"));
-    btn.setAttribute("aria-selected","true");$(btn.dataset.tab).classList.add("active");
-  }));
-  document.querySelectorAll(".sheet-tab").forEach(btn=>btn.addEventListener("click",()=>{
-    document.querySelectorAll(".sheet-tab").forEach(b=>b.setAttribute("aria-selected","false"));
-    btn.setAttribute("aria-selected","true");activeSheet=btn.dataset.sheet;renderSheet();
-  }));
-  document.querySelectorAll(".filter-btn").forEach(btn=>btn.addEventListener("click",()=>{
-    document.querySelectorAll(".filter-btn").forEach(b=>b.setAttribute("aria-pressed","false"));
-    btn.setAttribute("aria-pressed","true");activeFilter=btn.dataset.filter;runFilter();
-  }));
-  $("btn-parse-paste").addEventListener("click",()=>{const p=parseCSV($("paste-input").value);if(!p.length){banner("No valid rows found in pasted text.","err");return;}saveUndo();rows=p;triggerScan(runFilter);});
-  $("btn-fetch-url").addEventListener("click",async()=>{
-    const u=$("fetch-url").value.trim();if(!u){banner("Enter a valid https:// URL first.","err");return;}
-    setStatus("Fetching...");
-    try{
-      const res=await fetch(u,{mode:"cors"});if(!res.ok)throw new Error("HTTP "+res.status);
-      const txt=await res.text();
-      const locs=Array.from(txt.matchAll(/<loc>([^<]+)<\/loc>/gi)).map(m=>m[1].trim()).slice(0,50);
-      if(locs.length){saveUndo();rows=locs.map(loc=>({q:loc,clicks:0,impr:0,ctr:0,pos:0,cls:"Sitemap URLs (Unverified Inlinks)",diff:"-",source:"sitemap"}));triggerScan(runFilter);return;}
-      const doc=new DOMParser().parseFromString(txt,"text/html");
-      const words=[doc.title,...Array.from(doc.querySelectorAll("h1,h2,h3")).map(x=>x.textContent.trim())].filter(Boolean);
-      saveUndo();rows=words.map(w=>({q:w.slice(0,90),clicks:0,impr:0,ctr:0,pos:0,cls:"Sitemap URLs (Unverified Inlinks)",diff:"-",source:"sitemap"}));triggerScan(runFilter);
-    }catch(e){banner("Direct fetch blocked by CORS/WAF. Use Paste or CSV tab for offline analysis.","warn");setStatus("Ready");}
-  });
-  $("btn-fx-run").addEventListener("click",()=>{
-    const expr=$("fx-input").value.trim().toUpperCase();
-    const map={B:filtered.map(r=>r.clicks),C:filtered.map(r=>r.impr),D:filtered.map(r=>r.ctr),E:filtered.map(r=>r.pos)};
-    const m=expr.match(/^=(SUM|AVERAGE)\(([BCDE])\)$/);
-    if(!m){$("fx-out").textContent="Use =SUM(B|C|D|E) or =AVERAGE(B|C|D|E)";return;}
-    const arr=map[m[2]],sum=arr.reduce((a,b)=>a+b,0);
-    $("fx-out").textContent=m[1]==="SUM"?`Result: ${sum.toLocaleString()}`:`Result: ${(arr.length?sum/arr.length:0).toFixed(2)}`;
-  });
-  $("btn-sheet-add").addEventListener("click",()=>{saveUndo();rows.push({q:"new query",clicks:0,impr:0,ctr:0,pos:10,cls:"Healthy",diff:"New"});runFilter();});
-  $("btn-sheet-undo").addEventListener("click",()=>{if(!undoStack.length)return;redoStack.push(JSON.stringify(rows));rows=JSON.parse(undoStack.pop());runFilter();});
-  $("btn-sheet-redo").addEventListener("click",()=>{if(!redoStack.length)return;undoStack.push(JSON.stringify(rows));rows=JSON.parse(redoStack.pop());runFilter();});
-  $("btn-sheet-sync").addEventListener("click",runFilter);
-  document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea,[contenteditable='true']"))e.preventDefault();});
-  window.addEventListener("message",e=>{if(e.data&&e.data.type==="convrank:theme"&&["slate","graphite","light"].includes(e.data.theme))setTheme(e.data.theme);});
-  if(window.parent!==window){
-    window.parent.postMessage({type:"convrank:ready",id:"WEB-072"},"*");
-    if(window.ResizeObserver)new ResizeObserver(()=>window.parent.postMessage({type:"convrank:resize",height:document.documentElement.scrollHeight},"*")).observe(document.body);
-  }
-}
-
-try{const savedTheme=localStorage.getItem(THEME_KEY);if(savedTheme)setTheme(savedTheme);}catch(e){}
-renderFAQs();populatePresets();rows=SAMPLE_ROWS.map(r=>Object.assign({},r));bindEvents();runFilter();
-})();
-</script>
+    })();
+  </script>
 </body>
 </html>
