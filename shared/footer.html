@@ -1,66 +1,665 @@
-<footer class="cr-footer" id="cr-site-footer" role="contentinfo">
-  <div class="cr-footer-grid">
-    <div class="cr-footer-col">
-      <a class="cr-footer-brand" href="/" aria-label="ConvRank Home">
-        <img src="/shared/convrank-logo.jpg" alt="ConvRank Square Icon" width="36" height="36" style="border-radius:8px;object-fit:cover;display:block;"/>
-        <span style="font-weight:800;font-size:1.15rem;letter-spacing:-0.02em;color:var(--cr-text);">Conv<span style="color:#38BDF8;">Rank</span></span>
-      </a>
-      <p class="cr-footer-desc">Privacy-first, client-side SEO, GEO, and B2B compliance utilities built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a>.</p>
-      <button id="cr-love-app-btn" class="cr-love-btn" type="button">❤️ Love this App?</button>
+<style>
+  .cr-footer {
+    background-color: #0b0f19;
+    color: #cbd5e1;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    border-top: 1px solid #1e293b;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+
+  .cr-footer *,
+  .cr-footer *::before,
+  .cr-footer *::after {
+    box-sizing: border-box;
+  }
+
+  .cr-footer-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 3.5rem 1.25rem 2.5rem;
+  }
+
+  .cr-footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .cr-footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .cr-footer-grid {
+      grid-template-columns: 1.35fr 1fr 1fr 1fr;
+      gap: 2.25rem;
+    }
+  }
+
+  .cr-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: #f8fafc;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    min-height: 44px;
+    min-width: 44px;
+    margin-bottom: 0.75rem;
+  }
+
+  .cr-footer-brand:hover,
+  .cr-footer-brand:focus-visible {
+    color: #38bdf8;
+    outline: none;
+  }
+
+  .cr-footer-brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .cr-footer-desc {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    margin: 0 0 1.25rem;
+    max-width: 34ch;
+  }
+
+  .cr-eeat-card {
+    background-color: #111827;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 0.875rem 1rem;
+    max-width: 34ch;
+  }
+
+  .cr-eeat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    margin: 0 0 0.25rem;
+  }
+
+  .cr-eeat-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #f8fafc;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .cr-eeat-link:hover,
+  .cr-eeat-link:focus-visible {
+    color: #38bdf8;
+    text-decoration: underline;
+    outline: none;
+  }
+
+  .cr-eeat-role {
+    font-size: 0.8125rem;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  .cr-footer-heading {
+    color: #f8fafc;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 0.75rem;
+  }
+
+  .cr-footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cr-footer-list li {
+    margin: 0;
+  }
+
+  .cr-footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.25rem 0;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.15s ease;
+  }
+
+  .cr-footer-link:hover,
+  .cr-footer-link:focus-visible {
+    color: #38bdf8;
+    text-decoration: underline;
+    outline: none;
+  }
+
+  .cr-footer-link--highlight {
+    color: #7dd3fc;
+    font-weight: 600;
+  }
+
+  .cr-footer-actions {
+    margin-top: 2.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .cr-footer-actions {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .cr-strip-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .cr-strip-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #94a3b8;
+    margin-right: 0.25rem;
+  }
+
+  .cr-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background-color: #111827;
+    border: 1px solid #334155;
+    color: #e2e8f0;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .cr-icon-btn:hover,
+  .cr-icon-btn:focus-visible {
+    background-color: #1e293b;
+    border-color: #38bdf8;
+    color: #38bdf8;
+    outline: none;
+  }
+
+  .cr-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 1rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .cr-pill-btn--share {
+    background-color: #1e293b;
+    border-color: #475569;
+    color: #f8fafc;
+  }
+
+  .cr-pill-btn--share:hover,
+  .cr-pill-btn--share:focus-visible {
+    background-color: #334155;
+    border-color: #38bdf8;
+    outline: none;
+  }
+
+  .cr-pill-btn--feedback {
+    background-color: #0f172a;
+    border-color: #334155;
+    color: #e2e8f0;
+  }
+
+  .cr-pill-btn--feedback:hover,
+  .cr-pill-btn--feedback:focus-visible {
+    background-color: #1e293b;
+    border-color: #38bdf8;
+    color: #38bdf8;
+    outline: none;
+  }
+
+  .cr-pill-btn--wise {
+    background-color: #9fe870;
+    color: #163300;
+    border-color: #9fe870;
+  }
+
+  .cr-pill-btn--wise:hover,
+  .cr-pill-btn--wise:focus-visible {
+    background-color: #8ee05a;
+    border-color: #8ee05a;
+    outline: none;
+  }
+
+  .cr-footer-bottom {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #1e293b;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: #94a3b8;
+  }
+
+  @media (min-width: 768px) {
+    .cr-footer-bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .cr-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(2, 6, 23, 0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 9999;
+  }
+
+  .cr-modal-backdrop[aria-hidden="false"] {
+    display: flex;
+  }
+
+  .cr-modal {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 420px;
+    padding: 1.25rem;
+    color: #f8fafc;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+  }
+
+  .cr-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .cr-modal-title {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  .cr-modal-url-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .cr-modal-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background-color: #020617;
+    color: #f8fafc;
+    font-size: 0.875rem;
+  }
+
+  .cr-modal-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  @media print {
+    .cr-footer,
+    #shareFallbackModal {
+      display: none !important;
+      visibility: hidden !important;
+    }
+  }
+</style>
+
+<footer class="cr-footer" role="contentinfo" aria-label="ConvRank Site Footer">
+  <div class="cr-footer-container">
+    <div class="cr-footer-grid">
+      <!-- Column 1: Brand & Founder E-E-A-T -->
+      <div>
+        <a href="/" class="cr-footer-brand" aria-label="ConvRank Home">
+          <span class="cr-footer-brand-badge" aria-hidden="true">CR</span>
+          <span>ConvRank</span>
+        </a>
+        <p class="cr-footer-desc">
+          Free, browser-based conversion utilities, technical SEO tools, and compliance-first calculators built for speed, accuracy, and everyday workflows.
+        </p>
+        <div class="cr-eeat-card">
+          <p class="cr-eeat-label">Founder &amp; Editorial Lead</p>
+          <a
+            href="https://www.linkedin.com/in/sebugero/"
+            class="cr-eeat-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Carlo G. Sebugero
+          </a>
+          <p class="cr-eeat-role">SEO Strategist, Technical Architect &amp; Publisher</p>
+        </div>
+      </div>
+
+      <!-- Column 2: Category Hubs -->
+      <nav aria-label="Category Hubs">
+        <h2 class="cr-footer-heading">Category Hubs</h2>
+        <ul class="cr-footer-list">
+          <li><a href="/converters/" class="cr-footer-link">Unit &amp; File Converters</a></li>
+          <li><a href="/calculators/" class="cr-footer-link">Finance &amp; Math Calculators</a></li>
+          <li><a href="/seo-tools/" class="cr-footer-link">SEO &amp; Webmaster Tools</a></li>
+          <li><a href="/developer-tools/" class="cr-footer-link">Developer &amp; Text Utilities</a></li>
+          <li><a href="/productivity/" class="cr-footer-link">Time &amp; Productivity Tools</a></li>
+        </ul>
+      </nav>
+
+      <!-- Column 3: Directory & Guides -->
+      <nav aria-label="Directory and Guides">
+        <h2 class="cr-footer-heading">Directory &amp; Guides</h2>
+        <ul class="cr-footer-list">
+          <li><a href="/tools/" class="cr-footer-link">All Tools Directory</a></li>
+          <li><a href="/guides/" class="cr-footer-link">How-To Guides &amp; Tutorials</a></li>
+          <li><a href="/blog/" class="cr-footer-link">Editorial Blog</a></li>
+          <li><a href="/about/" class="cr-footer-link">About ConvRank</a></li>
+          <li><a href="/editorial-policy/" class="cr-footer-link">Editorial &amp; E-E-A-T Policy</a></li>
+        </ul>
+      </nav>
+
+      <!-- Column 4: Legal & Support -->
+      <nav aria-label="Legal and Support">
+        <h2 class="cr-footer-heading">Legal &amp; Support</h2>
+        <ul class="cr-footer-list">
+          <li>
+            <a href="/custom-builds-compliance-consulting" class="cr-footer-link cr-footer-link--highlight">
+              SEO Services &amp; Consulting
+            </a>
+          </li>
+          <li><a href="mailto:carlo.sebugero@convrank.com" class="cr-footer-link">carlo.sebugero@convrank.com</a></li>
+          <li><a href="/privacy-policy/" class="cr-footer-link">Privacy Policy</a></li>
+          <li><a href="/terms-of-service/" class="cr-footer-link">Terms of Service</a></li>
+          <li><a href="/disclaimer/" class="cr-footer-link">Disclaimer</a></li>
+        </ul>
+      </nav>
     </div>
 
-    <div class="cr-footer-col">
-      <h3>Category Hubs</h3>
-      <ul>
-        <li><a href="/seo-software-hub">SEO &amp; GEO Software</a></li>
-        <li><a href="/igaming-hub">B2B iGaming Compliance</a></li>
-        <li><a href="/business-tools-hub">Business Utilities</a></li>
-        <li><a href="/finance-hub">Finance Calculators</a></li>
-      </ul>
+    <!-- Community Follow, Standardized Social Sharing, Feedback & Wise Support -->
+    <div class="cr-footer-actions">
+      <div class="cr-strip-group" aria-label="Community Follow Links">
+        <span class="cr-strip-label">Follow ConvRank:</span>
+        <a
+          href="https://www.facebook.com/convrank"
+          class="cr-icon-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Follow ConvRank on Facebook"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13.5 22v-8.2h2.75l.41-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14c-.29-.04-1.3-.14-2.48-.14-2.45 0-4.13 1.5-4.13 4.24v2.36H7.4v3.2h2.78V22h3.32z"/>
+          </svg>
+        </a>
+        <a
+          href="https://www.linkedin.com/company/convrank/"
+          class="cr-icon-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Follow ConvRank on LinkedIn"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.94 8.5H3.56V19.5h3.38V8.5zM5.25 3.5a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94zM20.44 13.02c0-3.11-1.66-4.56-3.88-4.56-1.79 0-2.59.98-3.04 1.67V8.5h-3.38c.04.95 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.87-1.34 1.88-1.34 1.33 0 1.86 1.01 1.86 2.49V19.5h3.38v-6.48z"/>
+          </svg>
+        </a>
+        <a
+          href="https://t.me/convrank"
+          class="cr-icon-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Join ConvRank on Telegram"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.94 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.93 6.83-1.66 7.82c-.12.56-.45.7-.92.43l-2.53-1.87-1.22 1.18c-.14.13-.25.25-.51.25l.18-2.59 4.7-4.25c.2-.18-.05-.28-.32-.1l-5.82 3.66-2.5-.78c-.55-.17-.56-.55.11-.81l9.78-3.77c.45-.16.85.11.7.83z"/>
+          </svg>
+        </a>
+        <a
+          href="https://x.com/ConvRank"
+          class="cr-icon-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Follow ConvRank on X"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="cr-strip-group" aria-label="Share, Feedback, and Support Actions">
+        <button
+          type="button"
+          id="cr-share-btn"
+          data-cr-share
+          class="cr-pill-btn cr-pill-btn--share"
+          aria-label="Share this page"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span>Share</span>
+        </button>
+
+        <a
+          href="mailto:carlo.sebugero@convrank.com?subject=ConvRank%20Feedback"
+          class="cr-pill-btn cr-pill-btn--feedback"
+        >
+          Send Feedback
+        </a>
+
+        <a
+          href="https://wise.com/pay/me/eileenoxaless"
+          class="cr-pill-btn cr-pill-btn--wise"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Support on Wise
+        </a>
+      </div>
     </div>
 
-    <div class="cr-footer-col">
-      <h3>Directory &amp; Guides</h3>
-      <ul>
-        <li><a href="/all-tools-directory">All Tools Directory</a></li>
-        <li><a href="/pricing-offline-bundle-tiers">Offline Standalone Bundles</a></li>
-        <li><a href="/master-faq-hub">Master FAQ Hub</a></li>
-        <li><a href="/release-notes-changelog">Changelog</a></li>
-      </ul>
-    </div>
-
-    <div class="cr-footer-col">
-      <h3>Legal &amp; Support</h3>
-      <ul>
-        <li><a href="/privacy-policy">Privacy Policy</a></li>
-        <li><a href="/cookie-localstorage-policy">Cookie &amp; LocalStorage</a></li>
-        <li><a href="/security-client-side-architecture">Client-Side Security</a></li>
-        <li><a href="/contact-support">Feedback &amp; Support</a></li>
-        <li><a href="mailto:carlo.sebugero@convrank.com">carlo.sebugero@convrank.com</a></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="cr-footer-bottom">
-    <div class="cr-footer-meta">
-      <span>&copy; 2026 ConvRank. All rights reserved.</span>
-      <span class="cr-ad-disclosure">Free online tools may display Monetag partner placements (<a href="/privacy-policy" rel="sponsored nofollow noopener noreferrer">Ad Disclosure</a>).</span>
-    </div>
-    <div class="cr-footer-social">
-      <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <button data-cr-share class="cr-share-inline" type="button">Share Tool</button>
+    <div class="cr-footer-bottom">
+      <p style="margin:0;">&copy; 2026 ConvRank. All rights reserved.</p>
+      <p style="margin:0;">Independent utilities built with transparency and zero clutter.</p>
     </div>
   </div>
 </footer>
 
-<div id="cr-love-modal" class="cr-modal" role="dialog" aria-modal="true" aria-labelledby="cr-love-title" hidden>
-  <div class="cr-modal-card">
-    <button class="cr-modal-close" type="button" data-cr-close-modal aria-label="Close">&times;</button>
-    <h2 id="cr-love-title">Support ConvRank Free Tools</h2>
-    <p>Every free online utility runs 100% in your browser. If this tool saved you time, you can support ongoing maintenance or grab the ad-free Offline Standalone Edition.</p>
-    <div class="cr-modal-actions">
-      <a class="cr-cta-btn" href="/pricing-offline-bundle-tiers">Get Offline Standalone</a>
-      <a class="cr-secondary-btn" href="/contact-support">Send Feedback</a>
+<!-- Standardized Share Fallback Modal -->
+<div
+  id="shareFallbackModal"
+  class="cr-modal-backdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="shareFallbackTitle"
+  aria-hidden="true"
+>
+  <div class="cr-modal">
+    <div class="cr-modal-header">
+      <h2 id="shareFallbackTitle" class="cr-modal-title">Share this page</h2>
+      <button
+        type="button"
+        id="shareFallbackClose"
+        class="cr-icon-btn"
+        aria-label="Close share dialog"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="cr-modal-url-row">
+      <input
+        type="text"
+        id="shareFallbackUrl"
+        class="cr-modal-input"
+        readonly
+        aria-label="Page URL to copy"
+      />
+      <button type="button" id="shareCopyBtn" class="cr-pill-btn cr-pill-btn--share">Copy</button>
+    </div>
+    <div class="cr-modal-links">
+      <a id="shareLinkX" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" class="cr-pill-btn cr-pill-btn--feedback">Share on X</a>
+      <a id="shareLinkLinkedIn" href="https://www.linkedin.com/sharing/share-offsite/" target="_blank" rel="noopener noreferrer" class="cr-pill-btn cr-pill-btn--feedback">LinkedIn</a>
+      <a id="shareLinkFacebook" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener noreferrer" class="cr-pill-btn cr-pill-btn--feedback">Facebook</a>
+      <a id="shareLinkTelegram" href="https://t.me/share/url" target="_blank" rel="noopener noreferrer" class="cr-pill-btn cr-pill-btn--feedback">Telegram</a>
     </div>
   </div>
 </div>
+
+<script>
+  (function () {
+    var shareButtons = document.querySelectorAll('[data-cr-share], #cr-share-btn');
+    var modal = document.getElementById('shareFallbackModal');
+    var closeBtn = document.getElementById('shareFallbackClose');
+    var urlInput = document.getElementById('shareFallbackUrl');
+    var copyBtn = document.getElementById('shareCopyBtn');
+    var linkX = document.getElementById('shareLinkX');
+    var linkLinkedIn = document.getElementById('shareLinkLinkedIn');
+    var linkFacebook = document.getElementById('shareLinkFacebook');
+    var linkTelegram = document.getElementById('shareLinkTelegram');
+
+    function getShareData() {
+      var metaDesc = document.querySelector('meta[name="description"]');
+      return {
+        title: document.title || 'ConvRank',
+        text: (metaDesc && metaDesc.getAttribute('content')) || 'Check out this tool on ConvRank.',
+        url: window.location.href
+      };
+    }
+
+    function openFallbackModal(data) {
+      if (!modal) return;
+      var encUrl = encodeURIComponent(data.url);
+      var encText = encodeURIComponent(data.title + ' — ' + data.text);
+      if (urlInput) urlInput.value = data.url;
+      if (linkX) linkX.href = 'https://x.com/intent/tweet?url=' + encUrl + '&text=' + encText;
+      if (linkLinkedIn) linkLinkedIn.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encUrl;
+      if (linkFacebook) linkFacebook.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encUrl;
+      if (linkTelegram) linkTelegram.href = 'https://t.me/share/url?url=' + encUrl + '&text=' + encText;
+      modal.setAttribute('aria-hidden', 'false');
+      if (copyBtn) copyBtn.textContent = 'Copy';
+    }
+
+    function closeFallbackModal() {
+      if (!modal) return;
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    shareButtons.forEach(function (btn) {
+      if (btn.dataset.crShareBound === 'true') return;
+      btn.dataset.crShareBound = 'true';
+      btn.addEventListener('click', function () {
+        var data = getShareData();
+        if (navigator.share) {
+          navigator.share({ title: data.title, text: data.text, url: data.url }).catch(function (err) {
+            if (err && err.name === 'AbortError') return;
+            openFallbackModal(data);
+          });
+        } else {
+          openFallbackModal(data);
+        }
+      });
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeFallbackModal);
+    }
+
+    if (modal) {
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeFallbackModal();
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal && modal.getAttribute('aria-hidden') === 'false') {
+        closeFallbackModal();
+      }
+    });
+
+    if (copyBtn && urlInput) {
+      copyBtn.addEventListener('click', function () {
+        var val = urlInput.value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(function () {
+            copyBtn.textContent = 'Copied';
+          }).catch(function () {
+            urlInput.select();
+            document.execCommand('copy');
+            copyBtn.textContent = 'Copied';
+          });
+        } else {
+          urlInput.select();
+          document.execCommand('copy');
+          copyBtn.textContent = 'Copied';
+        }
+      });
+    }
+  })();
+</script>
