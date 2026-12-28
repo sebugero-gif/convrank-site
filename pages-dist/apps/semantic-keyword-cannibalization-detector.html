@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+<title>Semantic Keyword Cannibalization Detector | ConvRank</title>
+<meta name="description" content="Free Semrush & Ahrefs alternative: spot competing pages, AI citation splits & copy 301/canonical fixes.">
+<link rel="canonical" href="https://www.convrank.com/semantic-keyword-cannibalization-detector">
+<link rel="icon" type="image/x-icon" href="/assets/brand/convrank-logo.ico">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/convrank-logo.svg">
+<link rel="apple-touch-icon" href="/assets/brand/convrank-logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Semantic Keyword Cannibalization Detector | ConvRank">
+<meta property="og:description" content="Free Semrush & Ahrefs alternative: spot competing pages, AI citation splits & copy 301/canonical fixes.">
+<meta property="og:url" content="https://www.convrank.com/semantic-keyword-cannibalization-detector">
+<meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Semantic Keyword Cannibalization Detector | ConvRank">
+<meta name="twitter:description" content="Free Semrush & Ahrefs alternative: spot competing pages, AI citation splits & copy 301/canonical fixes.">
+<meta name="twitter:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "WebSite", "@id": "https://www.convrank.com/#website", "url": "https://www.convrank.com/", "name": "ConvRank"},
+    {"@type": "Organization", "@id": "https://www.convrank.com/#org", "name": "ConvRank", "url": "https://www.convrank.com/", "logo": {"@type": "ImageObject", "url": "https://www.convrank.com/assets/brand/convrank-logo.png"}, "sameAs": ["https://www.linkedin.com/in/sebugero/"]},
+    {"@type": "Person", "@id": "https://www.convrank.com/#carlo", "name": "Carlo G. Sebugero", "url": "https://www.linkedin.com/in/sebugero/", "jobTitle": "SEO Specialist", "sameAs": ["https://www.linkedin.com/in/sebugero/"]},
+    {"@type": "WebPage", "@id": "https://www.convrank.com/semantic-keyword-cannibalization-detector#webpage", "url": "https://www.convrank.com/semantic-keyword-cannibalization-detector", "name": "Semantic Keyword Cannibalization Detector | ConvRank", "isPartOf": {"@id": "https://www.convrank.com/#website"}, "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".bluf-summary", "#faq-grid summary"]}},
+    {"@type": "SoftwareApplication", "@id": "https://www.convrank.com/semantic-keyword-cannibalization-detector#app", "name": "Semantic Keyword Cannibalization Detector", "description": "Free alternative to Semrush Position Tracking, Ahrefs, and SE Ranking. Detect keyword cannibalization and AI citation splits from GSC CSVs with Before/After canonical fixes.", "url": "https://www.convrank.com/semantic-keyword-cannibalization-detector", "applicationCategory": "SEO Software", "applicationSubCategory": "General SEO", "operatingSystem": "Web Browser", "softwareVersion": "1.0", "dateModified": "2026-12-21", "author": {"@id": "https://www.convrank.com/#carlo"}, "publisher": {"@id": "https://www.convrank.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
+    {"@type": "BreadcrumbList", "@id": "https://www.convrank.com/semantic-keyword-cannibalization-detector#breadcrumb", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/"},
+      {"@type": "ListItem", "position": 2, "name": "SEO Software", "item": "https://www.convrank.com/all-tools-directory"},
+      {"@type": "ListItem", "position": 3, "name": "Semantic Keyword Cannibalization Detector", "item": "https://www.convrank.com/semantic-keyword-cannibalization-detector"}
+    ]},
+    {"@type": "FAQPage", "@id": "https://www.convrank.com/semantic-keyword-cannibalization-detector#faq", "mainEntity": [
+      {"@type": "Question", "name": "What is semantic keyword cannibalization?", "acceptedAnswer": {"@type": "Answer", "text": "It happens when two or more pages on your site target the same topic, splitting rankings and confusing AI search engines about which URL to cite."}},
+      {"@type": "Question", "name": "How is this a free alternative to Semrush, Ahrefs, and SE Ranking?", "acceptedAnswer": {"@type": "Answer", "text": "Paid suites lock cannibalization reports behind monthly plans. This tool runs free in your browser with zero paywalls and copy-paste 301 or canonical fixes."}},
+      {"@type": "Question", "name": "What does Unverified Inlinks mean on sitemap imports?", "acceptedAnswer": {"@type": "Answer", "text": "Sitemaps list URLs, not internal link counts. Sitemap-only rows are labeled Unverified Inlinks until you confirm crawl or Search Console data."}},
+      {"@type": "Question", "name": "Is my Search Console CSV uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Parsing, grouping, scoring, and downloads run 100% locally in your browser. Optional AI keys stay in memory only and clear on reload."}},
+      {"@type": "Question", "name": "How do I start without a CSV file?", "acceptedAnswer": {"@type": "Answer", "text": "Use the pre-loaded sample, paste URLs or topics, or fetch a public sitemap.xml / HTML sitemap."}},
+      {"@type": "Question", "name": "What is in the 5-Tab Audit Export?", "acceptedAnswer": {"@type": "Answer", "text": "Tab 1 Summary, Tab 2 Issue Checklist, Tab 3 Important Pages Status, Tab 4 Important Page Results (7 columns), and Tab 5 All Blog Pages (7 columns)."}},
+      {"@type": "Question", "name": "Should I pick a 301 redirect or a canonical tag?", "acceptedAnswer": {"@type": "Answer", "text": "Use a 301 redirect to retire duplicate pages into one winner. Use a canonical tag when both URLs stay live for users (such as filters or regions)."}},
+      {"@type": "Question", "name": "Can I paste edits from Excel or Google Sheets?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Switch to Sheet or Split View, edit cells directly, press Ctrl/Cmd+V to paste rows, and use Undo or Redo."}},
+      {"@type": "Question", "name": "How do sibling ConvRank tools receive this data?", "acceptedAnswer": {"@type": "Answer", "text": "Export cr_handoff_v1 JSON or copy a #handoff= link to pass grouped URLs into other ConvRank utilities."}},
+      {"@type": "Question", "name": "What if a website blocks the sitemap fetch?", "acceptedAnswer": {"@type": "Answer", "text": "If a firewall returns 403/429 or blocks CORS, the app safely falls back to offline paste or CSV upload."}}
+    ]}
+  ]
+}
+</script>
+<style>
+:root,[data-theme="slate"]{--cr-bg:#0b1120;--cr-surface:#111827;--cr-surface-2:#1e293b;--cr-border:#334155;--cr-text:#f1f5f9;--cr-muted:#94a3b8;--cr-accent:#38bdf8;--cr-accent-ink:#0b1120;--cr-ok:#10b981;--cr-warn:#f59e0b;--cr-err:#ef4444;--cr-shadow:0 4px 16px rgba(0,0,0,.35)}
+[data-theme="graphite"]{--cr-bg:#121214;--cr-surface:#1c1c21;--cr-surface-2:#27272e;--cr-border:#3f3f46;--cr-text:#f4f4f5;--cr-muted:#a1a1aa;--cr-accent:#60a5fa;--cr-accent-ink:#0b1120;--cr-ok:#34d399;--cr-warn:#fbbf24;--cr-err:#f87171}
+[data-theme="light"]{--cr-bg:#f8fafc;--cr-surface:#ffffff;--cr-surface-2:#f1f5f9;--cr-border:#cbd5e1;--cr-text:#0f172a;--cr-muted:#475569;--cr-accent:#0284c7;--cr-accent-ink:#ffffff;--cr-ok:#059669;--cr-warn:#d97706;--cr-err:#dc2626;--cr-shadow:0 2px 10px rgba(15,23,42,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--cr-bg);color:var(--cr-text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.5;overflow-x:hidden;min-height:100vh}
+a{color:var(--cr-accent);text-decoration:none}a:hover{text-decoration:underline}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select,.btn{min-height:44px;min-width:44px;padding:0 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface-2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:border-color .15s,background .15s}
+button:hover,select:hover{border-color:var(--cr-accent)}
+button.primary{background:var(--cr-accent);color:var(--cr-accent-ink);border-color:var(--cr-accent);font-weight:600}
+button.active,[aria-pressed="true"]{border-color:var(--cr-accent);box-shadow:0 0 0 1px var(--cr-accent) inset}
+input[type="text"],input[type="url"],input[type="password"],textarea{width:100%;min-height:44px;padding:10px 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-bg);color:var(--cr-text)}
+textarea{min-height:116px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.tabular{font-variant-numeric:tabular-nums}
+.wrap{max-width:1440px;margin:0 auto;padding:12px 16px}
+#app-header{position:sticky;top:0;z-index:60;overflow:visible;background:var(--cr-surface);border-bottom:1px solid var(--cr-border);box-shadow:var(--cr-shadow)}
+.hdr-row{max-width:1440px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.hdr-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+#cr-breadcrumb{font-size:12px;color:var(--cr-muted);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.brand-lockup{display:flex;align-items:center;gap:8px;min-width:0}
+.brand-lockup img{height:28px;width:auto;border-radius:4px;flex-shrink:0}
+.brand-title{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.pill-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill{font-size:11.5px;padding:4px 8px;border-radius:999px;border:1px solid var(--cr-border);background:var(--cr-surface-2);color:var(--cr-text);white-space:nowrap}
+.pill.ok{border-color:var(--cr-ok);color:var(--cr-ok)}.pill.warn{border-color:var(--cr-warn);color:var(--cr-warn)}.pill.accent{border-color:var(--cr-accent);color:var(--cr-accent)}
+.hdr-credit{font-size:11.5px;color:var(--cr-muted)}
+.hdr-controls{max-width:1440px;margin:0 auto;padding:6px 16px 8px;border-top:1px solid var(--cr-border);display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:space-between}
+.ctrl-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#app-progress-wrap{height:6px;background:var(--cr-surface-2);width:100%;overflow:hidden;display:none}
+#app-progress{height:100%;width:0%;background:linear-gradient(90deg,var(--cr-accent),var(--cr-ok));transition:width .18s ease-out}
+.stepper{display:none;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--cr-muted);margin-bottom:10px}
+.stepper.active{display:flex}
+.step-chip{padding:4px 10px;border-radius:999px;border:1px solid var(--cr-border);background:var(--cr-surface)}
+.step-chip.done{border-color:var(--cr-ok);color:var(--cr-ok)}.step-chip.cur{border-color:var(--cr-accent);color:var(--cr-accent);font-weight:600}
+.funnel-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+@media(max-width:768px){.funnel-strip{grid-template-columns:1fr}}
+.funnel-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:10px 12px;font-size:12.5px}
+.funnel-card strong{display:block;color:var(--cr-accent);margin-bottom:2px}
+.intro-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:860px){.intro-row{grid-template-columns:1fr}}
+@media(max-width:600px){#app-header{position:static}}
+details.card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:10px 14px}
+details.card summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card .body{padding-top:8px;border-top:1px solid var(--cr-border);margin-top:6px;color:var(--cr-muted);font-size:13px}
+.bluf-summary{color:var(--cr-text);margin-bottom:8px}
+.cr-banner{padding:10px 14px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface-2);margin:10px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
+.cr-banner.warn{border-color:var(--cr-warn)}.cr-banner.err{border-color:var(--cr-err)}.cr-banner.ok{border-color:var(--cr-ok)}
+.cr-badge--warn{background:rgba(245,158,11,.15);color:var(--cr-warn);border:1px solid var(--cr-warn);padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;display:inline-block}
+.cr-badge--ok{background:rgba(16,185,129,.15);color:var(--cr-ok);border:1px solid var(--cr-ok);padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;display:inline-block}
+.cr-badge--err{background:rgba(239,68,68,.15);color:var(--cr-err);border:1px solid var(--cr-err);padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;display:inline-block}
+.panel{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:14px;margin-bottom:12px}
+.panel h2{font-size:15px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;border-bottom:1px solid var(--cr-border);padding-bottom:8px}
+.tab-pane{display:none}.tab-pane.active{display:block}
+.dropzone{border:2px dashed var(--cr-border);border-radius:10px;padding:18px;text-align:center;color:var(--cr-muted);background:var(--cr-bg);cursor:pointer}
+.dropzone.drag{border-color:var(--cr-accent);color:var(--cr-accent)}
+.cr-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+@media(max-width:1024px){.cr-kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:12px}
+.kpi .label{font-size:11.5px;color:var(--cr-muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi .val{font-size:22px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:11.5px;color:var(--cr-muted);margin-top:2px}
+.workspace{display:grid;grid-template-columns:1fr;gap:12px}
+.workspace.split{grid-template-columns:1.25fr .85fr}
+@media(max-width:1024px){.workspace.split{grid-template-columns:1fr}}
+.table-wrap{overflow-x:auto;border:1px solid var(--cr-border);border-radius:8px;background:var(--cr-bg)}
+table.cr-table{width:100%;border-collapse:collapse;font-size:12.5px;text-align:left}
+table.cr-table th,table.cr-table td{padding:8px 10px;border-bottom:1px solid var(--cr-border);vertical-align:top}
+table.cr-table th{background:var(--cr-surface-2);font-weight:600;white-space:nowrap;position:sticky;top:0}
+table.cr-table tr:hover td{background:rgba(56,189,248,.06)}
+table.cr-table tr.selected td{background:rgba(56,189,248,.12)}
+table.cr-table td[contenteditable="true"]{outline:none;background:rgba(56,189,248,.04)}
+table.cr-table td[contenteditable="true"]:focus{box-shadow:0 0 0 1px var(--cr-accent) inset;background:var(--cr-surface)}
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:768px){.diff-grid{grid-template-columns:1fr}}
+.code-box{background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:8px;padding:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto}
+.sponsor-banner{margin:16px 0;padding:14px 16px;border-radius:10px;border:1px dashed var(--cr-accent);background:var(--cr-surface);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:860px){.faq-grid{grid-template-columns:1fr}}
+.related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+@media(max-width:1024px){.related-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.related-grid{grid-template-columns:1fr}}
+.rel-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+#scan-complete-popup{position:fixed;bottom:18px;right:18px;z-index:90;background:var(--cr-surface);border:1px solid var(--cr-ok);border-radius:10px;padding:12px 16px;box-shadow:var(--cr-shadow);display:none;max-width:340px}
+#app-footer{margin-top:20px;border-top:1px solid var(--cr-border);background:var(--cr-surface);padding:14px 16px;font-size:12px;color:var(--cr-muted)}
+.ftr-inner{max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+@media print{#app-header .hdr-controls,.sponsor-banner,#scan-complete-popup,.no-print{display:none!important}body{background:#fff;color:#000}.panel,details.card,.kpi{border-color:#ccc;box-shadow:none;background:#fff;color:#000}details{display:block!important}}
+</style>
+</head>
+<body>
+
+<header id="app-header" aria-label="Application Header">
+  <div class="hdr-row">
+    <div class="hdr-left">
+      <nav id="cr-breadcrumb" aria-label="Breadcrumb">
+        <a href="https://www.convrank.com/">Home</a><span>&rsaquo;</span>
+        <a href="https://www.convrank.com/all-tools-directory">SEO Software</a><span>&rsaquo;</span>
+        <span>Semantic Keyword Cannibalization Detector</span>
+      </nav>
+      <div class="brand-lockup">
+        <img src="https://www.convrank.com/assets/brand/convrank-logo.webp" alt="ConvRank Logo" width="28" height="28">
+        <span class="brand-title">Semantic Keyword Cannibalization Detector</span>
+        <span class="pill accent">v1.0</span>
+      </div>
+    </div>
+    <div class="pill-group">
+      <span class="pill ok">Live Web App</span>
+      <span class="pill ok">Free Online ($0) &bull; Unlocked</span>
+      <span class="pill warn" data-badge="double-check">Double-Check Before Publishing</span>
+      <a class="btn" href="https://www.convrank.com/all-tools-directory">All Tools</a>
+    </div>
+  </div>
+  <div class="hdr-row" style="padding-top:0;padding-bottom:6px">
+    <span class="hdr-credit">Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> &bull; 16+ Years in SEO &bull; Updated 2026-12-21</span>
+    <span id="status-readout" class="pill tabular">Ready</span>
+  </div>
+  <div class="hdr-controls">
+    <div class="ctrl-group">
+      <select id="theme-select" aria-label="Select Theme">
+        <option value="slate">Theme: Slate</option>
+        <option value="graphite">Theme: Graphite</option>
+        <option value="light">Theme: Light</option>
+      </select>
+      <button id="cr-share-btn" type="button" title="Copy #handoff= Share Link">Share</button>
+      <button id="btn-analyze" class="primary" type="button">Validate &amp; Sync / Analyze</button>
+      <button id="btn-sample" type="button">Load Sample Data</button>
+      <button id="btn-reset" type="button">Reset</button>
+    </div>
+    <div class="ctrl-group">
+      <button class="view-btn active" data-view="analyzer" aria-pressed="true" type="button">Analyzer</button>
+      <button class="view-btn" data-view="split" aria-pressed="false" type="button">Split View</button>
+      <button class="view-btn" data-view="sheet" aria-pressed="false" type="button">Sheet</button>
+      <select id="export-format" aria-label="Export Format">
+        <option value="xlsx">Excel (.xlsx 5-Tab)</option>
+        <option value="csv">CSV (UTF-8 BOM)</option>
+        <option value="json">JSON (cr_handoff_v1)</option>
+        <option value="pdf">PDF Summary (.pdf)</option>
+      </select>
+      <button id="btn-download" type="button">Download</button>
+    </div>
+  </div>
+  <div id="app-progress-wrap"><div id="app-progress"></div></div>
+</header>
+
+<main class="wrap">
+  <section class="funnel-strip" aria-label="3-Step Audit Funnel">
+    <div class="funnel-card"><strong>1. Problem</strong>Too many pages chasing the same topic split clicks and confuse AI answers.</div>
+    <div class="funnel-card"><strong>2. Scan</strong>Group pages by topic in ~1 second (sitemap, paste, or CSV).</div>
+    <div class="funnel-card"><strong>3. Answer</strong>Pick one winner page, copy the redirect/canonical, and export.</div>
+  </section>
+
+  <section class="intro-row" aria-label="About and Quick Start">
+    <details id="about-app-accordion" class="card">
+      <summary>&#8505;&#65039; About This Web App (Problem, Solution &amp; Output)</summary>
+      <div class="body">
+        <p class="bluf-summary"><strong>Problem:</strong> Multiple URLs competing for the same topic dilute rankings and confuse AI search engines selecting a canonical citation. <strong>Solution:</strong> This free alternative to Semrush Position Tracking ($139–$299/mo), Ahrefs ($129–$249/mo), and SE Ranking ($129/mo) clusters bulk URL/CSV/GSC exports client-side to flag semantic cannibalization, calculate AI citation split risk, and output Before/After canonical/merge fixes. <strong>Target Output:</strong> Cannibalization matrix, merge/redirect plan, and 5-Tab Audit Export.</p>
+        <p><strong>Key Functionalities:</strong> Live URL/sitemap/HTML sitemap extraction, direct paste, CSV/TSV upload, ~1s scan stepper, inline Sheet editing (Ctrl/Cmd+V, Undo/Redo), <code>cr_handoff_v1</code> handoffs, and <code>.xlsx</code>/<code>.csv</code>/<code>.pdf</code>/<code>.json</code> exports. Built by Carlo G. Sebugero.</p>
+      </div>
+    </details>
+    <details id="quickstart-accordion" class="card">
+      <summary>&#128216; Quick Start: How to Run a 100% Free Semantic Keyword Cannibalization Detector Audit</summary>
+      <div class="body">
+        <ol style="padding-left:18px;display:flex;flex-direction:column;gap:6px">
+          <li><strong>Load Data:</strong> Fetch a sitemap/HTML link list, paste URLs, upload a CSV, or keep the sample.</li>
+          <li><strong>Analyze:</strong> Click <em>Validate &amp; Sync / Analyze</em> to group competing pages and score AI split risk.</li>
+          <li><strong>Export:</strong> Copy the ready-to-paste fix or download the 5-Tab report.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <div id="state-banner" class="cr-banner ok" role="status">
+    <span><strong>Sample Ready:</strong> 10 pages grouped into topic clusters. Edit cells or click <em>Validate &amp; Sync / Analyze</em>.</span>
+    <span class="cr-badge--ok">100% Client-Side</span>
+  </div>
+
+  <div id="scan-stepper" class="stepper" aria-live="polite">
+    <span class="step-chip" id="step-1">1. Reading rows</span>
+    <span class="step-chip" id="step-2">2. Grouping topics</span>
+    <span class="step-chip" id="step-3">3. Scoring AI split risk</span>
+    <span class="step-chip" id="step-4">4. Building fixes</span>
+  </div>
+
+  <section class="panel" aria-label="Input Data Module">
+    <h2>
+      <span>Step 1 — Add Pages (No CSV Required)</span>
+      <span style="font-size:12px;font-weight:400;color:var(--cr-muted)">Optional AI Key (session memory only): <input id="byok-key" type="password" placeholder="Optional key" style="width:150px;min-height:36px;display:inline-block;padding:4px 8px"> <span id="byok-state" class="pill">RAM: Off</span></span>
+    </h2>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-paste" role="tab" aria-selected="true" type="button">&#128203; Paste Pages or Topics</button>
+      <button class="tab-btn" data-tab="tab-fetch" role="tab" aria-selected="false" type="button">&#127760; Fetch Sitemap / Site</button>
+      <button class="tab-btn" data-tab="tab-csv" role="tab" aria-selected="false" type="button">&#128193; Upload CSV / TSV</button>
+    </div>
+
+    <div id="tab-paste" class="tab-pane active">
+      <label for="paste-input" style="font-size:12px;color:var(--cr-muted);display:block;margin-bottom:6px">Columns: <code>url, topic, title, clicks, impressions, position, source</code> (CSV, TSV, or plain URLs):</label>
+      <textarea id="paste-input" spellcheck="false"></textarea>
+    </div>
+
+    <div id="tab-fetch" class="tab-pane">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input id="fetch-url" type="url" placeholder="https://example.com" style="flex:1;min-width:240px">
+        <input id="proxy-url" type="url" placeholder="Optional CORS proxy prefix (e.g. https://proxy.example/?url=)" style="flex:1;min-width:220px">
+        <button id="btn-fetch-site" class="primary" type="button">Extract Sitemap &amp; URLs</button>
+      </div>
+      <p style="font-size:12px;color:var(--cr-muted);margin-top:8px">Checks <code>robots.txt</code>, nested <code>sitemap.xml</code> indexes, and HTML link lists. Sitemap-only rows are tagged <strong>Unverified Inlinks</strong> until verified by a crawl or Search Console export.</p>
+      <div id="fetch-status" style="font-size:12.5px;margin-top:6px"></div>
+    </div>
+
+    <div id="tab-csv" class="tab-pane">
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <strong>Drop a Search Console, GA4, or crawler CSV/TSV here</strong><br>
+        <span style="font-size:12px">or click to pick a file (stays in your browser)</span>
+        <input id="csv-file" type="file" accept=".csv,.tsv,.txt" style="display:none">
+      </div>
+    </div>
+  </section>
+
+  <section class="cr-kpis" aria-label="Audit Summary Metrics">
+    <div class="kpi"><div class="label">Pages: Total / Flagged</div><div class="val tabular" id="kpi-total">0 / 0</div><div class="sub">Click a filter below</div></div>
+    <div class="kpi"><div class="label">Topic Overlaps</div><div class="val tabular" id="kpi-clusters">0</div><div class="sub">Groups with 2+ pages</div></div>
+    <div class="kpi"><div class="label">High-Risk Clashes</div><div class="val tabular" id="kpi-high" style="color:var(--cr-err)">0</div><div class="sub">70%+ split risk</div></div>
+    <div class="kpi"><div class="label">Avg AI Split Risk</div><div class="val tabular" id="kpi-risk" style="color:var(--cr-warn)">0%</div><div class="sub">Citation dilution score</div></div>
+    <div class="kpi"><div class="label">Clicks at Risk</div><div class="val tabular" id="kpi-clicks">0</div><div class="sub">On non-winner pages</div></div>
+  </section>
+
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+    <span style="font-size:12px;color:var(--cr-muted)">Show:</span>
+    <button class="filter-btn active" data-filter="all" aria-pressed="true" type="button">All Pages</button>
+    <button class="filter-btn" data-filter="high" aria-pressed="false" type="button">High Risk (70%+)</button>
+    <button class="filter-btn" data-filter="med" aria-pressed="false" type="button">Medium (40–69%)</button>
+    <button class="filter-btn" data-filter="ok" aria-pressed="false" type="button">Safe (&lt;40%)</button>
+    <button id="btn-undo" type="button">Undo</button>
+    <button id="btn-redo" type="button">Redo</button>
+    <button id="btn-copy-tsv" type="button">Copy Table</button>
+  </div>
+
+  <div id="workspace" class="workspace">
+    <section id="analyzer-pane" class="panel" aria-label="Competing Pages Table">
+      <h2>
+        <span>Step 2 — Competing Pages &amp; Next Move</span>
+        <span style="font-size:12px;font-weight:400;color:var(--cr-muted)">Click any row to see the fix; click topic/URL cells to edit</span>
+      </h2>
+      <div class="table-wrap">
+        <table class="cr-table" id="results-table">
+          <thead>
+            <tr>
+              <th>Group</th><th>Topic</th><th>Page URL</th><th>Source / Link Note</th><th>Clicks</th><th>Impr.</th><th>Pos.</th><th>Split Risk</th><th>Next Move</th>
+            </tr>
+          </thead>
+          <tbody id="results-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sheet-pane" class="panel" aria-label="Before and After Fix Preview">
+      <h2>
+        <span>Step 3 — Copy-Paste Fix</span>
+        <button id="btn-copy-fix" type="button">Copy Fix</button>
+      </h2>
+      <div id="diff-meta" style="font-size:12.5px;color:var(--cr-muted);margin-bottom:8px">Select a row to inspect the recommended redirect or canonical tag.</div>
+      <div class="diff-grid">
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--cr-err);margin-bottom:4px">BEFORE (Split Signals)</div>
+          <div id="diff-before" class="code-box"></div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--cr-ok);margin-bottom:4px">AFTER (Winner + Fix)</div>
+          <div id="diff-after" class="code-box"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel" aria-label="ConvRank vs Paid SaaS Comparison">
+    <h2>ConvRank vs. Paid SaaS Tools</h2>
+    <div class="table-wrap">
+      <table class="cr-table">
+        <thead><tr><th>Tool</th><th>Price</th><th>Privacy</th><th>AI Split Score</th><th>Exports &amp; Fixes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>ConvRank (This App)</strong></td><td class="tabular"><strong>$0 Free (Unlocked)</strong></td><td>100% in-browser</td><td><span class="cr-badge--ok">Included</span></td><td><span class="cr-badge--ok">5-Tab .xlsx + 301/canonical</span></td></tr>
+          <tr><td>Semrush Position Tracking</td><td class="tabular">$139–$299/mo</td><td>Cloud</td><td>No</td><td>Report only</td></tr>
+          <tr><td>Ahrefs</td><td class="tabular">$129–$249/mo</td><td>Cloud</td><td>No</td><td>Manual export</td></tr>
+          <tr><td>SE Ranking</td><td class="tabular">$129/mo</td><td>Cloud</td><td>No</td><td>Manual export</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <aside class="sponsor-banner no-print" aria-label="Sponsor">
+    <div><strong>Sponsored:</strong> Run unlimited client-side SEO checks with zero account gates.</div>
+    <a class="btn" href="https://www.convrank.com/all-tools-directory" rel="nofollow sponsored noopener" target="_blank">Browse Free SEO Tools &rarr;</a>
+  </aside>
+
+  <section class="panel" aria-label="Frequently Asked Questions">
+    <h2>Frequently Asked Questions</h2>
+    <div id="faq-grid" class="faq-grid">
+      <details class="card"><summary>What is semantic keyword cannibalization?</summary><div class="body">It happens when two or more pages on your site target the same topic, splitting rankings and confusing AI search engines about which URL to cite.</div></details>
+      <details class="card"><summary>How is this a free alternative to Semrush, Ahrefs, and SE Ranking?</summary><div class="body">Paid suites lock cannibalization reports behind monthly plans. This tool runs free in your browser with zero paywalls and copy-paste 301 or canonical fixes.</div></details>
+      <details class="card"><summary>What does Unverified Inlinks mean on sitemap imports?</summary><div class="body">Sitemaps list URLs, not internal link counts. Sitemap-only rows are labeled Unverified Inlinks until you confirm crawl or Search Console data.</div></details>
+      <details class="card"><summary>Is my Search Console CSV uploaded anywhere?</summary><div class="body">No. Parsing, grouping, scoring, and downloads run 100% locally in your browser. Optional AI keys stay in memory only and clear on reload.</div></details>
+      <details class="card"><summary>How do I start without a CSV file?</summary><div class="body">Use the pre-loaded sample, paste URLs or topics, or fetch a public sitemap.xml / HTML sitemap.</div></details>
+      <details class="card"><summary>What is in the 5-Tab Audit Export?</summary><div class="body">Tab 1 Summary, Tab 2 Issue Checklist, Tab 3 Important Pages Status, Tab 4 Important Page Results (7 columns), and Tab 5 All Blog Pages (7 columns).</div></details>
+      <details class="card"><summary>Should I pick a 301 redirect or a canonical tag?</summary><div class="body">Use a 301 redirect to retire duplicate pages into one winner. Use a canonical tag when both URLs stay live for users (such as filters or regions).</div></details>
+      <details class="card"><summary>Can I paste edits from Excel or Google Sheets?</summary><div class="body">Yes. Switch to Sheet or Split View, edit cells directly, press Ctrl/Cmd+V to paste rows, and use Undo or Redo.</div></details>
+      <details class="card"><summary>How do sibling ConvRank tools receive this data?</summary><div class="body">Export cr_handoff_v1 JSON or copy a #handoff= link to pass grouped URLs into other ConvRank utilities.</div></details>
+      <details class="card"><summary>What if a website blocks the sitemap fetch?</summary><div class="body">If a firewall returns 403/429 or blocks CORS, the app safely falls back to offline paste or CSV upload.</div></details>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Related ConvRank Tools">
+    <h2>Related ConvRank Tools</h2>
+    <div id="related-apps" class="related-grid">
+      <a class="rel-card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator"><strong>LLM Citation Readiness &amp; llms.txt Generator</strong><span style="font-size:12px;color:var(--cr-muted)">Check AI crawler access and build llms.txt</span></a>
+      <a class="rel-card" href="https://www.convrank.com/product-category-schema-auto-fixer"><strong>Product Category Schema Auto-Fixer</strong><span style="font-size:12px;color:var(--cr-muted)">Repair collection page JSON-LD</span></a>
+      <a class="rel-card" href="https://www.convrank.com/convrank-gsc-regex-audit-studio"><strong>GSC Regex Audit Studio</strong><span style="font-size:12px;color:var(--cr-muted)">Filter overlapping queries fast</span></a>
+      <a class="rel-card" href="https://www.convrank.com/screaming-frog-regex-studio"><strong>Screaming Frog Regex Studio</strong><span style="font-size:12px;color:var(--cr-muted)">Extract custom patterns from crawls</span></a>
+    </div>
+  </section>
+</main>
+
+<div id="scan-complete-popup" role="status" aria-live="polite">
+  <strong>Scan Complete</strong>
+  <div id="scan-popup-msg" style="font-size:12px;color:var(--cr-muted);margin-top:2px"></div>
+</div>
+
+<footer id="app-footer">
+  <div class="ftr-inner">
+    <span><strong>Semantic Keyword Cannibalization Detector</strong> (WEB-NEW-20 &bull; v1.0) &bull; 100% client-side privacy.</span>
+    <span>Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> &bull; <a href="https://www.convrank.com/" target="_blank" rel="noopener">ConvRank.com</a></span>
+    <span id="footer-status" class="tabular">Ready</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+const STORAGE_KEY="cr_web_new_20_v1";
+const SAMPLE_CSV=`url,topic,title,clicks,impressions,position,source
+https://example.com/seo-audit-checklist,seo audit checklist,Complete SEO Audit Checklist,420,9800,3.2,GSC/Crawl
+https://example.com/blog/technical-seo-audit-guide,seo audit checklist,Technical SEO Audit Guide,190,6400,6.8,GSC/Crawl
+https://example.com/services/seo-audit-template,free seo audit checklist,Free SEO Audit Template,85,3100,9.4,GSC/Crawl
+https://example.com/keyword-cannibalization-fix,keyword cannibalization,Fix Keyword Cannibalization,310,7200,4.1,GSC/Crawl
+https://example.com/blog/stop-keyword-cannibalization,keyword cannibalization,Stop Keyword Cannibalization,140,4900,7.5,GSC/Crawl
+https://example.com/schema-markup-generator,schema markup generator,JSON-LD Schema Generator,530,12400,2.4,GSC/Crawl
+https://example.com/blog/json-ld-schema-guide,schema markup generator,JSON-LD Schema Guide,72,2800,11.2,GSC/Crawl
+https://example.com/core-web-vitals-fix,core web vitals,Core Web Vitals Guide,260,5100,5.0,GSC/Crawl
+https://example.com/llms-txt-generator,llms txt generator,Free llms.txt Generator,390,6300,2.1,GSC/Crawl
+https://example.com/sitemap-only-guide,robots txt guide,Robots.txt Guide,0,0,0,Sitemap-Only (Unverified Inlinks)`;
+
+let state={rows:[],analyzed:[],filter:"all",selectedUid:null,view:"analyzer",undoStack:[],redoStack:[],scanning:false};
+let byokRamKey="",resizeTimer=0,uidSeq=1;
+const $=id=>document.getElementById(id);
+const escCsv=v=>{let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+const STOP=new Set(["the","and","for","with","how","guide","free","best","com","org","blog","services"]);
+const tokenize=s=>(s||"").toLowerCase().replace(/https?:\/\/[^/]+/,"").replace(/[^a-z0-9]+/g," ").split(/\s+/).filter(w=>w.length>2&&!STOP.has(w));
+const jaccard=(a,b)=>{const sa=new Set(a),sb=new Set(b);if(!sa.size||!sb.size)return 0;let i=0;sa.forEach(x=>{if(sb.has(x))i++;});return i/(sa.size+sb.size-i);};
+
+function setStatus(msg,tone){
+  const r=$("status-readout"),f=$("footer-status"),b=$("state-banner");
+  if(r)r.textContent=msg;if(f)f.textContent=msg;
+  if(b&&tone)b.className="cr-banner "+tone;
+}
+
+function parseCSV(text){
+  const lines=text.replace(/\r/g,"").split("\n").map(l=>l.trim()).filter(Boolean);
+  if(!lines.length)return[];
+  const delim=lines[0].includes("\t")?"\t":",";
+  const splitLine=l=>{
+    const out=[];let cur="",q=false;
+    for(let i=0;i<l.length;i++){
+      const ch=l[i];
+      if(ch==='"'&&l[i+1]==='"'){cur+='"';i++;}
+      else if(ch==='"')q=!q;
+      else if(ch===delim&&!q){out.push(cur.trim());cur="";}
+      else cur+=ch;
+    }
+    out.push(cur.trim());return out;
+  };
+  const head=splitLine(lines[0]).map(h=>h.toLowerCase());
+  const start=head.some(h=>h.includes("url")||h.includes("page")||h.includes("query")||h.includes("topic"))?1:0;
+  const rows=[];
+  for(let i=start;i<lines.length;i++){
+    const c=splitLine(lines[i]);
+    if(!c[0])continue;
+    const isUrl=/^https?:\/\//i.test(c[0]);
+    const url=isUrl?c[0]:"https://example.com/"+c[0].toLowerCase().replace(/[^a-z0-9]+/g,"-");
+    rows.push({
+      uid:"r_"+(uidSeq++),
+      url,
+      query:c[1]||tokenize(url).slice(0,3).join(" "),
+      title:c[2]||"",
+      clicks:Number.isFinite(parseFloat(c[3]))?parseFloat(c[3]):0,
+      impressions:Number.isFinite(parseFloat(c[4]))?parseFloat(c[4]):0,
+      position:Number.isFinite(parseFloat(c[5]))?parseFloat(c[5]):0,
+      source:c[6]||(c[3]||c[4]?"GSC/Crawl":"Sitemap-Only (Unverified Inlinks)")
+    });
+  }
+  return rows;
+}
+
+function classifyBucket(url){
+  const p=(url||"").toLowerCase();
+  if(p.includes("/blog/")||p.includes("/news/")||p.includes("/articles/"))return "Blog";
+  if(p.includes("/product")||p.includes("/category")||p.includes("/services/"))return "Commerce/Service";
+  return "Important Page";
+}
+
+function clusterAndScore(rows){
+  const clusters=[];
+  rows.forEach((r,idx)=>{
+    const toks=tokenize(r.query+" "+r.title+" "+r.url);
+    let best=null,bestSim=0;
+    for(const cl of clusters){const sim=jaccard(toks,cl.tokens);if(sim>bestSim){bestSim=sim;best=cl;}}
+    if(best&&bestSim>=0.32){
+      best.items.push({...r,_idx:idx,_sim:bestSim});
+      toks.forEach(t=>{if(!best.tokens.includes(t))best.tokens.push(t);});
+    }else{
+      clusters.push({id:clusters.length+1,label:r.query||toks.slice(0,3).join(" "),tokens:[...toks],items:[{...r,_idx:idx,_sim:1}]});
+    }
+  });
+  const out=[];
+  clusters.forEach(cl=>{
+    const winner=[...cl.items].sort((a,b)=>(b.clicks*2+b.impressions*0.05-b.position*5)-(a.clicks*2+a.impressions*0.05-a.position*5))[0];
+    cl.items.forEach(item=>{
+      const isWinner=item._idx===winner._idx;
+      let risk=12,action="Keep Winner";
+      if(cl.items.length>1){
+        const posPen=item.position>0?Math.min(25,item.position*1.5):10;
+        risk=Math.round(Math.min(98,Math.max(28,(item._sim||0.5)*65+posPen+(cl.items.length>2?12:0))));
+        if(!isWinner)action=risk>=70?"301 Redirect":"Merge / Canonical";
+      }
+      out.push({...item,clusterId:cl.id,cluster:cl.label,clusterSize:cl.items.length,winnerUrl:winner.url,bucket:classifyBucket(item.url),risk,action,isWinner});
+    });
+  });
+  return out;
+}
+
+function renderKPIs(){
+  const total=state.analyzed.length;
+  const flagged=state.analyzed.filter(r=>r.risk>=40).length;
+  const clusters=new Set(state.analyzed.filter(r=>r.clusterSize>1).map(r=>r.clusterId)).size;
+  const high=state.analyzed.filter(r=>r.risk>=70).length;
+  const avg=total?Math.round(state.analyzed.reduce((a,b)=>a+b.risk,0)/total):0;
+  const lost=state.analyzed.filter(r=>!r.isWinner&&r.risk>=40).reduce((a,b)=>a+b.clicks,0);
+  $("kpi-total").textContent=total+" / "+flagged;
+  $("kpi-clusters").textContent=clusters;
+  $("kpi-high").textContent=high;
+  $("kpi-risk").textContent=avg+"%";
+  $("kpi-clicks").textContent=Math.round(lost).toLocaleString();
+}
+
+function renderTable(){
+  const tb=$("results-tbody");tb.textContent="";
+  const list=state.analyzed.filter(r=>state.filter==="high"?r.risk>=70:state.filter==="med"?r.risk>=40&&r.risk<70:state.filter==="ok"?r.risk<40:true);
+  if(!list.length){
+    const tr=document.createElement("tr"),td=document.createElement("td");
+    td.colSpan=9;td.textContent="No pages match this filter.";td.style.color="var(--cr-muted)";
+    tr.appendChild(td);tb.appendChild(tr);return;
+  }
+  list.forEach(r=>{
+    const tr=document.createElement("tr");
+    if(r.uid===state.selectedUid)tr.className="selected";
+    tr.onclick=()=>{state.selectedUid=r.uid;selectRow(r);renderTable();};
+    const mk=(txt,cls,edit,field)=>{
+      const td=document.createElement("td");td.textContent=txt;if(cls)td.className=cls;
+      if(edit){
+        td.contentEditable="true";
+        td.onblur=()=>{
+          const row=state.rows.find(x=>x.uid===r.uid);
+          const next=td.textContent.trim();
+          if(row&&row[field]!==next){
+            state.undoStack.push(JSON.stringify(state.rows));state.redoStack=[];
+            row[field]=next;state.analyzed=clusterAndScore(state.rows);
+            saveLocal();renderAll();
+          }
+        };
+      }
+      return td;
+    };
+    tr.appendChild(mk("#"+r.clusterId+" "+r.cluster));
+    tr.appendChild(mk(r.query,"",true,"query"));
+    tr.appendChild(mk(r.url,"",true,"url"));
+    const tdSrc=document.createElement("td");
+    const sb=document.createElement("span");
+    const unv=String(r.source||"").toLowerCase().includes("sitemap");
+    sb.className=unv?"cr-badge--warn":"cr-badge--ok";
+    sb.textContent=unv?"Unverified Inlinks":r.source;
+    tdSrc.appendChild(sb);tr.appendChild(tdSrc);
+    tr.appendChild(mk(String(r.clicks),"tabular"));
+    tr.appendChild(mk(String(r.impressions),"tabular"));
+    tr.appendChild(mk(r.position?r.position.toFixed(1):"-","tabular"));
+    const tdR=document.createElement("td"),b=document.createElement("span");
+    b.className=r.risk>=70?"cr-badge--err":r.risk>=40?"cr-badge--warn":"cr-badge--ok";
+    b.textContent=r.risk+"%";tdR.appendChild(b);tr.appendChild(tdR);
+    tr.appendChild(mk(r.action));
+    tb.appendChild(tr);
+  });
+  const active=list.find(x=>x.uid===state.selectedUid)||list[0];
+  state.selectedUid=active.uid;selectRow(active);
+}
+
+function selectRow(r){
+  $("diff-meta").textContent="Group #"+r.clusterId+" ("+r.clusterSize+" pages) — Winner: "+r.winnerUrl+" ["+r.bucket+"]";
+  $("diff-before").textContent="Page: "+r.url+"\nTopic: \""+r.query+"\"\nClicks: "+r.clicks+" | Impressions: "+r.impressions+" | Pos: "+r.position+"\nAI Split Risk: "+r.risk+"% ("+r.source+")";
+  let path=r.url;try{path=new URL(r.url).pathname;}catch(e){}
+  if(r.isWinner){
+    $("diff-after").textContent='<!-- Keep as primary page -->\n<link rel="canonical" href="'+r.winnerUrl+'">\n<!-- Move unique notes from overlapping pages here. -->';
+  }else if(r.risk>=70){
+    $("diff-after").textContent="# Apache (.htaccess)\nRedirect 301 "+path+" "+r.winnerUrl+"\n\n# Nginx\nrewrite ^"+path+"$ "+r.winnerUrl+" permanent;";
+  }else{
+    $("diff-after").textContent='<link rel="canonical" href="'+r.winnerUrl+'">';
+  }
+}
+
+function applyView(){
+  const ws=$("workspace"),ap=$("analyzer-pane"),sp=$("sheet-pane");
+  ws.className="workspace"+(state.view==="split"?" split":"");
+  ap.style.display=state.view==="sheet"?"none":"block";
+  sp.style.display=state.view==="analyzer"?"none":"block";
+  document.querySelectorAll(".view-btn").forEach(b=>{
+    const on=b.dataset.view===state.view;
+    b.classList.toggle("active",on);b.setAttribute("aria-pressed",on?"true":"false");
+  });
+}
+
+function postResize(){
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{if(window.parent)window.parent.postMessage({type:"convrank:resize",height:document.body.scrollHeight},"*");},80);
+}
+
+function renderAll(){renderKPIs();renderTable();applyView();postResize();}
+
+function saveLocal(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({rows:state.rows,theme:document.documentElement.dataset.theme,view:state.view}));}catch(e){}
+}
+
+function setStepper(activeIdx){
+  const st=$("scan-stepper");st.classList.toggle("active",activeIdx>=0);
+  ["step-1","step-2","step-3","step-4"].forEach((id,i)=>{
+    const el=$(id);el.className="step-chip"+(i<activeIdx?" done":i===activeIdx?" cur":"");
+  });
+}
+
+function runScan(){
+  if(state.scanning)return;
+  const parsed=parseCSV($("paste-input").value.trim());
+  if(!parsed.length){
+    setStatus("No valid rows","err");
+    $("state-banner").innerHTML='<span><strong>Check Input:</strong> Paste at least one URL or load the sample data.</span><span class="cr-badge--err">Retry</span>';
+    return;
+  }
+  state.scanning=true;
+  const wrap=$("app-progress-wrap"),bar=$("app-progress");
+  wrap.style.display="block";bar.style.width="18%";setStepper(0);setStatus("Scanning...","warn");
+  const stages=[[240,48,1],[520,76,2],[780,94,3]];
+  stages.forEach(([ms,pct,step])=>setTimeout(()=>{if(state.scanning){bar.style.width=pct+"%";setStepper(step);}},ms));
+  setTimeout(()=>{
+    state.undoStack.push(JSON.stringify(state.rows));state.redoStack=[];
+    state.rows=parsed;state.analyzed=clusterAndScore(state.rows);
+    saveLocal();renderAll();
+    bar.style.width="100%";setStepper(4);
+    const groups=new Set(state.analyzed.filter(r=>r.clusterSize>1).map(r=>r.clusterId)).size;
+    setStatus("Done ("+state.analyzed.length+" pages)","ok");
+    $("state-banner").innerHTML='<span><strong>Scan Complete:</strong> '+state.analyzed.length+' pages checked, '+groups+' topic overlaps found.</span><span class="cr-badge--ok">Double-Check Before Publishing</span>';
+    const pop=$("scan-complete-popup");
+    $("scan-popup-msg").textContent=state.analyzed.length+" pages grouped in ~1s.";
+    pop.style.display="block";
+    setTimeout(()=>{pop.style.display="none";wrap.style.display="none";bar.style.width="0%";setStepper(-1);state.scanning=false;},1800);
+  },960);
+}
+
+function build5TabData(){
+  const blog=state.analyzed.filter(r=>r.bucket==="Blog");
+  const imp=state.analyzed.filter(r=>r.bucket!=="Blog");
+  const tab1=[["Metric","Value"],["Total Pages",state.analyzed.length],["Flagged (>=40%)",state.analyzed.filter(r=>r.risk>=40).length],["High Risk (>=70%)",state.analyzed.filter(r=>r.risk>=70).length],["Sitemap-Only Rows",state.analyzed.filter(r=>String(r.source).toLowerCase().includes("sitemap")).length]];
+  const tab2=[["Group","Priority","Recommended Action"],["Overlapping Clusters",state.analyzed.some(r=>r.risk>=70)?"High":"Normal","Review Tab 4 & Tab 5"]];
+  const tab3=[["URL","Bucket","Source","Clicks","Status"],...imp.map(r=>[r.url,r.bucket,r.source,r.clicks,r.action])];
+  const tab4=[["URL","Topic","Group","Clicks","Impressions","Risk %","Next Move"],...imp.map(r=>[r.url,r.query,r.cluster,r.clicks,r.impressions,r.risk,r.action])];
+  const tab5=[["URL","Topic","Group","Clicks","Impressions","Risk %","Next Move"],...blog.map(r=>[r.url,r.query,r.cluster,r.clicks,r.impressions,r.risk,r.action])];
+  return{tab1,tab2,tab3,tab4,tab5};
+}
+
+function downloadBlob(content,name,mime){
+  const a=document.createElement("a"),blob=new Blob([content],{type:mime});
+  a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1200);
+}
+
+async function handleExport(){
+  const fmt=$("export-format").value;
+  if(fmt==="csv"){
+    const rows=[["Group","Topic","URL","Source","Clicks","Impressions","Position","Risk %","Next Move"],...state.analyzed.map(r=>[r.cluster,r.query,r.url,r.source,r.clicks,r.impressions,r.position,r.risk,r.action])];
+    downloadBlob("\uFEFF"+rows.map(r=>r.map(escCsv).join(",")).join("\n"),"semantic-cannibalization-audit.csv","text/csv;charset=utf-8");
+  }else if(fmt==="json"){
+    downloadBlob(JSON.stringify({schema:"cr_handoff_v1",app:"WEB-NEW-20",updated:"2026-12-21",data:state.analyzed},null,2),"convrank-cannibalization-handoff.json","application/json");
+  }else if(fmt==="pdf"){
+    window.print();
+  }else{
+    if(!window.XLSX){
+      try{await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+      catch(e){setStatus("Offline fallback: CSV exported","warn");$("export-format").value="csv";return handleExport();}
+    }
+    const wb=XLSX.utils.book_new(),d=build5TabData();
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(d.tab1),"1_Summary");
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(d.tab2),"2_Checklist");
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(d.tab3),"3_Important_Status");
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(d.tab4),"4_Important_Results");
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(d.tab5),"5_All_Blog_Pages");
+    XLSX.writeFile(wb,"semantic-cannibalization-5tab-audit.xlsx");
+  }
+}
+
+function proxiedUrl(target){
+  const p=$("proxy-url").value.trim();
+  return p?p+encodeURIComponent(target):target;
+}
+
+async function fetchTextSafe(target){
+  const res=await fetch(proxiedUrl(target));
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  return res.text();
+}
+
+function extractLocsFromXml(xmlText,depth){
+  const doc=new DOMParser().parseFromString(xmlText,"application/xml");
+  const sitemaps=[...doc.querySelectorAll("sitemap > loc")].map(n=>n.textContent.trim()).filter(Boolean).slice(0,5);
+  const urls=[...doc.querySelectorAll("url > loc")].map(n=>n.textContent.trim()).filter(Boolean);
+  return{sitemaps,urls,depth};
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn=>btn.onclick=()=>{
+  document.querySelectorAll(".tab-btn").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-selected","false");});
+  document.querySelectorAll(".tab-pane").forEach(p=>p.classList.remove("active"));
+  btn.classList.add("active");btn.setAttribute("aria-selected","true");
+  $(btn.dataset.tab).classList.add("active");
+});
+document.querySelectorAll(".view-btn").forEach(btn=>btn.onclick=()=>{state.view=btn.dataset.view;saveLocal();applyView();});
+document.querySelectorAll(".filter-btn").forEach(btn=>btn.onclick=()=>{
+  document.querySelectorAll(".filter-btn").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-pressed","false");});
+  btn.classList.add("active");btn.setAttribute("aria-pressed","true");
+  state.filter=btn.dataset.filter;renderTable();
+});
+$("theme-select").onchange=e=>{document.documentElement.dataset.theme=e.target.value;saveLocal();};
+$("byok-key").oninput=e=>{byokRamKey=e.target.value;$("byok-state").textContent=byokRamKey?"RAM: Active":"RAM: Off";};
+$("btn-analyze").onclick=runScan;
+$("btn-download").onclick=handleExport;
+$("btn-sample").onclick=()=>{$("paste-input").value=SAMPLE_CSV;runScan();};
+$("btn-reset").onclick=()=>{state.rows=[];state.analyzed=[];state.selectedUid=null;$("paste-input").value="";renderAll();setStatus("Reset","ok");};
+$("btn-undo").onclick=()=>{if(!state.undoStack.length)return;try{state.redoStack.push(JSON.stringify(state.rows));state.rows=JSON.parse(state.undoStack.pop());state.analyzed=clusterAndScore(state.rows);saveLocal();renderAll();}catch(e){setStatus("Undo skipped","warn");}};
+$("btn-redo").onclick=()=>{if(!state.redoStack.length)return;try{state.undoStack.push(JSON.stringify(state.rows));state.rows=JSON.parse(state.redoStack.pop());state.analyzed=clusterAndScore(state.rows);saveLocal();renderAll();}catch(e){setStatus("Redo skipped","warn");}};
+$("btn-copy-fix").onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText($("diff-after").textContent);setStatus("Fix copied","ok");};
+$("btn-copy-tsv").onclick=()=>{
+  const tsv=[["Group","Topic","URL","Source","Clicks","Impressions","Pos","Risk","Action"].join("\t"),...state.analyzed.map(r=>[r.cluster,r.query,r.url,r.source,r.clicks,r.impressions,r.position,r.risk,r.action].join("\t"))].join("\n");
+  if(navigator.clipboard)navigator.clipboard.writeText(tsv);setStatus("Table copied","ok");
+};
+$("cr-share-btn").onclick=()=>{
+  const bytes=new TextEncoder().encode(JSON.stringify({app:"WEB-NEW-20",count:state.rows.length}));
+  let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));
+  const link=location.href.split("#")[0]+"#handoff="+encodeURIComponent(btoa(bin));
+  if(navigator.clipboard)navigator.clipboard.writeText(link);setStatus("Share link copied","ok");
+};
+
+const dz=$("dropzone"),cf=$("csv-file");
+dz.onclick=()=>cf.click();
+dz.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")cf.click();};
+dz.ondragover=e=>{e.preventDefault();dz.classList.add("drag");};
+dz.ondragleave=()=>dz.classList.remove("drag");
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove("drag");if(e.dataTransfer.files[0])readFile(e.dataTransfer.files[0]);};
+cf.onchange=e=>{if(e.target.files[0])readFile(e.target.files[0]);};
+function readFile(f){const r=new FileReader();r.onload=ev=>{$("paste-input").value=String(ev.target.result||"");runScan();};r.readAsText(f);}
+
+$("btn-fetch-site").onclick=async()=>{
+  const rawUrl=$("fetch-url").value.trim(),st=$("fetch-status");
+  if(!/^https?:\/\//i.test(rawUrl)){st.textContent="Enter a valid https:// URL.";return;}
+  const origin=rawUrl.replace(/\/$/,"");
+  st.textContent="Checking robots.txt & sitemap...";
+  const found=new Set();
+  const sitemaps=new Set([origin+"/sitemap.xml"]);
+  try{
+    const robots=await fetchTextSafe(origin+"/robots.txt");
+    robots.split(/\r?\n/).forEach(line=>{const m=line.match(/^sitemap:\s*(\S+)/i);if(m)sitemaps.add(m[1].trim());});
+  }catch(e){}
+  let loadedFromXml=false;
+  for(const sm of [...sitemaps].slice(0,4)){
+    try{
+      const parsed=extractLocsFromXml(await fetchTextSafe(sm),0);
+      parsed.urls.forEach(u=>found.add(u));
+      for(const sub of parsed.sitemaps){
+        try{extractLocsFromXml(await fetchTextSafe(sub),1).urls.forEach(u=>found.add(u));}catch(e){}
+      }
+      loadedFromXml=true;
+    }catch(e){}
+  }
+  if(!loadedFromXml){
+    try{
+      const html=await fetchTextSafe(rawUrl);
+      const doc=new DOMParser().parseFromString(html,"text/html");
+      doc.querySelectorAll("a[href]").forEach(a=>{
+        try{const u=new URL(a.getAttribute("href"),origin);if(u.origin===new URL(origin).origin)found.add(u.href.split("#")[0]);}catch(e){}
+      });
+    }catch(err){
+      st.textContent="Blocked by CORS/WAF ("+err.message+"). Add a proxy URL or paste pages/CSV below.";return;
+    }
+  }
+  const list=[...found].slice(0,100);
+  if(!list.length){st.textContent="No URLs found. Paste pages or upload a CSV.";return;}
+  $("paste-input").value="url,topic,title,clicks,impressions,position,source\n"+list.map(u=>u+","+tokenize(u).slice(0,3).join(" ")+",,0,0,0,Sitemap-Only (Unverified Inlinks)").join("\n");
+  st.textContent="Extracted "+list.length+" URLs (tagged Unverified Inlinks).";
+  runScan();
+};
+
+window.addEventListener("message",e=>{
+  if(e.data&&e.data.type==="convrank:theme"&&e.data.theme){
+    document.documentElement.dataset.theme=e.data.theme;$("theme-select").value=e.data.theme;
+  }
+});
+
+try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+  if(saved){
+    if(saved.theme){document.documentElement.dataset.theme=saved.theme;$("theme-select").value=saved.theme;}
+    if(saved.view)state.view=saved.view;
+  }
+}catch(e){}
+$("paste-input").value=SAMPLE_CSV;
+state.rows=parseCSV(SAMPLE_CSV);
+state.analyzed=clusterAndScore(state.rows);
+renderAll();
+if(window.parent)window.parent.postMessage({type:"convrank:ready",app:"WEB-NEW-20"},"*");
+if(window.ResizeObserver)new ResizeObserver(postResize).observe(document.body);
+})();
+</script>
+</body>
+</html>

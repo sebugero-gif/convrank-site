@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" data-cr-theme="slate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<title>AI Search Crawler Robots txt Directives Auditor | ConvRank</title>
+<meta name="description" content="Alternative to TechnicalSEO &amp; Cloudflare Bot Analytics. Audit GPTBot, OAI-SearchBot, ClaudeBot &amp; PerplexityBot robots.txt rules.">
+<link rel="canonical" href="https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor">
+<link rel="icon" type="image/x-icon" href="https://www.convrank.com/assets/brand/convrank-logo.ico">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/convrank-logo.svg">
+<link rel="apple-touch-icon" href="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Search Crawler Robots txt Directives Auditor | ConvRank">
+<meta property="og:description" content="Alternative to TechnicalSEO &amp; Cloudflare Bot Analytics. Audit AI crawler permissions, crawl-delay impacts, and generate patched robots.txt files.">
+<meta property="og:url" content="https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor">
+<meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Search Crawler Robots txt Directives Auditor | ConvRank">
+<meta name="twitter:description" content="Check if robots.txt is blocking ChatGPT, Claude, or Perplexity and download a clean patched robots.txt.">
+<meta name="twitter:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<link rel="stylesheet" href="/shared/layout.css">
+<script id="convrank-schema" type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.convrank.com/#website","url":"https://www.convrank.com/","name":"ConvRank"},{"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/","logo":{"@type":"ImageObject","url":"https://www.convrank.com/assets/brand/convrank-logo.png"},"sameAs":["https://www.facebook.com/convrank","https://x.com/ConvRank","https://www.linkedin.com/company/convrank/","https://t.me/convrank"]},{"@type":"Person","@id":"https://www.convrank.com/#carlo","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/","sameAs":["https://www.linkedin.com/in/sebugero/"],"jobTitle":"SEO Project Manager Technical Specialist"},{"@type":"BreadcrumbList","@id":"https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},{"@type":"ListItem","position":2,"name":"SEO Software","item":"https://www.convrank.com/seo-software-hub"},{"@type":"ListItem","position":3,"name":"AI Search Crawler Robots txt Directives Auditor","item":"https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor"}]},{"@type":["SoftwareApplication","WebApplication"],"@id":"https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor#app","name":"AI Search Crawler Robots txt Directives Auditor","applicationCategory":"SEO Software","operatingSystem":"Web Browser","url":"https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor","dateModified":"2026-12-26","author":{"@id":"https://www.convrank.com/#carlo"},"publisher":{"@id":"https://www.convrank.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"Article","@id":"https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor#article","headline":"AI Search Crawler Robots txt Directives Auditor","description":"Alternative to TechnicalSEO & Cloudflare Bot Analytics. Audit GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, and Google-Extended directives.","mainEntityOfPage":"https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor","datePublished":"2026-12-13","dateModified":"2026-12-26","author":{"@id":"https://www.convrank.com/#carlo"},"publisher":{"@id":"https://www.convrank.com/#org"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".bluf-summary","#faq-grid summary"]}},{"@type":"FAQPage","@id":"https://www.convrank.com/ai-search-crawler-robots-txt-directives-auditor#faq","mainEntity":[{"@type":"Question","name":"Why do accidental robots.txt blocks hurt AI search visibility?","acceptedAnswer":{"@type":"Answer","text":"AI answer engines rely on distinct crawlers such as OAI-SearchBot, ClaudeBot, and PerplexityBot to retrieve and cite current web pages. A blanket Disallow: / rule or legacy bot-blocker can silently remove your pages from AI citations even while Googlebot continues indexing."}},{"@type":"Question","name":"What is the difference between GPTBot and OAI-SearchBot?","acceptedAnswer":{"@type":"Answer","text":"OpenAI separates model-training crawlers (GPTBot) from real-time search citation crawlers (OAI-SearchBot). Managing them in distinct User-agent blocks lets publishers control training preferences without losing search visibility in ChatGPT."}},{"@type":"Question","name":"What crawl-delay value is generally considered safe for AI crawlers?","acceptedAnswer":{"@type":"Answer","text":"Most modern content sites and CDNs run best with no Crawl-delay or a minimal delay (0 to 1 second) for verified AI search bots. Delays of 5 to 10+ seconds can throttle discovery on large catalogs and stall fresh page citations."}},{"@type":"Question","name":"Does Google-Extended affect standard Google Search rankings?","acceptedAnswer":{"@type":"Answer","text":"No. Google-Extended is a standalone robots.txt token that controls whether content is used to improve Gemini models and Vertex AI, whereas standard Google Search crawling and indexing are governed by Googlebot."}},{"@type":"Question","name":"In the worked example, why did removing Crawl-delay: 5 matter alongside allowing GPTBot?","acceptedAnswer":{"@type":"Answer","text":"Even when a bot is allowed, a 5-second crawl delay caps requests to roughly 12 pages per minute. For a 1,000-page site, that slows a full pass to nearly 83 minutes, delaying updates to newly published articles and product pages."}},{"@type":"Question","name":"Where should the Sitemap: directive be placed inside robots.txt?","acceptedAnswer":{"@type":"Answer","text":"Place Sitemap: https://yourdomain.com/sitemap.xml on its own line (typically near the bottom of robots.txt) using an absolute HTTPS URL so every compliant crawler can locate your canonical URL index."}},{"@type":"Question","name":"Why do WordPress or Shopify sites sometimes show conflicting AI bot rules?","acceptedAnswer":{"@type":"Answer","text":"Managed platforms and SEO plugins often inject virtual robots.txt rules or CDN firewall policies independently. Always inspect the live HTTP response for /robots.txt and any X-Robots-Tag headers rather than assuming a static file controls access."}},{"@type":"Question","name":"Can an HTTP X-Robots-Tag header override an Allow rule in robots.txt?","acceptedAnswer":{"@type":"Answer","text":"Yes. Allowing a crawler in robots.txt only grants permission to fetch the page. If the server responds with X-Robots-Tag: noindex, compliant search and AI crawlers will still omit the URL from indexing and citations."}},{"@type":"Question","name":"How are the directive rules and benchmarks in this guide verified?","acceptedAnswer":{"@type":"Answer","text":"Every user-agent directive and behavior rule is cross-checked against official crawler documentation from OpenAI, Anthropic, Perplexity, and Google Search Essentials, paired with 16+ years of technical SEO audit practice."}},{"@type":"Question","name":"How does this auditor compare as an alternative to TechnicalSEO and Cloudflare Bot Analytics?","acceptedAnswer":{"@type":"Answer","text":"Free legacy testers like TechnicalSEO focus primarily on Googlebot syntax, while Cloudflare Bot Analytics targets enterprise edge-log inspection. This tool bridges the gap by auditing AI-specific crawlers, crawl-delay bottlenecks, and patched snippets in one client-side workflow."}}]}]}
+</script>
+<style>
+:root{--cr-bg:#0F172A;--cr-surface:#1E293B;--cr-surface2:#0B1220;--cr-border:#334155;--cr-text:#F1F5F9;--cr-muted:#94A3B8;--cr-accent:#38BDF8;--cr-ok:#22C55E;--cr-warn:#F59E0B;--cr-err:#EF4444;--cr-r:12px}
+[data-cr-theme="graphite"]{--cr-bg:#141417;--cr-surface:#1F2024;--cr-surface2:#0D0E10;--cr-border:#34373E;--cr-text:#F4F4F5;--cr-muted:#A1A1AA;--cr-accent:#60A5FA}
+[data-cr-theme="light"]{--cr-bg:#F8FAFC;--cr-surface:#FFFFFF;--cr-surface2:#F1F5F9;--cr-border:#CBD5E1;--cr-text:#0F172A;--cr-muted:#475569;--cr-accent:#0284C7}
+*{box-sizing:border-box}
+html,body,main,#web-app-shell{overflow-x:clip;margin:0;padding:0}
+body{background:var(--cr-bg);color:var(--cr-text);font:15px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--cr-accent);text-decoration:none}a:hover{text-decoration:underline}
+#article-main{max-width:1200px;margin:0 auto;padding:16px}
+#cr-breadcrumb{font-size:12px;color:var(--cr-muted);display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.cr-hero-frosted{position:relative;padding:28px 24px;border-radius:16px;border:1px solid var(--cr-border);background:radial-gradient(circle at 12% 20%,rgba(56,189,248,.18),transparent 45%),linear-gradient(135deg,var(--cr-surface),var(--cr-surface2));margin-bottom:18px;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.cr-hero-eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--cr-accent);margin-bottom:8px;text-transform:uppercase}
+.cr-hero-frosted h1{margin:0 0 8px;font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.02em}
+.cr-hero-byline{margin:0 0 14px;font-size:13px;color:var(--cr-muted)}
+.hero-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hero-follow-label{font-size:12px;font-weight:600;color:var(--cr-muted);margin-right:2px}
+.social-btn{width:36px;height:36px;border-radius:10px;background:#0f172a;border:1px solid var(--cr-border);display:inline-flex;align-items:center;justify-content:center;color:#94a3b8;transition:all .15s ease}
+.social-btn:hover{color:#f8fafc;border-color:#38bdf8;text-decoration:none}
+.social-btn svg{width:17px;height:17px;fill:currentColor}
+.hero-divider{width:1px;height:24px;background:var(--cr-border);margin:0 4px}
+#cr-article-share-btn{min-width:44px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cr-border);background:#0f172a;color:#f8fafc;font:600 13px/1 system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#cr-article-share-btn:hover{border-color:#38bdf8}
+#intro-bluf-tldr{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:16px 18px;margin-bottom:16px}
+.bluf-summary{margin:0 0 14px;font-size:15px}
+.tldr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:760px){.tldr-grid{grid-template-columns:1fr}}
+.tldr-card{background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:10px;padding:12px;font-size:13px}
+#h2-toc{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px;padding:10px 12px;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;font-size:12px}
+#h2-toc a{padding:4px 8px;border-radius:6px;background:var(--cr-surface2);border:1px solid var(--cr-border);color:var(--cr-text)}
+#web-app-shell{width:100%;max-width:1400px;margin:0 auto 10px;box-sizing:border-box;min-height:clamp(560px,70vh,860px);border:1px solid var(--cr-border);border-radius:12px;background:var(--cr-surface2)}
+#client-privacy-note{font-size:12px;color:var(--cr-muted);margin:6px 0 24px;text-align:center}
+#seo-article-body h2{font-size:22px;margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--cr-border);letter-spacing:-.01em}
+.cr-table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--cr-border);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--cr-surface)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
+th{background:var(--cr-surface2);font-weight:700}
+pre.cr-code{background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:10px;padding:12px;overflow-x:auto;font:12.5px/1.5 ui-monospace,monospace;color:var(--cr-text)}
+.cr-svg-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:16px;margin:16px 0}
+.cr-print-hidden{margin:22px 0;padding:14px 16px;background:var(--cr-surface);border:1px dashed var(--cr-border);border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px}
+#faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 24px}
+@media(max-width:860px){#faq-grid{grid-template-columns:1fr}}
+#faq-grid details{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:10px 14px}
+#faq-grid summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+#faq-grid p{margin:6px 0 2px;font-size:13px;color:var(--cr-muted)}
+#related-apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+.rel-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:12px;display:block}
+#shareFallbackModal{display:none;position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:16px}
+#shareFallbackModal .modal-box{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;max-width:440px;width:100%;padding:16px;display:flex;flex-direction:column;gap:12px}
+#shareFallbackModal .share-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media print{.cr-print-hidden,.hero-actions,#h2-toc,#shareFallbackModal{display:none!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="article-main">
+  <nav id="cr-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.convrank.com/">Home</a><span>&rsaquo;</span>
+    <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a><span>&rsaquo;</span>
+    <span>AI Search Crawler Robots txt Directives Auditor</span>
+  </nav>
+
+  <section id="hero-banner" class="cr-hero-frosted">
+    <span class="cr-hero-eyebrow">ConvRank Free SEO Software &bull; WEB-008 &bull; v2.1</span>
+    <h1>AI Search Crawler Robots txt Directives Auditor</h1>
+    <p class="cr-hero-byline">By <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> (16+ Years in SEO) &bull; Last Verified: 2026-12-26 &bull; Free Online ($0 &bull; Unlocked)</p>
+    <div class="hero-actions">
+      <span class="hero-follow-label">Follow:</span>
+      <a class="social-btn" href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Facebook"><svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
+      <a class="social-btn" href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on X"><svg viewBox="0 0 24 24"><path d="M18.2 3H21l-6.1 7L22 21h-5.6l-4.4-5.7L7 21H4.2l6.5-7.5L3 3h5.7l4 5.3L18.2 3z"/></svg></a>
+      <a class="social-btn" href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.5 8H3.8v11h2.7V8zm-1.4-4.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM20.2 12.6c0-3-1.6-4.8-4.2-4.8-1.4 0-2.4.7-2.8 1.5V8h-2.7v11h2.7v-6c0-1.5.8-2.4 2-2.4s1.8.8 1.8 2.4V19h2.7l.5-6.4z"/></svg></a>
+      <a class="social-btn" href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Telegram"><svg viewBox="0 0 24 24"><path d="M21.4 4.6 3.5 11.5c-.9.3-.9 1.6.1 1.9l4.5 1.4 1.7 5.2c.3.8 1.3 1 1.9.4l2.7-2.6 4.7 3.4c.7.5 1.7.1 1.9-.7L23 6c.2-1-.7-1.7-1.6-1.4z"/></svg></a>
+      <span class="hero-divider" aria-hidden="true"></span>
+      <button id="cr-article-share-btn" data-cr-share type="button" aria-label="Share article">&#128228; Share</button>
+    </div>
+  </section>
+
+  <section id="intro-bluf-tldr">
+    <p class="bluf-summary"><strong>BLUF:</strong> As a practical alternative to TechnicalSEO and Cloudflare Bot Analytics for directive auditing, this tool checks <code>robots.txt</code> rules and HTTP response headers for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, and Google-Extended, helping site owners fix accidental blocks and crawl-delay bottlenecks before deploying changes.</p>
+    <div class="tldr-grid">
+      <div class="tldr-card"><strong>1. Problem:</strong> Accidental <code>Disallow: /</code> rules or strict crawl delays silently block AI search engines from citing your content.</div>
+      <div class="tldr-card"><strong>2. Scan:</strong> Paste your live <code>robots.txt</code> and optional response headers to evaluate 6 core crawlers and sitemap references.</div>
+      <div class="tldr-card"><strong>3. Answer:</strong> Copy a clean, patched <code>robots.txt</code> snippet and export a 5-tab audit report directly from your browser.</div>
+    </div>
+  </section>
+
+  <nav id="h2-toc" aria-label="Article Sections">
+    <a href="#module-specs">Module Specs</a>
+    <a href="#benefits-matrix">Benefits &amp; Solutions</a>
+    <a href="#competitors">vs. Paid SaaS</a>
+    <a href="#diagram">Audit Pipeline</a>
+    <a href="#worked-example">Worked Example</a>
+    <a href="#checklist">5-Step Checklist</a>
+    <a href="#methodology">Methodology &amp; Workbook</a>
+    <a href="#benchmarks">Crawler Benchmarks</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <a href="#glossary">Glossary</a>
+    <a href="#faq-section">FAQs</a>
+  </nav>
+
+  <section id="web-app-shell" style="width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;min-height:clamp(560px,70vh,860px);">
+    <iframe src="/apps/ai-search-crawler-robots-txt-directives-auditor.html" title="AI Search Crawler Robots txt Directives Auditor Web App" loading="lazy" style="width:100%;min-height:clamp(560px,70vh,860px);border:0;border-radius:12px;"></iframe>
+  </section>
+  <p id="client-privacy-note">100% client-side execution &mdash; your <code>robots.txt</code> rules, server header logs, and patched snippets are processed locally in your browser with zero server uploads.</p>
+
+  <article id="seo-article-body">
+    <h2 id="module-specs">App Module Specifications &amp; Architecture</h2>
+    <p>WEB-008 separates rule parsing, header inspection, and patch generation into deterministic client-side stages. Teams can verify AI bot permissions without granting third-party services access to origin servers or CDN dashboards.</p>
+    <div class="cr-table-wrap">
+      <table>
+        <thead><tr><th>Module</th><th>Key Inputs</th><th>Logic</th><th>Output</th></tr></thead>
+        <tbody>
+          <tr><td>Directive Parser</td><td><code>/robots.txt</code> URL or raw text</td><td>Splits <code>User-agent</code>, <code>Allow</code>, <code>Disallow</code>, <code>Crawl-delay</code>, and <code>Sitemap</code></td><td>Structured bot rule groups</td></tr>
+          <tr><td>AI Bot Access Matrix</td><td>Parsed groups + default <code>*</code> fallback</td><td>Evaluates GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended</td><td>Allowed / Blocked / Throttled matrix</td></tr>
+          <tr><td>Header Inspector</td><td>Optional HTTP response headers</td><td>Flags <code>X-Robots-Tag: noindex</code> or restrictive cache directives</td><td>Header Audit Log</td></tr>
+          <tr><td>Patch Generator</td><td>Audit findings + sitemap URL</td><td>Builds balanced rules preserving standard Googlebot access</td><td>Copy-ready <code>robots.txt</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="benefits-matrix">Benefits, Common Problems &amp; Practical Solutions</h2>
+    <p>AI visibility gaps frequently stem from outdated boilerplate files copied from older CMS setups. Auditing directives alongside HTTP headers uncovers silent blocks that never trigger standard Search Console coverage errors.</p>
+    <div class="cr-table-wrap">
+      <table>
+        <thead><tr><th>Common Problem</th><th>Why It Hurts AI Search</th><th>Auditor Solution</th></tr></thead>
+        <tbody>
+          <tr><td>Blanket AI bot disallows</td><td>Prevents ChatGPT, Claude, and Perplexity from citing your brand</td><td>Flags exact blocked user-agents immediately</td></tr>
+          <tr><td>Aggressive <code>Crawl-delay</code></td><td>Slows discovery on large sites and delays fresh citations</td><td>Estimates crawl-delay bottlenecks</td></tr>
+          <tr><td>Missing <code>Sitemap:</code> line</td><td>Forces crawlers to guess URL hierarchies manually</td><td>Verifies and inserts absolute sitemap URL</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="competitors">ConvRank WEB-008 vs. Legacy Testers &amp; Bot Analytics</h2>
+    <p>Enterprise edge tools excel at blocking malicious scrapers in real time, while traditional SEO testers prioritize Googlebot alone. WEB-008 covers the specific directive audit most publishers need before updating <code>robots.txt</code>.</p>
+    <div class="cr-table-wrap">
+      <table>
+        <thead><tr><th>Capability</th><th>ConvRank WEB-008</th><th>TechnicalSEO</th><th>Cloudflare Bot Analytics</th><th>BrightLocal / Whitespark</th></tr></thead>
+        <tbody>
+          <tr><td>Pricing</td><td>$0 Free Unlocked</td><td>$0 Free</td><td>Enterprise / Paid</td><td>$39+/mo</td></tr>
+          <tr><td>AI Crawler Matrix</td><td>5+ AI bots + Googlebot</td><td>Googlebot-first</td><td>Live traffic logs</td><td>No</td></tr>
+          <tr><td>Patched <code>robots.txt</code></td><td>1-click generator</td><td>Manual</td><td>No</td><td>No</td></tr>
+          <tr><td>Edge Log Blocking</td><td>No (directive-only)</td><td>No</td><td>Yes</td><td>No</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="diagram">How the AI Crawler Directive Pipeline Works</h2>
+    <p>Modern crawlers read <code>robots.txt</code> first, check matching user-agent specificity, and then evaluate page-level or HTTP response headers before indexing content for search or AI answers.</p>
+    <div class="cr-svg-card">
+      <svg viewBox="0 0 820 140" width="100%" role="img" aria-label="4-step AI crawler robots.txt evaluation flow">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#22C55E"/></linearGradient></defs>
+        <rect x="10" y="30" width="175" height="76" rx="10" fill="#0B1220" stroke="#38BDF8" stroke-width="1.5"/>
+        <text x="97" y="62" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="700">1. Fetch /robots.txt</text>
+        <text x="97" y="84" text-anchor="middle" fill="#94A3B8" font-size="11">User-Agent Matching</text>
+        <path d="M185 68 L218 68" stroke="url(#g1)" stroke-width="2.5"/>
+        <rect x="220" y="30" width="175" height="76" rx="10" fill="#0B1220" stroke="#38BDF8" stroke-width="1.5"/>
+        <text x="307" y="62" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="700">2. Check Disallow</text>
+        <text x="307" y="84" text-anchor="middle" fill="#94A3B8" font-size="11">Allow / Crawl-Delay</text>
+        <path d="M395 68 L428 68" stroke="url(#g1)" stroke-width="2.5"/>
+        <rect x="430" y="30" width="175" height="76" rx="10" fill="#0B1220" stroke="#F59E0B" stroke-width="1.5"/>
+        <text x="517" y="62" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="700">3. Inspect Headers</text>
+        <text x="517" y="84" text-anchor="middle" fill="#94A3B8" font-size="11">X-Robots-Tag Check</text>
+        <path d="M605 68 L638 68" stroke="url(#g1)" stroke-width="2.5"/>
+        <rect x="640" y="30" width="170" height="76" rx="10" fill="#0B1220" stroke="#22C55E" stroke-width="1.5"/>
+        <text x="725" y="62" text-anchor="middle" fill="#F1F5F9" font-size="13" font-weight="700">4. Patch &amp; Deploy</text>
+        <text x="725" y="84" text-anchor="middle" fill="#94A3B8" font-size="11">AI + Googlebot Parity</text>
+      </svg>
+    </div>
+
+    <h2 id="worked-example">Worked Example &amp; Copy-Ready Patched Snippet</h2>
+    <p>Consider a site whose <code>robots.txt</code> contains <code>Crawl-delay: 5</code> under <code>User-agent: *</code> alongside explicit <code>Disallow: /</code> blocks for <code>GPTBot</code> and <code>ClaudeBot</code>. Even if the site allows other bots, a 5-second delay caps crawls to roughly 12 pages per minute&mdash;meaning a 1,000-page site takes about 83 minutes for a single pass.</p>
+    <p>Replacing those blocks with explicit <code>Allow: /</code> directives and removing the global crawl delay restores balanced access while keeping admin paths private:</p>
+    <pre class="cr-code">User-agent: *
+Allow: /
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.convrank.com/sitemap.xml</pre>
+
+    <h2 id="checklist">5-Step Non-Technical Deployment Checklist</h2>
+    <ol>
+      <li><strong>Inspect Live Directives:</strong> Open <code>https://yourdomain.com/robots.txt</code> in a browser and paste the full text into Tab 2.</li>
+      <li><strong>Decide Training vs. Search Access:</strong> Choose whether to allow both model-training bots (<code>GPTBot</code>) and live citation bots (<code>OAI-SearchBot</code>, <code>PerplexityBot</code>).</li>
+      <li><strong>Remove Unneeded Crawl Delays:</strong> Drop legacy <code>Crawl-delay</code> lines unless your origin server actively experiences load spikes.</li>
+      <li><strong>Verify Sitemap Line:</strong> Confirm an absolute HTTPS <code>Sitemap:</code> directive points to your live XML sitemap.</li>
+      <li><strong>Confirm HTTP Headers:</strong> Spot-check key landing pages for accidental <code>X-Robots-Tag: noindex</code> headers after deployment.</li>
+    </ol>
+
+    <h2 id="methodology">Methodology, 5-Tab Report Workbook &amp; Testing Proof</h2>
+    <p>All directive evaluations follow official user-agent specifications from OpenAI, Anthropic, Perplexity, and Google Search Essentials. The companion 5-tab audit workbook structures findings into: <strong>Tab 1 (Overall Summary &amp; Recommendations)</strong>, <strong>Tab 2 (Issue Checklist)</strong>, <strong>Tab 3 (Important Pages Status)</strong>, <strong>Tab 4 (Important Page Results &mdash; 1-Row-Per-Error)</strong>, and <strong>Tab 5 (All Blog Pages &mdash; 1-Row-Per-Error)</strong> using a 7-column triage layout (Page Title, URL, Error Type, Before, Criticality, After, Remarks). Last verified December 26, 2026 on standalone build <code>v2.1</code> inside the isolated iframe mount.</p>
+
+    <h2 id="benchmarks">AI Search Crawler Role &amp; Directive Benchmarks</h2>
+    <p>Different AI bots serve distinct purposes. Separating search citation bots from training bots gives publishers granular control without sacrificing referral traffic.</p>
+    <div class="cr-table-wrap">
+      <table>
+        <thead><tr><th>User-Agent</th><th>Organization</th><th>Primary Function</th><th>Recommended Default (Visibility)</th></tr></thead>
+        <tbody>
+          <tr><td><code>OAI-SearchBot</code></td><td>OpenAI</td><td>ChatGPT search indexing &amp; citations</td><td>Allow: /</td></tr>
+          <tr><td><code>GPTBot</code></td><td>OpenAI</td><td>Model training crawls</td><td>Allow or Disallow per policy</td></tr>
+          <tr><td><code>ClaudeBot</code></td><td>Anthropic</td><td>Claude search &amp; retrieval</td><td>Allow: /</td></tr>
+          <tr><td><code>PerplexityBot</code></td><td>Perplexity</td><td>Real-time answer engine citations</td><td>Allow: /</td></tr>
+          <tr><td><code>Google-Extended</code></td><td>Google</td><td>Gemini &amp; Vertex AI control token</td><td>Allow or Disallow per policy</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="troubleshooting">Troubleshooting CMS &amp; CDN Edge Cases</h2>
+    <p>WordPress SEO plugins and Shopify storefronts often generate virtual <code>robots.txt</code> files dynamically; editing a physical file via FTP may have no effect if the CMS overrides it. Similarly, Cloudflare Bot Fight Mode or WAF rules can block AI bots with HTTP 403 responses even when <code>robots.txt</code> explicitly lists <code>Allow: /</code>.</p>
+
+    <h2 id="glossary">Quick AI Crawler Glossary</h2>
+    <ul>
+      <li><strong>User-agent:</strong> The identifier string a crawler sends to match its specific rules inside <code>robots.txt</code>.</li>
+      <li><strong>Crawl-delay:</strong> An optional non-standard directive asking bots to wait N seconds between consecutive requests.</li>
+      <li><strong>X-Robots-Tag:</strong> An HTTP response header that controls indexing (<code>noindex</code>, <code>nofollow</code>) at the server level.</li>
+      <li><strong>Google-Extended:</strong> A control token separating Gemini/AI training preferences from standard Googlebot web search.</li>
+    </ul>
+
+    <h2 id="author-bio">Author Bio &amp; Official Citations</h2>
+    <p><strong>Carlo G. Sebugero</strong> is an SEO Project Manager and Technical Specialist with 16+ years of hands-on experience in technical SEO, crawl hygiene, local search, and AI-search readiness. Founder of <a href="https://www.convrank.com/">ConvRank</a>. Connect on <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">LinkedIn</a>. References: <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro" target="_blank" rel="noopener">Google robots.txt Introduction</a>, <a href="https://platform.openai.com/docs/bots" target="_blank" rel="noopener">OpenAI Crawlers Documentation</a>, and <a href="https://docs.perplexity.ai/docs/perplexitybot" target="_blank" rel="noopener">PerplexityBot Documentation</a>. Explore our <a href="https://www.convrank.com/methodology-verification">Methodology</a>, <a href="https://www.convrank.com/compare-saas-alternatives">SaaS Alternatives</a>, and <a href="https://www.convrank.com/industry-use-cases-workflows">Industry Use Cases</a>.</p>
+  </article>
+
+  <div id="cr-sponsor-strip" class="cr-print-hidden">
+    <span><strong>Sponsor:</strong> Need hands-on AI search readiness or technical SEO audits?</span>
+    <a href="https://t.me/convrank" rel="nofollow sponsored noopener" target="_blank" style="font-weight:700">Connect on Telegram &rarr;</a>
+  </div>
+
+  <section id="faq-section">
+    <h2 style="font-size:22px;margin:24px 0 10px">Frequently Asked Questions</h2>
+    <div id="faq-grid">
+      <details><summary>Q1: Why do accidental robots.txt blocks hurt AI search visibility?</summary><p>AI answer engines rely on distinct crawlers such as OAI-SearchBot, ClaudeBot, and PerplexityBot to retrieve and cite current web pages. A blanket Disallow: / rule or legacy bot-blocker can silently remove your pages from AI citations even while Googlebot continues indexing.</p></details>
+      <details><summary>Q2: What is the difference between GPTBot and OAI-SearchBot?</summary><p>OpenAI separates model-training crawlers (GPTBot) from real-time search citation crawlers (OAI-SearchBot). Managing them in distinct User-agent blocks lets publishers control training preferences without losing search visibility in ChatGPT.</p></details>
+      <details><summary>Q3: What crawl-delay value is generally considered safe for AI crawlers?</summary><p>Most modern content sites and CDNs run best with no Crawl-delay or a minimal delay (0 to 1 second) for verified AI search bots. Delays of 5 to 10+ seconds can throttle discovery on large catalogs and stall fresh page citations.</p></details>
+      <details><summary>Q4: Does Google-Extended affect standard Google Search rankings?</summary><p>No. Google-Extended is a standalone robots.txt token that controls whether content is used to improve Gemini models and Vertex AI, whereas standard Google Search crawling and indexing are governed by Googlebot.</p></details>
+      <details><summary>Q5: In the worked example, why did removing Crawl-delay: 5 matter alongside allowing GPTBot?</summary><p>Even when a bot is allowed, a 5-second crawl delay caps requests to roughly 12 pages per minute. For a 1,000-page site, that slows a full pass to nearly 83 minutes, delaying updates to newly published articles and product pages.</p></details>
+      <details><summary>Q6: Where should the Sitemap: directive be placed inside robots.txt?</summary><p>Place Sitemap: https://yourdomain.com/sitemap.xml on its own line (typically near the bottom of robots.txt) using an absolute HTTPS URL so every compliant crawler can locate your canonical URL index.</p></details>
+      <details><summary>Q7: Why do WordPress or Shopify sites sometimes show conflicting AI bot rules?</summary><p>Managed platforms and SEO plugins often inject virtual robots.txt rules or CDN firewall policies independently. Always inspect the live HTTP response for /robots.txt and any X-Robots-Tag headers rather than assuming a static file controls access.</p></details>
+      <details><summary>Q8: Can an HTTP X-Robots-Tag header override an Allow rule in robots.txt?</summary><p>Yes. Allowing a crawler in robots.txt only grants permission to fetch the page. If the server responds with X-Robots-Tag: noindex, compliant search and AI crawlers will still omit the URL from indexing and citations.</p></details>
+      <details><summary>Q9: How are the directive rules and benchmarks in this guide verified?</summary><p>Every user-agent directive and behavior rule is cross-checked against official crawler documentation from OpenAI, Anthropic, Perplexity, and Google Search Essentials, paired with 16+ years of technical SEO audit practice.</p></details>
+      <details><summary>Q10: How does this auditor compare as an alternative to TechnicalSEO and Cloudflare Bot Analytics?</summary><p>Free legacy testers like TechnicalSEO focus primarily on Googlebot syntax, while Cloudflare Bot Analytics targets enterprise edge-log inspection. This tool bridges the gap by auditing AI-specific crawlers, crawl-delay bottlenecks, and patched snippets in one client-side workflow.</p></details>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="font-size:20px;margin:18px 0 8px">Other Free ConvRank Tools</h2>
+    <div id="related-apps">
+      <a class="rel-card" href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper"><strong>WEB-118: GBP &amp; Local SEO Mentor</strong><div style="font-size:12px;color:var(--cr-muted)">Audit local rankings and Business Profile signals.</div></a>
+      <a class="rel-card" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro"><strong>WEB-116: GTM Studio Mentor</strong><div style="font-size:12px;color:var(--cr-muted)">Tag Manager helper from beginner to pro.</div></a>
+      <a class="rel-card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator"><strong>WEB-007: llms.txt Generator</strong><div style="font-size:12px;color:var(--cr-muted)">Generate /llms.txt &amp; /llms-full.txt files.</div></a>
+      <a class="rel-card" href="https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer"><strong>WEB-002: Multi-Crawler Technical Fixer</strong><div style="font-size:12px;color:var(--cr-muted)">Normalize crawl errors 1 row per URL.</div></a>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<div id="shareFallbackModal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong id="share-modal-title">Share AI Search Crawler Robots txt Directives Auditor</strong>
+      <button type="button" id="close-share-modal" style="min-height:36px;padding:0 10px;border-radius:6px;border:1px solid var(--cr-border);background:var(--cr-surface2);color:var(--cr-text);cursor:pointer">&times;</button>
+    </div>
+    <div class="share-grid">
+      <button type="button" id="copy-share-link" style="min-height:44px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-accent);color:#0F172A;font-weight:700;cursor:pointer">Copy Link</button>
+      <a id="sh-li" target="_blank" rel="noopener" style="min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--cr-border);border-radius:8px">LinkedIn</a>
+      <a id="sh-x" target="_blank" rel="noopener" style="min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--cr-border);border-radius:8px">X (Twitter)</a>
+      <a id="sh-fb" target="_blank" rel="noopener" style="min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--cr-border);border-radius:8px">Facebook</a>
+      <a id="sh-tg" target="_blank" rel="noopener" style="min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--cr-border);border-radius:8px;grid-column:span 2">Telegram</a>
+    </div>
+  </div>
+</div>
+
+<script src="/shared/layout-loader.js" defer></script>
+<script>
+(function(){
+  try{var t=localStorage.getItem('cr-theme');if(t)document.documentElement.setAttribute('data-cr-theme',t);}catch(e){}
+  var btn=document.getElementById('cr-article-share-btn');
+  var modal=document.getElementById('shareFallbackModal');
+  if(btn){
+    btn.addEventListener('click',async function(){
+      var title=document.title;
+      var text=(document.querySelector('meta[name="description"]')||{}).content||'';
+      var url=(document.querySelector('link[rel="canonical"]')||{}).href||window.location.href;
+      if(navigator.share){try{await navigator.share({title:title,text:text,url:url});return;}catch(e){if(e.name==='AbortError')return;}}
+      var enc=encodeURIComponent;
+      document.getElementById('sh-li').href='https://www.linkedin.com/sharing/share-offsite/?url='+enc(url);
+      document.getElementById('sh-x').href='https://twitter.com/intent/tweet?text='+enc(title)+'&url='+enc(url);
+      document.getElementById('sh-fb').href='https://www.facebook.com/sharer/sharer.php?u='+enc(url);
+      document.getElementById('sh-tg').href='https://t.me/share/url?url='+enc(url)+'&text='+enc(title);
+      modal.style.display='flex';
+    });
+  }
+  document.getElementById('close-share-modal').onclick=function(){modal.style.display='none';};
+  document.getElementById('copy-share-link').onclick=function(){
+    var u=(document.querySelector('link[rel="canonical"]')||{}).href||window.location.href;
+    if(navigator.clipboard)navigator.clipboard.writeText(u);
+    this.textContent='Copied!';
+    var self=this;setTimeout(function(){self.textContent='Copy Link';},1500);
+  };
+})();
+<\/script>
+</body>
+</html>

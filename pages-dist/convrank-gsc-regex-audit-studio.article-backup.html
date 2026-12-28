@@ -1,0 +1,7 @@
+# After pasting the v3.5.0 HTML into a temp file or clipboard:
+$html = Get-Clipboard -Raw
+[System.IO.File]::WriteAllText(
+  "$PWD\convrank-gsc-regex-audit-studio.html",
+  $html,
+  (New-Object System.Text.UTF8Encoding($false))
+)

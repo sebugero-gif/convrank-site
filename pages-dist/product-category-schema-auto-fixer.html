@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en" data-cr-theme="slate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Category Schema Auto Fixer (v2.1) | ConvRank</title>
+  <meta name="description" content="Alternative to Schema App &amp; Rank Math Pro. Audit Shopify/WooCommerce GTINs and export Product JSON-LD." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.convrank.com/product-category-schema-auto-fixer" />
+  <link rel="icon" href="https://www.convrank.com/assets/brand/convrank-logo.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="https://www.convrank.com/assets/brand/convrank-logo.png" />
+
+  <!-- Open Graph / Twitter (1200x630) -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ConvRank" />
+  <meta property="og:title" content="Product Category Schema Auto Fixer (v2.1)" />
+  <meta property="og:description" content="Alternative to Schema App &amp; Rank Math Pro. Audit Shopify/WooCommerce GTINs and export Product JSON-LD." />
+  <meta property="og:url" content="https://www.convrank.com/product-category-schema-auto-fixer" />
+  <meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Universal Header & Footer Shell -->
+  <link rel="stylesheet" href="/shared/layout.css" />
+  <script src="/shared/layout-loader.js" defer></script>
+
+  <!-- JSON-LD @graph (#convrank-schema): SoftwareApplication, Article, BreadcrumbList, Article-Only FAQPage -->
+  <script id="convrank-schema" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://www.convrank.com/product-category-schema-auto-fixer#app",
+        "name": "Product Category Schema Auto Fixer",
+        "applicationCategory": "SEO Software",
+        "operatingSystem": "Web Browser (Client-Side)",
+        "softwareVersion": "2.1",
+        "url": "https://www.convrank.com/product-category-schema-auto-fixer",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Carlo G. Sebugero",
+          "url": "https://www.linkedin.com/in/sebugero/"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.convrank.com/product-category-schema-auto-fixer#article",
+        "headline": "Product Category Schema Auto Fixer (v2.1)",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "author": {
+          "@type": "Person",
+          "name": "Carlo G. Sebugero",
+          "url": "https://www.linkedin.com/in/sebugero/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "ConvRank",
+          "url": "https://www.convrank.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.convrank.com/assets/brand/convrank-logo.png"
+          }
+        },
+        "mainEntityOfPage": "https://www.convrank.com/product-category-schema-auto-fixer"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/" },
+          { "@type": "ListItem", "position": 2, "name": "SEO Software Hub", "item": "https://www.convrank.com/seo-software-hub" },
+          { "@type": "ListItem", "position": 3, "name": "Product Category Schema Auto Fixer", "item": "https://www.convrank.com/product-category-schema-auto-fixer" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.convrank.com/product-category-schema-auto-fixer#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do missing GTINs and expiration dates hurt organic shopping visibility?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Search engines and merchant feeds rely on unambiguous identifiers and offer validity windows to match listings to product entities. Missing barcodes or stale expiration dates reduce eligibility for merchant rich results and price-drop badges."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does category-level schema complement individual Product JSON-LD?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Collection and category pages establish taxonomy context and breadcrumb hierarchy, while SKU-level markup carries GTIN, MPN, availability, and Offer validity. Keeping both aligned prevents conflicting entity signals across large catalogs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What completeness threshold should catalogs clear before a seasonal promo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Prioritize 100% valid identifiers and future-dated priceValidUntil values on revenue-bearing Money SKUs first, then close MPN and rating gaps on secondary variants before peak traffic."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should teams prioritize Merchant Center rejections across thousands of SKUs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Group defects by revenue impact and feed blocker class: invalid check digits and expired offers first, followed by missing brand or secondary attributes on high-impression collections."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does a mod-10 GTIN check work on a 13-digit EAN barcode?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Strip the final check digit, weight the remaining 12 digits alternately by 1 and 3 from right to left, sum the products, and verify that the complement modulo 10 matches the trailing digit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should priceValidUntil be omitted versus populated in Offer markup?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Populate priceValidUntil only when a promotional or quoted price has a known end date that is actively maintained; avoid hardcoding far-future dates that drift out of sync with store sales."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do multi-variant Shopify or WooCommerce stores show duplicate schema warnings?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Themes and third-party apps often emit overlapping Product or Offer blocks per variant or inject legacy microdata alongside JSON-LD. Auditing rendered output catches duplicate nodes before deployment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do CDN caches and regional feeds cause stale schema audits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Edge caches can serve prior price or stock states to crawlers after a catalog sync. Purging relevant collection and product paths and comparing against rescan diffs isolates cache lag."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How was the WEB-021 v2.1 audit workflow verified?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Validation rules for GTIN-8/12/13/14 checksums, Offer fields, and multi-tab workbook exports were reviewed against synthetic catalog fixtures and documented on 2026-12-26."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does ConvRank compare as an alternative to Schema App and Rank Math Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enterprise and CMS plugins automate injection within specific stacks or recurring tiers, whereas ConvRank provides a free, browser-isolated audit and JSON-LD compiler suitable for cross-platform catalog QA."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root,
+    [data-cr-theme="slate"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #243247;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --glass: rgba(15, 23, 42, 0.78);
+      --hero-grad: radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.22), transparent 52%),
+                   radial-gradient(circle at 85% 78%, rgba(34, 197, 94, 0.14), transparent 55%),
+                   linear-gradient(135deg, #0b1120 0%, #111c33 55%, #0f172a 100%);
+    }
+    [data-cr-theme="graphite"] {
+      --bg: #121316;
+      --surface: #1a1c20;
+      --surface-2: #25282e;
+      --text: #f1f5f9;
+      --muted: #a1a1aa;
+      --border: #32363e;
+      --accent: #60a5fa;
+      --accent-2: #34d399;
+      --glass: rgba(26, 28, 32, 0.82);
+      --hero-grad: radial-gradient(circle at 20% 20%, rgba(96, 165, 250, 0.18), transparent 50%),
+                   linear-gradient(135deg, #121316 0%, #1f2228 100%);
+    }
+    [data-cr-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0284c7;
+      --accent-2: #16a34a;
+      --glass: rgba(255, 255, 255, 0.86);
+      --hero-grad: radial-gradient(circle at 15% 20%, rgba(2, 132, 199, 0.14), transparent 52%),
+                   linear-gradient(135deg, #e0f2fe 0%, #f8fafc 60%, #ecfdf5 100%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body, main#article-main { overflow-x: clip; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 16px/1.65 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+    main#article-main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 4rem;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Breadcrumbs */
+    #cr-breadcrumb ol {
+      display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none;
+      margin: 0 0 1rem; padding: 0; font-size: 0.875rem; color: var(--muted);
+    }
+    #cr-breadcrumb li + li::before { content: "/"; margin-right: 0.4rem; opacity: 0.6; }
+
+    /* Hero Banner */
+    .cr-hero-frosted {
+      background: var(--hero-grad);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+    }
+    .cr-hero-card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+    }
+    .cr-hero-eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .cr-hero-frosted h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .cr-hero-byline { margin: 0 0 1.1rem; color: var(--muted); font-size: 0.95rem; }
+    .cr-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .cr-follow-label { font-size: 0.875rem; color: var(--muted); margin-right: 0.15rem; }
+    .cr-social-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 10px;
+      background: #0f172a; border: 1px solid var(--border); color: #94a3b8;
+      transition: color 0.15s, border-color 0.15s, transform 0.15s;
+    }
+    .cr-social-btn:hover { color: #f8fafc; border-color: #38bdf8; transform: translateY(-1px); text-decoration: none; }
+    .cr-divider { color: var(--muted); opacity: 0.5; padding: 0 0.15rem; }
+    #cr-article-share-btn {
+      min-width: 44px; min-height: 44px; padding: 0 0.95rem;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-weight: 600; cursor: pointer;
+    }
+    #cr-article-share-btn:hover { border-color: var(--accent); }
+
+    /* BLUF & 3-Card Funnel */
+    #intro-bluf-tldr { margin-top: 1.5rem; }
+    .cr-bluf {
+      background: var(--surface); border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0; padding: 1rem 1.25rem; margin-bottom: 1rem;
+    }
+    .cr-funnel-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.85rem; }
+    .cr-funnel-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.15rem; }
+    .cr-funnel-card h2 { font-size: 1rem; margin: 0 0 0.35rem; color: var(--accent); }
+
+    /* H2 TOC */
+    #h2-toc {
+      margin: 1.25rem 0; padding: 0.85rem 1rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.9rem;
+    }
+
+    /* Web App Shell (1400px breakout + iframe) */
+    #web-app-shell {
+      width: 100%;
+      max-width: 1400px;
+      margin: 1.5rem auto;
+      box-sizing: border-box;
+      min-height: clamp(560px, 70vh, 860px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.5rem;
+      overflow-x: clip;
+    }
+    #web-app-shell iframe {
+      display: block;
+      width: 100%;
+      min-height: clamp(560px, 70vh, 860px);
+      border: 0;
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+    #client-privacy-note {
+      max-width: 1400px;
+      margin: 0.5rem auto 1.75rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* Article Body */
+    #seo-article-body section { margin-top: 2rem; }
+    #seo-article-body h2 { font-size: 1.4rem; margin: 0 0 0.65rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+    .cr-table-wrap { overflow-x: auto; margin: 0.9rem 0; }
+    .cr-table-wrap table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 0.92rem; }
+    .cr-table-wrap th, .cr-table-wrap td { border: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+    .cr-table-wrap th { background: var(--surface-2); }
+    .cr-diagram { margin: 1rem 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; }
+    .cr-snippet { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.84rem; }
+    .cr-checklist { padding-left: 1.25rem; }
+    .cr-checklist li { margin-bottom: 0.45rem; }
+
+    /* Sponsor Strip */
+    #cr-sponsor-strip {
+      margin: 2rem 0; padding: 0.9rem 1.1rem;
+      border: 1px dashed var(--border); border-radius: 12px; background: var(--surface);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    /* FAQs & Related Apps */
+    #faq-grid .cr-faq-list { display: grid; gap: 0.7rem; }
+    #faq-grid details { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 1rem; }
+    #faq-grid summary { cursor: pointer; font-weight: 600; }
+    .cr-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.85rem; }
+    .cr-related-card {
+      display: block; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; color: var(--text);
+    }
+    .cr-related-card:hover { border-color: var(--accent); text-decoration: none; }
+
+    /* Share Fallback Modal */
+    dialog#shareFallbackModal {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem; max-width: 420px;
+    }
+    dialog#shareFallbackModal::backdrop { background: rgba(0, 0, 0, 0.6); }
+
+    @media print {
+      .cr-print-hidden, #cr-sponsor-strip, #cr-article-share-btn { display: none !important; }
+      body { background: #fff; color: #000; }
+      table, tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Universal Header Mount -->
+  <div id="site-header"></div>
+
+  <main id="article-main">
+    <!-- Visible HTML Breadcrumbs (REC-25) -->
+    <nav id="cr-breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://www.convrank.com/">Home</a></li>
+        <li><a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a></li>
+        <li aria-current="page">Product Category Schema Auto Fixer</li>
+      </ol>
+    </nav>
+
+    <!-- Hero Banner (Sole H1 + Hero Action Bar) -->
+    <section id="hero-banner" class="cr-hero-frosted">
+      <div class="cr-hero-card">
+        <span class="cr-hero-eyebrow">ConvRank Free SEO Software • WEB-021 • v2.1</span>
+        <h1>Product Category Schema Auto Fixer</h1>
+        <p class="cr-hero-byline">By Carlo G. Sebugero (16+ Years in SEO) • Last Verified: 2026-12-26 • Free Online ($0 • Unlocked) / Trial</p>
+        <div class="cr-hero-actions">
+          <span class="cr-follow-label">Follow:</span>
+          <a class="cr-social-btn" href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.5v3.2h2.8V22h3.2z"/></svg>
+          </a>
+          <a class="cr-social-btn" href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on X">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 2h3.1l-6.8 7.8L22.5 22h-6.3l-4.9-6.4L5.7 22H2.5l7.3-8.4L2 2h6.4l4.4 5.9L18.2 2zm-1.1 18.1h1.7L7.5 3.8H5.7l11.4 16.3z"/></svg>
+          </a>
+          <a class="cr-social-btn" href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.5H3.6V21h3.3V8.5zM5.2 3.2a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.1c0-3.2-1.7-4.9-4.2-4.9-1.9 0-2.8 1-3.3 1.8V8.5H9.6V21h3.3v-6.9c0-1.8.3-3.6 2.6-3.6 2.2 0 2.3 2 2.3 3.7V21h3.3v-7.9z"/></svg>
+          </a>
+          <a class="cr-social-btn" href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Telegram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.3 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 11-6.9c.5-.3 1-.1.6.2l-8.9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.5-1.8-1.8-1.2z"/></svg>
+          </a>
+          <span class="cr-divider" aria-hidden="true">|</span>
+          <button id="cr-article-share-btn" data-cr-share type="button" aria-label="Share article">📤 Share</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intro BLUF + TL;DR + 3-Card Summary Strip -->
+    <section id="intro-bluf-tldr">
+      <div class="cr-bluf">
+        <strong>BLUF / TL;DR:</strong> Missing GTINs, malformed barcodes, and expired <code>priceValidUntil</code> fields trigger shopping feed rejections and strip rich-result eligibility. As a neutral alternative to Schema App, Rank Math Pro, and Shopify JSON-LD apps, WEB-021 v2.1 audits catalog URLs and CSV exports, validates GTIN-8/12/13/14 checksums, and compiles clean Product and Offer JSON-LD.
+      </div>
+      <div class="cr-funnel-strip">
+        <div class="cr-funnel-card">
+          <h2>1. Problem</h2>
+          <p>Incomplete identifiers and stale offer dates cause Merchant Center disapprovals and inconsistent search snippets.</p>
+        </div>
+        <div class="cr-funnel-card">
+          <h2>2. Scan</h2>
+          <p>Inspect product URLs, sitemaps, or CSV exports to score required fields and flag checksum failures.</p>
+        </div>
+        <div class="cr-funnel-card">
+          <h2>3. Answer</h2>
+          <p>Export validated Product/Offer JSON-LD, diff prior audits, and share a 5-tab remediation tracker.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- H2 Navigation Menu -->
+    <nav id="h2-toc" aria-label="Article Sections">
+      <a href="#module-specs">Module Specs</a>
+      <a href="#problem-solution-matrix">Problems &amp; Solutions</a>
+      <a href="#competitor-comparison">Alternative Comparison</a>
+      <a href="#architecture-diagram">Schema Pipeline</a>
+      <a href="#worked-example">Worked Example</a>
+      <a href="#checklist">5-Step Checklist</a>
+      <a href="#methodology-workbook">Methodology &amp; Workbook</a>
+      <a href="#benchmarks-proof">Benchmarks &amp; Changelog</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+      <a href="#glossary">Glossary</a>
+      <a href="#author-citations">Author &amp; Citations</a>
+    </nav>
+
+    <!-- Embedded Standalone Web App (Isolated Iframe) -->
+    <section id="web-app-shell" style="width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;min-height:clamp(560px,70vh,860px);">
+      <iframe src="/apps/product-category-schema-auto-fixer.html" title="ConvRank Web App" loading="lazy" style="width:100%;min-height:clamp(560px,70vh,860px);border:0;border-radius:12px;"></iframe>
+    </section>
+
+    <p id="client-privacy-note">100% client-side execution — zero server uploads. Catalog rows, JSON-LD drafts, and theme preferences remain inside your browser session.</p>
+
+    <!-- Article Body (150-250w H2 Sections) -->
+    <article id="seo-article-body">
+      <section id="module-specs">
+        <h2>Module Specifications &amp; Validation Scope</h2>
+        <p>WEB-021 v2.1 pairs catalog ingestion with deterministic attribute checks so merchandising and SEO teams can catch feed defects before syndication. Whether starting from a sitemap, pasted SKUs, or a Shopify/WooCommerce CSV export, each module maps raw fields to structured remediation outputs.</p>
+        <div class="cr-table-wrap">
+          <table>
+            <thead>
+              <tr><th>Module</th><th>Key Inputs</th><th>Logic</th><th>Output</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Catalog Ingestion</td><td>Product URL, XML sitemap, CSV/TSV export</td><td>CMS detection, <code>&lt;loc&gt;</code> extraction, GSC fallback</td><td>Normalized SKU &amp; category queue</td></tr>
+              <tr><td>Identifier Validator</td><td>GTIN, MPN, brand, offer dates</td><td>Mod-10 checksum (8/12/13/14) &amp; completeness score</td><td>Defect flags &amp; split KPIs</td></tr>
+              <tr><td>JSON-LD Compiler</td><td>Validated SKU attributes &amp; pricing</td><td>Product + Offer graph assembly &amp; diffing</td><td>Copy-ready schema &amp; rescan diff</td></tr>
+              <tr><td>Reporting &amp; Handoff</td><td>Audited rows &amp; <code>cr_handoff_v1</code> payload</td><td>Multi-tab formatting &amp; sibling app handoff</td><td>5-tab XLSX, CSV, PDF, DOCX, JSON</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="problem-solution-matrix">
+        <h2>Benefits, Problems &amp; Operational Solutions</h2>
+        <p>E-commerce schema issues rarely stem from a single syntax error; they compound when variant feeds drift from storefront templates. Structuring audits around explicit failure modes keeps release reviews focused on indexable revenue pages.</p>
+        <div class="cr-table-wrap">
+          <table>
+            <thead>
+              <tr><th>Problem</th><th>Operational Benefit</th><th>Workflow Solution</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Invalid barcode check digits</td><td>Fewer feed rejections on launch</td><td>Automated GTIN-8/12/13/14 mod-10 verification</td></tr>
+              <tr><td>Missing or expired <code>priceValidUntil</code></td><td>Cleaner offer trust signals</td><td>Completeness scoring &amp; expiration review</td></tr>
+              <tr><td>Siloed SEO vs. catalog handoffs</td><td>Faster engineering sign-off</td><td>5-tab tracker &amp; <code>cr_handoff_v1</code> transfer</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="competitor-comparison">
+        <h2>ConvRank vs. Top Alternatives</h2>
+        <p>Merchants often weigh embedded CMS plugins against dedicated schema suites. ConvRank operates as a zero-cost browser audit layer alongside your existing stack—useful when comparing workflows across multi-store catalogs.</p>
+        <div class="cr-table-wrap">
+          <table>
+            <thead>
+              <tr><th>Capability</th><th>ConvRank WEB-021</th><th>Schema App</th><th>Rank Math Pro</th><th>Shopify JSON-LD Apps</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Identifier Validation</td><td>GTIN-8/12/13/14 mod-10 check</td><td>Graph-driven mapping</td><td>Rule/addon checks</td><td>App-specific feed rules</td></tr>
+              <tr><td>Multi-Stack Portability</td><td>URL, sitemap &amp; CSV agnostic</td><td>Enterprise integrations</td><td>WordPress-centric</td><td>Shopify storefront scope</td></tr>
+              <tr><td>Export &amp; Diff Workflow</td><td>5-tab tracker + JSON diff</td><td>Managed reporting</td><td>Site-level diagnostics</td><td>Theme/app sync logs</td></tr>
+              <tr><td>Edition Access</td><td>$0 Free Online (unlocked)</td><td>Enterprise contract</td><td>Annual license</td><td>Monthly app billing</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="architecture-diagram">
+        <h2>Schema Validation &amp; Handoff Diagram</h2>
+        <p>The diagram below summarizes how catalog sources pass through identifier checks and JSON-LD compilation into exportable artifacts and sibling ConvRank tools.</p>
+        <div class="cr-diagram">
+          <svg viewBox="0 0 880 145" width="100%" height="auto" role="img" aria-label="Product schema workflow from catalog inputs to checksum validation and JSON-LD exports">
+            <rect x="12" y="25" width="190" height="92" rx="10" fill="#1e293b" stroke="#38bdf8" />
+            <text x="107" y="62" fill="#f8fafc" font-size="13" text-anchor="middle" font-weight="700">1. Feed &amp; URL Input</text>
+            <text x="107" y="84" fill="#94a3b8" font-size="11" text-anchor="middle">Shopify • Woo • Sitemap CSV</text>
+            <line x1="202" y1="71" x2="248" y2="71" stroke="#38bdf8" stroke-width="2" />
+            <rect x="248" y="25" width="195" height="92" rx="10" fill="#1e293b" stroke="#22c55e" />
+            <text x="345" y="62" fill="#f8fafc" font-size="13" text-anchor="middle" font-weight="700">2. GTIN &amp; Field Audit</text>
+            <text x="345" y="84" fill="#94a3b8" font-size="11" text-anchor="middle">Mod-10 • MPN • Offer Dates</text>
+            <line x1="443" y1="71" x2="489" y2="71" stroke="#22c55e" stroke-width="2" />
+            <rect x="489" y="25" width="190" height="92" rx="10" fill="#1e293b" stroke="#f59e0b" />
+            <text x="584" y="62" fill="#f8fafc" font-size="13" text-anchor="middle" font-weight="700">3. JSON-LD Compiler</text>
+            <text x="584" y="84" fill="#94a3b8" font-size="11" text-anchor="middle">Product + Offer + Diffs</text>
+            <line x1="679" y1="71" x2="715" y2="71" stroke="#f59e0b" stroke-width="2" />
+            <rect x="715" y="25" width="153" height="92" rx="10" fill="#1e293b" stroke="#94a3b8" />
+            <text x="791" y="62" fill="#f8fafc" font-size="13" text-anchor="middle" font-weight="700">4. 5-Tab Exports</text>
+            <text x="791" y="84" fill="#94a3b8" font-size="11" text-anchor="middle">XLSX • CSV • PDF • DOCX</text>
+          </svg>
+        </div>
+      </section>
+
+      <section id="worked-example">
+        <h2>Worked Example &amp; JSON-LD Snippet</h2>
+        <p>When a SKU passes barcode validation and carries verified pricing, emit a single self-consistent <code>Product</code> block with nested <code>Offer</code> details rather than duplicating partial snippets across templates.</p>
+        <div class="cr-snippet">
+<pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Trail Runner Pro",
+  "sku": "TR-402",
+  "gtin13": "0123456789012",
+  "brand": { "@type": "Brand", "name": "Example Gear" },
+  "offers": {
+    "@type": "Offer",
+    "price": "119.00",
+    "priceCurrency": "USD",
+    "priceValidUntil": "2027-06-30",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre>
+        </div>
+      </section>
+
+      <section id="checklist">
+        <h2>5-Step Non-Technical Remediation Checklist</h2>
+        <ol class="cr-checklist">
+          <li>Export active SKUs or sitemap URLs from your storefront or Google Search Console.</li>
+          <li>Run the audit inside the embedded frame above and isolate failed GTIN checksums.</li>
+          <li>Confirm brand, MPN, and current offer expiration values with merchandising.</li>
+          <li>Apply the generated Product JSON-LD to affected category and SKU templates.</li>
+          <li>Compare a post-deploy rescan diff to verify critical counts are cleared.</li>
+        </ol>
+      </section>
+
+      <section id="methodology-workbook">
+        <h2>Methodology &amp; Companion Export Workbook</h2>
+        <p>WEB-021 evaluates required attributes alongside rescan diffs so teams can track remediation velocity without losing context. Companion exports structure findings into a 5-tab tracker covering GMC Readiness, Missing Attribute Log, Product JSON-LD Snippets, Rich Results Audit, and diff notes, with optional 7-tab workbook upgrades where configured.</p>
+      </section>
+
+      <section id="benchmarks-proof">
+        <h2>Benchmarks, Testing Proof &amp; Changelog</h2>
+        <p>Embedded via <code>&lt;iframe src="/apps/product-category-schema-auto-fixer.html"&gt;</code> inside <code>#web-app-shell</code> with a reserved minimum height to protect CLS. Synthetic catalog checks verify mod-10 checksum accuracy across 8-, 12-, 13-, and 14-digit inputs. <strong>Last Verified / Changelog (2026-12-26):</strong> Confirmed v2.1 iframe isolation, 3-theme CSS parity, and 1:1 article FAQ schema sync.</p>
+      </section>
+
+      <section id="troubleshooting">
+        <h2>Troubleshooting &amp; Edge Cases</h2>
+        <p>If sitemap auto-fetch is blocked by a firewall or CORS policy, upload a GSC Pages CSV or paste SKU rows directly. For multi-variant listings, verify that your theme does not output conflicting aggregate offers from legacy snippets.</p>
+      </section>
+
+      <section id="glossary">
+        <h2>Glossary</h2>
+        <p><strong>GTIN Checksum:</strong> Trailing mod-10 digit verifying barcode transcription accuracy. <strong>Rescan Diff:</strong> Delta between baseline and post-fix catalog snapshots. <strong>Offer Validity:</strong> Active pricing window communicated via structured data.</p>
+      </section>
+
+      <section id="author-citations">
+        <h2>Author Bio &amp; Official Citations</h2>
+        <p><strong>Carlo G. Sebugero</strong> is an SEO practitioner with 16+ years of experience in technical audits, structured data, and search architecture (<a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">LinkedIn</a>). Official references: <a href="https://developers.google.com/search/docs/appearance/structured-data/product" target="_blank" rel="noopener noreferrer">Google Search Central — Product Structured Data</a> and <a href="https://support.google.com/merchants/answer/6219078" target="_blank" rel="noopener noreferrer">Google Merchant Center — Product Identifiers</a>.</p>
+      </section>
+    </article>
+
+    <!-- Print-Hidden Sponsor Strip -->
+    <div id="cr-sponsor-strip" class="cr-print-hidden">
+      <span><strong>Free Edition Notice:</strong> WEB-021 v2.1 runs unlocked at $0 with zero paywalls in the header or toolbar.</span>
+      <a href="https://www.convrank.com/seo-software-hub" rel="nofollow sponsored noopener" target="_blank">Browse SEO Software Hub</a>
+    </div>
+
+    <!-- 10 Unique Content-Mapped Article FAQs (1:1 FAQPage @graph Parity) -->
+    <section id="faq-grid">
+      <h2>Frequently Asked Questions</h2>
+      <div class="cr-faq-list">
+        <details><summary>Why do missing GTINs and expiration dates hurt organic shopping visibility?</summary><p>Search engines and merchant feeds rely on unambiguous identifiers and offer validity windows to match listings to product entities. Missing barcodes or stale expiration dates reduce eligibility for merchant rich results and price-drop badges.</p></details>
+        <details><summary>How does category-level schema complement individual Product JSON-LD?</summary><p>Collection and category pages establish taxonomy context and breadcrumb hierarchy, while SKU-level markup carries GTIN, MPN, availability, and Offer validity. Keeping both aligned prevents conflicting entity signals across large catalogs.</p></details>
+        <details><summary>What completeness threshold should catalogs clear before a seasonal promo?</summary><p>Prioritize 100% valid identifiers and future-dated priceValidUntil values on revenue-bearing Money SKUs first, then close MPN and rating gaps on secondary variants before peak traffic.</p></details>
+        <details><summary>How should teams prioritize Merchant Center rejections across thousands of SKUs?</summary><p>Group defects by revenue impact and feed blocker class: invalid check digits and expired offers first, followed by missing brand or secondary attributes on high-impression collections.</p></details>
+        <details><summary>How does a mod-10 GTIN check work on a 13-digit EAN barcode?</summary><p>Strip the final check digit, weight the remaining 12 digits alternately by 1 and 3 from right to left, sum the products, and verify that the complement modulo 10 matches the trailing digit.</p></details>
+        <details><summary>When should priceValidUntil be omitted versus populated in Offer markup?</summary><p>Populate priceValidUntil only when a promotional or quoted price has a known end date that is actively maintained; avoid hardcoding far-future dates that drift out of sync with store sales.</p></details>
+        <details><summary>Why do multi-variant Shopify or WooCommerce stores show duplicate schema warnings?</summary><p>Themes and third-party apps often emit overlapping Product or Offer blocks per variant or inject legacy microdata alongside JSON-LD. Auditing rendered output catches duplicate nodes before deployment.</p></details>
+        <details><summary>How do CDN caches and regional feeds cause stale schema audits?</summary><p>Edge caches can serve prior price or stock states to crawlers after a catalog sync. Purging relevant collection and product paths and comparing against rescan diffs isolates cache lag.</p></details>
+        <details><summary>How was the WEB-021 v2.1 audit workflow verified?</summary><p>Validation rules for GTIN-8/12/13/14 checksums, Offer fields, and multi-tab workbook exports were reviewed against synthetic catalog fixtures and documented on 2026-12-26.</p></details>
+        <details><summary>How does ConvRank compare as an alternative to Schema App and Rank Math Pro?</summary><p>Enterprise and CMS plugins automate injection within specific stacks or recurring tiers, whereas ConvRank provides a free, browser-isolated audit and JSON-LD compiler suitable for cross-platform catalog QA.</p></details>
+      </div>
+    </section>
+
+    <!-- Related Sibling Apps (4-Card Grid Including Both Requested Siblings) -->
+    <section id="related-apps" style="margin-top:2rem">
+      <h2>Other Free ConvRank Tools</h2>
+      <div class="cr-related-grid">
+        <a class="cr-related-card" href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper"><strong>WEB-118 Google Business Profile &amp; Local SEO Mentor &amp; Helper</strong><br /><span style="color:var(--muted);font-size:0.88rem">Local SEO mentoring, GBP checklists, and workflow guidance.</span></a>
+        <a class="cr-related-card" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro"><strong>WEB-116 GTM Studio Mentor &amp; Helper: Beginner to Pro</strong><br /><span style="color:var(--muted);font-size:0.88rem">Tag Manager architecture, triggers, and QA playbooks.</span></a>
+        <a class="cr-related-card" href="https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer"><strong>Multi Crawler 1 Row Per Error Technical Fixer</strong><br /><span style="color:var(--muted);font-size:0.88rem">1-row-per-error triage, redirect chains, and server rules.</span></a>
+        <a class="cr-related-card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator"><strong>LLM Citation Readiness llms.txt Generator</strong><br /><span style="color:var(--muted);font-size:0.88rem">Generate structured llms.txt files for AI crawlers.</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Share Fallback Modal -->
+  <dialog id="shareFallbackModal">
+    <h3 style="margin-top:0">Share this article</h3>
+    <p style="font-size:0.9rem;color:var(--muted)">Copy the canonical URL below:</p>
+    <input id="shareUrlInput" type="text" readonly value="https://www.convrank.com/product-category-schema-auto-fixer" style="width:100%;padding:0.5rem;margin-bottom:0.75rem" />
+    <div style="display:flex;gap:0.5rem;justify-content:flex-end">
+      <button type="button" id="copyShareUrlBtn" style="padding:0.45rem 0.8rem;border-radius:8px;border:0;background:#38bdf8;color:#06121f;font-weight:700;cursor:pointer">Copy Link</button>
+      <button type="button" id="closeShareModalBtn" style="padding:0.45rem 0.8rem;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;cursor:pointer">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Universal Footer Mount -->
+  <div id="site-footer"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'cr-theme';
+      const canonicalUrl = 'https://www.convrank.com/product-category-schema-auto-fixer';
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved && ['slate', 'graphite', 'light'].includes(saved)) {
+          document.documentElement.setAttribute('data-cr-theme', saved);
+        }
+      } catch (e) {}
+
+      const shareBtn = document.getElementById('cr-article-share-btn');
+      const modal = document.getElementById('shareFallbackModal');
+      const copyBtn = document.getElementById('copyShareUrlBtn');
+      const closeBtn = document.getElementById('closeShareModalBtn');
+      const urlInput = document.getElementById('shareUrlInput');
+
+      if (shareBtn) {
+        shareBtn.addEventListener('click', async () => {
+          if (navigator.share) {
+            try {
+              await navigator.share({
+                title: 'Product Category Schema Auto Fixer (v2.1)',
+                text: 'Alternative to Schema App & Rank Math Pro. Audit Shopify/WooCommerce GTINs and export Product JSON-LD.',
+                url: canonicalUrl
+              });
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+          if (modal && typeof modal.showModal === 'function') modal.showModal();
+        });
+      }
+      if (copyBtn && urlInput) {
+        copyBtn.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(urlInput.value); } catch (e) {}
+          copyBtn.textContent = 'Copied';
+        });
+      }
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => modal.close());
+      }
+    })();
+  </script>
+</body>
+</html>

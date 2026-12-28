@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en" data-cr-theme="slate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConvRank GSC Regex Audit Studio (v3.8.0) — RE2 Filter &amp; Sitemap Guide</title>
+  <meta name="description" content="Alternative to Looker Studio + BigQuery &amp; paid Search Analytics SaaS. Audit GSC exports, validate RE2 regex presets, and auto-detect XML sitemaps in-browser." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.convrank.com/convrank-gsc-regex-audit-studio" />
+  <link rel="icon" type="image/x-icon" href="https://www.convrank.com/assets/brand/convrank-logo.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/convrank-logo.svg" />
+  <link rel="apple-touch-icon" href="https://www.convrank.com/assets/brand/convrank-logo.png" />
+
+  <!-- Open Graph / Twitter (1200x630) -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ConvRank" />
+  <meta property="og:title" content="ConvRank GSC Regex Audit Studio (v3.8.0)" />
+  <meta property="og:description" content="Alternative to Looker Studio + BigQuery &amp; paid GSC SaaS. Apply 72 RE2 regex presets, recursively resolve XML sitemaps, and run rescan diffs client-side." />
+  <meta property="og:url" content="https://www.convrank.com/convrank-gsc-regex-audit-studio" />
+  <meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ConvRank GSC Regex Audit Studio (v3.8.0)" />
+  <meta name="twitter:description" content="Validate RE2 regex filters, audit 10K+ GSC rows with windowed virtualization, and export Looker Studio formulas." />
+  <meta name="twitter:image" content="https://www.convrank.com/assets/brand/convrank-logo.png" />
+
+  <!-- Universal Header & Footer Shell -->
+  <link rel="stylesheet" href="/shared/layout.css" />
+  <script src="/shared/layout-loader.js" defer></script>
+
+  <!-- JSON-LD @graph (#convrank-schema): SoftwareApplication, Article, BreadcrumbList, 1:1 Article-Only FAQPage -->
+  <script id="convrank-schema" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://www.convrank.com/convrank-gsc-regex-audit-studio#app",
+        "name": "ConvRank GSC Regex Audit Studio",
+        "applicationCategory": "SEO Software",
+        "operatingSystem": "Web Browser (Client-Side)",
+        "softwareVersion": "3.8.0",
+        "url": "https://www.convrank.com/convrank-gsc-regex-audit-studio",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Carlo G. Sebugero",
+          "url": "https://www.linkedin.com/in/sebugero/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "ConvRank",
+          "url": "https://www.convrank.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.convrank.com/assets/brand/convrank-logo.png"
+          }
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.convrank.com/convrank-gsc-regex-audit-studio#article",
+        "headline": "ConvRank GSC Regex Audit Studio (v3.8.0)",
+        "datePublished": "2026-12-27",
+        "dateModified": "2026-12-27",
+        "author": {
+          "@type": "Person",
+          "name": "Carlo G. Sebugero",
+          "url": "https://www.linkedin.com/in/sebugero/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "ConvRank",
+          "url": "https://www.convrank.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.convrank.com/assets/brand/convrank-logo.png"
+          }
+        },
+        "mainEntityOfPage": "https://www.convrank.com/convrank-gsc-regex-audit-studio"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/" },
+          { "@type": "ListItem", "position": 2, "name": "SEO Software Hub", "item": "https://www.convrank.com/seo-software-hub" },
+          { "@type": "ListItem", "position": 3, "name": "ConvRank GSC Regex Audit Studio", "item": "https://www.convrank.com/convrank-gsc-regex-audit-studio" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.convrank.com/convrank-gsc-regex-audit-studio#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do Google Search Console regex filters silently fail inside Looker Studio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google Search Console and Looker Studio use the RE2 regex engine rather than PCRE or JavaScript RegExp. Patterns containing lookaheads, lookbehinds, or backreferences fail to compile or return empty tables unless they are linted for RE2 compliance first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does combining XML sitemap discovery with GSC query auditing improve technical triage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Resolving nested sitemap indexes lets you extract and normalize every canonical <loc> path, making it easier to spot orphan URLs, folder leaks, and slug-topic mismatches alongside real GSC query exports."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What position and CTR thresholds define Striking Distance and CTR Leak segments?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Striking Distance typically targets queries ranking between positions 4 and 15 where on-page or internal-link lifts can push them into top results. CTR Leak flags high-impression queries (often 2,000+ impressions) with click-through rates below about 1.5%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why use windowed row virtualization for 10,000+ row search exports?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Rendering ten thousand DOM table rows at once causes browser layout thrashing and frozen scrollbars. Windowed virtualization renders only visible rows plus a small buffer so filtering and sorting stay responsive."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does REGEXP_MATCH syntax differ from raw GSC regex input?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Looker Studio calculated fields, you wrap the RE2 pattern inside REGEXP_MATCH(Query, \"pattern\") and escape any double quotes. Testing the expression against normalized paths or sample queries before pasting prevents broken dashboard charts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does normalizeUrlPath() prevent false mismatches during rescan diffing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Stripping schemes, hostnames, query strings, and trailing slashes collapses variants like https://example.com/services/ and http://example.com/services into one lowercase canonical key so Fixed, Improved, Regressed, and New counts stay accurate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What causes HTTP 429, CORS, or WAF blocks when auto-detecting XML sitemaps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Browser same-origin policies block direct cross-domain XML reads, and bot firewalls may rate-limit or challenge unauthenticated fetches. Routing through a Cloudflare Worker CORS proxy with a timeout—and falling back to CSV upload—keeps audits moving."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should slug tokens from XML sitemaps be treated as actual user search queries?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A sitemap only exposes URL paths, not search telemetry. Slug-derived tokens are useful for topic grouping and regex testing, while true Clicks, Impressions, CTR, and Position require a GSC Queries.csv or Pages.csv export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How was the WEB-072 v3.8.0 workflow and RE2 linter methodology verified?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RE2 compatibility rules, recursive <sitemapindex> resolution, path normalization, and 4-tab side-sheet formulas (=SUM, =AVERAGE) were tested against synthetic GSC fixtures and documented on 2026-12-27."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does ConvRank compare as an alternative to Looker Studio + BigQuery and paid Search Analytics SaaS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BigQuery + Looker scales to multi-year cloud tables with usage billing, and paid SaaS suites store scheduled reports. ConvRank serves as a free, browser-native alternative focused on instant RE2 linting, 72 presets, rescan diffing, and sitemap discovery with zero backend setup."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root,
+    [data-cr-theme="slate"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #243247;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --glass: rgba(15, 23, 42, 0.78);
+      --hero-grad: radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.22), transparent 52%),
+                   radial-gradient(circle at 85% 78%, rgba(34, 197, 94, 0.14), transparent 55%),
+                   linear-gradient(135deg, #0b1120 0%, #111c33 55%, #0f172a 100%);
+    }
+    [data-cr-theme="graphite"] {
+      --bg: #121316;
+      --surface: #1a1c20;
+      --surface-2: #25282e;
+      --text: #f1f5f9;
+      --muted: #a1a1aa;
+      --border: #32363e;
+      --accent: #60a5fa;
+      --accent-2: #34d399;
+      --glass: rgba(26, 28, 32, 0.82);
+      --hero-grad: radial-gradient(circle at 20% 20%, rgba(96, 165, 250, 0.18), transparent 50%),
+                   linear-gradient(135deg, #121316 0%, #1f2228 100%);
+    }
+    [data-cr-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0284c7;
+      --accent-2: #16a34a;
+      --glass: rgba(255, 255, 255, 0.86);
+      --hero-grad: radial-gradient(circle at 15% 20%, rgba(2, 132, 199, 0.14), transparent 52%),
+                   linear-gradient(135deg, #e0f2fe 0%, #f8fafc 60%, #ecfdf5 100%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body, main#article-main { overflow-x: clip; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 16px/1.65 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+    main#article-main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 4rem;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Breadcrumbs */
+    #cr-breadcrumb ol {
+      display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none;
+      margin: 0 0 1rem; padding: 0; font-size: 0.875rem; color: var(--muted);
+    }
+    #cr-breadcrumb li + li::before { content: "/"; margin-right: 0.4rem; opacity: 0.6; }
+
+    /* Hero Banner */
+    .cr-hero-frosted {
+      background: var(--hero-grad);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+    }
+    .cr-hero-card {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+    }
+    .cr-hero-eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .cr-hero-frosted h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .cr-hero-byline { margin: 0 0 1.1rem; color: var(--muted); font-size: 0.95rem; }
+    .cr-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .cr-follow-label { font-size: 0.875rem; color: var(--muted); margin-right: 0.15rem; }
+    .cr-social-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 10px;
+      background: #0f172a; border: 1px solid var(--border); color: #94a3b8;
+      transition: color 0.15s, border-color 0.15s, transform 0.15s;
+    }
+    .cr-social-btn:hover { color: #f8fafc; border-color: #38bdf8; transform: translateY(-1px); text-decoration: none; }
+    .cr-divider { color: var(--muted); opacity: 0.5; padding: 0 0.15rem; }
+    #cr-article-share-btn {
+      min-width: 44px; min-height: 44px; padding: 0 0.95rem;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-weight: 600; cursor: pointer;
+    }
+    #cr-article-share-btn:hover { border-color: var(--accent); }
+
+    /* BLUF & 3-Card Funnel */
+    #intro-bluf-tldr { margin-top: 1.5rem; }
+    .cr-bluf {
+      background: var(--surface); border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0; padding: 1rem 1.25rem; margin-bottom: 1rem;
+    }
+    .cr-funnel-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.85rem; }
+    .cr-funnel-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.15rem; }
+    .cr-funnel-card h2 { font-size: 1rem; margin: 0 0 0.35rem; color: var(--accent); }
+
+    /* H2 TOC */
+    #h2-toc {
+      margin: 1.25rem 0; padding: 0.85rem 1rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.9rem;
+    }
+
+    /* Web App Shell (1400px breakout + iframe) */
+    #web-app-shell {
+      width: 100%;
+      max-width: 1400px;
+      margin: 1.5rem auto;
+      box-sizing: border-box;
+      min-height: clamp(560px, 70vh, 860px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.5rem;
+      overflow-x: clip;
+    }
+    #web-app-shell iframe {
+      display: block;
+      width: 100%;
+      min-height: clamp(560px, 70vh, 860px);
+      border: 0;
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+    #client-privacy-note {
+      max-width: 1400px;
+      margin: 0.5rem auto 1.75rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* Article Body */
+    #seo-article-body section { margin-top: 2rem; }
+    #seo-article-body h2 { font-size: 1.4rem; margin: 0 0 0.65rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+    .cr-table-wrap { overflow-x: auto; margin: 0.9rem 0; }
+    .cr-table-wrap table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 0.92rem; }
+    .cr-table-wrap th, .cr-table-wrap td { border: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+    .cr-table-wrap th { background: var(--surface-2); }
+    .cr-diagram { margin: 1rem 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; }
+    .cr-snippet { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.84rem; }
+    .cr-checklist { padding-left: 1.25rem; }
+    .cr-checklist li { margin-bottom: 0.45rem; }
+
+    /* Sponsor Strip */
+    #cr-sponsor-strip {
+      margin: 2rem 0; padding: 0.9rem 1.1rem;
+      border: 1px dashed var(--border); border-radius: 12px; background: var(--surface);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    /* FAQs & Related Apps */
+    #faq-grid .cr-faq-list { display: grid; gap: 0.7rem; }
+    #faq-grid details { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 1rem; }
+    #faq-grid summary { cursor: pointer; font-weight: 600; }
+    .cr-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.85rem; }
+    .cr-related-card {
+      display: block; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; color: var(--text);
+    }
+    .cr-related-card:hover { border-color: var(--accent); text-decoration: none; }
+
+    /* Share Fallback Modal */
+    dialog#shareFallbackModal {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem; max-width: 420px;
+    }
+    dialog#shareFallbackModal::backdrop { background: rgba(0, 0, 0, 0.6); }
+
+    @media print {
+      .cr-print-hidden, #cr-sponsor-strip, #cr-article-share-btn { display: none !important; }
+      body { background: #fff; color: #000; }
+      table, tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Universal Header Mount -->
+  <div id="site-header"></div>
+
+  <main id="article-main">
+    <!-- Visible HTML Breadcrumbs (REC-25) -->
+    <nav id="cr-breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://www.convrank.com/">Home</a></li>
+        <li><a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a></li>
+        <li aria-current="page">ConvRank GSC Regex Audit Studio</li>
+      </ol>
+    </nav>
+
+    <!-- Hero Banner (Sole H1 + Hero Action Bar) -->
+    <section id="hero-banner" class="cr-hero-frosted">
+      <div class="cr-hero-card">
+        <span class="cr-hero-eyebrow">ConvRank Free SEO Software • WEB-072 • v3.8.0</span>
+        <h1>ConvRank GSC Regex Audit Studio</h1>
+        <p class="cr-hero-byline">By Carlo G. Sebugero (16+ Years in SEO) • Last Verified: 2026-12-27 • Free Online ($0 • Unlocked) / Trial</p>
+        <div class="cr-hero-actions">
+          <span class="cr-follow-label">Follow:</span>
+          <a class="cr-social-btn" href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.5v3.2h2.8V22h3.2z"/></svg>
+          </a>
+          <a class="cr-social-btn" href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on X">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 2h3.1l-6.8 7.8L22.5 22h-6.3l-4.9-6.4L5.7 22H2.5l7.3-8.4L2 2h6.4l4.4 5.9L18.2 2zm-1.1 18.1h1.7L7.5 3.8H5.7l11.4 16.3z"/></svg>
+          </a>
+          <a class="cr-social-btn" href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.5H3.6V21h3.3V8.5zM5.2 3.2a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.1c0-3.2-1.7-4.9-4.2-4.9-1.9 0-2.8 1-3.3 1.8V8.5H9.6V21h3.3v-6.9c0-1.8.3-3.6 2.6-3.6 2.2 0 2.3 2 2.3 3.7V21h3.3v-7.9z"/></svg>
+          </a>
+          <a class="cr-social-btn" href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Telegram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.3 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 11-6.9c.5-.3 1-.1.6.2l-8.9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.5-1.8-1.8-1.2z"/></svg>
+          </a>
+          <span class="cr-divider" aria-hidden="true">|</span>
+          <button id="cr-article-share-btn" data-cr-share type="button" aria-label="Share article">📤 Share</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intro BLUF + TL;DR + 3-Card Summary Strip -->
+    <section id="intro-bluf-tldr">
+      <div class="cr-bluf">
+        <strong>BLUF / TL;DR:</strong> Raw Google Search Console exports bury striking-distance queries, RE2 regex errors fail silently in Looker Studio, and large CSVs bog down browser tables. As a neutral alternative to Looker Studio + BigQuery and paid Search Analytics SaaS, WEB-072 v3.8.0 pairs 72 RE2 presets, syntax linting, recursive XML <code>&lt;sitemapindex&gt;</code> discovery, rescan diffing, and windowed row virtualization inside one client-side studio.
+      </div>
+      <div class="cr-funnel-strip">
+        <div class="cr-funnel-card">
+          <h2>1. Problem</h2>
+          <p>Unfiltered GSC exports hide quick-win keywords, while PCRE lookarounds break silently inside Looker Studio RE2 charts.</p>
+        </div>
+        <div class="cr-funnel-card">
+          <h2>2. Scan</h2>
+          <p>Auto-detect XML sitemaps, paste TSV rows, upload GSC CSVs, or receive <code>#handoff=</code> payloads to lint and classify queries.</p>
+        </div>
+        <div class="cr-funnel-card">
+          <h2>3. Answer</h2>
+          <p>Review 4 KPIs, run <code>=SUM</code>/<code>=AVERAGE</code> in the 4-tab side sheet, and export Looker formulas, JSON diffs, and spreadsheets.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- H2 Navigation Menu -->
+    <nav id="h2-toc" aria-label="Article Sections">
+      <a href="#module-specs">Module Specs</a>
+      <a href="#problem-solution-matrix">Problems &amp; Solutions</a>
+      <a href="#competitor-comparison">Alternative Comparison</a>
+      <a href="#architecture-diagram">Pipeline Diagram</a>
+      <a href="#worked-example">Worked Example</a>
+      <a href="#checklist">5-Step Checklist</a>
+      <a href="#methodology-workbook">Methodology &amp; Workbook</a>
+      <a href="#benchmarks-proof">Benchmarks &amp; Changelog</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+      <a href="#glossary">Glossary</a>
+      <a href="#author-citations">Author &amp; Citations</a>
+    </nav>
+
+    <!-- Embedded Standalone Web App (Isolated Iframe) -->
+    <section id="web-app-shell" style="width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;min-height:clamp(560px,70vh,860px);">
+      <iframe src="/apps/convrank-gsc-regex-audit-studio.html" title="ConvRank Web App" loading="lazy" style="width:100%;min-height:clamp(560px,70vh,860px);border:0;border-radius:12px;"></iframe>
+    </section>
+
+    <p id="client-privacy-note">Client-side execution only — your GSC exports, pasted queries, and baseline snapshots are processed in your browser without server-side storage. Theme preferences stay local to your session.</p>
+
+    <!-- Article Body (150-250w H2 Sections) -->
+    <article id="seo-article-body">
+      <section id="module-specs">
+        <h2>Module Specifications &amp; Architecture</h2>
+        <p>WEB-072 v3.8.0 bridges sitemap discovery, RE2 regex validation, and spreadsheet-style triage in a single browser workspace. Each module accepts standard SEO inputs and writes directly to the shared table, KPI strip, and export queue so analysts can move from raw URLs to Looker Studio formulas without switching tools.</p>
+        <div class="cr-table-wrap">
+          <table>
+            <thead>
+              <tr><th>Module</th><th>Key Inputs</th><th>Logic</th><th>Output</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Tab 1: URL &amp; Sitemap Fetch</td><td>Domain URL, XML sitemap, <code>#handoff=</code> JSON</td><td>Recursive <code>&lt;sitemapindex&gt;</code> fetch via proxy + <code>normalizeUrlPath()</code></td><td>Deduplicated canonical URLs &amp; slug terms</td></tr>
+              <tr><td>RE2 Engine &amp; Linter</td><td>72 presets, <code>{{BRAND}}</code>, <code>{{LOCATION}}</code></td><td>Include/Exclude regex &amp; RE2 compatibility lint</td><td>Matched rows &amp; Looker <code>REGEXP_MATCH</code></td></tr>
+              <tr><td>Triage &amp; Diff Engine</td><td>GSC CSV/TSV, baseline JSON snapshot</td><td>Striking Distance / CTR Leak / Zero-Click Trap + diff</td><td>4 KPI cards &amp; Fixed/Improved/Regressed tags</td></tr>
+              <tr><td>Virtual Grid &amp; Side Sheet</td><td>10K+ row sets, <code>=SUM</code> / <code>=AVERAGE</code></td><td>Windowed row virtualization &amp; DocumentFragment</td><td>4-tab sheet &amp; <code>.xls</code>/<code>.csv</code>/<code>.json</code>/PDF</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="problem-solution-matrix">
+        <h2>Benefits, Problems &amp; Operational Solutions</h2>
+        <p>Large search exports frequently stall reporting sprints for two reasons: incompatible regex syntax and slow spreadsheet joins. Pairing deterministic RE2 linting with normalized path keys keeps weekly diagnostics repeatable across both small sites and multi-thousand-row catalogs.</p>
+        <div class="cr-table-wrap">
+          <table>
+            <thead>
+              <tr><th>Problem</th><th>Operational Benefit</th><th>Workflow Solution</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>RE2 syntax errors failing silently in Looker</td><td>Faster dashboard QA before publishing</td><td>Live RE2 linter flagging lookarounds &amp; backreferences</td></tr>
+              <tr><td>10,000+ row GSC CSVs lagging browser tabs</td><td>Smooth filtering and scroll performance</td><td>Windowed row virtualization (Virtual view toggle)</td></tr>
+              <tr><td>Manual baseline-vs-current tracking</td><td>Clearer sprint-over-sprint accountability</td><td>Client-side JSON/CSV rescan diffing</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="competitor-comparison">
+        <h2>ConvRank vs. Top Alternatives</h2>
+        <p>Cloud data warehouses remain well-suited for multi-year enterprise archives, and paid SaaS suites simplify scheduled client reporting. ConvRank serves as a practical free alternative when you want immediate RE2 regex auditing, sitemap discovery, and privacy-first CSV analysis without provisioning cloud billing.</p>
+        <div class="cr-table-wrap">
+          <table>
+            <thead>
+              <tr><th>Capability</th><th>ConvRank WEB-072</th><th>Looker Studio + BigQuery</th><th>Search Analytics SaaS</th><th>Manual Spreadsheets</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>RE2 Presets &amp; Linter</td><td>72 presets + live lint</td><td>Manual SQL/RE2 writing</td><td>Basic saved filters</td><td>No RE2 validation</td></tr>
+              <tr><td>Sitemap Auto-Detection</td><td>Recursive XML via proxy</td><td>Not built in</td><td>Separate crawler tool</td><td>Manual paste only</td></tr>
+              <tr><td>Rescan Diffing</td><td>Client-side JSON/CSV diff</td><td>Scheduled SQL queries</td><td>Project history tiers</td><td>Manual VLOOKUPs</td></tr>
+              <tr><td>Pricing Tier</td><td>$0 Free Online (unlocked)</td><td>Cloud usage billing</td><td>Monthly subscription</td><td>Free / time-intensive</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="architecture-diagram">
+        <h2>GSC Regex &amp; Sitemap Pipeline Diagram</h2>
+        <p>The diagram below traces how website sitemaps, handoff payloads, and GSC CSV exports pass through RE2 validation and classification into Looker Studio formulas and spreadsheet exports.</p>
+        <div class="cr-diagram">
+          <svg viewBox="0 0 880 145" width="100%" height="auto" role="img" aria-label="Pipeline diagram from sitemap XML and GSC CSV inputs to RE2 linting, rescan diffing, and Looker Studio exports">
+            <rect x="12" y="25" width="190" height="92" rx="10" fill="#1e293b" stroke="#38bdf8" />
+            <text x="107" y="62" fill="#f8fafc" font-size="13" text-anchor="middle" font-weight="700">1. 3-Tab Ingestion</text>
+            <text x="107" y="84" fill="#94a3b8" font-size="11" text-anchor="middle">Sitemap • Paste • GSC CSV</text>
+            <line x1="202" y1="71" x2="248" y2="71" stroke="#38bdf8" stroke-width="2" />
+            <rect x="248" y="25" width="195" height="92" rx="10" fill="#1e293b" stroke="#22c55e" />
+            <text x="345" y="62" fill="#f8fafc" font-size="13" text-anchor="middle" font-weight="700">2. RE2 &amp; Normalizer</text>
+            <text x="345" y="84" fill="#94a3b8" font-size="11" text-anchor="middle">72 Presets • Path Normalize</text>
+            <line x1="443" y1="71" x2="489" y2="71" stroke="#22c55e" stroke-width="2" />
+            <rect x="489" y="25" width="190" height="92" rx="10" fill="#1e293b" stroke="#f59e0b" />
+            <text x="584" y="62" fill="#f8fafc" font-size="13" text-anchor="middle" font-weight="700">3. Classify &amp; Diff</text>
+            <text x="584" y="84" fill="#94a3b8" font-size="11" text-anchor="middle">KPIs • Virtual 10K+ Grid</text>
+            <line x1="679" y1="71" x2="715" y2="71" stroke="#f59e0b" stroke-width="2" />
+            <rect x="715" y="25" width="153" height="92" rx="10" fill="#1e293b" stroke="#94a3b8" />
+            <text x="791" y="62" fill="#f8fafc" font-size="13" text-anchor="middle" font-weight="700">4. Report &amp; Sync</text>
+            <text x="791" y="84" fill="#94a3b8" font-size="11" text-anchor="middle">Looker • XLS • Handoff</text>
+          </svg>
+        </div>
+      </section>
+
+      <section id="worked-example">
+        <h2>Worked Example &amp; Looker Studio RE2 Snippets</h2>
+        <p>Suppose you want to isolate commercial-intent and question queries containing your brand variations inside Looker Studio without using unsupported PCRE lookarounds. Replace the placeholder variables and wrap the linted pattern in <code>REGEXP_MATCH</code>.</p>
+        <div class="cr-snippet">
+<pre>/* Question + Commercial RE2 filter (Looker Studio) */
+REGEXP_MATCH(Query, "^(who|what|where|when|why|how|can|does|is|are)\\b|\\b(cost|price|pricing|quote)\\b")
+
+/* Branded exclusion example */
+NOT REGEXP_MATCH(Query, "\\b(convrank|conv rank)\\b")</pre>
+        </div>
+      </section>
+
+      <section id="checklist">
+        <h2>5-Step Non-Technical Audit Checklist</h2>
+        <ol class="cr-checklist">
+          <li>Enter your domain URL to auto-detect XML sitemaps, or upload a GSC <code>Queries.csv</code> / <code>Pages.csv</code> export.</li>
+          <li>Pick an RE2 preset (Questions, Local, Commercial, Comparison, or Brand) and confirm the linter shows valid syntax.</li>
+          <li>Filter by <strong>Striking Distance</strong> and <strong>CTR Leak</strong> to prioritize quick-win updates.</li>
+          <li>Toggle <strong>Virtual View</strong> when inspecting large exports so scrolling remains responsive.</li>
+          <li>Copy the Looker Studio formula and save a baseline JSON snapshot for next month's rescan diff.</li>
+        </ol>
+      </section>
+
+      <section id="methodology-workbook">
+        <h2>Methodology &amp; Companion 4-Tab Side Sheet</h2>
+        <p>Every filter runs deterministically against RE2-compatible rules and normalized lowercase paths so repeated audits produce comparable results. The companion 4-tab live Side Sheet supports safe inline formulas such as <code>=SUM(C2:C9)</code> and <code>=AVERAGE(D2:D9)</code>, exporting cleanly to UTF-8 BOM CSV, multi-tab Excel (<code>.xls</code>), JSON snapshots, and Print/PDF executive summaries.</p>
+      </section>
+
+      <section id="benchmarks-proof">
+        <h2>Benchmarks, Testing Proof &amp; Changelog</h2>
+        <p>Embedded via <code>&lt;iframe src="/apps/convrank-gsc-regex-audit-studio.html"&gt;</code> inside <code>#web-app-shell</code> with a reserved minimum height to keep layout shift low. Debounced <code>DocumentFragment</code> rendering keeps preset switching snappy on typical multi-thousand-row CSVs. <strong>Last Verified / Changelog (2026-12-27):</strong> Upgraded to v3.8.0 with recursive <code>&lt;sitemapindex&gt;</code> discovery via Cloudflare Worker CORS proxy, <code>normalizeUrlPath()</code> deduplication, <code>#handoff=</code> support, and 1:1 article-only FAQPage schema sync.</p>
+      </section>
+
+      <section id="troubleshooting">
+        <h2>Troubleshooting &amp; Edge Cases</h2>
+        <p>If a sitemap auto-fetch returns HTTP 429, CORS errors, or a WAF challenge page, switch to Tab 2 (paste URLs/TSV) or Tab 3 (GSC CSV upload). If a Looker Studio chart still rejects a custom pattern, check for lookarounds (<code>(?=</code>, <code>(?&lt;=</code>) or backreferences (<code>\1</code>) and simplify them to standard RE2 alternation groups.</p>
+      </section>
+
+      <section id="glossary">
+        <h2>Glossary</h2>
+        <p><strong>RE2:</strong> Linear-time regular expression engine used by Google Search Console and Looker Studio that omits lookarounds and backreferences. <strong>Striking Distance:</strong> Queries ranking roughly in positions 4–15 with room to climb into top results. <strong>Rescan Diff:</strong> Delta classifying items as Fixed, Improved, Regressed, or New against a baseline snapshot.</p>
+      </section>
+
+      <section id="author-citations">
+        <h2>Author Bio &amp; Official Citations</h2>
+        <p><strong>Carlo G. Sebugero</strong> has 16+ years of experience in technical SEO, analytics reconciliation, and search architecture (<a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">LinkedIn</a>). Official references: <a href="https://support.google.com/webmasters/answer/7042828" target="_blank" rel="noopener noreferrer">Google Search Console — Performance Report Regex</a> and <a href="https://github.com/google/re2/wiki/Syntax" target="_blank" rel="noopener noreferrer">Google RE2 Syntax Reference</a>.</p>
+      </section>
+    </article>
+
+    <!-- Print-Hidden Sponsor Strip -->
+    <div id="cr-sponsor-strip" class="cr-print-hidden">
+      <span><strong>Free Edition Notice:</strong> WEB-072 v3.8.0 runs unlocked at $0 with zero paywalls in the header or toolbar.</span>
+      <a href="https://www.convrank.com/seo-software-hub" rel="nofollow sponsored noopener" target="_blank">Browse SEO Software Hub</a>
+    </div>
+
+    <!-- 10 Unique Content-Mapped Article FAQs (1:1 FAQPage @graph Parity) -->
+    <section id="faq-grid">
+      <h2>Frequently Asked Questions</h2>
+      <div class="cr-faq-list">
+        <details><summary>Why do Google Search Console regex filters silently fail inside Looker Studio?</summary><p>Google Search Console and Looker Studio use the RE2 regex engine rather than PCRE or JavaScript RegExp. Patterns containing lookaheads, lookbehinds, or backreferences fail to compile or return empty tables unless they are linted for RE2 compliance first.</p></details>
+        <details><summary>How does combining XML sitemap discovery with GSC query auditing improve technical triage?</summary><p>Resolving nested sitemap indexes lets you extract and normalize every canonical &lt;loc&gt; path, making it easier to spot orphan URLs, folder leaks, and slug-topic mismatches alongside real GSC query exports.</p></details>
+        <details><summary>What position and CTR thresholds define Striking Distance and CTR Leak segments?</summary><p>Striking Distance typically targets queries ranking between positions 4 and 15 where on-page or internal-link lifts can push them into top results. CTR Leak flags high-impression queries (often 2,000+ impressions) with click-through rates below about 1.5%.</p></details>
+        <details><summary>Why use windowed row virtualization for 10,000+ row search exports?</summary><p>Rendering ten thousand DOM table rows at once causes browser layout thrashing and frozen scrollbars. Windowed virtualization renders only visible rows plus a small buffer so filtering and sorting stay responsive.</p></details>
+        <details><summary>How does REGEXP_MATCH syntax differ from raw GSC regex input?</summary><p>In Looker Studio calculated fields, you wrap the RE2 pattern inside REGEXP_MATCH(Query, "pattern") and escape any double quotes. Testing the expression against normalized paths or sample queries before pasting prevents broken dashboard charts.</p></details>
+        <details><summary>How does normalizeUrlPath() prevent false mismatches during rescan diffing?</summary><p>Stripping schemes, hostnames, query strings, and trailing slashes collapses variants like https://example.com/services/ and http://example.com/services into one lowercase canonical key so Fixed, Improved, Regressed, and New counts stay accurate.</p></details>
+        <details><summary>What causes HTTP 429, CORS, or WAF blocks when auto-detecting XML sitemaps?</summary><p>Browser same-origin policies block direct cross-domain XML reads, and bot firewalls may rate-limit or challenge unauthenticated fetches. Routing through a Cloudflare Worker CORS proxy with a timeout—and falling back to CSV upload—keeps audits moving.</p></details>
+        <details><summary>Should slug tokens from XML sitemaps be treated as actual user search queries?</summary><p>No. A sitemap only exposes URL paths, not search telemetry. Slug-derived tokens are useful for topic grouping and regex testing, while true Clicks, Impressions, CTR, and Position require a GSC Queries.csv or Pages.csv export.</p></details>
+        <details><summary>How was the WEB-072 v3.8.0 workflow and RE2 linter methodology verified?</summary><p>RE2 compatibility rules, recursive &lt;sitemapindex&gt; resolution, path normalization, and 4-tab side-sheet formulas (=SUM, =AVERAGE) were tested against synthetic GSC fixtures and documented on 2026-12-27.</p></details>
+        <details><summary>How does ConvRank compare as an alternative to Looker Studio + BigQuery and paid Search Analytics SaaS?</summary><p>BigQuery + Looker scales to multi-year cloud tables with usage billing, and paid SaaS suites store scheduled reports. ConvRank serves as a free, browser-native alternative focused on instant RE2 linting, 72 presets, rescan diffing, and sitemap discovery with zero backend setup.</p></details>
+      </div>
+    </section>
+
+    <!-- Related Sibling Apps (4-Card Grid Including Requested Siblings) -->
+    <section id="related-apps" style="margin-top:2rem">
+      <h2>Other Free ConvRank Tools</h2>
+      <div class="cr-related-grid">
+        <a class="cr-related-card" href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper"><strong>WEB-118 Google Business Profile &amp; Local SEO Mentor &amp; Helper</strong><br /><span style="color:var(--muted);font-size:0.88rem">Local SEO mentoring, GBP checklists, and workflow guidance.</span></a>
+        <a class="cr-related-card" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro"><strong>WEB-116 GTM Studio Mentor &amp; Helper: Beginner to Pro</strong><br /><span style="color:var(--muted);font-size:0.88rem">Tag Manager architecture, triggers, and QA playbooks.</span></a>
+        <a class="cr-related-card" href="https://www.convrank.com/convrank-seo-ai-visibility-suite"><strong>ConvRank SEO AI Visibility Suite</strong><br /><span style="color:var(--muted);font-size:0.88rem">Unified 6-tab technical SEO, content gap &amp; GEO workbench.</span></a>
+        <a class="cr-related-card" href="https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer"><strong>Multi Crawler 1 Row Per Error Technical Fixer</strong><br /><span style="color:var(--muted);font-size:0.88rem">1-row-per-error triage, redirect chains, and server rules.</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Share Fallback Modal -->
+  <dialog id="shareFallbackModal">
+    <h3 style="margin-top:0">Share this article</h3>
+    <p style="font-size:0.9rem;color:var(--muted)">Copy the canonical URL below:</p>
+    <input id="shareUrlInput" type="text" readonly value="https://www.convrank.com/convrank-gsc-regex-audit-studio" style="width:100%;padding:0.5rem;margin-bottom:0.75rem" />
+    <div style="display:flex;gap:0.5rem;justify-content:flex-end">
+      <button type="button" id="copyShareUrlBtn" style="padding:0.45rem 0.8rem;border-radius:8px;border:0;background:#38bdf8;color:#06121f;font-weight:700;cursor:pointer">Copy Link</button>
+      <button type="button" id="closeShareModalBtn" style="padding:0.45rem 0.8rem;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;cursor:pointer">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Universal Footer Mount -->
+  <div id="site-footer"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'cr-theme';
+      const canonicalUrl = 'https://www.convrank.com/convrank-gsc-regex-audit-studio';
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved && ['slate', 'graphite', 'light'].includes(saved)) {
+          document.documentElement.setAttribute('data-cr-theme', saved);
+        }
+      } catch (e) {}
+
+      const shareBtn = document.getElementById('cr-article-share-btn');
+      const modal = document.getElementById('shareFallbackModal');
+      const copyBtn = document.getElementById('copyShareUrlBtn');
+      const closeBtn = document.getElementById('closeShareModalBtn');
+      const urlInput = document.getElementById('shareUrlInput');
+
+      if (shareBtn) {
+        shareBtn.addEventListener('click', async () => {
+          if (navigator.share) {
+            try {
+              await navigator.share({
+                title: 'ConvRank GSC Regex Audit Studio (v3.8.0)',
+                text: 'Alternative to Looker Studio + BigQuery & paid Search Analytics SaaS. Audit GSC exports, validate RE2 regex presets, and auto-detect XML sitemaps in-browser.',
+                url: canonicalUrl
+              });
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+          if (modal && typeof modal.showModal === 'function') modal.showModal();
+        });
+      }
+      if (copyBtn && urlInput) {
+        copyBtn.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(urlInput.value); } catch (e) {}
+          copyBtn.textContent = 'Copied';
+        });
+      }
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => modal.close());
+      }
+    })();
+  </script>
+</body>
+</html>

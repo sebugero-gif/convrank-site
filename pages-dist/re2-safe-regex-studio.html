@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RE2-Safe Regex Studio: GSC 4,096-Char Filter Builder &amp; Tester | ConvRank</title>
+  <meta name="description" content="Build, lint, and test RE2-safe regular expressions for Google Search Console within the 4,096-character limit. Auto-escape URLs, check live match rates, and export to Excel, CSV, DOCX, PDF, or JSON—100% free in your browser.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Carlo G. Sebugero">
+  <link rel="canonical" href="https://www.convrank.com/re2-safe-regex-studio">
+  <link rel="icon" type="image/jpeg" href="/shared/Convrank%20Favicon.jpeg">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ConvRank">
+  <meta property="og:title" content="RE2-Safe Regex Studio: Build &amp; Test GSC 4,096-Char Filters">
+  <meta property="og:description" content="Free browser-based RE2 regex builder and syntax linter for Google Search Console. Blocks lookaheads/backreferences, tracks the 4,096-char cap, and tests queries live.">
+  <meta property="og:url" content="https://www.convrank.com/re2-safe-regex-studio">
+  <meta property="og:image" content="https://www.convrank.com/assets/og/re2-safe-regex-studio-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RE2-Safe Regex Studio dark-theme tool preview for Google Search Console">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RE2-Safe Regex Studio: GSC 4,096-Char Filter Builder">
+  <meta name="twitter:description" content="Lint RE2 syntax, escape URLs, track the 4,096-char GSC limit, and test regex match rates live in your browser.">
+  <meta name="twitter:image" content="https://www.convrank.com/assets/og/re2-safe-regex-studio-1200x630.png">
+  <meta property="article:published_time" content="2026-12-23T08:00:00+08:00">
+  <meta property="article:modified_time" content="2026-12-23T17:30:00+08:00">
+  <meta property="article:author" content="Carlo G. Sebugero">
+
+  <!-- Google Analytics 4 (Parent Page Only — MERGE-03) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZXFHNFLN9X', { anonymize_ip: true });
+  </script>
+
+  <!-- Shared ConvRank Layout CSS -->
+  <link rel="stylesheet" href="/shared/layout.css">
+
+  <!-- Unified JSON-LD @graph (REC-07: SoftwareApplication, Article, BreadcrumbList, Deduplicated FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.convrank.com/#organization",
+        "name": "ConvRank",
+        "url": "https://www.convrank.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.convrank.com/shared/Convrank%20Icon.jpeg"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.convrank.com/#author-carlo",
+        "name": "Carlo G. Sebugero",
+        "jobTitle": "SEO Project Manager Technical Specialist",
+        "description": "Technical SEO specialist and founder of ConvRank with 16+ years of search engine optimization experience.",
+        "url": "https://www.convrank.com/methodology-verification"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.convrank.com/re2-safe-regex-studio#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.convrank.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "SEO Software Hub",
+            "item": "https://www.convrank.com/seo-software-hub"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "RE2-Safe Regex Studio",
+            "item": "https://www.convrank.com/re2-safe-regex-studio"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://www.convrank.com/re2-safe-regex-studio#software",
+        "name": "RE2-Safe Regex Studio (GSC 4,096-char compliant)",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "SEO Software",
+        "operatingSystem": "Web Browser",
+        "softwareVersion": "2.0",
+        "url": "https://www.convrank.com/re2-safe-regex-studio",
+        "publisher": { "@id": "https://www.convrank.com/#organization" },
+        "author": { "@id": "https://www.convrank.com/#author-carlo" },
+        "description": "Free client-side RE2 regular expression builder, syntax linter, 4,096-character GSC counter, live query matcher, and multi-format exporter for Google Search Console.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Online Edition (100% Unlocked, Zero Ads)",
+            "price": "0",
+            "priceCurrency": "USD",
+            "url": "https://www.convrank.com/re2-safe-regex-studio"
+          },
+          {
+            "@type": "Offer",
+            "name": "Offline Single-App License",
+            "price": "19",
+            "priceCurrency": "USD",
+            "url": "https://www.convrank.com/purchase"
+          },
+          {
+            "@type": "Offer",
+            "name": "ConvRank SEO Software Bundle",
+            "price": "49",
+            "priceCurrency": "USD",
+            "url": "https://www.convrank.com/purchase"
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.convrank.com/re2-safe-regex-studio#article",
+        "headline": "RE2-Safe Regex Studio: Build & Test Google Search Console Filters Under 4,096 Characters",
+        "description": "Complete guide and free interactive RE2-safe regex studio for Google Search Console. Learn RE2 syntax limits, avoid lookahead errors, test match rates live, and export clean reports.",
+        "image": "https://www.convrank.com/assets/og/re2-safe-regex-studio-1200x630.png",
+        "datePublished": "2026-12-23T08:00:00+08:00",
+        "dateModified": "2026-12-23T17:30:00+08:00",
+        "author": { "@id": "https://www.convrank.com/#author-carlo" },
+        "publisher": { "@id": "https://www.convrank.com/#organization" },
+        "mainEntityOfPage": "https://www.convrank.com/re2-safe-regex-studio",
+        "isPartOf": { "@id": "https://www.convrank.com/seo-software-hub" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.convrank.com/re2-safe-regex-studio#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What inputs does RE2-Safe Regex Studio accept?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool accepts three input modes: Fetch from Website URL (via robots.txt and sitemap.xml parsing), Paste URLs or Keywords one per line, and drag-and-drop CSV/TSV/TXT uploads from GSC, GA4, or Screaming Frog."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the Fetch from Website URL tab expose private Google Search Console queries?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It only reads public robots.txt, sitemap.xml, and page metadata such as URL slugs, titles, and headings. It never accesses private Search Console accounts or authenticated query data."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which export formats are included in the free online version?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All exports are unlocked free online with zero ads: Excel (.xlsx), UTF-8 BOM CSV (.csv), Print-ready PDF (.pdf), Word (.docx), and JSON (.json)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Google Search Console reject lookaheads and backreferences?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google Search Console uses the RE2 regular expression engine, which guarantees linear-time matching and prevents slow catastrophic backtracking. Features like (?=...), (?!...), (?<=...), and \\1 backreferences are unsupported by design."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the exact character limit for a GSC regex filter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google Search Console enforces a 4,096-character limit per custom regex filter. Keep an eye on both character count and UTF-8 byte count if your queries contain accented characters or non-Latin scripts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I exclude a pattern in Google Search Console without negative lookaheads?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Instead of writing a negative lookahead like ^(?!.*brand), enter the simple positive pattern (brand) and switch the GSC filter dropdown from 'Matches regex' to 'Doesn't match regex'."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is RE2 regex matching in Google Search Console case-sensitive by default?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, GSC regex matching is case-insensitive by default. If you need case-sensitive matching inside a pattern, prefix it with the RE2 inline flag (?-i)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why should I escape dots and question marks in URL regex filters?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In regex, a bare dot matches any single character and a question mark makes the preceding token optional. Escaping them as \\. and \\? ensures your filter matches literal URL characters accurately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the same RE2 regex patterns in Looker Studio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Looker Studio uses the same RE2 syntax in functions like REGEXP_MATCH(), REGEXP_EXTRACT(), and REGEXP_REPLACE(), though you should double-check escaping inside quoted string literals."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if my generated regex exceeds 4,096 characters?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GSC will block or truncate the filter. Reduce length by grouping shared prefixes, removing redundant terms, collapsing whitespace variants, or splitting one oversized filter into multiple focused saved comparisons."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the Fetch from Website URL option sometimes show a fallback message?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Websites protected by strict WAF rules or bot challenges may block automated sitemap fetches. When that happens, simply switch to Paste URLs/Keywords or Upload CSV/TSV/TXT for instant local testing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I validate regex match rates before pasting into Search Console?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Export your GSC Queries CSV, drop it into the Upload tab of RE2-Safe Regex Studio, and check the Live Match Highlighter and Match Rate KPI to spot false positives or missed terms immediately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do I paste a finished regex filter in Google Search Console?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open Performance > Search results, click + Add filter > Query or Page, select Custom (regex), choose Matches regex or Doesn't match regex, paste the string, and click Apply."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-alt: #162033;
+      --border: #334155;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --accent: #38BDF8;
+      --accent-strong: #2563EB;
+      --success: #22C55E;
+      --warn: #F59E0B;
+      --danger: #EF4444;
+      --code-bg: #0B1120;
+      --hero-card-bg: rgba(15, 23, 42, 0.80);
+      --radius: 12px;
+      --max-w: 1120px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --border: #CBD5E1;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --accent: #0284C7;
+      --accent-strong: #1D4ED8;
+      --code-bg: #0F172A;
+      --hero-card-bg: rgba(15, 23, 42, 0.84);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .cr-container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Breadcrumbs (REC-25) */
+    .cr-breadcrumb {
+      margin: 18px 0 14px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .cr-breadcrumb ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .cr-breadcrumb li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cr-breadcrumb a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 4px;
+      color: var(--text-muted);
+    }
+    .cr-breadcrumb a:hover { color: var(--accent); }
+    .cr-breadcrumb [aria-current="page"] {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Hero Banner (REC-24) */
+    .cr-hero-stage {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0F172A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      margin-bottom: 28px;
+    }
+    .cr-hero-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .cr-hero-card {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      width: 100%;
+      background: var(--hero-card-bg);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 28px 32px;
+      text-align: center;
+      color: #F8FAFC;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .cr-hero-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #7DD3FC;
+      margin-bottom: 14px;
+    }
+    .cr-hero-card h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .cr-byline {
+      font-size: 14px;
+      color: #CBD5E1;
+      margin: 0;
+    }
+    .cr-byline strong { color: #FFFFFF; }
+    .cr-verified-stamp {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #93C5FD;
+    }
+
+    /* Intro BLUF & TL;DR */
+    .cr-bluf {
+      font-size: 1.08rem;
+      color: var(--text);
+      margin: 0 0 18px;
+    }
+    .cr-tldr {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }
+    .cr-tldr-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+    .cr-tldr ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .cr-tldr li { margin-bottom: 6px; }
+
+    /* H2 Article Navigation Menu (REC-17) */
+    .cr-toc {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 22px;
+    }
+    .cr-toc-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+    }
+    .cr-toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+    .cr-toc a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .cr-toc a:hover { color: var(--accent); }
+
+    /* Iframe Container (MERGE-01) */
+    .cr-app-shell {
+      margin: 0 0 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    #cr-app-frame {
+      width: 100%;
+      min-height: 760px;
+      border: 0;
+      border-radius: 12px;
+      display: block;
+      background: var(--surface, #1E293B);
+    }
+
+    /* Privacy Callout (REC-20) */
+    .cr-privacy-note {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+    .cr-privacy-note strong { color: var(--text); }
+
+    /* Article Sections */
+    .cr-section {
+      margin: 36px 0;
+      padding-top: 8px;
+    }
+    .cr-section h2 {
+      font-size: 1.55rem;
+      line-height: 1.3;
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .cr-section h3 {
+      font-size: 1.15rem;
+      margin: 20px 0 8px;
+      color: var(--text);
+    }
+    .cr-jump-top {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Tables */
+    .cr-table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: var(--surface);
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+    tr:last-child td { border-bottom: 0; }
+
+    /* Code Snippets (REC-18) */
+    .cr-snippet {
+      position: relative;
+      background: var(--code-bg);
+      color: #E2E8F0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin: 14px 0;
+      overflow-x: auto;
+    }
+    .cr-snippet pre {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .cr-copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--accent-strong);
+      color: #FFFFFF;
+      border: 0;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cr-copy-btn:hover { background: var(--accent); color: #0F172A; }
+
+    /* Visual Diagram (REC-19) */
+    .cr-diagram {
+      margin: 20px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+    }
+    .cr-diagram svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .cr-diagram figcaption {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* Callouts */
+    .cr-callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-strong);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 18px 0;
+    }
+
+    /* Checklist */
+    .cr-checklist {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0;
+    }
+    .cr-checklist li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .cr-checklist input[type="checkbox"] {
+      margin-top: 4px;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+    }
+
+    /* FAQs (MERGE-06) */
+    .cr-faq details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+    .cr-faq summary {
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .cr-faq p {
+      margin: 10px 0 0;
+      color: var(--text-muted);
+    }
+
+    /* Related Tools Grid */
+    .cr-related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .cr-related-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: block;
+      color: var(--text);
+    }
+    .cr-related-card:hover { border-color: var(--accent); text-decoration: none; }
+    .cr-related-card strong { display: block; color: var(--accent); margin-bottom: 4px; }
+    .cr-related-card span { font-size: 13px; color: var(--text-muted); }
+
+    /* Admin OG Export helper */
+    .cr-admin-bar {
+      display: none;
+      margin: 10px 0;
+      text-align: right;
+    }
+    .cr-admin-bar button {
+      background: var(--accent-strong);
+      color: #fff;
+      border: 0;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="cr-container">
+    <!-- Visible HTML Breadcrumbs (REC-25) -->
+    <nav class="cr-breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="https://www.convrank.com/">Home</a> <span aria-hidden="true">›</span></li>
+        <li><a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a> <span aria-hidden="true">›</span></li>
+        <li><span aria-current="page">RE2-Safe Regex Studio</span></li>
+      </ol>
+    </nav>
+
+    <!-- Dark-Theme Floating-H1 Hero Visual Banner (REC-24) -->
+    <header class="cr-hero-stage" id="hero-banner">
+      <svg class="cr-hero-svg" viewBox="0 0 1200 630" width="1200" height="630" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="crGlow" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+            <stop offset="60%" stop-color="#2563EB" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="0" />
+          </radialGradient>
+          <pattern id="crGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1E293B" stroke-width="1.2" />
+          </pattern>
+        </defs>
+        <rect width="1200" height="630" fill="#0F172A" />
+        <rect width="1200" height="630" fill="url(#crGrid)" />
+        <rect width="1200" height="630" fill="url(#crGlow)" />
+        <g opacity="0.22" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#38BDF8">
+          <text x="56" y="96">^(who|what|where|when|why|how)\s+</text>
+          <text x="820" y="128">(\b\w+\b\s+){3,}\b\w+\b</text>
+          <text x="72" y="540">RE2_LIMIT &lt;= 4096 chars</text>
+          <text x="830" y="520">/(us|ca|au|uk|eu)/</text>
+        </g>
+        <circle cx="180" cy="210" r="6" fill="#38BDF8" opacity="0.5" />
+        <circle cx="1020" cy="250" r="8" fill="#2563EB" opacity="0.55" />
+        <circle cx="940" cy="440" r="5" fill="#38BDF8" opacity="0.45" />
+      </svg>
+
+      <div class="cr-hero-card">
+        <span class="cr-hero-pill">SEO Software · General SEO · v2.0</span>
+        <h1>RE2-Safe Regex Studio: Build &amp; Test Google Search Console Filters Under 4,096 Characters</h1>
+        <p class="cr-byline">By <strong>Carlo G. Sebugero</strong> · SEO Project Manager Technical Specialist (16+ Years in SEO)</p>
+        <span class="cr-verified-stamp">Verified against current Google Search &amp; Schema.org standards — December 2026</span>
+      </div>
+    </header>
+    <div class="cr-admin-bar" id="cr-admin-bar">
+      <button type="button" id="cr-export-og-btn">Export 1200×630 OG PNG</button>
+    </div>
+
+    <!-- Intro BLUF & TL;DR (REC-03) -->
+    <p class="cr-bluf">
+      Google Search Console rejects complex regular expressions that use lookaheads, backreferences, or exceed 4,096 characters. <strong>RE2-Safe Regex Studio</strong> lets you build, auto-escape, lint, and test RE2-compliant filters directly in your browser before pasting them into Search Console or Looker Studio.
+    </p>
+
+    <aside class="cr-tldr" aria-label="TL;DR Summary">
+      <p class="cr-tldr-title">TL;DR — What This Tool Does</p>
+      <ul>
+        <li><strong>3-Tab Input Module:</strong> Fetch public URLs/headings via <code>robots.txt</code> &amp; <code>sitemap.xml</code>, paste keyword/URL lists line by line, or drag-and-drop CSV/TSV/TXT exports from GSC, GA4, or Screaming Frog.</li>
+        <li><strong>Live RE2 Linter &amp; 4,096-Char Meter:</strong> Flags unsupported syntax (lookahead, lookbehind, backreferences) and tracks both character length and UTF-8 byte size in real time.</li>
+        <li><strong>5 Ready-Made Presets &amp; Match Rate KPI:</strong> Test question searches, 4+ word long-tail queries, commercial intent terms, brand filters, or country subfolders with instant hit/miss highlighting.</li>
+        <li><strong>Unlocked Exports ($0 Online, Zero Ads):</strong> Download validated reports to Excel (<code>.xlsx</code>), UTF-8 BOM CSV, Print PDF, Word (<code>.docx</code>), or JSON.</li>
+      </ul>
+    </aside>
+
+    <!-- H2 Article Navigation Menu (REC-17) -->
+    <nav class="cr-toc" aria-label="Article Sections">
+      <p class="cr-toc-label">Jump to Section</p>
+      <ul>
+        <li><a href="#cr-app-frame">Launch Tool</a></li>
+        <li><a href="#how-re2-works">Methodology &amp; RE2 Rules</a></li>
+        <li><a href="#worked-example">Worked Example &amp; Snippets</a></li>
+        <li><a href="#benchmarks">Benchmarks &amp; Limits</a></li>
+        <li><a href="#checklist">Implementation Checklist</a></li>
+        <li><a href="#mistakes">Common Mistakes</a></li>
+        <li><a href="#free-vs-pro">Free vs. Pro</a></li>
+        <li><a href="#companion-sheet">Companion Sheet</a></li>
+        <li><a href="#glossary">Glossary</a></li>
+        <li><a href="#faq">Article FAQs</a></li>
+      </ul>
+    </nav>
+
+    <!-- Embedded Standalone Web App (MERGE-01, MERGE-04, MERGE-05) -->
+    <section class="cr-app-shell" aria-label="Interactive RE2-Safe Regex Studio">
+      <iframe
+        id="cr-app-frame"
+        src="/apps/re2-safe-regex-studio.html?embed=1"
+        title="RE2-Safe Regex Studio (GSC 4,096-char compliant)"
+        loading="eager"
+        allow="clipboard-write; web-share"
+        style="width:100%;min-height:760px;border:0;border-radius:12px;display:block;background:var(--surface,#1E293B);"
+      ></iframe>
+    </section>
+
+    <!-- Privacy & Local Processing Callout (REC-20) -->
+    <div class="cr-privacy-note">
+      <strong>Privacy &amp; Local Processing:</strong> Every pasted list, uploaded GSC/GA4 CSV export, regex lint check, and file download runs 100% client-side in your browser. ConvRank does not store your query data, upload CSVs to a server, or share your site lists with third parties.
+    </div>
+
+    <!-- REC-10: Methodology & Formula Breakdown -->
+    <section class="cr-section" id="how-re2-works">
+      <h2>How RE2 Syntax Validation &amp; the 4,096-Character Limit Work</h2>
+      <p>
+        Google Search Console evaluates custom regex filters using Google’s <a href="https://github.com/google/re2/wiki/Syntax" target="_blank" rel="noopener noreferrer">RE2 regular expression engine</a>. Unlike PCRE or JavaScript regex engines, RE2 guarantees linear-time matching so a single malformed query filter cannot freeze Google’s reporting servers.
+      </p>
+      <p>
+        RE2-Safe Regex Studio enforces two parallel gates on every edit: a <strong>Syntax Linter</strong> that scans for banned tokens (<code>(?=</code>, <code>(?!</code>, <code>(?&lt;=</code>, <code>(?&lt;!</code>, and numeric backreferences like <code>\1</code>), and a <strong>Dual Length Counter</strong> that measures both JavaScript string length (characters) and UTF-8 encoded byte size. Tracking bytes alongside characters catches hidden bloat when filtering international queries containing accented or non-Latin characters.
+      </p>
+
+      <figure class="cr-diagram">
+        <svg viewBox="0 0 820 180" width="820" height="180" role="img" aria-label="Input, RE2 validation, live testing, and export workflow diagram">
+          <rect x="10" y="34" width="170" height="110" rx="10" fill="#162033" stroke="#38BDF8" stroke-width="1.5"/>
+          <text x="95" y="76" text-anchor="middle" fill="#F1F5F9" font-size="14" font-weight="700">1. Input Data</text>
+          <text x="95" y="100" text-anchor="middle" fill="#94A3B8" font-size="12">URL Fetch, Paste,</text>
+          <text x="95" y="118" text-anchor="middle" fill="#94A3B8" font-size="12">or CSV/TSV Upload</text>
+
+          <path d="M 185 89 L 218 89" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+          <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#38BDF8"/></marker></defs>
+
+          <rect x="224" y="34" width="170" height="110" rx="10" fill="#162033" stroke="#38BDF8" stroke-width="1.5"/>
+          <text x="309" y="76" text-anchor="middle" fill="#F1F5F9" font-size="14" font-weight="700">2. RE2 Linter</text>
+          <text x="309" y="100" text-anchor="middle" fill="#94A3B8" font-size="12">Block lookaheads &amp;</text>
+          <text x="309" y="118" text-anchor="middle" fill="#94A3B8" font-size="12">check 4,096-char cap</text>
+
+          <path d="M 399 89 L 432 89" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="438" y="34" width="170" height="110" rx="10" fill="#162033" stroke="#38BDF8" stroke-width="1.5"/>
+          <text x="523" y="76" text-anchor="middle" fill="#F1F5F9" font-size="14" font-weight="700">3. Live Matcher</text>
+          <text x="523" y="100" text-anchor="middle" fill="#94A3B8" font-size="12">Highlight hits &amp;</text>
+          <text x="523" y="118" text-anchor="middle" fill="#94A3B8" font-size="12">compute Match Rate</text>
+
+          <path d="M 613 89 L 646 89" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <rect x="652" y="34" width="158" height="110" rx="10" fill="#162033" stroke="#22C55E" stroke-width="1.5"/>
+          <text x="731" y="76" text-anchor="middle" fill="#F1F5F9" font-size="14" font-weight="700">4. Export / GSC</text>
+          <text x="731" y="100" text-anchor="middle" fill="#94A3B8" font-size="12">XLSX, CSV, PDF,</text>
+          <text x="731" y="118" text-anchor="middle" fill="#94A3B8" font-size="12">DOCX, JSON, Copy</text>
+        </svg>
+        <figcaption>Client-side pipeline inside RE2-Safe Regex Studio from raw URL/query input to validated GSC filter output.</figcaption>
+      </figure>
+      <a class="cr-jump-top" href="#cr-app-frame">↑ Jump to Tool</a>
+    </section>
+
+    <!-- REC-06 + REC-18: Worked Example & Copy-Ready Snippets -->
+    <section class="cr-section" id="worked-example">
+      <h2>Worked Example &amp; Copy-Ready RE2 Snippets</h2>
+      <p>
+        Suppose you export 2,500 search queries from Search Console and want to isolate commercial comparison queries without accidentally matching branded searches. Instead of writing an invalid negative lookahead, split the logic into two clean RE2 rules: one positive filter for buying intent, and one <em>Doesn’t match regex</em> filter for your brand terms.
+      </p>
+
+      <h3>Snippet 1: Buying &amp; Pricing Intent Queries</h3>
+      <div class="cr-snippet">
+        <button type="button" class="cr-copy-btn" data-copy-target="snip-1">Copy</button>
+        <pre id="snip-1">\b(buy|price|pricing|cost|best|review|reviews|compare|vs|deal|discount)\b</pre>
+      </div>
+
+      <h3>Snippet 2: Question Searches (Informational / Featured Snippet Targets)</h3>
+      <div class="cr-snippet">
+        <button type="button" class="cr-copy-btn" data-copy-target="snip-2">Copy</button>
+        <pre id="snip-2">^(who|what|where|when|why|how|can|does|is|are)\s+</pre>
+      </div>
+
+      <p>
+        Edge case to watch: if your brand or URL contains punctuation like dots or plus signs (for example <code>convrank.com/seo-tools</code>), always toggle the <strong>Auto-Escaper</strong> so dots convert to <code>\.</code> and slashes stay accurate.
+      </p>
+      <a class="cr-jump-top" href="#cr-app-frame">↑ Jump to Tool</a>
+    </section>
+
+    <!-- REC-15 + REC-04: Industry Benchmarks & Thresholds Table -->
+    <section class="cr-section" id="benchmarks">
+      <h2>GSC Regex Benchmarks, Limits &amp; Compatibility Matrix</h2>
+      <p>
+        Use the reference table below to verify whether a filter is safe for <a href="https://support.google.com/webmasters/answer/7042828" target="_blank" rel="noopener noreferrer">Google Search Console Performance reports</a> before pushing it to live dashboards.
+      </p>
+      <div class="cr-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric / Feature</th>
+              <th>Passing (Safe)</th>
+              <th>Warning</th>
+              <th>Failing (Rejected by GSC)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Filter Character Length</strong></td>
+              <td>1 – 3,500 chars</td>
+              <td>3,501 – 4,096 chars</td>
+              <td>&gt; 4,096 chars</td>
+            </tr>
+            <tr>
+              <td><strong>Lookaround Assertions</strong></td>
+              <td>None used</td>
+              <td>—</td>
+              <td><code>(?=...)</code>, <code>(?!...)</code>, <code>(?&lt;=...)</code>, <code>(?&lt;!...)</code></td>
+            </tr>
+            <tr>
+              <td><strong>Backreferences</strong></td>
+              <td>None used</td>
+              <td>—</td>
+              <td><code>\1</code>, <code>\2</code>, named backrefs</td>
+            </tr>
+            <tr>
+              <td><strong>Case Sensitivity</strong></td>
+              <td>Default insensitive (or explicit <code>(?-i)</code>)</td>
+              <td>Mixed case without flag</td>
+              <td>Malformed inline flag</td>
+            </tr>
+            <tr>
+              <td><strong>URL Special Characters</strong></td>
+              <td>Escaped (<code>\.</code>, <code>\?</code>, <code>\+</code>)</td>
+              <td>Unescaped dot matching extra URLs</td>
+              <td>Unclosed group <code>(</code> or bracket <code>[</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <a class="cr-jump-top" href="#cr-app-frame">↑ Jump to Tool</a>
+    </section>
+
+    <!-- REC-09: How-To Implementation Checklist -->
+    <section class="cr-section" id="checklist">
+      <h2>Step-by-Step Implementation Checklist</h2>
+      <p>Follow this six-step workflow whenever you deploy a new Search Console or Looker Studio regex segment:</p>
+      <ul class="cr-checklist">
+        <li><input type="checkbox" id="chk1"><label for="chk1"><strong>Load real data:</strong> Paste your target URLs/queries or upload a fresh GSC Queries CSV export into RE2-Safe Regex Studio.</label></li>
+        <li><input type="checkbox" id="chk2"><label for="chk2"><strong>Select a preset or draft:</strong> Start from one of the 5 built-in presets (Questions, 4+ Words, Shopping/Pricing, Brand, or Country Folders) and customize terms.</label></li>
+        <li><input type="checkbox" id="chk3"><label for="chk3"><strong>Verify RE2 status:</strong> Confirm zero lookahead/backreference warnings and stay below 4,096 characters.</label></li>
+        <li><input type="checkbox" id="chk4"><label for="chk4"><strong>Audit match rate:</strong> Inspect highlighted matches and non-matches to eliminate false positives caused by unescaped dots.</label></li>
+        <li><input type="checkbox" id="chk5"><label for="chk5"><strong>Apply in GSC:</strong> Go to <em>Performance &gt; Search results &gt; + Add filter &gt; Query/Page &gt; Custom (regex)</em>, choose <em>Matches regex</em> or <em>Doesn’t match regex</em>, and paste.</label></li>
+        <li><input type="checkbox" id="chk6"><label for="chk6"><strong>Archive documentation:</strong> Export the matched breakdown as <code>.xlsx</code> or <code>.csv</code> so teammates can reuse the exact validated pattern.</label></li>
+      </ul>
+      <a class="cr-jump-top" href="#cr-app-frame">↑ Jump to Tool</a>
+    </section>
+
+    <!-- REC-11: Common Mistakes & Troubleshooting -->
+    <section class="cr-section" id="mistakes">
+      <h2>Common Mistakes &amp; Quick Fixes</h2>
+      <ul>
+        <li><strong>Using negative lookaheads to exclude brand terms:</strong> GSC rejects <code>^(?!.*brand)</code>. Fix it by entering <code>(brand)</code> and switching the dropdown to <em>Doesn’t match regex</em>.</li>
+        <li><strong>Forgetting to escape dots in domains:</strong> Writing <code>convrank.com</code> matches <code>convrankXcom</code>. Always use <code>convrank\.com</code> via the built-in Auto-Escaper.</li>
+        <li><strong>Exceeding 4,096 characters with bloated keyword lists:</strong> Group shared stems like <code>(buy|buying)</code> instead of repeating full phrases, or split large brand misspellings across two saved filters.</li>
+        <li><strong>Expecting URL Fetch to pull private GSC queries:</strong> The URL Fetch tab only reads public <code>robots.txt</code>, <code>sitemap.xml</code>, and on-page headings. For actual search query clicks and impressions, export your CSV from GSC and drop it into the Upload tab.</li>
+      </ul>
+      <a class="cr-jump-top" href="#cr-app-frame">↑ Jump to Tool</a>
+    </section>
+
+    <!-- REC-13: Free vs. Pro Feature Matrix -->
+    <section class="cr-section" id="free-vs-pro">
+      <h2>Free Online vs. Offline Pro Bundle</h2>
+      <p>The online version of RE2-Safe Regex Studio is 100% unlocked with zero ads. Upgrade only if you want offline single-file HTML copies or the full ConvRank software suite.</p>
+      <div class="cr-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Free Online ($0)</th>
+              <th>Offline Single App ($19 one-time)</th>
+              <th>SEO Software Bundle ($49 one-time)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>RE2 Linter, 4,096-Char Meter &amp; 5 Presets</td>
+              <td>Included (Unlimited)</td>
+              <td>Included (Unlimited)</td>
+              <td>Included (Unlimited)</td>
+            </tr>
+            <tr>
+              <td>Live Match Highlighter &amp; Match Rate KPI</td>
+              <td>Included</td>
+              <td>Included</td>
+              <td>Included</td>
+            </tr>
+            <tr>
+              <td>Exports (.xlsx, .csv BOM, .pdf, .docx, .json)</td>
+              <td>Unlocked (Zero Ads)</td>
+              <td>Unlocked (Offline)</td>
+              <td>Unlocked (Offline)</td>
+            </tr>
+            <tr>
+              <td>Ad-Free Standalone Local HTML File</td>
+              <td>Browser Online</td>
+              <td>Yes — Local File</td>
+              <td>Yes — Full App Catalog</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><a href="https://www.convrank.com/purchase">Explore offline single-app and bundle licenses on ConvRank →</a></p>
+    </section>
+
+    <!-- REC-14: Companion Google Sheet Callout -->
+    <section class="cr-section" id="companion-sheet">
+      <h2>Companion Google Sheet Workflow</h2>
+      <div class="cr-callout">
+        <p style="margin:0;">
+          Pair RE2-Safe Regex Studio with your recurring Search Console reporting sheets. Once you validate a regex pattern in the tool and export the matched/non-matched CSV, paste the formula-ready pattern directly into your Looker Studio or Google Sheets keyword-intent dashboard so monthly brand vs. non-brand splits stay consistent across teams.
+        </p>
+      </div>
+    </section>
+
+    <!-- REC-16: Glossary of Key Terms -->
+    <section class="cr-section" id="glossary">
+      <h2>Glossary of Key Terms</h2>
+      <ul>
+        <li><strong>RE2:</strong> A regular expression engine created by Google that guarantees linear-time execution and disallows backtracking features like lookarounds and backreferences.</li>
+        <li><strong>Lookahead / Lookbehind:</strong> Zero-width assertions (<code>(?=...)</code>, <code>(?!...)</code>, <code>(?&lt;=...)</code>) used to match text based on surrounding characters; unsupported in Google Search Console.</li>
+        <li><strong>Backreference:</strong> A token like <code>\1</code> that re-matches text previously captured by a parenthesized group; unsupported in RE2.</li>
+        <li><strong>UTF-8 Byte Length:</strong> The actual byte size of a string when encoded in UTF-8. ASCII characters use 1 byte, while accented or non-Latin characters use 2–4 bytes.</li>
+        <li><strong>Match Rate KPI:</strong> The percentage of rows in your pasted or uploaded dataset that successfully match the active regex filter.</li>
+      </ul>
+    </section>
+
+    <!-- MERGE-06: 10 Unique Article-Topic FAQs (Non-overlapping with App FAQs) -->
+    <section class="cr-section cr-faq" id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>Why does Google Search Console reject lookaheads and backreferences?</summary>
+        <p>Google Search Console uses the RE2 regular expression engine, which guarantees linear-time matching and prevents slow catastrophic backtracking. Features like (?=...), (?!...), (?&lt;=...), and \1 backreferences are unsupported by design.</p>
+      </details>
+      <details>
+        <summary>What is the exact character limit for a GSC regex filter?</summary>
+        <p>Google Search Console enforces a 4,096-character limit per custom regex filter. Keep an eye on both character count and UTF-8 byte count if your queries contain accented characters or non-Latin scripts.</p>
+      </details>
+      <details>
+        <summary>How do I exclude a pattern in Google Search Console without negative lookaheads?</summary>
+        <p>Instead of writing a negative lookahead like ^(?!.*brand), enter the simple positive pattern (brand) and switch the GSC filter dropdown from 'Matches regex' to 'Doesn't match regex'.</p>
+      </details>
+      <details>
+        <summary>Is RE2 regex matching in Google Search Console case-sensitive by default?</summary>
+        <p>No, GSC regex matching is case-insensitive by default. If you need case-sensitive matching inside a pattern, prefix it with the RE2 inline flag (?-i).</p>
+      </details>
+      <details>
+        <summary>Why should I escape dots and question marks in URL regex filters?</summary>
+        <p>In regex, a bare dot matches any single character and a question mark makes the preceding token optional. Escaping them as \. and \? ensures your filter matches literal URL characters accurately.</p>
+      </details>
+      <details>
+        <summary>Can I use the same RE2 regex patterns in Looker Studio?</summary>
+        <p>Yes. Looker Studio uses the same RE2 syntax in functions like REGEXP_MATCH(), REGEXP_EXTRACT(), and REGEXP_REPLACE(), though you should double-check escaping inside quoted string literals.</p>
+      </details>
+      <details>
+        <summary>What happens if my generated regex exceeds 4,096 characters?</summary>
+        <p>GSC will block or truncate the filter. Reduce length by grouping shared prefixes, removing redundant terms, collapsing whitespace variants, or splitting one oversized filter into multiple focused saved comparisons.</p>
+      </details>
+      <details>
+        <summary>Why does the Fetch from Website URL option sometimes show a fallback message?</summary>
+        <p>Websites protected by strict WAF rules or bot challenges may block automated sitemap fetches. When that happens, simply switch to Paste URLs/Keywords or Upload CSV/TSV/TXT for instant local testing.</p>
+      </details>
+      <details>
+        <summary>How do I validate regex match rates before pasting into Search Console?</summary>
+        <p>Export your GSC Queries CSV, drop it into the Upload tab of RE2-Safe Regex Studio, and check the Live Match Highlighter and Match Rate KPI to spot false positives or missed terms immediately.</p>
+      </details>
+      <details>
+        <summary>Where do I paste a finished regex filter in Google Search Console?</summary>
+        <p>Open Performance &gt; Search results, click + Add filter &gt; Query or Page, select Custom (regex), choose Matches regex or Doesn't match regex, paste the string, and click Apply.</p>
+      </details>
+    </section>
+
+    <!-- REC-05: Related Live Sibling Apps -->
+    <section class="cr-section" id="related-tools">
+      <h2>Related ConvRank SEO Tools</h2>
+      <div class="cr-related-grid">
+        <a class="cr-related-card" href="https://www.convrank.com/gsc-query-regex-filter-studio">
+          <strong>GSC Query Regex Filter Studio</strong>
+          <span>Generate brand, local, question, and buying-intent query regex filters quickly.</span>
+        </a>
+        <a class="cr-related-card" href="https://www.convrank.com/convrank-gsc-regex-audit-studio">
+          <strong>GSC Regex Audit Studio</strong>
+          <span>Audit regex patterns with Looker Studio formulas and spreadsheet exports.</span>
+        </a>
+        <a class="cr-related-card" href="https://www.convrank.com/seo-software-hub">
+          <strong>SEO Software Hub</strong>
+          <span>Browse all free browser-based technical SEO, GEO/AEO, and audit tools.</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- REC-12 + REC-21 + REC-22: Single Author Bio, References & Plain-English Changelog -->
+    <section class="cr-section" id="author-bio">
+      <h2>About the Author, Testing Proof &amp; References</h2>
+      <p>
+        <strong>Carlo G. Sebugero</strong> — SEO Project Manager Technical Specialist with 16+ years of hands-on experience building technical SEO audits, Search Console reporting pipelines, and browser-based utilities for ConvRank. RE2-Safe Regex Studio v2.0 was verified in December 2026 against Google Search Console’s 4,096-character RE2 filter rules using real multi-thousand-row CSV exports.
+      </p>
+      <h3>Changelog</h3>
+      <ul>
+        <li><strong>v2.0 (December 2026):</strong> Added dual character and UTF-8 byte counter, Excel-safe CSV exports, smoother dark/light theme syncing, and three-tab input support (URL fetch, paste, and CSV/TSV/TXT upload).</li>
+      </ul>
+      <h3>Authoritative References</h3>
+      <ul>
+        <li><a href="https://github.com/google/re2/wiki/Syntax" target="_blank" rel="noopener noreferrer">Google RE2 Regular Expression Syntax Documentation</a></li>
+        <li><a href="https://support.google.com/webmasters/answer/7042828" target="_blank" rel="noopener noreferrer">Google Search Console Help — Performance Report Filters</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- Shared ConvRank Layout Loader -->
+  <script src="/shared/layout-loader.js" defer></script>
+
+  <!-- Iframe Auto-Resize, Theme Sync, GA4 Forwarding & Copy Buttons (MERGE-03, MERGE-04, REC-18) -->
+  <script>
+    (function () {
+      var frame = document.getElementById('cr-app-frame');
+
+      // Listen for cr-resize & cr-event from embedded app (same-origin check)
+      window.addEventListener('message', function (e) {
+        if (e.origin !== window.location.origin) return;
+        var data = e.data;
+        if (!data || typeof data !== 'object') return;
+
+        if (data.type === 'cr-resize' && frame && Number(data.height) > 0) {
+          var nextH = Math.max(760, Math.ceil(Number(data.height)));
+          frame.style.height = nextH + 'px';
+        }
+
+        if (data.type === 'cr-event' && typeof window.gtag === 'function') {
+          window.gtag('event', String(data.action || 'tool_action'), {
+            event_category: 're2_safe_regex_studio',
+            event_label: String(data.label || '')
+          });
+        }
+      });
+
+      // Sync Dark/Light theme to iframe whenever data-theme changes
+      function syncThemeToFrame() {
+        if (!frame || !frame.contentWindow) return;
+        var theme = document.documentElement.getAttribute('data-theme') || 'dark';
+        try {
+          frame.contentWindow.postMessage({ type: 'cr-theme', theme: theme }, window.location.origin);
+        } catch (err) {}
+      }
+      if (frame) {
+        frame.addEventListener('load', syncThemeToFrame);
+      }
+      var obs = new MutationObserver(function (muts) {
+        for (var i = 0; i < muts.length; i++) {
+          if (muts[i].attributeName === 'data-theme') {
+            syncThemeToFrame();
+          }
+        }
+      });
+      obs.observe(document.documentElement, { attributes: true });
+
+      // Copy-ready snippet buttons
+      var copyBtns = document.querySelectorAll('.cr-copy-btn');
+      copyBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-copy-target');
+          var el = targetId ? document.getElementById(targetId) : null;
+          if (!el) return;
+          var txt = el.textContent || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              var old = btn.textContent;
+              btn.textContent = 'Copied!';
+              setTimeout(function () { btn.textContent = old; }, 1600);
+            });
+          }
+        });
+      });
+
+      // Optional ?admin=1 1200x630 PNG export helper for og:image (REC-24)
+      if (window.location.search.indexOf('admin=1') !== -1) {
+        var bar = document.getElementById('cr-admin-bar');
+        var exportBtn = document.getElementById('cr-export-og-btn');
+        if (bar && exportBtn) {
+          bar.style.display = 'block';
+          exportBtn.addEventListener('click', function () {
+            var canvas = document.createElement('canvas');
+            canvas.width = 1200;
+            canvas.height = 630;
+            var ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#0F172A';
+            ctx.fillRect(0, 0, 1200, 630);
+            ctx.fillStyle = '#38BDF8';
+            ctx.font = '700 22px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('CONVRANK · SEO SOFTWARE · v2.0', 600, 210);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '700 48px sans-serif';
+            ctx.fillText('RE2-Safe Regex Studio', 600, 295);
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '400 26px sans-serif';
+            ctx.fillText('GSC 4,096-Char Filter Builder, Linter & Live Tester', 600, 355);
+            ctx.fillStyle = '#7DD3FC';
+            ctx.font = '600 20px sans-serif';
+            ctx.fillText('By Carlo G. Sebugero · convrank.com', 600, 425);
+            var link = document.createElement('a');
+            link.download = 're2-safe-regex-studio-1200x630.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+          });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
