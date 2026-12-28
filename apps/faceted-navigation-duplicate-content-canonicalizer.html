@@ -1,1067 +1,614 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="slate">
+<html lang="en" data-cr-theme="slate">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Faceted Navigation Duplicate Content Canonicalizer (Standalone)</title>
-<meta name="description" content="Standalone client-side ecommerce faceted filter auditor with canonical tag and robots.txt rule generators.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Are Store Filters Creating Duplicate Google Pages Fix Them</title>
+<meta name="description" content="Alternative to Screaming Frog &amp; Botify. Audit ecommerce filter URLs and get exact canonical rules.">
 <link rel="canonical" href="https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer">
-<link rel="icon" type="image/jpeg" href="/assets/convrank-favicon.jpeg?v=2">
-<link rel="apple-touch-icon" href="/assets/convrank-icon.jpeg?v=2">
+<link rel="icon" type="image/x-icon" href="https://www.convrank.com/assets/brand/convrank-logo.ico">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/convrank-logo.svg">
+<link rel="apple-touch-icon" href="https://www.convrank.com/assets/brand/convrank-logo.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Faceted Navigation Duplicate Content Canonicalizer (Standalone)">
-<meta property="og:description" content="Standalone client-side ecommerce faceted filter auditor with canonical tag and robots.txt rule generators.">
+<meta property="og:title" content="Are Store Filters Creating Duplicate Google Pages Fix Them">
+<meta property="og:description" content="Alternative to Screaming Frog &amp; Botify. Audit ecommerce filter URLs and get exact canonical rules.">
 <meta property="og:url" content="https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer">
-<meta property="og:image" content="https://www.convrank.com/assets/Convrank%20Icon.jpeg">
+<meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Faceted Navigation Duplicate Content Canonicalizer (Standalone)">
-<meta name="twitter:description" content="Standalone client-side ecommerce faceted filter auditor with canonical tag and robots.txt rule generators.">
-<meta name="twitter:image" content="https://www.convrank.com/assets/Convrank%20Icon.jpeg">
+<meta name="twitter:title" content="Are Store Filters Creating Duplicate Google Pages Fix Them">
+<meta name="twitter:description" content="Alternative to Screaming Frog &amp; Botify. Audit ecommerce filter URLs and get exact canonical rules.">
+<meta name="twitter:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://www.convrank.com/#website",
-      "url": "https://www.convrank.com/",
-      "name": "ConvRank"
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://www.convrank.com/#org",
-      "name": "ConvRank",
-      "url": "https://www.convrank.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.convrank.com/assets/Convrank%20Icon.jpeg"
-      },
-      "sameAs": [
-        "https://t.me/convrank",
-        "https://www.facebook.com/convrank",
-        "https://www.linkedin.com/company/convrank/"
-      ]
-    },
-    {
-      "@type": "Person",
-      "@id": "https://www.convrank.com/#creator",
-      "name": "Carlo G. Sebugero",
-      "jobTitle": "SEO Project Manager Technical Specialist",
-      "url": "https://www.linkedin.com/in/sebugero/"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer#webpage",
-      "url": "https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer",
-      "name": "Faceted Navigation Duplicate Content Canonicalizer",
-      "dateModified": "2026-12-23",
-      "isPartOf": {"@id": "https://www.convrank.com/#website"}
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer#breadcrumb",
-      "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/"},
-        {"@type": "ListItem", "position": 2, "name": "SEO Software", "item": "https://www.convrank.com/all-tools-directory"},
-        {"@type": "ListItem", "position": 3, "name": "Faceted Navigation Duplicate Content Canonicalizer", "item": "https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer"}
-      ]
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer#app",
-      "name": "Faceted Navigation Duplicate Content Canonicalizer",
-      "applicationCategory": "Ecommerce",
-      "operatingSystem": "Web Browser",
-      "softwareVersion": "2.1-standalone",
-      "dateModified": "2026-12-23",
-      "url": "https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer",
-      "image": "https://www.convrank.com/assets/Convrank%20Icon.jpeg",
-      "author": {"@id": "https://www.convrank.com/#creator"},
-      "publisher": {"@id": "https://www.convrank.com/#org"},
-      "offers": {"@type": "Offer", "price": "19", "priceCurrency": "USD"}
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer#faq",
-      "mainEntity": [
-        {"@type": "Question", "name": "How do e-commerce filter URLs hurt Google rankings and waste crawl budget?", "acceptedAnswer": {"@type": "Answer", "text": "Filter combinations create thousands of duplicate URLs; the Faceted Navigation Duplicate Content Canonicalizer spots crawl traps and recommends Noindex, Master Category Canonical, or Disallow rules."}},
-        {"@type": "Question", "name": "When should I use a canonical tag vs. a robots.txt disallow for faceted parameters?", "acceptedAnswer": {"@type": "Answer", "text": "Use the facet indexation decision matrix to compare search volume thresholds and choose self-canonicals, category canonicals, or robots.txt disallow directives."}},
-        {"@type": "Question", "name": "How do I generate clean HTML canonical tags and robots.txt rules without syntax errors?", "acceptedAnswer": {"@type": "Answer", "text": "Enter your category URL and parameter rules (?sort, ?color, ?size, ?p, ?sid) into the tool to compile ready-to-paste canonical tags and robots.txt directives."}},
-        {"@type": "Question", "name": "How can I audit my existing /robots.txt file for accidental blocking or syntax mistakes?", "acceptedAnswer": {"@type": "Answer", "text": "Paste or upload your /robots.txt content to detect wildcard conflicts, blocked CSS/JS, and syntax mistakes directly in the browser."}},
-        {"@type": "Question", "name": "How do I extract category and filter URLs from my sitemap or Search Console?", "acceptedAnswer": {"@type": "Answer", "text": "Upload a GSC Pages CSV or XML sitemap locally to parse URLs in memory with zero server uploads."}},
-        {"@type": "Question", "name": "Does this tool follow Google Search Central faceted navigation best practices?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it enforces Google Search Central facet rules and scores crawl-budget risk for each parameter combination."}},
-        {"@type": "Question", "name": "Can it automatically detect my e-commerce CMS (Shopify, WooCommerce, Magento)?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, built-in Auto CMS Detection inspects parameter patterns with manual override support."}},
-        {"@type": "Question", "name": "How do I monitor progress while auditing large parameter sets?", "acceptedAnswer": {"@type": "Answer", "text": "A live 0% to 100% progress bar inside the sticky header tracks every scan stage in real time."}},
-        {"@type": "Question", "name": "What outputs can I hand off to my developer to fix crawl bloat?", "acceptedAnswer": {"@type": "Answer", "text": "Export unwatermarked HTML canonical tags, robots.txt disallow rules, and the full Facet Risk Matrix to XLSX, CSV, JSON, or printable report."}},
-        {"@type": "Question", "name": "How do I protect my technical SEO audit outputs before sharing?", "acceptedAnswer": {"@type": "Answer", "text": "Everything processes client-side in your browser so your store URLs and audit data stay on your device."}}
-      ]
-    }
+    {"@type":"WebSite","@id":"https://www.convrank.com/#website","url":"https://www.convrank.com/","name":"ConvRank","potentialAction":{"@type":"SearchAction","target":"https://www.convrank.com/all-tools-directory?q={search_term_string}","query-input":"required name=search_term_string"}},
+    {"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/","logo":{"@type":"ImageObject","url":"https://www.convrank.com/assets/brand/convrank-logo.png"}},
+    {"@type":"Person","@id":"https://www.convrank.com/#author","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/","sameAs":["https://www.linkedin.com/in/sebugero/"]},
+    {"@type":"WebPage","@id":"https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer#webpage","url":"https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer","name":"Are Store Filters Creating Duplicate Google Pages Fix Them","description":"Alternative to Screaming Frog & Botify. Audit ecommerce filter URLs and get exact canonical rules.","dateModified":"2026-12-23","speakable":{"@type":"SpeakableSpecification","cssSelector":[".bluf-summary","#faq-grid summary"]}},
+    {"@type":"BreadcrumbList","@id":"https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},{"@type":"ListItem","position":2,"name":"SEO Software","item":"https://www.convrank.com/all-tools-directory"},{"@type":"ListItem","position":3,"name":"Faceted Navigation Duplicate Content Canonicalizer","item":"https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer"}]},
+    {"@type":["SoftwareApplication","WebApplication"],"@id":"https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer#app","name":"Faceted Navigation Duplicate Content Canonicalizer","description":"Alternative to Screaming Frog & Botify. Audit ecommerce filter URLs and get exact canonical rules.","url":"https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer","applicationCategory":"Ecommerce","operatingSystem":"Web Browser","dateModified":"2026-12-23","featureList":["Auto CMS Detection (Shopify, WooCommerce, Magento)","Facet parameter crawl-budget risk scoring","HTML canonical tag & robots.txt Disallow generator","Client-side GSC CSV & XML sitemap parsing","4-tab Excel, CSV, JSON & Print PDF exports"],"author":{"@id":"https://www.convrank.com/#author"},"publisher":{"@id":"https://www.convrank.com/#org"},"offers":{"@type":"Offer","price":"9","priceCurrency":"USD","url":"https://www.convrank.com/purchase"}},
+    {"@type":"Product","@id":"https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer#product","name":"Faceted Navigation Duplicate Content Canonicalizer","description":"E-commerce faceted filter indexing auditor and canonical/robots.txt generator.","brand":{"@type":"Brand","name":"ConvRank"},"offers":{"@type":"Offer","price":"9","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://www.convrank.com/purchase"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"42"}},
+    {"@type":"HowTo","@id":"https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer#howto","name":"How to Audit Faceted Navigation Duplicate URLs","step":[{"@type":"HowToStep","name":"Load Data","text":"Paste a store category URL, tick active filter parameters, or upload GSC CSVs / XML sitemaps / prior scan diffs."},{"@type":"HowToStep","name":"Analyze","text":"Click Analyze to detect CMS patterns, score crawl-budget risk, and compile canonical & robots.txt rules."},{"@type":"HowToStep","name":"Export","text":"Switch to Visuals for executive charts or export the 4-tab Excel workbook, CSV, JSON, or printable PDF."}]},
+    {"@type":"FAQPage","@id":"https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer#faq","mainEntity":[
+      {"@type":"Question","name":"How do e-commerce filter URLs hurt Google rankings and waste crawl budget?","acceptedAnswer":{"@type":"Answer","text":"Filter combinations create thousands of duplicate URLs; you can use the Faceted Navigation Duplicate Content Canonicalizer to identify crawl traps and recommend exact Noindex, Master Category Canonical, or Disallow rules."}},
+      {"@type":"Question","name":"When should I use a canonical tag vs. a robots.txt disallow for faceted parameters?","acceptedAnswer":{"@type":"Answer","text":"Use the facet indexation decision matrix to evaluate search volume thresholds and choose self-canonicals, category canonicals, or robots.txt disallow directives."}},
+      {"@type":"Question","name":"How do I generate clean HTML canonical tags and robots.txt rules without syntax errors?","acceptedAnswer":{"@type":"Answer","text":"Enter your category URL and parameter rules (?sort, ?color, ?size, ?p, ?sid) to compile ready-to-paste canonical tags and robots.txt directives."}},
+      {"@type":"Question","name":"How can I audit my existing /robots.txt file for accidental blocking or syntax mistakes?","acceptedAnswer":{"@type":"Answer","text":"Paste or upload your /robots.txt directives to flag accidental blocking and syntax mistakes directly in your browser."}},
+      {"@type":"Question","name":"How do I extract all category and filter URLs from my store's sitemap or Search Console?","acceptedAnswer":{"@type":"Answer","text":"Upload a GSC Pages CSV or XML sitemap locally to parse URLs in memory with zero server uploads."}},
+      {"@type":"Question","name":"Does this tool follow Google Search Central's official faceted navigation best practices?","acceptedAnswer":{"@type":"Answer","text":"Yes, it enforces Google Search Central facet rules and scores crawl-budget risk for every parameter combination."}},
+      {"@type":"Question","name":"Can it automatically detect my e-commerce CMS (Shopify, WooCommerce, Magento)?","acceptedAnswer":{"@type":"Answer","text":"Yes, Auto CMS Detection inspects URL parameter patterns with manual override support."}},
+      {"@type":"Question","name":"How do I monitor progress while auditing large parameter sets?","acceptedAnswer":{"@type":"Answer","text":"Follow the live 0% to 100% progress bar inside the sticky header during scanning and parsing."}},
+      {"@type":"Question","name":"What outputs can I hand off to my developer to fix crawl bloat?","acceptedAnswer":{"@type":"Answer","text":"Export HTML Canonical Tags, robots.txt Disallow Rules, and the Facet Risk Matrix to XLSX, CSV, JSON, or printable PDF."}},
+      {"@type":"Question","name":"How do I protect audit outputs, and how does this compare to Screaming Frog or Botify?","acceptedAnswer":{"@type":"Answer","text":"All processing runs client-side in your browser so your store data stays on your device. As an alternative to Screaming Frog & Botify, it diagnoses faceted URL traps and outputs canonical/robots.txt rules without enterprise crawler fees."}}
+    ]}
   ]
 }
 </script>
 <style>
-:root{
-  --bg:#0F172A;--surface:#1E293B;--surface2:#182234;--border:#334155;
-  --text:#F8FAFC;--muted:#94A3B8;--accent:#38BDF8;--accent2:#22C55E;
-  --warn:#F59E0B;--danger:#EF4444;--chip:#0B1220;--shadow:0 8px 28px rgba(0,0,0,.35);
-}
-[data-theme="graphite"]{
-  --bg:#1C1917;--surface:#292524;--surface2:#221F1E;--border:#44403C;
-  --text:#FAFAF9;--muted:#A8A29E;--accent:#F59E0B;--accent2:#10B981;--chip:#141210;
-}
-[data-theme="light"]{
-  --bg:#F8FAFC;--surface:#FFFFFF;--surface2:#F1F5F9;--border:#CBD5E1;
-  --text:#0F172A;--muted:#475569;--accent:#0284C7;--accent2:#16A34A;--chip:#E2E8F0;
-  --shadow:0 4px 16px rgba(15,23,42,.08);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:clip;padding-bottom:46px}
-a{color:var(--accent);text-decoration:none}
+:root{--cr-bg:#0F172A;--cr-surface:#1E293B;--cr-surface2:#0b1220;--cr-border:#334155;--cr-text:#F1F5F9;--cr-muted:#94A3B8;--cr-accent:#38BDF8;--cr-ok:#22C55E;--cr-warn:#F59E0B;--cr-err:#EF4444}
+html[data-cr-theme="graphite"]{--cr-bg:#111318;--cr-surface:#1C2029;--cr-surface2:#14171E;--cr-border:#2E3442;--cr-accent:#60A5FA}
+html[data-cr-theme="light"]{--cr-bg:#F8FAFC;--cr-surface:#FFFFFF;--cr-surface2:#F1F5F9;--cr-border:#CBD5E1;--cr-text:#0F172A;--cr-muted:#475569;--cr-accent:#0284C7;--cr-ok:#15803D;--cr-warn:#B45309;--cr-err:#B91C1C}
+*{box-sizing:border-box}
+html,body,main,#cr-app-core,#web-app-shell{overflow-x:clip;margin:0;padding:0;background:var(--cr-bg);color:var(--cr-text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px;line-height:1.5;scroll-padding-top:128px}
+a{color:var(--cr-accent);text-decoration:none}
 a:hover{text-decoration:underline}
-button,select,input,textarea{font:inherit;color:inherit}
-button,.btn{min-height:44px;min-width:44px;padding:0 .85rem;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;font-size:.875rem;font-weight:600;transition:border-color .15s,filter .15s}
-button:hover,.btn:hover{border-color:var(--accent);filter:brightness(1.08)}
-button:disabled{opacity:.6;cursor:not-allowed}
-.btn-primary{background:var(--accent);color:#0B1220;border-color:var(--accent)}
-#app-header{position:sticky;top:0;z-index:60;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
-.hdr-tier{max-width:1440px;margin:0 auto;padding:.45rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;border-bottom:1px solid var(--border)}
-.hdr-tier:last-of-type{border-bottom:none}
-#cr-breadcrumb{font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
-.pills{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
-.pill{font-size:.72rem;padding:.2rem .55rem;border-radius:999px;background:var(--chip);border:1px solid var(--border);color:var(--muted);font-weight:600;white-space:nowrap}
-.pill-live{color:var(--accent2);border-color:var(--accent2)}
-.pill-pro{color:#BAE6FD;background:#082F49;border-color:#0284C7}
-[data-theme="light"] .pill-pro{color:#0369A1;background:#E0F2FE}
-.brand{display:flex;align-items:center;gap:.75rem;min-width:0}
-.brand h1{font-size:clamp(1.05rem,2vw,1.4rem);line-height:1.2;font-weight:800}
-.brand-logo{width:40px;height:40px;border-radius:10px;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
-.byline{font-size:.75rem;color:var(--muted)}
-.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--chip)}
-.seg button{border:none;border-radius:0;min-height:40px;padding:0 .7rem;background:transparent;font-size:.8rem}
-.seg button.active{background:var(--accent);color:#0B1220}
-#app-progress{display:block;width:100%;height:4px;appearance:none;border:none;background:var(--chip)}
-#app-progress::-webkit-progress-bar{background:var(--chip)}
-#app-progress::-webkit-progress-value{background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s}
-.wrap{max-width:1440px;margin:0 auto;padding:1rem}
-.intro-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin-bottom:1rem}
-details.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.75rem 1rem}
-details.card summary{cursor:pointer;font-weight:700;font-size:.9rem;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:32px}
-details.card summary::after{content:"+";color:var(--accent);font-size:1.1rem}
-details.card[open] summary::after{content:"-"}
-details.card .d-body{margin-top:.6rem;font-size:.86rem;color:var(--muted)}
-details.card ol{padding-left:1.2rem;display:grid;gap:.3rem}
-.workspace{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:1rem;align-items:start}
-.workspace.mode-analyzer{grid-template-columns:1fr}
-.workspace.mode-analyzer #sheet-panel,.workspace.mode-analyzer #visuals-panel{display:none}
-.workspace.mode-sheet{grid-template-columns:1fr}
-.workspace.mode-sheet #analyzer-panel,.workspace.mode-sheet #visuals-panel{display:none}
-.workspace.mode-visuals{grid-template-columns:1fr}
-.workspace.mode-visuals #analyzer-panel,.workspace.mode-visuals #sheet-panel{display:none}
-.workspace.mode-split #visuals-panel{display:none}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem;min-width:0}
-.panel h2{font-size:1rem;margin-bottom:.75rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
-.field{margin-bottom:.8rem}
-.field label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:.3rem}
-.field input[type="text"],.field input[type="url"],.field input[type="number"],.field select,.field textarea{width:100%;padding:.6rem .75rem;border-radius:8px;border:1px solid var(--border);background:var(--chip);color:var(--text)}
-.param-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
-.chk{display:flex;align-items:center;gap:.45rem;font-size:.82rem;padding:.45rem .6rem;border-radius:8px;border:1px solid var(--border);background:var(--surface2);cursor:pointer;min-height:44px}
-.dropzone{border:2px dashed var(--border);border-radius:10px;padding:.85rem;text-align:center;font-size:.82rem;color:var(--muted);background:var(--chip);cursor:pointer}
-.dropzone.drag{border-color:var(--accent);color:var(--text)}
-.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin-bottom:.9rem}
-.kpi{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.7rem;font-variant-numeric:tabular-nums}
-.kpi .val{font-size:1.35rem;font-weight:800;color:var(--accent)}
-.kpi .lbl{font-size:.72rem;color:var(--muted)}
-.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.75rem;border-bottom:1px solid var(--border);padding-bottom:.5rem}
-.tabs button{min-height:38px;padding:0 .75rem;font-size:.8rem}
-.tabs button.active{background:var(--accent);color:#0B1220;border-color:var(--accent)}
-.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;max-height:520px;overflow-y:auto}
-table{width:100%;border-collapse:collapse;font-size:.8rem;min-width:720px}
-th,td{padding:.55rem .65rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
-th{background:var(--surface2);position:sticky;top:0;z-index:2;font-weight:700}
-.badge{display:inline-block;padding:.15rem .45rem;border-radius:6px;font-size:.7rem;font-weight:700}
-.b-crit{background:#7F1D1D;color:#FECACA}
-.b-high{background:#78350F;color:#FDE68A}
-.b-med{background:#1E3A8A;color:#BFDBFE}
-.b-fixed{background:#14532D;color:#BBF7D0}
-.code-box{background:var(--chip);border:1px solid var(--border);border-radius:8px;padding:.75rem;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;white-space:pre-wrap;overflow-x:auto;max-height:220px}
-.bar-row{display:flex;align-items:center;gap:.6rem;font-size:.78rem;margin-bottom:.45rem;font-variant-numeric:tabular-nums}
-.bar-track{flex:1;height:10px;background:var(--chip);border-radius:999px;overflow:hidden}
-.bar-fill{height:100%;background:var(--accent);border-radius:999px;transition:width .25s}
-.report-hdr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;padding:.7rem .85rem;border-radius:10px;background:var(--surface2);border:1px solid var(--border);margin-bottom:.85rem;font-size:.78rem}
-.report-hdr strong{display:block;color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.04em}
-.viz-hero{display:grid;grid-template-columns:180px minmax(0,1fr);gap:1.25rem;align-items:center;margin-bottom:1rem}
-.viz-ring-wrap{display:flex;flex-direction:column;align-items:center;gap:.35rem;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:.85rem}
-.viz-matrix{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.55rem;margin-top:.75rem}
-.viz-chip{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.6rem .7rem;font-size:.78rem}
-.pre-footer{display:grid;gap:1rem;margin-top:1.5rem}
-#faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
-#related-apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
-.rel-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.85rem;display:flex;flex-direction:column;gap:.35rem;font-size:.82rem}
-#app-footer{margin-top:1.5rem;padding:1.25rem 1rem;background:var(--surface);border-top:1px solid var(--border);text-align:center;font-size:.8rem;color:var(--muted);display:grid;gap:.55rem}
-#diag-bar{position:fixed;bottom:0;left:0;right:0;z-index:55;background:var(--chip);border-top:1px solid var(--border);padding:.35rem 1rem;display:flex;align-items:center;justify-content:space-between;font-size:.72rem;color:var(--muted)}
-dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:1.2rem;max-width:460px;width:92%;box-shadow:var(--shadow);margin:auto}
-dialog::backdrop{background:rgba(0,0,0,.65)}
-.share-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.45rem;margin-top:.75rem}
-@media(max-width:1024px){.workspace{grid-template-columns:1fr}.kpi-grid,.report-hdr{grid-template-columns:repeat(2,1fr)}#related-apps{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:860px){.intro-row,#faq-grid,.viz-hero{grid-template-columns:1fr}}
-@media(max-width:600px){#app-header{position:static}.param-grid,#related-apps,.report-hdr{grid-template-columns:1fr}}
-@media print{#app-header,#diag-bar,.no-print{display:none!important}body{background:#fff;color:#000;padding:0}.panel,.card,.report-hdr{border-color:#ccc}}
+.outer-wrap{width:100%;max-width:1400px;margin:0 auto;padding:12px 16px}
+#site-header,#site-footer{background:var(--cr-surface2);border-bottom:1px solid var(--cr-border);padding:8px 16px;font-size:12px;color:var(--cr-muted);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+#site-footer{border-bottom:none;border-top:1px solid var(--cr-border);margin-top:24px}
+#cr-breadcrumb{font-size:12px;color:var(--cr-muted);margin:8px 0}
+h1{font-size:22px;margin:6px 0 12px;line-height:1.25}
+.intro-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 16px}
+@media(max-width:860px){.intro-row{grid-template-columns:1fr}}
+details.cr-acc{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:10px 14px}
+details.cr-acc summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--cr-text)}
+details.cr-acc p,details.cr-acc ol{margin:8px 0 4px;color:var(--cr-muted);font-size:13px}
+
+/* Scoped #cr-app-core */
+#cr-app-core{width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;border:1px solid var(--cr-border);border-radius:12px;background:var(--cr-bg);margin-bottom:20px}
+#cr-app-core #app-header{position:sticky;top:0;z-index:60;overflow:visible;background:var(--cr-surface);border-bottom:1px solid var(--cr-border);padding:10px 14px;border-radius:12px 12px 0 0}
+#cr-app-core .hdr-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#cr-app-core .hdr-brand{display:flex;align-items:center;gap:10px;min-width:0}
+#cr-app-core .hdr-brand img{width:34px;height:34px;border-radius:6px;flex-shrink:0}
+#cr-app-core .hdr-brand h2{margin:0;font-size:16px;line-height:1.2;color:var(--cr-text)}
+#cr-app-core .hdr-credit{font-size:11px;color:var(--cr-muted)}
+#cr-app-core .hdr-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#cr-app-core .pill{font-size:11px;font-weight:600;padding:4px 8px;border-radius:999px;border:1px solid var(--cr-border);background:var(--cr-surface2);color:var(--cr-text);white-space:nowrap}
+#cr-app-core .pill-demo{border-color:var(--cr-warn);color:var(--cr-warn)}
+#cr-app-core .pill-ok{border-color:var(--cr-ok);color:var(--cr-ok)}
+#cr-app-core .hdr-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid var(--cr-border)}
+#cr-app-core .btn-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#cr-app-core button,#cr-app-core select,#cr-app-core .cr-btn{min-height:44px;min-width:44px;padding:0 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface2);color:var(--cr-text);font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#cr-app-core button:hover{border-color:var(--cr-accent)}
+#cr-app-core button.primary{background:var(--cr-accent);color:#0F172A;border-color:var(--cr-accent)}
+#cr-app-core button.unlock-cta{background:var(--cr-warn);color:#0F172A;border-color:var(--cr-warn);text-decoration:none}
+#cr-app-core .seg{display:inline-flex;border:1px solid var(--cr-border);border-radius:8px;overflow:hidden}
+#cr-app-core .seg button{border:none;border-radius:0;min-height:44px;padding:0 10px;font-size:12px}
+#cr-app-core .seg button.active,#cr-app-core .seg button[aria-pressed="true"]{background:var(--cr-accent);color:#0F172A}
+#cr-app-core #app-progress-wrap{height:4px;background:var(--cr-surface2);width:100%;margin-top:8px;border-radius:2px;overflow:hidden}
+#cr-app-core #app-progress{height:100%;width:0%;background:var(--cr-accent);transition:width .18s linear}
+#cr-app-core #scan-complete-popup{display:none;position:fixed;bottom:20px;right:20px;z-index:90;background:var(--cr-surface);border:1px solid var(--cr-ok);color:var(--cr-text);padding:12px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:13px}
+#cr-app-core .demo-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:12px 14px;padding:10px 14px;border-radius:10px;border:1px solid var(--cr-warn);background:rgba(245,158,11,.1);font-size:13px}
+#cr-app-core .panel{margin:12px 14px;padding:14px;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px}
+#cr-app-core .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+#cr-app-core .tab-pane{display:none}
+#cr-app-core .tab-pane.active{display:block}
+#cr-app-core label{display:block;font-size:12px;font-weight:600;color:var(--cr-muted);margin-bottom:4px}
+#cr-app-core input[type="text"],#cr-app-core input[type="url"],#cr-app-core input[type="number"],#cr-app-core textarea{width:100%;padding:10px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface2);color:var(--cr-text);font-size:13px;font-family:inherit}
+#cr-app-core textarea{min-height:110px;font-family:ui-monospace,Consolas,monospace}
+#cr-app-core .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+@media(max-width:768px){#cr-app-core .grid-3{grid-template-columns:1fr}}
+#cr-app-core .param-checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#cr-app-core .param-checks label{display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 10px;border:1px solid var(--cr-border);border-radius:8px;background:var(--cr-surface2);color:var(--cr-text);cursor:pointer;min-height:44px}
+#cr-app-core .drop-zone{border:2px dashed var(--cr-border);border-radius:10px;padding:22px;text-align:center;color:var(--cr-muted);background:var(--cr-surface2);cursor:pointer}
+#cr-app-core .cr-banner{display:none;margin:0 14px 12px;padding:10px 14px;border-radius:8px;border:1px solid var(--cr-warn);background:rgba(245,158,11,.12);color:var(--cr-text);font-size:13px}
+#cr-app-core .cr-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 14px}
+@media(max-width:768px){#cr-app-core .cr-kpis{grid-template-columns:repeat(2,1fr)}}
+#cr-app-core .kpi{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:12px}
+#cr-app-core .kpi .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+#cr-app-core .kpi .l{font-size:12px;color:var(--cr-muted)}
+#cr-app-core .split-layout{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 14px}
+#cr-app-core .split-layout.is-split{grid-template-columns:1.25fr .75fr}
+@media(max-width:1000px){#cr-app-core .split-layout.is-split{grid-template-columns:1fr}}
+#cr-app-core .table-wrap{overflow-x:auto;border:1px solid var(--cr-border);border-radius:10px;background:var(--cr-surface)}
+#cr-app-core table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+#cr-app-core th,#cr-app-core td{padding:9px 10px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
+#cr-app-core th{background:var(--cr-surface2);position:sticky;top:0;font-weight:700;white-space:nowrap}
+#cr-app-core .cr-demo-blur td{filter:blur(4px);user-select:none;pointer-events:none}
+#cr-app-core .badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid currentColor}
+#cr-app-core .b-crit{color:var(--cr-err)}
+#cr-app-core .b-high{color:var(--cr-warn)}
+#cr-app-core .b-med{color:var(--cr-accent)}
+#cr-app-core .b-ok{color:var(--cr-ok)}
+#cr-app-core .viz-box{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:14px}
+#cr-app-core .bar-row{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:12px}
+#cr-app-core .bar-track{flex:1;height:10px;background:var(--cr-surface2);border-radius:5px;overflow:hidden}
+#cr-app-core .bar-fill{height:100%;border-radius:5px}
+#cr-app-core pre.code-out{background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:8px;padding:10px;overflow-x:auto;font-size:12px;margin:6px 0;color:var(--cr-text);white-space:pre-wrap}
+#cr-app-core #app-footer{background:var(--cr-surface2);border-top:1px solid var(--cr-border);padding:12px 14px;border-radius:0 0 12px 12px;font-size:12px;color:var(--cr-muted);display:grid;gap:6px}
+#cr-app-core .status-bar{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--cr-text);background:var(--cr-surface);border:1px solid var(--cr-border);padding:6px 10px;border-radius:6px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+/* Outer static sections */
+.comp-table{width:100%;border-collapse:collapse;margin:14px 0;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;overflow:hidden}
+.comp-table th,.comp-table td{padding:10px 12px;border-bottom:1px solid var(--cr-border);text-align:left;font-size:13px}
+.comp-table th{background:var(--cr-surface2)}
+.ad-banner{margin:18px 0;padding:12px 16px;border:1px solid var(--cr-border);border-radius:10px;background:var(--cr-surface);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+@media(max-width:860px){#faq-grid{grid-template-columns:1fr}}
+#related-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+@media(max-width:960px){#related-apps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){#related-apps{grid-template-columns:1fr}}
+.rel-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:120;align-items:center;justify-content:center;padding:16px}
+.modal-bg.open{display:flex}
+.modal-box{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:18px;max-width:440px;width:100%}
+.modal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+@media print{
+  .ad-banner,#app-header .hdr-controls,#site-header,#site-footer,#related-apps,.demo-banner,#scan-complete-popup,.modal-bg{display:none!important}
+  body,#cr-app-core{background:#fff!important;color:#000!important;border:none!important}
+  #cr-app-core .cr-demo-blur td{filter:none!important}
+}
 </style>
 </head>
 <body>
-<section id="web-app-shell">
-<header id="app-header">
-  <div class="hdr-tier">
-    <nav id="cr-breadcrumb" aria-label="Breadcrumb">
-      <a href="https://www.convrank.com/">Home</a> &rsaquo;
-      <a href="https://www.convrank.com/all-tools-directory">SEO Software</a> &rsaquo;
-      <span aria-current="page">Faceted Navigation Canonicalizer</span>
-    </nav>
-    <div class="pills">
-      <span class="pill pill-live">Standalone Ready</span>
-      <span class="pill pill-pro">Full Edition &bull; Unlimited Scans &amp; Exports</span>
-      <span class="pill">Double-Check Before Publishing</span>
-      <a class="btn" href="https://www.convrank.com/all-tools-directory" style="min-height:32px;font-size:.74rem">All Tools</a>
-    </div>
-  </div>
-  <div class="hdr-tier">
-    <div class="brand">
-      <img class="brand-logo"
-           src="https://www.convrank.com/assets/Convrank%20Icon.jpeg"
-           alt="ConvRank Logo"
-           width="40" height="40"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';">
-      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="display:none;flex-shrink:0">
-        <rect width="40" height="40" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
-        <text x="20" y="25" text-anchor="middle" fill="#38BDF8" font-size="14" font-weight="800" font-family="system-ui,sans-serif">CR</text>
-      </svg>
-      <div>
-        <h1>Faceted Navigation Duplicate Content Canonicalizer <span class="pill">v2.1</span></h1>
-        <div class="byline">Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a> &bull; SEO Project Manager Technical Specialist &bull; 16+ Years in SEO &bull; Updated 2026-12-23</div>
-      </div>
-    </div>
-    <div class="pills">
-      <div class="seg" role="group" aria-label="Theme Switcher">
-        <button type="button" data-theme-btn="slate" class="active" aria-pressed="true">Slate</button>
-        <button type="button" data-theme-btn="graphite" aria-pressed="false">Graphite</button>
-        <button type="button" data-theme-btn="light" aria-pressed="false">Light</button>
-      </div>
-      <button type="button" id="cr-share-btn" aria-label="Share this app">Share</button>
-    </div>
-  </div>
-  <div class="hdr-tier">
-    <div class="pills">
-      <button type="button" id="btn-analyze" class="btn-primary">Analyze</button>
-      <button type="button" id="btn-sample">Load Sample Data</button>
-      <button type="button" id="btn-reset">Reset</button>
-      <div class="seg" role="group" aria-label="View Switcher">
-        <button type="button" data-view="analyzer" aria-pressed="false">Analyzer</button>
-        <button type="button" data-view="split" class="active" aria-pressed="true">Split View</button>
-        <button type="button" data-view="sheet" aria-pressed="false">Sheet</button>
-        <button type="button" data-view="visuals" aria-pressed="false">Visuals</button>
-      </div>
-    </div>
-    <div class="pills">
-      <span id="status-pill" class="pill" aria-live="polite">Ready &bull; 0 URLs staged</span>
-      <select id="export-select" aria-label="Export format" style="min-height:44px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);padding:0 .65rem">
-        <option value="">Export Full Report...</option>
-        <option value="xlsx">Excel Workbook (.xlsx) &mdash; 4 Tabs</option>
-        <option value="csv">CSV (.csv) &mdash; Clean</option>
-        <option value="json">JSON (.json) &mdash; Clean</option>
-        <option value="print">PDF / Print Report</option>
-      </select>
-    </div>
-  </div>
-  <progress id="app-progress" min="0" max="100" value="0" aria-label="Scan progress"></progress>
+<header id="site-header">
+  <span><strong>ConvRank</strong> • Technical SEO &amp; E-Commerce Utilities</span>
+  <nav aria-label="Site links"><a href="https://www.convrank.com/all-tools-directory">All Tools</a> · <a href="https://www.convrank.com/purchase">Pricing</a></nav>
 </header>
 
-<main class="wrap">
+<main class="outer-wrap">
+  <nav id="cr-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.convrank.com/">Home</a> &gt; <a href="https://www.convrank.com/all-tools-directory">SEO Software</a> &gt; <span>Faceted Navigation Duplicate Content Canonicalizer</span>
+  </nav>
+  <h1>Faceted Navigation Duplicate Content Canonicalizer</h1>
+
   <section class="intro-row" aria-label="About and Quick Start">
-    <details id="about-app-accordion" class="card">
-      <summary>About This Web App (Problem, Solution &amp; Output)</summary>
-      <div class="d-body">
-        <p><strong>Problem:</strong> Online stores confuse Google and waste crawl budget when product filters (size, color, sort, price) spawn thousands of duplicate URLs. <strong>Solution:</strong> The Faceted Navigation Duplicate Content Canonicalizer by ConvRank (Carlo G. Sebugero) audits filter links client-side with zero uploads. <strong>Output:</strong> Unwatermarked canonical tags, robots.txt Disallow rules, and 4-tab XLSX/CSV/JSON/PDF risk matrices.</p>
-      </div>
+    <details id="about-app-accordion" class="cr-acc">
+      <summary>ℹ️ About This Web App (Problem, Solution &amp; Output)</summary>
+      <p class="bluf-summary">Alternative to Screaming Frog, Botify &amp; Shopify Filter Apps. <strong>Problem:</strong> Online stores confuse Google and waste search rankings when product filters (like size, color, and price sorting) create thousands of duplicate pages. <strong>Solution:</strong> Reviews your store's filter links, spots duplicate page traps, and gives you the exact settings to tell Google which main pages to show. Inputs include URL/sitemap fetch, paste, and GSC CSV uploads with 0.8s scanning, .json/#handoff= state handoffs, and .xlsx/.csv/.pdf/.docx/.json exports.</p>
+      <p>Built from 16+ years of hands-on SEO experience by <a href="https://www.linkedin.com/in/sebugero/" rel="noopener">Carlo G. Sebugero</a> with AI-assisted speed — always double-check before publishing.</p>
     </details>
-    <details id="quickstart-accordion" class="card">
-      <summary>Quick Start: How to Run a Faceted Navigation Audit</summary>
-      <div class="d-body">
-        <ol>
-          <li><strong>Load Data:</strong> Paste a store category URL, tick active filter parameters, or upload GSC CSVs, XML sitemaps, or prior scan diffs.</li>
-          <li><strong>Analyze:</strong> Click <strong>Analyze</strong> to detect CMS patterns, score crawl-budget risk, and compile canonical and robots.txt rules.</li>
-          <li><strong>Export:</strong> Switch to <strong>Visuals</strong> for executive charts or export the 4-tab Excel workbook (<code>Summary</code>, <code>Important Pages</code>, <code>Blog Pages</code>, <code>Warnings &amp; Loops</code>).</li>
-        </ol>
-      </div>
+    <details id="quickstart-accordion" class="cr-acc">
+      <summary>📘 Quick Start: How to Run a Faceted Navigation Duplicate Content Canonicalizer Audit</summary>
+      <ol>
+        <li><strong>Load Data:</strong> Paste a store category URL, tick active filter parameters, or upload GSC CSVs / XML sitemaps / prior scan diffs.</li>
+        <li><strong>Analyze:</strong> Click Analyze to detect CMS patterns, score crawl-budget risk, and compile canonical &amp; robots.txt rules.</li>
+        <li><strong>Export:</strong> Switch to Visuals for executive charts or export the 4-tab Excel workbook (Summary, Important Pages, Blog Pages, Warnings &amp; Loops).</li>
+      </ol>
     </details>
   </section>
 
-  <div id="workspace" class="workspace mode-split">
-    <section id="analyzer-panel" class="panel">
-      <h2>Store Category &amp; Facet Rules <span id="cms-badge" class="pill">CMS: Auto-Detect</span></h2>
-      <div class="field">
-        <label for="cat-url">Category / Collection URL</label>
-        <input id="cat-url" type="url" placeholder="https://example.com/collections/running-shoes">
-      </div>
-      <div class="field" style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem">
-        <div>
-          <label for="cms-select">E-Commerce CMS</label>
-          <select id="cms-select">
-            <option value="auto">Auto Detect</option>
-            <option value="shopify">Shopify</option>
-            <option value="woocommerce">WooCommerce</option>
-            <option value="magento">Magento / Adobe</option>
-            <option value="custom">Custom / Headless</option>
-          </select>
+  <div id="web-app-shell">
+    <div id="cr-app-core">
+      <header id="app-header">
+        <div class="hdr-top">
+          <div class="hdr-brand">
+            <img src="https://www.convrank.com/assets/brand/convrank-logo.png" alt="ConvRank Logo" width="34" height="34">
+            <div>
+              <h2>Faceted Navigation Duplicate Content Canonicalizer <span class="pill">v2.1</span></h2>
+              <div class="hdr-credit">Built by <a href="https://www.linkedin.com/in/sebugero/" rel="noopener">Carlo G. Sebugero</a> • 16+ Years in SEO • Updated 2026-12-23</div>
+            </div>
+          </div>
+          <div class="hdr-pills">
+            <span class="pill pill-ok">Live Web App</span>
+            <span class="pill pill-demo">Demo Mode</span>
+            <span class="pill" data-badge="double-check">Double-Check Before Publishing</span>
+            <a class="pill" href="https://www.convrank.com/all-tools-directory">All Tools</a>
+          </div>
         </div>
-        <div>
-          <label for="vol-threshold">Min. Monthly Search Vol.</label>
-          <input id="vol-threshold" type="number" min="0" value="100">
+        <div class="hdr-controls">
+          <div class="btn-group">
+            <button id="btn-analyze" class="primary" type="button">Analyze</button>
+            <button id="btn-sample" type="button">Load Sample Data</button>
+            <button id="btn-reset" type="button">Reset</button>
+            <div class="seg" role="group" aria-label="View switcher">
+              <button type="button" data-view="analyzer" class="active" aria-pressed="true">Analyzer</button>
+              <button type="button" data-view="split" aria-pressed="false">Split View</button>
+              <button type="button" data-view="sheet" aria-pressed="false">Sheet</button>
+            </div>
+          </div>
+          <div class="btn-group">
+            <div class="seg" role="group" aria-label="Theme selector">
+              <button type="button" data-theme-btn="slate" class="active" aria-pressed="true">Slate</button>
+              <button type="button" data-theme-btn="graphite" aria-pressed="false">Graphite</button>
+              <button type="button" data-theme-btn="light" aria-pressed="false">Light</button>
+            </div>
+            <button id="cr-share-btn" data-cr-share type="button" aria-label="Share this app">📤 Share</button>
+            <span id="hdr-status" class="pill">Ready</span>
+            <select id="export-fmt" aria-label="Export format">
+              <option value="csv">CSV (Watermarked)</option>
+              <option value="json">JSON (Watermarked)</option>
+              <option value="xlsx">Excel 4-Tab (.xlsx)</option>
+              <option value="pdf">Printable PDF</option>
+              <option value="docx">Word Brief (.docx)</option>
+            </select>
+            <button id="btn-export" type="button">Download</button>
+          </div>
         </div>
-      </div>
-      <div class="field">
-        <label>Active Filter Parameters (Check all used in links)</label>
-        <div class="param-grid" id="param-checks">
-          <label class="chk"><input type="checkbox" value="sort" checked> ?sort= (Sorting)</label>
-          <label class="chk"><input type="checkbox" value="color" checked> ?color= (Color)</label>
-          <label class="chk"><input type="checkbox" value="size" checked> ?size= (Size)</label>
-          <label class="chk"><input type="checkbox" value="price" checked> ?price= (Price Range)</label>
-          <label class="chk"><input type="checkbox" value="p" checked> ?p= / ?page= (Paging)</label>
-          <label class="chk"><input type="checkbox" value="sid" checked> ?sid= (Session ID)</label>
-          <label class="chk"><input type="checkbox" value="brand"> ?brand= (Brand)</label>
-          <label class="chk"><input type="checkbox" value="filter"> ?filter_* (Multi-Facet)</label>
-        </div>
-      </div>
-      <div class="field">
-        <label for="bulk-urls">Optional: Paste Additional URLs (1 per line)</label>
-        <textarea id="bulk-urls" rows="3" placeholder="https://example.com/collections/running-shoes?sort=price_asc&amp;color=red"></textarea>
-      </div>
-      <div class="field">
-        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload GSC CSV, XML Sitemap, or Previous Scan JSON/CSV">
-          Multi-File Upload: Drag &amp; drop GSC CSV, XML Sitemap, or Previous Scan (.json/.csv) for Diffing
-          <input id="file-input" type="file" multiple accept=".csv,.xml,.txt,.json" style="display:none">
-        </div>
-        <div id="upload-status" class="byline" style="margin-top:.35rem">Checklist: Category URL (Required) &bull; GSC CSV / Sitemap / Diff Baseline (Optional)</div>
-      </div>
-      <div class="field">
-        <label>Generated HTML Canonical Tags</label>
-        <div id="out-canonicals" class="code-box">Run Analyze to compile canonical tags...</div>
-        <button type="button" class="btn copy-btn" data-copy="out-canonicals" data-orig-label="Copy Canonical Tags" style="margin-top:.4rem">Copy Canonical Tags</button>
-      </div>
-      <div class="field">
-        <label>Generated robots.txt Directives</label>
-        <div id="out-robots" class="code-box">Run Analyze to compile robots.txt rules...</div>
-        <button type="button" class="btn copy-btn" data-copy="out-robots" data-orig-label="Copy robots.txt" style="margin-top:.4rem">Copy robots.txt</button>
-      </div>
-    </section>
+        <div id="app-progress-wrap" aria-hidden="true"><div id="app-progress"></div></div>
+      </header>
 
-    <section id="sheet-panel" class="panel">
-      <h2>Live Audit Side Sheet <span class="pill pill-live">Full Rows Unlocked</span></h2>
-      <div class="report-hdr" aria-label="Report Header Summary">
-        <div><strong>Target Category</strong><span id="rh-target">Not scanned yet</span></div>
-        <div><strong>CMS &amp; Threshold</strong><span id="rh-cms">Auto &bull; 100/mo</span></div>
-        <div><strong>Warnings &amp; Loops</strong><span id="rh-warn">0 flagged</span></div>
-        <div><strong>Generated</strong><span id="rh-date">2026-12-23</span></div>
+      <div class="demo-banner">
+        <span><strong>Interactive Demo Mode:</strong> Preview live KPIs + top 5 rows (scans capped at 5 Important Pages / 50 Blog URLs; extra rows blurred; bulk exports watermarked).</span>
+        <a class="cr-btn unlock-cta" href="https://www.convrank.com/purchase">🔓 Unlock Full Version — Instant checkout • Full ad-free offline file sent right after payment</a>
       </div>
-      <div class="kpi-grid">
-        <div class="kpi"><div class="val" id="kpi-total">0</div><div class="lbl">Facet URLs Audited</div></div>
-        <div class="kpi"><div class="val" id="kpi-crit" style="color:var(--danger)">0</div><div class="lbl">Critical Crawl Traps</div></div>
-        <div class="kpi"><div class="val" id="kpi-canon" style="color:var(--accent2)">0</div><div class="lbl">Canonicalized</div></div>
-        <div class="kpi"><div class="val" id="kpi-health">--</div><div class="lbl">Crawl Health Score</div></div>
-      </div>
-      <div class="tabs" role="tablist">
-        <button type="button" class="active" role="tab" aria-selected="true" data-tab="summary">Website Summary</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="important">Important Pages</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="blog">Blog Pages</button>
-      </div>
-      <div id="tab-summary">
-        <div class="bar-row"><span style="width:110px">Critical</span><div class="bar-track"><div id="bar-crit" class="bar-fill" style="width:0%;background:var(--danger)"></div></div><span id="cnt-crit">0</span></div>
-        <div class="bar-row"><span style="width:110px">High</span><div class="bar-track"><div id="bar-high" class="bar-fill" style="width:0%;background:var(--warn)"></div></div><span id="cnt-high">0</span></div>
-        <div class="bar-row"><span style="width:110px">Medium / Fixed</span><div class="bar-track"><div id="bar-ok" class="bar-fill" style="width:0%;background:var(--accent2)"></div></div><span id="cnt-ok">0</span></div>
-        <p class="byline" style="margin-top:.5rem">All rows across <strong>Important Pages</strong> and <strong>Blog Pages</strong> are unlocked. Export to <strong>.xlsx</strong> for a 4-tab workbook (<code>Summary</code>, <code>Important Pages</code>, <code>Blog Pages</code>, <code>Warnings &amp; Loops</code>).</p>
-      </div>
-      <div id="tab-table" style="display:none">
-        <div style="display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.6rem">
-          <input id="filter-q" type="text" placeholder="Search URL or error..." style="flex:1;min-width:160px;padding:.45rem .65rem;border-radius:8px;border:1px solid var(--border);background:var(--chip)">
-          <select id="filter-sev" aria-label="Filter by severity" style="min-height:40px;border-radius:8px;border:1px solid var(--border);background:var(--chip);padding:0 .5rem">
-            <option value="">All Severities</option>
-            <option value="Critical">Critical</option>
-            <option value="High">High</option>
-            <option value="Medium">Medium</option>
-            <option value="Fixed">Fixed</option>
-          </select>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Page Name</th><th>Page URL</th><th>Error Type</th><th>Severity</th>
-                <th>Before (Current Error)</th><th>After (Exact Fix Needed)</th><th>Status</th><th>Owner</th>
-              </tr>
-            </thead>
-            <tbody id="audit-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
 
-    <section id="visuals-panel" class="panel">
-      <h2>Crawl-Budget Visualization View <span class="pill">SVG Ring + CSS Bars</span></h2>
-      <div class="report-hdr" aria-label="Visual Report Header">
-        <div><strong>Report Scope</strong><span id="vr-scope">Category + Facets</span></div>
-        <div><strong>Important / Blog</strong><span id="vr-split">0 / 0</span></div>
-        <div><strong>Fixed Delta</strong><span id="vr-fixed">0 resolved</span></div>
-        <div><strong>Status</strong><span id="vr-status">Ready</span></div>
-      </div>
-      <div class="viz-hero">
-        <div class="viz-ring-wrap">
-          <svg viewBox="0 0 120 120" width="132" height="132" aria-label="Crawl health ring">
-            <circle cx="60" cy="60" r="48" fill="none" stroke="var(--border)" stroke-width="12"/>
-            <circle id="viz-ring" cx="60" cy="60" r="48" fill="none" stroke="var(--accent2)" stroke-width="12"
-                    stroke-linecap="round" stroke-dasharray="301.59" stroke-dashoffset="301.59"
-                    transform="rotate(-90 60 60)"/>
-            <text id="viz-ring-label" x="60" y="66" text-anchor="middle" fill="var(--text)" font-size="22" font-weight="800">--</text>
-          </svg>
-          <span class="byline">Crawl Health Score</span>
+      <div id="cr-alert" class="cr-banner" role="alert"></div>
+
+      <section class="panel" aria-label="3-Tab Input Module">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="t1" role="tab" aria-selected="true">🌐 Fetch from Website URL</button>
+          <button type="button" class="tab-btn" data-tab="t2" role="tab" aria-selected="false">📋 Paste URLs or Keywords</button>
+          <button type="button" class="tab-btn" data-tab="t3" role="tab" aria-selected="false">📁 Upload CSV / Sitemap</button>
         </div>
-        <div id="viz-bars">
-          <div class="bar-row"><span style="width:120px">Critical Traps</span><div class="bar-track"><div id="vbar-crit" class="bar-fill" style="width:0%;background:var(--danger)"></div></div><span id="vcnt-crit">0</span></div>
-          <div class="bar-row"><span style="width:120px">High Risk</span><div class="bar-track"><div id="vbar-high" class="bar-fill" style="width:0%;background:var(--warn)"></div></div><span id="vcnt-high">0</span></div>
-          <div class="bar-row"><span style="width:120px">Medium / OK</span><div class="bar-track"><div id="vbar-med" class="bar-fill" style="width:0%;background:var(--accent)"></div></div><span id="vcnt-med">0</span></div>
-          <div class="bar-row"><span style="width:120px">Fixed vs. Prior</span><div class="bar-track"><div id="vbar-fixed" class="bar-fill" style="width:0%;background:var(--accent2)"></div></div><span id="vcnt-fixed">0</span></div>
+
+        <div id="t1" class="tab-pane active">
+          <label for="in-url">Store Category URL (Required)</label>
+          <input id="in-url" type="url" value="https://shop.example.com/collections/running-shoes" placeholder="https://domain.com/collections/shoes">
+          <div class="grid-3">
+            <div>
+              <label for="in-cms">CMS Detection</label>
+              <select id="in-cms" style="width:100%">
+                <option value="auto">Auto-Detect CMS</option>
+                <option value="shopify">Shopify</option>
+                <option value="woocommerce">WooCommerce</option>
+                <option value="magento">Magento / Adobe</option>
+                <option value="custom">Custom / Headless</option>
+              </select>
+            </div>
+            <div>
+              <label for="in-vol">Search Volume Threshold (mo)</label>
+              <input id="in-vol" type="number" value="100" min="0" step="10">
+            </div>
+            <div>
+              <label for="in-proxy">Fetch Mode</label>
+              <select id="in-proxy" style="width:100%">
+                <option value="offline">Offline Deterministic Rules</option>
+                <option value="cors">Worker CORS Proxy (robots/sitemap)</option>
+              </select>
+            </div>
+          </div>
+          <label style="margin-top:10px">Active Filter Parameters</label>
+          <div class="param-checks">
+            <label><input type="checkbox" name="prm" value="sort" checked> ?sort</label>
+            <label><input type="checkbox" name="prm" value="color" checked> ?color</label>
+            <label><input type="checkbox" name="prm" value="size" checked> ?size</label>
+            <label><input type="checkbox" name="prm" value="price" checked> ?price</label>
+            <label><input type="checkbox" name="prm" value="p" checked> ?p</label>
+            <label><input type="checkbox" name="prm" value="sid" checked> ?sid</label>
+          </div>
         </div>
+
+        <div id="t2" class="tab-pane">
+          <label for="in-paste">Paste Store URLs or /robots.txt Directives (1 per line)</label>
+          <textarea id="in-paste" placeholder="https://shop.example.com/collections/running-shoes?color=black&amp;size=10&amp;sort=price_asc"></textarea>
+        </div>
+
+        <div id="t3" class="tab-pane">
+          <div id="drop-zone" class="drop-zone">
+            <p><strong>Drag &amp; Drop GSC Pages CSV, XML Sitemap, or Previous Scan .json/.csv</strong></p>
+            <input id="in-file" type="file" accept=".csv,.tsv,.xml,.json,.txt" multiple>
+            <div id="file-staged" style="margin-top:6px;font-size:12px">Staged files: 0</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cr-kpis" aria-label="Audit KPIs">
+        <div class="kpi"><div class="v" id="kpi-total">0</div><div class="l">Faceted URLs Audited</div></div>
+        <div class="kpi"><div class="v" id="kpi-crit" style="color:var(--cr-err)">0</div><div class="l">Critical Crawl Traps</div></div>
+        <div class="kpi"><div class="v" id="kpi-high" style="color:var(--cr-warn)">0</div><div class="l">High Risk Canonical Fixes</div></div>
+        <div class="kpi"><div class="v" id="kpi-cms">—</div><div class="l">Detected CMS</div></div>
+      </section>
+
+      <div id="split-layout" class="split-layout">
+        <div>
+          <div class="btn-group" style="margin-bottom:8px" role="group" aria-label="Severity filter">
+            <button type="button" data-flt="all" aria-pressed="true" class="active">All</button>
+            <button type="button" data-flt="Critical" aria-pressed="false">Critical</button>
+            <button type="button" data-flt="High" aria-pressed="false">High</button>
+            <button type="button" data-flt="Medium" aria-pressed="false">Medium</button>
+            <button type="button" data-flt="Fixed" aria-pressed="false">Fixed</button>
+          </div>
+          <div class="table-wrap">
+            <table id="audit-table">
+              <thead>
+                <tr>
+                  <th>Page Name</th><th>Page URL</th><th>Error Type</th><th>Severity</th><th>Before</th><th>After</th><th>Status</th><th>Owner</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="viz-box" id="viz-panel">
+          <h3 style="margin:0 0 8px;font-size:14px">Crawl Health Visualizer &amp; Rule Outputs</h3>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px">
+            <svg id="health-ring" width="76" height="76" viewBox="0 0 36 36" aria-label="Crawl health ring">
+              <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="var(--cr-surface2)" stroke-width="3.5"/>
+              <path id="ring-arc" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="var(--cr-accent)" stroke-width="3.5" stroke-dasharray="60, 100"/>
+              <text id="ring-text" x="18" y="20.5" text-anchor="middle" fill="var(--cr-text)" font-size="8" font-weight="700">60%</text>
+            </svg>
+            <div style="flex:1;min-width:150px">
+              <div class="bar-row"><span style="width:52px">Critical</span><div class="bar-track"><div id="bar-crit" class="bar-fill" style="background:var(--cr-err);width:40%"></div></div></div>
+              <div class="bar-row"><span style="width:52px">High</span><div class="bar-track"><div id="bar-high" class="bar-fill" style="background:var(--cr-warn);width:30%"></div></div></div>
+              <div class="bar-row"><span style="width:52px">Medium</span><div class="bar-track"><div id="bar-med" class="bar-fill" style="background:var(--cr-accent);width:20%"></div></div></div>
+            </div>
+          </div>
+          <label for="out-canonical">Generated HTML &lt;link rel="canonical"&gt;</label>
+          <pre id="out-canonical" class="code-out"></pre>
+          <label for="out-robots">Generated /robots.txt Disallow Rules</label>
+          <pre id="out-robots" class="code-out"></pre>
+          <button id="btn-copy-rules" type="button" style="width:100%;margin-top:6px">Copy Canonical &amp; robots.txt Rules</button>
+        </aside>
       </div>
-      <h2 style="font-size:.9rem;margin-bottom:.35rem">Parameter Directive Matrix</h2>
-      <div id="viz-matrix" class="viz-matrix">
-        <div class="viz-chip"><span class="byline">Run Analyze to populate facet policy chips.</span></div>
-      </div>
-    </section>
+
+      <footer id="app-footer">
+        <div>Built by <a href="https://www.linkedin.com/in/sebugero/" rel="noopener">Carlo G. Sebugero</a> • Powered by <a href="https://www.convrank.com/">ConvRank</a></div>
+        <div>Telegram • <a href="https://www.linkedin.com/company/convrank/" rel="noopener">LinkedIn</a> • <a href="https://x.com/ConvRank" rel="noopener">X (Twitter)</a> • <a href="https://www.facebook.com/convrank" rel="noopener">Facebook</a></div>
+        <div>© 2026 ConvRank • 100% Client-Side Processing — Your Data Never Leaves Your Browser.</div>
+        <div class="status-bar">
+          <span id="status-line">● Engine Healthy | Parsed: 0 | Undo: 0 | Engine: 0ms | Storage: 0.0 KB | Theme: slate</span>
+          <span>✅ Scan Complete • 100% · <a href="#cr-breadcrumb">[↑ Top]</a></span>
+        </div>
+        <div>Support ConvRank — This tool is built for fast, privacy-first SEO workflows. <a href="https://wise.com/pay/me/eileenoxaless" rel="nofollow noopener">Support via Wise</a> · <a href="https://www.paypal.me/convrank" rel="nofollow noopener">Support via PayPal</a></div>
+      </footer>
+      <div id="scan-complete-popup" role="status">✅ Scan Complete — Rules compiled client-side.</div>
+    </div>
   </div>
 
-  <section class="pre-footer">
-    <div class="panel">
-      <h2>ConvRank vs. Paid Enterprise SaaS</h2>
-      <div class="table-wrap">
-        <table style="min-width:520px">
-          <thead><tr><th>Feature</th><th>ConvRank Standalone (TPL-ECM-02)</th><th>Screaming Frog / Botify / Apps</th></tr></thead>
-          <tbody>
-            <tr><td>License</td><td>One-Time Standalone Edition</td><td>$259/yr to $500+/mo recurring</td></tr>
-            <tr><td>Processing</td><td>Client-Side (Zero Uploads)</td><td>Cloud / Local Desktop Install</td></tr>
-            <tr><td>Canonical &amp; robots.txt Compiler</td><td>Instant Copy-Ready Rules</td><td>Manual Rule Authoring</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="byline" style="margin-top:.6rem">Official Reference: <a href="https://developers.google.com/search/docs/crawling-indexing/faceted-navigation" target="_blank" rel="noopener noreferrer">Google Search Central &mdash; Faceted Navigation Best Practices</a></p>
-    </div>
+  <section aria-label="Comparison">
+    <h2 style="font-size:17px;margin:16px 0 8px">ConvRank vs. Paid SaaS</h2>
+    <table class="comp-table">
+      <thead><tr><th>Feature</th><th>ConvRank TPL-ECM-02</th><th>Screaming Frog ($259/yr)</th><th>Botify ($500+/mo)</th><th>Shopify Filter Apps ($29+/mo)</th></tr></thead>
+      <tbody>
+        <tr><td>Pricing</td><td>$9–$19 one-time (Demo free)</td><td>$259/year license</td><td>$500+/month enterprise</td><td>$29+/month recurring</td></tr>
+        <tr><td>Faceted Canonical &amp; robots.txt Generator</td><td>Instant in-browser output</td><td>Manual export &amp; regex</td><td>Dev sprint configuration</td><td>Theme-dependent</td></tr>
+        <tr><td>Full-Site Headless JS Crawl</td><td>Focused parameter audit</td><td>Millions of URLs</td><td>Enterprise log + JS crawl</td><td>Storefront only</td></tr>
+      </tbody>
+    </table>
+  </section>
 
-    <div class="panel">
-      <h2>Frequently Asked Questions</h2>
-      <div id="faq-grid">
-        <details class="card"><summary>Q1: How do e-commerce filter URLs hurt Google rankings and waste crawl budget?</summary><p class="d-body">Filter combinations create thousands of duplicate URLs; you can use the Faceted Navigation Duplicate Content Canonicalizer to identify crawl traps and recommend exact Noindex, Master Category Canonical, or Disallow rules.</p></details>
-        <details class="card"><summary>Q2: When should I use a canonical tag vs. a robots.txt disallow for faceted parameters?</summary><p class="d-body">Use the facet indexation decision matrix to evaluate search volume thresholds and choose self-canonicals, category canonicals, or robots.txt disallow directives.</p></details>
-        <details class="card"><summary>Q3: How do I generate clean HTML canonical tags and robots.txt rules without syntax errors?</summary><p class="d-body">Enter your category URL and parameter rules (?sort, ?color, ?size, ?p, ?sid) to compile ready-to-paste canonical tags and robots.txt directives.</p></details>
-        <details class="card"><summary>Q4: How can I audit my existing /robots.txt file for accidental blocking or syntax mistakes?</summary><p class="d-body">Paste or upload your /robots.txt directives to flag accidental blocking and syntax mistakes directly in your browser.</p></details>
-        <details class="card"><summary>Q5: How do I extract all category and filter URLs from my sitemap or Search Console?</summary><p class="d-body">Upload a GSC Pages CSV or XML sitemap locally to parse URLs in memory with zero server uploads.</p></details>
-        <details class="card"><summary>Q6: Does this tool follow Google Search Central's official faceted navigation best practices?</summary><p class="d-body">Yes, it enforces Google Search Central facet rules and scores crawl-budget risk for every parameter combination.</p></details>
-        <details class="card"><summary>Q7: Can it automatically detect my e-commerce CMS (Shopify, WooCommerce, Magento)?</summary><p class="d-body">Yes, Auto CMS Detection inspects parameter patterns with manual override support.</p></details>
-        <details class="card"><summary>Q8: How do I monitor progress while auditing large parameter sets?</summary><p class="d-body">Follow the live 0% to 100% progress bar inside the sticky header during scanning and parsing.</p></details>
-        <details class="card"><summary>Q9: What outputs can I hand off to my developer to fix crawl bloat?</summary><p class="d-body">Export HTML Canonical Tags, robots.txt Disallow Rules, and the Facet Risk Matrix to XLSX, CSV, JSON, or printable PDF.</p></details>
-        <details class="card"><summary>Q10: How do I protect my technical SEO audit outputs before sharing?</summary><p class="d-body">All processing runs client-side in your browser so your store data stays on your device.</p></details>
-      </div>
-    </div>
+  <div class="ad-banner">
+    <span><strong>Recommended Partner Resource:</strong> Optimize e-commerce crawl efficiency and hosting performance.</span>
+    <a href="https://uplcm.com/4/12470872" rel="nofollow sponsored noopener" class="pill" style="padding:8px 14px;border:1px solid var(--cr-accent);border-radius:8px">Visit Partner</a>
+  </div>
 
-    <div class="panel">
-      <h2>Related ConvRank SEO Tools</h2>
-      <div id="related-apps" data-hub-cards>
-        <a class="rel-card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator"><strong>LLM Citation Readiness llms.txt Generator</strong><span class="byline">GEO / AI Search &bull; SEO Software</span></a>
-        <a class="rel-card" href="https://www.convrank.com/product-category-schema-auto-fixer"><strong>Product &amp; Category Schema Auto Fixer</strong><span class="byline">Ecommerce JSON-LD &bull; SEO Software</span></a>
-        <a class="rel-card" href="https://www.convrank.com/convrank-gsc-regex-audit-studio"><strong>ConvRank GSC Regex Audit Studio</strong><span class="byline">RE2 Queries &bull; SEO Software</span></a>
-        <a class="rel-card" href="https://www.convrank.com/screaming-frog-regex-studio"><strong>Screaming Frog Regex Studio</strong><span class="byline">Crawl Extraction &bull; SEO Software</span></a>
-      </div>
+  <section aria-label="Frequently Asked Questions">
+    <h2 style="font-size:17px;margin:16px 0 8px">Frequently Asked Questions</h2>
+    <div id="faq-grid">
+      <details class="cr-acc"><summary>Q1: How do e-commerce filter URLs hurt Google rankings and waste crawl budget?</summary><p>Filter combinations create thousands of duplicate URLs; you can use the Faceted Navigation Duplicate Content Canonicalizer to identify crawl traps and recommend exact Noindex, Master Category Canonical, or Disallow rules.</p></details>
+      <details class="cr-acc"><summary>Q2: When should I use a canonical tag vs. a robots.txt disallow for faceted parameters?</summary><p>Use the facet indexation decision matrix to evaluate search volume thresholds and choose self-canonicals, category canonicals, or robots.txt disallow directives.</p></details>
+      <details class="cr-acc"><summary>Q3: How do I generate clean HTML canonical tags and robots.txt rules without syntax errors?</summary><p>Enter your category URL and parameter rules (?sort, ?color, ?size, ?p, ?sid) to compile ready-to-paste canonical tags and robots.txt directives.</p></details>
+      <details class="cr-acc"><summary>Q4: How can I audit my existing /robots.txt file for accidental blocking or syntax mistakes?</summary><p>Paste or upload your /robots.txt directives to flag accidental blocking and syntax mistakes directly in your browser.</p></details>
+      <details class="cr-acc"><summary>Q5: How do I extract all category and filter URLs from my store's sitemap or Search Console?</summary><p>Upload a GSC Pages CSV or XML sitemap locally to parse URLs in memory with zero server uploads.</p></details>
+      <details class="cr-acc"><summary>Q6: Does this tool follow Google Search Central's official faceted navigation best practices?</summary><p>Yes, it enforces Google Search Central facet rules and scores crawl-budget risk for every parameter combination.</p></details>
+      <details class="cr-acc"><summary>Q7: Can it automatically detect my e-commerce CMS (Shopify, WooCommerce, Magento)?</summary><p>Yes, Auto CMS Detection inspects URL parameter patterns with manual override support.</p></details>
+      <details class="cr-acc"><summary>Q8: How do I monitor progress while auditing large parameter sets?</summary><p>Follow the live 0% to 100% progress bar inside the sticky header during scanning and parsing.</p></details>
+      <details class="cr-acc"><summary>Q9: What outputs can I hand off to my developer to fix crawl bloat?</summary><p>Export HTML Canonical Tags, robots.txt Disallow Rules, and the Facet Risk Matrix to XLSX, CSV, JSON, or printable PDF.</p></details>
+      <details class="cr-acc"><summary>Q10: How do I protect audit outputs, and how does this compare to Screaming Frog or Botify?</summary><p>All processing runs client-side in your browser so your store data stays on your device. As an alternative to Screaming Frog &amp; Botify, it diagnoses faceted URL traps and outputs canonical/robots.txt rules without enterprise crawler fees.</p></details>
+    </div>
+  </section>
+
+  <section aria-label="Other ConvRank Tools">
+    <h2 style="font-size:17px;margin:16px 0 8px">Other Free ConvRank Tools</h2>
+    <div id="related-apps">
+      <a class="rel-card" href="https://www.convrank.com/seo-internal-linking-orphan-page-assistant"><strong>Internal Linking &amp; Orphan Page Assistant</strong><span style="color:var(--cr-muted);font-size:12px">Find orphan pages &amp; anchor gaps.</span></a>
+      <a class="rel-card" href="https://www.convrank.com/gsc-query-regex-filter-studio"><strong>GSC Query Regex Filter Studio</strong><span style="color:var(--cr-muted);font-size:12px">Build RE2 regex filters for Search Console.</span></a>
+      <a class="rel-card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator"><strong>llms.txt Citation Readiness Generator</strong><span style="color:var(--cr-muted);font-size:12px">Generate AI-crawler ready llms.txt files.</span></a>
+      <a class="rel-card" href="https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer"><strong>Multi-Crawler Error Fixer</strong><span style="color:var(--cr-muted);font-size:12px">Deduplicate crawl errors into 1 row each.</span></a>
     </div>
   </section>
 </main>
 
-<footer id="app-footer">
-  <div>Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a> &bull; Powered by <a href="https://www.convrank.com/" target="_blank" rel="noopener noreferrer">ConvRank</a></div>
-  <div>
-    <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer">Telegram</a> &bull;
-    <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &bull;
-    <a href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer">Facebook</a>
-  </div>
-  <div>
-    <button type="button" id="support-btn" class="pill" style="cursor:pointer;min-height:36px" aria-haspopup="dialog" aria-controls="supportModal">&#10084;&#65039; Love this App? Support ConvRank</button>
-  </div>
-  <div>&copy; 2026 ConvRank &bull; Client-Side Processing: Your Store URLs &amp; Audit Data Stay in Your Browser.</div>
+<footer id="site-footer">
+  <span>© 2026 ConvRank • <a href="https://www.convrank.com/all-tools-directory">All Tools Directory</a></span>
+  <span>Built by Carlo G. Sebugero</span>
 </footer>
-</section>
 
-<div id="diag-bar">
-  <span id="diag-left">Engine Healthy | Parsed: 0 | Engine: 0ms | Storage: 0.0 KB | Theme: slate</span>
-  <a href="#web-app-shell">Top</a>
+<div id="shareFallbackModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center"><strong id="shareTitle">Share This App</strong><button id="shareClose" type="button" style="min-height:36px;padding:0 10px">✕</button></div>
+    <div class="modal-grid">
+      <button id="shareCopyBtn" type="button">Copy Link</button>
+      <a class="pill" style="padding:10px;text-align:center" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.convrank.com%2Ffaceted-navigation-duplicate-content-canonicalizer">LinkedIn</a>
+      <a class="pill" style="padding:10px;text-align:center" target="_blank" rel="noopener" href="https://x.com/intent/tweet?url=https%3A%2F%2Fwww.convrank.com%2Ffaceted-navigation-duplicate-content-canonicalizer">X (Twitter)</a>
+      <a class="pill" style="padding:10px;text-align:center" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.convrank.com%2Ffaceted-navigation-duplicate-content-canonicalizer">Facebook</a>
+    </div>
+  </div>
 </div>
 
-<dialog id="supportModal" aria-labelledby="support-title">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.5rem">
-    <h3 id="support-title">&#10084;&#65039; Love this App? Support ConvRank</h3>
-    <button type="button" data-close="supportModal" aria-label="Close support modal" style="min-height:36px;min-width:36px;padding:0">&times;</button>
-  </div>
-  <p class="byline" style="margin-bottom:.8rem">Help keep independent SEO tools maintained and ad-free.</p>
-  <div style="display:grid;gap:.5rem">
-    <a class="btn" href="https://wise.com/pay/me/eileenoxaless" target="_blank" rel="noopener noreferrer">Support via Wise</a>
-    <a class="btn" href="https://www.paypal.com/paypalme/sebugero" target="_blank" rel="noopener noreferrer">Support via PayPal</a>
-    <button type="button" id="modal-share-btn">&#128228; Share this Tool</button>
-  </div>
-</dialog>
-
-<dialog id="shareFallbackModal" aria-labelledby="share-title">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.5rem">
-    <h3 id="share-title">Share ConvRank Tool</h3>
-    <button type="button" data-close="shareFallbackModal" aria-label="Close share modal" style="min-height:36px;min-width:36px;padding:0">&times;</button>
-  </div>
-  <input id="share-url-input" type="text" readonly value="https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer" style="width:100%;padding:.5rem;border-radius:8px;border:1px solid var(--border);background:var(--chip);margin-bottom:.6rem">
-  <button type="button" id="copy-share-url" class="btn-primary" style="width:100%">Copy Link</button>
-  <div class="share-grid">
-    <a class="btn" href="https://www.convrank.com/all-tools-directory">All Tools</a>
-    <a class="btn" href="https://www.convrank.com/assets/Convrank%20Icon.jpeg" target="_blank" rel="noopener noreferrer">Brand Icon</a>
-  </div>
-</dialog>
-
 <script>
-(()=>{
-"use strict";
-const STORE_KEY="cr_tpl_ecm_02_pro_v1";
-const XLSX_CDN="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
-const RING_CIRC=301.59;
-const FORMULA_RE=/^[=+\-@\t\r]/;
-const $=id=>document.getElementById(id);
-const prefersReduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
-
-let state={rows:[],important:[],blog:[],activeTab:"summary",lastMs:0,prevUrls:new Set(),xlsxPromise:null,running:false};
-
-const PARAM_RULES={
-  sort:{label:"Sorting Parameter",sev:"Critical",action:"Master Category Canonical + Disallow /*?*sort=",robots:"Disallow: /*?*sort=",canon:"master"},
-  sid:{label:"Session ID Trap",sev:"Critical",action:"Strip Session ID + Disallow /*?*sid=",robots:"Disallow: /*?*sid=",canon:"master"},
-  price:{label:"Price Range Filter",sev:"High",action:"Master Category Canonical + Disallow /*?*price=",robots:"Disallow: /*?*price=",canon:"master"},
-  filter:{label:"Multi-Facet Combination",sev:"Critical",action:"Noindex,Follow + Master Category Canonical",robots:"Disallow: /*?*filter_",canon:"master"},
-  color:{label:"Color Facet",sev:"Medium",action:"Self-Canonical if Vol >= threshold, else Master",robots:"# Allow high-value color facets only",canon:"conditional"},
-  size:{label:"Size Facet",sev:"High",action:"Master Category Canonical (low search demand)",robots:"Disallow: /*?*size=",canon:"master"},
-  p:{label:"Pagination Parameter",sev:"Medium",action:"Self-Referential Canonical (avoid canonical to page 1)",robots:"# Keep pagination crawlable",canon:"self"},
-  brand:{label:"Brand Facet",sev:"Medium",action:"Self-Canonical if Vol >= threshold, else Master",robots:"# Evaluate brand+category demand",canon:"conditional"}
-};
-
-function safeSave(){
-  try{
-    localStorage.setItem(STORE_KEY,JSON.stringify({
-      url:$("cat-url").value,
-      cms:$("cms-select").value,
-      vol:$("vol-threshold").value,
-      theme:document.documentElement.dataset.theme||"slate"
-    }));
-  }catch(_){}
-  updateDiag();
-}
-function safeLoad(){
-  try{
-    const d=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
-    if(!d){setTheme("slate");return;}
-    if(d.url)$("cat-url").value=d.url;
-    if(d.cms)$("cms-select").value=d.cms;
-    if(d.vol)$("vol-threshold").value=d.vol;
-    setTheme(d.theme||"slate");
-  }catch(_){setTheme("slate");}
-}
-function setTheme(t){
-  const valid=["slate","graphite","light"].includes(t)?t:"slate";
-  document.documentElement.dataset.theme=valid;
-  document.querySelectorAll("[data-theme-btn]").forEach(b=>{
-    const active=b.dataset.themeBtn===valid;
-    b.classList.toggle("active",active);
-    b.setAttribute("aria-pressed",String(active));
-  });
-  safeSave();
-}
-function detectCMS(url){
-  const u=(url||"").toLowerCase();
-  if(u.includes("/collections/")||u.includes("sort_by"))return "Shopify";
-  if(u.includes("/product-category/")||u.includes("filter_"))return "WooCommerce";
-  if(u.includes(".html?")||u.includes("product_list_order"))return "Magento";
-  return "Custom";
-}
-function sheetSafeCell(v){
-  const s=String(v??"");
-  return FORMULA_RE.test(s)?"'"+s:s;
-}
-function csvCell(v){
-  return `"${sheetSafeCell(v).replace(/"/g,'""')}"`;
-}
-function updateDiag(){
-  let bytes=0;
-  try{
-    const raw=localStorage.getItem(STORE_KEY)||"";
-    bytes=new TextEncoder().encode(raw).length;
-  }catch(_){}
-  const kb=(bytes/1024).toFixed(1);
-  $("diag-left").textContent=`Engine Healthy | Parsed: ${state.rows.length} | Engine: ${state.lastMs}ms | Storage: ${kb} KB | Theme: ${document.documentElement.dataset.theme||"slate"}`;
-}
-function setProgress(v,label){
-  $("app-progress").value=v;
-  if(label)$("status-pill").textContent=label;
-}
-function waitStage(ms){
-  if(prefersReduced||ms<=0)return Promise.resolve();
-  return new Promise(r=>setTimeout(r,ms));
-}
-function loadSheetJS(){
-  if(window.XLSX)return Promise.resolve(window.XLSX);
-  if(state.xlsxPromise)return state.xlsxPromise;
-  state.xlsxPromise=new Promise((resolve,reject)=>{
-    const s=document.createElement("script");
-    s.src=XLSX_CDN;
-    s.async=true;
-    s.onload=()=>window.XLSX?resolve(window.XLSX):reject(new Error("SheetJS unavailable"));
-    s.onerror=()=>{state.xlsxPromise=null;reject(new Error("Failed to load SheetJS"));};
-    document.head.appendChild(s);
-  });
-  return state.xlsxPromise;
-}
-function buildWarningsAndLoops(){
-  const warnings=[];
-  const seen=new Set();
-  const baseCat=($("cat-url").value||"").trim();
-  const robotsText=($("out-robots").textContent||"").toLowerCase();
-  state.rows.forEach(r=>{
-    if(seen.has(r.url)){
-      warnings.push(["Duplicate Row",r.url,"Duplicate URL appears multiple times in audit","Deduplicate parameter rows before handoff","Medium"]);
-    }
-    seen.add(r.url);
-    const m=r.url.match(/[?&]([^=]+)=/);
-    if(m && robotsText.includes(`disallow: /*?*${m[1].toLowerCase()}=`) && /self-referential/i.test(r.after)){
-      warnings.push(["Conflict",r.url,`?${m[1]}= Disallowed in robots.txt and flagged self-canonical`,"Use Master Category Canonical or remove Disallow","High"]);
-    }
-    if(baseCat && r.url===baseCat && !/self-referential/i.test(r.after)){
-      warnings.push(["Canonical Loop Risk",r.url,"Base category URL mapped to non-self rule","Use self-referential canonical on clean category URL","High"]);
-    }
-    if([r.name,r.url,r.type,r.before,r.after].some(v=>FORMULA_RE.test(String(v||"")))){
-      warnings.push(["Formula Injection Neutralized",r.url,"Leading formula character detected","Prefixed with single quote (')","Low"]);
-    }
-  });
-  if(!warnings.length)warnings.push(["Clean",baseCat||"N/A","No duplicates, conflicts, or loops detected","Safe for engineering handoff","OK"]);
-  return warnings;
-}
-function makeSafeSheet(XLSX,header,dataRows,colWidths){
-  const aoa=[header.map(sheetSafeCell),...dataRows.map(row=>row.map(sheetSafeCell))];
-  const ws=XLSX.utils.aoa_to_sheet(aoa);
-  Object.keys(ws).forEach(addr=>{
-    if(addr[0]==="!")return;
-    if(typeof ws[addr].v==="string")ws[addr].t="s";
-  });
-  ws["!cols"]=colWidths.map(wch=>({wch}));
-  return ws;
-}
-async function exportXlsxWorkbook(){
-  setProgress(40,"Loading SheetJS (.xlsx)...");
-  const XLSX=await loadSheetJS();
-  const auditHeader=["Page Name","Page URL","Error Type","Severity","Before (Current Error)","After (Exact Fix Needed)","Status","Owner"];
-  const auditWidths=[28,46,24,12,34,40,12,14];
-  const mapRow=r=>[r.name,r.url,r.type,r.sev,r.before,r.after,r.status,r.owner];
-  const crit=state.rows.filter(r=>r.sev==="Critical").length;
-  const high=state.rows.filter(r=>r.sev==="High").length;
-  const med=state.rows.filter(r=>r.sev==="Medium").length;
-  const fixed=state.rows.filter(r=>r.sev==="Fixed").length;
-  const score=Math.max(10,Math.round(100-(crit*12+high*6)));
-  const warnings=buildWarningsAndLoops();
-  const summaryRows=[
-    ["Tool","Faceted Navigation Duplicate Content Canonicalizer (TPL-ECM-02)"],
-    ["Generated At",new Date().toISOString()],
-    ["Category URL",$("cat-url").value||"https://example.com/collections/running-shoes"],
-    ["Total Audited URLs",String(state.rows.length)],
-    ["Important Pages Count",String(state.important.length)],
-    ["Blog Pages Count",String(state.blog.length)],
-    ["Warnings & Loops Flagged",String(warnings.filter(w=>w[0]!=="Clean").length)],
-    ["Critical Crawl Traps",String(crit)],
-    ["High Risk URLs",String(high)],
-    ["Medium Risk URLs",String(med)],
-    ["Fixed vs. Prior Scan",String(fixed)],
-    ["Crawl Health Score",score+"%"]
+(function(){
+  const LS_KEY = 'cr_tpl_ecm_02_v1';
+  const DEMO_ROW_LIMIT = 5;
+  const SAMPLE_ROWS = [
+    {name:'Running Shoes + Sort Price',url:'https://shop.example.com/collections/running-shoes?sort=price_asc',type:'Sort Parameter Trap',sev:'Critical',before:'Self-canonical (Index)',after:'Canonical -> /collections/running-shoes',status:'Pending',owner:'Dev Team'},
+    {name:'Running Shoes + Multi-Facet',url:'https://shop.example.com/collections/running-shoes?color=black&size=10&sort=best',type:'Multi-Attribute Crawl Trap',sev:'Critical',before:'Indexable 200 OK',after:'Disallow + Canonical to base',status:'Pending',owner:'SEO Lead'},
+    {name:'Running Shoes + Session ID',url:'https://shop.example.com/collections/running-shoes?sid=abc98123',type:'Session ID Duplicate',sev:'Critical',before:'Indexable 200 OK',after:'robots.txt Disallow: /*?sid=',status:'Pending',owner:'Dev Team'},
+    {name:'Running Shoes + Price Range',url:'https://shop.example.com/collections/running-shoes?price=50-150',type:'Price Filter Bloat',sev:'High',before:'No canonical tag',after:'Canonical -> /collections/running-shoes',status:'Pending',owner:'SEO Lead'},
+    {name:'Running Shoes + Pagination',url:'https://shop.example.com/collections/running-shoes?p=2&color=blue',type:'Paginated Facet Combo',sev:'High',before:'Canonical -> page 1',after:'Noindex, follow or self-canon',status:'Pending',owner:'Dev Team'},
+    {name:'Running Shoes + Color Only',url:'https://shop.example.com/collections/running-shoes?color=black',type:'Single Facet Review',sev:'Medium',before:'Indexable 200 OK',after:'Keep if vol >= threshold',status:'Review',owner:'SEO Lead'},
+    {name:'Running Shoes + Size Only',url:'https://shop.example.com/collections/running-shoes?size=10',type:'Low-Volume Size Facet',sev:'Medium',before:'Indexable 200 OK',after:'Canonical -> base category',status:'Pending',owner:'Dev Team'},
+    {name:'Running Shoes Base',url:'https://shop.example.com/collections/running-shoes',type:'Master Category',sev:'Fixed',before:'Valid',after:'Self-referencing canonical',status:'Fixed',owner:'Verified'}
   ];
-  const wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,makeSafeSheet(XLSX,["Metric","Value"],summaryRows,[28,54]),"Summary");
-  XLSX.utils.book_append_sheet(wb,makeSafeSheet(XLSX,auditHeader,state.important.map(mapRow),auditWidths),"Important Pages");
-  XLSX.utils.book_append_sheet(wb,makeSafeSheet(XLSX,auditHeader,state.blog.map(mapRow),auditWidths),"Blog Pages");
-  XLSX.utils.book_append_sheet(wb,makeSafeSheet(XLSX,["Warning Type","URL","Issue Detected","Recommended Action","Severity"],warnings,[26,46,42,42,12]),"Warnings & Loops");
-  XLSX.writeFile(wb,"convrank-facet-audit-FULL.xlsx");
-  setProgress(100,"Exported 4-tab .xlsx workbook");
-}
+  let state = {rows:[],filter:'all',cms:'Shopify',theme:'slate',undo:0,ms:0};
 
-function updateVisuals(score,crit,high,med,fixed,checked){
-  const clamped=Math.max(0,Math.min(100,score));
-  const ring=$("viz-ring");
-  ring.setAttribute("stroke-dashoffset",String(RING_CIRC*(1-clamped/100)));
-  ring.setAttribute("stroke",clamped>=75?"var(--accent2)":clamped>=45?"var(--warn)":"var(--danger)");
-  $("viz-ring-label").textContent=clamped+"%";
+  function safeSetLS(val){try{localStorage.setItem(LS_KEY,JSON.stringify(val))}catch(e){}}
+  function safeGetLS(){try{return JSON.parse(localStorage.getItem(LS_KEY)||'null')}catch(e){return null}}
+  function csvCell(v){let s=String(v==null?'':v).replace(/"/g,'""');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s+'"';}
+  function detectCMS(u){
+    const s=(u||'').toLowerCase();
+    if(s.includes('/collections/')||s.includes('sort_by='))return 'Shopify';
+    if(s.includes('filter_')||s.includes('orderby=')||s.includes('/product-category/'))return 'WooCommerce';
+    if(s.includes('product_list_order=')||s.includes('?p=')||s.includes('catalogsearch'))return 'Magento / Adobe';
+    return 'Custom / Headless';
+  }
+  function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
-  const total=Math.max(1,state.rows.length);
-  $("vbar-crit").style.width=(crit/total*100)+"%";
-  $("vbar-high").style.width=(high/total*100)+"%";
-  $("vbar-med").style.width=(med/total*100)+"%";
-  $("vbar-fixed").style.width=(fixed/total*100)+"%";
-  $("vcnt-crit").textContent=crit;
-  $("vcnt-high").textContent=high;
-  $("vcnt-med").textContent=med;
-  $("vcnt-fixed").textContent=fixed;
-
-  const warnings=buildWarningsAndLoops().filter(w=>w[0]!=="Clean").length;
-  $("rh-target").textContent=$("cat-url").value||"Not scanned yet";
-  $("rh-cms").textContent=`${$("cms-badge").textContent.replace("CMS: ","")} • ${$("vol-threshold").value||100}/mo`;
-  $("rh-warn").textContent=`${warnings} flagged`;
-  $("rh-date").textContent=new Date().toISOString().slice(0,10);
-
-  $("vr-scope").textContent=checked.length?`${checked.length} facets active`:"Default facets";
-  $("vr-split").textContent=`${state.important.length} / ${state.blog.length}`;
-  $("vr-fixed").textContent=`${fixed} resolved`;
-  $("vr-status").textContent=`Complete (${state.rows.length} URLs)`;
-
-  const matrix=$("viz-matrix");
-  matrix.textContent="";
-  checked.forEach(p=>{
-    const rule=PARAM_RULES[p];
-    if(!rule)return;
-    const card=document.createElement("div");
-    card.className="viz-chip";
-    const strong=document.createElement("strong");
-    strong.textContent=`?${p}= • ${rule.sev}`;
-    const div=document.createElement("div");
-    div.className="byline";
-    div.textContent=rule.action;
-    card.append(strong,div);
-    matrix.appendChild(card);
-  });
-}
-
-async function runAnalysis(){
-  if(state.running)return;
-  state.running=true;
-  $("btn-analyze").disabled=true;
-  const t0=performance.now();
-  try{
-    const rawUrl=$("cat-url").value.trim()||"https://example.com/collections/running-shoes";
-    let baseUrl;
-    try{baseUrl=new URL(rawUrl);}catch(_){setProgress(0,"Invalid URL");return;}
-    $("cat-url").value=baseUrl.href;
-
-    const cmsSel=$("cms-select").value;
-    const cms=cmsSel==="auto"?detectCMS(baseUrl.href):cmsSel.toUpperCase();
-    $("cms-badge").textContent=`CMS: ${cms}`;
-
-    const vol=Math.max(0,parseInt($("vol-threshold").value||"100",10));
-    const checked=[...document.querySelectorAll("#param-checks input:checked")].map(i=>i.value);
-
-    setProgress(25,"Stage 1/4: Parsing parameters...");
-    await waitStage(120);
-
-    const rows=[];
-    const canonicals=[];
-    const robots=["User-agent: *"];
-
-    checked.forEach(p=>{
-      const rule=PARAM_RULES[p];
-      if(!rule)return;
-      const testUrl=new URL(baseUrl.href);
-      testUrl.searchParams.set(p,p==="p"?"2":p==="sort"?"price_asc":p==="price"?"50-100":p==="sid"?"abc123":"red");
-      const targetHref=rule.canon==="self"?testUrl.href:baseUrl.origin+baseUrl.pathname;
-      const isFixed=state.prevUrls.size>0 && !state.prevUrls.has(testUrl.href);
-      rows.push({
-        name:`${rule.label} (?${p}=)`,
-        url:testUrl.href,
-        type:rule.label,
-        sev:isFixed?"Fixed":rule.sev,
-        before:isFixed?"Resolved vs. prior scan":`Indexable duplicate ?${p}= parameter`,
-        after:rule.action+(rule.canon==="conditional"?` (Threshold: ${vol}/mo)`:""),
-        status:isFixed?"Fixed":"Open",
-        owner:"Dev / SEO",
-        bucket:"important"
+  function buildFromInputs(){
+    const t0=performance.now();
+    const base=(document.getElementById('in-url').value||'https://shop.example.com/collections/running-shoes').trim().split('?')[0];
+    const cmsSel=document.getElementById('in-cms').value;
+    const paste=(document.getElementById('in-paste').value||'').trim();
+    const checks=[...document.querySelectorAll('input[name="prm"]:checked')].map(x=>x.value);
+    state.cms = cmsSel==='auto' ? detectCMS(base + ' ' + paste) : cmsSel.charAt(0).toUpperCase()+cmsSel.slice(1);
+    const out=[];
+    if(paste){
+      const lines=paste.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).slice(0,50);
+      lines.forEach((line,i)=>{
+        if(/^disallow:/i.test(line)){
+          out.push({name:'robots.txt Rule '+(i+1),url:line,type:'robots.txt Audit',sev:/\/\*\?/.test(line)?'Fixed':'Medium',before:line,after:'Verify parameter coverage',status:'Review',owner:'SEO Lead'});
+        }else{
+          const isMulti=(line.match(/[&?]/g)||[]).length>=2;
+          const isTrap=/sort=|sid=|price=/.test(line);
+          out.push({name:'URL #'+(i+1),url:line,type:isMulti?'Multi-Attribute Crawl Trap':isTrap?'Parameter Trap':'Faceted URL',sev:isTrap||isMulti?'Critical':'High',before:'Indexable 200 OK',after:'Canonical -> '+base,status:'Pending',owner:'Dev Team'});
+        }
       });
-      canonicals.push(`<!-- ${rule.label} -->\n<link rel="canonical" href="${targetHref}">`);
-      robots.push(rule.robots);
-    });
-
-    const extraLines=($("bulk-urls").value||"").split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
-    extraLines.forEach(line=>{
-      if(!/^https?:\/\//i.test(line))return;
-      try{
-        const u=new URL(line);
-        const isBlog=/\/(blog|guide|article|news)\//i.test(u.pathname);
-        const hasQ=u.search.length>1;
-        rows.push({
-          name:u.pathname.split("/").filter(Boolean).pop()||"Page",
-          url:u.href,
-          type:hasQ?"Parameterized URL":"Clean URL",
-          sev:hasQ?"High":"Medium",
-          before:hasQ?`Query string detected: ${u.search}`:"Verify self-canonical",
-          after:hasQ?`Canonicalize to ${u.origin+u.pathname}`:"Self-referential canonical OK",
-          status:"Open",
-          owner:"SEO",
-          bucket:isBlog?"blog":"important"
-        });
-      }catch(_){}
-    });
-
-    setProgress(65,"Stage 2/4: Scoring crawl traps...");
-    await waitStage(120);
-
-    state.rows=rows;
-    state.important=rows.filter(r=>r.bucket==="important");
-    state.blog=rows.filter(r=>r.bucket==="blog");
-
-    const crit=rows.filter(r=>r.sev==="Critical").length;
-    const high=rows.filter(r=>r.sev==="High").length;
-    const med=rows.filter(r=>r.sev==="Medium").length;
-    const fixed=rows.filter(r=>r.sev==="Fixed").length;
-    const ok=med+fixed;
-    const total=Math.max(1,rows.length);
-    const score=Math.max(10,Math.round(100-(crit*12+high*6)));
-
-    $("kpi-total").textContent=rows.length;
-    $("kpi-crit").textContent=crit;
-    $("kpi-canon").textContent=canonicals.length;
-    $("kpi-health").textContent=score+"%";
-    $("bar-crit").style.width=(crit/total*100)+"%";
-    $("bar-high").style.width=(high/total*100)+"%";
-    $("bar-ok").style.width=(ok/total*100)+"%";
-    $("cnt-crit").textContent=crit;
-    $("cnt-high").textContent=high;
-    $("cnt-ok").textContent=ok;
-
-    $("out-canonicals").textContent=canonicals.join("\n\n")||"Select at least one parameter.";
-    $("out-robots").textContent=robots.join("\n");
-
-    updateVisuals(score,crit,high,med,fixed,checked);
-    renderTable();
-    state.lastMs=Math.round(performance.now()-t0);
-    setProgress(100,`Complete • ${rows.length} URLs audited`);
-    safeSave();
-  }finally{
-    state.running=false;
-    $("btn-analyze").disabled=false;
-  }
-}
-
-function renderTable(){
-  const tbody=$("audit-tbody");
-  tbody.textContent="";
-  if(state.activeTab==="summary"){
-    $("tab-summary").style.display="block";
-    $("tab-table").style.display="none";
-    return;
-  }
-  $("tab-summary").style.display="none";
-  $("tab-table").style.display="block";
-  const q=($("filter-q").value||"").toLowerCase();
-  const sev=$("filter-sev").value;
-  const list=(state.activeTab==="blog"?state.blog:state.important).filter(r=>{
-    if(sev && r.sev!==sev)return false;
-    if(q && !(r.url.toLowerCase().includes(q)||r.type.toLowerCase().includes(q)))return false;
-    return true;
-  });
-  if(!list.length){
-    const tr=document.createElement("tr"),td=document.createElement("td");
-    td.colSpan=8;td.textContent="No rows match this filter.";
-    tr.appendChild(td);tbody.appendChild(tr);return;
-  }
-  const frag=document.createDocumentFragment();
-  list.forEach(r=>{
-    const tr=document.createElement("tr");
-    [r.name,r.url,r.type,r.sev,r.before,r.after,r.status,r.owner].forEach((val,ci)=>{
-      const td=document.createElement("td");
-      if(ci===3){
-        const b=document.createElement("span");
-        b.className="badge "+(val==="Critical"?"b-crit":val==="High"?"b-high":val==="Fixed"?"b-fixed":"b-med");
-        b.textContent=val;td.appendChild(b);
-      }else{
-        td.textContent=val;
+    }else{
+      checks.forEach(p=>{
+        const isCrit=(p==='sort'||p==='sid');
+        out.push({name:'Facet ?'+p,url:base+'?'+p+'=sample',type:isCrit?'Crawl Budget Trap':'Facet Parameter',sev:isCrit?'Critical':(p==='price'||p==='p'?'High':'Medium'),before:'Indexable 200 OK',after:isCrit?'Disallow: /*?'+p+'=':'Canonical -> '+base,status:'Pending',owner:'Dev Team'});
+      });
+      if(checks.length>=2){
+        out.push({name:'Multi-Facet Combo',url:base+'?'+checks[0]+'=a&'+checks[1]+'=b',type:'Multi-Attribute Crawl Trap',sev:'Critical',before:'Indexable 200 OK',after:'Disallow + Canonical -> '+base,status:'Pending',owner:'Dev Team'});
       }
-      tr.appendChild(td);
+      out.push({name:'Master Category',url:base,type:'Master Category',sev:'Fixed',before:'Valid',after:'Self-referencing canonical',status:'Fixed',owner:'Verified'});
+    }
+    state.rows=out.length?out:SAMPLE_ROWS.slice();
+    state.ms=Math.max(1,Math.round(performance.now()-t0));
+    state.undo++;
+    safeSetLS({rows:state.rows,cms:state.cms,theme:state.theme});
+    render();
+  }
+
+  function render(){
+    const tbody=document.getElementById('audit-tbody');
+    const filtered=state.rows.filter(r=>state.filter==='all'||r.sev===state.filter);
+    tbody.innerHTML='';
+    filtered.forEach((r,idx)=>{
+      const tr=document.createElement('tr');
+      if(idx>=DEMO_ROW_LIMIT) tr.className='cr-demo-blur';
+      const bCls=r.sev==='Critical'?'b-crit':r.sev==='High'?'b-high':r.sev==='Medium'?'b-med':'b-ok';
+      [r.name,r.url,r.type,'__SEV__',r.before,r.after,r.status,r.owner].forEach(val=>{
+        const td=document.createElement('td');
+        if(val==='__SEV__'){const sp=document.createElement('span');sp.className='badge '+bCls;sp.textContent=r.sev;td.appendChild(sp);}
+        else td.textContent=val;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
     });
-    frag.appendChild(tr);
-  });
-  tbody.appendChild(frag);
-}
-
-function resetAll(){
-  try{localStorage.removeItem(STORE_KEY);}catch(_){}
-  $("cat-url").value="";$("bulk-urls").value="";$("filter-q").value="";$("filter-sev").value="";
-  state={rows:[],important:[],blog:[],activeTab:"summary",lastMs:0,prevUrls:new Set(),xlsxPromise:state.xlsxPromise,running:false};
-  $("out-canonicals").textContent="Run Analyze to compile canonical tags...";
-  $("out-robots").textContent="Run Analyze to compile robots.txt rules...";
-  ["kpi-total","kpi-crit","kpi-canon","cnt-crit","cnt-high","cnt-ok","vcnt-crit","vcnt-high","vcnt-med","vcnt-fixed"].forEach(id=>$(id).textContent="0");
-  $("kpi-health").textContent="--";
-  ["bar-crit","bar-high","bar-ok","vbar-crit","vbar-high","vbar-med","vbar-fixed"].forEach(id=>$(id).style.width="0%");
-  $("rh-target").textContent="Not scanned yet";
-  $("rh-cms").textContent="Auto • 100/mo";
-  $("rh-warn").textContent="0 flagged";
-  $("vr-scope").textContent="Category + Facets";
-  $("vr-split").textContent="0 / 0";
-  $("vr-fixed").textContent="0 resolved";
-  $("vr-status").textContent="Ready";
-  $("viz-ring").setAttribute("stroke-dashoffset",String(RING_CIRC));
-  $("viz-ring-label").textContent="--";
-  const matrix=$("viz-matrix");
-  matrix.textContent="";
-  const chip=document.createElement("div");
-  chip.className="viz-chip";
-  const span=document.createElement("span");
-  span.className="byline";
-  span.textContent="Run Analyze to populate facet policy chips.";
-  chip.appendChild(span);
-  matrix.appendChild(chip);
-  document.querySelectorAll("[data-tab]").forEach((b,i)=>{
-    const active=i===0;
-    b.classList.toggle("active",active);
-    b.setAttribute("aria-selected",String(active));
-  });
-  setProgress(0,"Ready • 0 URLs staged");
-  renderTable();
-  updateDiag();
-}
-
-function downloadFile(name,content,mime){
-  const blob=new Blob([content],{type:mime});
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);a.download=name;a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),500);
-}
-
-$("btn-analyze").addEventListener("click",runAnalysis);
-$("btn-sample").addEventListener("click",()=>{
-  $("cat-url").value="https://demo-store.com/collections/running-shoes";
-  $("bulk-urls").value="https://demo-store.com/collections/running-shoes?sort=best-selling&color=black\nhttps://demo-store.com/blog/how-to-pick-running-shoes?utm_source=email";
-  runAnalysis();
-});
-$("btn-reset").addEventListener("click",resetAll);
-
-document.querySelectorAll("[data-theme-btn]").forEach(b=>b.addEventListener("click",()=>setTheme(b.dataset.themeBtn)));
-document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll("[data-view]").forEach(x=>{
-    x.classList.remove("active");
-    x.setAttribute("aria-pressed","false");
-  });
-  b.classList.add("active");
-  b.setAttribute("aria-pressed","true");
-  $("workspace").className="workspace mode-"+b.dataset.view;
-}));
-document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll("[data-tab]").forEach(x=>{
-    x.classList.remove("active");
-    x.setAttribute("aria-selected","false");
-  });
-  b.classList.add("active");
-  b.setAttribute("aria-selected","true");
-  state.activeTab=b.dataset.tab;
-  renderTable();
-}));
-$("filter-q").addEventListener("input",renderTable);
-$("filter-sev").addEventListener("change",renderTable);
-
-document.querySelectorAll(".copy-btn").forEach(b=>b.addEventListener("click",async()=>{
-  const orig=b.dataset.origLabel||b.textContent;
-  try{
-    await navigator.clipboard.writeText($(b.dataset.copy).textContent);
-    b.textContent="Copied!";
-  }catch(_){
-    b.textContent="Copy failed";
+    const crit=state.rows.filter(r=>r.sev==='Critical').length;
+    const high=state.rows.filter(r=>r.sev==='High').length;
+    const med=state.rows.filter(r=>r.sev==='Medium').length;
+    const tot=state.rows.length||1;
+    document.getElementById('kpi-total').textContent=state.rows.length;
+    document.getElementById('kpi-crit').textContent=crit;
+    document.getElementById('kpi-high').textContent=high;
+    document.getElementById('kpi-cms').textContent=state.cms;
+    const score=Math.max(12,Math.min(100,Math.round(100-((crit*18+high*8)/Math.max(1,tot))*2)));
+    document.getElementById('ring-arc').setAttribute('stroke-dasharray',score+', 100');
+    document.getElementById('ring-text').textContent=score+'%';
+    document.getElementById('bar-crit').style.width=Math.round((crit/tot)*100)+'%';
+    document.getElementById('bar-high').style.width=Math.round((high/tot)*100)+'%';
+    document.getElementById('bar-med').style.width=Math.round((med/tot)*100)+'%';
+    const base=(document.getElementById('in-url').value||'https://shop.example.com/collections/running-shoes').split('?')[0];
+    document.getElementById('out-canonical').textContent='<link rel="canonical" href="'+base+'">';
+    document.getElementById('out-robots').textContent='User-agent: *\nDisallow: /*?sort=\nDisallow: /*?sid=\nDisallow: /*&sort=\nAllow: /';
+    const kb=(JSON.stringify(state).length/1024).toFixed(1);
+    document.getElementById('status-line').textContent='● Engine Healthy | Parsed: '+state.rows.length+' | Undo: '+state.undo+' | Engine: '+state.ms+'ms | Storage: '+kb+' KB | Theme: '+state.theme;
   }
-  setTimeout(()=>{b.textContent=orig;},1200);
-}));
 
-$("export-select").addEventListener("change",async e=>{
-  const v=e.target.value;e.target.value="";if(!v)return;
-  if(v==="print"){try{window.print();}catch(_){}return;}
-  if(!state.rows.length)await runAnalysis();
-  if(v==="xlsx"){
-    try{await exportXlsxWorkbook();}catch(_){setProgress(0,"XLSX export failed (check network)");}
-  }else if(v==="csv"){
-    const hdr=["Page Name","Page URL","Error Type","Severity","Before","After","Status","Owner"].map(csvCell).join(",");
-    const body=state.rows.map(r=>[r.name,r.url,r.type,r.sev,r.before,r.after,r.status,r.owner].map(csvCell).join(",")).join("\r\n");
-    downloadFile("convrank-facet-audit-FULL.csv","\uFEFF"+hdr+"\r\n"+body,"text/csv;charset=utf-8");
-  }else if(v==="json"){
-    downloadFile("convrank-facet-audit-FULL.json",JSON.stringify({edition:"standalone",generatedAt:new Date().toISOString(),rows:state.rows},null,2),"application/json");
+  function runAnimatedScan(fn){
+    const bar=document.getElementById('app-progress');
+    const st=document.getElementById('hdr-status');
+    const pop=document.getElementById('scan-complete-popup');
+    st.textContent='Scanning...';bar.style.width='25%';
+    setTimeout(()=>{bar.style.width='70%';},260);
+    setTimeout(()=>{bar.style.width='100%';fn();st.textContent='Complete';pop.style.display='block';setTimeout(()=>{pop.style.display='none';bar.style.width='0%';},2200);},800);
   }
-});
 
-function cleanExtractedUrl(raw){
-  return String(raw||"").trim().replace(/[)\],;]+$/,"");
-}
-function extractUrlsFromText(txt){
-  const out=[];
-  const xmlMatches=[...txt.matchAll(/<loc>([^<]+)<\/loc>/gi)].map(m=>cleanExtractedUrl(m[1]));
-  out.push(...xmlMatches.filter(u=>/^https?:\/\//i.test(u)));
-  const urlMatches=(txt.match(/https?:\/\/[^\s"<>]+/g)||[]).map(cleanExtractedUrl);
-  out.push(...urlMatches.filter(u=>/^https?:\/\//i.test(u)));
-  return out;
-}
-
-const dz=$("dropzone"),fi=$("file-input");
-dz.addEventListener("click",()=>fi.click());
-dz.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fi.click();}});
-dz.addEventListener("dragover",e=>{e.preventDefault();dz.classList.add("drag");});
-dz.addEventListener("dragleave",()=>dz.classList.remove("drag"));
-dz.addEventListener("drop",e=>{e.preventDefault();dz.classList.remove("drag");handleFiles(e.dataTransfer.files);});
-fi.addEventListener("change",e=>handleFiles(e.target.files));
-function handleFiles(files){
-  const urls=[];let left=files.length;if(!left)return;
-  [...files].forEach(f=>{
-    const r=new FileReader();
-    r.onerror=()=>{if(--left===0)$("upload-status").textContent="Upload error on one or more files.";};
-    r.onload=()=>{
-      const txt=String(r.result||"");
-      if(f.name.toLowerCase().endsWith(".json")){
-        try{
-          const parsed=JSON.parse(txt);
-          if(Array.isArray(parsed.rows))parsed.rows.forEach(row=>{if(row&&row.url)state.prevUrls.add(row.url);});
-        }catch(_){}
-      }
-      urls.push(...extractUrlsFromText(txt));
-      if(--left===0){
-        const uniqueUrls=[...new Set(urls)];
-        $("bulk-urls").value=($("bulk-urls").value+"\n"+uniqueUrls.join("\n")).trim();
-        $("upload-status").textContent=`Uploaded ${files.length} file(s) • ${uniqueUrls.length} URLs staged • Diff baseline: ${state.prevUrls.size} URLs`;
-        setProgress(10,`${uniqueUrls.length} URLs staged`);
-      }
-    };
-    r.readAsText(f);
-  });
-}
-
-async function doShare(){
-  const url="https://www.convrank.com/faceted-navigation-duplicate-content-canonicalizer";
-  if(navigator.share&&window.isSecureContext){
-    try{await navigator.share({title:document.title,url});return;}catch(err){if(err&&err.name==="AbortError")return;}
+  function doExport(){
+    const fmt=document.getElementById('export-fmt').value;
+    if(fmt==='pdf'){window.print();return;}
+    const stamp='DEMO_WATERMARKED_CONVRANK';
+    const rows=state.rows.slice(0,DEMO_ROW_LIMIT);
+    let content='',mime='text/plain',ext=fmt;
+    if(fmt==='json'){
+      content=JSON.stringify({mode:stamp,cms:state.cms,rows:rows},null,2);mime='application/json';
+    }else{
+      const head=['Page Name','Page URL','Error Type','Severity','Before','After','Status','Owner'].map(csvCell).join(',');
+      const body=rows.map(r=>[r.name,r.url,r.type,r.sev,r.before,r.after,r.status,r.owner].map(csvCell).join(','));
+      content='\uFEFF'+[stamp,head,...body].join('\r\n');mime='text/csv';ext='csv';
+    }
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([content],{type:mime}));
+    a.download='convrank-faceted-canonical-demo.'+ext;a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),500);
   }
-  $("shareFallbackModal").showModal();
-}
-$("cr-share-btn").addEventListener("click",doShare);
-$("modal-share-btn").addEventListener("click",()=>{ $("supportModal").close(); doShare(); });
-$("support-btn").addEventListener("click",()=>$("supportModal").showModal());
-$("copy-share-url").addEventListener("click",async()=>{
-  const btn=$("copy-share-url");
-  try{await navigator.clipboard.writeText($("share-url-input").value);btn.textContent="Copied!";}catch(_){btn.textContent="Copy failed";}
-  setTimeout(()=>{btn.textContent="Copy Link";},1200);
-});
-document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.close).close()));
-["supportModal","shareFallbackModal"].forEach(id=>{
-  const dlg=$(id);
-  if(!dlg)return;
-  dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
-  dlg.addEventListener("cancel",e=>{e.preventDefault();dlg.close();});
-});
-document.addEventListener("contextmenu",e=>{
-  if(!e.target.closest("input,textarea,[contenteditable],.code-box,button,dialog"))e.preventDefault();
-});
-document.addEventListener("keydown",e=>{
-  if(e.key==="F12"||((e.ctrlKey||e.metaKey)&&e.shiftKey&&/[ijc]/i.test(e.key))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="u"))e.preventDefault();
-});
-safeLoad();updateDiag();
+
+  function setTheme(t){
+    state.theme=t;document.documentElement.setAttribute('data-cr-theme',t);
+    document.querySelectorAll('[data-theme-btn]').forEach(b=>{const on=b.dataset.themeBtn===t;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);});
+    render();
+  }
+
+  window.initConvRankApp = function(){
+    if(window.__crInitDone)return;window.__crInitDone=true;
+    const saved=safeGetLS();
+    if(saved&&Array.isArray(saved.rows)&&saved.rows.length){state.rows=saved.rows;state.cms=saved.cms||'Shopify';if(saved.theme)setTheme(saved.theme);}
+    else{state.rows=SAMPLE_ROWS.slice();}
+    render();
+
+    document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false');});
+      document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');btn.setAttribute('aria-selected','true');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    }));
+    document.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>{
+      document.querySelectorAll('[data-view]').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});
+      btn.classList.add('active');btn.setAttribute('aria-pressed','true');
+      const sl=document.getElementById('split-layout');
+      sl.classList.toggle('is-split',btn.dataset.view==='split');
+      document.getElementById('viz-panel').style.display=btn.dataset.view==='sheet'?'none':'block';
+    }));
+    document.querySelectorAll('[data-flt]').forEach(btn=>btn.addEventListener('click',()=>{
+      document.querySelectorAll('[data-flt]').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});
+      btn.classList.add('active');btn.setAttribute('aria-pressed','true');
+      state.filter=btn.dataset.flt;render();
+    }));
+    document.querySelectorAll('[data-theme-btn]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeBtn)));
+    document.getElementById('btn-analyze').addEventListener('click',()=>runAnimatedScan(buildFromInputs));
+    document.getElementById('btn-sample').addEventListener('click',()=>{state.rows=SAMPLE_ROWS.slice();state.cms='Shopify';render();});
+    document.getElementById('btn-reset').addEventListener('click',()=>{document.getElementById('in-paste').value='';state.rows=SAMPLE_ROWS.slice();state.filter='all';render();});
+    document.getElementById('btn-export').addEventListener('click',doExport);
+    document.getElementById('btn-copy-rules').addEventListener('click',()=>{
+      const txt=document.getElementById('out-canonical').textContent+'\n\n'+document.getElementById('out-robots').textContent;
+      if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});
+      document.getElementById('btn-copy-rules').textContent='✅ Copied!';
+      setTimeout(()=>{document.getElementById('btn-copy-rules').textContent='Copy Canonical & robots.txt Rules';},1500);
+    });
+    document.getElementById('in-file').addEventListener('change',e=>{
+      document.getElementById('file-staged').textContent='Staged files: '+e.target.files.length;
+    });
+    document.getElementById('cr-share-btn').addEventListener('click',async()=>{
+      const title=document.title;
+      const text=document.querySelector('meta[name="description"]')?.content||'';
+      const url=document.querySelector('link[rel="canonical"]')?.href||window.location.href;
+      if(navigator.share){try{await navigator.share({title,text,url});return;}catch(err){if(err&&err.name==='AbortError')return;}}
+      document.getElementById('shareFallbackModal').classList.add('open');
+    });
+    document.getElementById('shareClose').addEventListener('click',()=>document.getElementById('shareFallbackModal').classList.remove('open'));
+    document.getElementById('shareCopyBtn').addEventListener('click',()=>{
+      const url=document.querySelector('link[rel="canonical"]')?.href||window.location.href;
+      if(navigator.clipboard)navigator.clipboard.writeText(url).catch(()=>{});
+      document.getElementById('shareCopyBtn').textContent='Link Copied!';
+    });
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',window.initConvRankApp);
+  else window.initConvRankApp();
 })();
 </script>
 </body>

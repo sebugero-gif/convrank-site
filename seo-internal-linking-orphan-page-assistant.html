@@ -1,930 +1,304 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="slate">
+<html lang="en" data-cr-theme="slate">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SEO Internal Linking Orphan Page Assistant (WEB-001) | ConvRank</title>
-  <meta name="description" content="Audit 0-inlink orphan pages, internal PageRank equity, and TF-IDF semantic matches with ConvRank WEB-001—a free client-side alternative to enterprise SEO crawlers." />
-  <meta name="robots" content="index, follow" />
-  <meta name="author" content="Carlo G. Sebugero" />
-  <link rel="canonical" href="https://www.convrank.com/seo-internal-linking-orphan-page-assistant" />
-  <link rel="icon" type="image/x-icon" href="https://www.convrank.com/assets/brand/convrank-logo.ico" />
-  <link rel="apple-touch-icon" href="https://www.convrank.com/assets/brand/convrank-logo.png" />
-
-  <!-- Open Graph / Twitter -->
-  <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="ConvRank" />
-  <meta property="og:title" content="SEO Internal Linking Orphan Page Assistant (WEB-001) | ConvRank" />
-  <meta property="og:description" content="Detect 0-inlink orphan pages, calculate internal PageRank equity, map blog-to-money-page anchors, and diff rescans via the embedded WEB-001 workspace." />
-  <meta property="og:url" content="https://www.convrank.com/seo-internal-linking-orphan-page-assistant" />
-  <meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@ConvRank" />
-  <meta name="twitter:title" content="SEO Internal Linking Orphan Page Assistant (WEB-001) | ConvRank" />
-  <meta name="twitter:description" content="Free client-side SEO internal linking and orphan page auditor with 3-tab input, 5-tab export tracker, and sibling app handoff." />
-  <meta name="twitter:image" content="https://www.convrank.com/assets/brand/convrank-logo.png" />
-
-  <!-- Shared Universal Layout Shell -->
-  <link rel="stylesheet" href="/shared/layout.css" />
-  <script src="/shared/layout-loader.js" defer></script>
-
-  <!-- JSON-LD @graph Schema (1:1 FAQPage parity with 10 visible article FAQs) -->
-  <script id="convrank-schema" type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://www.convrank.com/seo-internal-linking-orphan-page-assistant#webpage",
-        "url": "https://www.convrank.com/seo-internal-linking-orphan-page-assistant",
-        "name": "SEO Internal Linking Orphan Page Assistant (WEB-001)",
-        "isPartOf": { "@id": "https://www.convrank.com/#website" },
-        "breadcrumb": { "@id": "https://www.convrank.com/seo-internal-linking-orphan-page-assistant#breadcrumb" },
-        "datePublished": "2026-11-15",
-        "dateModified": "2026-12-26",
-        "inLanguage": "en"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://www.convrank.com/seo-internal-linking-orphan-page-assistant#breadcrumb",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/" },
-          { "@type": "ListItem", "position": 2, "name": "SEO Software Hub", "item": "https://www.convrank.com/seo-software-hub" },
-          { "@type": "ListItem", "position": 3, "name": "SEO Internal Linking Orphan Page Assistant", "item": "https://www.convrank.com/seo-internal-linking-orphan-page-assistant" }
-        ]
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://www.convrank.com/seo-internal-linking-orphan-page-assistant#software",
-        "name": "SEO Internal Linking Orphan Page Assistant",
-        "applicationCategory": "SEO Software",
-        "operatingSystem": "Any (Client-Side Web Browser)",
-        "softwareVersion": "2.1",
-        "url": "https://www.convrank.com/seo-internal-linking-orphan-page-assistant",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "author": {
-          "@type": "Person",
-          "name": "Carlo G. Sebugero",
-          "url": "https://www.convrank.com/methodology-verification"
-        }
-      },
-      {
-        "@type": "Article",
-        "@id": "https://www.convrank.com/seo-internal-linking-orphan-page-assistant#article",
-        "headline": "SEO Internal Linking Orphan Page Assistant: Fixing 0-Inlink Pages & Equity Leaks",
-        "author": {
-          "@type": "Person",
-          "name": "Carlo G. Sebugero",
-          "jobTitle": "SEO Project Manager Technical Specialist"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "ConvRank",
-          "url": "https://www.convrank.com/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://www.convrank.com/assets/brand/convrank-logo.png"
-          }
-        },
-        "datePublished": "2026-11-15",
-        "dateModified": "2026-12-26",
-        "mainEntityOfPage": { "@id": "https://www.convrank.com/seo-internal-linking-orphan-page-assistant#webpage" }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://www.convrank.com/seo-internal-linking-orphan-page-assistant#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Why do 0-inlink orphan pages underperform even when indexed in XML sitemaps?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "XML sitemaps declare discovery intent, not topical authority. Without internal links, crawlers spend less budget revisiting the URL, and internal PageRank cannot flow from high-authority hubs into commercial landing pages."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does conversion-first internal linking change cluster architecture?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Instead of distributing links equally across every post, conversion-first linking routes contextual anchors from informational guides that already hold impressions into revenue-generating money pages with matching intent."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What TF-IDF cosine similarity score indicates a safe contextual link match?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "In client-side audits, scores at or above 0.35 generally indicate strong topical overlap for body-copy insertion, 0.18 to 0.34 suggests bridge or hub links, and below 0.18 usually signals off-topic forced linking."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What anchor diversity threshold helps prevent over-optimized internal linking?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Keep exact-match commercial anchors under 15 to 20 percent of total internal links to a target URL, favoring natural descriptive phrases (45 to 60 percent) and contextual partial matches."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "In the worked example, why does a 0.62 TF-IDF match beat a higher-impression post?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "When two supporting articles share similar crawl depth, the post with higher TF-IDF overlap (0.62 vs. 0.19) preserves semantic relevance around the anchor sentence, reducing bounce risk and improving ranking lift."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How should HTML anchor snippets be structured for multi-location or service pages?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Use concise, descriptive anchor text naming the service or topic without repeating boilerplate city strings in every link, and place the anchor inside the first two-thirds of the main content body."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do headless or Shopify collection filters cause false-positive orphan alerts?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Faceted URLs, pagination parameters, or JS-rendered mega menus can hide valid inlinks from lightweight parsers. Cross-checking sitemap URLs against GSC exports and CMS templates separates true orphans from rendering gaps."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What causes Diff Fixed to stay at zero after publishing new internal links?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Trailing-slash mismatches, http-to-https variants, or query parameters change URL keys between rescans. Normalize canonical casing and protocol before comparing the previous audit JSON snapshot."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How was the WEB-001 internal PageRank and TF-IDF methodology verified?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The engine was benchmarked against deterministic synthetic link graphs, multi-hundred-URL crawl exports, and rescan diff fixtures on December 26, 2026 by Carlo G. Sebugero, verifying damping convergence and zero server data egress."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does ConvRank WEB-001 compare as an alternative to Semrush, Ahrefs, and Screaming Frog?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Enterprise suites such as Semrush and Ahrefs excel at historical external backlink databases, while Screaming Frog excels at deep desktop spidering. ConvRank WEB-001 provides a free, zero-install browser alternative focused on 0-inlink triage, TF-IDF pairing, rescan diffs, and 5-tab trackers."
-            }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
-
-  <!-- Scoped Article & Theme CSS (Slate | Graphite | Light) -->
-  <style>
-    :root,
-    :root[data-theme="slate"] {
-      --bg: #0b1220;
-      --surface: #111b2e;
-      --surface-2: #16233b;
-      --ink: #e5edf8;
-      --muted: #9fb0c8;
-      --border: rgba(148, 163, 184, 0.22);
-      --accent: #38bdf8;
-      --accent-2: #22d3ee;
-      --ok: #22c55e;
-      --hero-grad: linear-gradient(135deg, #0f172a 0%, #13294b 55%, #0c4a6e 100%);
-      --glass: rgba(15, 23, 42, 0.72);
-      --shadow: 0 14px 36px rgba(2, 6, 23, 0.45);
-    }
-
-    :root[data-theme="graphite"] {
-      --bg: #111214;
-      --surface: #191b1f;
-      --surface-2: #22252b;
-      --ink: #f1f3f5;
-      --muted: #a8b0ba;
-      --border: rgba(203, 213, 225, 0.18);
-      --accent: #94a3b8;
-      --accent-2: #cbd5e1;
-      --ok: #34d399;
-      --hero-grad: linear-gradient(135deg, #141619 0%, #23272e 60%, #334155 100%);
-      --glass: rgba(24, 27, 32, 0.78);
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
-    }
-
-    :root[data-theme="light"] {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-2: #f1f5f9;
-      --ink: #0f172a;
-      --muted: #475569;
-      --border: rgba(15, 23, 42, 0.14);
-      --accent: #0284c7;
-      --accent-2: #0369a1;
-      --ok: #15803d;
-      --hero-grad: linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 55%, #dbeafe 100%);
-      --glass: rgba(255, 255, 255, 0.82);
-      --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; overflow-x: hidden; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 400 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      overflow-x: hidden;
-    }
-
-    #article-main {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 20px 20px 64px;
-    }
-
-    #cr-breadcrumb,
-    #hero-banner,
-    #intro-bluf-tldr,
-    #h2-toc,
-    #client-privacy-note,
-    #seo-article-body,
-    #cr-sponsor-strip,
-    #faq-grid,
-    #related-apps {
-      max-width: 1120px;
-      margin-inline: auto;
-    }
-
-    /* Breadcrumbs */
-    #cr-breadcrumb ol {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      list-style: none;
-      margin: 0 0 16px;
-      padding: 0;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    #cr-breadcrumb a { color: var(--accent); text-decoration: none; }
-    #cr-breadcrumb a:hover { text-decoration: underline; }
-
-    /* Hero Banner */
-    .cr-hero-frosted {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px;
-      background: var(--hero-grad);
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
-    }
-    .cr-hero-card {
-      position: relative;
-      z-index: 1;
-      background: var(--glass);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px 28px;
-    }
-    .cr-hero-eyebrow {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    #hero-banner h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.85rem, 3.6vw, 2.65rem);
-      line-height: 1.18;
-      color: var(--ink);
-    }
-    .cr-hero-byline {
-      margin: 0 0 16px;
-      font-size: 0.94rem;
-      color: var(--muted);
-    }
-    .cr-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-    .cr-follow-label {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-right: 4px;
-    }
-    .cr-social-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: #0f172a;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      color: #94a3b8;
-      text-decoration: none;
-      transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-    }
-    .cr-social-btn:hover,
-    .cr-social-btn:focus-visible {
-      color: #f8fafc;
-      border-color: #38bdf8;
-      transform: translateY(-1px);
-    }
-    .cr-social-btn svg { width: 16px; height: 16px; fill: currentColor; }
-    .cr-divider-pipe { color: var(--muted); padding: 0 2px; }
-    #cr-article-share-btn {
-      min-width: 44px;
-      min-height: 44px;
-      padding: 0 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-weight: 600;
-      cursor: pointer;
-    }
-    #cr-article-share-btn:hover { border-color: var(--accent); }
-
-    /* Intro BLUF & 3-Card Strip */
-    #intro-bluf-tldr {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px 24px;
-      margin-bottom: 18px;
-    }
-    .cr-tldr-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
-    }
-    .cr-tldr-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .cr-tldr-card strong { display: block; color: var(--accent); margin-bottom: 4px; font-size: 0.9rem; }
-
-    /* H2 TOC */
-    #h2-toc {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 0 auto 20px;
-      padding: 12px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-    }
-    #h2-toc a {
-      font-size: 0.86rem;
-      color: var(--ink);
-      text-decoration: none;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: var(--surface-2);
-      border: 1px solid transparent;
-    }
-    #h2-toc a:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* Iframe App Shell */
-    #web-app-shell {
-      width: 100%;
-      max-width: 1400px;
-      margin-inline: auto;
-      box-sizing: border-box;
-      min-height: clamp(560px, 70vh, 860px);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px;
-      box-shadow: var(--shadow);
-    }
-    #web-app-shell iframe {
-      display: block;
-      width: 100%;
-      min-height: clamp(560px, 70vh, 860px);
-      border: 0;
-      border-radius: 12px;
-      background: var(--surface-2);
-    }
-
-    #client-privacy-note {
-      margin: 10px auto 28px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    /* Article Body */
-    #seo-article-body section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 20px;
-    }
-    #seo-article-body h2 { margin: 0 0 12px; font-size: 1.45rem; }
-    .cr-art-table-wrap { overflow-x: auto; margin: 14px 0; }
-    .cr-art-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    .cr-art-table th, .cr-art-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
-    .cr-art-table th { background: var(--surface-2); }
-    pre.cr-code {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      overflow-x: auto;
-      font-size: 0.84rem;
-    }
-    .cr-checklist { list-style: none; padding: 0; margin: 10px 0; }
-    .cr-checklist li {
-      padding: 8px 12px;
-      margin-bottom: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    /* Sponsor Strip */
-    #cr-sponsor-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 16px 20px;
-      border-radius: 14px;
-      border: 1px dashed var(--accent);
-      background: var(--surface-2);
-      margin: 0 auto 24px;
-    }
-
-    /* FAQ Grid */
-    #faq-grid { margin: 0 auto 28px; }
-    #faq-grid h2 { margin: 0 0 14px; }
-    .cr-faq-list { display: grid; gap: 10px; }
-    details.cr-faq-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 18px;
-    }
-    details.cr-faq-item summary { font-weight: 700; cursor: pointer; }
-    details.cr-faq-item p { margin: 10px 0 0; color: var(--muted); }
-
-    /* Related Sibling Apps */
-    #related-apps { margin: 0 auto; }
-    #related-apps h2 { margin: 0 0 14px; }
-    .cr-related-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-    }
-    .cr-related-card {
-      display: block;
-      text-decoration: none;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-    .cr-related-card:hover { border-color: var(--accent); }
-    .cr-related-card span { font-size: 0.78rem; color: var(--accent); font-weight: 700; }
-    .cr-related-card strong { display: block; margin: 6px 0; font-size: 1rem; }
-    .cr-related-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
-
-    /* Share Fallback Modal */
-    .cr-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 950;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: rgba(2, 6, 23, 0.72);
-      padding: 16px;
-    }
-    .cr-modal-backdrop.open { display: flex; }
-    .cr-modal {
-      width: min(520px, 94vw);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-    .cr-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--ink);
-      font: inherit;
-    }
-    .cr-btn {
-      padding: 8px 14px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--ink);
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .cr-btn-primary { background: var(--accent); color: #061321; border-color: transparent; }
-
-    @media print {
-      .cr-print-hidden, #cr-sponsor-strip, #cr-article-share-btn { display: none !important; }
-      body { background: #fff; color: #000; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEO Internal Linking Orphan Page Assistant | Free Audit Guide</title>
+<meta name="description" content="Alternative to Screaming Frog & LinkWhisper. Spot 0-inlink orphan pages, score TF-IDF similarity, and plan internal links free.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.convrank.com/seo-internal-linking-orphan-page-assistant">
+<link rel="icon" type="image/x-icon" href="https://www.convrank.com/assets/brand/convrank-logo.ico">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/convrank-logo.svg">
+<link rel="apple-touch-icon" href="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SEO Internal Linking Orphan Page Assistant | Free Audit Guide">
+<meta property="og:description" content="Alternative to Screaming Frog & LinkWhisper. Spot 0-inlink orphan pages, score TF-IDF similarity, and plan internal links free.">
+<meta property="og:url" content="https://www.convrank.com/seo-internal-linking-orphan-page-assistant">
+<meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SEO Internal Linking Orphan Page Assistant | Free Audit Guide">
+<meta name="twitter:description" content="Alternative to Screaming Frog & LinkWhisper. Spot 0-inlink orphan pages, score TF-IDF similarity, and plan internal links free.">
+<meta name="twitter:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<link rel="stylesheet" href="/shared/layout.css">
+<script id="convrank-schema" type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.convrank.com/#website","url":"https://www.convrank.com/","name":"ConvRank"},{"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/","logo":{"@type":"ImageObject","url":"https://www.convrank.com/assets/brand/convrank-logo.png"}},{"@type":"Person","@id":"https://www.convrank.com/#carlo","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/","sameAs":["https://www.linkedin.com/in/sebugero/"],"jobTitle":"Senior Technical SEO Specialist & Founder"},{"@type":"BreadcrumbList","@id":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},{"@type":"ListItem","position":2,"name":"SEO Software Hub","item":"https://www.convrank.com/seo-software-hub"},{"@type":"ListItem","position":3,"name":"SEO Internal Linking Orphan Page Assistant","item":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant"}]},{"@type":"SoftwareApplication","@id":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant#app","name":"SEO Internal Linking Orphan Page Assistant","url":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant","applicationCategory":"SEO Software","operatingSystem":"Web Browser","dateModified":"2026-12-28","author":{"@id":"https://www.convrank.com/#carlo"},"publisher":{"@id":"https://www.convrank.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"Article","@id":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant#article","headline":"SEO Internal Linking Orphan Page Assistant","description":"Complete guide and free browser-based tool for finding 0-inlink orphan pages, scoring internal PageRank equity, and mapping TF-IDF blog-to-money-page links.","datePublished":"2026-12-22","dateModified":"2026-12-28","author":{"@id":"https://www.convrank.com/#carlo"},"publisher":{"@id":"https://www.convrank.com/#org"},"mainEntityOfPage":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant"},{"@type":"FAQPage","@id":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant#faq","mainEntity":[{"@type":"Question","name":"Why do orphan pages hurt overall organic search performance?","acceptedAnswer":{"@type":"Answer","text":"Orphan pages receive zero internal links from the rest of your site, so search crawlers rely mainly on XML sitemaps or external backlinks to discover them. Without contextual links passing equity, these URLs often struggle to index reliably and pass no topical authority to commercial landing pages."}},{"@type":"Question","name":"What separates strategic blog-to-money linking from generic related posts widgets?","acceptedAnswer":{"@type":"Answer","text":"Automated related-post widgets typically connect blog articles only to other blog articles. Strategic blog-to-money linking intentionally routes equity from high-traffic informational guides directly to service, pricing, and product pages using semantically matched anchor text."}},{"@type":"Question","name":"What TF-IDF cosine similarity threshold indicates a strong internal link candidate?","acceptedAnswer":{"@type":"Answer","text":"In practical site audits, pairs scoring above about 45% TF-IDF cosine similarity generally share strong topical overlap suitable for editorial anchors. Scores between 25% and 45% usually fit broader hub links, while pairs below 15% tend to feel forced."}},{"@type":"Question","name":"How many contextual internal links should point to a priority commercial page?","acceptedAnswer":{"@type":"Answer","text":"Priority service, category, and product pages generally benefit from roughly 5 to 15 contextual inlinks from relevant guides, case studies, and hubs, in addition to standard navigation links."}},{"@type":"Question","name":"In the worked example, why is a 0-inlink pricing page marked Critical instead of High?","acceptedAnswer":{"@type":"Answer","text":"Severity weights both link deficit and commercial role. A 0-inlink blog post is typically flagged High because it risks losing informational traffic, whereas a 0-inlink Important page like a pricing or service page is flagged Critical because it can block conversion discovery."}},{"@type":"Question","name":"How should HTML anchor text snippets be placed inside existing paragraphs?","acceptedAnswer":{"@type":"Answer","text":"Place the HTML anchor inside a sentence that already discusses the target topic, rotating between partial-match phrases, descriptive noun phrases, and natural phrasing so readers encounter helpful context instead of repeated exact-match keywords."}},{"@type":"Question","name":"Why do WordPress or Shopify sites often show new orphan pages after a redesign?","acceptedAnswer":{"@type":"Answer","text":"URL structure changes, pruned category archives, or JavaScript-only mega menus frequently detach live URLs from crawlable anchor tags while leaving them active inside sitemap.xml."}},{"@type":"Question","name":"What causes CORS errors when attempting to fetch sitemaps in a browser?","acceptedAnswer":{"@type":"Answer","text":"Many web hosts and WAF rules restrict cross-origin JavaScript requests to robots.txt and sitemap.xml. Routing fetches through a Cloudflare Worker proxy or uploading a locally exported XML/CSV file works around browser CORS restrictions cleanly."}},{"@type":"Question","name":"How was this internal linking methodology verified for real-world SEO audits?","acceptedAnswer":{"@type":"Answer","text":"The scoring rules and 5-tab reporting structure are derived from 16+ years of technical SEO audits across local service, eCommerce, and SaaS sites, favoring deterministic graph math over opaque black-box scores."}},{"@type":"Question","name":"How does ConvRank WEB-001 compare as an alternative to Screaming Frog and LinkWhisper?","acceptedAnswer":{"@type":"Answer","text":"ConvRank WEB-001 runs client-side in your browser at $0 with no desktop install or CMS plugin overhead, whereas Screaming Frog requires a desktop license for advanced features and LinkWhisper operates as a paid WordPress or Shopify plugin."}}]}]}
+</script>
+<style>
+:root,[data-cr-theme="slate"]{--cr-bg:#0F172A;--cr-surface:#1E293B;--cr-surface2:#162033;--cr-border:#334155;--cr-text:#F1F5F9;--cr-muted:#94A3B8;--cr-accent:#38BDF8;--cr-accent-ink:#082F49;--cr-ok:#22C55E;--cr-warn:#F59E0B;--cr-err:#EF4444}
+[data-cr-theme="graphite"]{--cr-bg:#141416;--cr-surface:#1F2024;--cr-surface2:#282A2F;--cr-border:#3A3D45;--cr-text:#F4F4F5;--cr-muted:#A1A1AA;--cr-accent:#60A5FA;--cr-accent-ink:#0B1F3A;--cr-ok:#4ADE80;--cr-warn:#FBBF24;--cr-err:#F87171}
+[data-cr-theme="light"]{--cr-bg:#F8FAFC;--cr-surface:#FFFFFF;--cr-surface2:#F1F5F9;--cr-border:#CBD5E1;--cr-text:#0F172A;--cr-muted:#475569;--cr-accent:#0284C7;--cr-accent-ink:#FFFFFF;--cr-ok:#15803D;--cr-warn:#B45309;--cr-err:#B91C1C}
+*{box-sizing:border-box}
+html,body,main,#web-app-shell{overflow-x:clip;margin:0;padding:0;background:var(--cr-bg);color:var(--cr-text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
+a{color:var(--cr-accent);text-decoration:none}a:hover{text-decoration:underline}
+#article-main{width:100%;max-width:1400px;margin:0 auto;padding:14px 18px 40px}
+#cr-breadcrumb{display:flex;flex-wrap:wrap;gap:6px;font-size:.82rem;color:var(--cr-muted);margin:6px 0 12px}
+.cr-hero-frosted{position:relative;border-radius:16px;padding:clamp(22px,4vw,42px);margin-bottom:18px;border:1px solid var(--cr-border);background:radial-gradient(circle at 12% 18%,rgba(56,189,248,.18),transparent 42%),radial-gradient(circle at 88% 80%,rgba(34,197,94,.12),transparent 40%),var(--cr-surface);box-shadow:0 12px 32px rgba(0,0,0,.22)}
+.cr-hero-eyebrow{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cr-accent);background:var(--cr-surface2);border:1px solid var(--cr-border);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.cr-hero-frosted h1{margin:0 0 8px;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.18}
+.cr-hero-byline{margin:0 0 14px;font-size:.88rem;color:var(--cr-muted)}
+.cr-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cr-follow-label{font-size:.8rem;color:var(--cr-muted);font-weight:600;margin-right:2px}
+.cr-soc-btn{width:36px;height:36px;border-radius:10px;background:#0f172a;border:1px solid #334155;color:#94a3b8;display:inline-flex;align-items:center;justify-content:center;transition:all .15s ease}
+.cr-soc-btn:hover{color:#f8fafc;border-color:#38bdf8}
+.cr-soc-btn svg{width:18px;height:18px;fill:currentColor}
+.cr-action-sep{width:1px;height:22px;background:var(--cr-border);margin:0 4px}
+#cr-article-share-btn{min-width:44px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--cr-accent);background:var(--cr-surface2);color:var(--cr-accent);font-weight:700;font-size:.82rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#intro-bluf-tldr{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.tldr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+@media(max-width:760px){.tldr-grid{grid-template-columns:1fr}}
+.tldr-card{background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:10px;padding:12px}
+.tldr-card strong{display:block;color:var(--cr-accent);margin-bottom:4px;font-size:.86rem}
+#h2-toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+#h2-toc a{font-size:.8rem;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--cr-surface);border:1px solid var(--cr-border);color:var(--cr-text)}
+#h2-toc a:hover{border-color:var(--cr-accent);color:var(--cr-accent);text-decoration:none}
+#web-app-shell{width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;min-height:clamp(560px,70vh,860px);border:1px solid var(--cr-border);border-radius:14px;background:var(--cr-surface)}
+#client-privacy-note{font-size:.82rem;color:var(--cr-muted);margin:10px 4px 22px;text-align:center}
+#seo-article-body{max-width:980px;margin:0 auto}
+#seo-article-body h2{font-size:clamp(1.25rem,2vw,1.55rem);margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--cr-border)}
+.tbl-scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--cr-border);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:.86rem;background:var(--cr-surface);min-width:620px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
+th{background:var(--cr-surface2);font-weight:700}
+pre{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:.82rem;line-height:1.45}
+.diagram-box{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:14px;margin:16px 0;text-align:center}
+.cr-banner-slot{max-width:728px;min-height:90px;margin:24px auto;background:var(--cr-surface);border:1px solid var(--cr-accent);border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:var(--cr-text)}
+.cr-banner-slot .meta{font-size:.66rem;color:var(--cr-muted);letter-spacing:.04em;text-transform:uppercase}
+.cr-banner-slot .ad-badge{background:var(--cr-accent);color:var(--cr-accent-ink);font-size:.65rem;font-weight:800;padding:2px 6px;border-radius:4px;margin-right:6px}
+.cr-banner-slot .cta{background:var(--cr-accent);color:var(--cr-accent-ink);padding:8px 14px;border-radius:999px;font-weight:700;font-size:.8rem;white-space:nowrap}
+@media(max-width:600px){.cr-banner-slot{max-width:320px;min-height:50px;flex-direction:column;align-items:flex-start}}
+#faq-grid{max-width:980px;margin:18px auto;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:860px){#faq-grid{grid-template-columns:1fr}}
+#faq-grid details{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:10px 14px}
+#faq-grid summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}
+#faq-grid summary::-webkit-details-marker{display:none}
+#faq-grid summary::after{content:"+";color:var(--cr-accent);font-size:1.1rem}
+#faq-grid details[open] summary::after{content:"−"}
+#faq-grid p{font-size:.88rem;color:var(--cr-muted);margin:8px 0 2px}
+#related-apps{max-width:980px;margin:24px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){#related-apps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){#related-apps{grid-template-columns:1fr}}
+.rel-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
+.modal-bg.open{display:flex}
+.modal-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:14px;max-width:440px;width:100%;padding:16px;display:flex;flex-direction:column;gap:10px}
+@media print{.cr-banner-slot,.cr-print-hidden,#cr-article-share-btn,.modal-bg{display:none!important}html,body{background:#fff;color:#000}}
+</style>
 </head>
 <body>
-  <div id="site-header"></div>
+<div id="site-header"></div>
+<main id="article-main">
+  <nav id="cr-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.convrank.com/">Home</a><span>›</span>
+    <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a><span>›</span>
+    <span>SEO Internal Linking Orphan Page Assistant</span>
+  </nav>
 
-  <main id="article-main">
-    <nav id="cr-breadcrumb" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="https://www.convrank.com/">Home</a></li>
-        <li aria-hidden="true">/</li>
-        <li><a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a></li>
-        <li aria-hidden="true">/</li>
-        <li aria-current="page">SEO Internal Linking Orphan Page Assistant</li>
-      </ol>
-    </nav>
+  <section id="hero-banner" class="cr-hero-frosted">
+    <span class="cr-hero-eyebrow">ConvRank Free SEO Software • WEB-001 • v2.1</span>
+    <h1>SEO Internal Linking Orphan Page Assistant</h1>
+    <p class="cr-hero-byline">By Carlo G. Sebugero (16+ Years in SEO) • Last Verified: 2026-12-28 • Free Online ($0 • Unlocked)</p>
+    <div class="cr-hero-actions">
+      <span class="cr-follow-label">Follow:</span>
+      <a class="cr-soc-btn" href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Facebook"><svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
+      <a class="cr-soc-btn" href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on X"><svg viewBox="0 0 24 24"><path d="M18.2 3h3.1l-6.8 7.8L22.5 21h-6.3l-4.9-6.4L5.7 21H2.6l7.3-8.3L2 3h6.4l4.4 5.9L18.2 3zm-1.1 16h1.7L7.3 4.8H5.5L17.1 19z"/></svg></a>
+      <a class="cr-soc-btn" href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.5 8.5v10h-3v-10h3zM5 7a1.75 1.75 0 110-3.5A1.75 1.75 0 015 7zm14.5 11.5h-3v-5.3c0-1.3-.5-2.1-1.6-2.1-.9 0-1.4.6-1.6 1.2-.1.2-.1.5-.1.8v5.4h-3v-10h3v1.4c.4-.6 1.2-1.6 2.9-1.6 2.1 0 3.4 1.4 3.4 4.3v5.9z"/></svg></a>
+      <a class="cr-soc-btn" href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Telegram"><svg viewBox="0 0 24 24"><path d="M21.5 4.2L2.9 11.4c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.6c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5z"/></svg></a>
+      <span class="cr-action-sep" aria-hidden="true"></span>
+      <button id="cr-article-share-btn" data-cr-share type="button" aria-label="Share article">📤 Share</button>
+    </div>
+  </section>
 
-    <section id="hero-banner" class="cr-hero-frosted">
-      <div class="cr-hero-card">
-        <span class="cr-hero-eyebrow">ConvRank Free SEO Software • WEB-001 • v2.1</span>
-        <h1>SEO Internal Linking Orphan Page Assistant</h1>
-        <p class="cr-hero-byline">By Carlo G. Sebugero (16+ Years in SEO) • Last Verified: 2026-12-26 • Free Online ($0 • Unlocked)</p>
-        <div class="cr-hero-actions">
-          <span class="cr-follow-label">Follow:</span>
-          <a class="cr-social-btn" href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Facebook">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
-          </a>
-          <a class="cr-social-btn" href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on X">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          </a>
-          <a class="cr-social-btn" href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5h3.38V8.5zM5.25 3.5a1.98 1.98 0 1 0 0 3.96 1.98 1.98 0 0 0 0-3.96zM20.44 13.02c0-2.75-1.47-4.03-3.43-4.03-1.58 0-2.29.87-2.68 1.48V8.5h-3.38c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.87-1.35 1.89-1.35 1.33 0 1.86 1.01 1.86 2.5V19.5h3.39v-6.48z"/></svg>
-          </a>
-          <a class="cr-social-btn" href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Telegram">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.43 4.28a1.25 1.25 0 0 0-1.34-.2L3.36 10.62a1.25 1.25 0 0 0 .08 2.35l4.26 1.33 1.65 5.26a1.25 1.25 0 0 0 2.13.48l2.43-2.55 4.46 3.28a1.25 1.25 0 0 0 1.98-.75l2.14-14.2a1.25 1.25 0 0 0-.46-1.32zM9.8 14.37l8.2-6.8-6.43 8.15-.33 2.86-1.44-4.21z"/></svg>
-          </a>
-          <span class="cr-divider-pipe" aria-hidden="true">|</span>
-          <button id="cr-article-share-btn" type="button" data-cr-share style="min-width:44px;min-height:44px" aria-label="Share article">📤 Share</button>
-        </div>
-      </div>
-    </section>
+  <section id="intro-bluf-tldr">
+    <p class="bluf-summary"><strong>Alternative to Screaming Frog &amp; LinkWhisper (client-side).</strong> Orphan pages sit disconnected from your site's crawlable link graph, forcing search engines to rely mostly on sitemaps while leaving commercial pages short on internal equity. The ConvRank <strong>SEO Internal Linking Orphan Page Assistant (WEB-001)</strong> runs directly in your browser at $0 to surface 0-inlink orphan URLs, estimate internal PageRank, and pair blog guides with money pages via TF-IDF cosine similarity.</p>
+    <div class="tldr-grid">
+      <div class="tldr-card"><strong>1. Problem</strong>Hidden 0-inlink orphan pages dilute crawl efficiency and fail to pass authority to high-converting service or product pages.</div>
+      <div class="tldr-card"><strong>2. Scan</strong>Load URLs via sitemap fetch, paste, or CSV to run client-side PageRank, TF-IDF matching, and Previous Audit JSON diffing.</div>
+      <div class="tldr-card"><strong>3. Answer</strong>Export a 5-tab Form Tracker (.xlsx, .csv, .pdf, .docx), HTML anchor snippets, and Markdown briefs with zero uploads.</div>
+    </div>
+  </section>
 
-    <section id="intro-bluf-tldr">
-      <p><strong>BLUF:</strong> ConvRank WEB-001 detects 0-inlink orphan pages, models internal PageRank equity, computes TF-IDF semantic similarity, and diffs rescans through the embedded standalone workspace—serving as a free, zero-install alternative to Semrush, Ahrefs, and Screaming Frog for internal link triage.</p>
-      <div class="cr-tldr-grid">
-        <div class="cr-tldr-card">
-          <strong>1. Problem</strong>
-          Indexed URLs without incoming internal links lose crawl priority, trap topical authority inside blog silos, and leave money pages under-supported.
-        </div>
-        <div class="cr-tldr-card">
-          <strong>2. Scan</strong>
-          Use the embedded 3-Tab Input module (URL/sitemap fetch, pasted URLs/keywords, or CSV/TSV uploads) to score inlinks, PageRank equity, and TF-IDF matches.
-        </div>
-        <div class="cr-tldr-card">
-          <strong>3. Answer</strong>
-          Copy HTML anchor snippets, track fixes in the 5-Tab Audit Report export, and hand off <code>cr_handoff_v1</code> JSON to sibling ConvRank tools.
-        </div>
-      </div>
-    </section>
+  <nav id="h2-toc" aria-label="Article Sections">
+    <a href="#sec-modules">Module Specs</a>
+    <a href="#sec-compare">Competitors</a>
+    <a href="#sec-diagram">Link Graph Flow</a>
+    <a href="#sec-example">Worked Example</a>
+    <a href="#sec-checklist">5-Step Checklist</a>
+    <a href="#sec-methodology">Methodology &amp; Workbook</a>
+    <a href="#sec-troubleshooting">Troubleshooting</a>
+    <a href="#sec-glossary">Glossary</a>
+  </nav>
 
-    <nav id="h2-toc" aria-label="Article Sections">
-      <a href="#sec-specs">Module Specs</a>
-      <a href="#sec-problems">Problems &amp; Solutions</a>
-      <a href="#sec-comparison">Competitor Matrix</a>
-      <a href="#sec-diagram">Architecture Diagram</a>
-      <a href="#sec-worked-example">Worked Example</a>
-      <a href="#sec-checklist">5-Step Checklist</a>
-      <a href="#sec-methodology">Methodology &amp; Workbook</a>
-      <a href="#sec-benchmarks">Benchmarks &amp; Proof</a>
-      <a href="#sec-troubleshooting">Troubleshooting</a>
-      <a href="#sec-glossary">Glossary &amp; Citations</a>
-    </nav>
+  <section id="web-app-shell" style="width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;min-height:clamp(560px,70vh,860px);">
+    <iframe src="/apps/seo-internal-linking-orphan-page-assistant.html" title="SEO Internal Linking Orphan Page Assistant" loading="lazy" style="width:100%;min-height:clamp(560px,70vh,860px);border:0;border-radius:12px;"></iframe>
+  </section>
+  <p id="client-privacy-note">Client-side execution in your browser — zero server uploads. Crawl CSVs, sitemaps, and GSC exports stay local on your device.</p>
 
-    <section id="web-app-shell" style="width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;min-height:clamp(560px,70vh,860px);">
-      <iframe
-        src="/apps/seo-internal-linking-orphan-page-assistant.html"
-        title="SEO Internal Linking Orphan Page Assistant"
-        loading="lazy"
-        style="width:100%;min-height:clamp(560px,70vh,860px);border:0;border-radius:12px;"
-      ></iframe>
-    </section>
-
-    <p id="client-privacy-note">100% client-side execution — zero server uploads. The embedded standalone app runs in an isolated iframe; optional URL fetching uses a Cloudflare Worker CORS proxy for public sitemaps while GSC/GA4 exports remain local.</p>
-
-    <article id="seo-article-body">
-      <section id="sec-specs">
-        <h2>Module Specifications &amp; Isolated App Architecture</h2>
-        <p>ConvRank WEB-001 structures internal link triage into deterministic browser stages so technical SEOs can isolate 0-inlink orphan URLs without waiting on cloud crawlers. Embedding <code>/apps/seo-internal-linking-orphan-page-assistant.html</code> inside an isolated <code>&lt;iframe&gt;</code> preserves the standalone UI while keeping parent-page schema and headings clean.</p>
-        <div class="cr-art-table-wrap">
-          <table class="cr-art-table">
-            <thead>
-              <tr><th>Module</th><th>Key Inputs</th><th>Logic</th><th>Output</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>3-Tab Ingestion</td><td>Domain URL, pasted rows, CSV/TSV, XML sitemap</td><td>Worker CORS sitemap fetch + DOMParser fallback</td><td>Normalized URL graph</td></tr>
-              <tr><td>Graph &amp; PR Engine</td><td>Inlink counts, page types, CMS flag</td><td>Iterative damping equity + orphan filter</td><td>PR scores &amp; Critical flags</td></tr>
-              <tr><td>TF-IDF Matcher</td><td>Slug tokens, titles, headings, GSC terms</td><td>Cosine similarity against money pages</td><td>Ranked link pairs &amp; anchors</td></tr>
-              <tr><td>Rescan Diff &amp; Handoff</td><td>Previous Audit JSON, <code>cr_handoff_v1</code></td><td>Keyed delta comparison + Undo stack</td><td>Diff Fixed count &amp; 5-tab report</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="sec-problems">
-        <h2>Internal Linking Problems, Benefits &amp; Tactical Solutions</h2>
-        <p>Orphan pages rarely fail because of a single syntax error; they underperform because editorial teams publish guides in isolation while commercial templates accumulate link equity without topical reinforcement.</p>
-        <div class="cr-art-table-wrap">
-          <table class="cr-art-table">
-            <thead>
-              <tr><th>Benefit / Risk Area</th><th>Common Site Problem</th><th>WEB-001 Solution</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Crawl Equity Flow</td><td>Blog articles sit 4+ clicks deep with 0 inlinks</td><td>Prioritize Critical orphans and route contextual anchors from high-impression hubs</td></tr>
-              <tr><td>Anchor Hygiene</td><td>Repeated exact-match links trigger cannibalization</td><td>Score anchor diversity % and rotate descriptive, partial-match snippets</td></tr>
-              <tr><td>Release Verification</td><td>Manual spreadsheets lose track of shipped edits</td><td>Diff Previous Audit JSON on rescan to confirm Diff Fixed counts</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="sec-comparison">
-        <h2>ConvRank WEB-001 vs. Top SEO Crawlers &amp; Suites</h2>
-        <p>As a factual alternative to enterprise suites, WEB-001 prioritizes instant browser-side orphan triage, semantic pairing, and zero-cost handoffs rather than replacing historical off-site link indexes.</p>
-        <div class="cr-art-table-wrap">
-          <table class="cr-art-table">
-            <thead>
-              <tr><th>Capability</th><th>ConvRank WEB-001</th><th>Semrush</th><th>Ahrefs</th><th>Screaming Frog</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Pricing / Access</td><td>$0 unlocked in-browser</td><td>Paid SaaS tiers</td><td>Paid SaaS tiers</td><td>Freemium / Paid desktop</td></tr>
-              <tr><td>0-Inlink + TF-IDF Pairing</td><td>Built-in client-side</td><td>Partial site audit</td><td>Site audit &amp; links</td><td>Via custom extraction</td></tr>
-              <tr><td>Rescan JSON Diff</td><td>Native <code>Diff Fixed</code></td><td>Historical snapshots</td><td>Crawl comparison</td><td>Crawl comparison</td></tr>
-              <tr><td>Sibling Tool Handoff</td><td><code>cr_handoff_v1</code> JSON</td><td>Internal suite</td><td>Internal suite</td><td>CSV/export scripts</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="sec-diagram">
-        <h2>Client-Side Audit &amp; Handoff Pipeline</h2>
-        <p>The diagram below traces how raw URLs, sitemaps, and optional GSC exports converge into local graph scoring, inline anchor snippets, and multi-tab exports.</p>
-        <svg viewBox="0 0 860 150" width="100%" role="img" aria-label="WEB-001 client-side pipeline diagram" style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;">
-          <rect x="20" y="35" width="170" height="80" rx="10" fill="none" stroke="#38bdf8" stroke-width="2"/>
-          <text x="105" y="70" text-anchor="middle" fill="#e5edf8" font-size="13" font-weight="700">1. 3-Tab Input</text>
-          <text x="105" y="92" text-anchor="middle" fill="#9fb0c8" font-size="11">URL / Paste / CSV</text>
-
-          <line x1="190" y1="75" x2="245" y2="75" stroke="#38bdf8" stroke-width="2"/>
-
-          <rect x="245" y="35" width="185" height="80" rx="10" fill="none" stroke="#38bdf8" stroke-width="2"/>
-          <text x="337" y="70" text-anchor="middle" fill="#e5edf8" font-size="13" font-weight="700">2. PR &amp; TF-IDF Engine</text>
-          <text x="337" y="92" text-anchor="middle" fill="#9fb0c8" font-size="11">0-Inlink &amp; Equity Map</text>
-
-          <line x1="430" y1="75" x2="485" y2="75" stroke="#38bdf8" stroke-width="2"/>
-
-          <rect x="485" y="35" width="175" height="80" rx="10" fill="none" stroke="#38bdf8" stroke-width="2"/>
-          <text x="572" y="70" text-anchor="middle" fill="#e5edf8" font-size="13" font-weight="700">3. Side Sheet Diff</text>
-          <text x="572" y="92" text-anchor="middle" fill="#9fb0c8" font-size="11">JSON Rescan &amp; Undo</text>
-
-          <line x1="660" y1="75" x2="705" y2="75" stroke="#38bdf8" stroke-width="2"/>
-
-          <rect x="705" y="35" width="135" height="80" rx="10" fill="none" stroke="#22c55e" stroke-width="2"/>
-          <text x="772" y="70" text-anchor="middle" fill="#e5edf8" font-size="13" font-weight="700">4. 5-Tab Export</text>
-          <text x="772" y="92" text-anchor="middle" fill="#9fb0c8" font-size="11">XLSX / MD / Handoff</text>
-        </svg>
-      </section>
-
-      <section id="sec-worked-example">
-        <h2>Worked Example &amp; Anchor Insertion Snippet</h2>
-        <p>Suppose a site has 120 URLs with 11 orphan guides. Guide A (<code>/guides/orphan-pages-fix</code>, 0 inlinks, TF-IDF 0.64 against <code>/services/technical-seo-audit</code>) outranks Guide B (TF-IDF 0.19) as a contextual donor because its headings and search queries already align with crawl-equity remediation.</p>
-        <pre class="cr-code"><code>&lt;p&gt;
-  After isolating zero-inlink URLs, route contextual equity into your
-  &lt;a href="/services/technical-seo-audit"&gt;technical SEO internal link audit&lt;/a&gt;
-  before publishing the next cluster batch.
-&lt;/p&gt;</code></pre>
-      </section>
-
-      <section id="sec-checklist">
-        <h2>5-Step Non-Technical Internal Linking Checklist</h2>
-        <ol class="cr-checklist">
-          <li><strong>Import discovery sources:</strong> Load your XML sitemap and paste or upload GSC page exports so indexation gaps are visible.</li>
-          <li><strong>Filter Critical orphans:</strong> Isolate 0-inlink URLs with commercial or high-impression potential first.</li>
-          <li><strong>Pick the closest donor:</strong> Choose an existing page in the same topic cluster with a strong TF-IDF match.</li>
-          <li><strong>Insert natural anchors:</strong> Add one descriptive link inside the main body—avoiding footer bloat or identical exact-match repeats.</li>
-          <li><strong>Diff on rescan:</strong> Save the audit JSON before deployment, publish edits, and confirm <code>Diff Fixed</code> increments.</li>
-        </ol>
-      </section>
-
-      <section id="sec-methodology">
-        <h2>Methodology &amp; 5-Tab Companion Export Workbook</h2>
-        <p>WEB-001 combines graph inlink counts, normalized TF-IDF token overlap, and rescan JSON diffs to rank fixes by impact. When you export the 5-Tab Audit Report, the workbook mirrors your remediation workflow:</p>
-        <ul>
-          <li><strong>Tab 1 (Overall Summary &amp; Recommendations):</strong> Executive summary, health scores, and top priorities.</li>
-          <li><strong>Tab 2 (Issue Checklist):</strong> PageSpeed, sitemap, robots.txt, CMS, language, and brand checks.</li>
-          <li><strong>Tab 3 (Important Pages Status):</strong> Commercial and hub URLs with detected error counts.</li>
-          <li><strong>Tab 4 (Important Page Results — 1-Row-Per-Error):</strong> 7 columns (<code>Page Title | URLs | Error Type | Before | Criticality | After | Remarks</code>).</li>
-          <li><strong>Tab 5 (All Blog Pages — 1-Row-Per-Error):</strong> Identical 7-column 1-row-per-error layout for editorial URLs.</li>
-        </ul>
-      </section>
-
-      <section id="sec-benchmarks">
-        <h2>Benchmarks, Testing Proof &amp; Changelog</h2>
-        <p><strong>Testing Proof:</strong> Verified via <code>&lt;iframe&gt;</code> mount of <code>/apps/seo-internal-linking-orphan-page-assistant.html</code> on 2026-12-26 against synthetic 250-node graphs, TSV paste imports, and rescan diff snapshots, confirming zero console errors, zero horizontal overflow, and <code>CLS &lt; 0.1</code>.</p>
-        <ul>
-          <li><strong>v2.1 (2026-12-26):</strong> Verified isolated iframe embedding, <code>cr-theme</code> persistence, <code>cr_handoff_v1</code> JSON export, and 5-tab report schema parity.</li>
-          <li><strong>v2.0 (2026-11-15):</strong> Introduced TF-IDF pairing, Live Side Sheet inline edits, and 1-row-per-error export tabs.</li>
-        </ul>
-      </section>
-
-      <section id="sec-troubleshooting">
-        <h2>CMS Troubleshooting &amp; Edge Cases</h2>
-        <p>WAF rules, dynamic facets, and inconsistent canonical keys are the most common sources of noisy orphan reports. Confirm whether a URL is genuinely unlinked in rendered HTML before pruning or redirecting it, and normalize trailing slashes prior to JSON diffing.</p>
-      </section>
-
-      <section id="sec-glossary">
-        <h2>Glossary, Author Bio &amp; Official Citations</h2>
-        <p><strong>Orphan Page:</strong> A URL with zero internal <code>&lt;a href&gt;</code> links from crawlable site pages. <strong>TF-IDF Match:</strong> Term-frequency/inverse-document-frequency cosine similarity estimating topical alignment. <strong>Anchor Diversity:</strong> Share of non-repetitive, context-appropriate link labels pointing to a URL.</p>
-        <p><strong>Author Bio:</strong> Carlo G. Sebugero is an SEO Project Manager Technical Specialist with 16+ years of experience in technical SEO, internal link architecture, and browser-based audit tooling.</p>
-        <p><strong>References:</strong> <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview" rel="noopener noreferrer">Google Search Sitemaps Documentation</a> • <a href="https://www.convrank.com/methodology-verification" rel="noopener noreferrer">ConvRank Methodology Verification</a></p>
-      </section>
-    </article>
-
-    <div id="cr-sponsor-strip" class="cr-print-hidden">
-      <div><strong>$0 Unlocked Edition:</strong> Sponsored in part by direct client-side tool supporters. Zero paywalls—all exports and diffs remain free.</div>
-      <a href="https://www.convrank.com/compare-saas-alternatives" style="color:var(--accent);font-weight:700;text-decoration:none;">Compare Alternatives →</a>
+  <article id="seo-article-body">
+    <h2 id="sec-modules">Module Architecture &amp; Technical Specifications</h2>
+    <p>Every module inside WEB-001 runs deterministically in browser JavaScript so technical SEOs and site owners can audit small blogs or large product catalogs without installing desktop software or uploading proprietary crawl data. The matrix below summarizes each module's inputs, logic, and deliverables.</p>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Module</th><th>Key Inputs</th><th>Core Logic</th><th>Output</th></tr></thead>
+        <tbody>
+          <tr><td>3-Tab Input Engine</td><td>Sitemap URL, pasted URLs/TSV, or Crawl/GSC CSV</td><td>DOMParser extraction &amp; Cloudflare Worker CORS fallback</td><td>Normalized URL graph &amp; metadata</td></tr>
+          <tr><td>Orphan &amp; PR Scorer</td><td>Inlinks, outlinks, page type (Important vs. Blog)</td><td>0-inlink detection + weighted internal PageRank formula</td><td>Criticality tier (Critical / High / Medium / Low)</td></tr>
+          <tr><td>TF-IDF Link Pairer</td><td>URL slugs, page titles, headings</td><td>Cosine similarity matrix across candidate source pages</td><td>Blog-to-money-page link pairs &amp; HTML anchors</td></tr>
+          <tr><td>Rescan Diff Engine</td><td>Previous Audit JSON</td><td>URL-keyed comparison against latest crawl state</td><td>Diff Fixed counter &amp; audit changelog</td></tr>
+        </tbody>
+      </table>
     </div>
 
-    <section id="faq-grid">
-      <h2>Article FAQ: Internal Linking &amp; Orphan Page Strategy</h2>
-      <div class="cr-faq-list">
-        <details class="cr-faq-item">
-          <summary>Why do 0-inlink orphan pages underperform even when indexed in XML sitemaps?</summary>
-          <p>XML sitemaps declare discovery intent, not topical authority. Without internal links, crawlers spend less budget revisiting the URL, and internal PageRank cannot flow from high-authority hubs into commercial landing pages.</p>
-        </details>
-        <details class="cr-faq-item">
-          <summary>How does conversion-first internal linking change cluster architecture?</summary>
-          <p>Instead of distributing links equally across every post, conversion-first linking routes contextual anchors from informational guides that already hold impressions into revenue-generating money pages with matching intent.</p>
-        </details>
-        <details class="cr-faq-item">
-          <summary>What TF-IDF cosine similarity score indicates a safe contextual link match?</summary>
-          <p>In client-side audits, scores at or above 0.35 generally indicate strong topical overlap for body-copy insertion, 0.18 to 0.34 suggests bridge or hub links, and below 0.18 usually signals off-topic forced linking.</p>
-        </details>
-        <details class="cr-faq-item">
-          <summary>What anchor diversity threshold helps prevent over-optimized internal linking?</summary>
-          <p>Keep exact-match commercial anchors under 15 to 20 percent of total internal links to a target URL, favoring natural descriptive phrases (45 to 60 percent) and contextual partial matches.</p>
-        </details>
-        <details class="cr-faq-item">
-          <summary>In the worked example, why does a 0.62 TF-IDF match beat a higher-impression post?</summary>
-          <p>When two supporting articles share similar crawl depth, the post with higher TF-IDF overlap (0.62 vs. 0.19) preserves semantic relevance around the anchor sentence, reducing bounce risk and improving ranking lift.</p>
-        </details>
-        <details class="cr-faq-item">
-          <summary>How should HTML anchor snippets be structured for multi-location or service pages?</summary>
-          <p>Use concise, descriptive anchor text naming the service or topic without repeating boilerplate city strings in every link, and place the anchor inside the first two-thirds of the main content body.</p>
-        </details>
-        <details class="cr-faq-item">
-          <summary>How do headless or Shopify collection filters cause false-positive orphan alerts?</summary>
-          <p>Faceted URLs, pagination parameters, or JS-rendered mega menus can hide valid inlinks from lightweight parsers. Cross-checking sitemap URLs against GSC exports and CMS templates separates true orphans from rendering gaps.</p>
-        </details>
-        <details class="cr-faq-item">
-          <summary>What causes Diff Fixed to stay at zero after publishing new internal links?</summary>
-          <p>Trailing-slash mismatches, http-to-https variants, or query parameters change URL keys between rescans. Normalize canonical casing and protocol before comparing the previous audit JSON snapshot.</p>
-        </details>
-        <details class="cr-faq-item">
-          <summary>How was the WEB-001 internal PageRank and TF-IDF methodology verified?</summary>
-          <p>The engine was benchmarked against deterministic synthetic link graphs, multi-hundred-URL crawl exports, and rescan diff fixtures on December 26, 2026 by Carlo G. Sebugero, verifying damping convergence and zero server data egress.</p>
-        </details>
-        <details class="cr-faq-item">
-          <summary>How does ConvRank WEB-001 compare as an alternative to Semrush, Ahrefs, and Screaming Frog?</summary>
-          <p>Enterprise suites such as Semrush and Ahrefs excel at historical external backlink databases, while Screaming Frog excels at deep desktop spidering. ConvRank WEB-001 provides a free, zero-install browser alternative focused on 0-inlink triage, TF-IDF pairing, rescan diffs, and 5-tab trackers.</p>
-        </details>
-      </div>
-    </section>
+    <h2>Benefits, Common Problems &amp; Direct Solutions</h2>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Common Problem</th><th>Why It Hurts SEO</th><th>ConvRank WEB-001 Solution</th></tr></thead>
+        <tbody>
+          <tr><td>0-inlink commercial pages</td><td>Pricing &amp; service pages struggle to index or rank</td><td>Flags Important orphans as Critical for priority remediation</td></tr>
+          <tr><td>Isolated blog clusters</td><td>Informational traffic rarely flows to revenue URLs</td><td>Pairs high-similarity blog guides with money pages via TF-IDF</td></tr>
+          <tr><td>Over-optimized anchors</td><td>Repetitive exact-match links appear unnatural</td><td>Tracks Anchor Diversity % &amp; generates editable HTML snippets</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-    <section id="related-apps">
-      <h2>Related Free ConvRank Sibling Apps</h2>
-      <div class="cr-related-grid">
-        <a class="cr-related-card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator">
-          <span>WEB-007</span>
-          <strong>LLM Citation Readiness llms.txt Generator</strong>
-          <p>Structure machine-readable site summaries for AI answer engines.</p>
-        </a>
-        <a class="cr-related-card" href="https://www.convrank.com/product-category-schema-auto-fixer">
-          <span>WEB-021</span>
-          <strong>Product &amp; Category Schema Auto-Fixer</strong>
-          <p>Validate and repair structured data on commercial templates.</p>
-        </a>
-        <a class="cr-related-card" href="https://www.convrank.com/convrank-gsc-regex-audit-studio">
-          <span>WEB-072</span>
-          <strong>GSC Query Regex Filter Studio</strong>
-          <p>Slice Search Console queries and pages with reusable regex filters.</p>
-        </a>
-        <a class="cr-related-card" href="https://www.convrank.com/screaming-frog-regex-studio">
-          <span>WEB-052</span>
-          <strong>Screaming Frog Regex Studio</strong>
-          <p>Build custom extraction and exclusion patterns for crawl audits.</p>
-        </a>
-      </div>
-    </section>
-  </main>
+    <h2 id="sec-compare">ConvRank vs. Top Competitors</h2>
+    <p>Choosing an internal linking workflow depends on whether you prefer a lightweight browser-based audit, a full desktop crawler, or an in-CMS plugin. As an alternative to Screaming Frog and LinkWhisper, WEB-001 focuses on fast, zero-cost graph analysis and shareable spreadsheets.</p>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Capability</th><th>ConvRank WEB-001</th><th>Screaming Frog</th><th>LinkWhisper</th><th>Typical Paid SaaS</th></tr></thead>
+        <tbody>
+          <tr><td>Price</td><td>$0 Free Online</td><td>Free tier / Paid license</td><td>Paid annual plugin</td><td>Monthly subscription</td></tr>
+          <tr><td>Deployment</td><td>Browser Client-Side</td><td>Desktop install (Java)</td><td>WordPress/Shopify plugin</td><td>Cloud SaaS upload</td></tr>
+          <tr><td>TF-IDF Pair Scoring</td><td>Built-in cosine similarity</td><td>Custom extraction needed</td><td>Keyword suggestion engine</td><td>Varies by tier</td></tr>
+          <tr><td>5-Tab Export Tracker</td><td>Included (.xlsx/.csv/.pdf/.docx)</td><td>Raw CSV exports</td><td>Plugin dashboard only</td><td>Often row-capped</td></tr>
+          <tr><td>Data Privacy</td><td>Zero server uploads</td><td>Local disk</td><td>Database-stored</td><td>Cloud-hosted</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-  <div id="site-footer"></div>
+    <h2 id="sec-diagram">How Orphan Remediation Flows Into Rankings</h2>
+    <div class="diagram-box">
+      <svg viewBox="0 0 760 150" width="100%" height="150" role="img" aria-label="Internal linking flow from Blog Guides through TF-IDF Anchor Matching to Money Pages">
+        <rect x="14" y="28" width="165" height="90" rx="12" fill="var(--cr-surface2)" stroke="var(--cr-border)" stroke-width="2"/>
+        <text x="96" y="64" fill="var(--cr-text)" font-size="13" font-weight="700" text-anchor="middle">1. Crawl / Sitemap</text>
+        <text x="96" y="88" fill="var(--cr-muted)" font-size="11" text-anchor="middle">Flags 0-inlink orphans</text>
+        <line x1="179" y1="73" x2="215" y2="73" stroke="var(--cr-accent)" stroke-width="2.5"/>
+        <polygon points="215,67 227,73 215,79" fill="var(--cr-accent)"/>
+        <rect x="227" y="28" width="175" height="90" rx="12" fill="var(--cr-surface2)" stroke="var(--cr-accent)" stroke-width="2"/>
+        <text x="314" y="64" fill="var(--cr-text)" font-size="13" font-weight="700" text-anchor="middle">2. TF-IDF + PageRank</text>
+        <text x="314" y="88" fill="var(--cr-muted)" font-size="11" text-anchor="middle">Scores blog-to-money fit</text>
+        <line x1="402" y1="73" x2="438" y2="73" stroke="var(--cr-accent)" stroke-width="2.5"/>
+        <polygon points="438,67 450,73 438,79" fill="var(--cr-accent)"/>
+        <rect x="450" y="28" width="145" height="90" rx="12" fill="var(--cr-surface2)" stroke="var(--cr-ok)" stroke-width="2"/>
+        <text x="522" y="64" fill="var(--cr-text)" font-size="13" font-weight="700" text-anchor="middle">3. HTML Anchors</text>
+        <text x="522" y="88" fill="var(--cr-muted)" font-size="11" text-anchor="middle">Natural contextual copy</text>
+        <line x1="595" y1="73" x2="625" y2="73" stroke="var(--cr-ok)" stroke-width="2.5"/>
+        <polygon points="625,67 637,73 625,79" fill="var(--cr-ok)"/>
+        <rect x="637" y="28" width="110" height="90" rx="12" fill="var(--cr-surface2)" stroke="var(--cr-ok)" stroke-width="2"/>
+        <text x="692" y="64" fill="var(--cr-text)" font-size="13" font-weight="700" text-anchor="middle">4. Diff Track</text>
+        <text x="692" y="88" fill="var(--cr-muted)" font-size="11" text-anchor="middle">Verify fixes</text>
+      </svg>
+    </div>
 
-  <!-- Share Fallback Modal (#shareFallbackModal) -->
-  <div id="shareFallbackModal" class="cr-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
-    <div class="cr-modal">
-      <h3 id="share-modal-title" style="margin:0 0 8px;">Share Canonical URL</h3>
-      <input type="text" id="share-url-input" class="cr-input" readonly value="https://www.convrank.com/seo-internal-linking-orphan-page-assistant" />
-      <div style="margin-top:12px;display:flex;gap:8px;">
-        <button type="button" class="cr-btn cr-btn-primary" id="share-copy-btn">Copy Link</button>
-        <button type="button" class="cr-btn" id="share-close-btn">Close</button>
-      </div>
+    <h2 id="sec-example">Worked Example &amp; Copy-Ready HTML Anchor Snippets</h2>
+    <p>Consider a site where <code>/services/local-seo</code> has <strong>0 inlinks</strong> (flagged <strong>Critical</strong> because it is an Important commercial page), while <code>/blog/local-seo-citations-guide</code> shows strong topical overlap (~58% TF-IDF cosine similarity). Rather than adding a generic "click here" link, insert a natural contextual anchor inside an existing paragraph:</p>
+    <pre><code>&lt;p&gt;Once your business name, address, and phone number match across local directories, consider pairing those citations with dedicated &lt;a href="https://www.convrank.com/services/local-seo"&gt;local SEO services&lt;/a&gt; to strengthen map-pack visibility.&lt;/p&gt;</code></pre>
+
+    <h2 id="sec-checklist">5-Step Non-Technical Internal Linking Checklist</h2>
+    <ol>
+      <li><strong>Start with Critical Orphans:</strong> Filter the audit table to <em>Critical</em> and fix 0-inlink service, product, or pricing pages first.</li>
+      <li><strong>Prioritize High TF-IDF Pairs:</strong> Pick source blog guides scoring above about 45% cosine similarity so every link fits editorially.</li>
+      <li><strong>Vary Your Anchor Text:</strong> Maintain healthy Anchor Diversity by blending descriptive partial-match phrases with natural sentence flow.</li>
+      <li><strong>Save a Baseline JSON:</strong> Export your Audit JSON before publishing CMS updates so the next rescan highlights <em>Diff Fixed</em> rows.</li>
+      <li><strong>Re-crawl After Publishing:</strong> Verify new <code>&lt;a href&gt;</code> elements render in raw HTML rather than hiding inside un-indexed JavaScript widgets.</li>
+    </ol>
+
+    <h2 id="sec-methodology">Methodology, Benchmarks &amp; 5-Tab Export Workbook</h2>
+    <p>Built from 16+ years of hands-on technical SEO audits, WEB-001 pairs deterministic link-graph analysis with a 5-tab workbook suited for client and developer handoffs:</p>
+    <ul>
+      <li><strong>Tab 1 (Overall Summary &amp; Recommendations):</strong> Executive health scores, orphan totals, and prioritized fixes.</li>
+      <li><strong>Tab 2 (Issue Checklist):</strong> Site-wide checks spanning PageSpeed, Sitemap, robots.txt, CMS, Language, and Brand.</li>
+      <li><strong>Tab 3 (Important Pages Status):</strong> High-value commercial URLs paired with detected inlink deficits.</li>
+      <li><strong>Tab 4 (Important Page Results — 1-Row-Per-Error):</strong> 7-column tracker (Page Title | URLs | Error Type | Before | Criticality | After | Remarks).</li>
+      <li><strong>Tab 5 (All Blog Pages — 1-Row-Per-Error):</strong> Same 7-column layout dedicated to blog and supporting guides.</li>
+    </ul>
+    <p><strong>Typical Benchmarks:</strong> Strong commercial pages usually carry 5–15 contextual internal links from supporting guides, while TF-IDF similarity above about 45% typically yields the cleanest editorial transitions. <strong>Changelog (v2.1 • 2026-12-28):</strong> Isolated iframe embed architecture, single-canonical ownership, 3-theme parity (Slate, Graphite, Light), and HTTP 429 offline fallback.</p>
+
+    <h2 id="sec-troubleshooting">Troubleshooting &amp; Platform Edge Cases</h2>
+    <p>If a WordPress, Shopify, or Webflow site blocks direct sitemap fetches via CORS or WAF rules, export the XML sitemap or Screaming Frog crawl CSV locally and load it via Tab 3 (Upload CSV). When JavaScript mega menus mask navigation links from raw HTML crawlers, verify rendered DOM links so important pages remain discoverable with standard anchor tags.</p>
+
+    <h2 id="sec-glossary">Key Internal Linking Terms (Glossary)</h2>
+    <p><strong>Orphan Page:</strong> A live URL with zero internal <code>&lt;a href&gt;</code> links pointing to it from any other page on the same domain. <strong>TF-IDF Cosine Similarity:</strong> A score (0%–100%) measuring word-importance overlap between two URLs. <strong>Internal PageRank:</strong> A relative estimate of link equity distributed across pages based on inbound links. <strong>Anchor Diversity:</strong> The percentage of unique anchor text phrases pointing to target pages.</p>
+
+    <h2>Author Bio &amp; Official Citations</h2>
+    <p><strong>Carlo G. Sebugero</strong> is a Senior Technical SEO Specialist and founder of <a href="https://www.convrank.com/">ConvRank</a> with 16+ years of hands-on experience in Technical SEO, GEO/AEO, and eCommerce site architecture. Connect on <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">LinkedIn</a>. Official references: <a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable" target="_blank" rel="noopener">Google Search Central — Crawlable Links</a> • <a href="https://www.convrank.com/methodology-verification">ConvRank Methodology</a> • <a href="https://www.convrank.com/compare-saas-alternatives">Compare SaaS Alternatives</a> • <a href="https://www.convrank.com/industry-use-cases-workflows">Industry Use Cases</a> • <a href="https://www.convrank.com/privacy-policy">Privacy Policy</a> • <a href="https://www.convrank.com/terms-of-service">Terms of Service</a>.</p>
+  </article>
+
+  <a class="cr-banner-slot cr-print-hidden" href="https://uplcm.com/4/12470872" target="_blank" rel="nofollow sponsored noopener" aria-label="Sponsored offer">
+    <div>
+      <div class="meta">SPONSORED • Monetag Direct Link #12470872</div>
+      <div><span class="ad-badge">AD</span><strong>Boost Your Technical SEO Workflow</strong> — Explore curated partner tools &amp; offers.</div>
+    </div>
+    <span class="cta">Open Offer →</span>
+  </a>
+
+  <section id="faq-grid" aria-label="Frequently Asked Questions">
+    <details><summary>Q1: Why do orphan pages hurt overall organic search performance?</summary><p>Orphan pages receive zero internal links from the rest of your site, so search crawlers rely mainly on XML sitemaps or external backlinks to discover them. Without contextual links passing equity, these URLs often struggle to index reliably and pass no topical authority to commercial landing pages.</p></details>
+    <details><summary>Q2: What separates strategic blog-to-money linking from generic related posts widgets?</summary><p>Automated related-post widgets typically connect blog articles only to other blog articles. Strategic blog-to-money linking intentionally routes equity from high-traffic informational guides directly to service, pricing, and product pages using semantically matched anchor text.</p></details>
+    <details><summary>Q3: What TF-IDF cosine similarity threshold indicates a strong internal link candidate?</summary><p>In practical site audits, pairs scoring above about 45% TF-IDF cosine similarity generally share strong topical overlap suitable for editorial anchors. Scores between 25% and 45% usually fit broader hub links, while pairs below 15% tend to feel forced.</p></details>
+    <details><summary>Q4: How many contextual internal links should point to a priority commercial page?</summary><p>Priority service, category, and product pages generally benefit from roughly 5 to 15 contextual inlinks from relevant guides, case studies, and hubs, in addition to standard navigation links.</p></details>
+    <details><summary>Q5: In the worked example, why is a 0-inlink pricing page marked Critical instead of High?</summary><p>Severity weights both link deficit and commercial role. A 0-inlink blog post is typically flagged High because it risks losing informational traffic, whereas a 0-inlink Important page like a pricing or service page is flagged Critical because it can block conversion discovery.</p></details>
+    <details><summary>Q6: How should HTML anchor text snippets be placed inside existing paragraphs?</summary><p>Place the HTML anchor inside a sentence that already discusses the target topic, rotating between partial-match phrases, descriptive noun phrases, and natural phrasing so readers encounter helpful context instead of repeated exact-match keywords.</p></details>
+    <details><summary>Q7: Why do WordPress or Shopify sites often show new orphan pages after a redesign?</summary><p>URL structure changes, pruned category archives, or JavaScript-only mega menus frequently detach live URLs from crawlable anchor tags while leaving them active inside sitemap.xml.</p></details>
+    <details><summary>Q8: What causes CORS errors when attempting to fetch sitemaps in a browser?</summary><p>Many web hosts and WAF rules restrict cross-origin JavaScript requests to robots.txt and sitemap.xml. Routing fetches through a Cloudflare Worker proxy or uploading a locally exported XML/CSV file works around browser CORS restrictions cleanly.</p></details>
+    <details><summary>Q9: How was this internal linking methodology verified for real-world SEO audits?</summary><p>The scoring rules and 5-tab reporting structure are derived from 16+ years of technical SEO audits across local service, eCommerce, and SaaS sites, favoring deterministic graph math over opaque black-box scores.</p></details>
+    <details><summary>Q10: How does ConvRank WEB-001 compare as an alternative to Screaming Frog and LinkWhisper?</summary><p>ConvRank WEB-001 runs client-side in your browser at $0 with no desktop install or CMS plugin overhead, whereas Screaming Frog requires a desktop license for advanced features and LinkWhisper operates as a paid WordPress or Shopify plugin.</p></details>
+  </section>
+
+  <section id="related-apps" aria-label="Other Free ConvRank Tools">
+    <a class="rel-card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator"><strong>WEB-007</strong><span>LLM Citation Readiness llms.txt Generator</span></a>
+    <a class="rel-card" href="https://www.convrank.com/product-category-schema-auto-fixer"><strong>WEB-021</strong><span>Product &amp; Category Schema Auto-Fixer</span></a>
+    <a class="rel-card" href="https://www.convrank.com/convrank-gsc-regex-audit-studio"><strong>WEB-072</strong><span>GSC Query Regex Filter Studio</span></a>
+    <a class="rel-card" href="https://www.convrank.com/screaming-frog-regex-studio"><strong>WEB-052</strong><span>Screaming Frog Regex Studio</span></a>
+  </section>
+</main>
+<div id="site-footer"></div>
+
+<div id="shareFallbackModal" class="modal-bg" role="dialog" aria-modal="true" aria-label="Share this article">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center"><strong>Share Article</strong><button id="sh-close" type="button">✕</button></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button id="sh-copy" type="button">Copy Link</button>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.convrank.com%2Fseo-internal-linking-orphan-page-assistant" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.convrank.com%2Fseo-internal-linking-orphan-page-assistant" target="_blank" rel="noopener">X</a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.convrank.com%2Fseo-internal-linking-orphan-page-assistant" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://t.me/share/url?url=https%3A%2F%2Fwww.convrank.com%2Fseo-internal-linking-orphan-page-assistant" target="_blank" rel="noopener">Telegram</a>
     </div>
   </div>
+</div>
 
-  <script>
-    (function () {
-      const STORAGE_KEY = "cr-theme";
-      const CANONICAL_URL = "https://www.convrank.com/seo-internal-linking-orphan-page-assistant";
-
-      function syncTheme() {
-        let theme = "slate";
-        try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          if (saved && ["slate", "graphite", "light"].includes(saved)) theme = saved;
-        } catch (_) {}
-        document.documentElement.setAttribute("data-theme", theme);
-      }
-
-      syncTheme();
-      window.addEventListener("storage", (e) => {
-        if (e.key === STORAGE_KEY) syncTheme();
-      });
-
-      const shareBtn = document.getElementById("cr-article-share-btn");
-      const shareModal = document.getElementById("shareFallbackModal");
-      const shareClose = document.getElementById("share-close-btn");
-      const shareCopy = document.getElementById("share-copy-btn");
-      const shareInput = document.getElementById("share-url-input");
-
-      if (shareBtn) {
-        shareBtn.addEventListener("click", async () => {
-          const shareData = {
-            title: document.title,
-            text: "ConvRank WEB-001 — SEO Internal Linking Orphan Page Assistant",
-            url: CANONICAL_URL
-          };
-          if (navigator.share) {
-            try {
-              await navigator.share(shareData);
-              return;
-            } catch (err) {
-              if (err && err.name === "AbortError") return;
-            }
-          }
-          if (shareModal) shareModal.classList.add("open");
-        });
-      }
-
-      if (shareClose && shareModal) {
-        shareClose.addEventListener("click", () => shareModal.classList.remove("open"));
-      }
-      if (shareCopy && shareInput) {
-        shareCopy.addEventListener("click", () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(shareInput.value).catch(() => {});
-          }
-        });
-      }
-    })();
-  </script>
+<script src="/shared/layout-loader.js" defer></script>
+<script>
+(function(){
+"use strict";
+const t=localStorage.getItem("cr-theme");
+if(t)document.documentElement.setAttribute("data-cr-theme",t);
+const shareBtn=document.getElementById("cr-article-share-btn");
+const modal=document.getElementById("shareFallbackModal");
+shareBtn?.addEventListener("click",async()=>{
+  const title=document.title;
+  const text=document.querySelector('meta[name="description"]')?.content||"";
+  const url=document.querySelector('link[rel="canonical"]')?.href||window.location.href;
+  if(navigator.share){try{await navigator.share({title,text,url})}catch(e){}}
+  else{modal?.classList.add("open")}
+});
+document.getElementById("sh-close")?.addEventListener("click",()=>modal?.classList.remove("open"));
+document.getElementById("sh-copy")?.addEventListener("click",e=>{
+  const url=document.querySelector('link[rel="canonical"]')?.href||window.location.href;
+  navigator.clipboard?.writeText(url);e.target.textContent="Copied!";
+});
+})();
+</script>
 </body>
 </html>
