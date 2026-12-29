@@ -1,0 +1,23 @@
+name = "convrank-site-worker"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./"
+binding = "ASSETS"
+run_worker_first = ["/api/agents/*"]
+html_handling = "auto-trailing-slash"
+not_found_handling = "single-page-application"
+
+routes = [
+  { pattern = "www.convrank.com/api/agents/*", zone_name = "convrank.com" },
+  { pattern = "convrank.com/api/agents/*", zone_name = "convrank.com" }
+]
+
+[vars]
+AGENT_ENV = "production"
+ALLOWED_ORIGINS = "https://www.convrank.com,https://convrank.com,https://convrank-site.pages.dev"
+
+[observability]
+enabled = true
