@@ -1,625 +1,366 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="slate">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Messy UTM Links Ruining GA4 Reports? Build Clean URLs</title>
-  <meta name="description" content="Enforce lowercase UTM rules, validate GA4 channel compatibility, and bulk-export clean campaign links fast!">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://www.convrank.com/utm-campaign-link-builder-governance-studio">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Messy UTM Links Ruining GA4 Reports? Build Clean URLs">
-  <meta property="og:description" content="Enforce lowercase UTM rules, validate GA4 channel compatibility, and bulk-export clean campaign links fast!">
-  <meta property="og:url" content="https://www.convrank.com/utm-campaign-link-builder-governance-studio">
-  <meta property="og:image" content="/shared/convrank-logo.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Messy UTM Links Ruining GA4 Reports? Build Clean URLs">
-  <meta name="twitter:description" content="Enforce lowercase UTM rules, validate GA4 channel compatibility, and bulk-export clean campaign links fast!">
-  <meta name="twitter:image" content="/shared/convrank-logo.jpg">
-  <link rel="stylesheet" href="/shared/layout.css">
-  <script src="/shared/layout-loader.js" defer></script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZXFHNFLN9X');</script>
-  <script id="convrank-schema" type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://www.convrank.com/#website",
-        "url": "https://www.convrank.com/",
-        "name": "ConvRank",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://www.convrank.com/all-tools-directory?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://www.convrank.com/#org",
-        "name": "ConvRank",
-        "url": "https://www.convrank.com/",
-        "sameAs": [
-          "https://www.linkedin.com/company/convrank/",
-          "https://t.me/convrank",
-          "https://www.facebook.com/convrank",
-          "https://x.com/convrank"
-        ]
-      },
-      {
-        "@type": "Person",
-        "@id": "https://www.convrank.com/#author",
-        "name": "Carlo G. Sebugero",
-        "url": "https://www.linkedin.com/in/sebugero/",
-        "sameAs": ["https://www.linkedin.com/in/sebugero/"]
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://www.convrank.com/utm-campaign-link-builder-governance-studio#webpage",
-        "url": "https://www.convrank.com/utm-campaign-link-builder-governance-studio",
-        "name": "UTM Campaign Link Builder Governance Studio",
-        "dateModified": "2026-12-18",
-        "isPartOf": {"@id": "https://www.convrank.com/#website"},
-        "about": {"@id": "https://www.convrank.com/utm-campaign-link-builder-governance-studio#app"}
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://www.convrank.com/utm-campaign-link-builder-governance-studio#breadcrumb",
-        "itemListElement": [
-          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/"},
-          {"@type": "ListItem", "position": 2, "name": "SEO Software Hub", "item": "https://www.convrank.com/seo-software-hub"},
-          {"@type": "ListItem", "position": 3, "name": "UTM Campaign Link Builder Governance Studio", "item": "https://www.convrank.com/utm-campaign-link-builder-governance-studio"}
-        ]
-      },
-      {
-        "@type": ["SoftwareApplication", "WebApplication"],
-        "@id": "https://www.convrank.com/utm-campaign-link-builder-governance-studio#app",
-        "name": "UTM Campaign Link Builder Governance Studio",
-        "applicationCategory": "AnalyticsApplication",
-        "operatingSystem": "Web Browser",
-        "softwareVersion": "2.1",
-        "dateModified": "2026-12-18",
-        "url": "https://www.convrank.com/utm-campaign-link-builder-governance-studio",
-        "description": "Enforce lowercase UTM rules, validate GA4 channel compatibility, and bulk-export clean campaign links fast!",
-        "author": {"@id": "https://www.convrank.com/#author"},
-        "publisher": {"@id": "https://www.convrank.com/#org"},
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-        "featureList": [
-          "Automatic lowercase and hyphen/underscore UTM normalization",
-          "GA4 Default Channel Grouping compatibility validator",
-          "Bulk campaign link queue stored in local browser storage",
-          "1-click URL copy and 5-tab workbook exports (CSV, XLSX, Print/PDF, DOC, JSON baseline)"
-        ]
-      },
-      {
-        "@type": "HowTo",
-        "@id": "https://www.convrank.com/utm-campaign-link-builder-governance-studio#howto",
-        "name": "How to Build Clean GA4-Compliant UTM Links",
-        "step": [
-          {"@type": "HowToStep", "position": 1, "name": "Enter Destination URL & UTM Fields", "text": "Paste your landing page URL and fill in utm_source, utm_medium, utm_campaign, and optional utm_term/utm_content."},
-          {"@type": "HowToStep", "position": 2, "name": "Check GA4 Channel Match", "text": "Confirm that your source/medium combination maps to a recognized GA4 Default Channel Grouping instead of Unassigned."},
-          {"@type": "HowToStep", "position": 3, "name": "Add to Queue & Export", "text": "Copy the single validated URL with one click or add multiple links to the queue and export a 5-tab tracking workbook."}
-        ]
-      },
-      {
-        "@type": "TechArticle",
-        "@id": "https://www.convrank.com/utm-campaign-link-builder-governance-studio#article",
-        "headline": "Prevent Unassigned Traffic in GA4 With Standardized UTM Governance",
-        "dateModified": "2026-12-18",
-        "author": {"@id": "https://www.convrank.com/#author"},
-        "publisher": {"@id": "https://www.convrank.com/#org"},
-        "mainEntityOfPage": "https://www.convrank.com/utm-campaign-link-builder-governance-studio"
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://www.convrank.com/utm-campaign-link-builder-governance-studio#faq",
-        "mainEntity": [
-          {"@type": "Question", "name": "Why do inconsistent UTM tags (mixed capitals, spaces) send campaign traffic into GA4 Unassigned?", "acceptedAnswer": {"@type": "Answer", "text": "GA4 Default Channel Grouping rules are case-sensitive and strict; use the studio to normalize casing and spaces and validate every link against GA4 channel rules."}},
-          {"@type": "Question", "name": "How can marketing teams generate bulk UTM campaign links without manual spreadsheet typos?", "acceptedAnswer": {"@type": "Answer", "text": "Enter your destination URL, utm_source, utm_medium, utm_campaign, utm_term, and utm_content to build and queue validated tagged URLs cleanly."}},
-          {"@type": "Question", "name": "Can I audit an existing GA4 Traffic Acquisition CSV to spot broken UTM naming conventions?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Export your CSV from GA4 and review casing/medium naming locally inside your browser with zero server uploads."}},
-          {"@type": "Question", "name": "Does the UTM governance engine work offline without an internet connection?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It uses a deterministic offline URL parser and GA4 channel matcher inside your browser."}},
-          {"@type": "Question", "name": "Can international marketing teams translate the UTM builder and governance rules?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Clean UTF-8 HTML structure works with browser translation tools across the UI, guide, and FAQs."}},
-          {"@type": "Question", "name": "What formats can I export my bulk UTM tracking sheet into?", "acceptedAnswer": {"@type": "Answer", "text": "Export Bulk UTM CSVs, Governance JSON, Excel (.xlsx 5-tab workbook), PDF, and Word (.doc) files."}},
-          {"@type": "Question", "name": "How do I keep custom team naming rules saved locally?", "acceptedAnswer": {"@type": "Answer", "text": "Your campaign link queue and normalized rules are saved locally in browser localStorage with zero server uploads."}},
-          {"@type": "Question", "name": "Can I switch between Light and Dark modes while building campaign links?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the 3-theme switcher (Soft Slate Dark, Warm Graphite, Daylight Light) in the app bar."}},
-          {"@type": "Question", "name": "How fast can I copy a single validated UTM link for an ad campaign?", "acceptedAnswer": {"@type": "Answer", "text": "Click Copy UTM URL as soon as your link passes GA4 Channel Grouping validation."}},
-          {"@type": "Question", "name": "How can I share the UTM governance studio with my ad ops team?", "acceptedAnswer": {"@type": "Answer", "text": "Use the native Share button in the app bar or footer to send the link in one tap."}}
-        ]
-      }
-    ]
-  }
-  </script>
-  <style>
-    :root {
-      --bg:#090D16; --surface:#111827; --card:#182234; --border:#334155;
-      --text:#F8FAFC; --muted:#94A3B8; --accent:#38BDF8; --cta:#2563EB;
-      --ok:#10B981; --warn:#F59E0B; --bad:#EF4444; --radius:10px;
-    }
-    html[data-theme="graphite"] { --bg:#161618; --surface:#1F1F23; --card:#27272C; --border:#3F3F46; --accent:#60A5FA; }
-    html[data-theme="light"] { --bg:#F8FAFC; --surface:#FFFFFF; --card:#F1F5F9; --border:#CBD5E1; --text:#0F172A; --muted:#475569; --accent:#0284C7; }
-    *, *::before, *::after { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding-bottom:112px; }
-    @media (max-width:600px){ body { padding-bottom:76px; } }
-    a { color:var(--accent); text-decoration:none; }
-    a:hover { text-decoration:underline; }
-    .cr-wrap { max-width:1280px; margin:0 auto; padding:1rem; }
-    #cr-breadcrumb { font-size:.875rem; color:var(--muted); margin-bottom:.75rem; }
-    #cr-breadcrumb ol { list-style:none; display:flex; flex-wrap:wrap; gap:.35rem; margin:0; padding:0; }
-    #cr-breadcrumb li + li::before { content:"/"; margin-right:.35rem; opacity:.6; }
-    .cr-hero h1 { font-size:clamp(1.6rem,3vw,2.35rem); margin:.25rem 0 .5rem; line-height:1.2; }
-    .cr-bluf { background:var(--surface); border-left:4px solid var(--accent); padding:.85rem 1rem; border-radius:6px; margin:.75rem 0 1.25rem; }
-    #web-app-shell { background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
-    #app-header { position:sticky; top:0; z-index:40; background:var(--surface); border-bottom:1px solid var(--border); padding:.75rem 1rem; display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; justify-content:space-between; }
-    .app-brand { display:flex; align-items:center; gap:.65rem; min-width:0; }
-    .app-brand img { width:36px; height:36px; border-radius:8px; object-fit:cover; }
-    .app-brand h2 { font-size:1.05rem; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .badge { font-size:.72rem; padding:.15rem .45rem; border-radius:999px; background:var(--card); border:1px solid var(--border); color:var(--accent); font-weight:600; display:inline-block; }
-    .badge-ok { color:var(--ok); border-color:rgba(16,185,129,.45); }
-    .badge-bad { color:var(--bad); border-color:rgba(239,68,68,.45); }
-    .badge-warn { color:var(--warn); border-color:rgba(245,158,11,.45); }
-    .toolbar { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; }
-    button, select, input, textarea { font:inherit; color:var(--text); background:var(--card); border:1px solid var(--border); border-radius:8px; padding:.5rem .7rem; min-height:40px; }
-    button { cursor:pointer; font-weight:600; transition:border-color .15s; }
-    button:hover { border-color:var(--accent); }
-    .btn-primary { background:var(--cta); border-color:var(--cta); color:#fff; }
-    .btn-ok { background:#059669; border-color:#059669; color:#fff; }
-    .btn-share { min-width:44px; min-height:44px; }
-    .progress-wrap { width:100%; height:6px; background:var(--card); border-radius:999px; overflow:hidden; }
-    .progress-bar { height:100%; width:0%; background:linear-gradient(90deg,var(--cta),var(--ok)); transition:width .25s ease; }
-    .app-body { padding:1rem; display:grid; gap:1rem; }
-    details.acc { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:.65rem .9rem; }
-    details.acc summary { cursor:pointer; font-weight:600; list-style:none; }
-    details.acc summary::-webkit-details-marker { display:none; }
-    details.acc summary::before { content:"▸ "; color:var(--accent); }
-    details.acc[open] summary::before { content:"▾ "; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:.85rem; }
-    .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:.75rem; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:.9rem; }
-    .kpi-val { font-size:1.35rem; font-weight:700; margin:.2rem 0; color:var(--accent); }
-    .kpi-lbl { font-size:.8rem; color:var(--muted); }
-    .field label { display:block; font-size:.8rem; color:var(--muted); margin-bottom:.25rem; }
-    .field input, .field select { width:100%; }
-    .mono { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.82rem; word-break:break-all; }
-    .table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); }
-    table { width:100%; border-collapse:collapse; font-size:.875rem; min-width:620px; }
-    th, td { text-align:left; padding:.55rem .65rem; border-bottom:1px solid var(--border); }
-    th { background:var(--surface); white-space:nowrap; }
-    #content-guide { margin-top:2rem; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.5rem; }
-    #content-guide h2 { margin-top:0; }
-    #content-guide h3 { margin-top:1.4rem; color:var(--accent); }
-    #faq-grid { display:grid; gap:.65rem; margin-top:1.5rem; }
-    #related-apps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.85rem; margin-top:1.5rem; }
-    #app-footer { margin-top:1.5rem; padding:1.25rem; background:var(--card); border-top:1px solid var(--border); display:grid; gap:1rem; }
-    .social-row { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
-    .social-row a { display:inline-flex; align-items:center; min-width:44px; min-height:44px; padding:0 .75rem; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); }
-    #cr-toast { position:fixed; bottom:88px; left:50%; transform:translateX(-50%); background:#0F172A; color:#F8FAFC; border:1px solid var(--accent); padding:.6rem 1rem; border-radius:999px; z-index:99; display:none; font-size:.875rem; }
-    #cr-monetag-bar { position:fixed; bottom:0; left:0; right:0; background:var(--surface); border-top:1px solid var(--border); display:flex; justify-content:center; align-items:center; padding:.45rem .75rem; z-index:35; gap:.75rem; font-size:.8rem; }
-    .handover-hide { display:none !important; }
-    @media print {
-      body { background:#fff !important; color:#000 !important; padding:0 !important; }
-      #site-header, #site-footer, #cr-monetag-bar, .no-print, #app-header .toolbar, #app-footer { display:none !important; }
-      #web-app-shell, .card, table { border-color:#ccc !important; background:#fff !important; color:#000 !important; }
-      thead { display:table-header-group; }
-      tr { break-inside:avoid; }
-    }
-  </style>
-  <link rel="icon" type="image/jpeg" href="/assets/convrank-favicon.jpeg?v=2">
-  <link rel="apple-touch-icon" href="/assets/convrank-icon.jpeg?v=2">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>UTM Campaign Link Builder Governance Studio | GA4 Clean Tracking Guide</title>
+<meta name="description" content="Alternative to UTM.io & Terminus. Enforce lowercase UTM governance, eliminate GA4 Unassigned traffic, and build bulk tracking links free.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.convrank.com/utm-campaign-link-builder-governance-studio">
+<link rel="icon" href="https://www.convrank.com/convrank-logo.ico">
+<link rel="icon" type="image/svg+xml" href="https://www.convrank.com/convrank-logo.svg">
+<link rel="apple-touch-icon" href="https://www.convrank.com/convrank-logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="UTM Campaign Link Builder Governance Studio | GA4 Clean Tracking Guide">
+<meta property="og:description" content="Alternative to UTM.io & Terminus. Enforce lowercase UTM governance, eliminate GA4 Unassigned traffic, and build bulk tracking links free.">
+<meta property="og:url" content="https://www.convrank.com/utm-campaign-link-builder-governance-studio">
+<meta property="og:image" content="https://www.convrank.com/convrank-logo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UTM Campaign Link Builder Governance Studio | GA4 Clean Tracking Guide">
+<meta name="twitter:description" content="Alternative to UTM.io & Terminus. Enforce lowercase UTM governance, eliminate GA4 Unassigned traffic, and build bulk tracking links free.">
+<meta name="twitter:image" content="https://www.convrank.com/convrank-logo.png">
+<link rel="stylesheet" href="/shared/layout.css">
+<script type="application/ld+json" id="convrank-schema">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.convrank.com/#website","url":"https://www.convrank.com/","name":"ConvRank","potentialAction":{"@type":"SearchAction","target":"https://www.convrank.com/all-tools-directory?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/","logo":{"@type":"ImageObject","url":"https://www.convrank.com/convrank-logo.png","width":1200,"height":630}},{"@type":"Person","@id":"https://www.convrank.com/#author","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/","sameAs":["https://www.linkedin.com/in/sebugero/"]},{"@type":"BreadcrumbList","@id":"https://www.convrank.com/utm-campaign-link-builder-governance-studio#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},{"@type":"ListItem","position":2,"name":"SEO Software Hub","item":"https://www.convrank.com/seo-software-hub"},{"@type":"ListItem","position":3,"name":"UTM Campaign Link Builder Governance Studio","item":"https://www.convrank.com/utm-campaign-link-builder-governance-studio"}]},{"@type":"SoftwareApplication","@id":"https://www.convrank.com/utm-campaign-link-builder-governance-studio#app","name":"UTM Campaign Link Builder Governance Studio","applicationCategory":"Analytics Tools","operatingSystem":"Web Browser","dateModified":"2026-12-28","description":"Alternative to UTM.io & Terminus. Enforce lowercase UTM rules, check GA4 channels & export bulk links.","url":"https://www.convrank.com/utm-campaign-link-builder-governance-studio","author":{"@id":"https://www.convrank.com/#author"},"publisher":{"@id":"https://www.convrank.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"TechArticle","@id":"https://www.convrank.com/utm-campaign-link-builder-governance-studio#article","headline":"UTM Campaign Link Builder Governance Studio","description":"Alternative to UTM.io & Terminus. Enforce lowercase UTM governance, eliminate GA4 Unassigned traffic, and build bulk tracking links free.","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@id":"https://www.convrank.com/#author"},"publisher":{"@id":"https://www.convrank.com/#org"},"mainEntityOfPage":"https://www.convrank.com/utm-campaign-link-builder-governance-studio","image":{"@type":"ImageObject","url":"https://www.convrank.com/convrank-logo.png","width":1200,"height":630},"speakable":{"@type":"SpeakableSpecification","cssSelector":["#intro-bluf-tldr","#faq-grid summary"]}},{"@type":"FAQPage","@id":"https://www.convrank.com/utm-campaign-link-builder-governance-studio#faq","mainEntity":[{"@type":"Question","name":"Q1: What is the difference between a UTM taxonomy and simple URL tagging?","acceptedAnswer":{"@type":"Answer","text":"Simple URL tagging appends parameters ad hoc for a single campaign, while a UTM taxonomy defines approved lowercase values, delimiter rules, and channel mappings across your entire marketing team so historical data stays comparable."}},{"@type":"Question","name":"Q2: Why does inconsistent capitalization fragment attribution in GA4 reports?","acceptedAnswer":{"@type":"Answer","text":"GA4 treats parameter values as case-sensitive strings. Sending traffic with Facebook, facebook, and FACEBOOK creates three separate rows in Traffic Acquisition reports and splits conversion totals."}},{"@type":"Question","name":"Q3: What percentage of campaign sessions typically fall into Unassigned when teams lack governance?","acceptedAnswer":{"@type":"Answer","text":"In multi-channel accounts without automated naming checks, roughly 12% to 28% of tagged campaign sessions commonly land in Unassigned or split across duplicate source/medium rows due to typos and unapproved medium labels."}},{"@type":"Question","name":"Q4: Which utm_medium values map cleanly to GA4 Default Channel Grouping?","acceptedAnswer":{"@type":"Answer","text":"Reliable values include cpc or ppc for Paid Search, paid_social for Paid Social, email or newsletter for Email, display or cpm for Display, referral for Referral, and affiliate for Affiliates."}},{"@type":"Question","name":"Q5: How do existing query parameters and hash fragments affect UTM appending?","acceptedAnswer":{"@type":"Answer","text":"If you concatenate ?utm_source= manually onto a URL that already contains ?ref=nav#top, the link breaks. Using the native JavaScript new URL() API inserts UTM parameters safely before the #hash fragment while preserving existing query strings."}},{"@type":"Question","name":"Q6: Why should hyphens replace spaces in utm_campaign and utm_content values?","acceptedAnswer":{"@type":"Answer","text":"Spaces encode inconsistently as %20 or + across ad platforms and email clients. Using single hyphens keeps campaign identifiers readable in reports and prevents regex matching mismatches."}},{"@type":"Question","name":"Q7: Why do spreadsheets corrupt exported CSV tracking sheets containing special characters?","acceptedAnswer":{"@type":"Answer","text":"Spreadsheet tools interpret values starting with =, +, -, or @ as executable formulas. Neutralizing those leading characters and prepending a UTF-8 BOM ensures clean, safe imports across Excel and Google Sheets."}},{"@type":"Question","name":"Q8: Can email service providers break UTM links with automated link-wrapping?","acceptedAnswer":{"@type":"Answer","text":"Yes. Some email platforms overwrite or double-encode query strings when tracking clicks. Always send a test email and verify the resolved destination URL in an incognito browser tab before scheduling a broadcast."}},{"@type":"Question","name":"Q9: What limitations apply to client-side UTM governance audits?","acceptedAnswer":{"@type":"Answer","text":"Client-side governance validates syntax, casing, and GA4 channel rules against the URLs and CSVs you supply. It does not crawl server-side redirects, strip tracking parameters via CDN rules, or sync live team databases across devices."}},{"@type":"Question","name":"Q10: How is ConvRank's UTM governance workflow an alternative to UTM.io and Terminus?","acceptedAnswer":{"@type":"Answer","text":"As a free client-side alternative to UTM.io ($19+/mo) and Terminus ($79+/mo), ConvRank enforces lowercase rules, GA4 channel validation, and bulk exports inside your browser without monthly subscriptions or cloud accounts."}}]}]}</script>
+<script src="/shared/layout-loader.js" defer></script>
+<style>
+:root{--cr-bg:#0F172A;--cr-surface:#1E293B;--cr-card:#182234;--cr-border:#334155;--cr-text:#F1F5F9;--cr-muted:#94A3B8;--cr-accent:#38BDF8;--cr-ok:#22C55E;--cr-warn:#F59E0B;--cr-err:#EF4444;--cr-radius:12px}
+html[data-theme="graphite"]{--cr-bg:#141416;--cr-surface:#1F2024;--cr-card:#18191D;--cr-border:#34363C;--cr-text:#F4F4F5;--cr-muted:#A1A1AA;--cr-accent:#60A5FA}
+html[data-theme="light"]{--cr-bg:#F8FAFC;--cr-surface:#FFFFFF;--cr-card:#FFFFFF;--cr-border:#CBD5E1;--cr-text:#0F172A;--cr-muted:#475569;--cr-accent:#0284C7}
+*,*::before,*::after{box-sizing:border-box}
+html,body,main,#article-main,#web-app-shell{overflow-x:clip;margin:0;padding:0;background:var(--cr-bg);color:var(--cr-text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
+a{color:var(--cr-accent);text-decoration:none}
+a:hover{text-decoration:underline}
+#article-main{width:100%;max-width:1200px;margin-inline:auto;padding:12px 16px 32px}
+#cr-breadcrumb{font-size:12.5px;color:var(--cr-muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.cr-hero-frosted{position:relative;border-radius:16px;padding:28px 24px;margin-bottom:18px;border:1px solid var(--cr-border);background:radial-gradient(circle at 15% 20%,rgba(56,189,248,.18),transparent 45%),radial-gradient(circle at 85% 80%,rgba(99,102,241,.16),transparent 45%),var(--cr-surface);overflow:hidden}
+.cr-hero-card{max-width:860px;background:rgba(15,23,42,.58);backdrop-filter:blur(12px);border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:20px 22px}
+html[data-theme="light"] .cr-hero-card{background:rgba(255,255,255,.78);border-color:rgba(15,23,42,.12)}
+.cr-hero-eyebrow{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--cr-accent);margin-bottom:6px}
+.cr-hero-frosted h1{margin:0 0 8px;font-size:clamp(24px,3.2vw,34px);line-height:1.2;letter-spacing:-.02em}
+.cr-hero-byline{margin:0 0 14px;font-size:13px;color:var(--cr-muted)}
+.hero-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.follow-lbl{font-size:12px;color:var(--cr-muted);font-weight:600;margin-right:2px}
+.social-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#0f172a;border:1px solid var(--cr-border);color:#94a3b8;transition:border-color .2s,color .2s}
+.social-icon-btn:hover{color:#f8fafc;border-color:#38bdf8}
+.social-icon-btn svg{width:17px;height:17px;fill:currentColor}
+.hero-divider{width:1px;height:24px;background:var(--cr-border);margin:0 4px}
+.btn-share{display:inline-flex;align-items:center;gap:6px;min-width:44px;min-height:44px;padding:0 14px;border-radius:10px;background:var(--cr-accent);color:#0F172A;border:0;font-weight:700;font-size:13px;cursor:pointer}
+#intro-bluf-tldr{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-radius);padding:18px;margin-bottom:16px}
+.tldr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.tldr-card{background:var(--cr-card);border:1px solid var(--cr-border);border-radius:10px;padding:12px 14px}
+.tldr-card strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--cr-accent);margin-bottom:4px}
+.tldr-card p{margin:0;font-size:13px;color:var(--cr-muted)}
+#h2-toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:12px;background:var(--cr-card);border:1px solid var(--cr-border);border-radius:10px}
+#h2-toc a{font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;background:var(--cr-bg);border:1px solid var(--cr-border);color:var(--cr-text)}
+#web-app-shell{width:100%;max-width:1400px;margin:0 auto 10px;box-sizing:border-box;min-height:clamp(560px,70vh,860px)}
+#web-app-shell iframe{width:100%;min-height:clamp(560px,70vh,860px);border:0;border-radius:12px;background:var(--cr-surface)}
+#client-privacy-note{font-size:12.5px;color:var(--cr-muted);margin:6px 0 22px;padding:10px 14px;border-left:3px solid var(--cr-accent);background:var(--cr-card);border-radius:0 8px 8px 0}
+#seo-article-body section{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-radius);padding:20px 22px;margin-bottom:16px}
+#seo-article-body h2{margin:0 0 10px;font-size:20px;line-height:1.3;color:var(--cr-text)}
+#seo-article-body h3{margin:14px 0 6px;font-size:15px;color:var(--cr-accent)}
+#seo-article-body p,#seo-article-body li{font-size:14.5px;color:var(--cr-text)}
+.table-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--cr-border);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
+th{background:var(--cr-card);color:var(--cr-muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+td:first-child,th:first-child{min-width:180px}
+pre{background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:12.5px;line-height:1.5;font-family:ui-monospace,Consolas,monospace;color:#E2E8F0}
+.cr-banner-slot{margin:20px 0;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;overflow:hidden;min-height:90px}
+.cr-banner-meta{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--cr-muted);padding:4px 12px;border-bottom:1px solid var(--cr-border);background:var(--cr-card)}
+.cr-banner-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;flex-wrap:wrap}
+.cr-ad-badge{background:var(--cr-accent);color:#0F172A;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.cr-banner-cta{background:var(--cr-accent);color:#0F172A;font-weight:700;font-size:13px;padding:10px 18px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center}
+#faq-section{margin:20px 0}
+#faq-section h2{font-size:20px;margin:0 0 12px}
+#faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+#faq-grid details{background:var(--cr-card);border:1px solid var(--cr-border);border-radius:10px}
+#faq-grid summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:600;font-size:13.5px;display:flex;justify-content:space-between;gap:8px;min-height:44px;align-items:center}
+#faq-grid summary::-webkit-details-marker{display:none}
+#faq-grid summary::after{content:"+";color:var(--cr-accent);font-size:16px;font-weight:700;flex-shrink:0}
+#faq-grid details[open] summary::after{content:"−"}
+#faq-grid p{margin:0;padding:8px 14px 12px;font-size:13px;color:var(--cr-muted);border-top:1px solid var(--cr-border)}
+#related-apps{margin:20px 0}
+#related-apps h2{font-size:18px;margin:0 0 10px}
+.related-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rel-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.rel-card strong{font-size:13px;color:var(--cr-text)}
+.rel-card span{font-size:12px;color:var(--cr-muted)}
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.72);z-index:200;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.open{display:flex}
+.modal-box{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:14px;padding:18px;max-width:460px;width:100%}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.modal-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-bg);color:var(--cr-text);font-size:13px;font-weight:600;cursor:pointer}
+@media (max-width:860px){.tldr-grid,#faq-grid{grid-template-columns:1fr}.related-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.related-grid{grid-template-columns:1fr}.cr-hero-frosted{padding:18px 14px}}
+@media print{.cr-banner-slot,.cr-print-hidden,#cr-article-share-btn,#shareFallbackModal{display:none!important}body{background:#fff;color:#000}}
+</style>
 </head>
 <body>
-  <div id="site-header"></div>
+<div id="site-header"></div>
+<main id="article-main">
+  <nav id="cr-breadcrumb" aria-label="Breadcrumb">
+    <a href="https://www.convrank.com/">Home</a> ›
+    <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a> ›
+    <span>UTM Campaign Link Builder Governance Studio</span>
+  </nav>
 
-  <main class="cr-wrap">
-    <nav id="cr-breadcrumb" aria-label="Breadcrumb" data-shell-slot="breadcrumb" class="cr-breadcrumb-bar">
-      <ol>
-        <li><a href="https://www.convrank.com/">Home</a></li>
-        <li><a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a></li>
-        <li aria-current="page">UTM Campaign Link Builder Governance Studio</li>
-      </ol>
-    </nav>
-
-    <header class="cr-hero">
+  <section id="hero-banner" class="cr-hero-frosted">
+    <div class="cr-hero-card">
+      <span class="cr-hero-eyebrow">ConvRank Free SEO Software • WEB-054 • v2.1</span>
       <h1>UTM Campaign Link Builder Governance Studio</h1>
-      <p style="margin:0;color:var(--muted);">Who this is for: Performance marketers, ad ops teams, and GA4 analysts standardizing campaign tracking links.</p>
-      <p class="cr-bluf"><strong>Bottom Line Up Front:</strong> Build lowercase, space-free UTM campaign URLs that map cleanly to Google Analytics 4 Default Channel Groupings instead of landing in <em>Unassigned</em>. Queue multiple links locally in your browser and export a 5-tab tracking workbook with zero server uploads.</p>
-    </header>
-
-    <section id="web-app-shell" aria-label="UTM Campaign Link Builder Governance Studio Workspace">
-      <div id="app-header">
-        <div class="app-brand">
-          <img src="/shared/convrank-logo.jpg" alt="ConvRank Logo" width="36" height="36">
-          <h2>UTM Campaign Link Builder Governance Studio</h2>
-          <span class="badge">v2.1</span>
-          <a href="https://www.convrank.com/all-tools-directory" class="badge no-print">All Tools</a>
-        </div>
-        <div class="toolbar no-print">
-          <select id="theme-select" aria-label="Select Theme">
-            <option value="dark">Soft Slate Dark</option>
-            <option value="graphite">Warm Graphite</option>
-            <option value="light">Daylight Light</option>
-          </select>
-          <button type="button" id="btn-voice" title="Read summary aloud">🔊 Read</button>
-          <button type="button" id="btn-handover" title="Toggle client handover view">👔 Client View</button>
-          <button type="button" id="btn-sample" class="btn-ok">Load Sample Data</button>
-          <button type="button" id="btn-reset">Reset</button>
-          <select id="export-select" aria-label="Export format">
-            <option value="">Export...</option>
-            <option value="csv">CSV (Google Sheets UTF-8)</option>
-            <option value="xlsx">5-Tab Workbook (.xlsx)</option>
-            <option value="json">Governance JSON</option>
-            <option value="doc">Report (.doc)</option>
-            <option value="pdf">Print / PDF</option>
-          </select>
-          <button type="button" id="cr-share-btn" class="btn-share" data-cr-share aria-label="Share this tool">📤 Share</button>
-        </div>
-        <div style="width:100%;display:flex;align-items:center;gap:.65rem;">
-          <div class="progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="audit-progress-wrap">
-            <div class="progress-bar" id="audit-progress-bar"></div>
-          </div>
-          <span id="audit-stage-label" style="font-size:.75rem;color:var(--muted);white-space:nowrap;">0% • Ready</span>
-        </div>
+      <p class="cr-hero-byline">By <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> (16+ Years in SEO) • Last Verified: 2026-12-28 • Free Online ($0 • Unlocked)</p>
+      <div class="hero-actions">
+        <span class="follow-lbl">Follow:</span>
+        <a class="social-icon-btn" href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Facebook"><svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+        <a class="social-icon-btn" href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a class="social-icon-btn" href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg></a>
+        <a class="social-icon-btn" href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Telegram"><svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
+        <span class="hero-divider" aria-hidden="true"></span>
+        <button id="cr-article-share-btn" data-cr-share type="button" class="btn-share" aria-label="Share article">📤 Share</button>
       </div>
+    </div>
+  </section>
 
-      <div class="app-body">
-        <details class="acc" id="about-app-accordion">
-          <summary>About this Web App (Problem &amp; How This Helps)</summary>
-          <p style="margin:.6rem 0 0;color:var(--muted);">Inconsistent UTM tags (mixed capitals, spaces, invented mediums) send paid and email traffic straight into GA4's <em>Unassigned</em> channel. This browser-only governance studio normalizes parameters automatically, validates GA4 Default Channel Groupings, and exports clean bulk tracking sheets.</p>
-        </details>
+  <section id="intro-bluf-tldr">
+    <p style="margin:0;font-size:15px"><strong>BLUF:</strong> Messy campaign tracking links silently drain attribution accuracy in Google Analytics 4. This guide pairs practical UTM governance rules with a free, browser-only <strong>UTM Campaign Link Builder Governance Studio</strong> — a lightweight alternative to UTM.io and Terminus for teams that want clean lowercase tagging, GA4 channel validation, and bulk exports without monthly SaaS fees.</p>
+    <div class="tldr-grid">
+      <div class="tldr-card"><strong>1. Problem</strong><p>Mixed capitals, spaces, and ad-hoc <code>utm_medium</code> labels push paid and social clicks into GA4 "Unassigned" buckets.</p></div>
+      <div class="tldr-card"><strong>2. Scan</strong><p>Run the embedded studio below to normalize tags, match GA4 Default Channel Grouping, and audit CSV imports locally.</p></div>
+      <div class="tldr-card"><strong>3. Answer</strong><p>Export validated, formula-safe bulk UTM sheets (.csv, .xlsx, .json, .pdf, .docx) ready for ad ops and reporting.</p></div>
+    </div>
+  </section>
 
-        <details class="acc" id="guide-123-accordion">
-          <summary>Quick Start: 1-2-3 Step-by-Step Guide</summary>
-          <ol style="margin:.6rem 0 0;padding-left:1.25rem;color:var(--muted);">
-            <li>Enter your destination URL along with <code>utm_source</code>, <code>utm_medium</code>, and <code>utm_campaign</code>.</li>
-            <li>Verify that the <strong>GA4 Channel Grouping</strong> badge matches a valid channel (e.g. Paid Search, Email, Paid Social).</li>
-            <li>Click <strong>Copy UTM URL</strong> or <strong>Add to Bulk Queue</strong>, then export your 5-tab sheet.</li>
-          </ol>
-        </details>
+  <nav id="h2-toc" aria-label="Article Sections">
+    <a href="#module-spec">Module Spec</a>
+    <a href="#benefits-problems">Benefits &amp; Solutions</a>
+    <a href="#competitor-comparison">Alternatives</a>
+    <a href="#architecture-diagram">Workflow Diagram</a>
+    <a href="#worked-example">Worked Example</a>
+    <a href="#checklist">5-Step Checklist</a>
+    <a href="#methodology">Methodology &amp; Workbook</a>
+    <a href="#benchmarks">Benchmarks</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <a href="#glossary">Glossary</a>
+  </nav>
 
-        <div class="grid-2">
-          <div class="card">
-            <h3 style="margin:0 0 .55rem;font-size:1rem;">1. Campaign Link Builder (Auto-Normalized)</h3>
-            <div class="field" style="margin-bottom:.5rem;">
-              <label for="inp-url">Destination URL</label>
-              <input type="text" id="inp-url" class="mono" value="https://www.convrank.com/seo-software-hub">
-            </div>
-            <div class="grid-2">
-              <div class="field"><label for="inp-source">utm_source *</label><input type="text" id="inp-source" value="google" placeholder="e.g. google, linkedin, newsletter"></div>
-              <div class="field"><label for="inp-medium">utm_medium *</label><input type="text" id="inp-medium" value="cpc" placeholder="e.g. cpc, email, paid_social"></div>
-              <div class="field"><label for="inp-campaign">utm_campaign *</label><input type="text" id="inp-campaign" value="q4-launch-promo" placeholder="e.g. q4-launch-promo"></div>
-              <div class="field"><label for="inp-term">utm_term (optional)</label><input type="text" id="inp-term" placeholder="e.g. seo-audit"></div>
-              <div class="field"><label for="inp-content">utm_content (optional)</label><input type="text" id="inp-content" placeholder="e.g. banner-a"></div>
-              <div class="field">
-                <label for="sel-sep">Word Separator</label>
-                <select id="sel-sep">
-                  <option value="-">Hyphen (-)</option>
-                  <option value="_">Underscore (_)</option>
-                </select>
-              </div>
-            </div>
-            <div style="margin-top:.65rem;display:flex;flex-wrap:wrap;gap:.5rem;">
-              <button type="button" id="btn-add-queue" class="btn-primary">Add to Bulk Queue</button>
-              <button type="button" id="btn-copy-url">Copy UTM URL</button>
-            </div>
-          </div>
+  <section id="web-app-shell" style="width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;min-height:clamp(560px,70vh,860px);">
+    <iframe src="/apps/utm-campaign-link-builder-governance-studio.html" title="ConvRank UTM Campaign Link Builder Governance Studio" loading="lazy" style="width:100%;min-height:clamp(560px,70vh,860px);border:0;border-radius:12px;"></iframe>
+  </section>
 
-          <div class="card">
-            <h3 style="margin:0 0 .45rem;font-size:.95rem;">Validated UTM URL Output</h3>
-            <pre id="utm-out" class="mono" style="margin:0 0 .75rem;padding:.75rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;white-space:pre-wrap;min-height:84px;"></pre>
-            <div class="grid-2">
-              <div class="card" style="background:var(--surface);">
-                <div class="kpi-lbl">GA4 Default Channel</div>
-                <div class="kpi-val" id="kpi-channel" style="font-size:1.2rem;">—</div>
-              </div>
-              <div class="card" style="background:var(--surface);">
-                <div class="kpi-lbl">Governance Status</div>
-                <div id="kpi-status" style="margin-top:.35rem;"><span class="badge badge-ok">Clean</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
+  <p id="client-privacy-note">100% client-side execution — zero server uploads. All URL parsing and CSV audits stay inside your browser memory. Need hands-on SEO help or custom analytics tooling? See <a href="/custom-builds-compliance-consulting?ref=utm-campaign-link-builder-governance-studio">SEO Services</a>.</p>
 
-        <div class="grid-4">
-          <div class="card"><div class="kpi-lbl">Governance Score</div><div class="kpi-val" id="kpi-score">100/100</div></div>
-          <div class="card"><div class="kpi-lbl">Queued Links</div><div class="kpi-val" id="kpi-queued">0</div></div>
-          <div class="card"><div class="kpi-lbl">Valid GA4 Channels</div><div class="kpi-val" id="kpi-valid">0</div></div>
-          <div class="card"><div class="kpi-lbl">Unassigned Warnings</div><div class="kpi-val" id="kpi-warn">0</div></div>
-        </div>
-
-        <div class="card">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.6rem;">
-            <h3 style="margin:0;font-size:1rem;">Bulk UTM Link Queue (Saved in Browser)</h3>
-            <button type="button" id="btn-clear-queue">Clear Queue</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Source / Medium</th>
-                  <th>Campaign</th>
-                  <th>GA4 Channel</th>
-                  <th>Tagged URL</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="queue-tbody">
-                <tr><td colspan="5" style="text-align:center;color:var(--muted);padding:1.25rem;">Click <strong>Add to Bulk Queue</strong> or <strong>Load Sample Data</strong> to build your sheet.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div id="app-footer">
-        <div class="grid-2">
-          <div>
-            <strong>Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> • Powered by ConvRank</strong>
-            <p style="margin:.3rem 0 0;color:var(--muted);font-size:.875rem;">Every marketing team needs standardized UTM links to protect GA4 attribution. Questions about fixing Unassigned traffic? Message me on Telegram.</p>
-          </div>
-          <div class="social-row">
-            <a href="https://t.me/convrank" target="_blank" rel="noopener">Telegram</a>
-            <a href="https://www.facebook.com/convrank" target="_blank" rel="noopener">Facebook</a>
-            <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://x.com/convrank" target="_blank" rel="noopener">X</a>
-            <button type="button" id="btn-tip">❤️ Love this App?</button>
-          </div>
-        </div>
-        <div id="tip-box" class="card handover-hide" style="border-color:var(--accent);">
-          <strong>Support ConvRank (Free Tool)</strong> — Help keep this tool free with zero paywalls:
-          <a href="https://wise.com/pay/me/convrank" target="_blank" rel="noopener" style="margin-left:.5rem;">Tip via Wise ($5/$10)</a> •
-          <a href="https://t.me/sebugero" target="_blank" rel="noopener">Custom App Inquiry</a>
-        </div>
-        <div style="font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;">
-          <span>Last Updated: 2026-12-18 • Always test tagged links in GA4 Realtime before launching paid ads.</span>
-          <span>Partner Disclosure: Monetag Publisher Platform • <a href="https://www.convrank.com/privacy-policy">Privacy</a> • <a href="https://www.convrank.com/terms-of-service">Terms</a></span>
-        </div>
-      </div>
-    </section>
-
-    <article id="content-guide">
-      <h2>Prevent Unassigned Traffic in GA4 With Standardized UTM Governance</h2>
-      <p>Google Analytics 4 evaluates <code>utm_source</code> and <code>utm_medium</code> against strict, case-sensitive rules. Even a single capital letter like <code>CPC</code> or a custom label like <code>email_blast</code> can push paid sessions into <em>Unassigned</em>.</p>
-
-      <h3>What Is the Problem?</h3>
-      <p>When multiple teammates build campaign links manually in spreadsheets, duplicate sources (<code>Facebook</code>, <code>fb</code>, <code>meta</code>) split reporting across rows and hide true campaign ROI.</p>
-
-      <h3>How This Web App Solves It</h3>
-      <p>UTM Campaign Link Builder Governance Studio normalizes every tag to lowercase with consistent separators, validates each pair against GA4 Default Channel Groupings, and exports a clean 5-tab tracking sheet locally in your browser.</p>
-
-      <h3>Objective Tool Comparison Matrix</h3>
-      <p>This web app is an alternative to Google Campaign URL Builder (basic), UTM.io ($19+/mo), and Terminus ($79+/mo).</p>
+  <article id="seo-article-body">
+    <section id="module-spec">
+      <h2>Function Specification &amp; Core Modules</h2>
+      <p>The embedded studio is built as a zero-backend deterministic engine. Every transformation executes via the browser's native <code>new URL()</code> API, which preserves existing query parameters and anchor fragments without fragile string concatenation.</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Capability</th><th>ConvRank Studio (Free)</th><th>Google URL Builder</th><th>UTM.io / Terminus</th></tr></thead>
+          <thead><tr><th>Module</th><th>Key Inputs</th><th>Logic &amp; Governance</th><th>Output</th></tr></thead>
           <tbody>
-            <tr><td>Auto Lowercase &amp; Separator Rules</td><td>✓</td><td>✕</td><td>✓</td></tr>
-            <tr><td>GA4 Channel Grouping Validator</td><td>✓</td><td>✕</td><td>✓</td></tr>
-            <tr><td>Bulk Queue + 5-Tab XLSX Export</td><td>✓</td><td>✕</td><td>Paid</td></tr>
-            <tr><td>Cloud Shortener / Team DB</td><td>✕</td><td>✕</td><td>✓</td></tr>
+            <tr><td>Single &amp; Bulk Link Builder</td><td>Destination URL, <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_term</code>, <code>utm_content</code></td><td>Auto-lowercase, space-to-hyphen normalization, native <code>new URL()</code> builder</td><td>Validated final URL with preserved <code>?query</code> and <code>#hash</code></td></tr>
+            <tr><td>GA4 Channel Matcher</td><td>Normalized source and medium tokens</td><td>Deterministic regex matching against <a href="https://support.google.com/analytics/answer/9756891" target="_blank" rel="noopener">GA4 Default Channel Grouping</a></td><td>Channel label + Valid / Warning / Unassigned Risk badge</td></tr>
+            <tr><td>GA4 CSV Ingestion</td><td>Exported GA4 Traffic Acquisition CSV/TSV</td><td>100% browser-only FileReader parser with bulk undo stack</td><td>Audited table flagging case splits and typos</td></tr>
+            <tr><td>Export &amp; Vault Engine</td><td>Filtered governance rows &amp; optional passphrase</td><td>RFC 4180 CSV escaping, leading <code>=+-@</code> neutralization, UTF-8 BOM, SHA-256 fingerprint</td><td>Downloadable .csv, .xlsx, .json, .pdf, and .docx reports</td></tr>
           </tbody>
         </table>
       </div>
+    </section>
 
-      <h3>Methodology, Standards &amp; Official References</h3>
-      <ul>
-        <li><a href="https://support.google.com/analytics/answer/9756891" target="_blank" rel="noopener">Google Analytics 4: Default Channel Grouping Rules</a></li>
-        <li><a href="https://www.convrank.com/methodology-verification">ConvRank Verification Methodology</a></li>
-      </ul>
-    </article>
-
-    <section aria-labelledby="faq-heading" style="margin-top:2rem;">
-      <h2 id="faq-heading">Frequently Asked Questions</h2>
-      <div id="faq-grid">
-        <details class="acc"><summary>Why do inconsistent UTM tags (mixed capitals, spaces) send campaign traffic into GA4 Unassigned?</summary><p>GA4 Default Channel Grouping rules are case-sensitive and strict; use the studio to normalize casing and spaces and validate every link against GA4 channel rules.</p></details>
-        <details class="acc"><summary>How can marketing teams generate bulk UTM campaign links without manual spreadsheet typos?</summary><p>Enter your destination URL, utm_source, utm_medium, utm_campaign, utm_term, and utm_content to build and queue validated tagged URLs cleanly.</p></details>
-        <details class="acc"><summary>Can I audit an existing GA4 Traffic Acquisition CSV to spot broken UTM naming conventions?</summary><p>Yes. Export your CSV from GA4 and review casing/medium naming locally inside your browser with zero server uploads.</p></details>
-        <details class="acc"><summary>Does the UTM governance engine work offline without an internet connection?</summary><p>Yes. It uses a deterministic offline URL parser and GA4 channel matcher inside your browser.</p></details>
-        <details class="acc"><summary>Can international marketing teams translate the UTM builder and governance rules?</summary><p>Yes. Clean UTF-8 HTML structure works with browser translation tools across the UI, guide, and FAQs.</p></details>
-        <details class="acc"><summary>What formats can I export my bulk UTM tracking sheet into?</summary><p>Export Bulk UTM CSVs, Governance JSON, Excel (.xlsx 5-tab workbook), PDF, and Word (.doc) files.</p></details>
-        <details class="acc"><summary>How do I keep custom team naming rules saved locally?</summary><p>Your campaign link queue and normalized rules are saved locally in browser localStorage with zero server uploads.</p></details>
-        <details class="acc"><summary>Can I switch between Light and Dark modes while building campaign links?</summary><p>Yes. Use the 3-theme switcher (Soft Slate Dark, Warm Graphite, Daylight Light) in the app bar.</p></details>
-        <details class="acc"><summary>How fast can I copy a single validated UTM link for an ad campaign?</summary><p>Click Copy UTM URL as soon as your link passes GA4 Channel Grouping validation.</p></details>
-        <details class="acc"><summary>How can I share the UTM governance studio with my ad ops team?</summary><p>Use the native Share button in the app bar or footer to send the link in one tap.</p></details>
+    <section id="benefits-problems">
+      <h2>Why UTM Governance Matters: Benefits, Problems &amp; Solutions</h2>
+      <p>When multiple marketers, agencies, or contractors tag campaigns independently, small formatting habits compound into unusable attribution reports. Establishing strict guardrails before links go live prevents weeks of retroactive spreadsheet cleanup.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Common Problem</th><th>Operational Impact</th><th>Governance Solution</th></tr></thead>
+          <tbody>
+            <tr><td>Mixed casing (<code>Facebook</code> vs. <code>facebook</code>)</td><td>GA4 splits one channel into multiple rows, skewing ROAS comparisons.</td><td>Enforce automatic lowercase transformation on all parameter values prior to export.</td></tr>
+            <tr><td>Unapproved medium labels (<code>boosted</code>, <code>social_ad</code>)</td><td>Traffic falls into "Unassigned" and disappears from channel-level dashboards.</td><td>Validate every <code>utm_medium</code> against standard GA4 channel definitions before launch.</td></tr>
+            <tr><td>Spaces in campaign names</td><td>Encoded as <code>%20</code> or <code>+</code> inconsistently across ad managers and email clients.</td><td>Convert whitespace into single hyphens automatically inside the studio.</td></tr>
+            <tr><td>Formula injection in shared sheets</td><td>Exported CSVs with leading <code>=</code> or <code>+</code> trigger errors or security warnings in Excel.</td><td>Escape cells per RFC 4180 and neutralize dangerous leading characters with a UTF-8 BOM.</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <section aria-label="Related SEO Tools" id="related-apps">
-      <a class="card" href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper"><strong>GBP &amp; Local SEO Mentor</strong><br><span style="color:var(--muted);font-size:.82rem;">Optimize local profiles &amp; categories</span></a>
-      <a class="card" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro"><strong>GTM Studio Mentor</strong><br><span style="color:var(--muted);font-size:.82rem;">Tag Manager audits &amp; event specs</span></a>
-      <a class="card" href="https://www.convrank.com/seo-software-hub"><strong>SEO Software Hub</strong><br><span style="color:var(--muted);font-size:.82rem;">Browse all tools in the hub →</span></a>
+    <section id="competitor-comparison">
+      <h2>ConvRank vs. Popular UTM Builder Alternatives</h2>
+      <p>Choosing a campaign tagging workflow depends on team size and budget. Free single-link builders lack bulk governance, while cloud SaaS platforms charge recurring seats for features many lean teams can run locally. For a broader overview, visit our <a href="https://www.convrank.com/compare-saas-alternatives">SaaS alternatives directory</a>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Capability</th><th>ConvRank (WEB-054)</th><th>Google Campaign URL Builder</th><th>UTM.io</th><th>Terminus</th></tr></thead>
+          <tbody>
+            <tr><td>Pricing</td><td>$0 Free Online (Unlocked)</td><td>$0 Free</td><td>$19+/mo</td><td>$79+/mo</td></tr>
+            <tr><td>Lowercase &amp; Hyphen Rules</td><td>Built-in automated</td><td>Manual only</td><td>Yes (cloud)</td><td>Yes (cloud)</td></tr>
+            <tr><td>GA4 Channel Validation</td><td>Live deterministic check</td><td>No</td><td>Partial</td><td>Yes</td></tr>
+            <tr><td>Bulk Builder &amp; CSV Audit</td><td>Yes (browser-only)</td><td>No (single URL)</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Shared Cloud Shortener</td><td>No (local-first)</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
-  </main>
 
-  <div id="site-footer"></div>
-  <div id="cr-toast" role="status" aria-live="polite"></div>
+    <section id="architecture-diagram">
+      <h2>How the Governance Pipeline Works</h2>
+      <p>Every URL passes through four predictable stages before entering your ad platform or email scheduler. Keeping normalization and regex classification decoupled ensures you can inspect the exact reason a link was flagged.</p>
+      <svg viewBox="0 0 760 120" width="100%" height="120" role="img" aria-label="4-stage UTM governance flow diagram" style="background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:10px;margin-top:8px">
+        <rect x="16" y="24" width="160" height="72" rx="10" fill="var(--cr-surface)" stroke="#38BDF8" stroke-width="1.5"/>
+        <text x="96" y="54" text-anchor="middle" fill="var(--cr-text)" font-size="13" font-weight="700">1. Raw Input</text>
+        <text x="96" y="74" text-anchor="middle" fill="var(--cr-muted)" font-size="11">URL / Paste / GA4 CSV</text>
+        <path d="M180 60 L204 60" stroke="#38BDF8" stroke-width="2"/>
+        <rect x="208" y="24" width="160" height="72" rx="10" fill="var(--cr-surface)" stroke="#818CF8" stroke-width="1.5"/>
+        <text x="288" y="54" text-anchor="middle" fill="var(--cr-text)" font-size="13" font-weight="700">2. Normalize</text>
+        <text x="288" y="74" text-anchor="middle" fill="var(--cr-muted)" font-size="11">lowercase + hyphens</text>
+        <path d="M372 60 L396 60" stroke="#818CF8" stroke-width="2"/>
+        <rect x="400" y="24" width="160" height="72" rx="10" fill="var(--cr-surface)" stroke="#F59E0B" stroke-width="1.5"/>
+        <text x="480" y="54" text-anchor="middle" fill="var(--cr-text)" font-size="13" font-weight="700">3. GA4 Regex</text>
+        <text x="480" y="74" text-anchor="middle" fill="var(--cr-muted)" font-size="11">Channel Group Check</text>
+        <path d="M564 60 L588 60" stroke="#22C55E" stroke-width="2"/>
+        <rect x="592" y="24" width="152" height="72" rx="10" fill="var(--cr-surface)" stroke="#22C55E" stroke-width="1.5"/>
+        <text x="668" y="54" text-anchor="middle" fill="var(--cr-text)" font-size="13" font-weight="700">4. Safe Export</text>
+        <text x="668" y="74" text-anchor="middle" fill="var(--cr-muted)" font-size="11">CSV / XLSX / JSON</text>
+      </svg>
+    </section>
 
-  <script>
-  (() => {
-    'use strict';
-    const SAMPLE_QUEUE = [
-      { src:'google', med:'cpc', camp:'q4-seo-audit', term:'seo-tool', cont:'rsa-a', ch:'Paid Search', url:'https://www.convrank.com/seo-software-hub?utm_source=google&utm_medium=cpc&utm_campaign=q4-seo-audit&utm_term=seo-tool&utm_content=rsa-a' },
-      { src:'newsletter', med:'email', camp:'weekly-digest', term:'', cont:'header-cta', ch:'Email', url:'https://www.convrank.com/seo-software-hub?utm_source=newsletter&utm_medium=email&utm_campaign=weekly-digest&utm_content=header-cta' },
-      { src:'linkedin', med:'paid_social', camp:'b2b-launch', term:'', cont:'carousel-1', ch:'Paid Social', url:'https://www.convrank.com/seo-software-hub?utm_source=linkedin&utm_medium=paid_social&utm_campaign=b2b-launch&utm_content=carousel-1' }
-    ];
+    <section id="worked-example">
+      <h2>Worked Example &amp; Copy-Paste Normalization Snippet</h2>
+      <p>Consider a landing page URL that already carries a referral parameter and an anchor link: <code>https://www.example.com/pricing?ref=nav#top</code>. Naive string concatenation produces broken links with two question marks. Using the native URL API preserves the full structure cleanly.</p>
+      <pre><code>// Safe UTM builder using the native browser URL API (no duplicate ? or broken #hash)
+function buildCleanUtm(rawUrl, params) {
+  const url = new URL(rawUrl.startsWith('http') ? rawUrl : 'https://' + rawUrl);
+  Object.entries(params).forEach(([key, val]) => {
+    if (!val) return;
+    const clean = String(val).trim().toLowerCase().replace(/\s+/g, '-');
+    url.searchParams.set('utm_' + key, clean);
+  });
+  return url.toString();
+}
 
-    const state = { queue: [], cur: null };
-    const $ = id => document.getElementById(id);
-    const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    const toast = msg => {
-      const t = $('cr-toast'); if (!t) return;
-      t.textContent = msg; t.style.display = 'block';
-      clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = 'none', 2600);
-    };
-    const setProgress = (pct, label) => {
-      const b = $('audit-progress-bar'), w = $('audit-progress-wrap'), l = $('audit-stage-label');
-      if (b) b.style.width = `${pct}%`;
-      if (w) w.setAttribute('aria-valuenow', String(pct));
-      if (l) l.textContent = `${pct}% • ${label}`;
-    };
+// Example output:
+// https://www.example.com/pricing?ref=nav&amp;utm_source=facebook&amp;utm_medium=paid_social&amp;utm_campaign=q1-launch#top</code></pre>
+      <p>Notice how <code>ref=nav</code> remains intact and <code>#top</code> stays at the very end, strictly complying with <a href="https://datatracker.ietf.org/doc/html/rfc3986" target="_blank" rel="noopener">RFC 3986 URI syntax</a>.</p>
+    </section>
 
-    const normalize = (val, sep) => val.trim().toLowerCase().replace(/\s+/g, sep).replace(/[^a-z0-9._-]/g, '');
+    <section id="checklist">
+      <h2>5-Step Non-Technical Launch Checklist</h2>
+      <ol>
+        <li><strong>Confirm the final landing page:</strong> Load the destination URL in an incognito window to ensure it does not 301-redirect in a way that strips query strings.</li>
+        <li><strong>Use approved lowercase tokens:</strong> Stick to your team's standard <code>utm_source</code> and <code>utm_medium</code> list so GA4 groups sessions properly.</li>
+        <li><strong>Name campaigns descriptively:</strong> Include timeframe and offer in <code>utm_campaign</code> (for example, <code>2026-q1-webinar</code>) separated by hyphens.</li>
+        <li><strong>Validate before scheduling:</strong> Paste your link list into the studio above and resolve every "Unassigned Risk" badge before uploading ads.</li>
+        <li><strong>Archive the exported sheet:</strong> Save the CSV or Excel workbook alongside your campaign brief so future analysts can decode historical performance.</li>
+      </ol>
+    </section>
 
-    const getGA4Channel = (src, med) => {
-      const m = med.toLowerCase(), s = src.toLowerCase();
-      if (/^(cpc|ppc|paidsearch|paid_search|paid-search)$/.test(m)) return 'Paid Search';
-      if (/^(paid_social|paid-social|paidsocial|social_paid)$/.test(m) || (/(facebook|meta|instagram|linkedin|tiktok)/.test(s) && /cpc|paid/.test(m))) return 'Paid Social';
-      if (/^(email|e-mail|e_mail|newsletter)$/.test(m)) return 'Email';
-      if (/^(organic_social|social|social-network|social_media)$/.test(m)) return 'Organic Social';
-      if (/^(display|banner|cpm)$/.test(m)) return 'Display';
-      if (/^(affiliate|aff)$/.test(m)) return 'Affiliates';
-      if (/^(referral)$/.test(m)) return 'Referral';
-      if (/^(sms|text)$/.test(m)) return 'SMS';
-      return 'Unassigned';
-    };
+    <section id="methodology">
+      <h2>Methodology, Companion Workbook &amp; Verification Scope</h2>
+      <p>All governance rules in this article align with Google's official documentation on <a href="https://support.google.com/analytics/answer/10917952" target="_blank" rel="noopener">GA4 campaign URL builders</a> and our internal <a href="https://www.convrank.com/methodology-verification">ConvRank methodology &amp; verification</a> standard. Exported workbooks organize URLs, source/medium tokens, detected GA4 channels, validation statuses, and normalized final links into flat, pivot-ready columns.</p>
+      <p><strong>Limitations &amp; Verification Scope (Last Verified: 2026-12-28):</strong> This studio evaluates URL syntax and channel regex rules client-side. It does not inspect live server redirect chains, override CDN parameter-stripping rules, or provide a hosted link-shortening database across remote devices. For multi-brand workflows, see our <a href="https://www.convrank.com/industry-use-cases-workflows">industry use cases &amp; workflows</a>.</p>
+      <h3>Author Bio &amp; Changelog</h3>
+      <p>Written and maintained by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a>, Senior Technical SEO Specialist with 16+ years of hands-on experience across enterprise SaaS, multi-location home services, and e-commerce analytics. <strong>Changelog (2026-12-28):</strong> Verified v2.1 iframe embed isolation, GA4 Default Channel Grouping regex checks, and formula-safe CSV exports.</p>
+    </section>
 
-    const buildCurrent = () => {
-      const sep = $('sel-sep').value || '-';
-      const baseRaw = ($('inp-url').value || 'https://www.convrank.com/').trim();
-      const src = normalize($('inp-source').value, sep);
-      const med = normalize($('inp-medium').value, sep);
-      const camp = normalize($('inp-campaign').value, sep);
-      const term = normalize($('inp-term').value, sep);
-      const cont = normalize($('inp-content').value, sep);
+    <section id="benchmarks">
+      <h2>Practical Governance Benchmarks</h2>
+      <p>In accounts managing paid social, paid search, and newsletter sends simultaneously, small naming errors usually account for 12% to 28% of "Unassigned" or fragmented campaign rows. Teams that enforce lowercase hyphenated templates typically reduce manual reporting cleanup to under 15 minutes per week.</p>
+    </section>
 
-      let u;
-      try { u = new URL(baseRaw.startsWith('http') ? baseRaw : `https://${baseRaw}`); }
-      catch { $('utm-out').textContent = 'Invalid destination URL'; state.cur = null; return; }
-      if (src) u.searchParams.set('utm_source', src);
-      if (med) u.searchParams.set('utm_medium', med);
-      if (camp) u.searchParams.set('utm_campaign', camp);
-      if (term) u.searchParams.set('utm_term', term);
-      if (cont) u.searchParams.set('utm_content', cont);
+    <section id="troubleshooting">
+      <h2>Common Troubleshooting Scenarios</h2>
+      <p>If a properly tagged link still shows up as Direct or Unassigned in GA4, check three common culprits: (1) an internal link on your own website accidentally carries UTM tags, overwriting the original session source; (2) a server-side 301 redirect drops the query string during canonicalization; or (3) your email platform wraps links and double-encodes the <code>&amp;</code> delimiter.</p>
+    </section>
 
-      const ch = (src && med) ? getGA4Channel(src, med) : 'Unassigned';
-      const ok = ch !== 'Unassigned' && Boolean(camp);
-      state.cur = { src, med, camp, term, cont, ch, url: u.toString() };
+    <section id="glossary">
+      <h2>Quick Glossary &amp; Official Citations</h2>
+      <ul>
+        <li><strong>UTM Parameters:</strong> Five standard query-string tags (<code>source</code>, <code>medium</code>, <code>campaign</code>, <code>term</code>, <code>content</code>) appended to URLs to track marketing attribution.</li>
+        <li><strong>GA4 Default Channel Grouping:</strong> Rule-based categories (Paid Search, Paid Social, Email, Organic Search, Unassigned) that Google Analytics uses to organize incoming traffic.</li>
+        <li><strong>RFC 4180 CSV Escaping:</strong> Standard formatting rule that wraps commas, quotes, and newlines inside double quotes to prevent broken spreadsheet columns.</li>
+        <li><strong>Official References:</strong> <a href="https://support.google.com/analytics/answer/9756891" target="_blank" rel="noopener">GA4 Default Channel Grouping</a>, <a href="https://support.google.com/analytics/answer/10917952" target="_blank" rel="noopener">GA4 Campaign URLs</a>, <a href="https://datatracker.ietf.org/doc/html/rfc3986" target="_blank" rel="noopener">IETF RFC 3986 URI Syntax</a>, <a href="https://www.convrank.com/privacy-policy">ConvRank Privacy Policy</a>, <a href="https://www.convrank.com/terms-of-service">Terms of Service</a>.</li>
+      </ul>
+    </section>
+  </article>
 
-      $('utm-out').textContent = state.cur.url;
-      $('kpi-channel').textContent = ch;
-      $('kpi-status').innerHTML = ok ? '<span class="badge badge-ok">GA4 Compliant</span>' : '<span class="badge badge-warn">Check Medium / Campaign</span>';
-      $('kpi-score').textContent = ok ? '100/100' : '65/100';
-      setProgress(100, ok ? `Validated (${ch})` : 'Needs review');
-    };
+  <div id="cr-sponsor-strip" class="cr-banner-slot cr-print-hidden" role="complementary" aria-label="Sponsored Banner">
+    <div class="cr-banner-meta">SPONSORED • Monetag Direct Link #12470872</div>
+    <div class="cr-banner-inner">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="cr-ad-badge">AD</span>
+        <div>
+          <div style="font-weight:700;font-size:14px">Scale Your Campaign Tracking &amp; Monetization</div>
+          <div style="font-size:12px;color:var(--cr-muted)">Explore partner offers curated for digital marketers and site owners.</div>
+        </div>
+      </div>
+      <a class="cr-banner-cta" href="https://uplcm.com/4/12470872" target="_blank" rel="nofollow sponsored noopener">Open Offer →</a>
+    </div>
+  </div>
 
-    const saveQueue = () => { try { localStorage.setItem('cr_utm_queue', JSON.stringify(state.queue)); } catch {} };
-    const loadQueue = () => { try { state.queue = JSON.parse(localStorage.getItem('cr_utm_queue') || '[]') || []; } catch { state.queue = []; } };
+  <section id="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <div id="faq-grid">
+      <details><summary>Q1: What is the difference between a UTM taxonomy and simple URL tagging?</summary><p>Simple URL tagging appends parameters ad hoc for a single campaign, while a UTM taxonomy defines approved lowercase values, delimiter rules, and channel mappings across your entire marketing team so historical data stays comparable.</p></details>
+      <details><summary>Q2: Why does inconsistent capitalization fragment attribution in GA4 reports?</summary><p>GA4 treats parameter values as case-sensitive strings. Sending traffic with Facebook, facebook, and FACEBOOK creates three separate rows in Traffic Acquisition reports and splits conversion totals.</p></details>
+      <details><summary>Q3: What percentage of campaign sessions typically fall into Unassigned when teams lack governance?</summary><p>In multi-channel accounts without automated naming checks, roughly 12% to 28% of tagged campaign sessions commonly land in Unassigned or split across duplicate source/medium rows due to typos and unapproved medium labels.</p></details>
+      <details><summary>Q4: Which utm_medium values map cleanly to GA4 Default Channel Grouping?</summary><p>Reliable values include cpc or ppc for Paid Search, paid_social for Paid Social, email or newsletter for Email, display or cpm for Display, referral for Referral, and affiliate for Affiliates.</p></details>
+      <details><summary>Q5: How do existing query parameters and hash fragments affect UTM appending?</summary><p>If you concatenate ?utm_source= manually onto a URL that already contains ?ref=nav#top, the link breaks. Using the native JavaScript new URL() API inserts UTM parameters safely before the #hash fragment while preserving existing query strings.</p></details>
+      <details><summary>Q6: Why should hyphens replace spaces in utm_campaign and utm_content values?</summary><p>Spaces encode inconsistently as %20 or + across ad platforms and email clients. Using single hyphens keeps campaign identifiers readable in reports and prevents regex matching mismatches.</p></details>
+      <details><summary>Q7: Why do spreadsheets corrupt exported CSV tracking sheets containing special characters?</summary><p>Spreadsheet tools interpret values starting with =, +, -, or @ as executable formulas. Neutralizing those leading characters and prepending a UTF-8 BOM ensures clean, safe imports across Excel and Google Sheets.</p></details>
+      <details><summary>Q8: Can email service providers break UTM links with automated link-wrapping?</summary><p>Yes. Some email platforms overwrite or double-encode query strings when tracking clicks. Always send a test email and verify the resolved destination URL in an incognito browser tab before scheduling a broadcast.</p></details>
+      <details><summary>Q9: What limitations apply to client-side UTM governance audits?</summary><p>Client-side governance validates syntax, casing, and GA4 channel rules against the URLs and CSVs you supply. It does not crawl server-side redirects, strip tracking parameters via CDN rules, or sync live team databases across devices.</p></details>
+      <details><summary>Q10: How is ConvRank's UTM governance workflow an alternative to UTM.io and Terminus?</summary><p>As a free client-side alternative to UTM.io ($19+/mo) and Terminus ($79+/mo), ConvRank enforces lowercase rules, GA4 channel validation, and bulk exports inside your browser without monthly subscriptions or cloud accounts.</p></details>
+    </div>
+  </section>
 
-    const renderQueue = () => {
-      const tbody = $('queue-tbody'); if (!tbody) return;
-      const frag = document.createDocumentFragment();
-      if (!state.queue.length) {
-        const tr = document.createElement('tr');
-        tr.innerHTML = '<td colspan="5" style="text-align:center;color:var(--muted);padding:1.25rem;">Queue is empty. Add a link or load sample data.</td>';
-        frag.appendChild(tr);
-      } else {
-        state.queue.forEach((item, i) => {
-          const cls = item.ch === 'Unassigned' ? 'badge-warn' : 'badge-ok';
-          const tr = document.createElement('tr');
-          tr.innerHTML = `<td class="mono">${esc(item.src)} / ${esc(item.med)}</td><td class="mono">${esc(item.camp)}</td><td><span class="badge ${cls}">${esc(item.ch)}</span></td><td class="mono">${esc(item.url)}</td><td><button type="button" data-copy="${i}">Copy</button></td>`;
-          frag.appendChild(tr);
-        });
-      }
-      tbody.innerHTML = ''; tbody.appendChild(frag);
-      $('kpi-queued').textContent = String(state.queue.length);
-      $('kpi-valid').textContent = String(state.queue.filter(x => x.ch !== 'Unassigned').length);
-      $('kpi-warn').textContent = String(state.queue.filter(x => x.ch === 'Unassigned').length);
-    };
+  <section id="related-apps" aria-label="Other Free ConvRank Tools">
+    <h2>Related Free ConvRank Tools</h2>
+    <div class="related-grid">
+      <a class="rel-card" href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper"><strong>GBP &amp; Local SEO Mentor</strong><span>WEB-118 • Local visibility helper</span></a>
+      <a class="rel-card" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro"><strong>GTM Studio Mentor &amp; Helper</strong><span>WEB-116 • Beginner to pro</span></a>
+      <a class="rel-card" href="https://www.convrank.com/seo-software-hub"><strong>SEO Software Hub</strong><span>Explore all SEO tools</span></a>
+      <a class="rel-card" href="https://www.convrank.com/all-tools-directory"><strong>All ConvRank Tools</strong><span>Browse complete catalog</span></a>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
 
-    const downloadBlob = (name, content, type) => {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([content], { type }));
-      a.download = name; a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    };
+<div id="shareFallbackModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shr-title">
+  <div class="modal-box">
+    <div class="modal-head"><h3 id="shr-title" style="margin:0;font-size:16px">Share This Article</h3><button type="button" class="modal-btn modal-close" aria-label="Close">✕</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button id="btn-copy-canonical" type="button" class="btn-share">Copy Link</button>
+      <a class="modal-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.convrank.com%2Futm-campaign-link-builder-governance-studio" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="modal-btn" href="https://x.com/intent/tweet?url=https%3A%2F%2Fwww.convrank.com%2Futm-campaign-link-builder-governance-studio" target="_blank" rel="noopener">X</a>
+      <a class="modal-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.convrank.com%2Futm-campaign-link-builder-governance-studio" target="_blank" rel="noopener">Facebook</a>
+      <a class="modal-btn" href="https://t.me/share/url?url=https%3A%2F%2Fwww.convrank.com%2Futm-campaign-link-builder-governance-studio" target="_blank" rel="noopener">Telegram</a>
+    </div>
+  </div>
+</div>
 
-    const runExport = async fmt => {
-      if (!fmt) return;
-      if (fmt === 'pdf') { window.print(); $('export-select').value = ''; return; }
-      const list = state.queue.length ? state.queue : (state.cur ? [state.cur] : []);
-      if (fmt === 'json') {
-        downloadBlob('utm-governance-rules.json', JSON.stringify({ date:'2026-12-18', links:list }, null, 2), 'application/json');
-      } else if (fmt === 'csv') {
-        const csv = '\uFEFFutm_source,utm_medium,utm_campaign,utm_term,utm_content,GA4 Channel,Tagged URL\n' +
-          list.map(r => `"${r.src}","${r.med}","${r.camp}","${r.term}","${r.cont}","${r.ch}","${r.url}"`).join('\n');
-        downloadBlob('utm-campaign-links.csv', csv, 'text/csv;charset=utf-8');
-      } else if (fmt === 'doc') {
-        const html = `<html><body><h1>UTM Governance Tracking Sheet</h1><table border="1"><tr><th>Source</th><th>Medium</th><th>Campaign</th><th>Channel</th><th>URL</th></tr>` +
-          list.map(r => `<tr><td>${esc(r.src)}</td><td>${esc(r.med)}</td><td>${esc(r.camp)}</td><td>${esc(r.ch)}</td><td>${esc(r.url)}</td></tr>`).join('') + '</table></body></html>';
-        downloadBlob('utm-campaign-links.doc', html, 'application/msword');
-      } else if (fmt === 'xlsx') {
-        toast('Loading SheetJS...');
-        if (!window.XLSX) {
-          await new Promise((res, rej) => {
-            const s = document.createElement('script');
-            s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
-            s.onload = res; s.onerror = rej; document.head.appendChild(s);
-          }).catch(() => toast('Could not load XLSX offline. Use CSV export.'));
-        }
-        if (window.XLSX) {
-          const wb = XLSX.utils.book_new();
-          XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet([{ App:'UTM Campaign Link Builder Governance Studio', Version:'2.1', TotalLinks:list.length }]), 'Overall Summary');
-          XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(list), 'Issue Checklist');
-          XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(list.filter(r => r.ch !== 'Unassigned')), 'Important Pages Status');
-          XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(list.map(r => ({ 'Page Title':r.camp, URLs:r.url, 'Error Type':r.ch==='Unassigned'?'Unassigned':'Clean', Before:`${r.src}/${r.med}`, Criticality:r.ch==='Unassigned'?'Red':'Blue', After:r.ch, Remarks:'Verified' }))), 'Important Page Results');
-          XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet([{ 'Page Title':'Naming Rules', URLs:'/', 'Error Type':'Governance', Before:'Mixed case', Criticality:'Blue', After:'lowercase + hyphen', Remarks:'Active' }]), 'All Blog Pages');
-          XLSX.writeFile(wb, 'utm-governance-5tab.xlsx');
-        }
-      }
-      $('export-select').value = '';
-    };
-
-    document.addEventListener('DOMContentLoaded', () => {
-      loadQueue();
-      buildCurrent();
-      renderQueue();
-
-      ['inp-url','inp-source','inp-medium','inp-campaign','inp-term','inp-content','sel-sep'].forEach(id => {
-        $(id).addEventListener(id === 'sel-sep' ? 'change' : 'input', () => { clearTimeout(buildCurrent._t); buildCurrent._t = setTimeout(buildCurrent, 80); });
-      });
-      $('btn-add-queue').addEventListener('click', () => {
-        if (!state.cur) return;
-        state.queue.unshift({ ...state.cur });
-        saveQueue(); renderQueue(); toast('Added to bulk queue');
-      });
-      $('btn-clear-queue').addEventListener('click', () => { state.queue = []; saveQueue(); renderQueue(); toast('Queue cleared'); });
-      $('btn-copy-url').addEventListener('click', () => {
-        if (!state.cur) return;
-        navigator.clipboard?.writeText(state.cur.url).then(() => toast('UTM URL copied!'));
-      });
-      $('queue-tbody').addEventListener('click', e => {
-        const b = e.target.closest('button[data-copy]'); if (!b) return;
-        const item = state.queue[parseInt(b.dataset.copy, 10)];
-        if (item) navigator.clipboard?.writeText(item.url).then(() => toast('Queued URL copied!'));
-      });
-      $('theme-select').addEventListener('change', e => document.documentElement.setAttribute('data-theme', e.target.value));
-      $('export-select').addEventListener('change', e => runExport(e.target.value));
-      $('btn-sample').addEventListener('click', () => {
-        state.queue = SAMPLE_QUEUE.map(x => ({ ...x }));
-        saveQueue(); renderQueue(); toast('Sample campaign links loaded');
-      });
-      $('btn-reset').addEventListener('click', () => {
-        $('inp-source').value = ''; $('inp-medium').value = ''; $('inp-campaign').value = '';
-        $('inp-term').value = ''; $('inp-content').value = '';
-        buildCurrent();
-      });
-      $('btn-voice').addEventListener('click', () => {
-        if (!('speechSynthesis' in window)) { toast('Voice read-aloud unsupported'); return; }
-        speechSynthesis.cancel();
-        speechSynthesis.speak(new SpeechSynthesisUtterance(`UTM link validated for channel ${$('kpi-channel').textContent}. ${state.queue.length} links in queue.`));
-      });
-      $('btn-handover').addEventListener('click', () => {
-        document.querySelectorAll('#cr-monetag-bar, #tip-box').forEach(el => el.classList.toggle('handover-hide'));
-        toast('Client handover view toggled');
-      });
-      $('btn-tip').addEventListener('click', () => $('tip-box').classList.toggle('handover-hide'));
-      document.addEventListener('click', e => {
-        const btn = e.target.closest('[data-cr-share], #cr-share-btn');
-        if (!btn) return;
-        if (navigator.share) navigator.share({ title:document.title, text:document.title, url:location.href }).catch(() => {});
-        else navigator.clipboard?.writeText(location.href).then(() => toast('Link copied!'));
-      });
-    });
-  })();
-  </script>
+<script>
+(function(){
+  'use strict';
+  const savedTheme=localStorage.getItem('cr-theme');
+  if(savedTheme)document.documentElement.setAttribute('data-theme',savedTheme);
+  const modal=document.getElementById('shareFallbackModal');
+  const closeModal=()=>modal&&modal.classList.remove('open');
+  document.querySelectorAll('[data-cr-share]').forEach(btn=>btn.addEventListener('click',async()=>{
+    const title=document.title;
+    const text=document.querySelector('meta[name="description"]')?.content||'';
+    const url=document.querySelector('link[rel="canonical"]')?.href||window.location.href;
+    if(navigator.share){try{await navigator.share({title,text,url});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+    if(modal)modal.classList.add('open');
+  }));
+  const copyBtn=document.getElementById('btn-copy-canonical');
+  if(copyBtn)copyBtn.addEventListener('click',()=>{
+    navigator.clipboard?.writeText('https://www.convrank.com/utm-campaign-link-builder-governance-studio');
+    copyBtn.textContent='Copied!';
+    setTimeout(()=>copyBtn.textContent='Copy Link',1800);
+  });
+  document.querySelectorAll('.modal-close').forEach(b=>b.addEventListener('click',closeModal));
+  if(modal)modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+})();
+</script>
 </body>
 </html>

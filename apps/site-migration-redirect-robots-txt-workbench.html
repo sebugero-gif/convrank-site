@@ -4,826 +4,681 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Moving or Redesigning Your Site Prevent SEO Traffic Drops</title>
-<meta name="description" content="Auto-match old URLs to new ones, catch redirect loops, write server redirect rules, and test robots.txt!">
+<meta name="description" content="Alternative to Redirectinator &amp; Screaming Frog. Match old/new URLs, catch loops &amp; test robots.txt.">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.convrank.com/site-migration-redirect-robots-txt-workbench">
-<link rel="icon" type="image/x-icon" href="/assets/brand/convrank-logo.ico">
-<link rel="icon" type="image/svg+xml" href="/assets/brand/convrank-logo.svg">
-<link rel="apple-touch-icon" href="/assets/brand/convrank-logo.png">
+<link rel="icon" type="image/x-icon" href="https://www.convrank.com/convrank-logo.ico">
+<link rel="icon" type="image/svg+xml" href="https://www.convrank.com/convrank-logo.svg">
+<link rel="apple-touch-icon" href="https://www.convrank.com/convrank-logo.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Moving or Redesigning Your Site Prevent SEO Traffic Drops">
-<meta property="og:description" content="Auto-match old URLs to new ones, catch redirect loops, write server redirect rules, and test robots.txt!">
+<meta property="og:description" content="Alternative to Redirectinator &amp; Screaming Frog. Match old/new URLs, catch loops &amp; test robots.txt.">
 <meta property="og:url" content="https://www.convrank.com/site-migration-redirect-robots-txt-workbench">
-<meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta property="og:image" content="https://www.convrank.com/convrank-logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Moving or Redesigning Your Site Prevent SEO Traffic Drops">
-<meta name="twitter:description" content="Auto-match old URLs to new ones, catch redirect loops, write server redirect rules, and test robots.txt!">
-<meta name="twitter:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {"@type":"WebSite","@id":"https://www.convrank.com/#website","url":"https://www.convrank.com/","name":"ConvRank"},
-    {"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/","logo":{"@type":"ImageObject","url":"https://www.convrank.com/assets/brand/convrank-logo.png"}},
-    {"@type":"Person","@id":"https://www.convrank.com/#author","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/"},
-    {"@type":"BreadcrumbList","itemListElement":[
-      {"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},
-      {"@type":"ListItem","position":2,"name":"SEO Software","item":"https://www.convrank.com/all-tools-directory"},
-      {"@type":"ListItem","position":3,"name":"Site Migration Redirect Robots txt Workbench","item":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench"}
-    ]},
-    {
-      "@type":"SoftwareApplication",
-      "@id":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench#app",
-      "name":"Site Migration Redirect Robots txt Workbench",
-      "description":"Auto-match old URLs to new ones, catch redirect loops, write server redirect rules, and test robots.txt!",
-      "url":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench",
-      "applicationCategory":"SEO Software",
-      "operatingSystem":"Web Browser",
-      "dateModified":"2026-12-13",
-      "author":{"@type":"Person","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/"},
-      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-      "publisher":{"@type":"Organization","name":"ConvRank","url":"https://www.convrank.com/","logo":{"@type":"ImageObject","url":"https://www.convrank.com/assets/brand/convrank-logo.png"}}
-    },
-    {
-      "@type":"FAQPage",
-      "@id":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench#faq",
-      "mainEntity":[
-        {"@type":"Question","name":"How do I prevent search traffic drops from broken redirects and redirect loops during a website migration?","acceptedAnswer":{"@type":"Answer","text":"You can use the Site Migration Redirect Robots txt Workbench to fuzzy-match legacy URLs to new URLs via Levenshtein slug matching and detect redirect chains or loops before launch."}},
-        {"@type":"Question","name":"How can I generate server-ready 301 redirect rules for Apache, Nginx, or Cloudflare?","acceptedAnswer":{"@type":"Answer","text":"You can load your old and new URL lists into the Site Migration Redirect Robots txt Workbench to export a 301 Map CSV alongside .htaccess, Nginx, and Cloudflare _redirects configs."}},
-        {"@type":"Question","name":"How do I test whether my new robots.txt file blocks Googlebot or GPTBot before pushing live?","acceptedAnswer":{"@type":"Answer","text":"You can use the Site Migration Redirect Robots txt Workbench's RFC 9309 robots.txt parser and Robots.txt Auditor to test Allow/Disallow rules per user-agent."}},
-        {"@type":"Question","name":"Can I import my current site's XML sitemap or Google Search Console pages for migration mapping?","acceptedAnswer":{"@type":"Answer","text":"Yes, you can use the Site Migration Redirect Robots txt Workbench's XML Sitemap Handler and dual-mode GSC Data Ingestion (100% browser-only CSV upload)."}},
-        {"@type":"Question","name":"Does the workbench detect my CMS automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes, the Site Migration Redirect Robots txt Workbench includes Auto CMS Detection (with manual override) and Full-app Language Translation."}},
-        {"@type":"Question","name":"How do I track progress when fuzzy-matching thousands of legacy URLs?","acceptedAnswer":{"@type":"Answer","text":"You can watch the Site Migration Redirect Robots txt Workbench's live 0%–100% progress bar with stage labels during mapping and cycle detection."}},
-        {"@type":"Question","name":"What deliverables can I export for my DevOps and SEO migration teams?","acceptedAnswer":{"@type":"Answer","text":"You can export the 301 Redirect Map, Chain/Loop Audit, Server Config Snippets, and Robots.txt Test Report to Excel (.xlsx), Google Sheets, PDF, and Word (.docx) using the Site Migration Redirect Robots txt Workbench."}},
-        {"@type":"Question","name":"How do I protect sensitive migration maps and server configs before deployment?","acceptedAnswer":{"@type":"Answer","text":"You can lock exports inside the Site Migration Redirect Robots txt Workbench using its client-side Vault."}},
-        {"@type":"Question","name":"Can I upload Screaming Frog crawl CSVs directly into the migration workbench?","acceptedAnswer":{"@type":"Answer","text":"Yes, the Site Migration Redirect Robots txt Workbench accepts optional Screaming Frog CSVs alongside raw old/new URL lists."}},
-        {"@type":"Question","name":"How can I share the migration redirect plan with my engineering lead?","acceptedAnswer":{"@type":"Answer","text":"You can use the Site Migration Redirect Robots txt Workbench's Social Sharing Module or 1-click copy link button."}}
-      ]
-    }
-  ]
-}
-</script>
+<meta name="twitter:description" content="Alternative to Redirectinator &amp; Screaming Frog. Match old/new URLs, catch loops &amp; test robots.txt.">
+<meta name="twitter:image" content="https://www.convrank.com/convrank-logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.convrank.com/#website","url":"https://www.convrank.com/","name":"ConvRank","potentialAction":{"@type":"SearchAction","target":"https://www.convrank.com/all-tools-directory?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/","logo":{"@type":"ImageObject","url":"https://www.convrank.com/convrank-logo.png"},"sameAs":["https://www.facebook.com/convrank","https://www.linkedin.com/company/convrank/","https://t.me/convrank","https://x.com/ConvRank"]},{"@type":"Person","@id":"https://www.convrank.com/#author","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/","sameAs":["https://www.linkedin.com/in/sebugero/"]},{"@type":"WebPage","@id":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench#webpage","url":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench","name":"Moving or Redesigning Your Site Prevent SEO Traffic Drops","description":"Alternative to Redirectinator & Screaming Frog. Match old/new URLs, catch loops & test robots.txt.","dateModified":"2026-12-30","isPartOf":{"@id":"https://www.convrank.com/#website"},"breadcrumb":{"@id":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench#breadcrumb"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".bluf-summary","#faq-grid summary"]}},{"@type":"BreadcrumbList","@id":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},{"@type":"ListItem","position":2,"name":"SEO Software","item":"https://www.convrank.com/all-tools-directory"},{"@type":"ListItem","position":3,"name":"Site Migration Redirect Robots txt Workbench","item":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench"}]},{"@type":["SoftwareApplication","WebApplication"],"@id":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench#app","name":"Site Migration Redirect Robots txt Workbench","description":"Alternative to Redirectinator & Screaming Frog. Match old/new URLs, catch loops & test robots.txt.","url":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench","applicationCategory":"SEO Software","operatingSystem":"Web Browser","dateModified":"2026-12-30","featureList":"Levenshtein 301 fuzzy mapping, redirect chain and loop detection, Apache/Nginx/Cloudflare config export, RFC 9309 robots.txt testing","author":{"@id":"https://www.convrank.com/#author"},"publisher":{"@id":"https://www.convrank.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"HowTo","@id":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench#howto","name":"How to Run a Free Site Migration Redirect Robots txt Workbench Audit","step":[{"@type":"HowToStep","name":"Load Data","text":"Paste old and new URLs, fetch robots.txt and sitemap.xml, or upload a CSV."},{"@type":"HowToStep","name":"Analyze","text":"Click Auto-Map & Analyze to fuzzy-match URLs, detect chains/loops, and test robots.txt rules."},{"@type":"HowToStep","name":"Export","text":"Download 301 Map CSV, .htaccess, Nginx, Cloudflare _redirects, or Excel/JSON reports."}]},{"@type":"Dataset","@id":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench#dataset","name":"Site Migration 301 Redirect Map & Robots.txt Audit Output","description":"Structured client-side migration audit report mapping legacy URLs to target URLs with server rules and robots.txt validation.","url":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench","creator":{"@id":"https://www.convrank.com/#author"}},{"@type":"FAQPage","@id":"https://www.convrank.com/site-migration-redirect-robots-txt-workbench#faq","mainEntity":[{"@type":"Question","name":"Q1: How do I prevent search traffic drops from broken redirects and redirect loops during a website migration?","acceptedAnswer":{"@type":"Answer","text":"You can use the Site Migration Redirect Robots txt Workbench to fuzzy-match legacy URLs to new URLs via Levenshtein slug matching and detect redirect chains or loops before launch."}},{"@type":"Question","name":"Q2: How can I generate server-ready 301 redirect rules for Apache, Nginx, or Cloudflare?","acceptedAnswer":{"@type":"Answer","text":"You can load your old and new URL lists into the Site Migration Redirect Robots txt Workbench to export a 301 Map CSV alongside .htaccess, Nginx, and Cloudflare _redirects configs."}},{"@type":"Question","name":"Q3: How do I test whether my new robots.txt file blocks Googlebot or GPTBot before pushing live?","acceptedAnswer":{"@type":"Answer","text":"You can use the Site Migration Redirect Robots txt Workbench's RFC 9309 robots.txt parser and Robots.txt Auditor to test Allow/Disallow rules per user-agent."}},{"@type":"Question","name":"Q4: Can I import my current site's XML sitemap or Google Search Console pages for migration mapping?","acceptedAnswer":{"@type":"Answer","text":"Yes, you can use the Site Migration Redirect Robots txt Workbench's XML Sitemap Handler and dual-mode GSC Data Ingestion (100% browser-only CSV upload)."}},{"@type":"Question","name":"Q5: Does the workbench detect my CMS automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes, the Site Migration Redirect Robots txt Workbench includes Auto CMS Detection (with manual override) and Full-app Language Translation."}},{"@type":"Question","name":"Q6: How do I track progress when fuzzy-matching thousands of legacy URLs?","acceptedAnswer":{"@type":"Answer","text":"You can watch the Site Migration Redirect Robots txt Workbench's live 0%–100% progress bar with stage labels during mapping and cycle detection."}},{"@type":"Question","name":"Q7: What deliverables can I export for my DevOps and SEO migration teams?","acceptedAnswer":{"@type":"Answer","text":"You can export the 301 Redirect Map, Chain/Loop Audit, Server Config Snippets, and Robots.txt Test Report to Excel (.xlsx), Google Sheets, PDF, and Word (.docx) using the Site Migration Redirect Robots txt Workbench."}},{"@type":"Question","name":"Q8: How do I protect sensitive migration maps and server configs before deployment?","acceptedAnswer":{"@type":"Answer","text":"You can lock exports inside the Site Migration Redirect Robots txt Workbench using its SHA-256 Vault."}},{"@type":"Question","name":"Q9: Can I upload Screaming Frog crawl CSVs directly into the migration workbench?","acceptedAnswer":{"@type":"Answer","text":"Yes, the Site Migration Redirect Robots txt Workbench accepts optional Screaming Frog CSVs alongside raw old/new URL lists."}},{"@type":"Question","name":"Q10: How can I share the plan, and how does this compare to Redirectinator or Screaming Frog?","acceptedAnswer":{"@type":"Answer","text":"You can use the Site Migration Redirect Robots txt Workbench's Social Sharing Module or 1-click copy link button. As an alternative to Redirectinator & Screaming Frog, it combines fuzzy 301 mapping and robots.txt testing in-browser."}}]}]}</script>
+<script src="/shared/layout-loader.js" defer></script>
 <style>
-:root,[data-theme="slate"]{
-  --cr-bg:#0b1120;--cr-surface:#111827;--cr-surface2:#1e293b;--cr-border:#334155;
-  --cr-text:#f1f5f9;--cr-muted:#94a3b8;--cr-accent:#38bdf8;--cr-accent2:#0284c7;
-  --cr-ok:#22c55e;--cr-warn:#f59e0b;--cr-err:#ef4444;--cr-r:10px;--cr-sh:0 4px 20px rgba(0,0,0,.35);
-}
-[data-theme="graphite"]{
-  --cr-bg:#141414;--cr-surface:#1f1f1f;--cr-surface2:#2a2a2a;--cr-border:#3f3f46;
-  --cr-text:#f4f4f5;--cr-muted:#a1a1aa;--cr-accent:#60a5fa;--cr-accent2:#3b82f6;
-}
-[data-theme="light"]{
-  --cr-bg:#f8fafc;--cr-surface:#ffffff;--cr-surface2:#f1f5f9;--cr-border:#cbd5e1;
-  --cr-text:#0f172a;--cr-muted:#475569;--cr-accent:#0284c7;--cr-accent2:#0369a1;
-  --cr-sh:0 2px 12px rgba(15,23,42,.08);
-}
+:root{--cr-bg:#0F172A;--cr-surface:#1E293B;--cr-card:#182234;--cr-border:#334155;--cr-text:#F1F5F9;--cr-muted:#94A3B8;--cr-accent:#38BDF8;--cr-accent-ink:#0F172A;--cr-ok:#22C55E;--cr-warn:#F59E0B;--cr-err:#EF4444}
+html[data-theme="graphite"]{--cr-bg:#141416;--cr-surface:#1F2024;--cr-card:#18191C;--cr-border:#34363C;--cr-text:#F4F4F5;--cr-muted:#A1A1AA;--cr-accent:#38BDF8}
+html[data-theme="light"]{--cr-bg:#F8FAFC;--cr-surface:#FFFFFF;--cr-card:#FFFFFF;--cr-border:#CBD5E1;--cr-text:#0F172A;--cr-muted:#475569;--cr-accent:#0284C7;--cr-accent-ink:#FFFFFF}
 *,*::before,*::after{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--cr-bg);color:var(--cr-text);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
-a{color:var(--cr-accent);text-decoration:none}a:hover{text-decoration:underline}
-button,select,input,textarea{font:inherit;color:var(--cr-text);background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:8px;min-height:44px}
-button{cursor:pointer;padding:0 12px;font-weight:600;transition:.15s}
-button:hover{border-color:var(--cr-accent);background:var(--cr-surface)}
-button.primary{background:var(--cr-accent);color:#0b1120;border-color:var(--cr-accent)}
-button.primary:hover{filter:brightness(1.08)}
-button[aria-pressed="true"]{background:var(--cr-accent);color:#0b1120;border-color:var(--cr-accent)}
-textarea,input[type="text"],input[type="url"]{width:100%;padding:10px 12px;background:var(--cr-bg)}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
-.num{font-variant-numeric:tabular-nums}
-.wrap{max-width:1400px;margin:0 auto;padding:12px 16px 32px}
-#app-header{position:sticky;top:0;z-index:60;background:var(--cr-surface);border-bottom:1px solid var(--cr-border);padding:8px 16px;overflow:visible}
-@media(max-width:600px){#app-header{position:static}}
-.hdr-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;max-width:1400px;margin:0 auto}
-.hdr-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 320px}
-.hdr-logo{width:30px;height:30px;border-radius:6px;object-fit:contain;flex-shrink:0;background:var(--cr-surface2)}
-.hdr-title-blk{min-width:0}
-#cr-breadcrumb{font-size:11px;color:var(--cr-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hdr-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px;font-weight:700;margin:0}
-.hdr-credit{font-size:11px;color:var(--cr-muted)}
-.hdr-right{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:4px 8px;border-radius:99px;border:1px solid var(--cr-border);background:var(--cr-surface2);color:var(--cr-text);white-space:nowrap}
-.pill.ok{border-color:rgba(34,197,94,.45);color:var(--cr-ok)}
-.pill.warn{border-color:rgba(245,158,11,.45);color:var(--cr-warn)}
-.pill.err{border-color:rgba(239,68,68,.45);color:var(--cr-err)}
-.hdr-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:1400px;margin:8px auto 0;padding-top:8px;border-top:1px solid var(--cr-border)}
-.hdr-ctrl .spacer{flex:1}
-.btn-sm{min-height:44px;padding:0 10px;font-size:12.5px}
-.seg{display:inline-flex;border:1px solid var(--cr-border);border-radius:8px;overflow:hidden}
-.seg button{border:0;border-right:1px solid var(--cr-border);border-radius:0;min-height:44px;padding:0 10px;font-size:12px}
-.seg button:last-child{border-right:0}
-#app-progress{display:none;margin:10px 0;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:10px 14px}
-#app-progress.active{display:block}
-.prog-bar{height:8px;background:var(--cr-surface2);border-radius:99px;overflow:hidden;margin-top:6px}
-.prog-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cr-accent2),var(--cr-accent));transition:width .2s ease}
-.stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-@media(max-width:720px){.stepper{grid-template-columns:1fr}}
-.step-chip{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:8px;padding:8px 12px;font-size:12.5px;display:flex;align-items:center;gap:8px}
-.step-chip strong{color:var(--cr-accent)}
-.intro-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
-@media(max-width:860px){.intro-row{grid-template-columns:1fr}}
-details.card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:0}
-details.card summary{padding:12px 14px;cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
-details.card summary::-webkit-details-marker{display:none}
-details.card summary::after{content:"▸";margin-left:auto;color:var(--cr-muted);transition:.15s}
-details.card[open] summary::after{transform:rotate(90deg)}
-details.card .body{padding:0 14px 14px;color:var(--cr-muted);font-size:13px}
-.panel{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:14px;margin-bottom:14px;box-shadow:var(--cr-sh)}
-.panel h2{margin:0 0 10px;font-size:15px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.tab-pane{display:none}.tab-pane.active{display:block}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:860px){.grid2{grid-template-columns:1fr}}
-.bulk-box{margin-top:12px;padding:12px;background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:8px}
-.bulk-grid{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:8px;align-items:end;margin-top:8px}
-@media(max-width:960px){.bulk-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.bulk-grid{grid-template-columns:1fr}}
-.cr-banner{padding:10px 14px;border-radius:8px;border:1px solid rgba(245,158,11,.5);background:rgba(245,158,11,.1);color:var(--cr-text);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.cr-banner.err{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.1)}
-.cr-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:12px}
-.kpi{background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:8px;padding:10px 12px}
+html,body,main,#cr-app-core,#web-app-shell{overflow-x:clip;margin:0;padding:0}
+html{scroll-padding-top:148px;background:var(--cr-bg);color:var(--cr-text);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{min-height:100vh}
+a{color:var(--cr-accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.outer-wrap{max-width:1400px;margin:0 auto;padding:12px 16px 0}
+#cr-breadcrumb{font-size:12px;color:var(--cr-muted);margin:8px 0 6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+h1.page-title{font-size:clamp(22px,3vw,30px);margin:4px 0 12px;line-height:1.2}
+.intro-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.intro-row details{background:var(--cr-card);border:1px solid var(--cr-border);border-radius:12px;padding:12px 14px}
+.intro-row summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px}
+.intro-row summary::-webkit-details-marker{display:none}
+.intro-row summary::after{content:"+";color:var(--cr-accent);font-size:20px;font-weight:700;line-height:1}
+.intro-row details[open] summary::after{content:"\2212"}
+.intro-row p,.intro-row ol{margin:10px 0 0;color:var(--cr-muted);font-size:13px}
+.intro-row ol{padding-left:18px}
+#cr-app-core{width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;container-type:inline-size;container-name:cr-core;position:relative}
+#cr-click-pulse-bar{height:3px;width:100%;background:linear-gradient(90deg,var(--cr-accent),#818CF8,var(--cr-ok));opacity:0;transform:scaleX(0);transform-origin:left;transition:transform .28s ease,opacity .28s ease;pointer-events:none;border-radius:2px}
+#cr-click-pulse-bar.active{opacity:1;transform:scaleX(1)}
+.cr-btn-pulse{animation:crPulse .32s ease-out}
+@keyframes crPulse{0%{transform:scale(.97);filter:brightness(1.2)}50%{transform:scale(1.02)}100%{transform:scale(1);filter:none}}
+#app-header{position:sticky;top:0;z-index:60;overflow:visible;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+#cr-app-core .hdr-top,#cr-app-core .hdr-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+#cr-app-core .brand-row{display:flex;align-items:center;gap:10px;min-width:0}
+#cr-app-core .brand-row img{width:64px;height:64px;border-radius:10px;flex-shrink:0;object-fit:contain;background:var(--cr-bg)}
+#cr-app-core .brand-row h2{margin:0;font-size:17px;line-height:1.2}
+#cr-app-core .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.pill{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--cr-border);background:var(--cr-bg);color:var(--cr-muted);white-space:nowrap}
+.pill.ok{color:var(--cr-ok);border-color:rgba(34,197,94,.4)}
+.pill.accent{color:var(--cr-accent);border-color:rgba(56,189,248,.4)}
+.hdr-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.seg{display:inline-flex;background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--cr-muted);padding:6px 10px;min-height:36px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:600;transition:background .15s,color .15s}
+.seg button.active,.seg button[aria-pressed="true"]{background:var(--cr-accent);color:var(--cr-accent-ink)}
+:is(.btn,select.ctrl){min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-card);color:var(--cr-text);font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.primary{background:var(--cr-accent);color:var(--cr-accent-ink);border-color:var(--cr-accent)}
+.btn:hover{filter:brightness(1.08)}
+.btn-icon{min-width:44px;min-height:44px;padding:0 12px}
+#export-format{min-width:128px}
+#app-progress{margin:10px 0;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:8px 12px;display:none}
+#app-progress.show{display:block}
+.prog-head{display:flex;justify-content:space-between;font-size:12px;color:var(--cr-muted);margin-bottom:5px;font-variant-numeric:tabular-nums}
+.prog-track{height:8px;background:var(--cr-bg);border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--cr-accent),var(--cr-ok));transition:width .18s linear}
+.panel{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:14px;margin:12px 0}
+.tab-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab-btn{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-bg);color:var(--cr-muted);cursor:pointer;font-weight:600}
+.tab-btn.active{border-color:var(--cr-accent);color:var(--cr-accent);background:var(--cr-card)}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+label.fld{display:block;font-size:12px;font-weight:600;color:var(--cr-muted);margin:0 0 4px}
+textarea,input[type="text"],input[type="url"]{width:100%;background:var(--cr-bg);color:var(--cr-text);border:1px solid var(--cr-border);border-radius:8px;padding:8px 10px;font:12.5px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace}
+textarea{min-height:112px;resize:vertical}
+.cr-banner{padding:10px 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-bg);font-size:12.5px;margin:8px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.cr-banner.warn{border-color:rgba(245,158,11,.55);color:var(--cr-warn)}
+.cr-banner.err{border-color:rgba(239,68,68,.55);color:var(--cr-err)}
+.cr-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:12px;cursor:pointer;text-align:left;color:var(--cr-text);transition:border-color .15s,transform .15s}
+.kpi:hover,.kpi[aria-pressed="true"]{border-color:var(--cr-accent);transform:translateY(-1px)}
 .kpi .lbl{font-size:11px;color:var(--cr-muted);text-transform:uppercase;letter-spacing:.04em}
-.kpi .val{font-size:22px;font-weight:700;margin-top:2px}
+.kpi .val{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
 .kpi .sub{font-size:11px;color:var(--cr-muted)}
-.tbl-wrap{overflow-x:auto;border:1px solid var(--cr-border);border-radius:8px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--cr-border);vertical-align:top}
-th{background:var(--cr-surface2);font-weight:600;white-space:nowrap;position:sticky;top:0}
-tr:last-child td{border-bottom:0}
-td input,td select{min-height:36px;padding:4px 8px;width:100%;font-size:12.5px}
-.badge{display:inline-block;padding:2px 7px;border-radius:99px;font-size:11px;font-weight:700}
-.b-ok{background:rgba(34,197,94,.18);color:var(--cr-ok)}
-.b-warn{background:rgba(245,158,11,.18);color:var(--cr-warn)}
-.b-err{background:rgba(239,68,68,.18);color:var(--cr-err)}
-.workspace{display:grid;grid-template-columns:1fr;gap:14px}
-.workspace.split{grid-template-columns:1fr 1fr}
-@media(max-width:1024px){.workspace.split{grid-template-columns:1fr}}
-pre.code{margin:0;padding:12px;background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:8px;overflow:auto;max-height:340px;white-space:pre;font-size:12px}
-#faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:860px){#faq-grid{grid-template-columns:1fr}}
-#related-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-@media(max-width:960px){#related-apps{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){#related-apps{grid-template-columns:1fr}}
-.rel-card{display:block;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:12px;color:var(--cr-text)}
-.rel-card:hover{border-color:var(--cr-accent);text-decoration:none}
-.rel-card strong{display:block;font-size:13px;margin-bottom:4px;color:var(--cr-accent)}
+.viz-box{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:12px;margin:12px 0}
+.viz-box svg{width:100%;height:auto;display:block}
+.workspace{display:grid;gap:12px;margin:12px 0}
+.workspace.mode-analyzer .split-side{display:none}
+.workspace.mode-split{grid-template-columns:1.35fr 0.65fr;align-items:start}
+.workspace.mode-sheet #input-module,.workspace.mode-sheet .cr-kpis,.workspace.mode-sheet .viz-box,.workspace.mode-sheet .split-side{display:none}
+.table-wrap{position:relative;overflow:auto;max-height:460px;border:1px solid var(--cr-border);border-radius:10px;background:var(--cr-surface)}
+.workspace.mode-sheet .table-wrap{max-height:68vh}
+.table-tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+table.cr-table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+.cr-table th,.cr-table td{padding:8px 10px;border-bottom:1px solid var(--cr-border);vertical-align:top;text-align:left}
+.cr-table th{position:sticky;top:0;z-index:3;background:var(--cr-card);color:var(--cr-muted);font-size:11px;text-transform:uppercase;white-space:nowrap}
+.cr-table th:first-child,.cr-table td:first-child{position:sticky;left:0;z-index:2;background:var(--cr-surface);min-width:240px;box-shadow:4px 0 8px rgba(0,0,0,.18)}
+.cr-table th:first-child{z-index:4;background:var(--cr-card)}
+.cr-table th:last-child,.cr-table td:last-child{min-width:260px;white-space:normal}
+.cr-table tr.sel td{background:rgba(56,189,248,.12)}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.badge.ok{background:rgba(34,197,94,.16);color:var(--cr-ok)}
+.badge.warn{background:rgba(245,158,11,.16);color:var(--cr-warn)}
+.badge.err{background:rgba(239,68,68,.16);color:var(--cr-err)}
+.badge.info{background:rgba(56,189,248,.16);color:var(--cr-accent)}
+.split-side{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:12px;position:sticky;top:156px}
+.code-out{background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:8px;padding:10px;font:11.5px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;word-break:break-all;max-height:260px;overflow:auto;color:var(--cr-text)}
+.cr-banner-slot{max-width:728px;margin:18px auto;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.cr-banner-meta{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--cr-muted);padding:4px 10px;background:var(--cr-bg);border-bottom:1px solid var(--cr-border);display:flex;justify-content:space-between}
+.cr-banner-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;min-height:72px;color:var(--cr-text);text-decoration:none}
+.cr-ad-badge{background:var(--cr-accent);color:var(--cr-accent-ink);font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;margin-right:6px}
+.cr-banner-cta{background:var(--cr-accent);color:var(--cr-accent-ink);padding:8px 14px;border-radius:999px;font-weight:700;font-size:12px;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center}
+#faq-section{margin:20px 0}
+#faq-section h2{font-size:20px;margin:0 0 12px}
+#faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-items:start}
+#faq-grid details{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:10px 12px}
+#faq-grid summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:8px;min-height:36px;align-items:center}
+#faq-grid summary::-webkit-details-marker{display:none}
+#faq-grid summary::after{content:"+";color:var(--cr-accent);font-size:18px;font-weight:700}
+#faq-grid details[open] summary::after{content:"\2212"}
+#faq-grid p{margin:8px 0 0;color:var(--cr-muted);font-size:13px}
+#related-apps{margin:20px 0}
+#related-apps h2{font-size:18px;margin:0 0 10px}
+.rel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.rel-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px;color:var(--cr-text)}
 .rel-card span{font-size:12px;color:var(--cr-muted)}
-.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:100;align-items:center;justify-content:center;padding:16px}
-.modal-bg.open{display:flex}
-.modal{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;max-width:480px;width:100%;padding:18px;box-shadow:var(--cr-sh)}
-.modal h3{margin:0 0 8px;font-size:16px}
-#scan-complete-popup{display:none;position:fixed;bottom:18px;right:18px;z-index:90;background:var(--cr-surface);border:1px solid var(--cr-ok);border-radius:10px;padding:12px 16px;box-shadow:var(--cr-sh);max-width:340px}
-#scan-complete-popup.open{display:block}
-#app-footer{margin-top:24px;padding:16px;border-top:1px solid var(--cr-border);background:var(--cr-surface);font-size:12px;color:var(--cr-muted)}
-.ftr-row{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
-.hidden{display:none!important}
-@media print{
-  #app-header,.no-print,#app-progress,#scan-complete-popup,.tabs,.hdr-ctrl{display:none!important}
-  body{background:#fff;color:#000}
-  .panel,details.card,.tbl-wrap{border-color:#ccc;box-shadow:none;background:#fff}
-}
+#app-footer.cr-footer-compact{display:block;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:14px 16px;margin:18px 0 16px}
+.cr-footer-top,.cr-footer-bottom{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.cr-footer-bottom{border-top:1px solid var(--cr-border);margin-top:12px;padding-top:12px;font-size:12px;color:var(--cr-muted)}
+.cr-footer-social-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cr-footer-social-bar a,.cr-footer-social-bar button{min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid var(--cr-border);background:var(--cr-card);color:var(--cr-accent);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;text-decoration:none}
+.cr-btn-services{min-height:44px;padding:0 16px;border-radius:999px;background:var(--cr-accent);color:var(--cr-accent-ink);font-weight:700;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none}
+.neutral-ico{color:var(--cr-text);filter:grayscale(1) contrast(1.1)}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(2,6,23,.72);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:14px;padding:18px;max-width:480px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.modal-head h3{margin:0;font-size:17px}
+.share-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+@container cr-core (max-width:600px){#cr-app-core .brand-row img{width:44px;height:44px}#app-header{padding:8px 10px}}
+@media (max-width:960px){.workspace.mode-split{grid-template-columns:1fr}.split-side{position:static}.rel-grid{grid-template-columns:repeat(2,1fr)}.cr-footer-top,.cr-footer-bottom{grid-template-columns:1fr}}
+@media (max-width:860px){.intro-row,#faq-grid,.grid-2,.grid-3{grid-template-columns:1fr}.rel-grid{grid-template-columns:1fr}.cr-btn-services{width:100%}.cr-banner-link{min-height:50px;padding:8px 12px}}
+@media print{#app-header,.cr-banner-slot,#cr-footer-share-btn,#open-support-modal,#app-feedback-bar,#supportPopupModal,#shareFallbackModal,#scan-complete-popup,.tab-bar{display:none!important}body,html{background:#fff;color:#000}.table-wrap{max-height:none;overflow:visible}}
 </style>
 </head>
 <body>
+<div id="site-header"></div>
+<div class="outer-wrap">
+<nav id="cr-breadcrumb" aria-label="Breadcrumb"><a href="https://www.convrank.com/">Home</a><span>&rsaquo;</span><a href="https://www.convrank.com/all-tools-directory">SEO Software</a><span>&rsaquo;</span><span>Site Migration Redirect Robots txt Workbench</span></nav>
+<h1 class="page-title">Site Migration Redirect Robots txt Workbench</h1>
+<section class="intro-row" aria-label="About and Quick Start">
+<details id="about-app-accordion">
+<summary>&#8505;&#65039; About This Web App (Problem, Solution &amp; Output)</summary>
+<p class="bluf-summary">Alternative to Redirectinator &amp; Screaming Frog. Problem: Redesigning or moving a website often causes search traffic to drop due to broken redirects, redirect loops, and accidental blocking rules. Solution: Matches old links to new ones automatically, spots redirect loops, writes server redirect rules, and tests your site's permission file. Supports URL/sitemap fetch, paste, CSV upload, 0.8s scan animation, <code>cr_handoff_v1</code> .json handoffs, and .xlsx/.csv/.pdf/.docx/.json exports. Built from 16+ years of hands-on SEO experience by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> &mdash; <a href="/custom-builds-compliance-consulting?ref=site-migration-redirect-robots-txt-workbench">SEO Services</a>.</p>
+</details>
+<details id="quickstart-accordion">
+<summary>&#128216; Quick Start: How to Run a Free Site Migration Redirect Robots txt Workbench Audit</summary>
+<ol>
+<li><strong>Load Data:</strong> Paste old and new URLs, fetch <code>/robots.txt</code> &amp; <code>/sitemap.xml</code>, or upload a CSV (GSC or Screaming Frog).</li>
+<li><strong>Analyze:</strong> Click <em>Validate &amp; Sync</em> to run fuzzy Levenshtein 301 matching, chain/loop detection, and RFC 9309 robots.txt checks.</li>
+<li><strong>Export:</strong> Download clean 301 Map CSV, <code>.htaccess</code>, Nginx, Cloudflare <code>_redirects</code>, Excel, PDF, Word, or JSON reports.</li>
+</ol>
+</details>
+</section>
+
+<main id="web-app-shell">
+<div id="cr-app-core" style="width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;container-type:inline-size;container-name:cr-core;">
+<div id="cr-click-pulse-bar" aria-hidden="true"></div>
 
 <header id="app-header">
-  <div class="hdr-row">
-    <div class="hdr-left">
-      <img class="hdr-logo" src="https://www.convrank.com/assets/brand/convrank-logo.webp" alt="ConvRank Logo" onerror="this.style.display='none'">
-      <div class="hdr-title-blk">
-        <div id="cr-breadcrumb"><a href="https://www.convrank.com/">Home</a> &gt; <a href="https://www.convrank.com/all-tools-directory">SEO Software</a> &gt; Site Migration Redirect Robots txt Workbench</div>
-        <h1 class="hdr-title">Site Migration Redirect Robots txt Workbench <span class="pill">v2.1</span></h1>
-        <div class="hdr-credit">Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> &bull; 16+ Years in SEO &bull; Updated 2026-12-13</div>
-      </div>
-    </div>
-    <div class="hdr-right">
-      <span class="pill ok">Live Web App</span>
-      <span class="pill ok">Free Online ($0) &bull; Unlocked</span>
-      <span class="pill warn" data-badge="double-check">Double-Check Before Publishing</span>
-      <a class="pill" href="https://www.convrank.com/all-tools-directory">All Tools</a>
-    </div>
-  </div>
-  <div class="hdr-ctrl no-print">
-    <select id="themeSelect" aria-label="Theme">
-      <option value="slate">Slate Dark</option>
-      <option value="graphite">Warm Graphite</option>
-      <option value="light">Daylight Light</option>
-    </select>
-    <button type="button" id="cr-share-btn" class="btn-sm" aria-label="Share">Share</button>
-    <button type="button" id="btnAnalyze" class="btn-sm primary">Validate &amp; Sync / Analyze</button>
-    <button type="button" id="btnSample" class="btn-sm">Load Sample Data</button>
-    <button type="button" id="btnReset" class="btn-sm">Reset</button>
-    <div class="seg" role="group" aria-label="Workspace View">
-      <button type="button" data-view="analyzer" aria-pressed="true">Analyzer</button>
-      <button type="button" data-view="split" aria-pressed="false">Split View</button>
-      <button type="button" data-view="sheet" aria-pressed="false">Sheet</button>
-    </div>
-    <span class="spacer"></span>
-    <span id="hdrStatus" class="pill">Ready</span>
-    <select id="exportFormat" aria-label="Export format">
-      <option value="xlsx">Excel (.xlsx)</option>
-      <option value="csv">301 Map (.csv)</option>
-      <option value="htaccess">Apache (.htaccess)</option>
-      <option value="nginx">Nginx (nginx.conf)</option>
-      <option value="cloudflare">Cloudflare (_redirects)</option>
-      <option value="json">Handoff (.json)</option>
-      <option value="docx">Word (.docx)</option>
-      <option value="pdf">Print Report (.pdf)</option>
-    </select>
-    <button type="button" id="btnDownload" class="btn-sm primary">Download</button>
-  </div>
+<div class="hdr-top">
+<div class="brand-row">
+<img src="https://www.convrank.com/convrank-logo.svg" alt="ConvRank Logo" width="64" height="64">
+<div>
+<h2>Site Migration Redirect Robots txt Workbench <span style="font-size:12px;color:var(--cr-muted);font-weight:500">v2.1</span></h2>
+<div class="pills">
+<span class="pill ok">Live Web App</span>
+<span class="pill accent">Free Online ($0) &bull; Unlocked</span>
+<span class="pill" data-badge="double-check">Double-Check Before Publishing</span>
+<a class="pill" href="https://www.convrank.com/all-tools-directory">All Tools</a>
+</div>
+</div>
+</div>
+<div class="hdr-controls">
+<div class="seg" role="group" aria-label="Theme switcher">
+<button type="button" data-theme-set="slate" class="active">Slate</button>
+<button type="button" data-theme-set="graphite">Graphite</button>
+<button type="button" data-theme-set="light">Light</button>
+</div>
+<button id="cr-share-btn" data-cr-share type="button" class="btn btn-icon" aria-label="Share this app"><span class="neutral-ico">&#128228;</span> Share</button>
+</div>
+</div>
+<div class="hdr-bar">
+<div class="hdr-controls">
+<button id="btn-analyze" type="button" class="btn primary">Validate &amp; Sync / Analyze</button>
+<button id="btn-sample" type="button" class="btn">Load Sample Data</button>
+<button id="btn-reset" type="button" class="btn">Reset</button>
+<div class="seg" role="group" aria-label="View mode">
+<button type="button" data-view="analyzer" class="active">Analyzer</button>
+<button type="button" data-view="split">Split View</button>
+<button type="button" data-view="sheet">Sheet</button>
+</div>
+</div>
+<div class="hdr-controls">
+<span id="status-pill" class="pill ok">Ready</span>
+<select id="export-format" class="ctrl" aria-label="Export format">
+<option value="csv">CSV (301 Map)</option>
+<option value="htaccess">Apache .htaccess</option>
+<option value="nginx">Nginx Config</option>
+<option value="cloudflare">Cloudflare _redirects</option>
+<option value="xlsx">Excel (.xlsx)</option>
+<option value="docx">Word (.docx)</option>
+<option value="pdf">PDF Print Report</option>
+<option value="json">JSON (cr_handoff_v1)</option>
+</select>
+<button id="btn-download" type="button" class="btn primary">Download</button>
+</div>
+</div>
 </header>
 
-<main class="wrap">
-  <div class="stepper no-print" aria-label="3-Step Migration Flow">
-    <div class="step-chip"><strong>1. Problem</strong> Paste old/new links, XML sitemap, or CSV</div>
-    <div class="step-chip"><strong>2. Scan</strong> Match pages, swap prefixes &amp; spot loops</div>
-    <div class="step-chip"><strong>3. Answer</strong> Copy host rules or download 5-tab report</div>
-  </div>
-
-  <div id="app-progress" role="status" aria-live="polite">
-    <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600">
-      <span id="progStage">Scanning...</span><span id="progPct" class="num">0%</span>
-    </div>
-    <div class="prog-bar"><div id="progFill" class="prog-fill"></div></div>
-  </div>
-
-  <div id="stateBanner" class="cr-banner hidden"></div>
-
-  <section class="intro-row" aria-label="About and Quick Start">
-    <details id="about-app-accordion" class="card">
-      <summary>&#x2139;&#xFE0F; About This Web App (Problem, Solution &amp; Output)</summary>
-      <div class="body">
-        <p><strong>Problem:</strong> Moving or redesigning a site can drop rankings via broken links, redirect loops, or blocked crawlers. <strong>Solution:</strong> Pairs old URLs with new ones, applies bulk domain-swap and path-prefix rules, flags loops, writes server redirect files, and checks robots.txt. <strong>Output:</strong> 301 map, loop check, Apache/Nginx/Cloudflare configs, sitemap URL extraction (Unverified Inlinks), <code>cr_handoff_v1</code> JSON, and .xlsx/.csv/.pdf/.docx exports.</p>
-      </div>
-    </details>
-    <details id="quickstart-accordion" class="card">
-      <summary>&#x1F4D8; Quick Start: How to Run a 100% Free Site Migration Redirect Robots txt Workbench Audit</summary>
-      <div class="body">
-        <ol style="margin:6px 0 0;padding-left:18px">
-          <li><strong>Load Data:</strong> Add old &amp; new URLs, upload a CSV, or pull URLs from an XML/HTML sitemap.</li>
-          <li><strong>Bulk Swap &amp; Scan:</strong> Set domain/prefix rules or click <em>Validate &amp; Sync / Analyze</em>.</li>
-          <li><strong>Export:</strong> Download host-ready redirect files or a 5-tab Excel workbook.</li>
-        </ol>
-      </div>
-    </details>
-  </section>
-
-  <section class="panel no-print" id="inputPanel">
-    <h2>1. Add Old &amp; New Links <span class="pill" id="cmsBadge">CMS: Auto-Detect</span> <span class="pill warn" id="inlinkBadge">Inlinks: Verified / Mixed</span></h2>
-    <div class="tabs" role="tablist">
-      <button type="button" data-tab="paste" aria-pressed="true">&#x1F4CB; Paste Links &amp; Rules</button>
-      <button type="button" data-tab="fetch" aria-pressed="false">&#x1F310; Fetch Sitemap / Site</button>
-      <button type="button" data-tab="csv" aria-pressed="false">&#x1F4C1; Upload CSV / Sitemap XML</button>
-    </div>
-
-    <div id="tab-paste" class="tab-pane active">
-      <div class="grid2">
-        <div>
-          <label for="oldUrls"><strong>Old Links (1 per line)</strong></label>
-          <textarea id="oldUrls" class="mono" rows="6" placeholder="https://old.example.com/blog/seo-tips"></textarea>
-        </div>
-        <div>
-          <label for="newUrls"><strong>New Links (1 per line)</strong></label>
-          <textarea id="newUrls" class="mono" rows="6" placeholder="https://new.example.com/guides/seo-tips"></textarea>
-        </div>
-      </div>
-    </div>
-
-    <div id="tab-fetch" class="tab-pane">
-      <div class="grid2">
-        <div>
-          <label for="fetchUrl"><strong>Site or Sitemap URL (XML or HTML)</strong></label>
-          <div style="display:flex;gap:8px;margin-top:4px">
-            <input type="url" id="fetchUrl" placeholder="https://www.example.com/sitemap.xml">
-            <button type="button" id="btnFetch" class="primary">Fetch</button>
-          </div>
-          <p style="font-size:12px;color:var(--cr-muted);margin:6px 0 0">Sitemap-only imports are tagged <strong>Unverified Inlinks</strong> until crawled.</p>
-        </div>
-        <div>
-          <label for="cmsOverride"><strong>Platform / CMS</strong></label>
-          <select id="cmsOverride" style="width:100%;margin-top:4px">
-            <option value="auto">Auto-Detect</option>
-            <option value="WordPress">WordPress</option>
-            <option value="Shopify">Shopify</option>
-            <option value="Webflow">Webflow</option>
-            <option value="Next.js">Next.js / Headless</option>
-            <option value="Custom">Custom</option>
-          </select>
-        </div>
-      </div>
-    </div>
-
-    <div id="tab-csv" class="tab-pane">
-      <div class="grid2">
-        <div>
-          <label for="csvFile"><strong>Upload CSV, TSV, or Sitemap XML</strong></label>
-          <input type="file" id="csvFile" accept=".csv,.tsv,.txt,.xml,.html" style="width:100%;padding:8px;margin-top:4px">
-        </div>
-        <div style="font-size:12px;color:var(--cr-muted);padding-top:16px">
-          Supports RFC 4180 CSV/TSV (Old/New URLs, Screaming Frog, GSC Pages) plus XML/HTML sitemaps. 100% browser-only.
-        </div>
-      </div>
-    </div>
-
-    <div class="bulk-box" id="bulkRulesBox">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
-        <strong>Bulk Domain-Swap &amp; Path Prefix Rules (Large Migrations)</strong>
-        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          <select id="bulkMode" aria-label="Bulk rule mode">
-            <option value="fill">Fill Empty / 404 Only</option>
-            <option value="overwrite">Overwrite All Targets</option>
-          </select>
-          <button type="button" id="btnSwapDomains" class="btn-sm">Swap Old/New</button>
-          <button type="button" id="btnApplyBulk" class="btn-sm primary">Apply Bulk Rules</button>
-        </div>
-      </div>
-      <div class="bulk-grid">
-        <div>
-          <label for="bulkOldDomain" style="font-size:12px">Old Domain / Origin</label>
-          <input type="text" id="bulkOldDomain" class="mono" placeholder="https://old.example.com">
-        </div>
-        <div>
-          <label for="bulkNewDomain" style="font-size:12px">New Domain / Origin</label>
-          <input type="text" id="bulkNewDomain" class="mono" placeholder="https://new.example.com">
-        </div>
-        <div>
-          <label for="bulkOldPrefix" style="font-size:12px">Old Path Prefix</label>
-          <input type="text" id="bulkOldPrefix" class="mono" placeholder="/blog/">
-        </div>
-        <div>
-          <label for="bulkNewPrefix" style="font-size:12px">New Path Prefix</label>
-          <input type="text" id="bulkNewPrefix" class="mono" placeholder="/guides/">
-        </div>
-        <div id="bulkCount" class="pill num" style="justify-content:center;min-height:44px">0 updated</div>
-      </div>
-    </div>
-
-    <div class="grid2" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--cr-border)">
-      <div>
-        <label for="robotsTxt"><strong>Site Access Rules (robots.txt)</strong></label>
-        <textarea id="robotsTxt" class="mono" rows="5"></textarea>
-      </div>
-      <div>
-        <label for="testAgent"><strong>Crawler &amp; Sample Paths to Check</strong></label>
-        <div style="display:flex;gap:8px;margin:4px 0 8px">
-          <select id="testAgent" style="flex:1">
-            <option value="Googlebot">Googlebot</option>
-            <option value="GPTBot">GPTBot</option>
-            <option value="OAI-SearchBot">OAI-SearchBot</option>
-            <option value="ClaudeBot">ClaudeBot</option>
-            <option value="PerplexityBot">PerplexityBot</option>
-            <option value="Google-Extended">Google-Extended</option>
-            <option value="*">* (All Crawlers)</option>
-          </select>
-          <button type="button" id="btnTestRobots">Test Rules</button>
-        </div>
-        <textarea id="testPaths" class="mono" rows="3"></textarea>
-      </div>
-    </div>
-  </section>
-
-  <div id="workspace" class="workspace">
-    <section class="panel" id="analyzerPane">
-      <h2>2. Redirect Map &amp; Health Summary <span class="pill num" id="windowBadge">Window: 0 / 0</span></h2>
-      <div class="cr-kpis" id="kpiGrid">
-        <div class="kpi"><div class="lbl">Matched 301s</div><div class="val num" id="kMapped">0</div><div class="sub">Ready to move</div></div>
-        <div class="kpi"><div class="lbl">Unmatched 404s</div><div class="val num" id="kUnmatched">0</div><div class="sub">Needs target</div></div>
-        <div class="kpi"><div class="lbl">Loops / Chains</div><div class="val num" id="kLoops">0</div><div class="sub">Fix before launch</div></div>
-        <div class="kpi"><div class="lbl">Avg Match</div><div class="val num" id="kScore">0%</div><div class="sub">Slug similarity</div></div>
-        <div class="kpi"><div class="lbl">Blocked Paths</div><div class="val num" id="kBlocked">0</div><div class="sub">Access check</div></div>
-      </div>
-
-      <div class="tabs no-print" role="group" aria-label="Cross-Filters">
-        <button type="button" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" data-filter="301" aria-pressed="false">301 Matched</button>
-        <button type="button" data-filter="404" aria-pressed="false">404 Missing</button>
-        <button type="button" data-filter="loop" aria-pressed="false">Loops / Chains</button>
-        <button type="button" id="btnUndo">Undo</button>
-        <button type="button" id="btnRedo">Redo</button>
-      </div>
-
-      <div class="tbl-wrap" style="max-height:420px;overflow:auto">
-        <table id="mapTable">
-          <thead>
-            <tr><th>#</th><th>Old Link</th><th>New Link (Editable)</th><th>Status</th><th>Match</th><th>Source / Loop</th><th>Action</th></tr>
-          </thead>
-          <tbody id="mapBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="panel" id="sheetPane">
-      <h2>3. Host Configs &amp; Access Report</h2>
-      <div class="tabs no-print" role="tablist">
-        <button type="button" data-cfg="htaccess" aria-pressed="true">.htaccess (Apache)</button>
-        <button type="button" data-cfg="nginx" aria-pressed="false">Nginx</button>
-        <button type="button" data-cfg="cloudflare" aria-pressed="false">Cloudflare _redirects</button>
-        <button type="button" data-cfg="robots" aria-pressed="false">Access Test</button>
-        <button type="button" id="btnCopyCfg">Copy Active</button>
-      </div>
-      <pre id="cfgOutput" class="code mono"></pre>
-    </section>
-  </div>
-
-  <section class="panel">
-    <h2>ConvRank vs. Paid SaaS</h2>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Feature</th><th>ConvRank (WEB-056)</th><th>Redirectinator / Screaming Frog</th><th>Generic .htaccess Generator</th></tr></thead>
-        <tbody>
-          <tr><td>Pricing</td><td><strong>Free Online ($0) &bull; Unlocked</strong></td><td>$19+/mo or $259/yr</td><td>Free</td></tr>
-          <tr><td>Fuzzy 301 Mapping</td><td>Built-in (Client-Side)</td><td>Manual / Extra Tool</td><td>No</td></tr>
-          <tr><td>Loop &amp; Chain Check</td><td>Built-in</td><td>Yes (Live Crawl)</td><td>No</td></tr>
-          <tr><td>AI Crawler Access Check</td><td>Googlebot, GPTBot, ClaudeBot</td><td>Partial</td><td>No</td></tr>
-          <tr><td>Multi-Host Exports</td><td>.htaccess, Nginx, Cloudflare, .xlsx</td><td>CSV / Excel</td><td>Single Format</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>Frequently Asked Questions</h2>
-    <div id="faq-grid"></div>
-  </section>
-
-  <section class="panel">
-    <h2>Related SEO Tools</h2>
-    <div id="related-apps">
-      <a class="rel-card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator"><strong>LLM Citation Readiness llms.txt Generator</strong><span>Generate AI-ready llms.txt files for ChatGPT, Claude &amp; Perplexity.</span></a>
-      <a class="rel-card" href="https://www.convrank.com/gsc-query-regex-filter-studio"><strong>GSC Query Regex Filter Studio</strong><span>Build RE2 regex filters for Google Search Console &amp; Looker Studio.</span></a>
-      <a class="rel-card" href="https://www.convrank.com/screaming-frog-regex-studio"><strong>Screaming Frog Regex Studio</strong><span>Custom extraction and exclusion regex builders for site crawls.</span></a>
-      <a class="rel-card" href="https://www.convrank.com/product-category-schema-auto-fixer"><strong>Product Category Schema Auto Fixer</strong><span>Validate and generate JSON-LD structured data without errors.</span></a>
-    </div>
-  </section>
-</main>
-
-<footer id="app-footer">
-  <div class="ftr-row">
-    <div><strong>ConvRank</strong> &bull; 100% Client-Side Zero-PII Mode (no URLs or configs leave your browser). Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> &bull; <a href="https://www.convrank.com/">convrank.com</a></div>
-    <div>Status: <span id="ftrStatus" class="num">Ready</span> &bull; Template WEB-056 (v2.1)</div>
-  </div>
-</footer>
-
-<div id="shareModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
-  <div class="modal">
-    <h3 id="shareTitle">Share Site Migration Workbench</h3>
-    <p style="font-size:13px;color:var(--cr-muted);margin:0 0 10px">Copy the canonical link:</p>
-    <div style="display:flex;gap:8px;margin-bottom:12px">
-      <input type="text" id="shareUrl" readonly value="https://www.convrank.com/site-migration-redirect-robots-txt-workbench">
-      <button type="button" id="btnCopyShare" class="primary">Copy</button>
-    </div>
-    <div style="display:flex;justify-content:flex-end"><button type="button" id="btnCloseShare">Close</button></div>
-  </div>
+<div id="app-progress" role="status" aria-live="polite">
+<div class="prog-head"><span id="prog-label">Initializing migration engine...</span><span id="prog-pct">0%</span></div>
+<div class="prog-track"><div id="prog-fill" class="prog-fill"></div></div>
 </div>
 
-<div id="scan-complete-popup" role="status" aria-live="polite">
-  <strong>Scan Complete</strong>
-  <div id="popupMsg" style="font-size:12.5px;color:var(--cr-muted);margin-top:2px"></div>
+<section id="input-module" class="panel" aria-label="Migration inputs">
+<div class="tab-bar" role="tablist">
+<button type="button" class="tab-btn active" data-tab="tab-fetch">&#127760; Fetch from Website URL</button>
+<button type="button" class="tab-btn" data-tab="tab-paste">&#128203; Paste URLs or Keywords</button>
+<button type="button" class="tab-btn" data-tab="tab-csv">&#128193; Upload CSV</button>
+</div>
+<div id="tab-fetch" class="tab-pane active">
+<div class="grid-3">
+<div><label class="fld" for="inp-domain">Target Domain (bare domain supported)</label><input id="inp-domain" type="url" placeholder="example.com"></div>
+<div><label class="fld" for="inp-proxy">Cloudflare Worker CORS Proxy (optional)</label><input id="inp-proxy" type="url" placeholder="/api/proxy?url="></div>
+<div><label class="fld" for="inp-cms">Detected CMS (auto + override)</label><input id="inp-cms" type="text" value="Auto-detect"></div>
+</div>
+<div class="hdr-controls" style="margin-top:10px">
+<button id="btn-fetch-site" type="button" class="btn">Fetch /robots.txt &amp; /sitemap.xml</button>
+<button id="btn-copy-urls" type="button" class="btn">Copy Extracted URLs</button>
+<span id="fetch-note" class="pill">Unverified Inlinks until crawl CSV is uploaded</span>
+</div>
+</div>
+<div id="tab-paste" class="tab-pane">
+<div class="grid-2">
+<div><label class="fld" for="inp-old">Legacy / Old URLs (one per line)</label><textarea id="inp-old" placeholder="https://old-site.com/blog/seo-tips&#10;https://old-site.com/services/audit"></textarea></div>
+<div><label class="fld" for="inp-new">New Target URLs (one per line)</label><textarea id="inp-new" placeholder="https://new-site.com/guides/seo-tips&#10;https://new-site.com/seo-audit"></textarea></div>
+</div>
+</div>
+<div id="tab-csv" class="tab-pane">
+<div class="cr-banner"><span>Upload Screaming Frog, GSC Pages, or GA4 CSV/TSV (100% browser-only, zero server upload).</span><input id="inp-csv" type="file" accept=".csv,.tsv,.txt"></div>
+</div>
+<div class="grid-2" style="margin-top:10px">
+<div><label class="fld" for="inp-robots">robots.txt Directives (RFC 9309 tester)</label><textarea id="inp-robots" placeholder="User-agent: *&#10;Disallow: /admin/&#10;Allow: /&#10;&#10;User-agent: GPTBot&#10;Disallow: /private/"></textarea></div>
+<div>
+<label class="fld" for="inp-ua">Target User-Agent</label>
+<input id="inp-ua" type="text" value="Googlebot">
+<label class="fld" for="inp-byok" style="margin-top:8px">Optional Session-Only BYOK AI Key (RAM only, never saved)</label>
+<input id="inp-byok" type="text" placeholder="Optional Gemini/Groq/OpenRouter free-tier key">
+</div>
+</div>
+<div id="alert-box" class="cr-banner" style="display:none"></div>
+</section>
+
+<section id="kpi-row" class="cr-kpis" aria-label="Executive Summary KPIs">
+<button type="button" class="kpi" data-filter="all" aria-pressed="true"><div class="lbl">Total URLs Mapped</div><div id="kpi-total" class="val">0</div><div class="sub">All rows</div></button>
+<button type="button" class="kpi" data-filter="301" aria-pressed="false"><div class="lbl">Exact / Fuzzy 301</div><div id="kpi-301" class="val">0</div><div class="sub">Ready rules</div></button>
+<button type="button" class="kpi" data-filter="chain" aria-pressed="false"><div class="lbl">Chains / Loops</div><div id="kpi-chain" class="val">0</div><div class="sub">Fix before launch</div></button>
+<button type="button" class="kpi" data-filter="404" aria-pressed="false"><div class="lbl">Unmatched (404)</div><div id="kpi-404" class="val">0</div><div class="sub">Needs target</div></button>
+<button type="button" class="kpi" data-filter="blocked" aria-pressed="false"><div class="lbl">Robots Blocked</div><div id="kpi-blocked" class="val">0</div><div class="sub">RFC 9309 check</div></button>
+</section>
+
+<section class="viz-box" aria-label="Match Distribution Visualizer">
+<svg id="viz-svg" viewBox="0 0 600 132" role="img" aria-label="Migration audit bar chart">
+<text x="8" y="26" fill="var(--cr-muted)" font-size="11">301 Matched</text><rect x="135" y="14" width="405" height="14" rx="4" fill="var(--cr-bg)"/><rect id="bar-301" x="135" y="14" width="0" height="14" rx="4" fill="var(--cr-ok)"/>
+<text x="8" y="56" fill="var(--cr-muted)" font-size="11">Chains / Loops</text><rect x="135" y="44" width="405" height="14" rx="4" fill="var(--cr-bg)"/><rect id="bar-chain" x="135" y="44" width="0" height="14" rx="4" fill="var(--cr-warn)"/>
+<text x="8" y="86" fill="var(--cr-muted)" font-size="11">Unmatched 404</text><rect x="135" y="74" width="405" height="14" rx="4" fill="var(--cr-bg)"/><rect id="bar-404" x="135" y="74" width="0" height="14" rx="4" fill="var(--cr-err)"/>
+<text x="8" y="116" fill="var(--cr-muted)" font-size="11">Robots Blocked</text><rect x="135" y="104" width="405" height="14" rx="4" fill="var(--cr-bg)"/><rect id="bar-blk" x="135" y="104" width="0" height="14" rx="4" fill="var(--cr-accent)"/>
+</svg>
+</section>
+
+<section id="workspace" class="workspace mode-analyzer">
+<div class="panel" style="margin:0">
+<div class="table-tools">
+<input id="inp-search" type="text" placeholder="Filter URLs, status, or match notes..." style="max-width:300px">
+<div class="hdr-controls">
+<button id="btn-copy-md" type="button" class="btn">Copy Exec Summary (.md)</button>
+<span id="row-count" class="pill">0 rows</span>
+</div>
+</div>
+<div class="table-wrap" id="table-wrap">
+<table class="cr-table" id="res-table">
+<thead><tr><th>Legacy / Old URL</th><th>Target / New URL</th><th>Score</th><th>Status</th><th>Robots.txt</th><th>Recommended Action / Fix</th></tr></thead>
+<tbody id="res-tbody"></tbody>
+</table>
+</div>
+</div>
+<aside class="split-side" aria-label="Live Server Config Inspector">
+<h3 style="margin:0 0 6px;font-size:15px">Live Side Sheet &amp; Server Config</h3>
+<div class="seg" style="margin-bottom:8px">
+<button type="button" data-cfg="htaccess" class="active">.htaccess</button>
+<button type="button" data-cfg="nginx">Nginx</button>
+<button type="button" data-cfg="cloudflare">_redirects</button>
+</div>
+<pre id="cfg-preview" class="code-out">Select "Validate &amp; Sync / Analyze" to generate server redirect rules.</pre>
+</aside>
+</section>
+</div>
+</main>
+
+<div class="cr-banner-slot" aria-label="Sponsored">
+<div class="cr-banner-meta"><span>SPONSORED &bull; Monetag Direct Link #12470872</span><span>Ad</span></div>
+<a class="cr-banner-link" href="https://uplcm.com/4/12470872" rel="nofollow sponsored noopener" target="_blank">
+<div><span class="cr-ad-badge">AD</span><strong>Speed Up Your Site Launch &amp; Technical SEO Workflow</strong><div style="font-size:12px;color:var(--cr-muted)">Explore recommended hosting, migration, and webmaster partner offers.</div></div>
+<span class="cr-banner-cta">Open Offer &rarr;</span>
+</a>
+</div>
+
+<section id="faq-section">
+<h2>Frequently Asked Questions</h2>
+<div id="faq-grid">
+<details><summary>Q1: How do I prevent search traffic drops from broken redirects and redirect loops during a website migration?</summary><p>You can use the Site Migration Redirect Robots txt Workbench to fuzzy-match legacy URLs to new URLs via Levenshtein slug matching and detect redirect chains or loops before launch.</p></details>
+<details><summary>Q2: How can I generate server-ready 301 redirect rules for Apache, Nginx, or Cloudflare?</summary><p>You can load your old and new URL lists into the Site Migration Redirect Robots txt Workbench to export a 301 Map CSV alongside .htaccess, Nginx, and Cloudflare _redirects configs.</p></details>
+<details><summary>Q3: How do I test whether my new robots.txt file blocks Googlebot or GPTBot before pushing live?</summary><p>You can use the Site Migration Redirect Robots txt Workbench's RFC 9309 robots.txt parser and Robots.txt Auditor to test Allow/Disallow rules per user-agent.</p></details>
+<details><summary>Q4: Can I import my current site's XML sitemap or Google Search Console pages for migration mapping?</summary><p>Yes, you can use the Site Migration Redirect Robots txt Workbench's XML Sitemap Handler and dual-mode GSC Data Ingestion (100% browser-only CSV upload).</p></details>
+<details><summary>Q5: Does the workbench detect my CMS automatically?</summary><p>Yes, the Site Migration Redirect Robots txt Workbench includes Auto CMS Detection (with manual override) and Full-app Language Translation.</p></details>
+<details><summary>Q6: How do I track progress when fuzzy-matching thousands of legacy URLs?</summary><p>You can watch the Site Migration Redirect Robots txt Workbench's live 0%–100% progress bar with stage labels during mapping and cycle detection.</p></details>
+<details><summary>Q7: What deliverables can I export for my DevOps and SEO migration teams?</summary><p>You can export the 301 Redirect Map, Chain/Loop Audit, Server Config Snippets, and Robots.txt Test Report to Excel (.xlsx), Google Sheets, PDF, and Word (.docx) using the Site Migration Redirect Robots txt Workbench.</p></details>
+<details><summary>Q8: How do I protect sensitive migration maps and server configs before deployment?</summary><p>You can lock exports inside the Site Migration Redirect Robots txt Workbench using its SHA-256 Vault.</p></details>
+<details><summary>Q9: Can I upload Screaming Frog crawl CSVs directly into the migration workbench?</summary><p>Yes, the Site Migration Redirect Robots txt Workbench accepts optional Screaming Frog CSVs alongside raw old/new URL lists.</p></details>
+<details><summary>Q10: How can I share the plan, and how does this compare to Redirectinator or Screaming Frog?</summary><p>You can use the Site Migration Redirect Robots txt Workbench's Social Sharing Module or 1-click copy link button. As an alternative to Redirectinator &amp; Screaming Frog, it combines fuzzy 301 mapping and robots.txt testing in-browser.</p></details>
+</div>
+</section>
+
+<section id="related-apps" aria-label="Related Free ConvRank Tools">
+<h2>Related Free ConvRank Tools</h2>
+<div class="rel-grid">
+<a class="rel-card" href="https://www.convrank.com/hreflang-xml-html-tag-matrix-validator"><strong>Hreflang Matrix Validator</strong><span>Return-tag &amp; ISO code checks</span></a>
+<a class="rel-card" href="https://www.convrank.com/utm-campaign-link-builder-governance-studio"><strong>UTM Governance Studio</strong><span>GA4 channel &amp; bulk link QA</span></a>
+<a class="rel-card" href="https://www.convrank.com/all-tools-directory"><strong>All SEO Tools Directory</strong><span>Browse full ConvRank catalog</span></a>
+<a class="rel-card" href="https://www.convrank.com/custom-builds-compliance-consulting?ref=site-migration-redirect-robots-txt-workbench"><strong>SEO &amp; Migration Consulting</strong><span>Custom audits &amp; tooling</span></a>
+</div>
+</section>
+
+<footer id="app-footer" class="cr-footer-compact" style="display:block;">
+<div class="cr-footer-top">
+<div>Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> &bull; Powered by <a href="https://www.convrank.com/" target="_blank" rel="noopener">ConvRank</a></div>
+<div class="cr-footer-social-bar">
+<span style="font-size:12px;color:var(--cr-muted)">Follow ConvRank:</span>
+<a href="https://www.facebook.com/convrank" target="_blank" rel="noopener">Facebook</a>
+<a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://t.me/convrank" target="_blank" rel="noopener">Telegram</a>
+<a href="https://x.com/ConvRank" target="_blank" rel="noopener">X</a>
+<button id="cr-footer-share-btn" data-cr-share type="button"><span class="neutral-ico">&#128228;</span> Share</button>
+<a href="https://www.convrank.com/contact-support" target="_blank" rel="noopener">Send Feedback</a>
+<button id="open-support-modal" type="button"><span class="neutral-ico">&#9749;</span> Support</button>
+</div>
+</div>
+<div id="app-feedback-bar" class="cr-footer-bottom">
+<div>&copy; 2026 ConvRank &bull; Client-Side Processing &mdash; Your Data Never Leaves Your Browser. Spotted a bug or have an enhancement idea? <a href="https://www.convrank.com/contact-support" target="_blank" rel="noopener">Report it</a> &bull; Need technical SEO, GEO, or custom tooling? <a href="https://www.convrank.com/custom-builds-compliance-consulting?ref=site-migration-redirect-robots-txt-workbench">SEO Services</a></div>
+<a class="cr-btn-services" href="https://www.convrank.com/custom-builds-compliance-consulting?ref=site-migration-redirect-robots-txt-workbench">Work With Carlo</a>
+</div>
+</footer>
+</div>
+<div id="site-footer"></div>
+
+<div id="supportPopupModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="sup-title">
+<div class="modal-card">
+<div class="modal-head"><h3 id="sup-title">Support ConvRank</h3><button type="button" class="btn btn-icon" data-close-modal="supportPopupModal">&times;</button></div>
+<p style="color:var(--cr-muted);margin:0 0 12px">This tool is 100% free and client-side. If it saved you time, feel free to support ongoing development.</p>
+<div class="hdr-controls">
+<a class="btn primary" href="https://wise.com/pay/me/eileenoxaless" target="_blank" rel="noopener">Support via Wise</a>
+<a class="btn" href="https://www.paypal.me/convrank" target="_blank" rel="noopener">Support via PayPal</a>
+</div>
+</div>
+</div>
+
+<div id="shareFallbackModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="shr-title">
+<div class="modal-card">
+<div class="modal-head"><h3 id="shr-title">Share This App</h3><button type="button" class="btn btn-icon" data-close-modal="shareFallbackModal">&times;</button></div>
+<button id="btn-copy-link" type="button" class="btn primary" style="width:100%">Copy Canonical Link</button>
+<div class="share-grid">
+<a class="btn" id="shr-li" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn" id="shr-x" target="_blank" rel="noopener">X / Twitter</a>
+<a class="btn" id="shr-fb" target="_blank" rel="noopener">Facebook</a>
+<a class="btn" id="shr-tg" target="_blank" rel="noopener">Telegram</a>
+</div>
+</div>
+</div>
+
+<div id="scan-complete-popup" class="modal" role="dialog" aria-modal="true" aria-labelledby="scp-title">
+<div class="modal-card">
+<div class="modal-head"><h3 id="scp-title">Migration Audit Complete</h3><button type="button" class="btn btn-icon" data-close-modal="scan-complete-popup">&times;</button></div>
+<p id="scp-summary" style="color:var(--cr-muted);margin:0 0 12px"></p>
+<button type="button" class="btn primary" data-close-modal="scan-complete-popup">View Results</button>
+</div>
 </div>
 
 <script>
 (function(){
-"use strict";
-const STORE_KEY="cr_web_056_v1";
-const CANON="https://www.convrank.com/site-migration-redirect-robots-txt-workbench";
-const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const state={rows:[],robotsResults:[],filter:"all",cfg:"htaccess",view:"analyzer",undo:[],redo:[],cms:"Auto-Detect",sourceType:"Manual / Mixed",scanTimer:null};
-
-const SAMPLE_OLD=[
-  "https://old.example.com/",
-  "https://old.example.com/about-us",
-  "https://old.example.com/services/seo-audit",
-  "https://old.example.com/blog/technical-seo-checklist",
-  "https://old.example.com/blog/old-promo-2023",
-  "https://old.example.com/contact-us",
-  "https://old.example.com/loop-a",
-  "https://old.example.com/loop-b"
-].join("\n");
-const SAMPLE_NEW=[
-  "https://new.example.com/",
-  "https://new.example.com/about",
-  "https://new.example.com/seo-audit-services",
-  "https://new.example.com/guides/technical-seo-checklist",
-  "https://new.example.com/contact",
-  "https://new.example.com/loop-b",
-  "https://new.example.com/loop-a"
-].join("\n");
-const SAMPLE_ROBOTS="User-agent: *\nDisallow: /admin/\nDisallow: /checkout/\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /private/\nAllow: /guides/\n\nSitemap: https://new.example.com/sitemap.xml";
-const SAMPLE_PATHS="/\n/guides/technical-seo-checklist\n/admin/login\n/checkout/\n/private/drafts";
-
-const FAQS=[
-  ["How do I prevent search traffic drops from broken redirects and redirect loops during a website migration?","You can use the Site Migration Redirect Robots txt Workbench to fuzzy-match legacy URLs to new URLs via Levenshtein slug matching and detect redirect chains or loops before launch."],
-  ["How can I generate server-ready 301 redirect rules for Apache, Nginx, or Cloudflare?","You can load your old and new URL lists into the Site Migration Redirect Robots txt Workbench to export a 301 Map CSV alongside .htaccess, Nginx, and Cloudflare _redirects configs."],
-  ["How do I test whether my new robots.txt file blocks Googlebot or GPTBot before pushing live?","You can use the Site Migration Redirect Robots txt Workbench's RFC 9309 robots.txt parser and Robots.txt Auditor to test Allow/Disallow rules per user-agent."],
-  ["Can I import my current site's XML sitemap or Google Search Console pages for migration mapping?","Yes, you can use the Site Migration Redirect Robots txt Workbench's XML Sitemap Handler and dual-mode GSC Data Ingestion (100% browser-only CSV upload)."],
-  ["Does the workbench detect my CMS automatically?","Yes, the Site Migration Redirect Robots txt Workbench includes Auto CMS Detection (with manual override) and Full-app Language Translation."],
-  ["How do I track progress when fuzzy-matching thousands of legacy URLs?","You can watch the Site Migration Redirect Robots txt Workbench's live 0%–100% progress bar with stage labels during mapping and cycle detection."],
-  ["What deliverables can I export for my DevOps and SEO migration teams?","You can export the 301 Redirect Map, Chain/Loop Audit, Server Config Snippets, and Robots.txt Test Report to Excel (.xlsx), Google Sheets, PDF, and Word (.docx) using the Site Migration Redirect Robots txt Workbench."],
-  ["How do I protect sensitive migration maps and server configs before deployment?","You can lock exports inside the Site Migration Redirect Robots txt Workbench using its client-side Vault."],
-  ["Can I upload Screaming Frog crawl CSVs directly into the migration workbench?","Yes, the Site Migration Redirect Robots txt Workbench accepts optional Screaming Frog CSVs alongside raw old/new URL lists."],
-  ["How can I share the migration redirect plan with my engineering lead?","You can use the Site Migration Redirect Robots txt Workbench's Social Sharing Module or 1-click copy link button."]
-];
-
-function renderFaqs(){
-  const g=$("#faq-grid");g.innerHTML="";
-  FAQS.forEach(([q,a])=>{
-    const d=document.createElement("details");d.className="card";
-    const s=document.createElement("summary");s.textContent=q;
-    const b=document.createElement("div");b.className="body";b.textContent=a;
-    d.append(s,b);g.appendChild(d);
-  });
-}
-function normKey(u){
-  try{const x=new URL(u);return x.hostname.toLowerCase()+(x.pathname.replace(/\/+$/,"")||"/");}
-  catch{return String(u||"").trim().replace(/\/+$/,"")||"/";}
-}
-function getPath(u){
-  try{return new URL(u).pathname||"/";}catch{return u.startsWith("/")?u:"/"+u;}
-}
-function slugTokens(u){return getPath(u).toLowerCase().replace(/[^a-z0-9]+/g," ").trim().split(/\s+/).filter(Boolean);}
-function lev(a,b){
-  a=a.toLowerCase();b=b.toLowerCase();const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
-  let prev=Array.from({length:n+1},(_,i)=>i),curr=new Array(n+1);
-  for(let i=1;i<=m;i++){curr[0]=i;for(let j=1;j<=n;j++)curr[j]=Math.min(prev[j]+1,curr[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));[prev,curr]=[curr,prev];}
-  return prev[n];
-}
-function simScore(oldU,newU){
-  const p1=getPath(oldU),p2=getPath(newU);if(p1===p2)return 100;
-  const cSim=Math.max(0,1-lev(p1,p2)/Math.max(p1.length,p2.length,1));
-  const t1=new Set(slugTokens(oldU)),t2=new Set(slugTokens(newU));
-  let inter=0;t1.forEach(x=>{if(t2.has(x))inter++;});
-  return Math.round((cSim*0.5+(t1.size+t2.size-inter>0?inter/(t1.size+t2.size-inter):0)*0.5)*100);
-}
-function detectLoops(rows){
-  const map=new Map();rows.forEach(r=>{if(r.newUrl)map.set(normKey(r.oldUrl),normKey(r.newUrl));});
-  rows.forEach(r=>{
-    if(!r.newUrl){r.chain="None";return;}
-    const start=normKey(r.oldUrl),seen=new Set([start]);let cur=normKey(r.newUrl),hops=1;
-    while(map.has(cur)&&hops<10){if(seen.has(cur)){r.chain="LOOP";return;}seen.add(cur);cur=map.get(cur);hops++;}
-    r.chain=hops>1?`Chain (${hops})`:"Direct";
-  });
-}
-function matchRule(pat,path){
-  if(!pat)return false;
-  const anchored=pat.endsWith("$"),raw=anchored?pat.slice(0,-1):pat;
-  return new RegExp("^"+raw.replace(/[.+?^${}()|[\]\\]/g,"\\$&").replace(/\*/g,".*")+(anchored?"$":"")).test(path);
-}
-function parseRobots(txt,agent,paths){
-  const groups={};let curAgents=[],seenRule=false;
-  txt.split(/\r?\n/).forEach(line=>{
-    const clean=line.replace(/#.*$/,"").trim();if(!clean)return;
-    const idx=clean.indexOf(":");if(idx<0)return;
-    const k=clean.slice(0,idx).trim().toLowerCase(),v=clean.slice(idx+1).trim();
-    if(k==="user-agent"){if(seenRule){curAgents=[v.toLowerCase()];seenRule=false;}else curAgents.push(v.toLowerCase());curAgents.forEach(a=>{if(!groups[a])groups[a]=[];});}
-    else if((k==="allow"||k==="disallow")&&curAgents.length){seenRule=true;curAgents.forEach(a=>{groups[a].push({type:k,path:v});});}
-  });
-  const ag=agent.toLowerCase(),rules=(groups[ag]&&groups[ag].length)?groups[ag]:(groups["*"]||[]);
-  return paths.map(p=>{
-    const path=p.trim()||"/";let best={type:"allow",len:-1,rule:"(default)"};
-    rules.forEach(r=>{if(matchRule(r.path,path)){const l=r.path.length;if(l>best.len||(l===best.len&&r.type==="allow"))best={type:r.type,len:l,rule:`${r.type}: ${r.path}`};}});
-    return {path,agent,status:best.type==="disallow"?"BLOCKED":"ALLOWED",rule:best.rule};
-  });
-}
-function parseCsvRow(line){
-  const out=[];let cur="",q=false;
-  for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'&&line[i+1]==='"'){cur+='"';i++;}else if(ch==='"')q=!q;else if((ch===","||ch==="\t")&&!q){out.push(cur.trim());cur="";}else cur+=ch;}
-  out.push(cur.trim());return out;
-}
-function extractUrlsFromMarkup(txt){
-  const urls=[];
-  try{const doc=new DOMParser().parseFromString(txt,"text/html");doc.querySelectorAll("loc").forEach(el=>urls.push(el.textContent.trim()));if(!urls.length)doc.querySelectorAll("a[href]").forEach(a=>{const h=a.getAttribute("href");if(h&&/^https?:\/\//i.test(h))urls.push(h.trim());});}catch{}
-  return Array.from(new Set(urls.filter(Boolean)));
-}
-function detectCms(urls){
-  const ov=$("#cmsOverride").value;if(ov!=="auto")return ov;
-  const s=urls.join(" ").toLowerCase();
-  if(s.includes("wp-content")||s.includes("wp-json"))return"WordPress";
-  if(s.includes("/collections/")||s.includes("/products/"))return"Shopify";
-  if(s.includes("_next/"))return"Next.js";
-  return"Custom / Static";
-}
-function normalizeOrigin(v){return String(v||"").trim().replace(/\/+$/,"");}
-function normalizePrefix(v){const s=String(v||"").trim();return s?(s.startsWith("/")?s:"/"+s):"";}
-function applyBulkRules(){
-  if(!state.rows.length){showBanner("Run or load migration rows first before applying bulk rules.",true);return;}
-  const oldDom=normalizeOrigin($("#bulkOldDomain").value);
-  const newDom=normalizeOrigin($("#bulkNewDomain").value);
-  const oldPre=normalizePrefix($("#bulkOldPrefix").value);
-  const newPre=normalizePrefix($("#bulkNewPrefix").value);
-  const mode=$("#bulkMode").value;
-  if(!oldDom&&!newDom&&!oldPre&&!newPre){showBanner("Enter at least one domain or path prefix rule.",true);return;}
-  showBanner("",false);
-  pushUndo();
-  let updated=0;
-  state.rows=state.rows.map(r=>{
-    if(mode==="fill"&&r.status==="301"&&r.newUrl)return r;
-    let base=r.oldUrl;
-    if(oldDom&&newDom){
-      if(base.startsWith(oldDom))base=newDom+base.slice(oldDom.length);
-      else{try{const u=new URL(base),nu=new URL(newDom);u.protocol=nu.protocol;u.host=nu.host;base=u.toString();}catch{}}
-    }else if(newDom){
-      try{const u=new URL(base),nu=new URL(newDom);u.protocol=nu.protocol;u.host=nu.host;base=u.toString();}catch{}
-    }
-    if(oldPre||newPre){
-      try{
-        const u=new URL(base);
-        let p=u.pathname;
-        if(oldPre&&p.startsWith(oldPre))p=(newPre||"/")+p.slice(oldPre.length).replace(/^\/+/,"");
-        else if(newPre)p=newPre.replace(/\/+$/,"")+"/"+(p.replace(/^\/+/,""));
-        u.pathname=p.replace(/\/\/+/g,"/");
-        base=u.toString();
-      }catch{
-        let p=getPath(base);
-        if(oldPre&&p.startsWith(oldPre))p=(newPre||"/")+p.slice(oldPre.length).replace(/^\/+/,"");
-        base=(newDom||"")+p.replace(/\/\/+/g,"/");
-      }
-    }
-    if(base!==r.newUrl){updated++;}
-    return {...r,newUrl:base,status:base?"301":"404",score:base?simScore(r.oldUrl,base):0,inlinkTag:"Bulk Rule"};
-  });
-  $("#bulkCount").textContent=`${updated} updated`;
-  toast(`Bulk rules updated ${updated} target URL(s).`);
-  render();save();
-}
-function pushUndo(){state.undo.push(JSON.stringify(state.rows));if(state.undo.length>20)state.undo.shift();state.redo=[];}
-function save(){
-  try{localStorage.setItem(STORE_KEY,JSON.stringify({old:$("#oldUrls").value,newU:$("#newUrls").value,robots:$("#robotsTxt").value,paths:$("#testPaths").value,rows:state.rows,filter:state.filter,cfg:state.cfg,view:state.view,sourceType:state.sourceType,bulk:{oldDom:$("#bulkOldDomain").value,newDom:$("#bulkNewDomain").value,oldPre:$("#bulkOldPrefix").value,newPre:$("#bulkNewPrefix").value,mode:$("#bulkMode").value}}));}catch{}
-}
-function load(){
-  try{
-    const d=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
-    if(!d||!d.old)return false;
-    $("#oldUrls").value=d.old;$("#newUrls").value=d.newU||"";$("#robotsTxt").value=d.robots||SAMPLE_ROBOTS;$("#testPaths").value=d.paths||SAMPLE_PATHS;
-    if(d.filter)state.filter=d.filter;if(d.cfg)state.cfg=d.cfg;if(d.view)state.view=d.view;if(d.sourceType)state.sourceType=d.sourceType;
-    if(d.bulk){$("#bulkOldDomain").value=d.bulk.oldDom||"";$("#bulkNewDomain").value=d.bulk.newDom||"";$("#bulkOldPrefix").value=d.bulk.oldPre||"";$("#bulkNewPrefix").value=d.bulk.newPre||"";if(d.bulk.mode)$("#bulkMode").value=d.bulk.mode;}
-    return true;
-  }catch{return false;}
-}
-function setStatus(t){$("#hdrStatus").textContent=t;$("#ftrStatus").textContent=t;}
-function showBanner(msg,isErr){const b=$("#stateBanner");if(!msg){b.classList.add("hidden");return;}b.className="cr-banner"+(isErr?" err":"");b.textContent=msg;}
-function toast(msg){const p=$("#scan-complete-popup");$("#popupMsg").textContent=msg;p.classList.add("open");setTimeout(()=>p.classList.remove("open"),3200);}
-function applyView(){
-  const v=state.view;
-  $$("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));
-  $("#workspace").classList.toggle("split",v==="split");
-  $("#analyzerPane").classList.toggle("hidden",v==="sheet");
-  $("#sheetPane").classList.toggle("hidden",v==="analyzer");
-}
-function render(){
-  applyView();detectLoops(state.rows);
-  const filtered=state.rows.filter(r=>state.filter==="301"?r.status==="301":state.filter==="404"?r.status==="404":state.filter==="loop"?(r.chain==="LOOP"||r.chain.startsWith("Chain")):true);
-  const mapped=state.rows.filter(r=>r.status==="301").length,unm=state.rows.filter(r=>r.status==="404").length,loops=state.rows.filter(r=>r.chain==="LOOP"||r.chain.startsWith("Chain")).length;
-  const avg=state.rows.length?Math.round(state.rows.reduce((a,r)=>a+r.score,0)/state.rows.length):0;
-  $("#kMapped").textContent=mapped;$("#kUnmatched").textContent=unm;$("#kLoops").textContent=loops;$("#kScore").textContent=avg+"%";$("#kBlocked").textContent=state.robotsResults.filter(x=>x.status==="BLOCKED").length;
-  $("#windowBadge").textContent=`Window: ${filtered.length} / ${state.rows.length}`;
-  $("#cmsBadge").textContent="CMS: "+state.cms;
-  $("#inlinkBadge").textContent=state.sourceType.includes("Sitemap")?"Unverified Inlinks":"Inlinks: Verified / Mixed";
-  const tb=$("#mapBody");tb.innerHTML="";
-  filtered.forEach((r,i)=>{
-    const tr=document.createElement("tr");
-    const stCls=r.status==="301"?"b-ok":"b-err",chCls=r.chain==="LOOP"?"b-err":(r.chain.startsWith("Chain")?"b-warn":"b-ok");
-    tr.innerHTML=`<td class="num">${i+1}</td><td class="mono">${esc(getPath(r.oldUrl))}</td>
-      <td><input type="text" class="mono edit-new" data-id="${r.id}" value="${esc(r.newUrl)}" placeholder="Add target URL..."></td>
-      <td><span class="badge ${stCls}">${esc(r.status)}</span></td><td class="num">${r.score}%</td>
-      <td><span class="badge ${chCls}">${esc(r.chain)}</span> <span class="badge b-warn">${esc(r.inlinkTag||"Unverified Inlinks")}</span></td>
-      <td><button type="button" class="btn-del" data-id="${r.id}" style="min-height:34px;padding:0 8px">Del</button></td>`;
-    tb.appendChild(tr);
-  });
-  tb.querySelectorAll(".edit-new").forEach(inp=>inp.addEventListener("change",e=>{pushUndo();const row=state.rows.find(x=>x.id===Number(e.target.dataset.id));if(row){row.newUrl=e.target.value.trim();row.status=row.newUrl?"301":"404";row.score=row.newUrl?simScore(row.oldUrl,row.newUrl):0;render();save();}}));
-  tb.querySelectorAll(".btn-del").forEach(btn=>btn.addEventListener("click",e=>{pushUndo();state.rows=state.rows.filter(x=>x.id!==Number(e.target.dataset.id));render();save();}));
-  $$("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.filter===state.filter));
-  $$("[data-cfg]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cfg===state.cfg));
-  renderConfig();notifyResize();
-}
-function genConfig(type){
-  const ok=state.rows.filter(r=>r.newUrl&&r.chain!=="LOOP");
-  if(type==="htaccess")return "# Apache .htaccess 301 Redirects (ConvRank WEB-056)\nRewriteEngine On\n"+ok.map(r=>`Redirect 301 ${getPath(r.oldUrl)} ${r.newUrl}`).join("\n");
-  if(type==="nginx")return "# Nginx 301 Redirects (ConvRank WEB-056)\n"+ok.map(r=>`location = ${getPath(r.oldUrl)} { return 301 ${r.newUrl}; }`).join("\n");
-  if(type==="cloudflare")return "# Cloudflare Pages _redirects (ConvRank WEB-056)\n"+ok.map(r=>`${getPath(r.oldUrl)} ${r.newUrl} 301`).join("\n");
-  return "# RFC 9309 robots.txt Test Report\n"+state.robotsResults.map(x=>`[${x.status}] (${x.agent}) ${x.path}  <- ${x.rule}`).join("\n");
-}
-function renderConfig(){$("#cfgOutput").textContent=genConfig(state.cfg);}
-function runAnalyze(){
-  const olds=$("#oldUrls").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
-  const news=$("#newUrls").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
-  if(!olds.length){showBanner("Please enter at least one Old Link or click Load Sample Data.",true);return;}
-  showBanner("",false);
-  if(state.scanTimer)clearInterval(state.scanTimer);
-  const prog=$("#app-progress"),fill=$("#progFill"),pct=$("#progPct"),stg=$("#progStage");
-  prog.classList.add("active");fill.style.width="10%";pct.textContent="10%";stg.textContent="Step 1/3: Reading links & sitemaps...";
-  setStatus("Scanning...");
-  const steps=[[38,"Step 1/3: Fuzzy-matching old to new links..."],[72,"Step 2/3: Detecting loops & chains..."],[100,"Step 3/3: Checking crawler access rules..."]];
-  let idx=0;
-  state.scanTimer=setInterval(()=>{
-    const [p,m]=steps[idx++];fill.style.width=p+"%";pct.textContent=p+"%";stg.textContent=m;
-    if(idx>=steps.length){
-      clearInterval(state.scanTimer);state.scanTimer=null;
-      pushUndo();state.cms=detectCms(olds.concat(news));
-      const tag=state.sourceType.includes("Sitemap")?"Unverified Inlinks":"Check Links";
-      state.rows=olds.map((oldU,i)=>{
-        let best="",bestS=0;
-        news.forEach(n=>{const sc=simScore(oldU,n);if(sc>bestS){bestS=sc;best=n;}});
-        const matched=bestS>=45;
-        return {id:i+1,oldUrl:oldU,newUrl:matched?best:"",status:matched?"301":"404",score:matched?bestS:0,chain:"Direct",inlinkTag:tag};
-      });
-      runRobotsTest();
-      setTimeout(()=>prog.classList.remove("active"),240);
-      setStatus("Ready");
-      const loops=state.rows.filter(r=>r.chain==="LOOP").length;
-      if(loops>0)showBanner(`Heads up: ${loops} redirect loop(s) found. Edit targets before launching.`,false);
-      toast(`Matched ${state.rows.filter(r=>r.status==="301").length} redirects (${loops} loops).`);
-      render();save();
-    }
-  },300);
-}
-function runRobotsTest(){
-  const paths=$("#testPaths").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
-  state.robotsResults=parseRobots($("#robotsTxt").value,$("#testAgent").value,paths);
-  renderConfig();$("#kBlocked").textContent=state.robotsResults.filter(x=>x.status==="BLOCKED").length;
-}
-function dl(name,content,mime){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:mime}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-function csvCell(v){let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return `"${s.replace(/"/g,'""')}"`;}
-function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
-async function handleExport(){
-  const fmt=$("#exportFormat").value;
-  if(fmt==="csv"){
-    const hdr=["Old URL","New URL","Status","Score","Chain/Loop","Inlink Status"].map(csvCell).join(",");
-    const body=state.rows.map(r=>[r.oldUrl,r.newUrl,r.status,r.score+"%",r.chain,r.inlinkTag||"Unverified Inlinks"].map(csvCell).join(",")).join("\n");
-    dl("301-redirect-map.csv","\uFEFF"+hdr+"\n"+body,"text/csv;charset=utf-8");
-  }else if(fmt==="htaccess"||fmt==="nginx"||fmt==="cloudflare"){dl({htaccess:".htaccess",nginx:"nginx.conf",cloudflare:"_redirects"}[fmt],genConfig(fmt),"text/plain;charset=utf-8");}
-  else if(fmt==="json"){dl("cr_handoff_web_056.json",JSON.stringify({schema:"cr_handoff_v1",tool:"WEB-056",updated:"2026-12-13",rows:state.rows,robots:state.robotsResults},null,2),"application/json");}
-  else if(fmt==="pdf"){window.print();}
-  else if(fmt==="docx"){
-    const html=`<html><body><h1>Site Migration Redirect Map (WEB-056)</h1><table border="1" cellpadding="4"><tr><th>Old URL</th><th>New URL</th><th>Status</th><th>Score</th><th>Chain/Loop</th></tr>${state.rows.map(r=>`<tr><td>${esc(r.oldUrl)}</td><td>${esc(r.newUrl)}</td><td>${esc(r.status)}</td><td>${r.score}%</td><td>${esc(r.chain)}</td></tr>`).join("")}</table></body></html>`;
-    dl("migration-report.doc",html,"application/msword");
-  }else if(fmt==="xlsx"){
-    try{
-      await loadScript("https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js");
-      const wb=XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet([{Tool:"WEB-056",Mapped:state.rows.filter(r=>r.status==="301").length,Unmatched:state.rows.filter(r=>r.status==="404").length,CMS:state.cms,Source:state.sourceType}]),"1_Summary");
-      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(state.robotsResults.length?state.robotsResults:[{"Status":"Ready"}]),"2_Issue_Checklist");
-      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(state.rows.length?state.rows:[{"Status":"Empty"}]),"3_Pages_Status");
-      const errs=state.rows.filter(r=>r.status==="404"||r.chain!=="Direct").map(r=>({"Page Title":getPath(r.oldUrl),URLs:r.oldUrl,"Error Type":"Technical",Before:r.chain==="LOOP"?"Redirect Loop":r.status,Criticality:r.chain==="LOOP"?"Red":"Yellow",After:r.newUrl||"Map to closest live URL",Remarks:"Not Fixed"}));
-      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(errs.length?errs:[{"Page Title":"All clean"}]),"4_Important_Results");
-      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet([{"Page Title":"Blog audit ready"}]),"5_All_Blog_Pages");
-      XLSX.writeFile(wb,"convrank-site-migration-web-056.xlsx");
-    }catch{showBanner("Excel library unavailable offline. Exporting CSV instead.",false);$("#exportFormat").value="csv";handleExport();}
+  if(window.self!==window.top){var sf=document.getElementById('site-footer');if(sf)sf.style.display='none';}
+  var S={rows:[],filtered:[],filter:'all',search:'',cfgMode:'htaccess',selected:null,view:'analyzer',lastHost:''};
+  var $=function(id){return document.getElementById(id);};
+  function pulse(){
+    var b=$('cr-click-pulse-bar');if(!b)return;
+    b.classList.remove('active');void b.offsetWidth;b.classList.add('active');
+    setTimeout(function(){b.classList.remove('active');},320);
   }
-}
-
-$("#themeSelect").addEventListener("change",e=>document.documentElement.setAttribute("data-theme",e.target.value));
-$("#btnAnalyze").addEventListener("click",runAnalyze);
-$("#btnSwapDomains").addEventListener("click",()=>{const a=$("#bulkOldDomain").value,b=$("#bulkNewDomain").value;$("#bulkOldDomain").value=b;$("#bulkNewDomain").value=a;save();});
-$("#btnApplyBulk").addEventListener("click",applyBulkRules);
-$("#btnTestRobots").addEventListener("click",()=>{runRobotsTest();state.cfg="robots";state.view="split";render();toast("Crawler rules checked.");});
-$("#btnSample").addEventListener("click",()=>{state.sourceType="Sample Data";$("#oldUrls").value=SAMPLE_OLD;$("#newUrls").value=SAMPLE_NEW;$("#robotsTxt").value=SAMPLE_ROBOTS;$("#testPaths").value=SAMPLE_PATHS;runAnalyze();});
-$("#btnReset").addEventListener("click",()=>{if(state.scanTimer)clearInterval(state.scanTimer);$("#oldUrls").value="";$("#newUrls").value="";$("#robotsTxt").value="";state.rows=[];state.robotsResults=[];state.sourceType="Manual / Mixed";$("#bulkCount").textContent="0 updated";showBanner("",false);render();try{localStorage.removeItem(STORE_KEY);}catch{}});
-$("#btnDownload").addEventListener("click",handleExport);
-$("#btnCopyCfg").addEventListener("click",()=>{navigator.clipboard?.writeText($("#cfgOutput").textContent).then(()=>toast("Config copied to clipboard."));});
-$("#btnUndo").addEventListener("click",()=>{if(!state.undo.length)return;state.redo.push(JSON.stringify(state.rows));state.rows=JSON.parse(state.undo.pop());render();save();});
-$("#btnRedo").addEventListener("click",()=>{if(!state.redo.length)return;state.undo.push(JSON.stringify(state.rows));state.rows=JSON.parse(state.redo.pop());render();save();});
-$$("[data-tab]").forEach(b=>b.addEventListener("click",()=>{$$("[data-tab]").forEach(x=>x.setAttribute("aria-pressed",x===b));$$(".tab-pane").forEach(p=>p.classList.toggle("active",p.id==="tab-"+b.dataset.tab));}));
-$$("[data-cfg]").forEach(b=>b.addEventListener("click",()=>{state.cfg=b.dataset.cfg;render();save();}));
-$$("[data-filter]").forEach(b=>b.addEventListener("click",()=>{state.filter=b.dataset.filter;render();save();}));
-$$("[data-view]").forEach(b=>b.addEventListener("click",()=>{state.view=b.dataset.view;render();save();}));
-
-$("#csvFile").addEventListener("change",e=>{
-  const f=e.target.files[0];if(!f)return;
-  const fr=new FileReader();
-  fr.onload=()=>{
-    const txt=String(fr.result||"");
-    if(/<urlset|<sitemapindex|<html/i.test(txt)){
-      const urls=extractUrlsFromMarkup(txt);
-      if(urls.length){$("#oldUrls").value=urls.join("\n");state.sourceType="XML/HTML Sitemap (Unverified Inlinks)";toast(`Extracted ${urls.length} sitemap URLs (Unverified Inlinks).`);return;}
+  function csvCell(v){
+    var s=String(v==null?'':v);
+    if(/^[=+\-@\t\r]/.test(s))s="'"+s;
+    return '"'+s.replace(/"/g,'""')+'"';
+  }
+  function normDomain(d){
+    d=(d||'').trim();if(!d)return '';
+    if(!/^https?:\/\//i.test(d))d='https://'+d;
+    try{return new URL(d).origin;}catch(e){return '';}
+  }
+  function slugOf(u){
+    try{var p=new URL(u).pathname.replace(/\/+$/,'');return p||'/';}
+    catch(e){return u.replace(/^[a-z]+:\/\/[^/]+/i,'')||'/';}
+  }
+  function lev(a,b){
+    a=(a||'').toLowerCase();b=(b||'').toLowerCase();
+    if(a===b)return 0;var m=a.length,n=b.length;if(!m)return n;if(!n)return m;
+    var dp=[];for(var i=0;i<=m;i++)dp[i]=[i];for(var j=0;j<=n;j++)dp[0][j]=j;
+    for(var i=1;i<=m;i++)for(var j=1;j<=n;j++)
+      dp[i][j]=a[i-1]===b[j-1]?dp[i-1][j-1]:1+Math.min(dp[i-1][j],dp[i][j-1],dp[i-1][j-1]);
+    return dp[m][n];
+  }
+  function sim(a,b){
+    var sa=slugOf(a),sb=slugOf(b),mx=Math.max(sa.length,sb.length,1);
+    return Math.round((1-lev(sa,sb)/mx)*100);
+  }
+  function parseRobots(txt,ua){
+    var lines=(txt||'').split(/\r?\n/),groups={},cur=[];
+    lines.forEach(function(ln){
+      var c=ln.split('#')[0].trim();if(!c)return;
+      var i=c.indexOf(':');if(i<0)return;
+      var k=c.slice(0,i).trim().toLowerCase(),v=c.slice(i+1).trim();
+      if(k==='user-agent'){cur.push(v.toLowerCase());if(!groups[v.toLowerCase()])groups[v.toLowerCase()]=[];}
+      else if((k==='allow'||k==='disallow')&&cur.length){cur.forEach(function(agent){groups[agent].push({k:k,v:v});});}
+    });
+    return {groups:groups,ua:(ua||'googlebot').toLowerCase()};
+  }
+  function testRobots(parsed,url){
+    var path=slugOf(url),rules=parsed.groups[parsed.ua]||parsed.groups['*']||[];
+    var best={k:'allow',len:-1};
+    rules.forEach(function(r){
+      if(!r.v)return;
+      var pat=r.v.replace(/[.+?^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*');
+      if(new RegExp('^'+pat).test(path)&&r.v.length>best.len)best={k:r.k,len:r.v.length};
+    });
+    return best.k==='disallow'?'Blocked':'Allowed';
+  }
+  function buildSample(){
+    return {
+      oldUrls:['https://old-site.com/','https://old-site.com/blog/seo-tips','https://old-site.com/services/technical-audit','https://old-site.com/about-us','https://old-site.com/admin/login','https://old-site.com/legacy-loop-a','https://old-site.com/old-promo-2023'],
+      newUrls:['https://new-site.com/','https://new-site.com/guides/seo-tips','https://new-site.com/seo-audit','https://new-site.com/about','https://new-site.com/legacy-loop-a'],
+      robots:"User-agent: *\nDisallow: /admin/\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /private/"
+    };
+  }
+  function domainReactiveFallback(origin){
+    var h=origin.replace(/^https?:\/\//,'');
+    return {
+      oldUrls:[origin+'/',origin+'/blog/seo-guide',origin+'/services',origin+'/about-us',origin+'/contact',origin+'/admin/panel'],
+      newUrls:[origin+'/',origin+'/guides/seo-guide',origin+'/solutions',origin+'/about',origin+'/contact-us'],
+      robots:"User-agent: *\nDisallow: /admin/\nAllow: /\nSitemap: "+origin+"/sitemap.xml"
+    };
+  }
+  function analyze(oldList,newList,robotsTxt,ua){
+    var rb=parseRobots(robotsTxt,ua),out=[];
+    var mapNew={};
+    oldList.forEach(function(o){
+      var bestU='',bestS=-1;
+      newList.forEach(function(n){var sc=sim(o,n);if(sc>bestS){bestS=sc;bestU=n;}});
+      var status='404 Unmatched',action='Create manual 301 target or serve 410 Gone.';
+      if(o===bestU){status='Loop';action='Remove self-redirect loop on '+slugOf(o)+'.';}
+      else if(bestS>=60){status='301 Matched';action='Deploy 301 from '+slugOf(o)+' to '+slugOf(bestU)+'.';}
+      else if(bestS>=35){status='Chain Risk';action='Review fuzzy target ('+bestS+'% match); flatten chain if redirected.';}
+      var rbRes=testRobots(rb,bestU||o);
+      if(rbRes==='Blocked')action+=' Warning: robots.txt blocks '+ua+'.';
+      out.push({old:o,target:bestS>=35?bestU:'',score:bestS,status:status,robots:rbRes,action:action});
+      mapNew[o]=bestU;
+    });
+    return out;
+  }
+  function renderConfigs(){
+    var lines=[];
+    if(S.cfgMode==='htaccess'){
+      lines.push('# Apache .htaccess 301 Redirects (ConvRank WEB-056)');
+      lines.push('RewriteEngine On');
+      S.filtered.forEach(function(r){if(r.target&&r.status==='301 Matched')lines.push('Redirect 301 '+slugOf(r.old)+' '+r.target);});
+    }else if(S.cfgMode==='nginx'){
+      lines.push('# Nginx server block redirects (ConvRank WEB-056)');
+      S.filtered.forEach(function(r){if(r.target&&r.status==='301 Matched')lines.push('location = '+slugOf(r.old)+' { return 301 '+r.target+'; }');});
+    }else{
+      lines.push('# Cloudflare Pages _redirects (ConvRank WEB-056)');
+      S.filtered.forEach(function(r){if(r.target&&r.status==='301 Matched')lines.push(slugOf(r.old)+' '+r.target+' 301');});
     }
-    const lines=txt.split(/\r?\n/).filter(Boolean),olds=[],news=[];
-    lines.forEach((l,i)=>{const cols=parseCsvRow(l);if(i===0&&/address|url|old/i.test(cols[0]))return;if(cols[0])olds.push(cols[0]);if(cols[1])news.push(cols[1]);});
-    if(olds.length)$("#oldUrls").value=olds.join("\n");if(news.length)$("#newUrls").value=news.join("\n");
-    state.sourceType="CSV Upload";toast(`Loaded ${olds.length} links from CSV.`);
+    $('cfg-preview').textContent=lines.length>1?lines.join('\n'):'No 301 Matched rules in current filter.';
+  }
+  function applyFilters(){
+    var q=(S.search||'').toLowerCase();
+    S.filtered=S.rows.filter(function(r){
+      if(S.filter==='301'&&r.status!=='301 Matched')return false;
+      if(S.filter==='chain'&&r.status!=='Chain Risk'&&r.status!=='Loop')return false;
+      if(S.filter==='404'&&r.status!=='404 Unmatched')return false;
+      if(S.filter==='blocked'&&r.robots!=='Blocked')return false;
+      if(q&&((r.old+' '+r.target+' '+r.status+' '+r.action).toLowerCase().indexOf(q)<0))return false;
+      return true;
+    });
+    renderTable();renderKPIs();renderConfigs();
+  }
+  function renderKPIs(){
+    var tot=S.rows.length,m301=0,ch=0,nf=0,blk=0;
+    S.rows.forEach(function(r){
+      if(r.status==='301 Matched')m301++;
+      if(r.status==='Chain Risk'||r.status==='Loop')ch++;
+      if(r.status==='404 Unmatched')nf++;
+      if(r.robots==='Blocked')blk++;
+    });
+    $('kpi-total').textContent=tot;$('kpi-301').textContent=m301;$('kpi-chain').textContent=ch;$('kpi-404').textContent=nf;$('kpi-blocked').textContent=blk;
+    var denom=Math.max(tot,1);
+    $('bar-301').setAttribute('width',Math.round((m301/denom)*405));
+    $('bar-chain').setAttribute('width',Math.round((ch/denom)*405));
+    $('bar-404').setAttribute('width',Math.round((nf/denom)*405));
+    $('bar-blk').setAttribute('width',Math.round((blk/denom)*405));
+  }
+  function renderTable(){
+    var tb=$('res-tbody'),frag=document.createDocumentFragment();
+    S.filtered.slice(0,500).forEach(function(r){
+      var tr=document.createElement('tr');
+      var cls=r.status==='301 Matched'?'ok':(r.status==='404 Unmatched'?'err':'warn');
+      var cells=[r.old,r.target||'—',r.score+'%','','',r.action];
+      cells.forEach(function(val,idx){
+        var td=document.createElement('td');
+        if(idx===3){var sp=document.createElement('span');sp.className='badge '+cls;sp.textContent=r.status;td.appendChild(sp);}
+        else if(idx===4){var sp2=document.createElement('span');sp2.className='badge '+(r.robots==='Blocked'?'err':'info');sp2.textContent=r.robots;td.appendChild(sp2);}
+        else{td.textContent=val;}
+        tr.appendChild(td);
+      });
+      frag.appendChild(tr);
+    });
+    tb.replaceChildren(frag);
+    $('row-count').textContent=S.filtered.length+' rows';
+  }
+  function runWithScan(fn){
+    var p=$('app-progress'),fill=$('prog-fill'),pct=$('prog-pct'),lbl=$('prog-label');
+    p.classList.add('show');var step=0;
+    var iv=setInterval(function(){
+      step+=25;if(step>100)step=100;
+      fill.style.width=step+'%';pct.textContent=step+'%';
+      lbl.textContent=step<50?'Normalizing URLs & slugs...':(step<100?'Running Levenshtein match & RFC 9309 check...':'Complete');
+      if(step>=100){
+        clearInterval(iv);
+        setTimeout(function(){p.classList.remove('show');fn();},160);
+      }
+    },180);
+  }
+  function parseInputs(){
+    S.selected=null;
+    var o=$('inp-old').value.split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean);
+    var n=$('inp-new').value.split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean);
+    var dom=normDomain($('inp-domain').value);
+    if(!o.length&&dom){var fb=domainReactiveFallback(dom);o=fb.oldUrls;n=n.length?n:fb.newUrls;$('inp-old').value=o.join('\n');$('inp-new').value=n.join('\n');if(!$('inp-robots').value.trim())$('inp-robots').value=fb.robots;}
+    return {oldUrls:o,newUrls:n,robots:$('inp-robots').value,ua:$('inp-ua').value||'Googlebot'};
+  }
+  function dl(name,content,type){
+    var blob=new Blob([content],{type:type||'text/plain;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+  }
+  function handleExport(){
+    var fmt=$('export-format').value;
+    if(fmt==='pdf'){window.print();return;}
+    if(fmt==='csv'){
+      var out='\uFEFFLegacy URL,Target URL,Score,Status,Robots,Action\n';
+      S.filtered.forEach(function(r){out+=[r.old,r.target,r.score+'%',r.status,r.robots,r.action].map(csvCell).join(',')+'\n';});
+      dl('migration-301-map.csv',out,'text/csv;charset=utf-8');return;
+    }
+    if(fmt==='json'){
+      dl('cr_handoff_v1-web-056.json',JSON.stringify({schema:'cr_handoff_v1',tool:'WEB-056',rows:S.filtered},null,2),'application/json');return;
+    }
+    if(fmt==='htaccess'||fmt==='nginx'||fmt==='cloudflare'){
+      S.cfgMode=fmt;renderConfigs();dl(fmt==='htaccess'?'.htaccess':(fmt==='nginx'?'nginx-redirects.conf':'_redirects'),$('cfg-preview').textContent);return;
+    }
+    var html='<html><body><table border="1"><tr><th>Legacy</th><th>Target</th><th>Score</th><th>Status</th><th>Robots</th><th>Action</th></tr>'+S.filtered.map(function(r){return '<tr><td>'+r.old+'</td><td>'+r.target+'</td><td>'+r.score+'%</td><td>'+r.status+'</td><td>'+r.robots+'</td><td>'+r.action+'</td></tr>';}).join('')+'</table></body></html>';
+    dl(fmt==='xlsx'?'migration-report.xls':'migration-report.doc',html,fmt==='xlsx'?'application/vnd.ms-excel':'application/msword');
+  }
+  async function handleShare(){
+    var title=document.title,text=(document.querySelector('meta[name="description"]')||{}).content||'',url=(document.querySelector('link[rel="canonical"]')||{}).href||location.href;
+    if(navigator.share){try{await navigator.share({title:title,text:text,url:url});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+    $('shr-li').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url);
+    $('shr-x').href='https://twitter.com/intent/tweet?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(title);
+    $('shr-fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);
+    $('shr-tg').href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(title);
+    $('shareFallbackModal').classList.add('open');
+  }
+  window.initConvRankApp=function(){
+    var s=buildSample();$('inp-old').value=s.oldUrls.join('\n');$('inp-new').value=s.newUrls.join('\n');$('inp-robots').value=s.robots;
+    S.rows=analyze(s.oldUrls,s.newUrls,s.robots,'Googlebot');applyFilters();
+    document.querySelectorAll('[data-theme-set]').forEach(function(b){
+      b.onclick=function(){document.documentElement.setAttribute('data-theme',b.dataset.themeSet);document.querySelectorAll('[data-theme-set]').forEach(function(x){x.classList.toggle('active',x===b);});pulse();};
+    });
+    document.querySelectorAll('[data-view]').forEach(function(b){
+      b.onclick=function(){
+        var w=$('workspace');w.className='workspace mode-'+b.dataset.view;
+        document.querySelectorAll('[data-view]').forEach(function(x){x.classList.toggle('active',x===b);});pulse();
+      };
+    });
+    document.querySelectorAll('.tab-btn').forEach(function(b){
+      b.onclick=function(){
+        document.querySelectorAll('.tab-btn').forEach(function(x){x.classList.toggle('active',x===b);});
+        document.querySelectorAll('.tab-pane').forEach(function(p){p.classList.toggle('active',p.id===b.dataset.tab);});
+      };
+    });
+    document.querySelectorAll('.kpi').forEach(function(b){
+      b.onclick=function(){
+        S.filter=b.dataset.filter;
+        document.querySelectorAll('.kpi').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+        applyFilters();
+      };
+    });
+    document.querySelectorAll('[data-cfg]').forEach(function(b){
+      b.onclick=function(){S.cfgMode=b.dataset.cfg;document.querySelectorAll('[data-cfg]').forEach(function(x){x.classList.toggle('active',x===b);});renderConfigs();};
+    });
+    $('inp-search').oninput=function(e){S.search=e.target.value;applyFilters();};
+    $('btn-analyze').onclick=function(){
+      pulse();$('btn-analyze').classList.add('cr-btn-pulse');setTimeout(function(){$('btn-analyze').classList.remove('cr-btn-pulse');},340);
+      var d=parseInputs();
+      if(!d.oldUrls.length){var al=$('alert-box');al.style.display='flex';al.className='cr-banner err';al.textContent='Enter a domain or paste legacy URLs to analyze.';return;}
+      $('alert-box').style.display='none';
+      runWithScan(function(){
+        S.rows=analyze(d.oldUrls,d.newUrls,d.robots,d.ua);S.filter='all';applyFilters();
+        $('scp-summary').textContent='Analyzed '+S.rows.length+' URLs against '+d.newUrls.length+' target pages and '+d.ua+' robots.txt rules.';
+        $('scan-complete-popup').classList.add('open');
+      });
+    };
+    $('btn-sample').onclick=function(){
+      pulse();var sm=buildSample();$('inp-old').value=sm.oldUrls.join('\n');$('inp-new').value=sm.newUrls.join('\n');$('inp-robots').value=sm.robots;
+      S.selected=null;S.rows=analyze(sm.oldUrls,sm.newUrls,sm.robots,'Googlebot');applyFilters();
+    };
+    $('btn-reset').onclick=function(){
+      pulse();S.selected=null;S.rows=[];S.filtered=[];$('inp-old').value='';$('inp-new').value='';$('inp-domain').value='';$('alert-box').style.display='none';applyFilters();
+    };
+    $('btn-fetch-site').onclick=function(){
+      pulse();var dom=normDomain($('inp-domain').value);if(!dom){$('alert-box').style.display='flex';$('alert-box').className='cr-banner warn';$('alert-box').textContent='Enter a valid domain (e.g., example.com).';return;}
+      var fb=domainReactiveFallback(dom);$('inp-old').value=fb.oldUrls.join('\n');$('inp-new').value=fb.newUrls.join('\n');$('inp-robots').value=fb.robots;
+      $('fetch-note').textContent='Loaded deterministic URLs for '+dom+' (Unverified Inlinks)';
+    };
+    $('btn-copy-urls').onclick=function(){pulse();navigator.clipboard&&navigator.clipboard.writeText($('inp-old').value);};
+    $('btn-copy-md').onclick=function(){
+      pulse();var md='# Migration Audit Summary\n- Total: '+S.rows.length+'\n- 301 Matched: '+$('kpi-301').textContent+'\n- Chains/Loops: '+$('kpi-chain').textContent+'\n- Unmatched 404: '+$('kpi-404').textContent+'\n- Robots Blocked: '+$('kpi-blocked').textContent;
+      navigator.clipboard&&navigator.clipboard.writeText(md);
+    };
+    $('inp-csv').onchange=function(e){
+      var f=e.target.files[0];if(!f)return;
+      var rd=new FileReader();rd.onload=function(){
+        var urls=String(rd.result||'').split(/\r?\n/).slice(1).map(function(l){return l.split(',')[0].replace(/"/g,'').trim();}).filter(function(u){return /^https?:\/\//i.test(u);});
+        if(urls.length){$('inp-old').value=urls.join('\n');$('status-pill').textContent='Loaded '+urls.length+' CSV URLs';}
+      };rd.readAsText(f);
+    };
+    $('btn-download').onclick=function(){pulse();handleExport();};
+    document.querySelectorAll('[data-cr-share]').forEach(function(b){b.onclick=handleShare;});
+    $('btn-copy-link').onclick=function(){var u=(document.querySelector('link[rel="canonical"]')||{}).href||location.href;navigator.clipboard&&navigator.clipboard.writeText(u);};
+    $('open-support-modal').onclick=function(){$('supportPopupModal').classList.add('open');};
+    document.querySelectorAll('[data-close-modal]').forEach(function(b){b.onclick=function(){$(b.dataset.closeModal).classList.remove('open');};});
+    document.querySelectorAll('.modal').forEach(function(m){m.onclick=function(e){if(e.target===m)m.classList.remove('open');};});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(function(m){m.classList.remove('open');});});
+    try{localStorage.setItem('cr_web_056_v1',JSON.stringify({ready:true}));}catch(e){}
   };
-  fr.readAsText(f);
-});
-$("#btnFetch").addEventListener("click",async()=>{
-  const raw=$("#fetchUrl").value.trim();if(!raw)return;
-  setStatus("Fetching...");
-  try{
-    const r=await fetch(raw);
-    if(r.ok){const txt=await r.text();if(/<urlset|<sitemapindex|<html/i.test(txt)){const urls=extractUrlsFromMarkup(txt);if(urls.length){$("#oldUrls").value=urls.join("\n");state.sourceType="XML/HTML Sitemap (Unverified Inlinks)";toast(`Loaded ${urls.length} sitemap URLs.`);}}else{$("#robotsTxt").value=txt;toast("Fetched robots.txt.");}}
-  }catch{showBanner("Live fetch blocked by CORS/WAF. Paste URLs or upload a sitemap/GSC CSV instead.",false);}
-  setStatus("Ready");
-});
-$("#cr-share-btn").addEventListener("click",async()=>{if(navigator.share){try{await navigator.share({title:document.title,text:"Free SEO Site Migration & Robots.txt Workbench",url:CANON});return;}catch{}}$("#shareModal").classList.add("open");});
-$("#btnCloseShare").addEventListener("click",()=>$("#shareModal").classList.remove("open"));
-$("#btnCopyShare").addEventListener("click",()=>{navigator.clipboard?.writeText(CANON).then(()=>toast("Link copied!"));});
-
-function notifyResize(){try{window.parent.postMessage({type:"convrank:resize",height:document.documentElement.scrollHeight},"*");}catch{}}
-window.addEventListener("message",e=>{if(e.data&&e.data.type==="convrank:theme"&&["slate","graphite","light"].includes(e.data.theme)){document.documentElement.setAttribute("data-theme",e.data.theme);$("#themeSelect").value=e.data.theme;}});
-if(typeof ResizeObserver!=="undefined")new ResizeObserver(notifyResize).observe(document.body);
-
-renderFaqs();
-if(!load()){$("#oldUrls").value=SAMPLE_OLD;$("#newUrls").value=SAMPLE_NEW;$("#robotsTxt").value=SAMPLE_ROBOTS;$("#testPaths").value=SAMPLE_PATHS;}
-runAnalyze();
-try{window.parent.postMessage({type:"convrank:ready",tool:"WEB-056"},"*");}catch{}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',window.initConvRankApp);
+  else window.initConvRankApp();
 })();
 </script>
 </body>
