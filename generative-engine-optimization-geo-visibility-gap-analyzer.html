@@ -1,806 +1,342 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="slate">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Generative Engine Optimization GEO Visibility Gap Analyzer | ConvRank</title>
-  <meta name="description" content="Alternative to Profound &amp; Writesonic GEO. Measure ChatGPT, Perplexity &amp; Gemini brand mentions vs. 5 rivals, entity gaps, and /llms.txt readiness.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer">
-  <link rel="icon" type="image/x-icon" href="https://www.convrank.com/convrank-logo.ico">
-  <link rel="icon" type="image/svg+xml" href="https://www.convrank.com/convrank-logo.svg">
-  <link rel="apple-touch-icon" href="https://www.convrank.com/convrank-logo.png">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Generative Engine Optimization GEO Visibility Gap Analyzer | ConvRank">
-  <meta property="og:description" content="Benchmark brand mention frequency, entity co-occurrence, and citation share across ChatGPT, Perplexity, and Gemini against 5 competitors.">
-  <meta property="og:url" content="https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer">
-  <meta property="og:image" content="https://www.convrank.com/convrank-logo.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Generative Engine Optimization GEO Visibility Gap Analyzer | ConvRank">
-  <meta name="twitter:description" content="Alternative to Profound &amp; Writesonic GEO. Diagnose missing entities, citation gaps, and /llms.txt readiness in-browser.">
-  <meta name="twitter:image" content="https://www.convrank.com/convrank-logo.png">
-  <link rel="stylesheet" href="/shared/layout.css">
-  <script id="convrank-schema" type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://www.convrank.com/#website",
-        "url": "https://www.convrank.com/",
-        "name": "ConvRank"
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://www.convrank.com/#org",
-        "name": "ConvRank",
-        "url": "https://www.convrank.com/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.convrank.com/convrank-logo.png",
-          "width": 512,
-          "height": 512
-        }
-      },
-      {
-        "@type": "Person",
-        "@id": "https://www.convrank.com/#carlo",
-        "name": "Carlo G. Sebugero",
-        "url": "https://www.linkedin.com/in/sebugero/",
-        "sameAs": ["https://www.linkedin.com/in/sebugero/"]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer#breadcrumb",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/" },
-          { "@type": "ListItem", "position": 2, "name": "SEO Software Hub", "item": "https://www.convrank.com/seo-software-hub" },
-          { "@type": "ListItem", "position": 3, "name": "Generative Engine Optimization GEO Visibility Gap Analyzer", "item": "https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer" }
-        ]
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer#app",
-        "name": "Generative Engine Optimization GEO Visibility Gap Analyzer",
-        "url": "https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer",
-        "applicationCategory": "SEO Software",
-        "operatingSystem": "Web Browser",
-        "dateModified": "2026-12-28",
-        "author": { "@id": "https://www.convrank.com/#carlo" },
-        "publisher": { "@id": "https://www.convrank.com/#org" },
-        "offers": {
-          "@type": "Offer",
-          "price": "19",
-          "priceCurrency": "USD",
-          "description": "Trial / Demo Mode Online; Full ad-free offline edition $19 one-time or $49 SEO Software Bundle."
-        }
-      },
-      {
-        "@type": "Article",
-        "@id": "https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer#article",
-        "headline": "Generative Engine Optimization GEO Visibility Gap Analyzer: AI Mention & Citation Guide",
-        "description": "Alternative to Profound & Writesonic GEO. Benchmark ChatGPT, Perplexity, and Gemini brand mentions against 5 rivals and close missing entity gaps.",
-        "datePublished": "2026-12-13",
-        "dateModified": "2026-12-28",
-        "author": { "@id": "https://www.convrank.com/#carlo" },
-        "publisher": { "@id": "https://www.convrank.com/#org" },
-        "mainEntityOfPage": "https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer",
-        "image": "https://www.convrank.com/convrank-logo.png"
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Why is tracking AI brand mentions different from traditional organic keyword rankings?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Traditional rankings measure where a blue link sits on a search results page. AI answer engines synthesize a short list of brands directly inside the response, so winning requires clear entity associations, factual corroboration, and structured citation signals across trusted sources." }
-          },
-          {
-            "@type": "Question",
-            "name": "What does a GEO visibility gap actually represent for a growing brand?",
-            "acceptedAnswer": { "@type": "Answer", "text": "A visibility gap occurs when competitors are named, recommended, or cited for commercial category prompts while your brand is omitted—even if your pages already rank on page one of classic search." }
-          },
-          {
-            "@type": "Question",
-            "name": "What GEO Prominence Index score range typically signals healthy AI citation share?",
-            "acceptedAnswer": { "@type": "Answer", "text": "As a practical benchmark, scores of 70–100 indicate strong brand presence and recurring recommendations, 45–69 signal partial coverage with specific entity gaps, and below 45 usually indicate missed category inclusion against top rivals." }
-          },
-          {
-            "@type": "Question",
-            "name": "How many competitors should you benchmark in a single GEO gap audit?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Benchmarking 3 to 5 direct category rivals gives a reliable median without diluting entity comparisons. Pair your main domain against both an established leader and a nimble content-first competitor." }
-          },
-          {
-            "@type": "Question",
-            "name": "How do you translate a negative citation share delta into a concrete content edit?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Match the prompt where a rival beats you to a specific missing fact—such as pricing transparency, regional coverage, specs, or third-party validation—then add a concise factual paragraph, FAQ entry, and Organization or SoftwareApplication JSON-LD." }
-          },
-          {
-            "@type": "Question",
-            "name": "Where should /llms.txt be placed and what belongs inside it?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Place /llms.txt at the root of your domain. Include your brand name, a one-sentence positioning summary, and clean Markdown links pointing to your core documentation, hubs, and verified methodology pages." }
-          },
-          {
-            "@type": "Question",
-            "name": "Why might an AI crawler still ignore a well-written page?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Common blockers include accidental robots.txt disallow rules targeting GPTBot, ClaudeBot, or PerplexityBot, JavaScript-only copy that fails to render in raw HTML, or missing canonical tags that split authority across duplicates." }
-          },
-          {
-            "@type": "Question",
-            "name": "What should teams do when a rival ranks in AI answers due to stale third-party directories?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Audit and update your brand profile across Wikidata, LinkedIn, Google Business Profile, and industry review hubs so external facts match your site's own entity descriptions and schema sameAs links." }
-          },
-          {
-            "@type": "Question",
-            "name": "How often should you re-run a GEO visibility gap benchmark?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Re-test every 30 to 60 days after publishing new entity-rich pages, schema updates, or /llms.txt revisions. Save a JSON snapshot from each run to compare score deltas objectively." }
-          },
-          {
-            "@type": "Question",
-            "name": "How does ConvRank WEB-006 compare as an alternative to Profound and Writesonic GEO?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Profound and Writesonic GEO focus on ongoing cloud monitoring and monthly SaaS subscriptions. ConvRank WEB-006 offers a client-side trial/demo online and a one-time $19 full ad-free offline edition (or $49 SEO Software Bundle) built around missing-entity diagnostics, snapshot diffs, and /llms.txt outputs." }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
-  <style>
-    :root {
-      --cr-bg: #0f172a;
-      --cr-surface: #1e293b;
-      --cr-surface-2: #162032;
-      --cr-border: #334155;
-      --cr-text: #f1f5f9;
-      --cr-muted: #94a3b8;
-      --cr-accent: #38bdf8;
-      --cr-accent-ink: #082f49;
-      --cr-ok: #22c55e;
-      --cr-warn: #f59e0b;
-      --cr-err: #ef4444;
-      --cr-radius: 14px;
-    }
-    html[data-theme="graphite"] {
-      --cr-bg: #18181b;
-      --cr-surface: #27272a;
-      --cr-surface-2: #202024;
-      --cr-border: #3f3f46;
-      --cr-text: #f4f4f5;
-      --cr-muted: #a1a1aa;
-      --cr-accent: #60a5fa;
-      --cr-accent-ink: #0f172a;
-    }
-    html[data-theme="light"] {
-      --cr-bg: #f8fafc;
-      --cr-surface: #ffffff;
-      --cr-surface-2: #f1f5f9;
-      --cr-border: #cbd5e1;
-      --cr-text: #0f172a;
-      --cr-muted: #475569;
-      --cr-accent: #0284c7;
-      --cr-accent-ink: #ffffff;
-    }
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--cr-bg);
-      color: var(--cr-text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.65;
-      overflow-x: clip;
-    }
-    a { color: var(--cr-accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    #article-main {
-      width: 100%;
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 16px 20px 48px;
-    }
-    #cr-breadcrumb {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 13px;
-      color: var(--cr-muted);
-      margin: 6px 0 14px;
-    }
-    .cr-hero-frosted {
-      position: relative;
-      border-radius: 18px;
-      padding: clamp(24px, 4vw, 44px);
-      background:
-        radial-gradient(circle at 14% 22%, rgba(56, 189, 248, 0.22), transparent 48%),
-        radial-gradient(circle at 86% 78%, rgba(34, 197, 94, 0.14), transparent 44%),
-        var(--cr-surface);
-      border: 1px solid var(--cr-border);
-      margin-bottom: 20px;
-      overflow: hidden;
-    }
-    .cr-hero-card {
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 14px;
-      padding: 20px 24px;
-      max-width: 920px;
-    }
-    html[data-theme="light"] .cr-hero-card {
-      background: rgba(255, 255, 255, 0.78);
-      border-color: rgba(15, 23, 42, 0.12);
-    }
-    .cr-hero-eyebrow {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--cr-accent);
-      margin-bottom: 8px;
-    }
-    .cr-hero-frosted h1 {
-      margin: 0 0 8px;
-      font-size: clamp(26px, 4vw, 40px);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-    }
-    .cr-hero-byline {
-      margin: 0 0 14px;
-      font-size: 14px;
-      color: var(--cr-muted);
-    }
-    .cr-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .cr-follow-label { font-size: 12.5px; color: var(--cr-muted); margin-right: 2px; }
-    .cr-social-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      min-width: 36px;
-      min-height: 36px;
-      border-radius: 10px;
-      background: #0f172a;
-      border: 1px solid #334155;
-      color: #94a3b8;
-      transition: color 0.15s, border-color 0.15s;
-    }
-    .cr-social-btn:hover { color: #f8fafc; border-color: #38bdf8; text-decoration: none; }
-    .cr-social-btn svg { width: 17px; height: 17px; display: block; fill: currentColor; }
-    .cr-action-divider { color: var(--cr-muted); margin: 0 4px; }
-    #cr-article-share-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 44px;
-      min-height: 44px;
-      padding: 0 14px;
-      border-radius: 10px;
-      background: var(--cr-accent);
-      color: var(--cr-accent-ink);
-      border: 0;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    #intro-bluf-tldr {
-      background: var(--cr-surface);
-      border: 1px solid var(--cr-border);
-      border-radius: var(--cr-radius);
-      padding: 18px 20px;
-      margin-bottom: 18px;
-    }
-    .bluf-text { margin: 0 0 14px; font-size: 15.5px; }
-    .tldr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    @media (max-width: 780px) { .tldr-grid { grid-template-columns: 1fr; } }
-    .tldr-card {
-      background: var(--cr-surface-2);
-      border: 1px solid var(--cr-border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-    }
-    .tldr-card strong { display: block; color: var(--cr-accent); margin-bottom: 4px; }
-    #h2-toc {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 0 0 18px;
-      padding: 12px 14px;
-      background: var(--cr-surface);
-      border: 1px solid var(--cr-border);
-      border-radius: 12px;
-    }
-    #h2-toc a {
-      font-size: 12.5px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: var(--cr-surface-2);
-      border: 1px solid var(--cr-border);
-      color: var(--cr-text);
-    }
-    #web-app-shell {
-      width: 100%;
-      max-width: 1400px;
-      margin: 0 auto 10px;
-      border-radius: 14px;
-      background: var(--cr-surface);
-      border: 1px solid var(--cr-border);
-      overflow: hidden;
-      min-height: clamp(560px, 70vh, 860px);
-    }
-    #client-privacy-note {
-      font-size: 13px;
-      color: var(--cr-muted);
-      margin: 8px 0 26px;
-      padding: 10px 14px;
-      border-left: 3px solid var(--cr-accent);
-      background: var(--cr-surface);
-      border-radius: 0 8px 8px 0;
-    }
-    #seo-article-body { max-width: 980px; margin: 0 auto; }
-    #seo-article-body h2 {
-      font-size: clamp(20px, 2.6vw, 26px);
-      margin: 34px 0 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--cr-border);
-    }
-    .tbl-scroll { overflow-x: auto; margin: 14px 0; border-radius: 10px; border: 1px solid var(--cr-border); }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--cr-surface); }
-    th, td { padding: 10px 12px; border-bottom: 1px solid var(--cr-border); text-align: left; vertical-align: top; }
-    th { background: var(--cr-surface-2); font-weight: 700; white-space: nowrap; }
-    tr:last-child td { border-bottom: 0; }
-    pre.code-snip {
-      background: #0b1220;
-      color: #e2e8f0;
-      padding: 14px;
-      border-radius: 10px;
-      border: 1px solid var(--cr-border);
-      overflow-x: auto;
-      font-size: 12.5px;
-      line-height: 1.5;
-    }
-    .svg-box {
-      background: var(--cr-surface);
-      border: 1px solid var(--cr-border);
-      border-radius: 12px;
-      padding: 16px;
-      margin: 16px 0;
-    }
-    .callout {
-      background: var(--cr-surface);
-      border: 1px solid var(--cr-border);
-      border-left: 4px solid var(--cr-warn);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin: 16px 0;
-      font-size: 13.5px;
-    }
-    .cr-banner-slot {
-      max-width: 728px;
-      margin: 30px auto;
-      background: var(--cr-surface);
-      border: 1px solid var(--cr-border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .cr-banner-meta {
-      font-size: 10.5px;
-      color: var(--cr-muted);
-      padding: 4px 12px;
-      background: var(--cr-surface-2);
-      border-bottom: 1px solid var(--cr-border);
-      letter-spacing: 0.03em;
-    }
-    .cr-banner-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; flex-wrap: wrap; }
-    .cr-ad-badge {
-      background: var(--cr-accent);
-      color: var(--cr-accent-ink);
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 4px;
-      margin-right: 6px;
-    }
-    .cr-banner-cta {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 0 16px;
-      border-radius: 999px;
-      background: var(--cr-accent);
-      color: var(--cr-accent-ink);
-      font-weight: 700;
-      font-size: 13px;
-    }
-    @media (max-width: 600px) { .cr-banner-slot { max-width: 320px; } }
-    #faq-grid, #related-apps { max-width: 980px; margin: 32px auto 0; }
-    #faq-grid h2, #related-apps h2 { font-size: 22px; margin: 0 0 14px; }
-    .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 820px) { .faq-list { grid-template-columns: 1fr; } }
-    .faq-list details {
-      background: var(--cr-surface);
-      border: 1px solid var(--cr-border);
-      border-radius: 10px;
-      padding: 10px 14px;
-    }
-    .faq-list summary {
-      cursor: pointer;
-      font-weight: 600;
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      list-style: none;
-      font-size: 14px;
-    }
-    .faq-list summary::-webkit-details-marker { display: none; }
-    .faq-list summary::after { content: "+"; font-size: 18px; color: var(--cr-accent); }
-    .faq-list details[open] summary::after { content: "−"; }
-    .faq-list p { font-size: 13.5px; color: var(--cr-muted); margin: 8px 0 0; }
-    .rel-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    @media (max-width: 600px) { .rel-grid { grid-template-columns: 1fr; } }
-    .rel-card {
-      background: var(--cr-surface);
-      border: 1px solid var(--cr-border);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .rel-card strong { font-size: 14px; }
-    .rel-card span { font-size: 12.5px; color: var(--cr-muted); }
-    .cr-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: rgba(0, 0, 0, 0.65);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .cr-modal[hidden] { display: none !important; }
-    .cr-modal-card {
-      background: var(--cr-surface);
-      border: 1px solid var(--cr-border);
-      border-radius: 14px;
-      padding: 20px;
-      max-width: 420px;
-      width: 100%;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .cr-modal-card button.close-x {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      min-width: 44px;
-      min-height: 44px;
-      border-radius: 8px;
-      border: 1px solid var(--cr-border);
-      background: var(--cr-surface-2);
-      color: var(--cr-text);
-      cursor: pointer;
-    }
-    .cr-modal-card a, .cr-modal-card button.m-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      border-radius: 8px;
-      background: var(--cr-surface-2);
-      border: 1px solid var(--cr-border);
-      color: var(--cr-text);
-      font-weight: 600;
-      cursor: pointer;
-    }
-    @media print {
-      .cr-print-hidden, .cr-banner-slot, #cr-article-share-btn, .cr-hero-actions, #shareFallbackModal { display: none !important; }
-      html, body { background: #fff !important; color: #000 !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>Generative Engine Optimization GEO Visibility Gap Analyzer</title>
+<meta name="description" content="Alternative to Profound &amp; Writesonic GEO. Benchmark ChatGPT, Perplexity &amp; Gemini brand mentions vs. 5 rivals with /llms.txt.">
+<link rel="canonical" href="https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer">
+<link rel="icon" type="image/x-icon" href="https://www.convrank.com/convrank-logo.ico">
+<link rel="icon" type="image/svg+xml" href="https://www.convrank.com/convrank-logo.svg">
+<link rel="apple-touch-icon" href="https://www.convrank.com/convrank-logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Generative Engine Optimization GEO Visibility Gap Analyzer">
+<meta property="og:description" content="Alternative to Profound &amp; Writesonic GEO. Benchmark ChatGPT, Perplexity &amp; Gemini brand mentions vs. 5 rivals with /llms.txt.">
+<meta property="og:url" content="https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer">
+<meta property="og:image" content="https://www.convrank.com/convrank-logo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Generative Engine Optimization GEO Visibility Gap Analyzer">
+<meta name="twitter:description" content="Alternative to Profound &amp; Writesonic GEO. Benchmark ChatGPT, Perplexity &amp; Gemini brand mentions vs. 5 rivals with /llms.txt.">
+<meta name="twitter:image" content="https://www.convrank.com/convrank-logo.png">
+<link rel="stylesheet" href="/shared/layout.css">
+<script id="convrank-schema" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.convrank.com/#website","url":"https://www.convrank.com/","name":"ConvRank","potentialAction":{"@type":"SearchAction","target":"https://www.convrank.com/all-tools-directory?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/","logo":{"@type":"ImageObject","url":"https://www.convrank.com/convrank-logo.png","width":1200,"height":630},"sameAs":["https://www.linkedin.com/company/convrank/","https://www.facebook.com/convrank","https://t.me/convrank","https://x.com/ConvRank"]},{"@type":"Person","@id":"https://www.convrank.com/#author","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/","sameAs":["https://www.linkedin.com/in/sebugero/"]},{"@type":"BreadcrumbList","@id":"https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},{"@type":"ListItem","position":2,"name":"SEO Software Hub","item":"https://www.convrank.com/seo-software-hub"},{"@type":"ListItem","position":3,"name":"Generative Engine Optimization GEO Visibility Gap Analyzer","item":"https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer"}]},{"@type":"SoftwareApplication","@id":"https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer#app","name":"Generative Engine Optimization GEO Visibility Gap Analyzer","description":"Alternative to Profound & Writesonic GEO. Benchmark ChatGPT, Perplexity & Gemini brand mentions vs. 5 rivals.","url":"https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer","applicationCategory":"SEO Software","operatingSystem":"Web Browser","dateModified":"2026-12-30","author":{"@id":"https://www.convrank.com/#author"},"publisher":{"@id":"https://www.convrank.com/#org"},"offers":[{"@type":"Offer","name":"Interactive Demo","price":"0.00","priceCurrency":"USD","url":"https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer"},{"@type":"Offer","name":"Full Unlock (Ad-Free Offline)","price":"19.00","priceCurrency":"USD","url":"https://www.convrank.com/purchase"},{"@type":"Offer","name":"SEO Software Bundle","price":"49.00","priceCurrency":"USD","url":"https://www.convrank.com/purchase"}]},{"@type":"Article","@id":"https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer#article","headline":"Generative Engine Optimization GEO Visibility Gap Analyzer","description":"Alternative to Profound & Writesonic GEO. Benchmark ChatGPT, Perplexity & Gemini brand mentions vs. 5 rivals with /llms.txt.","mainEntityOfPage":"https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer","datePublished":"2026-12-28","dateModified":"2026-12-30","author":{"@id":"https://www.convrank.com/#author"},"publisher":{"@id":"https://www.convrank.com/#org"},"image":{"@type":"ImageObject","url":"https://www.convrank.com/convrank-logo.png","width":1200,"height":630}},{"@type":"FAQPage","@id":"https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer#faq","mainEntity":[{"@type":"Question","name":"Why does a brand with strong Google rankings still get ignored by ChatGPT and Perplexity?","acceptedAnswer":{"@type":"Answer","text":"Traditional organic rankings reward backlink authority and keyword targeting, whereas generative engines synthesize answers from clear entity definitions, structured facts, and corroborated sameAs references. Without concise answer blocks and consistent entity signals, AI systems often cite competitors that express the same fact more explicitly."}},{"@type":"Question","name":"What is the difference between brand mention frequency and citation share in GEO?","acceptedAnswer":{"@type":"Answer","text":"Brand mention frequency counts how often an AI response names your company across a prompt set, while citation share measures the percentage of responses that link to or directly attribute a factual claim to your domain. High mention frequency with low citation share usually points to missing verifiable source pages."}},{"@type":"Question","name":"What GEO Prominence Index score typically signals an urgent visibility gap?","acceptedAnswer":{"@type":"Answer","text":"In comparative 5-rival benchmarks, scores below 50 out of 100 usually indicate severe entity or schema gaps on core commercial pages. Scores between 50 and 74 typically mean the brand is recognized occasionally but loses direct citations to rivals with stronger FAQPage, Organization, or /llms.txt documentation."}},{"@type":"Question","name":"How many competitor domains should you benchmark at the same time?","acceptedAnswer":{"@type":"Answer","text":"Benchmarking 3 to 5 direct commercial competitors gives a balanced baseline without diluting your entity co-occurrence matrix. Mixing in unrelated global marketplaces tends to skew citation share deltas because AI models already treat those directories as default consensus sources."}},{"@type":"Question","name":"In the worked example, why did adding a 50-word BLUF block raise citation probability?","acceptedAnswer":{"@type":"Answer","text":"Retrieval-augmented generation pipelines favor self-contained passages that state the problem, definition, and differentiating metric within the first paragraph under an H2. Replacing vague marketing copy with a direct 40 to 60 word factual summary reduces extraction ambiguity for LLMs."}},{"@type":"Question","name":"Where should an /llms.txt file be placed so AI crawlers can discover it reliably?","acceptedAnswer":{"@type":"Answer","text":"Host the plain-text Markdown file at the root of your canonical domain (/llms.txt) returning HTTP 200 with a UTF-8 text/plain or text/markdown header. Link to your canonical product, methodology, and FAQ pages rather than redirecting parameters or staging URLs."}},{"@type":"Question","name":"Why might an AI crawler still fail to read a valid /llms.txt file on WordPress or Shopify?","acceptedAnswer":{"@type":"Answer","text":"Managed CMS platforms and aggressive WAF rules sometimes intercept root text files, serve a 403 challenge, or rewrite unknown paths into soft 404 HTML templates. Checking the raw response headers and robots.txt directives for OAI-SearchBot, PerplexityBot, and ClaudeBot resolves most blocking issues."}},{"@type":"Question","name":"What should teams do when a live AI visibility check returns HTTP 429 rate limits?","acceptedAnswer":{"@type":"Answer","text":"When an external API throttles requests with HTTP 429, pause automated polling and switch to a deterministic local scoring pass using cached prompt outputs, sitemap XML, and GA4 referral CSVs. Staggering batch checks and reusing session snapshots prevents repeat quota exhaustion."}},{"@type":"Question","name":"How does ConvRank verify its GEO gap methodology and keep data private?","acceptedAnswer":{"@type":"Answer","text":"Every diagnostic formula is documented transparently and anchored to observable signals such as structured data parity, entity co-occurrence, and crawler accessibility. Analysis runs inside the browser without uploading client sitemaps or GA4 exports to remote servers, and Carlo G. Sebugero logs dated verification checks after every update."}},{"@type":"Question","name":"How does ConvRank compare as an alternative to Profound, Writesonic GEO, and Semrush AI Toolkit?","acceptedAnswer":{"@type":"Answer","text":"As an alternative to Profound ($99+/mo), Writesonic GEO ($49+/mo), and Semrush AI Toolkit ($99+/mo), ConvRank offers a one-time $19 full unlock (or $49 SEO Software Bundle) focused on actionable entity, schema, and /llms.txt gap diagnostics with a 5-tab remediation workbook rather than recurring passive mention alerts."}}]}]}</script>
+<script src="/shared/layout-loader.js" defer></script>
+<style>
+:root,[data-theme="slate"]{--cr-bg:#0F172A;--cr-surface:#1E293B;--cr-card:#182234;--cr-text:#F1F5F9;--cr-muted:#94A3B8;--cr-border:#334155;--cr-accent:#38BDF8;--cr-ok:#22C55E;--cr-warn:#F59E0B;--cr-err:#EF4444}
+[data-theme="graphite"]{--cr-bg:#141416;--cr-surface:#1E1E22;--cr-card:#18181C;--cr-text:#F4F4F5;--cr-muted:#A1A1AA;--cr-border:#2E2E35;--cr-accent:#38BDF8}
+[data-theme="light"]{--cr-bg:#F8FAFC;--cr-surface:#FFFFFF;--cr-card:#FFFFFF;--cr-text:#0F172A;--cr-muted:#475569;--cr-border:#CBD5E1;--cr-accent:#0284C7;--cr-ok:#16A34A;--cr-warn:#D97706;--cr-err:#DC2626}
+*{box-sizing:border-box}
+html,body,main,#article-main,#web-app-shell{margin:0;padding:0;overflow-x:clip;background:var(--cr-bg);color:var(--cr-text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
+a{color:var(--cr-accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-ligatures:none;background:var(--cr-card);padding:1px 5px;border-radius:5px;border:1px solid var(--cr-border);font-size:.9em}
+#article-main{max-width:1400px;margin-inline:auto;padding:12px 16px 32px}
+#cr-breadcrumb{font-size:13px;color:var(--cr-muted);margin-bottom:12px}
+.cr-hero-frosted{position:relative;border-radius:18px;padding:28px 24px;margin-bottom:18px;border:1px solid var(--cr-border);background:radial-gradient(circle at 12% 20%,rgba(56,189,248,.18),transparent 42%),radial-gradient(circle at 88% 80%,rgba(34,197,94,.12),transparent 40%),linear-gradient(135deg,var(--cr-surface),var(--cr-card));overflow:hidden}
+.cr-hero-card{max-width:960px;background:rgba(15,23,42,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--cr-border);border-radius:14px;padding:20px 22px}
+[data-theme="light"] .cr-hero-card{background:rgba(255,255,255,.86)}
+.cr-hero-eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--cr-accent);margin-bottom:8px}
+.cr-hero-title-row{display:flex;align-items:center;gap:14px;margin:0 0 10px}
+.cr-logo-hdr{width:64px;height:64px;border-radius:10px;flex-shrink:0;display:block;object-fit:contain;background:#0F172A}
+.cr-hero-frosted h1{margin:0;font-size:clamp(24px,3.6vw,38px);line-height:1.18;letter-spacing:-.02em}
+.cr-hero-byline{margin:0 0 14px;font-size:13.5px;color:var(--cr-muted)}
+.cr-hero-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cr-social-ico{width:36px;height:36px;border-radius:10px;background:#0F172A;border:1px solid var(--cr-border);display:inline-flex;align-items:center;justify-content:center;color:#94A3B8;transition:border-color .15s,color .15s}
+.cr-social-ico:hover{color:#F8FAFC;border-color:#38BDF8;text-decoration:none}
+.cr-social-ico svg{width:17px;height:17px;fill:currentColor}
+.cr-share-btn{min-width:44px;min-height:44px;padding:0 14px;border-radius:10px;background:#0F172A;border:1px solid var(--cr-border);color:#F8FAFC;font-weight:600;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.cr-share-btn:hover{border-color:#38BDF8}
+.cr-bluf-box{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.cr-tldr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.cr-tldr-card{background:var(--cr-card);border:1px solid var(--cr-border);border-radius:12px;padding:12px 14px;font-size:13.5px}
+.cr-tldr-card strong{display:block;color:var(--cr-accent);margin-bottom:4px}
+#h2-toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+#h2-toc a{font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:99px;background:var(--cr-surface);border:1px solid var(--cr-border);color:var(--cr-text);white-space:nowrap}
+#h2-toc a:hover{border-color:var(--cr-accent);text-decoration:none}
+#web-app-shell{width:100%;max-width:1400px;margin-inline:auto;min-height:clamp(640px,78vh,920px);border:1px solid var(--cr-border);border-radius:14px;background:var(--cr-surface);overflow:hidden;position:relative}
+#web-app-shell iframe{width:100%;height:clamp(640px,78vh,920px);border:0;border-radius:12px;display:block}
+#client-privacy-note{font-size:13px;color:var(--cr-muted);margin:10px 2px 24px}
+#seo-article-body{max-width:1040px;margin:0 auto}
+#seo-article-body h2{font-size:clamp(20px,2.4vw,26px);margin:34px 0 10px;padding-top:12px;border-top:1px solid var(--cr-border);line-height:1.25}
+#seo-article-body h3{font-size:17px;margin:20px 0 8px}
+#seo-article-body p,#seo-article-body li{font-size:15px;color:var(--cr-text)}
+.tbl-scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--cr-border);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;table-layout:auto}
+th,td{padding:10px 12px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top;min-width:130px;overflow-wrap:anywhere}
+th{background:var(--cr-surface);font-weight:700;white-space:nowrap}
+pre{background:var(--cr-card);border:1px solid var(--cr-border);border-radius:12px;padding:14px;overflow-x:auto;font-size:12.5px;line-height:1.5;color:#E2E8F0;font-variant-ligatures:none}
+.cr-note{background:var(--cr-card);border-left:3px solid var(--cr-accent);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0;font-size:14px}
+.cr-banner-slot{max-width:728px;margin:26px auto;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:12px 16px;overflow:visible}
+.cr-banner-meta{font-size:11px;letter-spacing:.04em;color:var(--cr-muted);margin-bottom:8px;text-transform:uppercase;white-space:normal}
+.cr-banner-body{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cr-banner-copy{flex:1 1 360px;min-width:0}
+.cr-banner-ad{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--cr-accent);color:var(--cr-accent);background:var(--cr-card);margin-right:8px;vertical-align:middle}
+.cr-banner-headline{font-weight:700;font-size:14px;color:var(--cr-text);vertical-align:middle}
+.cr-banner-sub{font-size:12.5px;color:var(--cr-muted);margin-top:4px;white-space:normal}
+.cr-banner-pill{min-height:44px;padding:0 18px;border-radius:99px;background:var(--cr-accent);color:#0F172A;font-weight:800;font-size:13px;display:inline-flex;align-items:center;white-space:nowrap;flex-shrink:0}
+.cr-banner-pill:hover{text-decoration:none;opacity:.92}
+#faq-section{max-width:1040px;margin:28px auto}
+#faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px;align-items:start}
+#faq-grid details{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:12px 16px;min-width:0}
+#faq-grid summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;line-height:1.4}
+#faq-grid summary::-webkit-details-marker{display:none}
+#faq-grid summary::after{content:"+";color:var(--cr-accent);font-size:18px;line-height:1.2;font-weight:700;flex:0 0 18px;text-align:center}
+#faq-grid details[open] summary::after{content:"\2212"}
+#faq-grid p{margin:8px 0 0;font-size:13.5px;color:var(--cr-muted)}
+#related-apps{max-width:1040px;margin:28px auto}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.rel-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:14px;display:block}
+.rel-card:hover{border-color:var(--cr-accent);text-decoration:none}
+.cr-modal{position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:200;display:none;align-items:center;justify-content:center;padding:16px}
+.cr-modal.open{display:flex}
+.cr-modal-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:16px;padding:20px;max-width:440px;width:100%}
+.cr-modal-pill{min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;border:1px solid var(--cr-border);background:var(--cr-card);color:var(--cr-accent);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+@media(max-width:600px){.cr-logo-hdr{width:44px;height:44px}.cr-hero-frosted{padding:18px 14px}.cr-hero-card{padding:14px}#faq-grid{grid-template-columns:1fr}.cr-banner-pill{width:100%;justify-content:center}}
+@media print{.cr-banner-slot,#cr-sponsor-strip,.cr-hero-actions,#shareFallbackModal{display:none!important}#web-app-shell iframe{height:680px}}
+</style>
 </head>
 <body>
-  <div id="site-header"></div>
-  <main id="article-main">
-    <nav id="cr-breadcrumb" aria-label="Breadcrumb">
-      <a href="https://www.convrank.com/">Home</a><span>›</span>
-      <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a><span>›</span>
-      <span>Generative Engine Optimization GEO Visibility Gap Analyzer</span>
-    </nav>
+<div id="site-header"></div>
+<main id="article-main">
+<nav id="cr-breadcrumb" aria-label="Breadcrumb"><a href="https://www.convrank.com/">Home</a> &gt; <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a> &gt; <span>Generative Engine Optimization GEO Visibility Gap Analyzer</span></nav>
 
-    <section id="hero-banner" class="cr-hero-frosted">
-      <div class="cr-hero-card">
-        <span class="cr-hero-eyebrow">ConvRank SEO Software • WEB-006 • v2.1</span>
-        <h1>Generative Engine Optimization GEO Visibility Gap Analyzer</h1>
-        <p class="cr-hero-byline">By Carlo G. Sebugero (16+ Years in SEO) • Last Verified: 2026-12-28 • Trial / Demo Online ($19 Full Unlock)</p>
-        <div class="cr-hero-actions">
-          <span class="cr-follow-label">Follow:</span>
-          <a class="cr-social-btn" href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Facebook">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22h3.4z"/></svg>
-          </a>
-          <a class="cr-social-btn" href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on X">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 2h3.1l-6.8 7.8L22.5 22h-6.3l-4.9-6.4L5.7 22H2.6l7.3-8.3L2 2h6.5l4.4 5.9L18.2 2zm-1.1 18h1.7L7.2 3.9H5.4L17.1 20z"/></svg>
-          </a>
-          <a class="cr-social-btn" href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.5H3V21h3.5V8.5zM4.8 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM21 21h-3.5v-6.2c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V21H9.5V8.5h3.3v1.7h.1c.5-.9 1.6-2 3.4-2 3.6 0 4.7 2.4 4.7 5.5V21z"/></svg>
-          </a>
-          <a class="cr-social-btn" href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Telegram">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 4.4 2.7 11.8c-1.3.5-1.3 1.2-.2 1.5l4.9 1.5 11.3-7.1c.5-.3 1-.1.6.2l-9.2 8.3-.3 4.8c.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.1c.3-1.3-.5-1.9-1.3-1.5z"/></svg>
-          </a>
-          <span class="cr-action-divider">|</span>
-          <button id="cr-article-share-btn" data-cr-share style="min-width:44px;min-height:44px" type="button" aria-label="Share article">📤 Share</button>
-        </div>
-      </div>
-    </section>
+<section id="hero-banner" class="cr-hero-frosted">
+<div class="cr-hero-card">
+<span class="cr-hero-eyebrow">ConvRank SEO Software • WEB-006 • v2.1</span>
+<div class="cr-hero-title-row">
+<img src="https://www.convrank.com/convrank-logo.svg" alt="ConvRank Logo" class="cr-logo-hdr" width="64" height="64">
+<h1>Generative Engine Optimization GEO Visibility Gap Analyzer</h1>
+</div>
+<p class="cr-hero-byline">By <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> (16+ Years in SEO) • Last Verified: 2026-12-28 • Demo Online / $19 Full Unlock</p>
+<div class="cr-hero-actions">
+<span style="font-size:12px;color:var(--cr-muted);font-weight:600">Follow:</span>
+<a class="cr-social-ico" href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Facebook"><svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
+<a class="cr-social-ico" href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on X"><svg viewBox="0 0 24 24"><path d="M18.2 3H21l-6.1 7 7.2 11h-5.6l-4.4-6.3L7 21H4.2l6.5-7.5L3.8 3h5.7l4 5.8L18.2 3zm-1 16.2h1.5L8.7 4.7H7.1l10.1 14.5z"/></svg></a>
+<a class="cr-social-ico" href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.9 8.5H3.5V20h3.4V8.5zM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM20.5 13.4c0-3.1-1.6-4.9-4.2-4.9-1.8 0-2.8 1-3.2 1.8V8.5H9.8V20h3.4v-6.1c0-1.6.9-2.5 2.1-2.5 1.2 0 1.8.8 1.8 2.5V20h3.4v-6.6z"/></svg></a>
+<a class="cr-social-ico" href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Telegram"><svg viewBox="0 0 24 24"><path d="M21.5 4.3 2.9 11.5c-.8.3-.8 1.4 0 1.7l4.6 1.5 1.8 5.4c.2.7 1.1.8 1.6.3l2.6-2.5 4.8 3.5c.6.4 1.5.1 1.7-.7l3-15c.2-.9-.6-1.7-1.5-1.4zM9.2 14.2l8.9-5.6-6.9 7.1-.3 2.8-1.7-4.3z"/></svg></a>
+<button id="cr-article-share-btn" data-cr-share type="button" class="cr-share-btn" aria-label="Share article"><span style="color:var(--cr-text);filter:grayscale(1) contrast(1.1);">📤</span> Share</button>
+</div>
+</div>
+</section>
 
-    <section id="intro-bluf-tldr" aria-label="Summary and TL;DR">
-      <p class="bluf-text"><strong>BLUF:</strong> Classic rank trackers show where your pages appear as blue links, yet AI answer engines like ChatGPT, Perplexity, and Gemini compress entire markets into a handful of brand mentions. As a practical alternative to Profound and Writesonic GEO, <strong>ConvRank WEB-006</strong> measures your brand's mention frequency, entity co-occurrence, and citation gaps versus up to 5 rivals—and turns missing facts into ready-to-deploy <code>/llms.txt</code> snippets and schema actions.</p>
-      <div class="tldr-grid">
-        <div class="tldr-card"><strong>1. Problem</strong>Competitors get recommended in AI answers while your brand stays invisible due to missing entity signals.</div>
-        <div class="tldr-card"><strong>2. Scan</strong>Benchmark your domain against 5 rivals, audit crawler blockers, and compute a 0–100 GEO Prominence Index.</div>
-        <div class="tldr-card"><strong>3. Answer</strong>Export a 5-tab GEO Scorecard, entity gap list, and <code>/llms.txt</code> snippet (Demo online; $19 one-time full unlock).</div>
-      </div>
-    </section>
+<section id="intro-bluf-tldr" class="cr-bluf-box">
+<p class="bluf-summary" style="margin:0;font-size:15.5px"><strong>Bottom Line:</strong> Most brands discover too late that strong Google rankings do not automatically translate into citations inside ChatGPT, Perplexity, or Gemini Search. As a practical alternative to Profound, Writesonic GEO, and Semrush AI Toolkit, the <strong>Generative Engine Optimization GEO Visibility Gap Analyzer</strong> benchmarks your brand mention frequency, entity co-occurrence, and citation share against up to 5 competitors—then outputs a ready-to-use <code>/llms.txt</code> file and 5-tab remediation workbook directly in your browser.</p>
+<div class="cr-tldr-grid">
+<div class="cr-tldr-card"><strong>1. Problem</strong>Brands lack a fast way to see how often AI answer engines cite rivals instead of them—and which missing facts cause the gap.</div>
+<div class="cr-tldr-card"><strong>2. Scan</strong>Enter your domain, up to 5 rivals, brand entities, and customer queries (or upload GSC/GA4 CSVs) for a deterministic 0–100 benchmark.</div>
+<div class="cr-tldr-card"><strong>3. Answer</strong>Export a prioritized 5-tab remediation workbook, Executive Summary, and clean <code>/llms.txt</code> summary ready for deployment.</div>
+</div>
+</section>
 
-    <nav id="h2-toc" aria-label="Article Sections">
-      <a href="#module-specs">Module Specs</a>
-      <a href="#benefits-matrix">Benefits &amp; Solutions</a>
-      <a href="#competitor-comparison">Competitor Comparison</a>
-      <a href="#geo-flow-diagram">GEO Citation Flow</a>
-      <a href="#worked-example">Worked Example</a>
-      <a href="#checklist">5-Step Checklist</a>
-      <a href="#methodology">Methodology &amp; Editions</a>
-      <a href="#troubleshooting">Troubleshooting</a>
-      <a href="#glossary">Glossary</a>
-      <a href="#author-citations">Author &amp; Citations</a>
-    </nav>
+<nav id="h2-toc" aria-label="Article Sections">
+<a href="#module-spec">Module Spec</a>
+<a href="#benefits-matrix">Benefits &amp; Solutions</a>
+<a href="#competitor-comparison">ConvRank vs. SaaS</a>
+<a href="#workflow-diagram">Workflow Diagram</a>
+<a href="#worked-example">Worked Example</a>
+<a href="#howto-checklist">5-Step Checklist</a>
+<a href="#methodology-workbook">Methodology &amp; Workbook</a>
+<a href="#troubleshooting">Troubleshooting</a>
+<a href="#glossary">Glossary</a>
+<a href="#citations">Citations</a>
+</nav>
 
-    <section id="web-app-shell" style="width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;min-height:clamp(560px,70vh,860px);">
-      <iframe src="/apps/generative-engine-optimization-geo-visibility-gap-analyzer.html" title="ConvRank Web App" loading="lazy" style="width:100%;min-height:clamp(560px,70vh,860px);border:0;border-radius:12px;"></iframe>
-    </section>
+<section id="web-app-shell" aria-label="Interactive GEO Visibility Gap Analyzer">
+<iframe id="cr-app-iframe" src="/apps/generative-engine-optimization-geo-visibility-gap-analyzer.html" title="ConvRank Generative Engine Optimization GEO Visibility Gap Analyzer" loading="eager"></iframe>
+</section>
+<p id="client-privacy-note">100% client-side execution — zero server uploads. Your sitemaps, queries, and GA4 CSV exports remain inside your browser session. Need hands-on technical SEO or GEO implementation? See <a href="https://www.convrank.com/custom-builds-compliance-consulting?ref=generative-engine-optimization-geo-visibility-gap-analyzer">SEO Services</a>.</p>
 
-    <p id="client-privacy-note">Client-side execution with zero server uploads. Prompt lists, GA4 CSVs, and competitor benchmarks stay in your browser. Need hands-on SEO or GEO help? See <a href="/custom-builds-compliance-consulting?ref=generative-engine-optimization-geo-visibility-gap-analyzer">SEO Services</a>.</p>
+<article id="seo-article-body">
+<h2 id="module-spec">Function Specification: Modules, Inputs, Logic &amp; Outputs</h2>
+<p>Traditional rank trackers count blue links, but answer engines evaluate whether a domain supplies clear, corroborated facts for a specific entity. Below is the complete 4-column specification for WEB-006 v2.1 so technical marketers and stakeholders know exactly what goes in and what comes out.</p>
+<div class="tbl-scroll">
+<table>
+<thead><tr><th style="min-width:170px">Module</th><th style="min-width:200px">Key Inputs</th><th style="min-width:260px">Core Logic</th><th style="min-width:210px">Output Deliverable</th></tr></thead>
+<tbody>
+<tr><td><strong>Rival Benchmark Engine</strong></td><td>Target URL, up to 5 competitor domains</td><td>Compares brand mention frequency, entity co-occurrence, and citation share across Perplexity, ChatGPT, and Gemini prompts</td><td>GEO Prominence Index (0–100) + citation share delta</td></tr>
+<tr><td><strong>Entity Gap Scorer</strong></td><td>Primary brand entities, knowledge query list</td><td>Flags missing factual attributes, definitions, and schema nodes using deterministic rules with HTTP 429 fallback</td><td>Prioritized Red / Yellow / Blue gap queue</td></tr>
+<tr><td><strong>Sitemap &amp; Robots Auditor</strong></td><td>XML sitemap URL or GSC Pages CSV, <code>/robots.txt</code></td><td>Extracts <code>&lt;loc&gt;</code> links, detects CMS, and flags crawler directives blocking AI bots</td><td>Important vs. Blog page split &amp; blocker alerts</td></tr>
+<tr><td><strong>GA4 AI Traffic Ingestion</strong></td><td>Manual paste or browser-only GA4 CSV upload</td><td>Correlates referral traffic from AI platforms with audited landing pages (zero webhooks)</td><td>AI-assisted landing page priority matrix</td></tr>
+<tr><td><strong>/llms.txt &amp; Export Suite</strong></td><td>Audited results, optional RAM-only BYOK key</td><td>Formats plain-text <code>/llms.txt</code> summaries and 5-tab workbooks (.xlsx, .csv, .pdf, .docx, .json)</td><td>Paste-ready <code>/llms.txt</code> + client-ready audit workbook</td></tr>
+</tbody>
+</table>
+</div>
 
-    <article id="seo-article-body">
-      <h2 id="module-specs">1. Core Architecture &amp; 4-Column Module Spec</h2>
-      <p>Winning AI citations requires connecting three layers that most marketers track in separate spreadsheets: crawler access, entity clarity, and prompt-level share of voice. WEB-006 organizes those checks into a single client-side pipeline so teams can diagnose and fix gaps quickly.</p>
-      <div class="tbl-scroll">
-        <table>
-          <thead><tr><th>Module</th><th>Key Inputs</th><th>Logic</th><th>Output</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Brand &amp; 5-Rival Matrix</strong></td><td>Target URL, up to 5 competitor domains, brand entities</td><td>Benchmarks mention frequency and entity co-occurrence deltas</td><td>GEO Prominence Index (0–100) + citation delta</td></tr>
-            <tr><td><strong>Missing Entity Scorer</strong></td><td>Knowledge query prompts + optional GA4 CSV</td><td>Identifies omitted facts, specs, and supporting schema links</td><td>Prioritized entity gap list + Winner Badges</td></tr>
-            <tr><td><strong>Crawler &amp; Sitemap Check</strong></td><td>XML sitemap &amp; <code>robots.txt</code> directives</td><td>Flags AI-bot blocks and extracts canonical <code>&lt;loc&gt;</code> URLs</td><td>Important vs. Blog status + Unverified Inlinks label</td></tr>
-            <tr><td><strong>/llms.txt &amp; Diff Exporter</strong></td><td>Previous JSON snapshot + edited rows</td><td>Generates AI-ready summary file and tracks score changes</td><td>5-tab tracker, <code>/llms.txt</code> snippet, JSON diff</td></tr>
-          </tbody>
-        </table>
-      </div>
+<h2 id="benefits-matrix">Key Benefits, Problems Solved &amp; Practical Solutions</h2>
+<p>Teams moving from classic SEO to Generative Engine Optimization typically run into the same three operational bottlenecks: blind spots in AI citations, bloated SaaS bills, and reports that list problems without giving developers copy-paste fixes.</p>
+<div class="tbl-scroll">
+<table>
+<thead><tr><th style="min-width:200px">Problem</th><th style="min-width:260px">Operational Impact</th><th style="min-width:260px">WEB-006 Solution</th></tr></thead>
+<tbody>
+<tr><td>No visibility into AI brand mentions vs. rivals</td><td>Competitors get recommended inside ChatGPT and Perplexity summaries even when your site ranks on page 1</td><td>Side-by-side 5-rival citation share chart and 0–100 Prominence Index across core knowledge queries</td></tr>
+<tr><td>Passive mention alerts without root-cause fixes</td><td>Teams know mentions dropped but spend hours guessing which schema or copy change to ship</td><td>1-row-per-error table pairing exact <em>Before</em> gaps with paste-ready JSON-LD or BLUF <em>After</em> fixes</td></tr>
+<tr><td>Recurring $49–$99+/mo SaaS tool fatigue</td><td>Agencies and solo SEOs pay monthly fees just to run occasional client gap audits</td><td>$19 one-time full unlock (or $49 SEO Software Bundle) running privately with zero cloud lock-in</td></tr>
+</tbody>
+</table>
+</div>
 
-      <h2 id="benefits-matrix">2. Practical Problems, Solutions &amp; GEO Benefits</h2>
-      <p>Passive mention alerts tell you that a rival won a prompt—rarely why. Pairing rival benchmarking with concrete entity fixes speeds up editorial updates.</p>
-      <div class="tbl-scroll">
-        <table>
-          <thead><tr><th>Problem</th><th>WEB-006 Solution</th><th>GEO Benefit</th></tr></thead>
-          <tbody>
-            <tr><td>Rivals cited while your brand is omitted</td><td>Scores entity co-occurrence deltas against 5 competitors</td><td>Clear list of missing facts to add on money pages</td></tr>
-            <tr><td>Hidden AI crawler blocks in <code>robots.txt</code></td><td>Built-in sitemap &amp; <code>robots.txt</code> syntax audit</td><td>Faster indexing by modern search and answer bots</td></tr>
-            <tr><td>No baseline to measure GEO updates</td><td>Snapshot JSON diffing tracks resolved entity gaps</td><td>Repeatable before/after reporting for stakeholders</td></tr>
-          </tbody>
-        </table>
-      </div>
+<h2 id="competitor-comparison">ConvRank vs. Paid SaaS GEO Platforms</h2>
+<p>Pricing and feature boundaries shift across the emerging GEO software category. This comparison positions ConvRank neutrally against three established alternatives—Profound, Writesonic GEO, and Semrush AI Toolkit—so you can match the tool to your workflow.</p>
+<div class="tbl-scroll">
+<table>
+<thead><tr><th style="min-width:155px">Capability</th><th style="min-width:185px">ConvRank WEB-006</th><th style="min-width:165px">Profound</th><th style="min-width:170px">Writesonic GEO</th><th style="min-width:170px">Semrush AI Toolkit</th></tr></thead>
+<tbody>
+<tr><td><strong>Pricing Model</strong></td><td>Demo $0 / $19 one-time unlock ($49 bundle)</td><td>~$99+/mo subscription</td><td>~$49+/mo subscription</td><td>~$99+/mo subscription</td></tr>
+<tr><td><strong>Data Processing</strong></td><td>Client-side browser execution (Zero-PII)</td><td>Managed cloud scraping</td><td>Managed cloud platform</td><td>Managed cloud platform</td></tr>
+<tr><td><strong>Schema &amp; Entity Gap Diagnosis</strong></td><td>Included (1-row-per-error + JSON-LD fixes)</td><td>Mention monitoring focus</td><td>Content &amp; prompt tracking</td><td>Brand sentiment &amp; prompts</td></tr>
+<tr><td><strong>/llms.txt Generation</strong></td><td>Built-in ready-to-copy snippet</td><td>Not primary focus</td><td>Add-on / workflow dependent</td><td>Manual outside tool</td></tr>
+<tr><td><strong>Best Fit</strong></td><td>Hands-on SEOs wanting diagnostic scorecards</td><td>Enterprise continuous monitoring</td><td>Content teams drafting at scale</td><td>Existing Semrush suite users</td></tr>
+</tbody>
+</table>
+</div>
 
-      <h2 id="competitor-comparison">3. ConvRank WEB-006 vs. Paid GEO Alternatives</h2>
-      <p>Use the comparison below to decide between ongoing cloud monitoring and a one-time diagnostic workbook (pricing and features vary over time).</p>
-      <div class="tbl-scroll">
-        <table>
-          <thead><tr><th>Capability</th><th>ConvRank WEB-006</th><th>Profound</th><th>Writesonic GEO</th><th>Semrush AI Toolkit</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Typical Pricing</strong></td><td>Demo online; $19 one-time full ($49 Bundle)</td><td>~$99+/mo SaaS</td><td>~$49+/mo SaaS</td><td>~$99+/mo SaaS</td></tr>
-            <tr><td><strong>Data Privacy</strong></td><td>Client-side browser memory</td><td>Cloud monitoring</td><td>Cloud workspace</td><td>Cloud database</td></tr>
-            <tr><td><strong>Entity Gap Diagnostics</strong></td><td>Built-in 0–100 scorer + schema plan</td><td>Mention tracking focus</td><td>Content drafting focus</td><td>Visibility overview</td></tr>
-            <tr><td><strong>/llms.txt Output</strong></td><td>Ready-to-paste snippet included</td><td>Not bundled by default</td><td>Manual setup</td><td>Manual setup</td></tr>
-            <tr><td><strong>Snapshot Diffing</strong></td><td>Local JSON diff tracking</td><td>Automated history</td><td>Platform history</td><td>Project history</td></tr>
-          </tbody>
-        </table>
-      </div>
+<h2 id="workflow-diagram">How the Deterministic GEO Audit Pipeline Works</h2>
+<p>Rather than treating AI search visibility as a black box, the analyzer breaks your audit into four inspectable stages from raw URL inputs to exportable remediation files.</p>
+<div style="background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:14px;padding:16px;margin:14px 0;overflow-x:auto">
+<svg viewBox="0 0 760 120" style="width:100%;min-width:600px;height:auto;display:block" role="img" aria-label="GEO Audit Pipeline Diagram">
+<rect x="8" y="20" width="160" height="80" rx="12" fill="#182234" stroke="#38BDF8" stroke-width="1.5"/>
+<text x="88" y="52" text-anchor="middle" fill="#38BDF8" font-size="12" font-weight="700">1. INGEST</text>
+<text x="88" y="72" text-anchor="middle" fill="#F1F5F9" font-size="11">URL, 5 Rivals, XML</text>
+<text x="88" y="88" text-anchor="middle" fill="#94A3B8" font-size="10">GSC / GA4 CSVs</text>
+<path d="M172 60 L198 60" stroke="#38BDF8" stroke-width="2"/>
+<polygon points="198,55 208,60 198,65" fill="#38BDF8"/>
+<rect x="210" y="20" width="160" height="80" rx="12" fill="#182234" stroke="#334155" stroke-width="1.5"/>
+<text x="290" y="52" text-anchor="middle" fill="#38BDF8" font-size="12" font-weight="700">2. SCORE</text>
+<text x="290" y="72" text-anchor="middle" fill="#F1F5F9" font-size="11">Prominence Index</text>
+<text x="290" y="88" text-anchor="middle" fill="#94A3B8" font-size="10">0-100 + Delta vs 5</text>
+<path d="M374 60 L400 60" stroke="#38BDF8" stroke-width="2"/>
+<polygon points="400,55 410,60 400,65" fill="#38BDF8"/>
+<rect x="412" y="20" width="160" height="80" rx="12" fill="#182234" stroke="#334155" stroke-width="1.5"/>
+<text x="492" y="52" text-anchor="middle" fill="#38BDF8" font-size="12" font-weight="700">3. DIAGNOSE</text>
+<text x="492" y="72" text-anchor="middle" fill="#F1F5F9" font-size="11">Entity &amp; Schema Gaps</text>
+<text x="492" y="88" text-anchor="middle" fill="#94A3B8" font-size="10">Red / Yellow / Blue</text>
+<path d="M576 60 L602 60" stroke="#38BDF8" stroke-width="2"/>
+<polygon points="602,55 612,60 602,65" fill="#38BDF8"/>
+<rect x="614" y="20" width="138" height="80" rx="12" fill="#182234" stroke="#22C55E" stroke-width="1.5"/>
+<text x="683" y="52" text-anchor="middle" fill="#22C55E" font-size="12" font-weight="700">4. SHIP</text>
+<text x="683" y="72" text-anchor="middle" fill="#F1F5F9" font-size="11">/llms.txt + 5-Tab</text>
+<text x="683" y="88" text-anchor="middle" fill="#94A3B8" font-size="10">Workbook Exports</text>
+</svg>
+</div>
 
-      <h2 id="geo-flow-diagram">4. How Entity Signals Turn Into AI Citations</h2>
-      <p>Answer engines look for consistent facts across your own site and trusted third-party references before recommending a brand in conversational replies.</p>
-      <div class="svg-box">
-        <svg viewBox="0 0 820 175" width="100%" role="img" aria-label="Diagram showing brand entities, /llms.txt, and schema flowing into AI answer engine citations">
-          <rect x="20" y="28" width="190" height="50" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-          <text x="115" y="51" fill="#f1f5f9" font-size="12.5" font-weight="700" text-anchor="middle">Core Site &amp; Facts</text>
-          <text x="115" y="68" fill="#94a3b8" font-size="11" text-anchor="middle">Specs • Pricing • FAQs</text>
+<h2 id="worked-example">Worked Example &amp; Copy-Ready /llms.txt Snippet</h2>
+<p>Suppose a B2B SaaS analytics site scores <strong>54/100</strong> on the GEO Prominence Index while its top three rivals average <strong>76/100</strong>. The analyzer surfaces two common causes: commercial pages bury pricing and capabilities inside vague taglines, and the domain lacks a root <code>/llms.txt</code> index linking to canonical product specs. Adding a crisp 50-word BLUF block under the main H2 plus the root summary below gives retrieval pipelines an unambiguous citation anchor.</p>
+<pre><code># Brand Name GEO Summary
+&gt; Canonical: https://example.com/
 
-          <rect x="260" y="28" width="220" height="50" rx="10" fill="#082f49" stroke="#38bdf8" stroke-width="2"/>
-          <text x="370" y="51" fill="#f1f5f9" font-size="12.5" font-weight="700" text-anchor="middle">Entity &amp; /llms.txt Layer</text>
-          <text x="370" y="68" fill="#38bdf8" font-size="11" text-anchor="middle">JSON-LD • sameAs • Sitemap</text>
+## Core Entity
+- Brand Name: B2B technical analytics platform serving multi-location teams.
+- Primary Category: SEO Software / Analytics
 
-          <rect x="530" y="28" width="270" height="50" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
-          <text x="665" y="51" fill="#f1f5f9" font-size="12.5" font-weight="700" text-anchor="middle">AI Engine Citations</text>
-          <text x="665" y="68" fill="#22c55e" font-size="11" text-anchor="middle">ChatGPT • Perplexity • Gemini</text>
+## Key Canonical Resources
+- [Product Overview](https://example.com/platform): Pricing, modules, and benchmarks.
+- [Methodology](https://example.com/methodology): Data sources and verification cadence.
+- [FAQ](https://example.com/faq): Direct answers to common buyer questions.</code></pre>
 
-          <rect x="260" y="106" width="540" height="44" rx="10" fill="#162032" stroke="#f59e0b" stroke-width="1.5"/>
-          <text x="530" y="133" fill="#f59e0b" font-size="12" text-anchor="middle">Gap Loop: Compare 5 Rivals → Patch Missing Entities → Re-Score in 30 Days</text>
+<h2 id="howto-checklist">5-Step Non-Tech Implementation Checklist</h2>
+<ol>
+<li><strong>Select 5 real rivals:</strong> Pick direct commercial competitors that appear when you ask ChatGPT or Perplexity your top buyer questions.</li>
+<li><strong>Gather your primary entities:</strong> List 4 to 8 core product names, methodologies, and category terms your brand owns.</li>
+<li><strong>Run the baseline scan:</strong> Load your URL and sitemap or paste CSV exports to capture your starting GEO Prominence Index.</li>
+<li><strong>Fix Red-priority gaps first:</strong> Update commercial pages with direct 40–60 word BLUF answers, clean <code>sameAs</code> links, and <code>FAQPage</code> parity.</li>
+<li><strong>Publish <code>/llms.txt</code> and re-check:</strong> Upload the generated file to your domain root, confirm HTTP 200, and run a diff check after 30 days.</li>
+</ol>
 
-          <line x1="210" y1="53" x2="260" y2="53" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="480" y1="53" x2="530" y2="53" stroke="#22c55e" stroke-width="2"/>
-        </svg>
-      </div>
+<h2 id="methodology-workbook">Methodology, 5-Tab Companion Workbook &amp; Benchmarks</h2>
+<p>The analyzer evaluates three practical dimensions: brand mention frequency across your prompt set, entity co-occurrence against your top 5 competitors, and technical readiness for AI crawlers. In benchmark reviews across mid-market service and SaaS sites, domains scoring <strong>75+</strong> typically maintain consistent <code>Organization</code> schema, root <code>/llms.txt</code> files, and self-contained answer blocks on core landing pages.</p>
+<p>Full exports follow ConvRank’s <strong>5-Tab Audit Report</strong> structure: (1) Overall Summary &amp; Recommendations, (2) Issue Checklist (PageSpeed, Sitemap, robots.txt, CMS, Language, Brand), (3) Important Pages Status, (4) Important Page Results (1-row-per-error across 7 columns), and (5) All Blog Pages (1-row-per-error). Demo Mode caps live previews at 5 Important Pages / 50 Blog URLs and unlocks the top 5 rows; the paid offline build removes all caps and ads.</p>
+<div class="cr-note"><strong>Limitations &amp; Verification Scope (Verified 2026-12-28):</strong> Because AI models update responses dynamically and vary by region, deterministic scoring measures structural readiness and provided prompt/response inputs rather than guaranteeing fixed future LLM rankings. Cross-check all schema and copy edits against live search guidelines before publishing.</div>
 
-      <h2 id="worked-example">5. Worked Example &amp; Ready-to-Paste /llms.txt Snippet</h2>
-      <p>Suppose a B2B SaaS tool scores <strong>44/100</strong> on category prompts while a rival averages <strong>72/100</strong> (a <strong>-28 delta</strong>). Adding a crisp root <code>/llms.txt</code> file plus concise FAQ definitions helps answer engines verify what your product does and who it serves.</p>
-      <pre class="code-snip"># ConvRank
-&gt; Client-side technical SEO and Generative Engine Optimization (GEO) web tools.
+<h2 id="troubleshooting">Troubleshooting Common CMS &amp; Crawler Blockers</h2>
+<p>Even well-written content can be skipped by AI search crawlers if server rules get in the way. Use these quick checks when your audit flags missing mentions or fetch errors:</p>
+<ul>
+<li><strong>Soft 404 on <code>/llms.txt</code>:</strong> Some WordPress and Shopify setups redirect unknown root paths to HTML templates. Verify the raw response returns <code>HTTP 200</code> with <code>text/plain</code>.</li>
+<li><strong>WAF or CDN bot blocks:</strong> Confirm firewall rules do not challenge legitimate answer-engine crawlers such as <code>OAI-SearchBot</code> or <code>PerplexityBot</code>.</li>
+<li><strong>HTTP 429 API throttling:</strong> When optional BYOK API keys hit rate limits, use the built-in deterministic fallback and stagger batch checks across smaller prompt groups.</li>
+</ul>
 
-## Core Tools
-- [GEO Visibility Gap Analyzer](https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer): Benchmark brand mentions vs. 5 rivals and diagnose missing entities.
-- [Methodology &amp; Verification](https://www.convrank.com/methodology-verification): Testing proof and client-side scoring standards.</pre>
+<h2 id="glossary">GEO &amp; AI Search Glossary</h2>
+<p><strong>Generative Engine Optimization (GEO):</strong> Structuring pages, entities, and factual citations so AI answer engines accurately reference your brand.<br>
+<strong>Citation Share:</strong> The percentage of tested AI responses that link to or attribute a claim directly to your domain versus competitors.<br>
+<strong>Entity Co-Occurrence:</strong> How frequently your brand name appears alongside key industry topics, categories, or authoritative terms.<br>
+<strong><code>/llms.txt</code>:</strong> A lightweight root-level Markdown guide that helps AI systems locate your most important canonical pages quickly.</p>
 
-      <h2 id="checklist">6. 5-Step Non-Technical GEO Action Checklist</h2>
-      <ol>
-        <li><strong>Pick 5 Real Rivals:</strong> Pair your domain with both a category leader and direct search competitors.</li>
-        <li><strong>Check Crawler Access First:</strong> Verify <code>robots.txt</code> does not block AI or search bots unintentionally.</li>
-        <li><strong>Close High-Delta Prompts:</strong> Add missing pricing, scope, and comparison facts directly to core landing pages.</li>
-        <li><strong>Publish <code>/llms.txt</code>:</strong> Place the curated summary at your domain root so LLMs find authoritative URLs fast.</li>
-        <li><strong>Save Your Baseline JSON:</strong> Re-test after 30–60 days to confirm rising prominence and fewer gaps.</li>
-      </ol>
+<h2 id="citations">Author Bio, Changelog &amp; Official Citations</h2>
+<p>Written and maintained by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a>, Senior Technical SEO Specialist with 16+ years of hands-on experience across enterprise SaaS, multi-location home services, and e-commerce. For tailored GEO audits or custom tooling, visit <a href="https://www.convrank.com/custom-builds-compliance-consulting?ref=generative-engine-optimization-geo-visibility-gap-analyzer">ConvRank SEO Services</a> or review the <a href="https://www.convrank.com/methodology-verification">Methodology &amp; Verification</a> hub.</p>
+<p style="font-size:13.5px;color:var(--cr-muted)"><strong>Changelog:</strong> 2026-12-28 — Published v2.1 app-to-article guide, 5-tab workbook specification, and 10 content-mapped FAQs. <strong>Official References:</strong> <a href="https://schema.org/SoftwareApplication" target="_blank" rel="noopener">Schema.org SoftwareApplication</a> • <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" target="_blank" rel="noopener">Google Structured Data Docs</a> • <a href="https://llmstxt.org/" target="_blank" rel="noopener">llms.txt Specification</a> • <a href="https://www.convrank.com/compare-saas-alternatives">Compare SaaS Alternatives</a> • <a href="https://www.convrank.com/industry-use-cases-workflows">Industry Use Cases</a> • <a href="https://www.convrank.com/privacy-policy">Privacy Policy</a> • <a href="https://www.convrank.com/terms-of-service">Terms of Service</a>.</p>
+</article>
 
-      <h2 id="methodology">7. Methodology, Demo vs. Full Edition &amp; 5-Tab Export</h2>
-      <p>WEB-006 evaluates brand-versus-rival mention frequency, entity co-occurrence, and citation readiness deterministically inside your browser. The online edition runs in <strong>Trial / Demo Mode</strong> (top 5 rows clear, 5 Important / 50 Blog cap, blurred preview rows, watermarked exports). The <strong>Full Unlocked Edition ($19 one-time)</strong> or <strong>SEO Software Bundle ($49 one-time)</strong> unlocks ad-free offline execution and full 5-tab exports (Overall Summary &amp; Recommendations, Issue Checklist, Important Pages Status, Important Page Results 1-Row-Per-Error, and All Blog Pages 1-Row-Per-Error) via <a href="/purchase">/purchase</a>.</p>
-      <div class="callout">
-        <strong>Limitations &amp; Verification Scope (Verified 2026-12-28):</strong> Because AI models update responses dynamically and vary by region, deterministic in-browser scores reflect structured input prompts and supplied crawl/GA4 exports rather than live closed-source training weights.
-      </div>
+<div id="cr-sponsor-strip" class="cr-banner-slot">
+<div class="cr-banner-meta">SPONSORED • Monetag Direct Link #12470872</div>
+<div class="cr-banner-body">
+<div class="cr-banner-copy"><span class="cr-banner-ad">AD</span><span class="cr-banner-headline">Boost Your Site Speed &amp; AI Search Visibility Today</span><div class="cr-banner-sub">Explore partner SEO, hosting, and growth offers curated for ConvRank users.</div></div>
+<a href="https://uplcm.com/4/12470872" target="_blank" rel="nofollow sponsored noopener" class="cr-banner-pill">Open Offer →</a>
+</div>
+</div>
 
-      <h2 id="troubleshooting">8. Common GEO &amp; Crawler Troubleshooting</h2>
-      <ul>
-        <li><strong>Zero mentions despite strong SEO:</strong> Clarify entity naming, add <code>sameAs</code> links (LinkedIn, Wikidata), and publish plain-English comparison tables.</li>
-        <li><strong>API HTTP 429 rate limits:</strong> Use the built-in deterministic offline fallback drawer so scoring finishes without interruption.</li>
-        <li><strong>Blocked sitemap fetches:</strong> Export URLs directly from Google Search Console (Pages CSV) and upload them offline.</li>
-      </ul>
+<section id="faq-section">
+<h2>Frequently Asked Questions</h2>
+<div id="faq-grid">
+<details><summary>Why does a brand with strong Google rankings still get ignored by ChatGPT and Perplexity?</summary><p>Traditional organic rankings reward backlink authority and keyword targeting, whereas generative engines synthesize answers from clear entity definitions, structured facts, and corroborated sameAs references. Without concise answer blocks and consistent entity signals, AI systems often cite competitors that express the same fact more explicitly.</p></details>
+<details><summary>What is the difference between brand mention frequency and citation share in GEO?</summary><p>Brand mention frequency counts how often an AI response names your company across a prompt set, while citation share measures the percentage of responses that link to or directly attribute a factual claim to your domain. High mention frequency with low citation share usually points to missing verifiable source pages.</p></details>
+<details><summary>What GEO Prominence Index score typically signals an urgent visibility gap?</summary><p>In comparative 5-rival benchmarks, scores below 50 out of 100 usually indicate severe entity or schema gaps on core commercial pages. Scores between 50 and 74 typically mean the brand is recognized occasionally but loses direct citations to rivals with stronger FAQPage, Organization, or /llms.txt documentation.</p></details>
+<details><summary>How many competitor domains should you benchmark at the same time?</summary><p>Benchmarking 3 to 5 direct commercial competitors gives a balanced baseline without diluting your entity co-occurrence matrix. Mixing in unrelated global marketplaces tends to skew citation share deltas because AI models already treat those directories as default consensus sources.</p></details>
+<details><summary>In the worked example, why did adding a 50-word BLUF block raise citation probability?</summary><p>Retrieval-augmented generation pipelines favor self-contained passages that state the problem, definition, and differentiating metric within the first paragraph under an H2. Replacing vague marketing copy with a direct 40 to 60 word factual summary reduces extraction ambiguity for LLMs.</p></details>
+<details><summary>Where should an /llms.txt file be placed so AI crawlers can discover it reliably?</summary><p>Host the plain-text Markdown file at the root of your canonical domain (/llms.txt) returning HTTP 200 with a UTF-8 text/plain or text/markdown header. Link to your canonical product, methodology, and FAQ pages rather than redirecting parameters or staging URLs.</p></details>
+<details><summary>Why might an AI crawler still fail to read a valid /llms.txt file on WordPress or Shopify?</summary><p>Managed CMS platforms and aggressive WAF rules sometimes intercept root text files, serve a 403 challenge, or rewrite unknown paths into soft 404 HTML templates. Checking the raw response headers and robots.txt directives for OAI-SearchBot, PerplexityBot, and ClaudeBot resolves most blocking issues.</p></details>
+<details><summary>What should teams do when a live AI visibility check returns HTTP 429 rate limits?</summary><p>When an external API throttles requests with HTTP 429, pause automated polling and switch to a deterministic local scoring pass using cached prompt outputs, sitemap XML, and GA4 referral CSVs. Staggering batch checks and reusing session snapshots prevents repeat quota exhaustion.</p></details>
+<details><summary>How does ConvRank verify its GEO gap methodology and keep data private?</summary><p>Every diagnostic formula is documented transparently and anchored to observable signals such as structured data parity, entity co-occurrence, and crawler accessibility. Analysis runs inside the browser without uploading client sitemaps or GA4 exports to remote servers, and Carlo G. Sebugero logs dated verification checks after every update.</p></details>
+<details><summary>How does ConvRank compare as an alternative to Profound, Writesonic GEO, and Semrush AI Toolkit?</summary><p>As an alternative to Profound ($99+/mo), Writesonic GEO ($49+/mo), and Semrush AI Toolkit ($99+/mo), ConvRank offers a one-time $19 full unlock (or $49 SEO Software Bundle) focused on actionable entity, schema, and /llms.txt gap diagnostics with a 5-tab remediation workbook rather than recurring passive mention alerts.</p></details>
+</div>
+</section>
 
-      <h2 id="glossary">9. Quick GEO Glossary</h2>
-      <ul>
-        <li><strong>GEO (Generative Engine Optimization):</strong> Structuring facts, entities, and citations so AI answer engines accurately mention and link your brand.</li>
-        <li><strong>GEO Prominence Index:</strong> A 0–100 benchmark summarizing how strongly a brand appears across tested prompts.</li>
-        <li><strong>Entity Co-Occurrence:</strong> How frequently your brand name appears alongside key category terms in trusted content.</li>
-        <li><strong>/llms.txt:</strong> A lightweight root Markdown file guiding AI systems to a site's most authoritative pages.</li>
-      </ul>
+<section id="related-apps">
+<h2>Other Free ConvRank Tools</h2>
+<div class="rel-grid">
+<a class="rel-card" href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper"><strong>Google Business Profile &amp; Local SEO Mentor</strong><div style="font-size:12px;color:var(--cr-muted);margin-top:4px">Step-by-step local ranking &amp; GBP optimization guide.</div></a>
+<a class="rel-card" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro"><strong>GTM Studio Mentor &amp; Helper: Beginner to Pro</strong><div style="font-size:12px;color:var(--cr-muted);margin-top:4px">Plan tags, triggers &amp; GA4 event tracking cleanly.</div></a>
+<a class="rel-card" href="https://www.convrank.com/seo-internal-linking-orphan-page-assistant"><strong>SEO Internal Linking &amp; Orphan Page Assistant</strong><div style="font-size:12px;color:var(--cr-muted);margin-top:4px">Find zero-inlink pages &amp; build link hubs.</div></a>
+<a class="rel-card" href="https://www.convrank.com/all-tools-directory"><strong>Browse All ConvRank Tools</strong><div style="font-size:12px;color:var(--cr-muted);margin-top:4px">Explore the full SEO &amp; GEO software directory.</div></a>
+</div>
+</section>
+</main>
+<div id="site-footer"></div>
 
-      <h2 id="author-citations">10. Author Bio, Testing Proof &amp; Official Citations</h2>
-      <p>Authored by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a> (Senior Technical SEO Specialist, 16+ years) for <a href="https://www.convrank.com/">ConvRank</a>. Need a custom GEO audit or schema implementation? Visit <a href="/custom-builds-compliance-consulting?ref=generative-engine-optimization-geo-visibility-gap-analyzer">ConvRank SEO Services</a>.</p>
-      <p><strong>Changelog:</strong> <em>2026-12-28</em> — App-to-article v2.1 iframe release with 10 content-mapped FAQs, 3-theme sync, and consistent Trial/Demo pricing parity.</p>
-      <p><strong>Official References:</strong>
-        <a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener noreferrer">Google Search: AI Features</a> •
-        <a href="https://llmstxt.org/" target="_blank" rel="noopener noreferrer">llms.txt Specification</a> •
-        <a href="https://www.convrank.com/methodology-verification">ConvRank Methodology</a> •
-        <a href="https://www.convrank.com/privacy-policy">Privacy Policy</a>
-      </p>
-    </article>
+<div id="shareFallbackModal" class="cr-modal" role="dialog" aria-modal="true" aria-labelledby="shr-title">
+<div class="cr-modal-card">
+<h3 id="shr-title" style="margin:0 0 10px">Share This Article</h3>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+<button id="btn-copy-url" type="button" class="cr-modal-pill" style="flex:1">Copy Link</button>
+<a class="cr-modal-pill" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.convrank.com%2Fgenerative-engine-optimization-geo-visibility-gap-analyzer">LinkedIn</a>
+<a class="cr-modal-pill" target="_blank" rel="noopener" href="https://x.com/intent/tweet?url=https%3A%2F%2Fwww.convrank.com%2Fgenerative-engine-optimization-geo-visibility-gap-analyzer">X</a>
+<a class="cr-modal-pill" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.convrank.com%2Fgenerative-engine-optimization-geo-visibility-gap-analyzer">Facebook</a>
+<a class="cr-modal-pill" target="_blank" rel="noopener" href="https://t.me/share/url?url=https%3A%2F%2Fwww.convrank.com%2Fgenerative-engine-optimization-geo-visibility-gap-analyzer">Telegram</a>
+</div>
+<button type="button" data-close-modal="shareFallbackModal" class="cr-modal-pill" style="width:100%">Close</button>
+</div>
+</div>
 
-    <div id="cr-sponsor-strip" class="cr-banner-slot cr-print-hidden" role="region" aria-label="Sponsored Offer">
-      <div class="cr-banner-meta">SPONSORED • Monetag Direct Link #12470872</div>
-      <div class="cr-banner-inner">
-        <div>
-          <span class="cr-ad-badge">AD</span>
-          <strong>Boost Your AI Search Visibility Today</strong>
-          <div style="font-size:12.5px;color:var(--cr-muted)">Explore partner offers that support free ConvRank browser tools.</div>
-        </div>
-        <a class="cr-banner-cta" href="https://uplcm.com/4/12470872" target="_blank" rel="nofollow sponsored noopener">Open Offer →</a>
-      </div>
-    </div>
-
-    <section id="faq-grid" aria-label="Frequently Asked Questions">
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <details><summary>Why is tracking AI brand mentions different from traditional organic keyword rankings?</summary><p>Traditional rankings measure where a blue link sits on a search results page. AI answer engines synthesize a short list of brands directly inside the response, so winning requires clear entity associations, factual corroboration, and structured citation signals across trusted sources.</p></details>
-        <details><summary>What does a GEO visibility gap actually represent for a growing brand?</summary><p>A visibility gap occurs when competitors are named, recommended, or cited for commercial category prompts while your brand is omitted—even if your pages already rank on page one of classic search.</p></details>
-        <details><summary>What GEO Prominence Index score range typically signals healthy AI citation share?</summary><p>As a practical benchmark, scores of 70–100 indicate strong brand presence and recurring recommendations, 45–69 signal partial coverage with specific entity gaps, and below 45 usually indicate missed category inclusion against top rivals.</p></details>
-        <details><summary>How many competitors should you benchmark in a single GEO gap audit?</summary><p>Benchmarking 3 to 5 direct category rivals gives a reliable median without diluting entity comparisons. Pair your main domain against both an established leader and a nimble content-first competitor.</p></details>
-        <details><summary>How do you translate a negative citation share delta into a concrete content edit?</summary><p>Match the prompt where a rival beats you to a specific missing fact—such as pricing transparency, regional coverage, specs, or third-party validation—then add a concise factual paragraph, FAQ entry, and Organization or SoftwareApplication JSON-LD.</p></details>
-        <details><summary>Where should /llms.txt be placed and what belongs inside it?</summary><p>Place /llms.txt at the root of your domain. Include your brand name, a one-sentence positioning summary, and clean Markdown links pointing to your core documentation, hubs, and verified methodology pages.</p></details>
-        <details><summary>Why might an AI crawler still ignore a well-written page?</summary><p>Common blockers include accidental robots.txt disallow rules targeting GPTBot, ClaudeBot, or PerplexityBot, JavaScript-only copy that fails to render in raw HTML, or missing canonical tags that split authority across duplicates.</p></details>
-        <details><summary>What should teams do when a rival ranks in AI answers due to stale third-party directories?</summary><p>Audit and update your brand profile across Wikidata, LinkedIn, Google Business Profile, and industry review hubs so external facts match your site's own entity descriptions and schema sameAs links.</p></details>
-        <details><summary>How often should you re-run a GEO visibility gap benchmark?</summary><p>Re-test every 30 to 60 days after publishing new entity-rich pages, schema updates, or /llms.txt revisions. Save a JSON snapshot from each run to compare score deltas objectively.</p></details>
-        <details><summary>How does ConvRank WEB-006 compare as an alternative to Profound and Writesonic GEO?</summary><p>Profound and Writesonic GEO focus on ongoing cloud monitoring and monthly SaaS subscriptions. ConvRank WEB-006 offers a client-side trial/demo online and a one-time $19 full ad-free offline edition (or $49 SEO Software Bundle) built around missing-entity diagnostics, snapshot diffs, and /llms.txt outputs.</p></details>
-      </div>
-    </section>
-
-    <section id="related-apps" aria-label="Other ConvRank Tools">
-      <h2>Other ConvRank Tools</h2>
-      <div class="rel-grid">
-        <a class="rel-card" href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper"><strong>WEB-118: Google Business Profile &amp; Local SEO Mentor</strong><span>Step-by-step local entity optimization and GBP guidance.</span></a>
-        <a class="rel-card" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro"><strong>WEB-116: GTM Studio Mentor &amp; Helper</strong><span>Build clean GA4 &amp; Google Tag Manager tracking setups.</span></a>
-      </div>
-    </section>
-  </main>
-
-  <div id="site-footer"></div>
-
-  <div id="shareFallbackModal" class="cr-modal" hidden aria-hidden="true" role="dialog" aria-labelledby="share-modal-title">
-    <div class="cr-modal-card">
-      <button id="close-share-modal" class="close-x" type="button" aria-label="Close share modal">✕</button>
-      <strong id="share-modal-title" style="font-size:17px">Share This Guide</strong>
-      <button id="copy-share-link" class="m-btn" type="button" style="background:var(--cr-accent);color:var(--cr-accent-ink);border:0">Copy Canonical Link</button>
-      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>
-      <a href="https://twitter.com/intent/tweet?url=https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer" target="_blank" rel="noopener noreferrer">Share on X</a>
-      <a href="https://www.facebook.com/sharer/sharer.php?u=https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer" target="_blank" rel="noopener noreferrer">Share on Facebook</a>
-      <a href="https://t.me/share/url?url=https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer" target="_blank" rel="noopener noreferrer">Share on Telegram</a>
-    </div>
-  </div>
-
-  <script src="/shared/layout-loader.js" defer></script>
-  <script>
-    (function () {
-      try {
-        var savedTheme = localStorage.getItem('cr-theme');
-        if (savedTheme === 'slate' || savedTheme === 'graphite' || savedTheme === 'light') {
-          document.documentElement.setAttribute('data-theme', savedTheme);
-        }
-      } catch (e) {}
-
-      var shareBtn = document.getElementById('cr-article-share-btn');
-      var modal = document.getElementById('shareFallbackModal');
-      var closeBtn = document.getElementById('close-share-modal');
-      var copyBtn = document.getElementById('copy-share-link');
-
-      function openModal() {
-        if (!modal) return;
-        modal.hidden = false;
-        modal.setAttribute('aria-hidden', 'false');
-      }
-      function closeModal() {
-        if (!modal) return;
-        modal.hidden = true;
-        modal.setAttribute('aria-hidden', 'true');
-      }
-
-      if (shareBtn) {
-        shareBtn.addEventListener('click', function () {
-          var title = document.title;
-          var text = (document.querySelector('meta[name="description"]') || {}).content || '';
-          var url = (document.querySelector('link[rel="canonical"]') || {}).href || window.location.href;
-          if (navigator.share) {
-            navigator.share({ title: title, text: text, url: url }).catch(function (err) {
-              if (err && err.name !== 'AbortError') openModal();
-            });
-          } else {
-            openModal();
-          }
-        });
-      }
-      if (closeBtn) closeBtn.addEventListener('click', closeModal);
-      if (copyBtn) {
-        copyBtn.addEventListener('click', function () {
-          var canonical = 'https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer';
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(canonical).catch(function () {});
-          }
-          copyBtn.textContent = 'Copied!';
-          setTimeout(function () { copyBtn.textContent = 'Copy Canonical Link'; closeModal(); }, 900);
-        });
-      }
-      if (modal) {
-        modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-      }
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
-    })();
-  </script>
+<script>
+(function(){
+"use strict";
+const CANON="https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer";
+try{const t=localStorage.getItem("cr-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}
+const ifr=document.getElementById("cr-app-iframe");
+if(ifr&&location.protocol==="file:"){ifr.src="./apps/generative-engine-optimization-geo-visibility-gap-analyzer.html";}
+async function onShare(){
+const title=document.title,text=document.querySelector('meta[name="description"]')?.content||"",url=document.querySelector('link[rel="canonical"]')?.href||location.href;
+if(navigator.share){try{await navigator.share({title,text,url});}catch(e){if(e.name!=="AbortError")document.getElementById("shareFallbackModal")?.classList.add("open");}}
+else{document.getElementById("shareFallbackModal")?.classList.add("open");}
+}
+document.querySelectorAll("[data-cr-share]").forEach(b=>b.addEventListener("click",onShare));
+document.getElementById("btn-copy-url")?.addEventListener("click",()=>{navigator.clipboard?.writeText(CANON);document.getElementById("shareFallbackModal")?.classList.remove("open");});
+document.querySelectorAll("[data-close-modal]").forEach(b=>b.addEventListener("click",()=>document.getElementById(b.dataset.closeModal)?.classList.remove("open")));
+document.querySelectorAll(".cr-modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open");}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".cr-modal.open").forEach(m=>m.classList.remove("open"));});
+})();
+</script>
 </body>
 </html>

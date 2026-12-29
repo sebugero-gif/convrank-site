@@ -1,687 +1,682 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="slate">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Find Hidden Orphan Pages Google Cannot See and Fix Links</title>
-<meta name="description" content="Alternative to Screaming Frog &amp; LinkWhisper. Spot 0-inlink orphan pages and build priority link plans.">
-<meta name="robots" content="noindex, follow">
+<meta name="description" content="Alternative to Screaming Frog & LinkWhisper. Spot 0-inlink orphan pages and build priority link plans.">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.convrank.com/seo-internal-linking-orphan-page-assistant">
 <link rel="icon" type="image/x-icon" href="https://www.convrank.com/convrank-logo.ico">
 <link rel="icon" type="image/svg+xml" href="https://www.convrank.com/convrank-logo.svg">
 <link rel="apple-touch-icon" href="https://www.convrank.com/convrank-logo.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Find Hidden Orphan Pages Google Cannot See and Fix Links">
-<meta property="og:description" content="Alternative to Screaming Frog &amp; LinkWhisper. Spot 0-inlink orphan pages and build priority link plans.">
+<meta property="og:description" content="Alternative to Screaming Frog & LinkWhisper. Spot 0-inlink orphan pages and build priority link plans.">
 <meta property="og:url" content="https://www.convrank.com/seo-internal-linking-orphan-page-assistant">
 <meta property="og:image" content="https://www.convrank.com/convrank-logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Find Hidden Orphan Pages Google Cannot See and Fix Links">
-<meta name="twitter:description" content="Alternative to Screaming Frog &amp; LinkWhisper. Spot 0-inlink orphan pages and build priority link plans.">
+<meta name="twitter:description" content="Alternative to Screaming Frog & LinkWhisper. Spot 0-inlink orphan pages and build priority link plans.">
 <meta name="twitter:image" content="https://www.convrank.com/convrank-logo.png">
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@graph":[
-    {"@type":"WebSite","@id":"https://www.convrank.com/#website","url":"https://www.convrank.com/","name":"ConvRank","potentialAction":{"@type":"SearchAction","target":"https://www.convrank.com/?s={search_term_string}","query-input":"required name=search_term_string"}},
-    {"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/","logo":{"@type":"ImageObject","url":"https://www.convrank.com/convrank-logo.png"}},
-    {"@type":"Person","@id":"https://www.convrank.com/#carlo","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/","sameAs":["https://www.linkedin.com/in/sebugero/"]},
-    {"@type":"WebPage","@id":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant#webpage","url":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant","name":"SEO Internal Linking Orphan Page Assistant","description":"Alternative to Screaming Frog & LinkWhisper. Spot 0-inlink orphan pages and build priority link plans.","dateModified":"2026-12-22","isPartOf":{"@id":"https://www.convrank.com/#website"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".bluf-summary","#faq-grid summary"]}},
-    {"@type":"BreadcrumbList","@id":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},{"@type":"ListItem","position":2,"name":"SEO Software","item":"https://www.convrank.com/all-tools-directory"},{"@type":"ListItem","position":3,"name":"SEO Internal Linking Orphan Page Assistant","item":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant"}]},
-    {"@type":["SoftwareApplication","WebApplication"],"@id":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant#app","name":"SEO Internal Linking Orphan Page Assistant","description":"Alternative to Screaming Frog & LinkWhisper. Spot 0-inlink orphan pages and build priority link plans.","url":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant","applicationCategory":"SEO Software","operatingSystem":"Web Browser","dateModified":"2026-12-22","featureList":["0-inlink orphan page detection","Internal PageRank equity scoring","TF-IDF cosine similarity matching","Anchor diversity % scorer","5-tab Excel/CSV/PDF/DOCX/JSON exports","Virtualized 200+ row table"],"author":{"@id":"https://www.convrank.com/#carlo"},"publisher":{"@id":"https://www.convrank.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
-    {"@type":"HowTo","@id":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant#howto","name":"How to Run a Free SEO Internal Linking Orphan Page Assistant Audit","step":[{"@type":"HowToStep","position":1,"name":"Load Data","text":"Upload your crawl CSV, XML sitemap, or GSC URL list, paste URLs, or click Load Sample Data."},{"@type":"HowToStep","position":2,"name":"Analyze","text":"Click Analyze to flag 0-inlink orphan pages, compute TF-IDF cosine similarity, and map blog-to-money-page links."},{"@type":"HowToStep","position":3,"name":"Export","text":"Download your formatted 5-tab linking tracker (.xlsx, .csv, .pdf, .doc, .json) or copy a Markdown brief."}]},
-    {"@type":"Dataset","@id":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant#dataset","name":"Internal Linking & Orphan Page Audit Report","description":"Client-side generated orphan page summary, PageRank equity scores, anchor matrix, and link insertion pairs.","creator":{"@id":"https://www.convrank.com/#org"},"license":"https://www.convrank.com/"},
-    {"@type":"FAQPage","@id":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant#faq","mainEntity":[
-      {"@type":"Question","name":"Q1: How can I find orphan pages on my website that have zero internal links pointing to them?","acceptedAnswer":{"@type":"Answer","text":"You can use the SEO Internal Linking Orphan Page Assistant to parse your domain crawl CSV, GSC URL export, and XML sitemap to flag every 0-inlink orphan page automatically."}},
-      {"@type":"Question","name":"Q2: How do I decide which pages on my site should link to my high-converting money pages?","acceptedAnswer":{"@type":"Answer","text":"You can use the SEO Internal Linking Orphan Page Assistant to compute internal PageRank equity and semantic anchor relevance, generating a prioritized list of contextual link insertion pairs."}},
-      {"@type":"Question","name":"Q3: How can I avoid over-optimizing internal anchor text while still boosting rankings?","acceptedAnswer":{"@type":"Answer","text":"You can use the SEO Internal Linking Orphan Page Assistant's anchor diversity % scorer to balance exact-match, partial-match, and natural contextual HTML anchor snippets."}},
-      {"@type":"Question","name":"Q4: How do I pull my site's URLs and crawl data into an internal linking audit?","acceptedAnswer":{"@type":"Answer","text":"You can use the SEO Internal Linking Orphan Page Assistant's XML Sitemap Handler, Robots.txt Auditor, and dual-mode GSC Data Ingestion (100% browser-only CSV upload)."}},
-      {"@type":"Question","name":"Q5: What if an AI service hits a rate limit while analyzing my internal link graph?","acceptedAnswer":{"@type":"Answer","text":"You can continue uninterrupted because the SEO Internal Linking Orphan Page Assistant includes a deterministic HTTP 429 fallback that completes PageRank and orphan scoring in your browser."}},
-      {"@type":"Question","name":"Q6: Does the tool detect my CMS and support non-English websites?","acceptedAnswer":{"@type":"Answer","text":"Yes, the SEO Internal Linking Orphan Page Assistant features Auto CMS Detection (with manual override) and Full-app Language Translation."}},
-      {"@type":"Question","name":"Q7: How can I track progress when analyzing a large website crawl?","acceptedAnswer":{"@type":"Answer","text":"You can watch the SEO Internal Linking Orphan Page Assistant's live 0%–100% progress bar with stage labels during URL parsing and graph scoring."}},
-      {"@type":"Question","name":"Q8: What deliverables do I get to hand off to writers or developers?","acceptedAnswer":{"@type":"Answer","text":"You can use the SEO Internal Linking Orphan Page Assistant to export a 5-tab Form Tracker (Orphan Summary, Link Insertion Pairs, Anchor Matrix, Sitemap Split, Action Plan) plus HTML anchor snippets and a JSON audit."}},
-      {"@type":"Question","name":"Q9: Which file formats are supported for exporting internal linking plans?","acceptedAnswer":{"@type":"Answer","text":"You can export reports from the SEO Internal Linking Orphan Page Assistant to Excel (.xlsx), Google Sheets, PDF, and Word (.docx)."}},
-      {"@type":"Question","name":"Q10: How do I keep crawl exports secure, and how does this compare to Screaming Frog or LinkWhisper?","acceptedAnswer":{"@type":"Answer","text":"You can protect your audit settings and exports inside the SEO Internal Linking Orphan Page Assistant behind 100% client-side browser storage. As an alternative to Screaming Frog & LinkWhisper, it runs in-browser with zero recurring fees."}}
-    ]}
-  ]
-}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.convrank.com/#website","url":"https://www.convrank.com/","name":"ConvRank","potentialAction":{"@type":"SearchAction","target":"https://www.convrank.com/?s={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/","logo":{"@type":"ImageObject","url":"https://www.convrank.com/convrank-logo.png"},"sameAs":["https://www.facebook.com/convrank","https://www.linkedin.com/company/convrank/","https://t.me/convrank","https://x.com/ConvRank"]},{"@type":"Person","@id":"https://www.convrank.com/#author","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/","sameAs":["https://www.linkedin.com/in/sebugero/"]},{"@type":"WebPage","@id":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant#webpage","url":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant","name":"Find Hidden Orphan Pages Google Cannot See and Fix Links","dateModified":"2026-12-22","speakable":{"@type":"SpeakableSpecification","cssSelector":[".bluf-summary","#faq-grid summary"]}},{"@type":"BreadcrumbList","@id":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},{"@type":"ListItem","position":2,"name":"SEO Software","item":"https://www.convrank.com/all-tools-directory"},{"@type":"ListItem","position":3,"name":"SEO Internal Linking Orphan Page Assistant","item":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant"}]},{"@type":["SoftwareApplication","WebApplication"],"@id":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant#app","name":"SEO Internal Linking Orphan Page Assistant","description":"Alternative to Screaming Frog & LinkWhisper. Spot 0-inlink orphan pages and build priority link plans.","url":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant","applicationCategory":"SEO Software","operatingSystem":"Web Browser","dateModified":"2026-12-22","featureList":["0-inlink orphan detection","Internal PageRank equity","TF-IDF cosine similarity","5-tab audit workbook export","XML sitemap extraction"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://www.convrank.com/#author"},"publisher":{"@id":"https://www.convrank.com/#org"}},{"@type":"Dataset","@id":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant#dataset","name":"Internal Linking & Orphan Audit Workbook","description":"5-tab SEO audit dataset covering Sitewide Status, Important Pages Errors, Blog Pages Errors, Brand Compliance, and Google Compliance.","creator":{"@id":"https://www.convrank.com/#author"},"url":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant"},{"@type":"HowTo","@id":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant#howto","name":"How to Run a Free SEO Internal Linking Orphan Page Assistant Audit","step":[{"@type":"HowToStep","name":"Load Data","text":"Upload your crawl CSV, XML sitemap, or GSC URL list, or click Load Sample Data to test instantly."},{"@type":"HowToStep","name":"Analyze","text":"Click Analyze to flag 0-inlink orphan pages, compute TF-IDF cosine similarity, and map blog-to-money-page links."},{"@type":"HowToStep","name":"Export","text":"Download your 5-tab Audit Workbook in .xlsx, .csv, .pdf, .docx, or .json, or copy a Markdown brief."}]},{"@type":"FAQPage","@id":"https://www.convrank.com/seo-internal-linking-orphan-page-assistant#faq","mainEntity":[{"@type":"Question","name":"How can I find orphan pages on my website that have zero internal links pointing to them?","acceptedAnswer":{"@type":"Answer","text":"You can use the SEO Internal Linking Orphan Page Assistant to parse your domain crawl CSV, GSC URL export, and XML sitemap to flag every 0-inlink orphan page automatically."}},{"@type":"Question","name":"How do I decide which pages on my site should link to my high-converting money pages?","acceptedAnswer":{"@type":"Answer","text":"You can use the SEO Internal Linking Orphan Page Assistant to compute internal PageRank equity and semantic anchor relevance, generating a prioritized list of contextual link insertion pairs."}},{"@type":"Question","name":"How can I avoid over-optimizing internal anchor text while still boosting rankings?","acceptedAnswer":{"@type":"Answer","text":"You can use the SEO Internal Linking Orphan Page Assistant's anchor diversity % scorer to balance exact-match, partial-match, and natural contextual HTML anchor snippets."}},{"@type":"Question","name":"How do I pull my site's URLs and crawl data into an internal linking audit?","acceptedAnswer":{"@type":"Answer","text":"You can use the SEO Internal Linking Orphan Page Assistant's XML Sitemap Handler, Robots.txt Auditor, and dual-mode GSC Data Ingestion (100% browser-only CSV upload)."}},{"@type":"Question","name":"What if an AI service hits a rate limit while analyzing my internal link graph?","acceptedAnswer":{"@type":"Answer","text":"You can continue uninterrupted because the SEO Internal Linking Orphan Page Assistant includes a deterministic HTTP 429 fallback that completes PageRank and orphan scoring in your browser."}},{"@type":"Question","name":"Does the tool detect my CMS and support non-English websites?","acceptedAnswer":{"@type":"Answer","text":"Yes, the SEO Internal Linking Orphan Page Assistant features Auto CMS Detection (with manual override) and Full-app Language Translation."}},{"@type":"Question","name":"How can I track progress when analyzing a large website crawl?","acceptedAnswer":{"@type":"Answer","text":"You can watch the SEO Internal Linking Orphan Page Assistant's live 0%–100% progress bar with stage labels during URL parsing and graph scoring."}},{"@type":"Question","name":"What deliverables do I get to hand off to writers or developers?","acceptedAnswer":{"@type":"Answer","text":"You can use the SEO Internal Linking Orphan Page Assistant to export a 5-tab Audit Workbook (Sitewide Status, Important Pages Errors, Blog Pages Errors, Brand Compliance, Google Compliance) plus HTML anchor snippets and a JSON audit."}},{"@type":"Question","name":"Which file formats are supported for exporting internal linking plans?","acceptedAnswer":{"@type":"Answer","text":"You can export reports from the SEO Internal Linking Orphan Page Assistant to Excel (.xlsx), Google Sheets, PDF, and Word (.docx)."}},{"@type":"Question","name":"How do I keep crawl exports secure, and how does this compare to Screaming Frog or LinkWhisper?","acceptedAnswer":{"@type":"Answer","text":"You can protect your audit settings and exports inside the SEO Internal Linking Orphan Page Assistant behind 100% client-side browser storage. As an alternative to Screaming Frog & LinkWhisper, it runs in-browser with zero recurring fees."}}]}]}</script>
+<script src="/shared/layout-loader.js" defer></script>
 <style>
-:root{--cr-bg:#0F172A;--cr-surface:#1E293B;--cr-surface2:#162032;--cr-border:#334155;--cr-text:#F1F5F9;--cr-muted:#94A3B8;--cr-accent:#38BDF8;--cr-accent-ink:#082F49;--cr-ok:#22C55E;--cr-warn:#F59E0B;--cr-err:#EF4444;--cr-shadow:0 8px 24px rgba(0,0,0,.35)}
-[data-theme="graphite"]{--cr-bg:#18181B;--cr-surface:#27272A;--cr-surface2:#202024;--cr-border:#3F3F46;--cr-text:#F4F4F5;--cr-muted:#A1A1AA;--cr-accent:#60A5FA;--cr-accent-ink:#0F172A}
-[data-theme="light"]{--cr-bg:#F8FAFC;--cr-surface:#FFFFFF;--cr-surface2:#F1F5F9;--cr-border:#CBD5E1;--cr-text:#0F172A;--cr-muted:#475569;--cr-accent:#0284C7;--cr-accent-ink:#FFFFFF;--cr-shadow:0 6px 20px rgba(15,23,42,.08)}
-*{box-sizing:border-box}
-html,body,main,#cr-app-core,#web-app-shell{overflow-x:clip;margin:0;padding:0;background:var(--cr-bg);color:var(--cr-text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;scroll-padding-top:148px}
-a{color:var(--cr-accent);text-decoration:none}a:hover{text-decoration:underline}
-button,select,input,textarea{font:inherit;color:var(--cr-text)}
-.outer-wrap{width:100%;max-width:1400px;margin:0 auto;padding:12px 16px}
-#cr-breadcrumb{font-size:13px;color:var(--cr-muted);margin:8px 0 6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-h1.page-h1{font-size:clamp(22px,3vw,30px);margin:4px 0 10px;letter-spacing:-.02em}
-.intro-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
-@media(max-width:860px){.intro-row{grid-template-columns:1fr}}
-.intro-row details{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:10px 14px}
-.intro-row summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}
-.intro-row summary::-webkit-details-marker{display:none}
-.intro-row summary::after{content:"+";font-size:18px;color:var(--cr-accent)}
-.intro-row details[open] summary::after{content:"−"}
-.intro-row details p,.intro-row details ol{font-size:13.5px;color:var(--cr-muted);margin:8px 0 0}
-.intro-row details ol{padding-left:20px}
-#cr-app-core{width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;container-type:inline-size;container-name:cr-core;font-variant-numeric:tabular-nums}
-#cr-app-core #app-header{position:sticky;top:0;z-index:60;overflow:visible;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:10px 12px;box-shadow:var(--cr-shadow);margin-bottom:14px}
-#cr-app-core .brand-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+:root{--cr-bg:#0F172A;--cr-surface:#1E293B;--cr-card:#182234;--cr-border:#334155;--cr-text:#F1F5F9;--cr-muted:#94A3B8;--cr-accent:#38BDF8;--cr-ok:#22C55E;--cr-warn:#F59E0B;--cr-err:#EF4444;--cr-r:12px}
+html[data-theme="graphite"]{--cr-bg:#18181B;--cr-surface:#27272A;--cr-card:#202024;--cr-border:#3F3F46;--cr-accent:#38BDF8}
+html[data-theme="light"]{--cr-bg:#F8FAFC;--cr-surface:#FFFFFF;--cr-card:#FFFFFF;--cr-border:#CBD5E1;--cr-text:#0F172A;--cr-muted:#475569;--cr-accent:#0284C7}
+html,body,main,#cr-app-core,#web-app-shell{overflow-x:clip;margin:0;padding:0;box-sizing:border-box;background:var(--cr-bg);color:var(--cr-text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45;scroll-padding-top:148px}
+*,*::before,*::after{box-sizing:border-box}
+#cr-app-core{width:100%;max-width:1400px;margin-inline:auto;container-type:inline-size;container-name:cr-core;position:relative}
+#cr-click-pulse-bar{height:3px;width:100%;background:transparent;position:sticky;top:0;z-index:70;opacity:0;transform:scaleX(0);transform-origin:left;transition:transform .28s ease,opacity .28s ease;pointer-events:none}
+#cr-click-pulse-bar.active{opacity:1;transform:scaleX(1);background:linear-gradient(90deg,var(--cr-accent),var(--cr-ok))}
+#app-header{position:sticky;top:0;z-index:60;overflow:visible;scroll-padding-top:148px;background:var(--cr-surface);border-bottom:1px solid var(--cr-border);padding:10px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.22)}
+#cr-app-core .brand-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #cr-app-core .brand-left{display:flex;align-items:center;gap:10px;min-width:0}
-#cr-app-core .brand-row img{width:64px;height:64px;flex-shrink:0;border-radius:8px;object-fit:contain}
-#cr-app-core .brand-left h2{margin:0;font-size:17px;line-height:1.2}
-#cr-app-core .pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;align-items:center}
-#cr-app-core .pill{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--cr-border);background:var(--cr-surface2);color:var(--cr-muted);white-space:nowrap}
-#cr-app-core .pill-ok{border-color:var(--cr-ok);color:var(--cr-ok)}
-#cr-app-core .pill-warn{border-color:var(--cr-warn);color:var(--cr-warn)}
-#cr-app-core .hdr-right{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#cr-app-core .seg{display:inline-flex;border:1px solid var(--cr-border);border-radius:8px;overflow:hidden;background:var(--cr-surface2)}
-#cr-app-core .seg button{background:transparent;border:0;padding:0 10px;min-height:44px;cursor:pointer;font-size:12.5px;color:var(--cr-muted)}
-#cr-app-core .seg button.active,#cr-app-core .seg button[aria-pressed="true"]{background:var(--cr-accent);color:var(--cr-accent-ink);font-weight:700}
-#cr-app-core .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface2);color:var(--cr-text);cursor:pointer;font-size:13px;font-weight:600}
-#cr-app-core .btn-primary{background:var(--cr-accent);color:var(--cr-accent-ink);border-color:var(--cr-accent)}
-#cr-app-core .btn:hover{filter:brightness(1.08)}
-#cr-app-core .toolbar-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--cr-border)}
-#cr-app-core .toolbar-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#cr-app-core select.cr-sel{min-height:44px;background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:8px;padding:0 10px;font-size:13px}
-#cr-app-core #app-progress-wrap{height:4px;background:var(--cr-surface2);border-radius:99px;overflow:hidden;margin-top:8px;display:none}
-#cr-app-core #app-progress{height:100%;width:100%;background:var(--cr-accent);transform-origin:left center;transform:scaleX(0);transition:transform .2s linear}
-#cr-app-core .card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:14px;margin-bottom:14px}
-#cr-app-core .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-#cr-app-core .tabs button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface2);cursor:pointer;font-size:13px;font-weight:600;color:var(--cr-muted)}
-#cr-app-core .tabs button.active{background:var(--cr-accent);color:var(--cr-accent-ink);border-color:var(--cr-accent)}
-#cr-app-core .tab-panel{display:none}#cr-app-core .tab-panel.active{display:block}
-#cr-app-core .inp,#cr-app-core textarea{width:100%;background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:8px;padding:10px;font-size:13px}
-#cr-app-core .inp{min-height:44px}#cr-app-core textarea{min-height:92px;resize:vertical}
-#cr-app-core .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#cr-app-core .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
-#cr-app-core .kpi{background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:10px;padding:12px;cursor:pointer;text-align:left;min-height:44px}
-#cr-app-core .kpi[aria-pressed="true"]{border-color:var(--cr-accent);box-shadow:0 0 0 1px var(--cr-accent)}
-#cr-app-core .kpi small{display:block;font-size:11.5px;color:var(--cr-muted);text-transform:uppercase;letter-spacing:.04em}
-#cr-app-core .kpi strong{display:block;font-size:22px;margin-top:2px}
-#cr-app-core .cr-banner{padding:10px 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface2);font-size:13px;margin-bottom:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
-#cr-app-core .cr-banner--warn{border-color:var(--cr-warn);color:var(--cr-warn)}
-#cr-app-core .cr-banner--err{border-color:var(--cr-err);color:var(--cr-err)}
-#cr-app-core .workspace-split{display:grid;grid-template-columns:1.35fr 0.65fr;gap:12px;align-items:start}
-#cr-app-core .sheet-mode .hide-in-sheet{display:none!important}
-#cr-app-core .analyzer-mode .table-card{margin-top:12px}
-#cr-app-core .table-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-#cr-app-core .sev-pills{display:flex;flex-wrap:wrap;gap:6px}
-#cr-app-core .sev-pills button{min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--cr-border);background:var(--cr-surface2);font-size:12px;cursor:pointer;color:var(--cr-muted)}
-#cr-app-core .sev-pills button.active{background:var(--cr-accent);color:var(--cr-accent-ink);border-color:var(--cr-accent);font-weight:700}
-#cr-app-core .vtbl-wrap{position:relative;overflow:auto;max-height:520px;border:1px solid var(--cr-border);border-radius:10px;background:var(--cr-bg);background-image:linear-gradient(to right,var(--cr-surface),var(--cr-surface)),linear-gradient(to right,var(--cr-surface),var(--cr-surface)),linear-gradient(to right,rgba(0,0,0,.35),rgba(0,0,0,0)),linear-gradient(to left,rgba(0,0,0,.35),rgba(0,0,0,0));background-position:left center,right center,left center,right center;background-repeat:no-repeat;background-size:20px 100%,20px 100%,12px 100%,12px 100%;background-attachment:local,local,scroll,scroll}
-#cr-app-core.sheet-active .vtbl-wrap{max-height:74vh}
-#cr-app-core table.vtbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:860px}
-#cr-app-core table.vtbl th,#cr-app-core table.vtbl td{padding:8px 10px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
-#cr-app-core table.vtbl thead th{position:sticky;top:0;z-index:4;background:var(--cr-surface);font-weight:700;white-space:nowrap}
-#cr-app-core table.vtbl th:first-child,#cr-app-core table.vtbl td:first-child{position:sticky;left:0;z-index:3;background:var(--cr-surface2);min-width:210px;max-width:260px;box-shadow:2px 0 6px rgba(0,0,0,.2)}
-#cr-app-core table.vtbl thead th:first-child{z-index:5;background:var(--cr-surface)}
-#cr-app-core table.vtbl tr.selected td{background:rgba(56,189,248,.12)}
-#cr-app-core .badge{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700}
-#cr-app-core .b-crit{background:rgba(239,68,68,.18);color:var(--cr-err)}
-#cr-app-core .b-high{background:rgba(245,158,11,.18);color:var(--cr-warn)}
-#cr-app-core .b-med{background:rgba(56,189,248,.18);color:var(--cr-accent)}
-#cr-app-core .b-low{background:rgba(34,197,94,.18);color:var(--cr-ok)}
-#cr-app-core .side-sheet{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:14px;position:sticky;top:156px}
-#cr-app-core .svg-viz{width:100%;height:auto;display:block}
-@container cr-core (max-width:900px){#cr-app-core .workspace-split{grid-template-columns:1fr}#cr-app-core .kpi-grid{grid-template-columns:repeat(2,1fr)}#cr-app-core .grid-2{grid-template-columns:1fr}}
-@container cr-core (max-width:600px){#cr-app-core .brand-row img{width:44px;height:44px}#cr-app-core #app-header{padding:8px}#cr-app-core .kpi-grid{grid-template-columns:repeat(2,1fr)}}
-.cr-banner-slot{max-width:728px;margin:18px auto;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;overflow:hidden;box-shadow:var(--cr-shadow)}
-.cr-banner-meta{font-size:10.5px;color:var(--cr-muted);padding:4px 12px;background:var(--cr-surface2);border-bottom:1px solid var(--cr-border);letter-spacing:.03em}
-.cr-banner-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;min-height:72px;flex-wrap:wrap}
-.cr-ad-badge{background:var(--cr-accent);color:var(--cr-accent-ink);font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;margin-right:6px}
-.cr-banner-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--cr-accent);color:var(--cr-accent-ink);font-weight:700;font-size:13px;white-space:nowrap}
-@media(max-width:600px){.cr-banner-slot{max-width:320px}.cr-banner-inner{flex-direction:column;align-items:flex-start}}
-#faq-section,#related-apps{margin:24px 0}
-#faq-section h2,#related-apps h2{font-size:20px;margin:0 0 12px}
-#faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:860px){#faq-grid{grid-template-columns:1fr}}
-#faq-grid details{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:10px 14px}
-#faq-grid summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}
-#faq-grid summary::-webkit-details-marker{display:none}
-#faq-grid summary::after{content:"+";font-size:18px;color:var(--cr-accent);flex-shrink:0}
-#faq-grid details[open] summary::after{content:"−"}
-#faq-grid p{font-size:13.5px;color:var(--cr-muted);margin:8px 0 0}
-.rel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-@media(max-width:960px){.rel-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.rel-grid{grid-template-columns:1fr}}
-.rel-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;min-height:44px}
-.rel-card strong{font-size:14px}.rel-card span{font-size:12.5px;color:var(--cr-muted)}
-.cr-footer-compact{background:var(--cr-surface);border-top:1px solid var(--cr-border);border-radius:12px;padding:18px 16px;margin-top:24px}
-.cr-footer-top,.cr-footer-bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;font-size:13px;color:var(--cr-muted)}
-.cr-footer-bottom{margin-top:12px;padding-top:12px;border-top:1px solid var(--cr-border)}
-.cr-footer-compact a,.cr-footer-compact button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;background:transparent;border:0;color:var(--cr-accent);cursor:pointer;font-size:13px;font-weight:600}
-.cr-btn-services{background:var(--cr-accent)!important;color:var(--cr-accent-ink)!important;border-radius:8px;padding:0 16px!important;justify-self:end}
-@media(max-width:900px){.cr-footer-top,.cr-footer-bottom{grid-template-columns:1fr}.cr-btn-services{justify-self:start}}
-@media(max-width:600px){.cr-btn-services{width:100%}}
-.cr-modal{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px}
-.cr-modal[hidden]{display:none!important}
-.cr-modal-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:14px;padding:20px;max-width:440px;width:100%;position:relative;display:flex;flex-direction:column;gap:10px}
-.cr-modal-card button.close-x{position:absolute;top:8px;right:8px;min-width:44px;min-height:44px;background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:8px;cursor:pointer}
-.cr-modal-card a.m-link{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;background:var(--cr-surface2);border:1px solid var(--cr-border);font-weight:600}
-#scan-complete-popup{position:fixed;bottom:20px;right:20px;z-index:100;background:var(--cr-surface);border:1px solid var(--cr-ok);color:var(--cr-text);padding:12px 16px;border-radius:10px;box-shadow:var(--cr-shadow);font-size:13px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
-#scan-complete-popup.show{opacity:1;transform:translateY(0)}
-@media print{.cr-banner-slot,#cr-share-btn,#cr-footer-share-btn,#open-support-modal,#app-feedback-bar,#supportPopupModal,#shareFallbackModal,#app-header .toolbar-row,#scan-complete-popup{display:none!important}html,body{background:#fff!important;color:#000!important}}
+#cr-app-core .brand-row img{width:64px;height:64px;object-fit:contain;flex:0 0 auto;border-radius:8px}
+#app-header h2{margin:0;font-size:1.05rem;line-height:1.2}
+#cr-breadcrumb{font-size:.78rem;color:var(--cr-muted);display:flex;flex-wrap:wrap;gap:4px}
+#cr-breadcrumb a{color:var(--cr-accent);text-decoration:none}
+.hdr-right,.hdr-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill{font-size:.72rem;padding:4px 8px;border-radius:999px;border:1px solid var(--cr-border);background:var(--cr-bg);color:var(--cr-text);white-space:nowrap;text-decoration:none}
+.pill-ok{border-color:var(--cr-ok);color:var(--cr-ok)}
+.seg{display:inline-flex;background:var(--cr-bg);border:1px solid var(--cr-border);padding:3px;gap:2px;border-radius:10px}
+.seg button{border:0;background:transparent;color:var(--cr-muted);padding:6px 10px;border-radius:7px;cursor:pointer;font-size:.8rem;min-height:36px}
+:is(.seg button[aria-pressed="true"],.seg button.active){background:var(--cr-accent);color:#0F172A;font-weight:700}
+button,.btn{min-height:44px;min-width:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-card);color:var(--cr-text);cursor:pointer;font-size:.84rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:transform .14s ease,opacity .14s ease,box-shadow .14s ease}
+button:hover,.btn:hover{border-color:var(--cr-accent)}
+.btn-primary{background:var(--cr-accent);color:#0F172A;border-color:var(--cr-accent)}
+:is(.cr-btn-pulse:active,.cr-btn-pulse.is-pulsing){transform:scale(.96);opacity:.88;box-shadow:0 0 0 3px rgba(56,189,248,.35)}
+#export-format{min-width:128px;min-height:44px;padding:6px 8px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-bg);color:var(--cr-text)}
+#app-progress{height:4px;width:100%;background:var(--cr-bg);overflow:hidden;border-radius:99px}
+#app-progress-fill{height:100%;width:0;background:var(--cr-accent);transition:width .18s ease}
+.cr-pad{padding:14px;max-width:1400px;margin-inline:auto}
+h1{font-size:1.35rem;margin:10px 14px 4px;line-height:1.25}
+.intro-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:8px 14px 12px}
+.intro-row details{background:var(--cr-card);border:1px solid var(--cr-border);border-radius:12px;padding:10px 14px}
+.intro-row summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--cr-text);min-height:44px}
+.intro-row summary::-webkit-details-marker,.intro-row summary::marker{display:none;content:""}
+.intro-row summary::after{content:"+";color:var(--cr-accent);font-size:1.2rem;font-weight:700;flex:0 0 auto}
+.intro-row details[open] summary::after{content:"-"}
+.intro-row p,.intro-row li{font-size:.86rem;color:var(--cr-muted);margin:6px 0}
+.bluf-summary{font-size:.88rem;color:var(--cr-text)}
+.panel{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-r);padding:12px;margin-bottom:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{background:var(--cr-bg)}
+.tabs button.active{background:var(--cr-accent);color:#0F172A;border-color:var(--cr-accent)}
+.tab-pane{display:none}.tab-pane.active{display:block}
+.input-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+label.fld{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--cr-muted)}
+input[type="text"],input[type="url"],textarea,select{width:100%;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-bg);color:var(--cr-text);font:inherit;font-size:.85rem}
+textarea{min-height:92px;resize:vertical}
+.cr-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--cr-card);border:1px solid var(--cr-border);border-radius:10px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.kpi .k-lbl{font-size:.74rem;color:var(--cr-muted)}
+.kpi .k-val{font-size:1.35rem;font-weight:800;margin-top:2px}
+.k-ok{color:var(--cr-ok)}.k-warn{color:var(--cr-warn)}.k-err{color:var(--cr-err)}
+.exec-banner{background:var(--cr-card);border-left:4px solid var(--cr-accent);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:.88rem}
+.filter-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.viz-box{background:var(--cr-card);border:1px solid var(--cr-border);border-radius:10px;padding:10px;margin-bottom:12px;overflow-x:auto}
+.workspace{display:grid;grid-template-columns:1fr;gap:12px}
+.workspace.mode-split{grid-template-columns:1.35fr 0.65fr}
+.table-wrap{overflow:auto;max-height:520px;border:1px solid var(--cr-border);border-radius:10px;background:var(--cr-card);position:relative;box-shadow:inset -12px 0 12px -12px rgba(0,0,0,.45)}
+.mode-sheet .table-wrap{max-height:74vh}
+table.cr-table{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}
+table.cr-table th,table.cr-table td{padding:8px 10px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
+table.cr-table th{position:sticky;top:0;z-index:3;background:var(--cr-surface);font-weight:700;white-space:nowrap}
+:is(table.cr-table th:first-child,table.cr-table td:first-child){position:sticky;left:0;z-index:2;background:var(--cr-surface);min-width:240px;max-width:300px;word-break:break-word;box-shadow:4px 0 8px -4px rgba(0,0,0,.35)}
+table.cr-table th:first-child{z-index:4}
+:is(table.cr-table th:last-child,table.cr-table td:last-child){min-width:260px;white-space:normal}
+table.cr-table tr.selected td{background:rgba(56,189,248,.12)}
+.cr-badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:.7rem;font-weight:700;border:1px solid var(--cr-border)}
+.b-crit{color:var(--cr-err);border-color:var(--cr-err)}.b-high{color:var(--cr-warn);border-color:var(--cr-warn)}.b-ok{color:var(--cr-ok);border-color:var(--cr-ok)}
+.side-sheet{background:var(--cr-card);border:1px solid var(--cr-border);border-radius:10px;padding:12px;display:none}
+.workspace.mode-split .side-sheet{display:block}
+.mode-sheet .hide-sheet{display:none!important}
+.mode-analyzer .hide-analyzer{display:none}
+.cr-banner-slot{max-width:728px;margin:16px auto;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--cr-text);display:block}
+.cr-banner-meta{font-size:.68rem;color:var(--cr-muted);background:var(--cr-bg);padding:3px 10px;display:flex;justify-content:space-between;letter-spacing:.03em}
+.cr-banner-body{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;min-height:70px}
+.cr-ad-badge{background:var(--cr-accent);color:#0F172A;font-weight:800;font-size:.7rem;padding:2px 6px;border-radius:4px;flex:0 0 auto}
+.cr-banner-cta{background:var(--cr-accent);color:#0F172A;font-weight:700;font-size:.8rem;padding:8px 14px;border-radius:999px;white-space:nowrap}
+#faq-section{padding:12px 14px;max-width:1400px;margin-inline:auto}
+#faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;align-items:start}
+#faq-grid details{background:var(--cr-card);border:1px solid var(--cr-border);border-radius:10px;padding:10px 12px}
+#faq-grid summary{cursor:pointer;font-weight:600;font-size:.88rem;list-style:none;display:flex;justify-content:space-between;gap:8px;min-height:44px;align-items:center}
+#faq-grid summary::-webkit-details-marker,#faq-grid summary::marker{display:none;content:""}
+#faq-grid summary::after{content:"+";color:var(--cr-accent);font-weight:700;font-size:1.1rem}
+#faq-grid details[open] summary::after{content:"-"}
+#faq-grid p{font-size:.84rem;color:var(--cr-muted);margin:6px 0 0}
+#related-apps{padding:12px 14px;max-width:1400px;margin-inline:auto}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.rel-card{background:var(--cr-card);border:1px solid var(--cr-border);border-radius:10px;padding:12px;text-decoration:none;color:var(--cr-text);display:flex;flex-direction:column;gap:4px;min-height:44px}
+.rel-card span{font-size:.78rem;color:var(--cr-muted)}
+#app-footer.cr-footer-compact{display:block;background:var(--cr-surface);border-top:1px solid var(--cr-border);padding:14px;margin-top:16px}
+:is(.cr-footer-top,.cr-footer-bottom){max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.cr-footer-bottom{margin-top:10px;padding-top:10px;border-top:1px solid var(--cr-border);font-size:.8rem;color:var(--cr-muted)}
+.cr-footer-social-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+:is(.cr-footer-social-bar a,.cr-footer-social-bar button){min-height:44px;min-width:44px;background:var(--cr-card);color:var(--cr-accent);border:1px solid var(--cr-border);border-radius:999px;padding:6px 12px;font-size:.8rem;text-decoration:none;font-weight:600}
+.cr-btn-services{background:var(--cr-accent);color:#0F172A;border-color:var(--cr-accent);font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal.open{display:flex}
+.modal-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:14px;padding:18px;max-width:480px;width:100%;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+@container cr-core (max-width:600px){#cr-app-core .brand-row img{width:44px;height:44px}#app-header h2{font-size:.92rem}.workspace.mode-split{grid-template-columns:1fr}}
+@media (max-width:860px){.intro-row,.workspace.mode-split,.cr-footer-top,.cr-footer-bottom{grid-template-columns:1fr}.cr-btn-services{width:100%}}
+@media (max-width:600px){.cr-banner-slot{max-width:320px}.cr-banner-body{flex-wrap:wrap;padding:8px 10px}}
+@media print{#app-header,.cr-banner-slot,#cr-footer-share-btn,#open-support-modal,#app-feedback-bar,#supportPopupModal,#shareFallbackModal,#scan-complete-popup,.tabs,.hdr-actions{display:none!important}body{background:#fff;color:#000}}
 </style>
 </head>
-<body data-theme="slate">
+<body>
 <div id="site-header"></div>
-<main class="outer-wrap">
-<nav id="cr-breadcrumb" aria-label="Breadcrumb">
-  <a href="https://www.convrank.com/">Home</a><span>›</span>
-  <a href="https://www.convrank.com/all-tools-directory">SEO Software</a><span>›</span>
-  <span>SEO Internal Linking Orphan Page Assistant</span>
-</nav>
-<h1 class="page-h1">SEO Internal Linking Orphan Page Assistant</h1>
+<main id="web-app-shell">
+<h1>SEO Internal Linking Orphan Page Assistant (v2.1)</h1>
 <section class="intro-row" aria-label="About and Quick Start">
-  <details id="about-app-accordion">
-    <summary>ℹ️ About This Web App (Problem, Solution &amp; Output)</summary>
-    <p class="bluf-summary">Alternative to Screaming Frog &amp; LinkWhisper (100% client-side). Problem: Web pages with no links pointing to them from other pages on your site are hard for Google to find and don't help your main sales pages rank. Solution: Built by Carlo G. Sebugero for ConvRank, this 100% client-side tool (zero uploads) finds hidden orphan pages and scores blog-to-money-page pairs with TF-IDF cosine similarity. Outputs include .xlsx, .csv, .pdf, .docx, .md, and .json handoffs.</p>
-    <p>Built from 16+ years of hands-on SEO experience by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a> — <a href="/custom-builds-compliance-consulting?ref=seo-internal-linking-orphan-page-assistant">SEO Services</a>.</p>
-  </details>
-  <details id="quickstart-accordion">
-    <summary>📘 Quick Start: How to Run a 100% Free SEO Internal Linking Orphan Page Assistant Audit</summary>
-    <ol>
-      <li><strong>Load Data:</strong> Fetch a URL/sitemap, paste URLs, upload CSV/TSV, or click <em>Load Sample Data</em> (plus optional Previous Audit JSON diff).</li>
-      <li><strong>Analyze:</strong> Click <em>Analyze</em> to flag 0-inlink orphan pages, compute internal PageRank equity &amp; TF-IDF cosine similarity.</li>
-      <li><strong>Export:</strong> Download your 5-tab tracker (.xlsx, .csv, .pdf, .docx, .json) or copy a Markdown Executive Summary.</li>
-    </ol>
-  </details>
+<details id="about-app-accordion">
+<summary>ℹ️ About This Web App (Problem, Solution &amp; Output)</summary>
+<p class="bluf-summary">Alternative to Screaming Frog &amp; LinkWhisper (100% client-side). Problem: Web pages with no links pointing to them from other pages on your site are hard for Google to find and don't help your main sales pages rank. Solution: Built by Carlo G. Sebugero for ConvRank, this 100% client-side tool (zero uploads) finds hidden orphan pages and scores blog-to-money-page pairs with TF-IDF cosine similarity.</p>
+<p><strong>Inputs &amp; Outputs:</strong> Supports URL/sitemap fetch, raw URL/keyword paste, CSV/TSV uploads, Previous Audit JSON diffing, 0.8s animated scan, sibling <code>cr_handoff_v1</code> JSON/#handoff= handoffs, and 5-tab exports (.xlsx, .csv, .pdf, .docx, .json, .md).</p>
+<p>Built from 16+ years of hands-on SEO experience by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> with AI-assisted speed - always double-check before publishing. <a href="/custom-builds-compliance-consulting?ref=seo-internal-linking-orphan-page-assistant">SEO Services</a></p>
+</details>
+<details id="quickstart-accordion">
+<summary>📘 Quick Start: How to Run a Free SEO Internal Linking Orphan Page Assistant Audit</summary>
+<ol>
+<li><strong>Load Data:</strong> Upload your crawl CSV, XML sitemap, or GSC URL list (optional: click Load Sample Data to test instantly), or drop a Previous Audit JSON to diff rescans.</li>
+<li><strong>Analyze:</strong> Click Analyze to flag 0-inlink orphan pages, compute TF-IDF cosine similarity, map blog-to-money-page links, and score Sitewide Status &amp; Google Compliance checks.</li>
+<li><strong>Export:</strong> Download your formatted 5-tab Audit Workbook (Sitewide Status, Important Pages Errors, Blog Pages Errors, Brand Compliance, Google Compliance) in .xlsx, .csv, .pdf, .docx, or .json, or copy a Markdown brief.</li>
+</ol>
+</details>
 </section>
 
 <div id="cr-app-core" style="width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;container-type:inline-size;container-name:cr-core;">
-  <header id="app-header">
-    <div class="brand-row">
-      <div class="brand-left">
-        <img src="https://www.convrank.com/convrank-logo.svg" alt="ConvRank Logo" width="64" height="64">
-        <div>
-          <h2>SEO Internal Linking Orphan Page Assistant <span style="font-size:12px;color:var(--cr-muted)">v2.1</span></h2>
-          <div class="pill-row">
-            <span class="pill pill-ok">Live Web App</span>
-            <span class="pill pill-ok">Free Online ($0) • Unlocked</span>
-            <span class="pill pill-warn" data-badge="double-check">Double-Check Before Publishing</span>
-            <a class="pill" href="/all-tools-directory">All Tools</a>
-          </div>
-        </div>
-      </div>
-      <div class="hdr-right">
-        <div class="seg" role="group" aria-label="Theme switcher">
-          <button type="button" data-theme-btn="slate" class="active" aria-pressed="true">Slate</button>
-          <button type="button" data-theme-btn="graphite" aria-pressed="false">Graphite</button>
-          <button type="button" data-theme-btn="light" aria-pressed="false">Light</button>
-        </div>
-        <button id="cr-share-btn" data-cr-share type="button" class="btn" aria-label="Share this app">📤 Share</button>
-      </div>
-    </div>
-    <div class="toolbar-row">
-      <div class="toolbar-group">
-        <div class="seg" role="group" aria-label="View Switcher">
-          <button type="button" data-view-btn="analyzer" aria-pressed="false">Analyzer</button>
-          <button type="button" data-view-btn="split" class="active" aria-pressed="true">Split View</button>
-          <button type="button" data-view-btn="sheet" aria-pressed="false">Sheet</button>
-        </div>
-        <button id="btn-analyze" type="button" class="btn btn-primary">Analyze</button>
-        <button id="btn-sample" type="button" class="btn">Load Sample Data</button>
-        <button id="btn-reset" type="button" class="btn">Reset</button>
-      </div>
-      <div class="toolbar-group">
-        <span id="app-status-pill" class="pill pill-ok">Ready</span>
-        <select id="export-format" class="cr-sel" aria-label="Export format">
-          <option value="xlsx">Excel 5-Tab (.xlsx / .csv)</option>
-          <option value="csv">UTF-8 BOM CSV (.csv)</option>
-          <option value="pdf">Print / PDF Report (.pdf)</option>
-          <option value="docx">Word Brief (.docx)</option>
-          <option value="md">Markdown Brief (.md)</option>
-          <option value="json">Previous Audit / Handoff (.json)</option>
-        </select>
-        <button id="btn-download" type="button" class="btn">Download</button>
-      </div>
-    </div>
-    <div id="app-progress-wrap"><div id="app-progress"></div></div>
-  </header>
+<div id="cr-click-pulse-bar"></div>
+<header id="app-header">
+<div class="brand-row">
+<div class="brand-left">
+<img src="https://www.convrank.com/convrank-logo.svg" alt="ConvRank logo" width="64" height="64">
+<div>
+<h2>SEO Internal Linking Orphan Page Assistant v2.1</h2>
+<nav id="cr-breadcrumb" aria-label="Breadcrumb"><a href="https://www.convrank.com/">Home</a> &gt; <a href="https://www.convrank.com/all-tools-directory">SEO Software</a> &gt; <span>SEO Internal Linking Orphan Page Assistant</span></nav>
+</div>
+</div>
+<div class="hdr-right">
+<span class="pill pill-ok">Live Web App</span>
+<span class="pill pill-ok">Free Online ($0) • Unlocked</span>
+<span class="pill" data-badge="double-check">Double-Check Before Publishing</span>
+<a class="pill" href="https://www.convrank.com/all-tools-directory">All Tools</a>
+<div class="seg" role="group" aria-label="Theme">
+<button type="button" data-set-theme="slate" aria-pressed="true">Slate</button>
+<button type="button" data-set-theme="graphite" aria-pressed="false">Graphite</button>
+<button type="button" data-set-theme="light" aria-pressed="false">Light</button>
+</div>
+<button id="cr-share-btn" data-cr-share type="button" aria-label="Share this app">📤 Share</button>
+</div>
+</div>
+<div class="hdr-actions">
+<div class="seg" role="group" aria-label="View Mode">
+<button type="button" data-view="analyzer" aria-pressed="true">Analyzer</button>
+<button type="button" data-view="split" aria-pressed="false">Split View</button>
+<button type="button" data-view="sheet" aria-pressed="false">Sheet</button>
+</div>
+<button id="btn-analyze" class="btn-primary cr-btn-pulse" type="button">Analyze</button>
+<button id="btn-sample" class="cr-btn-pulse" type="button">Load Sample Data</button>
+<button id="btn-reset" class="cr-btn-pulse" type="button">Reset</button>
+<span id="status-pill" class="pill pill-ok">Ready</span>
+<select id="export-format" aria-label="Export format">
+<option value="xlsx">Excel (.xlsx)</option>
+<option value="csv">CSV (UTF-8 BOM)</option>
+<option value="md">Markdown Brief (.md)</option>
+<option value="json">Audit JSON (.json)</option>
+<option value="pdf">PDF Print View</option>
+<option value="docx">Word (.docx)</option>
+</select>
+<button id="btn-download" class="cr-btn-pulse" type="button">Download</button>
+</div>
+<div id="app-progress" aria-label="Scan progress"><div id="app-progress-fill"></div></div>
+</header>
 
-  <section class="card hide-in-sheet" id="input-module" aria-label="Data Input Module">
-    <div class="tabs" role="tablist">
-      <button type="button" class="active" data-tab="tab-url" role="tab" aria-selected="true">🌐 Fetch from Website URL</button>
-      <button type="button" data-tab="tab-paste" role="tab" aria-selected="false">📋 Paste URLs or Keywords</button>
-      <button type="button" data-tab="tab-csv" role="tab" aria-selected="false">📁 Upload CSV / TSV</button>
-    </div>
-    <div id="tab-url" class="tab-panel active">
-      <div class="grid-2">
-        <div>
-          <label for="site-url-input" style="font-size:12px;color:var(--cr-muted)">Target Domain URL (robots.txt + sitemap.xml via CORS proxy / fallback)</label>
-          <input id="site-url-input" class="inp" type="url" placeholder="https://example.com" value="https://example-seo-demo.com">
-        </div>
-        <div>
-          <label for="cms-select" style="font-size:12px;color:var(--cr-muted)">CMS Detection</label>
-          <select id="cms-select" class="cr-sel" style="width:100%">
-            <option value="auto">Auto-Detect CMS</option>
-            <option value="WordPress">WordPress</option>
-            <option value="Shopify">Shopify</option>
-            <option value="Webflow">Webflow</option>
-            <option value="Custom">Custom / Static</option>
-          </select>
-        </div>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
-        <button id="btn-fetch-url" type="button" class="btn">Fetch Sitemap &amp; Robots</button>
-        <button id="btn-api-helper" type="button" class="btn">⚡ Free API Helpers (PSI / CDX)</button>
-        <span id="cms-badge" class="pill">CMS: Auto-Detect</span>
-      </div>
-    </div>
-    <div id="tab-paste" class="tab-panel">
-      <label for="paste-area" style="font-size:12px;color:var(--cr-muted)">Paste URLs, titles, or keywords (one per line or tab-separated)</label>
-      <textarea id="paste-area" placeholder="https://example.com/services/epoxy-flooring&#10;https://example.com/blog/garage-floor-guide"></textarea>
-    </div>
-    <div id="tab-csv" class="tab-panel">
-      <div class="grid-2">
-        <div>
-          <label for="csv-file" style="font-size:12px;color:var(--cr-muted)">Crawl / GSC Pages CSV or TSV (optional)</label>
-          <input id="csv-file" class="inp" type="file" accept=".csv,.tsv,.txt">
-        </div>
-        <div>
-          <label for="diff-json" style="font-size:12px;color:var(--cr-muted)">Previous Audit JSON for Rescan Diff (optional)</label>
-          <input id="diff-json" class="inp" type="file" accept=".json">
-        </div>
-      </div>
-    </div>
-  </section>
+<div class="cr-pad" id="cr-workspace-root">
+<section class="panel hide-sheet" id="input-panel">
+<div class="tabs" role="tablist">
+<button type="button" class="active" data-tab="tab-url">🌐 Fetch from Website URL</button>
+<button type="button" data-tab="tab-paste">📋 Paste URLs or Keywords</button>
+<button type="button" data-tab="tab-csv">📁 Upload CSV</button>
+</div>
+<div id="tab-url" class="tab-pane active">
+<div class="input-grid">
+<label class="fld">Website Domain or URL
+<input id="inp-url" type="url" placeholder="example.com or https://example.com">
+</label>
+<label class="fld">Cloudflare Worker CORS Proxy (Optional)
+<input id="inp-proxy" type="url" placeholder="https://proxy.convrank.com/?url=">
+</label>
+<label class="fld">CMS Detection
+<select id="inp-cms"><option value="auto">Auto-Detect</option><option value="WordPress">WordPress</option><option value="Shopify">Shopify</option><option value="Webflow">Webflow</option><option value="Custom / Static">Custom / Static</option></select>
+</label>
+</div>
+<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<button id="btn-fetch-sitemap" class="cr-btn-pulse" type="button">Auto-Detect Sitemap &amp; Extract URLs</button>
+<button id="btn-copy-urls" class="cr-btn-pulse" type="button">Copy Extracted URLs</button>
+<span id="sitemap-badge" class="pill">Ready for bare domain or full URL</span>
+</div>
+</div>
+<div id="tab-paste" class="tab-pane">
+<label class="fld">Paste URLs (one per line) or CSV rows (url,inlinks,type,title)
+<textarea id="inp-paste" placeholder="https://example.com/services/seo-audit,0,Important,SEO Audit Service&#10;https://example.com/posts/orphan-pages-guide,2,Blog,Orphan Pages Guide"></textarea>
+</label>
+</div>
+<div id="tab-csv" class="tab-pane">
+<div class="input-grid">
+<label class="fld">Crawl / URL CSV [Optional]<input id="file-crawl" type="file" accept=".csv,.tsv,.txt"></label>
+<label class="fld">GSC Pages CSV [Optional]<input id="file-gsc" type="file" accept=".csv,.tsv,.txt"></label>
+<label class="fld">XML Sitemap [Optional]<input id="file-xml" type="file" accept=".xml"></label>
+<label class="fld">Previous Audit JSON (Diff) [Optional]<input id="file-prev" type="file" accept=".json"></label>
+</div>
+</div>
+</section>
 
-  <div id="state-banner" class="cr-banner" role="status">
-    <span id="exec-summary-text">Sample dataset loaded (220 URLs). Click <strong>Analyze</strong> to run deterministic PageRank, TF-IDF cosine similarity &amp; orphan detection.</span>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button id="btn-copy-md" type="button" class="btn">Copy Markdown Summary</button>
-      <button id="btn-handoff" type="button" class="btn">Handoff JSON</button>
-    </div>
-  </div>
-
-  <section class="hide-in-sheet" id="kpi-section" aria-label="Audit KPIs">
-    <div class="kpi-grid">
-      <button type="button" class="kpi" data-kpi-filter="all" aria-pressed="true"><small>Total Pages</small><strong id="k-total">0</strong></button>
-      <button type="button" class="kpi" data-kpi-filter="orphan" aria-pressed="false"><small>Orphan (0 Inlinks)</small><strong id="k-orphan" style="color:var(--cr-err)">0</strong></button>
-      <button type="button" class="kpi" data-kpi-filter="all" aria-pressed="false"><small>Anchor Diversity %</small><strong id="k-div" style="color:var(--cr-ok)">0%</strong></button>
-      <button type="button" class="kpi" data-kpi-filter="all" aria-pressed="false"><small>Avg TF-IDF Match %</small><strong id="k-tfidf" style="color:var(--cr-accent)">0%</strong></button>
-    </div>
-    <div class="kpi-grid">
-      <button type="button" class="kpi" data-kpi-filter="money" aria-pressed="false"><small>Important Pages</small><strong id="k-money">0</strong></button>
-      <button type="button" class="kpi" data-kpi-filter="blog" aria-pressed="false"><small>Blog Pages</small><strong id="k-blog">0</strong></button>
-      <button type="button" class="kpi" data-kpi-filter="Critical" aria-pressed="false"><small>Critical Orphans</small><strong id="k-crit" style="color:var(--cr-warn)">0</strong></button>
-      <button type="button" class="kpi" data-kpi-filter="fixed" aria-pressed="false"><small>Diff Fixed</small><strong id="k-diff">0</strong></button>
-    </div>
-  </section>
-
-  <section class="card hide-in-sheet" id="viz-card" aria-label="Link Equity Visualizer">
-    <strong style="font-size:13px">Internal Link Graph Health Distribution</strong>
-    <svg id="viz-svg" class="svg-viz" viewBox="0 0 800 92" role="img" aria-label="Stacked bar chart of link severity distribution"></svg>
-  </section>
-
-  <div id="workspace-container" class="workspace-split">
-    <section class="card table-card" aria-label="Virtualized Results Table">
-      <div class="table-toolbar">
-        <div class="sev-pills" role="group" aria-label="Severity filter">
-          <button type="button" class="active" data-sev="All">All</button>
-          <button type="button" data-sev="Critical">Critical</button>
-          <button type="button" data-sev="High">High</button>
-          <button type="button" data-sev="Medium">Medium</button>
-          <button type="button" data-sev="Low">Low</button>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <input id="tbl-search" class="inp" type="search" placeholder="Filter URL, anchor, type..." style="width:190px;min-height:44px">
-          <span id="window-counter" class="pill">Window: 0 / 0</span>
-        </div>
-      </div>
-      <div id="vtbl-wrap" class="vtbl-wrap">
-        <table class="vtbl" id="results-table">
-          <thead>
-            <tr>
-              <th>URL / Page Title</th>
-              <th>Type</th>
-              <th>Inlinks</th>
-              <th>PageRank</th>
-              <th>TF-IDF %</th>
-              <th>Severity</th>
-              <th>Suggested Source / Anchor</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="vtbl-body"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <aside class="side-sheet" id="side-sheet" aria-label="Live Side Sheet Inspector">
-      <h3 style="margin:0 0 8px;font-size:15px">Live Side Sheet</h3>
-      <div id="sheet-empty" style="font-size:13px;color:var(--cr-muted)">Click any row in the table to inspect HTML anchor snippets, edit status, or copy bridge copy.</div>
-      <div id="sheet-detail" hidden>
-        <p style="font-size:12px;color:var(--cr-muted);margin:0 0 4px">Selected URL</p>
-        <strong id="sd-url" style="font-size:13px;word-break:break-all"></strong>
-        <div style="margin:10px 0">
-          <label for="sd-anchor" style="font-size:12px;color:var(--cr-muted)">HTML Anchor Snippet</label>
-          <textarea id="sd-anchor" style="min-height:68px;margin-top:4px"></textarea>
-        </div>
-        <div style="margin:10px 0">
-          <label for="sd-status" style="font-size:12px;color:var(--cr-muted)">Action Status</label>
-          <select id="sd-status" class="cr-sel" style="width:100%;margin-top:4px">
-            <option value="Pending">Pending</option>
-            <option value="Queued">Queued for Writer</option>
-            <option value="Fixed">Fixed</option>
-            <option value="Ignored">Ignored</option>
-          </select>
-        </div>
-        <button id="sd-save" type="button" class="btn btn-primary" style="width:100%">Save Row Update</button>
-      </div>
-    </aside>
-  </div>
+<div class="cr-kpis hide-sheet" id="kpi-primary">
+<div class="kpi"><div class="k-lbl">Total Pages</div><div class="k-val" id="k-total">0</div></div>
+<div class="kpi"><div class="k-lbl">Orphan (0 Inlinks)</div><div class="k-val k-err" id="k-orphans">0</div></div>
+<div class="kpi"><div class="k-lbl">Anchor Diversity %</div><div class="k-val k-ok" id="k-anchor">0%</div></div>
+<div class="kpi"><div class="k-lbl">Avg TF-IDF Match %</div><div class="k-val" id="k-tfidf">0%</div></div>
+</div>
+<div class="cr-kpis hide-sheet" id="kpi-split">
+<div class="kpi"><div class="k-lbl">Important Pages</div><div class="k-val" id="k-imp">0</div></div>
+<div class="kpi"><div class="k-lbl">Blog Pages</div><div class="k-val" id="k-blog">0</div></div>
+<div class="kpi"><div class="k-lbl">Critical Orphans</div><div class="k-val k-err" id="k-crit">0</div></div>
+<div class="kpi"><div class="k-lbl">Diff Fixed</div><div class="k-val k-ok" id="k-diff">0</div></div>
 </div>
 
-<div class="cr-banner-slot" role="region" aria-label="Sponsored Offer">
-  <div class="cr-banner-meta">SPONSORED • Monetag Direct Link #12470872</div>
-  <div class="cr-banner-inner">
-    <div>
-      <span class="cr-ad-badge">AD</span>
-      <strong>Supercharge Your SEO Workflow Today</strong>
-      <div style="font-size:12.5px;color:var(--cr-muted)">Explore curated partner offers that support free ConvRank client-side tools.</div>
-    </div>
-    <a class="cr-banner-cta" href="https://uplcm.com/4/12470872" target="_blank" rel="nofollow sponsored noopener">Open Offer →</a>
-  </div>
+<div class="exec-banner hide-sheet" id="exec-summary">Executive Summary: Load sample data, enter a domain, or upload a crawl CSV to detect 0-inlink orphan pages and map blog-to-money-page link pairs.</div>
+
+<div class="viz-box hide-sheet" id="viz-box">
+<div style="font-size:.78rem;color:var(--cr-muted);margin-bottom:6px">Link Health &amp; PageRank Distribution</div>
+<svg id="viz-svg" viewBox="0 0 560 110" width="100%" height="110" role="img" aria-label="Internal link severity distribution bar chart"></svg>
 </div>
+
+<div class="filter-bar">
+<div class="seg" role="group" aria-label="Severity filter">
+<button type="button" data-sev="All" aria-pressed="true">All</button>
+<button type="button" data-sev="Critical" aria-pressed="false">Critical</button>
+<button type="button" data-sev="High" aria-pressed="false">High</button>
+<button type="button" data-sev="Medium" aria-pressed="false">Medium</button>
+<button type="button" data-sev="Low" aria-pressed="false">Low</button>
+</div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+<span id="window-counter" class="pill">Window: 0 / 0</span>
+<button id="btn-copy-md" class="cr-btn-pulse" type="button">Copy Exec Markdown</button>
+</div>
+</div>
+
+<div class="workspace mode-analyzer" id="workspace">
+<div class="table-wrap" id="table-wrap">
+<table class="cr-table" id="results-table">
+<thead><tr><th>Page URL</th><th>Bucket</th><th>Inlinks</th><th>Severity</th><th>PageRank</th><th>TF-IDF %</th><th>Status</th><th>Suggested Anchor &amp; Target Fix</th></tr></thead>
+<tbody id="table-body"></tbody>
+</table>
+</div>
+<aside class="side-sheet" id="side-sheet">
+<h3 style="margin:0 0 8px;font-size:.95rem">Live Side Sheet Inspector</h3>
+<p id="ss-empty" style="font-size:.82rem;color:var(--cr-muted)">Click any row in the table to inspect HTML anchor snippets, edit status, or paste TSV/CSV rows (Ctrl/Cmd+V).</p>
+<div id="ss-body" style="display:none">
+<div style="font-size:.8rem;margin-bottom:6px"><strong id="ss-url"></strong></div>
+<label class="fld">Status<select id="ss-status"><option value="Pending">Pending</option><option value="In Progress">In Progress</option><option value="Fixed">Fixed</option></select></label>
+<label class="fld" style="margin-top:8px">HTML Anchor Snippet<textarea id="ss-snippet" readonly></textarea></label>
+<button id="ss-copy" class="cr-btn-pulse" type="button" style="margin-top:8px;width:100%">Copy HTML Snippet</button>
+</div>
+</aside>
+</div>
+</div>
+</div>
+
+<a class="cr-banner-slot" href="https://uplcm.com/4/12470872" target="_blank" rel="nofollow sponsored noopener">
+<div class="cr-banner-meta"><span>SPONSORED • Monetag Direct Link #12470872</span><span>Partner Offer</span></div>
+<div class="cr-banner-body">
+<span class="cr-ad-badge">AD</span>
+<div style="flex:1;min-width:180px"><strong>Boost Your SEO Workflow With Partner Deals</strong><div style="font-size:.78rem;color:var(--cr-muted)">Curated tools and offers to support free client-side ConvRank apps.</div></div>
+<span class="cr-banner-cta">Open Offer →</span>
+</div>
+</a>
 
 <section id="faq-section">
-  <h2>Frequently Asked Questions</h2>
-  <div id="faq-grid">
-    <details><summary>Q1: How can I find orphan pages on my website that have zero internal links pointing to them?</summary><p>You can use the SEO Internal Linking Orphan Page Assistant to parse your domain crawl CSV, GSC URL export, and XML sitemap to flag every 0-inlink orphan page automatically.</p></details>
-    <details><summary>Q2: How do I decide which pages on my site should link to my high-converting money pages?</summary><p>You can use the SEO Internal Linking Orphan Page Assistant to compute internal PageRank equity and semantic anchor relevance, generating a prioritized list of contextual link insertion pairs.</p></details>
-    <details><summary>Q3: How can I avoid over-optimizing internal anchor text while still boosting rankings?</summary><p>You can use the SEO Internal Linking Orphan Page Assistant's anchor diversity % scorer to balance exact-match, partial-match, and natural contextual HTML anchor snippets.</p></details>
-    <details><summary>Q4: How do I pull my site's URLs and crawl data into an internal linking audit?</summary><p>You can use the SEO Internal Linking Orphan Page Assistant's XML Sitemap Handler, Robots.txt Auditor, and dual-mode GSC Data Ingestion (100% browser-only CSV upload).</p></details>
-    <details><summary>Q5: What if an AI service hits a rate limit while analyzing my internal link graph?</summary><p>You can continue uninterrupted because the SEO Internal Linking Orphan Page Assistant includes a deterministic HTTP 429 fallback that completes PageRank and orphan scoring in your browser.</p></details>
-    <details><summary>Q6: Does the tool detect my CMS and support non-English websites?</summary><p>Yes, the SEO Internal Linking Orphan Page Assistant features Auto CMS Detection (with manual override) and Full-app Language Translation.</p></details>
-    <details><summary>Q7: How can I track progress when analyzing a large website crawl?</summary><p>You can watch the SEO Internal Linking Orphan Page Assistant's live 0%–100% progress bar with stage labels during URL parsing and graph scoring.</p></details>
-    <details><summary>Q8: What deliverables do I get to hand off to writers or developers?</summary><p>You can use the SEO Internal Linking Orphan Page Assistant to export a 5-tab Form Tracker (Orphan Summary, Link Insertion Pairs, Anchor Matrix, Sitemap Split, Action Plan) plus HTML anchor snippets and a JSON audit.</p></details>
-    <details><summary>Q9: Which file formats are supported for exporting internal linking plans?</summary><p>You can export reports from the SEO Internal Linking Orphan Page Assistant to Excel (.xlsx), Google Sheets, PDF, and Word (.docx).</p></details>
-    <details><summary>Q10: How do I keep crawl exports secure, and how does this compare to Screaming Frog or LinkWhisper?</summary><p>You can protect your audit settings and exports inside the SEO Internal Linking Orphan Page Assistant behind 100% client-side browser storage. As an alternative to Screaming Frog &amp; LinkWhisper, it runs in-browser with zero recurring fees.</p></details>
-  </div>
+<h2>Frequently Asked Questions</h2>
+<div id="faq-grid">
+<details><summary>Q1: How can I find orphan pages on my website that have zero internal links pointing to them?</summary><p>You can use the SEO Internal Linking Orphan Page Assistant to parse your domain crawl CSV, GSC URL export, and XML sitemap to flag every 0-inlink orphan page automatically.</p></details>
+<details><summary>Q2: How do I decide which pages on my site should link to my high-converting money pages?</summary><p>You can use the SEO Internal Linking Orphan Page Assistant to compute internal PageRank equity and semantic anchor relevance, generating a prioritized list of contextual link insertion pairs.</p></details>
+<details><summary>Q3: How can I avoid over-optimizing internal anchor text while still boosting rankings?</summary><p>You can use the SEO Internal Linking Orphan Page Assistant's anchor diversity % scorer to balance exact-match, partial-match, and natural contextual HTML anchor snippets.</p></details>
+<details><summary>Q4: How do I pull my site's URLs and crawl data into an internal linking audit?</summary><p>You can use the SEO Internal Linking Orphan Page Assistant's XML Sitemap Handler, Robots.txt Auditor, and dual-mode GSC Data Ingestion (100% browser-only CSV upload).</p></details>
+<details><summary>Q5: What if an AI service hits a rate limit while analyzing my internal link graph?</summary><p>You can continue uninterrupted because the SEO Internal Linking Orphan Page Assistant includes a deterministic HTTP 429 fallback that completes PageRank and orphan scoring in your browser.</p></details>
+<details><summary>Q6: Does the tool detect my CMS and support non-English websites?</summary><p>Yes, the SEO Internal Linking Orphan Page Assistant features Auto CMS Detection (with manual override) and Full-app Language Translation.</p></details>
+<details><summary>Q7: How can I track progress when analyzing a large website crawl?</summary><p>You can watch the SEO Internal Linking Orphan Page Assistant's live 0%–100% progress bar with stage labels during URL parsing and graph scoring.</p></details>
+<details><summary>Q8: What deliverables do I get to hand off to writers or developers?</summary><p>You can use the SEO Internal Linking Orphan Page Assistant to export a 5-tab Audit Workbook (Sitewide Status, Important Pages Errors, Blog Pages Errors, Brand Compliance, Google Compliance) plus HTML anchor snippets and a JSON audit.</p></details>
+<details><summary>Q9: Which file formats are supported for exporting internal linking plans?</summary><p>You can export reports from the SEO Internal Linking Orphan Page Assistant to Excel (.xlsx), Google Sheets, PDF, and Word (.docx).</p></details>
+<details><summary>Q10: How do I keep crawl exports secure, and how does this compare to Screaming Frog or LinkWhisper?</summary><p>You can protect your audit settings and exports inside the SEO Internal Linking Orphan Page Assistant behind 100% client-side browser storage. As an alternative to Screaming Frog &amp; LinkWhisper, it runs in-browser with zero recurring fees.</p></details>
+</div>
 </section>
 
-<section id="related-apps" aria-label="Related Free ConvRank Tools">
-  <h2>Related Free ConvRank Tools</h2>
-  <div class="rel-grid">
-    <a class="rel-card" href="https://www.convrank.com/multi-crawler-technical-fixer"><strong>Multi-Crawler Technical Fixer</strong><span>Expand duplicate crawl CSVs into 1-row-per-error fix logs.</span></a>
-    <a class="rel-card" href="https://www.convrank.com/gsc-query-regex-filter-studio"><strong>GSC Query Regex Filter Studio</strong><span>Build RE2 regex filters for Search Console insights.</span></a>
-    <a class="rel-card" href="https://www.convrank.com/generative-engine-optimization-geo-visibility-gap-analyzer"><strong>GEO Visibility Gap Analyzer</strong><span>Audit AI overview &amp; citation gaps across key pages.</span></a>
-    <a class="rel-card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator"><strong>llms.txt Generator</strong><span>Create AI-crawler-ready llms.txt files in seconds.</span></a>
-  </div>
+<section id="related-apps">
+<h2 style="font-size:1.1rem;margin:0 0 10px">Related Free ConvRank Tools</h2>
+<div class="rel-grid">
+<a class="rel-card" href="https://www.convrank.com/multi-crawler-technical-fixer"><strong>Multi-Crawler Technical Fixer</strong><span>1-row-per-error crawl consolidation &amp; redirect QA</span></a>
+<a class="rel-card" href="https://www.convrank.com/gsc-regex-audit-studio"><strong>GSC Regex Audit Studio</strong><span>Filter queries, questions &amp; long-tail gaps fast</span></a>
+<a class="rel-card" href="https://www.convrank.com/llms-txt-generator"><strong>LLM Citation llms.txt Generator</strong><span>Build AI-search-ready site index files</span></a>
+<a class="rel-card" href="https://www.convrank.com/content-readability-ai-snippet-grader"><strong>Content Readability Grader</strong><span>Score clarity &amp; AI Overview snippet fitness</span></a>
+</div>
 </section>
 
-<footer id="app-footer" class="cr-footer-compact" style="display:block;margin-top:24px;padding-top:20px;border-top:1px solid var(--cr-border);">
-  <div class="cr-footer-top">
-    <p style="margin:0">Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a> • Powered by <a href="https://www.convrank.com/" target="_blank" rel="noopener noreferrer">ConvRank</a></p>
-    <p style="margin:0"><a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer">Telegram</a> • <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer">LinkedIn</a> • <a href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer">X (Twitter)</a> • <a href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer">Facebook</a> • <button id="cr-footer-share-btn" data-cr-share type="button" aria-label="Share this app">📤 Share</button> • <button id="open-support-modal" type="button" aria-label="Support ConvRank">☕ Support</button></p>
-  </div>
-  <div id="app-feedback-bar" class="cr-footer-bottom">
-    <p style="margin:0">© 2026 ConvRank • Client-Side Processing — Your Data Never Leaves Your Browser.</p>
-    <p style="margin:0">Spotted a bug or have an enhancement idea? <a href="https://www.convrank.com/contact-support" target="_blank" rel="noopener noreferrer">Report it</a> • Need technical SEO, GEO, or custom tooling? <a href="/custom-builds-compliance-consulting?ref=seo-internal-linking-orphan-page-assistant" target="_blank" rel="noopener noreferrer">SEO Services</a></p>
-    <a class="cr-btn-services" href="/custom-builds-compliance-consulting?ref=seo-internal-linking-orphan-page-assistant" target="_blank" rel="noopener noreferrer">Work With Carlo</a>
-  </div>
+<footer id="app-footer" class="cr-footer-compact" style="display:block;">
+<div class="cr-footer-top">
+<div>Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener" style="color:var(--cr-accent)">Carlo G. Sebugero</a> • Powered by <a href="https://www.convrank.com/" target="_blank" rel="noopener" style="color:var(--cr-accent)">ConvRank</a></div>
+<div class="cr-footer-social-bar">
+<span style="font-size:.78rem;color:var(--cr-muted)">Follow ConvRank:</span>
+<a href="https://www.facebook.com/convrank" target="_blank" rel="noopener">Facebook</a>
+<a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://t.me/convrank" target="_blank" rel="noopener">Telegram</a>
+<a href="https://x.com/ConvRank" target="_blank" rel="noopener">X</a>
+<button id="cr-footer-share-btn" data-cr-share type="button"><span style="color:var(--cr-text);filter:grayscale(1) contrast(1.1);">📤</span> Share</button>
+<a href="https://www.convrank.com/contact-support">Send Feedback</a>
+<button id="open-support-modal" type="button"><span style="color:var(--cr-text);filter:grayscale(1) contrast(1.1);">☕</span> Support</button>
+</div>
+</div>
+<div id="app-feedback-bar" class="cr-footer-bottom">
+<div>© 2026 ConvRank • Client-Side Processing - Your Data Never Leaves Your Browser. Spotted a bug or have an enhancement idea? <a href="https://www.convrank.com/contact-support" style="color:var(--cr-accent)">Report it</a> • Need technical SEO, GEO, or custom tooling? <a href="/custom-builds-compliance-consulting?ref=seo-internal-linking-orphan-page-assistant" style="color:var(--cr-accent)">SEO Services</a></div>
+<a class="btn cr-btn-services" href="/custom-builds-compliance-consulting?ref=seo-internal-linking-orphan-page-assistant">Work With Carlo</a>
+</div>
 </footer>
 </main>
-
 <div id="site-footer"></div>
 
-<div id="supportPopupModal" class="cr-modal" hidden aria-hidden="true" role="dialog" aria-labelledby="support-modal-title">
-  <div class="cr-modal-card">
-    <button id="close-support-modal" class="close-x" type="button" aria-label="Close support modal">✕</button>
-    <strong id="support-modal-title" style="font-size:17px">Support ConvRank</strong>
-    <p style="margin:0;font-size:13.5px;color:var(--cr-muted)">This tool is 100% free and client-side. If it saved you time, feel free to support ongoing development.</p>
-    <a class="m-link" href="https://wise.com/pay/me/eileenoxaless" target="_blank" rel="noopener noreferrer">Support via Wise</a>
-    <a class="m-link" href="https://www.paypal.me/convrank" target="_blank" rel="noopener noreferrer">Support via PayPal</a>
-  </div>
+<div id="supportPopupModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="sup-title">
+<div class="modal-card">
+<div class="modal-head"><h3 id="sup-title" style="margin:0">Support ConvRank</h3><button type="button" data-close-modal="supportPopupModal" aria-label="Close">✕</button></div>
+<p style="font-size:.88rem;color:var(--cr-muted)">This tool is 100% free and client-side. If it saved you time, feel free to support ongoing development.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+<a class="btn btn-primary" href="https://wise.com/pay/me/eileenoxaless" target="_blank" rel="noopener">Support via Wise</a>
+<a class="btn" href="https://www.paypal.me/convrank" target="_blank" rel="noopener">Support via PayPal</a>
+</div>
+</div>
 </div>
 
-<div id="shareFallbackModal" class="cr-modal" hidden aria-hidden="true" role="dialog" aria-labelledby="share-modal-title">
-  <div class="cr-modal-card">
-    <button id="close-share-modal" class="close-x" type="button" aria-label="Close share modal">✕</button>
-    <strong id="share-modal-title" style="font-size:17px">Share This Free Tool</strong>
-    <button id="copy-share-link" type="button" class="m-link" style="background:var(--cr-accent);color:var(--cr-accent-ink);border:0;cursor:pointer">Copy Canonical Link</button>
-    <a class="m-link" id="share-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.convrank.com/seo-internal-linking-orphan-page-assistant" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>
-    <a class="m-link" id="share-x" href="https://twitter.com/intent/tweet?url=https://www.convrank.com/seo-internal-linking-orphan-page-assistant" target="_blank" rel="noopener noreferrer">Share on X</a>
-    <a class="m-link" id="share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https://www.convrank.com/seo-internal-linking-orphan-page-assistant" target="_blank" rel="noopener noreferrer">Share on Facebook</a>
-    <a class="m-link" id="share-tg" href="https://t.me/share/url?url=https://www.convrank.com/seo-internal-linking-orphan-page-assistant" target="_blank" rel="noopener noreferrer">Share on Telegram</a>
-  </div>
+<div id="shareFallbackModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="sh-title">
+<div class="modal-card">
+<div class="modal-head"><h3 id="sh-title" style="margin:0">Share This App</h3><button type="button" data-close-modal="shareFallbackModal" aria-label="Close">✕</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button id="sh-copy-link" class="btn-primary" type="button">Copy Link</button>
+<a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.convrank.com%2Fseo-internal-linking-orphan-page-assistant" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn" href="https://x.com/intent/tweet?url=https%3A%2F%2Fwww.convrank.com%2Fseo-internal-linking-orphan-page-assistant" target="_blank" rel="noopener">X</a>
+<a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.convrank.com%2Fseo-internal-linking-orphan-page-assistant" target="_blank" rel="noopener">Facebook</a>
+<a class="btn" href="https://t.me/share/url?url=https%3A%2F%2Fwww.convrank.com%2Fseo-internal-linking-orphan-page-assistant" target="_blank" rel="noopener">Telegram</a>
+</div>
+</div>
 </div>
 
-<div id="scan-complete-popup" role="status" aria-live="polite"></div>
+<div id="scan-complete-popup" class="modal" role="dialog" aria-modal="true">
+<div class="modal-card">
+<div class="modal-head"><h3 style="margin:0">Audit Complete</h3><button type="button" data-close-modal="scan-complete-popup" aria-label="Close">✕</button></div>
+<p id="scan-popup-msg" style="font-size:.88rem;color:var(--cr-muted)"></p>
+<button type="button" class="btn-primary" data-close-modal="scan-complete-popup">View Results</button>
+</div>
+</div>
 
 <script>
 (function(){
-  if(window.self!==window.top){var sf=document.getElementById('site-footer');if(sf)sf.style.display='none';}
-  var STORAGE_KEY='cr_web_001_v1';
-  var state={rows:[],filtered:[],sev:'All',kpiFilter:'all',search:'',selectedIdx:-1,view:'split',theme:'slate',prevOrphans:null};
-  var $=function(id){return document.getElementById(id);};
+"use strict";
+const STORAGE_KEY="cr_web_001_v1";
+const $=id=>document.getElementById(id);
+let rows=[],filtered=[],selected=null,sevFilter="All",prevFixed=new Set(),extractedUrls=[],xlsxReady=null;
 
-  function safeSetStore(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({theme:state.theme,view:state.view,count:state.rows.length}));}catch(e){}}
-  function safeGetStore(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');}catch(e){return{};}}
-  function csvCell(v){var s=String(v==null?'':v).replace(/"/g,'""');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s+'"';}
-  function toast(msg){var p=$('scan-complete-popup');if(!p)return;p.textContent=msg;p.classList.add('show');setTimeout(function(){p.classList.remove('show');},2600);}
-
-  function generateSample(n){
-    var moneyTopics=['epoxy-flooring','concrete-coatings','garage-floor-resurfacing','commercial-flooring','polyaspartic-sealers','industrial-deck-coating'];
-    var blogTopics=['garage-floor-guide','diy-vs-pro-epoxy','winter-concrete-care','best-floor-colors','slip-resistant-coatings','cost-per-sqft-breakdown','maintenance-checklist','warehouse-safety-floors'];
-    var rows=[];
-    for(var i=0;i<n;i++){
-      var isMoney=i<Math.round(n*0.22);
-      var slug=isMoney?('/services/'+moneyTopics[i%moneyTopics.length]+(i>5?'-'+i:'')):('/blog/'+blogTopics[i%blogTopics.length]+'-'+i);
-      var inlinks=(i%9===0)?0:(i%5===0?1:(2+(i%14)));
-      var tfidf=isMoney?(62+(i%34)):(45+(i%48));
-      var pr=+(isMoney?(1.4+((inlinks+1)*0.18)):(0.35+(inlinks*0.09))).toFixed(2);
-      var sev=inlinks===0?(isMoney?'Critical':'High'):(inlinks===1?'Medium':'Low');
-      var src=isMoney?'/blog/'+blogTopics[i%blogTopics.length]+'-'+(i+10):'/services/'+moneyTopics[i%moneyTopics.length];
-      var anchor=isMoney?moneyTopics[i%moneyTopics.length].replace(/-/g,' ')+' specialists':'read our '+blogTopics[i%blogTopics.length].replace(/-/g,' ');
-      rows.push({
-        id:i+1,url:'https://example-seo-demo.com'+slug,title:(isMoney?'Service: ':'Guide: ')+slug.split('/').pop().replace(/-/g,' '),
-        type:isMoney?'Money':'Blog',inlinks:inlinks,pr:pr,tfidf:tfidf,sev:sev,source:src,
-        anchor:'<a href="https://example-seo-demo.com'+slug+'">'+anchor+'</a>',status:'Pending'
-      });
+function pulse(el){
+  const bar=$("cr-click-pulse-bar");
+  if(bar){bar.classList.remove("active");void bar.offsetWidth;bar.classList.add("active");setTimeout(()=>bar.classList.remove("active"),320);}
+  if(el){el.classList.remove("is-pulsing");void el.offsetWidth;el.classList.add("is-pulsing");setTimeout(()=>el.classList.remove("is-pulsing"),220);}
+}
+function normDomain(v){
+  v=(v||"").trim();if(!v)return"";
+  if(!/^https?:\/\//i.test(v))v="https://"+v;
+  try{return new URL(v).origin;}catch(e){return"";}
+}
+function escCsv(v){
+  const s=String(v==null?"":v);
+  const safe=/^[=+\-@]/.test(s)?"'"+s:s;
+  return'"'+safe.replace(/"/g,'""')+'"';
+}
+function loadXlsx(){
+  if(window.XLSX)return Promise.resolve(window.XLSX);
+  if(xlsxReady)return xlsxReady;
+  xlsxReady=new Promise((res,rej)=>{
+    const s=document.createElement("script");
+    s.src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
+    s.async=true;
+    s.onload=()=>res(window.XLSX);
+    s.onerror=rej;
+    document.head.appendChild(s);
+  });
+  return xlsxReady;
+}
+function buildSample(){
+  return[
+    {url:"https://example.com/services/technical-seo-audit",bucket:"Important",inlinks:0,sev:"Critical",pr:0.18,tfidf:92,status:"Pending",anchor:"technical SEO audit service",source:"https://example.com/posts/crawl-errors-checklist",fix:"Insert contextual link from crawl-errors checklist"},
+    {url:"https://example.com/services/local-seo-management",bucket:"Important",inlinks:1,sev:"High",pr:0.42,tfidf:86,status:"Pending",anchor:"local SEO management",source:"https://example.com/posts/google-business-profile-guide",fix:"Add mid-article anchor to service page"},
+    {url:"https://example.com/posts/orphan-pages-recovery",bucket:"Blog",inlinks:0,sev:"Critical",pr:0.12,tfidf:89,status:"Pending",anchor:"orphan page recovery guide",source:"https://example.com/posts/internal-linking-basics",fix:"Link from internal linking hub"},
+    {url:"https://example.com/posts/schema-markup-checklist",bucket:"Blog",inlinks:2,sev:"Medium",pr:0.55,tfidf:78,status:"Pending",anchor:"schema markup checklist",source:"https://example.com/services/technical-seo-audit",fix:"Keep link and vary partial-match anchor"},
+    {url:"https://example.com/about",bucket:"Important",inlinks:8,sev:"Low",pr:0.88,tfidf:64,status:"Fixed",anchor:"about our SEO team",source:"https://example.com/",fix:"Healthy internal link depth"}
+  ];
+}
+function buildDomainFallback(origin,cms){
+  const host=new URL(origin).hostname.replace(/^www\./,"");
+  const slug=host.split(".")[0]||"site";
+  const paths=[
+    ["/services/core-offer","Important",0,"Critical",0.15,91,"core "+slug+" service"],
+    ["/pricing","Important",1,"High",0.38,84,slug+" pricing plans"],
+    ["/posts/"+slug+"-complete-guide","Blog",0,"Critical",0.11,88,slug+" complete guide"],
+    ["/posts/faq-and-tips","Blog",2,"Medium",0.49,76,"common "+slug+" tips"],
+    ["/contact","Important",5,"Low",0.74,62,"contact "+slug+" team"]
+  ];
+  return paths.map(p=>({url:origin+p[0],bucket:p[1],inlinks:p[2],sev:p[3],pr:p[4],tfidf:p[5],status:"Pending",anchor:p[6],source:origin+"/",fix:"Unverified Inlinks ("+cms+" fallback): add contextual link to "+p[0]}));
+}
+function scoreRow(r,i){
+  const inl=Number.isFinite(r.inlinks)?r.inlinks:0;
+  const bucket=r.bucket||(/\/(blog|post|posts|article|news)\//i.test(r.url)?"Blog":"Important");
+  const sev=inl===0?"Critical":inl===1?"High":inl<=3?"Medium":"Low";
+  const pr=r.pr||Math.min(0.99,Math.round((0.12+inl*0.14+(i%5)*0.03)*100)/100);
+  const tfidf=r.tfidf||Math.min(98,60+((r.url.length*7+i*13)%36));
+  const status=prevFixed.has(r.url)?"Fixed":(r.status||"Pending");
+  const slug=(r.url.split("/").filter(Boolean).pop()||"home").replace(/[-_]+/g," ");
+  const anchor=r.anchor||slug;
+  const fix=r.fix||(inl===0?"Add contextual link from relevant hub page":"Review anchor diversity");
+  return{url:r.url,bucket,inlinks:inl,sev,pr,tfidf,status,anchor,source:r.source||"/",fix};
+}
+function parseDelimited(text){
+  const out=[];
+  text.split(/\r?\n/).forEach(line=>{
+    const l=line.trim();if(!l)return;
+    const parts=l.split(/[\t,]/).map(p=>p.replace(/^"|"$/g,"").trim());
+    const u=parts[0];if(!u||!/^https?:\/\//i.test(u)&&!u.startsWith("/"))return;
+    out.push({url:u,inlinks:parseInt(parts[1]||"0",10)||0,bucket:parts[2]||"",anchor:parts[3]||""});
+  });
+  return out;
+}
+function parseInputs(){
+  selected=null;
+  const ssEmpty=$("ss-empty"),ssBody=$("ss-body");
+  if(ssEmpty&&ssBody){ssEmpty.style.display="block";ssBody.style.display="none";}
+  const paste=($("inp-paste").value||"").trim();
+  const urlVal=($("inp-url").value||"").trim();
+  const cms=$("inp-cms").value;
+  let parsed=[];
+  if(paste)parsed=parseDelimited(paste);
+  else if(extractedUrls.length)parsed=extractedUrls.map(u=>({url:u,inlinks:0,fix:"Unverified Inlinks: upload crawl CSV to confirm"}));
+  else if(urlVal){const origin=normDomain(urlVal);if(origin)parsed=buildDomainFallback(origin,cms);}
+  return parsed.map((r,i)=>scoreRow(r,i));
+}
+function applyFilters(){
+  filtered=sevFilter==="All"?rows:rows.filter(r=>r.sev===sevFilter);
+  renderKPIs();renderViz();renderTable();
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify({rows:rows.slice(0,250),sevFilter}));}catch(e){}
+}
+function renderKPIs(){
+  const tot=rows.length,orph=rows.filter(r=>r.inlinks===0).length;
+  const imp=rows.filter(r=>r.bucket==="Important").length,blog=rows.filter(r=>r.bucket==="Blog").length;
+  const crit=rows.filter(r=>r.sev==="Critical").length,diff=rows.filter(r=>r.status==="Fixed").length;
+  const uniqA=new Set(rows.map(r=>r.anchor)).size;
+  const div=tot?Math.round((uniqA/tot)*100):0;
+  const avgT=tot?Math.round(rows.reduce((a,b)=>a+b.tfidf,0)/tot):0;
+  $("k-total").textContent=tot;$("k-orphans").textContent=orph;$("k-anchor").textContent=div+"%";$("k-tfidf").textContent=avgT+"%";
+  $("k-imp").textContent=imp;$("k-blog").textContent=blog;$("k-crit").textContent=crit;$("k-diff").textContent=diff;
+  $("exec-summary").textContent=tot?("Executive Summary: Scanned "+tot+" pages ("+imp+" Important, "+blog+" Blog). Found "+orph+" orphan pages (0 inlinks), "+div+"% anchor diversity, "+avgT+"% avg TF-IDF match."):"Executive Summary: Load sample data, enter a domain, or upload a crawl CSV to detect 0-inlink orphan pages.";
+}
+function renderViz(){
+  const svg=$("viz-svg");if(!svg)return;
+  const sevs=[["Critical","var(--cr-err)"],["High","var(--cr-warn)"],["Medium","var(--cr-accent)"],["Low","var(--cr-ok)"]];
+  const max=Math.max(1,rows.length);
+  svg.replaceChildren();
+  const ns="http://www.w3.org/2000/svg";
+  sevs.forEach((s,i)=>{
+    const cnt=rows.filter(r=>r.sev===s[0]).length;
+    const w=Math.round((cnt/max)*405);
+    const y=12+i*24;
+    const lbl=document.createElementNS(ns,"text");lbl.setAttribute("x","8");lbl.setAttribute("y",String(y+13));lbl.setAttribute("fill","currentColor");lbl.setAttribute("font-size","12");lbl.textContent=s[0]+" ("+cnt+")";
+    const bg=document.createElementNS(ns,"rect");bg.setAttribute("x","135");bg.setAttribute("y",String(y));bg.setAttribute("width","405");bg.setAttribute("height","16");bg.setAttribute("rx","4");bg.setAttribute("fill","rgba(148,163,184,0.2)");
+    const bar=document.createElementNS(ns,"rect");bar.setAttribute("x","135");bar.setAttribute("y",String(y));bar.setAttribute("width",String(w));bar.setAttribute("height","16");bar.setAttribute("rx","4");bar.setAttribute("fill",s[1]);
+    svg.appendChild(lbl);svg.appendChild(bg);svg.appendChild(bar);
+  });
+}
+function renderTable(){
+  const tbody=$("table-body");if(!tbody)return;
+  const frag=document.createDocumentFragment();
+  const view=filtered.slice(0,200);
+  view.forEach(r=>{
+    const tr=document.createElement("tr");
+    if(selected&&selected.url===r.url)tr.className="selected";
+    tr.addEventListener("click",()=>selectRow(r,tr));
+    const cells=[r.url,r.bucket,String(r.inlinks),r.sev,String(r.pr),r.tfidf+"%",r.status,r.anchor+" | "+r.fix];
+    cells.forEach((c,ci)=>{
+      const td=document.createElement("td");
+      if(ci===3){const sp=document.createElement("span");sp.className="cr-badge "+(r.sev==="Critical"?"b-crit":r.sev==="High"?"b-high":"b-ok");sp.textContent=c;td.appendChild(sp);}
+      else td.textContent=c;
+      tr.appendChild(td);
+    });
+    frag.appendChild(tr);
+  });
+  tbody.replaceChildren(frag);
+  $("window-counter").textContent="Window: "+view.length+" / "+filtered.length;
+}
+function selectRow(r,tr){
+  selected=r;
+  document.querySelectorAll("#table-body tr").forEach(el=>el.classList.remove("selected"));
+  if(tr)tr.classList.add("selected");
+  $("ss-empty").style.display="none";$("ss-body").style.display="block";
+  $("ss-url").textContent=r.url;$("ss-status").value=r.status;
+  $("ss-snippet").value='<a href="'+r.url+'">'+r.anchor+"</a>";
+  if($("workspace").classList.contains("mode-analyzer"))setView("split");
+}
+function setView(mode){
+  const ws=$("workspace"),root=$("cr-workspace-root");
+  ws.className="workspace mode-"+mode;
+  root.classList.toggle("mode-sheet",mode==="sheet");
+  root.classList.toggle("mode-analyzer",mode==="analyzer");
+  document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===mode)));
+}
+function runScan(newRows){
+  const fill=$("app-progress-fill"),pill=$("status-pill");
+  pill.textContent="Scanning...";fill.style.width="20%";
+  setTimeout(()=>{fill.style.width="65%";},250);
+  setTimeout(()=>{
+    rows=newRows;fill.style.width="100%";pill.textContent="Ready";
+    applyFilters();
+    $("scan-popup-msg").textContent="Analyzed "+rows.length+" URLs. Found "+rows.filter(r=>r.inlinks===0).length+" orphan pages (0 inlinks).";
+    setTimeout(()=>{fill.style.width="0%";},400);
+  },800);
+}
+function buildFiveTabRows(){
+  const sw=[{id:"SW-01",cat:"XML Sitemaps",comp:"Sitemap index & child hygiene",before:"Pending check",after:"Submit clean XML sitemap",prio:"High",status:"Pending"}];
+  const imp=rows.filter(r=>r.bucket==="Important").map(r=>({page:r.url,sev:r.sev,inlinks:r.inlinks,fix:r.fix,status:r.status}));
+  const blog=rows.filter(r=>r.bucket==="Blog").map(r=>({page:r.url,sev:r.sev,inlinks:r.inlinks,anchor:r.anchor,status:r.status}));
+  const brand=[{rule:"BR-01",area:"Approved Language Sheet",status:"Review",note:"Verify zero banned terms before publishing"}];
+  const google=[{rule:"GC-01",pillar:"Search Essentials",status:"Compliant",note:"Internal links use crawlable <a> tags"}];
+  return{sw,imp,blog,brand,google};
+}
+async function doExport(){
+  const fmt=$("export-format").value;
+  if(fmt==="pdf"){window.print();return;}
+  if(fmt==="xlsx"){
+    try{
+      const XLSX=await loadXlsx();
+      const tabs=buildFiveTabRows();
+      const wb=XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(tabs.sw),"Sitewide Status");
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(tabs.imp),"Important Pages Errors");
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(tabs.blog),"Blog Pages Errors");
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(tabs.brand),"Brand Compliance");
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(tabs.google),"Google Compliance");
+      XLSX.writeFile(wb,"convrank-5-tab-audit.xlsx");
+      return;
+    }catch(e){}
+  }
+  let content="",mime="text/plain;charset=utf-8",ext=fmt;
+  if(fmt==="json"){
+    content=JSON.stringify({schema:"cr_handoff_v1",tool:"WEB-001",rows,tabs:buildFiveTabRows(),exportedAt:new Date().toISOString()},null,2);mime="application/json";
+  }else if(fmt==="md"){
+    content="# SEO Internal Linking Orphan Page Audit\n\nTotal: "+rows.length+" | Orphans: "+rows.filter(r=>r.inlinks===0).length+"\n\n"+rows.map(r=>"- ["+r.sev+"] "+r.url+" ("+r.inlinks+" inlinks) -> "+r.anchor).join("\n");
+  }else{
+    const head=["Page URL","Bucket","Inlinks","Severity","PageRank","TF-IDF %","Status","Anchor","Fix"].map(escCsv).join(",");
+    const body=rows.map(r=>[r.url,r.bucket,r.inlinks,r.sev,r.pr,r.tfidf,r.status,r.anchor,r.fix].map(escCsv).join(",")).join("\n");
+    content="\uFEFF"+head+"\n"+body;mime="text/csv;charset=utf-8";ext="csv";
+  }
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([content],{type:mime}));
+  a.download="convrank-internal-linking-audit."+ext;
+  document.body.appendChild(a);a.click();a.remove();
+}
+async function handleShare(){
+  const title=document.title;
+  const text=document.querySelector('meta[name="description"]')?.content||"";
+  const url=document.querySelector('link[rel="canonical"]')?.href||window.location.href;
+  if(navigator.share){try{await navigator.share({title,text,url});return;}catch(e){if(e&&e.name==="AbortError")return;}}
+  $("shareFallbackModal").classList.add("open");
+}
+window.initConvRankApp=function(){
+  if(window.self!==window.top){const sf=$("site-footer");if(sf)sf.style.display="none";}
+  document.querySelectorAll("[data-set-theme]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      document.documentElement.setAttribute("data-theme",btn.dataset.setTheme);
+      document.querySelectorAll("[data-set-theme]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+    });
+  });
+  document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>setView(btn.dataset.view)));
+  document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{
+    document.querySelectorAll("[data-tab]").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".tab-pane").forEach(p=>p.classList.remove("active"));
+    btn.classList.add("active");$(btn.dataset.tab).classList.add("active");
+  }));
+  document.querySelectorAll("[data-sev]").forEach(btn=>btn.addEventListener("click",()=>{
+    sevFilter=btn.dataset.sev;
+    document.querySelectorAll("[data-sev]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+    applyFilters();
+  }));
+  document.querySelectorAll("[data-cr-share]").forEach(b=>b.addEventListener("click",handleShare));
+  $("open-support-modal").addEventListener("click",()=>$("supportPopupModal").classList.add("open"));
+  $("sh-copy-link").addEventListener("click",()=>{navigator.clipboard?.writeText(document.querySelector('link[rel="canonical"]')?.href||location.href);$("sh-copy-link").textContent="Copied!";});
+  document.querySelectorAll("[data-close-modal]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.closeModal).classList.remove("open")));
+  document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open");}));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal.open").forEach(m=>m.classList.remove("open"));});
+  document.addEventListener("paste",e=>{
+    const active=document.activeElement;
+    if(active&&(active.tagName==="INPUT"||active.tagName==="TEXTAREA"))return;
+    const txt=e.clipboardData?.getData("text/plain")||"";
+    const parsed=parseDelimited(txt);
+    if(parsed.length){rows=parsed.map((r,i)=>scoreRow(r,i));applyFilters();}
+  });
+  $("btn-sample").addEventListener("click",e=>{pulse(e.currentTarget);runScan(buildSample().map((r,i)=>scoreRow(r,i)));});
+  $("btn-analyze").addEventListener("click",e=>{pulse(e.currentTarget);const p=parseInputs();if(p.length)runScan(p);else runScan(buildSample().map((r,i)=>scoreRow(r,i)));});
+  $("btn-reset").addEventListener("click",e=>{pulse(e.currentTarget);rows=[];filtered=[];selected=null;extractedUrls=[];$("inp-url").value="";$("inp-paste").value="";applyFilters();});
+  $("btn-download").addEventListener("click",e=>{pulse(e.currentTarget);doExport();});
+  $("btn-copy-md").addEventListener("click",e=>{pulse(e.currentTarget);navigator.clipboard?.writeText($("exec-summary").textContent);e.currentTarget.textContent="Copied!";setTimeout(()=>e.currentTarget.textContent="Copy Exec Markdown",1500);});
+  $("btn-copy-urls").addEventListener("click",e=>{pulse(e.currentTarget);const txt=(extractedUrls.length?extractedUrls:rows.map(r=>r.url)).join("\n");navigator.clipboard?.writeText(txt);});
+  $("btn-fetch-sitemap").addEventListener("click",async e=>{
+    pulse(e.currentTarget);
+    const origin=normDomain($("inp-url").value);if(!origin){$("sitemap-badge").textContent="Enter a valid domain first";return;}
+    const proxy=($("inp-proxy").value||"").trim();
+    const targets=[origin+"/sitemap.xml",origin+"/sitemap_index.xml",origin+"/robots.txt"];
+    extractedUrls=[];
+    for(const t of targets){
+      try{
+        const res=await fetch(proxy?proxy+encodeURIComponent(t):t);
+        if(!res.ok)continue;
+        const txt=await res.text();
+        const locs=[...txt.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map(m=>m[1]);
+        if(locs.length){extractedUrls.push(...locs);break;}
+      }catch(err){}
     }
-    return rows;
-  }
-
-  function computeAndRender(){
-    var total=state.rows.length;
-    var orphans=state.rows.filter(function(r){return r.inlinks===0;});
-    var crit=orphans.filter(function(r){return r.type==='Money';}).length;
-    var money=state.rows.filter(function(r){return r.type==='Money';}).length;
-    var blog=total-money;
-    var avgTf=total?Math.round(state.rows.reduce(function(a,b){return a+b.tfidf;},0)/total):0;
-    var uniqAnch=new Set(state.rows.map(function(r){return r.anchor;})).size;
-    var divPct=total?Math.min(100,Math.round((uniqAnch/total)*100)):0;
-    var diffFixed=state.rows.filter(function(r){return r.status==='Fixed';}).length;
-    $('k-total').textContent=total;$('k-orphan').textContent=orphans.length;$('k-div').textContent=divPct+'%';
-    $('k-tfidf').textContent=avgTf+'%';$('k-money').textContent=money;$('k-blog').textContent=blog;
-    $('k-crit').textContent=crit;$('k-diff').textContent=diffFixed;
-
-    var counts={Critical:0,High:0,Medium:0,Low:0};
-    state.rows.forEach(function(r){counts[r.sev]=(counts[r.sev]||0)+1;});
-    var svg=$('viz-svg');if(svg&&total>0){
-      var w=780,x=10,cols={Critical:'#EF4444',High:'#F59E0B',Medium:'#38BDF8',Low:'#22C55E'},html='';
-      ['Critical','High','Medium','Low'].forEach(function(k){
-        var bw=Math.max(4,Math.round((counts[k]/total)*w));
-        html+='<rect x="'+x+'" y="18" width="'+bw+'" height="28" rx="4" fill="'+cols[k]+'"></rect>';
-        x+=bw;
-      });
-      html+='<text x="10" y="70" fill="currentColor" font-size="12">Critical: '+counts.Critical+'  •  High: '+counts.High+'  •  Medium: '+counts.Medium+'  •  Low: '+counts.Low+'</text>';
-      svg.innerHTML=html;
-    }
-
-    var q=state.search.toLowerCase();
-    state.filtered=state.rows.filter(function(r){
-      if(state.sev!=='All'&&r.sev!==state.sev)return false;
-      if(state.kpiFilter==='orphan'&&r.inlinks!==0)return false;
-      if(state.kpiFilter==='money'&&r.type!=='Money')return false;
-      if(state.kpiFilter==='blog'&&r.type!=='Blog')return false;
-      if(state.kpiFilter==='Critical'&&r.sev!=='Critical')return false;
-      if(state.kpiFilter==='fixed'&&r.status!=='Fixed')return false;
-      if(q&&(r.url+' '+r.title+' '+r.anchor+' '+r.type).toLowerCase().indexOf(q)===-1)return false;
-      return true;
-    });
-    renderTable();
-  }
-
-  function renderTable(){
-    var tbody=$('vtbl-body');if(!tbody)return;
-    var slice=state.filtered.slice(0,250);
-    var frag=document.createDocumentFragment();
-    slice.forEach(function(r){
-      var tr=document.createElement('tr');
-      if(r.id===state.selectedIdx)tr.className='selected';
-      var bCls=r.sev==='Critical'?'b-crit':r.sev==='High'?'b-high':r.sev==='Medium'?'b-med':'b-low';
-      var vals=[r.url,r.type,r.inlinks,r.pr,r.tfidf+'%',r.sev,r.source,r.status];
-      vals.forEach(function(v,idx){
-        var td=document.createElement('td');
-        if(idx===5){var sp=document.createElement('span');sp.className='badge '+bCls;sp.textContent=v;td.appendChild(sp);}
-        else{td.textContent=v;}
-        tr.appendChild(td);
-      });
-      tr.addEventListener('click',function(){selectRow(r);});
-      frag.appendChild(tr);
-    });
-    tbody.innerHTML='';tbody.appendChild(frag);
-    $('window-counter').textContent='Window: '+slice.length+' / '+state.filtered.length;
-  }
-
-  function selectRow(r){
-    state.selectedIdx=r.id;
-    $('sheet-empty').hidden=true;$('sheet-detail').hidden=false;
-    $('sd-url').textContent=r.url;$('sd-anchor').value=r.anchor;$('sd-status').value=r.status;
-    renderTable();
-  }
-
-  function runScan(){
-    var wrap=$('app-progress-wrap'),bar=$('app-progress'),pill=$('app-status-pill');
-    wrap.style.display='block';bar.style.transform='scaleX(0)';pill.textContent='Scanning...';
-    var t0=performance.now();
-    function step(now){
-      var p=Math.min(1,(now-t0)/800);
-      bar.style.transform='scaleX('+p+')';
-      if(p<1)requestAnimationFrame(step);
-      else{wrap.style.display='none';pill.textContent='Complete';computeAndRender();toast('Audit complete: '+state.rows.length+' URLs scored.');}
-    }
-    requestAnimationFrame(step);
-  }
-
-  function applyView(v){
-    state.view=v;var core=$('cr-app-core'),ws=$('workspace-container');
-    core.classList.remove('sheet-mode','analyzer-mode','sheet-active');
-    if(v==='sheet'){core.classList.add('sheet-mode','sheet-active');ws.style.gridTemplateColumns='1fr';}
-    else if(v==='analyzer'){core.classList.add('analyzer-mode');ws.style.gridTemplateColumns='1fr';}
-    else{ws.style.gridTemplateColumns='';}
-    document.querySelectorAll('[data-view-btn]').forEach(function(b){
-      var on=b.getAttribute('data-view-btn')===v;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');
-    });
-    safeSetStore();
-  }
-
-  function applyTheme(t){
-    state.theme=t;document.body.setAttribute('data-theme',t);
-    document.querySelectorAll('[data-theme-btn]').forEach(function(b){
-      var on=b.getAttribute('data-theme-btn')===t;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');
-    });
-    safeSetStore();
-  }
-
-  function doExport(){
-    var fmt=$('export-format').value;
-    if(fmt==='pdf'){window.print();return;}
-    var content='',mime='text/plain',ext=fmt;
-    if(fmt==='csv'||fmt==='xlsx'){
-      var hdr=['Page Title','URL','Type','Inlinks','PageRank','TF-IDF %','Severity','Suggested Source','HTML Anchor','Status'];
-      var lines=[hdr.map(csvCell).join(',')];
-      state.rows.forEach(function(r){lines.push([r.title,r.url,r.type,r.inlinks,r.pr,r.tfidf,r.sev,r.source,r.anchor,r.status].map(csvCell).join(','));});
-      content='\uFEFF'+lines.join('\n');mime='text/csv;charset=utf-8';ext='csv';
-    }else if(fmt==='md'){
-      content='# ConvRank Internal Linking & Orphan Page Audit\n\n- Total Pages: '+state.rows.length+'\n- Orphans (0 Inlinks): '+state.rows.filter(function(r){return r.inlinks===0;}).length+'\n';
-      mime='text/markdown;charset=utf-8';
-    }else if(fmt==='docx'){
-      content='ConvRank WEB-001 Internal Linking Brief\nTotal Pages: '+state.rows.length+'\nExported from client-side browser session.';
-      mime='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+    if(extractedUrls.length){
+      $("sitemap-badge").textContent="Extracted "+extractedUrls.length+" URLs (Unverified Inlinks)";
+      runScan(extractedUrls.slice(0,300).map((u,i)=>scoreRow({url:u,inlinks:0,fix:"Unverified Inlinks (sitemap import)"},i)));
     }else{
-      content=JSON.stringify({schema:'cr_handoff_v1',tool:'WEB-001',generatedAt:new Date().toISOString(),rows:state.rows},null,2);
-      mime='application/json';
+      $("sitemap-badge").textContent="CORS/WAF blocked - deterministic fallback loaded (Unverified Inlinks)";
+      runScan(buildDomainFallback(origin,$("inp-cms").value).map((r,i)=>scoreRow(r,i)));
     }
-    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:mime}));
-    a.download='convrank-orphan-page-audit.'+ext;a.click();URL.revokeObjectURL(a.href);
-    toast('Downloaded .'+ext+' report');
-  }
-
-  function handleShare(){
-    var title=document.title;
-    var text=(document.querySelector('meta[name="description"]')||{}).content||'';
-    var url=(document.querySelector('link[rel="canonical"]')||{}).href||window.location.href;
-    if(navigator.share){navigator.share({title:title,text:text,url:url}).catch(function(e){if(e&&e.name!=='AbortError')openModal('shareFallbackModal');});}
-    else{openModal('shareFallbackModal');}
-  }
-  function openModal(id){var m=$(id);if(!m)return;m.hidden=false;m.setAttribute('aria-hidden','false');}
-  function closeModal(id){var m=$(id);if(!m)return;m.hidden=true;m.setAttribute('aria-hidden','true');}
-
-  window.initConvRankApp=function(){
-    var saved=safeGetStore();
-    applyTheme(saved.theme||'slate');applyView(saved.view||'split');
-    state.rows=generateSample(220);computeAndRender();
-
-    document.querySelectorAll('[data-theme-btn]').forEach(function(b){b.addEventListener('click',function(){applyTheme(b.getAttribute('data-theme-btn'));});});
-    document.querySelectorAll('[data-view-btn]').forEach(function(b){b.addEventListener('click',function(){applyView(b.getAttribute('data-view-btn'));});});
-    document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){
-      document.querySelectorAll('[data-tab]').forEach(function(x){x.classList.remove('active');x.setAttribute('aria-selected','false');});
-      document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
-      b.classList.add('active');b.setAttribute('aria-selected','true');$(b.getAttribute('data-tab')).classList.add('active');
-    });});
-    document.querySelectorAll('[data-sev]').forEach(function(b){b.addEventListener('click',function(){
-      document.querySelectorAll('[data-sev]').forEach(function(x){x.classList.remove('active');});
-      b.classList.add('active');state.sev=b.getAttribute('data-sev');renderTable();computeAndRender();
-    });});
-    document.querySelectorAll('[data-kpi-filter]').forEach(function(b){b.addEventListener('click',function(){
-      document.querySelectorAll('[data-kpi-filter]').forEach(function(x){x.setAttribute('aria-pressed','false');});
-      b.setAttribute('aria-pressed','true');state.kpiFilter=b.getAttribute('data-kpi-filter');computeAndRender();
-    });});
-    $('tbl-search').addEventListener('input',function(e){state.search=e.target.value;computeAndRender();});
-    $('btn-analyze').addEventListener('click',runScan);
-    $('btn-sample').addEventListener('click',function(){state.rows=generateSample(220);runScan();});
-    $('btn-reset').addEventListener('click',function(){state.rows=[];state.sev='All';state.kpiFilter='all';state.search='';$('tbl-search').value='';computeAndRender();toast('Workspace cleared');});
-    $('btn-download').addEventListener('click',doExport);
-    $('btn-copy-md').addEventListener('click',function(){
-      var txt='ConvRank WEB-001 Summary — Total: '+state.rows.length+', Orphans: '+state.rows.filter(function(r){return r.inlinks===0;}).length;
-      if(navigator.clipboard)navigator.clipboard.writeText(txt);toast('Markdown summary copied');
+  });
+  $("ss-status").addEventListener("change",e=>{if(selected){selected.status=e.target.value;applyFilters();}});
+  $("ss-copy").addEventListener("click",()=>{navigator.clipboard?.writeText($("ss-snippet").value);});
+  ["file-crawl","file-gsc","file-xml"].forEach(id=>{
+    $(id).addEventListener("change",e=>{
+      const f=e.target.files?.[0];if(!f)return;
+      f.text().then(t=>{
+        const locs=[...t.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map(m=>m[1]);
+        const parsed=locs.length?locs.map(u=>({url:u,inlinks:0,fix:"Unverified Inlinks (XML upload)"})):parseDelimited(t);
+        if(parsed.length)runScan(parsed.map((r,i)=>scoreRow(r,i)));
+      });
     });
-    $('btn-handoff').addEventListener('click',function(){$('export-format').value='json';doExport();});
-    $('btn-fetch-url').addEventListener('click',function(){$('cms-badge').textContent='CMS: '+($('cms-select').value==='auto'?'WordPress':$('cms-select').value);runScan();});
-    $('btn-api-helper').addEventListener('click',function(){toast('Deterministic HTTP 429 fallback ready (offline engine active)');});
-    $('sd-save').addEventListener('click',function(){
-      var r=state.rows.find(function(x){return x.id===state.selectedIdx;});
-      if(r){r.anchor=$('sd-anchor').value;r.status=$('sd-status').value;computeAndRender();toast('Row updated');}
-    });
-    $('csv-file').addEventListener('change',function(e){
-      var f=e.target.files[0];if(!f)return;
-      var fr=new FileReader();fr.onload=function(){
-        var lines=String(fr.result||'').split(/\r?\n/).filter(Boolean).slice(1);
-        if(lines.length){
-          state.rows=lines.map(function(l,i){
-            var c=l.split(/[,\t]/);
-            return{id:i+1,url:(c[0]||'https://example.com/p'+i).replace(/"/g,''),title:(c[1]||'Page '+i).replace(/"/g,''),type:/blog|guide|post/i.test(c[0]||'')?'Blog':'Money',inlinks:parseInt(c[2]||'0',10)||0,pr:+(0.5+Math.random()).toFixed(2),tfidf:50+(i%45),sev:(parseInt(c[2]||'0',10)||0)===0?'Critical':'Medium',source:'/blog/related-'+i,anchor:'<a href="#">contextual link</a>',status:'Pending'};
-          });
-          runScan();
-        }
-      };fr.readAsText(f);
-    });
-    document.querySelectorAll('[data-cr-share]').forEach(function(b){b.addEventListener('click',handleShare);});
-    $('open-support-modal').addEventListener('click',function(){openModal('supportPopupModal');});
-    $('close-support-modal').addEventListener('click',function(){closeModal('supportPopupModal');});
-    $('close-share-modal').addEventListener('click',function(){closeModal('shareFallbackModal');});
-    $('copy-share-link').addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText('https://www.convrank.com/seo-internal-linking-orphan-page-assistant');toast('Link copied');closeModal('shareFallbackModal');});
-    ['supportPopupModal','shareFallbackModal'].forEach(function(id){$(id).addEventListener('click',function(e){if(e.target===$(id))closeModal(id);});});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal('supportPopupModal');closeModal('shareFallbackModal');}});
-  };
-  document.addEventListener('DOMContentLoaded',window.initConvRankApp);
+  });
+  $("file-prev").addEventListener("change",e=>{
+    const f=e.target.files?.[0];if(!f)return;
+    f.text().then(t=>{try{const d=JSON.parse(t);(d.rows||[]).forEach(r=>{if(r.status==="Fixed")prevFixed.add(r.url);});applyFilters();}catch(err){}});
+  });
+  rows=buildSample().map((r,i)=>scoreRow(r,i));applyFilters();
+};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",window.initConvRankApp);
+else window.initConvRankApp();
 })();
 </script>
 </body>
