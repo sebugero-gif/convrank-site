@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JSON-LD Schema Generator &amp; Live Validator Guide | ConvRank</title>
+<meta name="description" content="Free @graph JSON-LD schema generator &amp; live validator. Alternative to Schema.dev, Screaming Frog &amp; Semrush with 5-tab exports.">
+<link rel="canonical" href="https://www.convrank.com/json-ld-schema-generator-live-validator">
+<link rel="icon" type="image/x-icon" href="https://www.convrank.com/assets/brand/convrank-logo.ico">
+<link rel="apple-touch-icon" href="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="JSON-LD Schema Generator &amp; Live Validator Guide | ConvRank">
+<meta property="og:description" content="Generate and validate linked @graph JSON-LD schema client-side. Includes sitemap bucketing, AI entity scoring, and 5-tab audit exports.">
+<meta property="og:url" content="https://www.convrank.com/json-ld-schema-generator-live-validator">
+<meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JSON-LD Schema Generator &amp; Live Validator | ConvRank">
+<meta name="twitter:description" content="Free @graph JSON-LD schema generator &amp; validator with Before/After diffs and 5-tab exports.">
+<meta name="twitter:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<link rel="stylesheet" href="/shared/layout.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type":"WebSite","@id":"https://www.convrank.com/#website","url":"https://www.convrank.com/","name":"ConvRank","publisher":{"@id":"https://www.convrank.com/#org"}},
+    {"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/","logo":{"@type":"ImageObject","url":"https://www.convrank.com/assets/brand/convrank-logo.png"},"sameAs":["https://www.linkedin.com/in/sebugero/"]},
+    {"@type":"Person","@id":"https://www.convrank.com/#carlo","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/","jobTitle":"SEO Project Manager Technical Specialist","sameAs":["https://www.linkedin.com/in/sebugero/"]},
+    {"@type":"BreadcrumbList","@id":"https://www.convrank.com/json-ld-schema-generator-live-validator#breadcrumb","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},
+      {"@type":"ListItem","position":2,"name":"SEO Software Hub","item":"https://www.convrank.com/seo-software-hub"},
+      {"@type":"ListItem","position":3,"name":"JSON-LD Schema Generator & Live Validator","item":"https://www.convrank.com/json-ld-schema-generator-live-validator"}
+    ]},
+    {"@type":"SoftwareApplication","@id":"https://www.convrank.com/json-ld-schema-generator-live-validator#app","name":"JSON-LD Schema Generator & Live Validator","description":"Free client-side @graph JSON-LD generator and validator. Alternative to Schema.dev, Screaming Frog, and Semrush with 5-tab exports.","url":"https://www.convrank.com/json-ld-schema-generator-live-validator","applicationCategory":"SEO Software","operatingSystem":"Web Browser","softwareVersion":"1.0","dateModified":"2026-12-25","author":{"@id":"https://www.convrank.com/#carlo"},"publisher":{"@id":"https://www.convrank.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+    {"@type":"Article","@id":"https://www.convrank.com/json-ld-schema-generator-live-validator#article","headline":"JSON-LD Schema Generator & Live Validator: Build Linked @graph Markup for Rich Results & AI Search","description":"Complete guide and free interactive tool to build, validate, and export @graph JSON-LD schema with sitemap bucketing and AI entity scoring.","mainEntityOfPage":{"@id":"https://www.convrank.com/json-ld-schema-generator-live-validator"},"author":{"@id":"https://www.convrank.com/#carlo"},"publisher":{"@id":"https://www.convrank.com/#org"},"datePublished":"2026-12-21","dateModified":"2026-12-25","about":{"@id":"https://www.convrank.com/json-ld-schema-generator-live-validator#app"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".bluf-card","#article-faq summary"]}},
+    {"@type":"FAQPage","@id":"https://www.convrank.com/json-ld-schema-generator-live-validator#faq","mainEntity":[
+      {"@type":"Question","name":"Why use a linked @graph instead of separate JSON-LD script tags?","acceptedAnswer":{"@type":"Answer","text":"A single @graph connects Organization, Person, WebPage, Article, and SoftwareApplication nodes with shared @id references, reducing entity ambiguity for Google and AI crawlers."}},
+      {"@type":"Question","name":"How does ConvRank compare as an alternative to Schema.dev, Screaming Frog, and Semrush?","acceptedAnswer":{"@type":"Answer","text":"Schema.dev focuses on visual snippet building, Screaming Frog excels at deep desktop crawling, and Semrush bundles enterprise monitoring. ConvRank fills the gap with a free browser-based @graph generator, Before/After diffs, AI entity scoring, and 5-tab exports."}},
+      {"@type":"Question","name":"What does the Unverified Inlinks label mean on sitemap imports?","acceptedAnswer":{"@type":"Answer","text":"XML sitemaps list URLs without crawl link graphs. Tagging them as Unverified Inlinks reminds you to verify internal linking using a crawl or Search Console export before assuming orphan status."}},
+      {"@type":"Question","name":"Does JSON-LD directly guarantee Google Rich Results?","acceptedAnswer":{"@type":"Answer","text":"No. Valid JSON-LD makes pages eligible for Rich Results, but Google decides display based on content quality, relevance, policy compliance, and search query intent."}},
+      {"@type":"Question","name":"What is SpeakableSpecification in Article or WebPage schema?","acceptedAnswer":{"@type":"Answer","text":"SpeakableSpecification uses CSS selectors to highlight concise, answer-first sections suitable for text-to-speech playback and AI answer extraction."}},
+      {"@type":"Question","name":"Why should FAQPage JSON-LD match visible page content 1:1?","acceptedAnswer":{"@type":"Answer","text":"Search engine guidelines require structured data to accurately reflect what readers see on the page. Mismatched or hidden FAQ markup risks manual actions or ignored schema."}},
+      {"@type":"Question","name":"Can I validate pasted CSV data from Google Sheets without syntax breaks?","acceptedAnswer":{"@type":"Answer","text":"Yes. The validator normalizes doubled CSV quotes and strips outer script tags so pasted JSON-LD from spreadsheets validates cleanly."}},
+      {"@type":"Question","name":"How do I keep client data private when auditing URLs?","acceptedAnswer":{"@type":"Answer","text":"All parsing, validation, diffing, and spreadsheet generation run in your local browser. Optional AI keys stay only in RAM and clear when you reload."}},
+      {"@type":"Question","name":"Which exports are recommended for agency or dev handoffs?","acceptedAnswer":{"@type":"Answer","text":"Use the 5-Tab Excel workbook for stakeholder reporting, UTF-8 CSV for spreadsheets, raw JSON-LD for developers, and cr_handoff_v1 JSON to chain into sibling ConvRank tools."}},
+      {"@type":"Question","name":"How often should I re-validate my site's JSON-LD schema?","acceptedAnswer":{"@type":"Answer","text":"Re-validate after CMS theme updates, template refactors, new page launches, or major Schema.org and Google Search Central documentation changes."}}
+    ]}
+  ]
+}
+</script>
+<style>
+:root{--bg:#0b1120;--surface:#111827;--surface2:#1e293b;--border:#334155;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--ok:#22c55e;--warn:#eab308;--err:#ef4444;--glass:rgba(17,24,39,.72);--radius:14px;--font:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+html[data-theme="graphite"]{--bg:#121316;--surface:#1b1d22;--surface2:#252830;--border:#363b47;--text:#f3f4f6;--muted:#9ca3af;--accent:#60a5fa;--glass:rgba(27,29,34,.78)}
+html[data-theme="light"]{--bg:#f8fafc;--surface:#ffffff;--surface2:#f1f5f9;--border:#cbd5e1;--text:#0f172a;--muted:#475569;--accent:#0284c7;--glass:rgba(255,255,255,.82)}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.65;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+.breadcrumbs{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;align-items:center}
+/* Hero */
+.hero{position:relative;border-radius:18px;padding:38px 24px;margin-bottom:18px;border:1px solid var(--border);background:radial-gradient(circle at 15% 20%,rgba(56,189,248,.22),transparent 42%),radial-gradient(circle at 85% 80%,rgba(34,197,94,.16),transparent 40%),linear-gradient(135deg,var(--surface),var(--surface2));overflow:hidden}
+.hero-card{max-width:860px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:16px;padding:24px 26px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:12px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--border);background:var(--surface2);color:var(--text)}
+.pill-accent{color:var(--accent);border-color:rgba(56,189,248,.45)}.pill-ok{color:var(--ok);border-color:rgba(34,197,94,.45)}
+h1{margin:0 0 10px;font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.2;letter-spacing:-.02em}
+.theme-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.theme-btn{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer;font-size:12px;font-weight:600}
+.theme-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+/* Cards & Content */
+.bluf-card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--radius);padding:16px 18px;margin-bottom:16px}
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin-bottom:18px}
+.toc-list{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;padding:0;margin:8px 0 0;font-size:13px}
+.frame-shell{border-radius:14px;border:1px solid var(--border);background:var(--surface2);padding:6px;margin-bottom:10px}
+.privacy-note{font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:24px}
+article section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:1.3rem;line-height:1.3}
+h3{margin:14px 0 6px;font-size:1.02rem;color:var(--accent)}
+p{margin:0 0 10px}ul,ol{margin:0 0 10px;padding-left:20px}li{margin-bottom:5px}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700;white-space:nowrap}
+pre{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;overflow:auto;font-family:var(--mono);font-size:12px;line-height:1.5;margin:10px 0}
+.copy-btn{min-height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer;font-size:12px;margin-bottom:6px}
+.copy-btn:hover{border-color:var(--accent)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:780px){.grid-2{grid-template-columns:1fr}}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:960px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.grid-4{grid-template-columns:1fr}}
+.rel-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:820px){.faq-grid{grid-template-columns:1fr}}
+details{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}
+details[open] summary{margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.sponsor-banner{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin:18px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.svg-box{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;margin:12px 0;text-align:center}
+@media print{.sponsor-banner,.theme-bar,.copy-btn,#site-header,#site-footer{display:none!important}body{background:#fff;color:#000}article section,.bluf-card{border-color:#ccc;background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="wrap">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="https://www.convrank.com/">Home</a><span>&rsaquo;</span>
+    <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a><span>&rsaquo;</span>
+    <span>JSON-LD Schema Generator &amp; Live Validator</span>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-card">
+      <div class="hero-meta">
+        <span class="pill pill-accent">WEB-NEW-18 &bull; v1.0</span>
+        <span class="pill pill-ok">$0 Free Online &bull; Unlocked</span>
+        <span>By <a href="https://www.linkedin.com/in/sebugero/" rel="noopener">Carlo G. Sebugero</a> &bull; 16+ Years in SEO</span>
+        <span>Updated 2026-12-25</span>
+      </div>
+      <h1>JSON-LD Schema Generator &amp; Live Validator: Build Linked <code>@graph</code> Markup for Rich Results &amp; AI Search</h1>
+      <p style="margin:0;color:var(--muted)">Turn broken or disconnected structured data into paste-ready <code>@graph</code> JSON-LD, score AI/LLM entity readiness, bucket XML sitemap URLs, and export 5-tab audit workbooks in seconds.</p>
+      <div class="theme-bar" role="group" aria-label="Theme sync">
+        <span style="font-size:12px;color:var(--muted)">Theme:</span>
+        <button type="button" class="theme-btn" data-set-theme="slate" aria-pressed="true">Slate</button>
+        <button type="button" class="theme-btn" data-set-theme="graphite" aria-pressed="false">Graphite</button>
+        <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="bluf-card">
+    <p style="margin:0"><strong>BLUF / TL;DR:</strong> Manual JSON-LD often breaks Rich Results with syntax errors, doubled CSV quotes, or disconnected schema blocks. This free, browser-based <strong>alternative to Schema.dev, Screaming Frog, and Semrush Site Audit</strong> generates linked <code>@graph</code> JSON-LD (Organization, Person, SoftwareApplication, Article, FAQPage, BreadcrumbList), displays side-by-side Before/After diffs, and exports clean 5-tab reports—all with zero uploads or paywalls.</p>
+  </div>
+
+  <nav class="toc" aria-label="On this page">
+    <strong style="font-size:13px">Quick Navigation</strong>
+    <ul class="toc-list">
+      <li><a href="#live-tool">Live Tool</a></li>
+      <li><a href="#specs-benefits">Specs, Problems &amp; Solutions</a></li>
+      <li><a href="#competitor-gap">Competitor &amp; SWOT Table</a></li>
+      <li><a href="#architecture-diagram">Workflow Diagram</a></li>
+      <li><a href="#worked-example">Worked Example &amp; Copy Snippet</a></li>
+      <li><a href="#howto-checklist">How-To Checklist</a></li>
+      <li><a href="#methodology">Methodology &amp; Testing</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+      <li><a href="#benchmarks-glossary">Benchmarks &amp; Glossary</a></li>
+      <li><a href="#article-faq">FAQs</a></li>
+    </ul>
+  </nav>
+
+  <section id="live-tool" aria-label="Interactive JSON-LD Schema Generator & Live Validator" style="margin-bottom:10px">
+    <div class="frame-shell">
+      <iframe id="cr-app-frame" src="/apps/json-ld-schema-generator-live-validator.html?embed=1" title="JSON-LD Schema Generator and Live Validator Web App" loading="eager" allow="clipboard-write; web-share" style="width:100%;min-height:760px;border:0;border-radius:12px;background:var(--surface,#1E293B);"></iframe>
+    </div>
+    <p class="privacy-note"><strong>Client-Side Privacy:</strong> All URL parsing, CSV/TSV validation, diff generation, and 5-tab spreadsheet exports run locally in your browser. Optional BYOK AI keys stay strictly in RAM and clear automatically on reload.</p>
+  </section>
+
+  <article>
+    <section id="specs-benefits">
+      <h2>Function Specifications, Problems &amp; Solutions</h2>
+      <p>Built from 16+ years of hands-on technical SEO experience, <strong>WEB-NEW-18</strong> pairs deterministic client-side checks with practical workflows that non-technical marketers and developers can use immediately without command-line setup.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Core Module / Function</th><th>Problem It Solves</th><th>Built-In Solution</th><th>Key User Benefit</th></tr></thead>
+          <tbody>
+            <tr><td><strong>3-Tab Input &amp; Sitemap Extractor</strong></td><td>Manual copying of hundreds of URLs misses blog vs. money pages.</td><td>Fetches <code>robots.txt</code> / XML sitemaps (2.5s timeout + offline fallback), parses HTML via <code>DOMParser</code>, accepts pasted URLs/JSON-LD, and supports CSV/TSV/<code>cr_handoff_v1</code> drops.</td><td>Fast batching with <strong>Unverified Inlinks</strong> labeling on sitemap-only URLs.</td></tr>
+            <tr><td><strong><code>@graph</code> Builder &amp; Live Validator</strong></td><td>Disconnected schema blocks and syntax errors break Rich Results.</td><td>Generates linked <code>@id</code> graphs (Organization, Person, primary entity, BreadcrumbList), normalizes doubled CSV quotes (<code>""</code> &rarr; <code>"</code>), and strips outer <code>&lt;script&gt;</code> tags.</td><td>Paste-ready fixes in one click with Red/Yellow/Blue criticality tiers.</td></tr>
+            <tr><td><strong>AI Entity Readiness Scorer</strong></td><td>Legacy tools ignore LLM citation signals and entity graphs.</td><td>Scores <code>@id</code> linkage, <code>sameAs</code> authority links, <code>SpeakableSpecification</code> selectors, and author/publisher trust fields.</td><td>Clear percentage score guiding GEO/AEO improvements.</td></tr>
+            <tr><td><strong>Perceived Scan &amp; Live Side Sheet</strong></td><td>Instant scripts feel unresponsive; filtered inline edits corrupt wrong rows.</td><td>Smooth ~0.9s <code>requestAnimationFrame</code> stepper, index-safe <code>data-list</code>/<code>data-idx</code> inline editing, guarded severity dropdowns, <code>Ctrl/Cmd+V</code> paste, and 25-step Undo/Redo.</td><td>Predictable, spreadsheet-like editing with zero accidental overwrites.</td></tr>
+            <tr><td><strong>5-Tab &amp; Handoff Exporter</strong></td><td>Developers need JSON while managers need structured audit workbooks.</td><td>Lazy-loads SheetJS once for 5-tab <code>.xlsx</code>, exports UTF-8 BOM RFC-4180 <code>.csv</code>, raw <code>@graph</code> <code>.json</code>, <code>cr_handoff_v1</code> JSON, and print-ready PDF.</td><td>One audit feeds both executive reporting and sibling ConvRank tools.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Companion Sheet Layout:</strong> Exports organize findings into <em>Tab 1: Summary &amp; Recommendations</em>, <em>Tab 2: Issue Checklist</em>, <em>Tab 3: Important Pages Status</em>, <em>Tab 4: Important Page Results</em> (7 columns, 1-row-per-error), and <em>Tab 5: All Blog Pages</em> (same 7-column layout).</p>
+    </section>
+
+    <section id="competitor-gap">
+      <h2>Top 5 Ranking Competitors &amp; SWOT Content-Gap Analysis</h2>
+      <p>Most schema tools sit at opposite extremes: simple single-page generators with no batch reporting, or paid desktop/cloud suites that flag errors without generating paste-ready <code>@graph</code> replacements.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tool</th><th>Typical Price</th><th>Strength</th><th>Weakness / Content Gap</th><th>How ConvRank Competes</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Schema.dev</strong></td><td>$0&ndash;$49/mo</td><td>Clean visual form UI</td><td>No 5-tab bulk audit or AI entity score</td><td>Linked <code>@graph</code> + Before/After diff + 5-tab export</td></tr>
+            <tr><td><strong>Screaming Frog</strong></td><td>~$279/yr</td><td>Deep desktop crawling</td><td>Steep learning curve; flags only, no generator</td><td>Zero-install 3-step funnel + paste-ready fixes</td></tr>
+            <tr><td><strong>Semrush Site Audit</strong></td><td>~$139&ndash;$299/mo</td><td>Broad enterprise suite</td><td>Paywalled; limited <code>Speakable</code>/LLM guidance</td><td>Free unlocked client-side tool + AI readiness scorer</td></tr>
+            <tr><td><strong>Merkle Schema Generator</strong></td><td>Free</td><td>Quick single-type snippets</td><td>No multi-node <code>@graph</code> diffing or sitemap bucketing</td><td>Unified <code>@id</code> graph + Undo/Redo + handoff links</td></tr>
+            <tr><td><strong>Classy Schema / Validator</strong></td><td>Free</td><td>Fast syntax inspection</td><td>No blog vs. money split or client-ready XLSX deck</td><td>5-tab Excel/CSV report + <code>Unverified Inlinks</code> tag</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="architecture-diagram">
+      <h2>3-Step Schema Audit Workflow</h2>
+      <p>The tool follows a simple <strong>Problem &rarr; Scan &rarr; Answer</strong> funnel so non-technical site owners can go from raw URLs to deployable markup without leaving the browser.</p>
+      <div class="svg-box">
+        <svg viewBox="0 0 760 130" width="100%" height="130" role="img" aria-label="Problem to Scan to Answer workflow diagram">
+          <rect x="10" y="20" width="210" height="90" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="115" y="52" fill="#38bdf8" font-size="13" font-weight="700" text-anchor="middle">1. PROBLEM (INPUT)</text>
+          <text x="115" y="74" fill="#f1f5f9" font-size="12" text-anchor="middle">Sitemap XML, URLs, CSV</text>
+          <text x="115" y="92" fill="#94a3b8" font-size="11" text-anchor="middle">or Raw JSON-LD</text>
+          <line x1="220" y1="65" x2="270" y2="65" stroke="#38bdf8" stroke-width="2"/>
+          <polygon points="270,60 280,65 270,70" fill="#38bdf8"/>
+          <rect x="280" y="20" width="210" height="90" rx="12" fill="#1e293b" stroke="#eab308" stroke-width="2"/>
+          <text x="385" y="52" fill="#eab308" font-size="13" font-weight="700" text-anchor="middle">2. SCAN (~0.9s ENGINE)</text>
+          <text x="385" y="74" fill="#f1f5f9" font-size="12" text-anchor="middle">Syntax + @graph Check</text>
+          <text x="385" y="92" fill="#94a3b8" font-size="11" text-anchor="middle">AI Entity Score &amp; Buckets</text>
+          <line x1="490" y1="65" x2="540" y2="65" stroke="#22c55e" stroke-width="2"/>
+          <polygon points="540,60 550,65 540,70" fill="#22c55e"/>
+          <rect x="550" y="20" width="200" height="90" rx="12" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+          <text x="650" y="52" fill="#22c55e" font-size="13" font-weight="700" text-anchor="middle">3. ANSWER (OUTPUT)</text>
+          <text x="650" y="74" fill="#f1f5f9" font-size="12" text-anchor="middle">Before/After Diff Fixes</text>
+          <text x="650" y="92" fill="#94a3b8" font-size="11" text-anchor="middle">5-Tab XLSX / CSV / JSON</text>
+        </svg>
+      </div>
+    </section>
+
+    <section id="worked-example">
+      <h2>Worked Example &amp; Copy-Ready <code>@graph</code> Snippet</h2>
+      <p>Below is a minimal, valid linked <code>@graph</code> example connecting an Organization, Author, and SoftwareApplication. Notice how each entity uses a stable <code>@id</code> URI so search engines and AI systems resolve relationships cleanly.</p>
+      <button type="button" class="copy-btn" data-copy-target="sample-jsonld">Copy JSON-LD Snippet</button>
+      <pre id="sample-jsonld">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type":"Organization","@id":"https://www.example.com/#org","name":"Example Brand","url":"https://www.example.com/","sameAs":["https://www.linkedin.com/company/example/"]},
+    {"@type":"Person","@id":"https://www.example.com/#author","name":"Author Name","url":"https://www.linkedin.com/in/author/"},
+    {"@type":"SoftwareApplication","@id":"https://www.example.com/#app","name":"Example SEO Tool","url":"https://www.example.com/","applicationCategory":"SEO Software","operatingSystem":"Web Browser","author":{"@id":"https://www.example.com/#author"},"publisher":{"@id":"https://www.example.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  ]
+}</pre>
+    </section>
+
+    <section id="howto-checklist">
+      <h2>Step-by-Step How-To Checklist</h2>
+      <ol>
+        <li><strong>Gather URLs or markup:</strong> Paste a sitemap URL in Tab 1, drop a GSC/Screaming Frog CSV in Tab 3, or paste raw JSON-LD into Tab 2.</li>
+        <li><strong>Run the scan:</strong> Click <em>Validate &amp; Sync / Analyze</em> to populate KPIs, the AI Entity Score, and severity filters.</li>
+        <li><strong>Triage Red issues first:</strong> Fix JSON syntax errors, missing <code>@graph</code> wrappers, and missing required properties like <code>offers</code> or <code>author</code>.</li>
+        <li><strong>Verify sitemap-only URLs:</strong> Any row tagged <strong>Unverified Inlinks</strong> should be cross-checked against your crawler before treating it as an orphan page.</li>
+        <li><strong>Export &amp; test:</strong> Download the 5-tab <code>.xlsx</code> report or copy the fixed JSON-LD, then spot-check key templates in Google&rsquo;s Rich Results Test and Schema.org Validator.</li>
+      </ol>
+    </section>
+
+    <section id="methodology">
+      <h2>Methodology, Testing Proof &amp; Changelog</h2>
+      <p>Every rule in WEB-NEW-18 maps to public <a href="https://schema.org/" rel="noopener">Schema.org</a> vocabulary and <a href="https://developers.google.com/search/docs/appearance/structured-data" rel="noopener">Google Search Central structured data docs</a>. Audits run deterministically in the browser with no black-box scoring.</p>
+      <ul>
+        <li><strong>Author &amp; Verification:</strong> Built and reviewed by <a href="https://www.linkedin.com/in/sebugero/" rel="noopener">Carlo G. Sebugero</a> (SEO Project Manager Technical Specialist, 16+ years in SEO). See our <a href="https://www.convrank.com/methodology-verification">Methodology &amp; Verification</a> page.</li>
+        <li><strong>Last Verified / Changelog:</strong> <strong>v1.0 (2026-12-25)</strong> &mdash; Added index-safe inline sheet editing, cached SheetJS lazy-loader, 2.5s timeout sitemap extraction with <strong>Unverified Inlinks</strong> tagging, doubled-quote normalization, and ~0.9s <code>requestAnimationFrame</code> scan motion.</li>
+      </ul>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>Common Troubleshooting Tips</h2>
+      <div class="grid-2">
+        <div>
+          <h3>CORS or WAF Blocked Sitemap Fetch</h3>
+          <p>Strict firewalls often block browser-side fetches to <code>sitemap.xml</code>. Download the XML file manually and drop it into <strong>Tab 3 (Upload CSV / Sitemap / JSON)</strong> for full local parsing.</p>
+        </div>
+        <div>
+          <h3>Doubled Quotes From Google Sheets</h3>
+          <p>Pasting JSON-LD out of spreadsheet cells can wrap quotes as <code>""</code>. The validator automatically normalizes doubled quotes before parsing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmarks-glossary">
+      <h2>Benchmarks &amp; Quick Glossary</h2>
+      <ul>
+        <li><strong>Target Benchmarks:</strong> Keep critical (Red) schema errors at <code>0</code> on priority money pages, maintain <code>1:1</code> parity between visible FAQs and <code>FAQPage</code> markup, and aim for consistent <code>@id</code> references across templates.</li>
+        <li><strong><code>@graph</code>:</strong> A JSON-LD array that groups multiple related schema objects inside one <code>&lt;script&gt;</code> tag.</li>
+        <li><strong><code>sameAs</code>:</strong> A URL array linking an entity to authoritative external profiles (LinkedIn, Wikidata, Wikipedia) for disambiguation.</li>
+        <li><strong><code>Unverified Inlinks</code>:</strong> A safety label applied to sitemap-only URLs until a crawl or GSC export confirms internal link equity.</li>
+      </ul>
+      <p style="font-size:13px;color:var(--muted)"><strong>Official Citations:</strong> <a href="https://schema.org/" rel="noopener">Schema.org</a> &bull; <a href="https://developers.google.com/search/docs/appearance/structured-data" rel="noopener">Google Structured Data</a> &bull; <a href="https://search.google.com/test/rich-results" rel="noopener">Rich Results Test</a> &bull; <a href="https://www.convrank.com/privacy-policy">Privacy</a> &bull; <a href="https://www.convrank.com/terms-of-service">Terms</a>.</p>
+    </section>
+
+    <aside class="sponsor-banner" aria-label="Sponsor">
+      <div><strong>Sponsored Partner:</strong> Keep your technical SEO stack fast and compliant &mdash; 100% free tool access supported by sponsors.</div>
+      <a href="https://www.convrank.com/seo-software-hub" rel="nofollow sponsored noopener" class="pill pill-accent">Browse SEO Software Hub &rarr;</a>
+    </aside>
+
+    <section id="article-faq" aria-label="Article Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <details><summary>Why use a linked @graph instead of separate JSON-LD script tags?</summary><p>A single <code>@graph</code> connects Organization, Person, WebPage, Article, and SoftwareApplication nodes with shared <code>@id</code> references, reducing entity ambiguity for Google and AI crawlers.</p></details>
+        <details><summary>How does ConvRank compare as an alternative to Schema.dev, Screaming Frog, and Semrush?</summary><p>Schema.dev focuses on visual snippet building, Screaming Frog excels at deep desktop crawling, and Semrush bundles enterprise monitoring. ConvRank fills the gap with a free browser-based <code>@graph</code> generator, Before/After diffs, AI entity scoring, and 5-tab exports.</p></details>
+        <details><summary>What does the Unverified Inlinks label mean on sitemap imports?</summary><p>XML sitemaps list URLs without crawl link graphs. Tagging them as Unverified Inlinks reminds you to verify internal linking using a crawl or Search Console export before assuming orphan status.</p></details>
+        <details><summary>Does JSON-LD directly guarantee Google Rich Results?</summary><p>No. Valid JSON-LD makes pages eligible for Rich Results, but Google decides display based on content quality, relevance, policy compliance, and search query intent.</p></details>
+        <details><summary>What is SpeakableSpecification in Article or WebPage schema?</summary><p>SpeakableSpecification uses CSS selectors to highlight concise, answer-first sections suitable for text-to-speech playback and AI answer extraction.</p></details>
+        <details><summary>Why should FAQPage JSON-LD match visible page content 1:1?</summary><p>Search engine guidelines require structured data to accurately reflect what readers see on the page. Mismatched or hidden FAQ markup risks manual actions or ignored schema.</p></details>
+        <details><summary>Can I validate pasted CSV data from Google Sheets without syntax breaks?</summary><p>Yes. The validator normalizes doubled CSV quotes and strips outer script tags so pasted JSON-LD from spreadsheets validates cleanly.</p></details>
+        <details><summary>How do I keep client data private when auditing URLs?</summary><p>All parsing, validation, diffing, and spreadsheet generation run in your local browser. Optional AI keys stay only in RAM and clear when you reload.</p></details>
+        <details><summary>Which exports are recommended for agency or dev handoffs?</summary><p>Use the 5-Tab Excel workbook for stakeholder reporting, UTF-8 CSV for spreadsheets, raw JSON-LD for developers, and <code>cr_handoff_v1</code> JSON to chain into sibling ConvRank tools.</p></details>
+        <details><summary>How often should I re-validate my site's JSON-LD schema?</summary><p>Re-validate after CMS theme updates, template refactors, new page launches, or major Schema.org and Google Search Central documentation changes.</p></details>
+      </div>
+    </section>
+
+    <section aria-label="Related Sibling Apps">
+      <h2>Related ConvRank SEO Apps</h2>
+      <div class="grid-4">
+        <a class="rel-card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator"><strong>LLM Citation &amp; llms.txt Generator</strong><span style="font-size:12px;color:var(--muted)">Audit AI crawler readiness and export llms.txt</span></a>
+        <a class="rel-card" href="https://www.convrank.com/product-category-schema-auto-fixer"><strong>Product &amp; Category Schema Fixer</strong><span style="font-size:12px;color:var(--muted)">Auto-fix e-commerce JSON-LD markup</span></a>
+        <a class="rel-card" href="https://www.convrank.com/convrank-gsc-regex-audit-studio"><strong>GSC Regex Audit Studio</strong><span style="font-size:12px;color:var(--muted)">Build Search Console regex filters</span></a>
+        <a class="rel-card" href="https://www.convrank.com/screaming-frog-regex-studio"><strong>Screaming Frog Regex Studio</strong><span style="font-size:12px;color:var(--muted)">Extract custom crawl patterns fast</span></a>
+      </div>
+    </section>
+  </article>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/shared/layout-loader.js" defer></script>
+<script>
+(()=>{
+"use strict";
+const frame=document.getElementById("cr-app-frame");
+const themeBtns=document.querySelectorAll("[data-set-theme]");
+
+function applyTheme(t){
+  document.documentElement.dataset.theme=t;
+  themeBtns.forEach(b=>b.setAttribute("aria-pressed",b.dataset.setTheme===t?"true":"false"));
+  if(frame&&frame.contentWindow){
+    try{frame.contentWindow.postMessage({type:"convrank:theme",theme:t},location.origin)}catch(e){}
+  }
+}
+themeBtns.forEach(b=>b.addEventListener("click",()=>applyTheme(b.dataset.setTheme)));
+
+window.addEventListener("message",e=>{
+  if(e.origin!==location.origin||!e.data)return;
+  if(e.data.type==="convrank:resize"&&typeof e.data.height==="number"&&frame){
+    frame.style.height=Math.max(760,Math.ceil(e.data.height)+20)+"px";
+  }
+  if(e.data.type==="convrank:ready"){
+    applyTheme(document.documentElement.dataset.theme||"slate");
+  }
+});
+
+document.querySelectorAll("[data-copy-target]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const el=document.getElementById(btn.dataset.copyTarget);
+    if(!el)return;
+    navigator.clipboard?.writeText(el.textContent).then(()=>{
+      const old=btn.textContent;btn.textContent="Copied!";
+      setTimeout(()=>btn.textContent=old,1600);
+    }).catch(()=>{});
+  });
+});
+})();
+</script>
+</body>
+</html>

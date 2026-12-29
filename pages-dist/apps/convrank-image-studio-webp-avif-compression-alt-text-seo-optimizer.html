@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Failing Core Web Vitals LCP Optimize Images in Browser</title>
+<meta name="description" content="Convert images to WebP/AVIF, strip EXIF metadata, generate SEO alt text &amp; reach under 100KB client-side!">
+<link rel="canonical" href="https://www.convrank.com/convrank-image-studio-webp-avif-compression-alt-text-seo-optimizer">
+<link rel="icon" type="image/jpeg" href="https://www.convrank.com/assets/brand/convrank-logo.ico">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Failing Core Web Vitals LCP Optimize Images in Browser">
+<meta property="og:description" content="Convert images to WebP/AVIF, strip EXIF metadata, generate SEO alt text &amp; reach under 100KB client-side!">
+<meta property="og:url" content="https://www.convrank.com/convrank-image-studio-webp-avif-compression-alt-text-seo-optimizer">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://www.convrank.com/#website","url":"https://www.convrank.com/","name":"ConvRank"},
+{"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/","logo":"https://www.convrank.com/assets/brand/convrank-logo.webp"},
+{"@type":"Person","@id":"https://www.convrank.com/#carlo","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/","jobTitle":"SEO Strategist & Builder"},
+{"@type":"SoftwareApplication","@id":"https://www.convrank.com/convrank-image-studio-webp-avif-compression-alt-text-seo-optimizer#app","name":"ConvRank Image Studio (WebP AVIF Compression & Alt-Text SEO Optimizer)","description":"Convert images to WebP/AVIF, strip EXIF metadata, generate SEO alt text & reach under 100KB client-side!","url":"https://www.convrank.com/convrank-image-studio-webp-avif-compression-alt-text-seo-optimizer","applicationCategory":"SEO Software","operatingSystem":"Web Browser","softwareVersion":"3.3.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://www.convrank.com/#org"},"author":{"@id":"https://www.convrank.com/#carlo"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},{"@type":"ListItem","position":2,"name":"SEO Software","item":"https://www.convrank.com/all-tools-directory"},{"@type":"ListItem","position":3,"name":"ConvRank Image Studio (WebP AVIF Compression & Alt-Text SEO Optimizer)","item":"https://www.convrank.com/convrank-image-studio-webp-avif-compression-alt-text-seo-optimizer"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Are my images uploaded to any server?","acceptedAnswer":{"@type":"Answer","text":"No. All resizing, WebP/AVIF encoding, EXIF stripping, and SEO alt-text generation run locally in your browser using the HTML5 Canvas API."}},
+{"@type":"Question","name":"How does WebP/AVIF compression improve LCP?","acceptedAnswer":{"@type":"Answer","text":"Modern formats like WebP and AVIF typically reduce file size by 40% to 80% compared to uncompressed PNG/JPEG files, helping hero images load well under the 2.5s Core Web Vitals LCP threshold."}},
+{"@type":"Question","name":"Does this tool actually strip EXIF GPS metadata?","acceptedAnswer":{"@type":"Answer","text":"Yes. Redrawing an image onto an HTML5 Canvas and re-encoding it drops embedded EXIF camera serials, timestamps, and GPS coordinates."}},
+{"@type":"Question","name":"What if my browser does not support AVIF encoding?","acceptedAnswer":{"@type":"Answer","text":"Most modern browsers encode WebP natively; if AVIF encoding is unsupported, ConvRank automatically falls back to WebP and flags it."}},
+{"@type":"Question","name":"Is ConvRank Image Studio really free with no limits?","acceptedAnswer":{"@type":"Answer","text":"Yes. This is the unlocked $0 Free Online edition with zero ads, paywalls, credit limits, or server upload quotas."}},
+{"@type":"Question","name":"What file sizes should I target for mobile SEO?","acceptedAnswer":{"@type":"Answer","text":"Target under 100KB for hero images and under 50KB for thumbnails sized to 390px mobile, 768px tablet, or 1440px desktop."}},
+{"@type":"Question","name":"Can I edit SEO alt text in bulk?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch to Sheet or Split View to edit inline, paste TSV/CSV rows, and use Undo/Redo."}},
+{"@type":"Question","name":"How are SEO filenames generated?","acceptedAnswer":{"@type":"Answer","text":"The optimizer blends your topic keyword with cleaned image names into lowercase hyphenated slugs."}},
+{"@type":"Question","name":"What export formats are supported?","acceptedAnswer":{"@type":"Answer","text":"Download compressed images individually or export logs as Excel (.xls/.xlsx-ready), CSV, Word, Print PDF, or cr_handoff_v1 JSON."}},
+{"@type":"Question","name":"Can I import XML sitemaps to check image SEO?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste sitemap URLs or XML in the Sitemap Import drawer to bucket entries and flag Unverified Inlinks."}}
+]}
+]}
+</script>
+<style>
+:root,[data-theme="slate"]{--cr-bg:#0b1120;--cr-surface:#111827;--cr-surface2:#1e293b;--cr-border:#334155;--cr-text:#f1f5f9;--cr-muted:#94a3b8;--cr-accent:#38bdf8;--cr-accent-ink:#082f49;--cr-ok:#22c55e;--cr-warn:#f59e0b;--cr-err:#ef4444;--cr-shadow:0 6px 24px rgba(0,0,0,.32)}
+[data-theme="graphite"]{--cr-bg:#121316;--cr-surface:#1a1c20;--cr-surface2:#24272c;--cr-border:#383c44;--cr-text:#f4f4f5;--cr-muted:#a1a1aa;--cr-accent:#60a5fa;--cr-accent-ink:#0c1e3a;--cr-ok:#4ade80;--cr-warn:#fbbf24;--cr-err:#f87171}
+[data-theme="light"]{--cr-bg:#f1f5f9;--cr-surface:#ffffff;--cr-surface2:#e2e8f0;--cr-border:#cbd5e1;--cr-text:#0f172a;--cr-muted:#475569;--cr-accent:#0284c7;--cr-accent-ink:#ffffff;--cr-ok:#16a34a;--cr-warn:#d97706;--cr-err:#dc2626;--cr-shadow:0 4px 16px rgba(15,23,42,.08)}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--cr-bg);color:var(--cr-text);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+a{color:var(--cr-accent);text-decoration:none}a:hover{text-decoration:underline}
+button,select,input,textarea{font:inherit;color:inherit}
+.tabular{font-variant-numeric:tabular-nums}
+.wrap{max-width:1440px;margin:0 auto;padding:12px 16px 24px}
+
+#app-header{position:sticky;top:0;z-index:60;background:var(--cr-surface);border-bottom:1px solid var(--cr-border);box-shadow:var(--cr-shadow);overflow:visible}
+.hdr-inner{max-width:1440px;margin:0 auto;padding:8px 16px;display:flex;flex-direction:column;gap:6px}
+.hdr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#cr-breadcrumb{font-size:12px;color:var(--cr-muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hdr-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--cr-border);background:var(--cr-surface2);color:var(--cr-text);white-space:nowrap}
+.pill--ok{border-color:color-mix(in srgb,var(--cr-ok) 50%,transparent);color:var(--cr-ok)}
+.pill--warn{border-color:color-mix(in srgb,var(--cr-warn) 50%,transparent);color:var(--cr-warn)}
+.pill--accent{border-color:color-mix(in srgb,var(--cr-accent) 50%,transparent);color:var(--cr-accent)}
+.brand-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand-logo{width:34px;height:34px;border-radius:8px;object-fit:cover;border:1px solid var(--cr-border);flex-shrink:0}
+.brand-title{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.brand-meta{font-size:11px;color:var(--cr-muted)}
+.hdr-ctrl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.btn,.sel{min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface2);color:var(--cr-text);font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn:hover,.sel:hover{border-color:var(--cr-accent)}
+.btn--primary{background:var(--cr-accent);color:var(--cr-accent-ink);border-color:var(--cr-accent)}
+.btn--sm{min-height:36px;padding:0 10px;font-size:12px}
+.btn[aria-pressed="true"]{background:var(--cr-accent);color:var(--cr-accent-ink);border-color:var(--cr-accent)}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--cr-ok);display:inline-block}
+.seg{display:inline-flex;border:1px solid var(--cr-border);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-right:1px solid var(--cr-border);border-radius:0;min-height:44px;padding:0 11px;background:var(--cr-surface2);color:var(--cr-text);font-size:12px;font-weight:600;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--cr-accent);color:var(--cr-accent-ink)}
+
+.funnel-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.funnel-step{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:10px 12px;font-size:12px}
+.funnel-step strong{display:block;font-size:13px;color:var(--cr-accent)}
+
+.intro-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+details.acc{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:10px 14px}
+details.acc summary{cursor:pointer;font-weight:700;font-size:13px;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:28px}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";color:var(--cr-accent);font-size:16px;font-weight:800}
+details.acc[open] summary::after{content:"−"}
+details.acc p,details.acc ol{margin:8px 0 2px;color:var(--cr-muted);font-size:13px}
+details.acc ol{padding-left:18px}
+
+#app-progress-wrap{display:none;margin:10px 0;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:12px 14px}
+#app-progress-wrap.show{display:block}
+.stepper{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--cr-muted)}
+.stepper span{padding:2px 8px;border-radius:999px;border:1px solid var(--cr-border);background:var(--cr-surface2)}
+.stepper span.active{border-color:var(--cr-accent);color:var(--cr-accent);font-weight:700}
+.prog-bar{height:8px;background:var(--cr-surface2);border-radius:999px;overflow:hidden;margin-top:6px}
+#app-progress{height:100%;width:0%;background:var(--cr-accent);transition:width .14s ease-out}
+.cr-banner{display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;border:1px solid var(--cr-border);background:var(--cr-surface);margin:10px 0;font-size:13px}
+.cr-banner.show{display:flex;flex-wrap:wrap}
+.cr-banner--ok{border-color:var(--cr-ok)}.cr-banner--warn{border-color:var(--cr-warn)}.cr-banner--err{border-color:var(--cr-err)}
+
+.panel{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:14px;margin-bottom:14px}
+.ctrl-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:stretch}
+.dropzone{border:2px dashed var(--cr-border);border-radius:12px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;cursor:pointer;background:var(--cr-bg);transition:.15s}
+.dropzone:hover,.dropzone.drag{border-color:var(--cr-accent);background:color-mix(in srgb,var(--cr-accent) 8%,var(--cr-bg))}
+.opts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--cr-muted)}
+.field input,.field select,.field textarea{min-height:40px;padding:6px 10px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-bg);color:var(--cr-text);width:100%}
+.field input[type="range"]{padding:0;min-height:32px;accent-color:var(--cr-accent)}
+.chk-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--cr-text);grid-column:1/-1;min-height:32px}
+.chk-row input{width:18px;height:18px;accent-color:var(--cr-accent)}
+
+.sitemap-box{margin-top:12px;border-top:1px solid var(--cr-border);padding-top:12px}
+.sitemap-box textarea{min-height:68px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+
+.cr-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:10px 12px}
+.kpi-label{font-size:11px;color:var(--cr-muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi-val{font-size:20px;font-weight:800;margin-top:2px}
+.kpi-sub{font-size:11px;color:var(--cr-muted)}
+.filter-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+
+.view-split{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.img-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.cmp-wrap{position:relative;height:185px;background:repeating-conic-gradient(var(--cr-surface2) 0% 25%,var(--cr-bg) 0% 50%) 50%/16px 16px;overflow:hidden;user-select:none;touch-action:none}
+.cmp-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.cmp-before{clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
+.cmp-handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:var(--cr-accent);transform:translateX(-50%);pointer-events:none;z-index:2;box-shadow:0 0 8px rgba(0,0,0,.6)}
+.cmp-knob{position:absolute;top:50%;left:50%;width:28px;height:28px;border-radius:50%;background:var(--cr-accent);color:var(--cr-accent-ink);border:2px solid #fff;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.cmp-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3}
+.cmp-tag{position:absolute;top:8px;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:700;background:rgba(11,17,32,.78);color:#fff;pointer-events:none;z-index:2}
+.cmp-tag--l{left:8px}.cmp-tag--r{right:8px}
+.img-body{padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:12px}
+.img-stats{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;background:var(--cr-surface2);border:1px solid var(--cr-border)}
+.badge--ok{color:var(--cr-ok);border-color:color-mix(in srgb,var(--cr-ok) 45%,transparent)}
+.badge--warn{color:var(--cr-warn);border-color:color-mix(in srgb,var(--cr-warn) 45%,transparent)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--cr-border);border-radius:10px;background:var(--cr-surface)}
+table.cr-table{width:100%;border-collapse:collapse;font-size:12px}
+table.cr-table th,table.cr-table td{padding:8px 10px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
+table.cr-table th{background:var(--cr-surface2);position:sticky;top:0;font-weight:700;white-space:nowrap}
+table.cr-table td input{width:100%;min-width:130px;padding:4px 6px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--cr-text)}
+table.cr-table td input:focus{outline:none;border-color:var(--cr-accent);background:var(--cr-bg)}
+
+.sec-title{margin:20px 0 10px;font-size:16px;font-weight:800}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rel-card{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:10px;background:var(--cr-surface);border:1px solid var(--cr-border);color:var(--cr-text)}
+.rel-card:hover{border-color:var(--cr-accent);text-decoration:none}
+.rel-card strong{font-size:13px}.rel-card span{font-size:11px;color:var(--cr-muted)}
+
+#app-footer{margin-top:24px;border-top:1px solid var(--cr-border);background:var(--cr-surface);padding:14px 16px;font-size:12px;color:var(--cr-muted)}
+.ftr-inner{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:1024px){.cr-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.rel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.intro-row,.ctrl-grid,.view-split,.faq-grid,.funnel-strip{grid-template-columns:1fr}}
+@media(max-width:600px){#app-header{position:static}.cr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.opts-grid,.rel-grid{grid-template-columns:1fr}.hdr-inner{padding:8px 12px}.wrap{padding:10px 12px 20px}}
+@media print{
+  body{background:#fff!important;color:#000!important}
+  #app-header,#app-footer,.intro-row,.panel,.filter-bar,#related-apps,#faq-grid,.btn,.dropzone,.cmp-range,.cmp-handle,.funnel-strip{display:none!important}
+  .cmp-before{clip-path:none!important}
+  .tbl-wrap,.img-card,.kpi{border-color:#ccc!important;background:#fff!important;color:#000!important}
+}
+</style>
+</head>
+<body>
+<header id="app-header">
+  <div class="hdr-inner">
+    <div class="hdr-row">
+      <nav id="cr-breadcrumb" aria-label="Breadcrumb">
+        <a href="https://www.convrank.com/">Home</a><span>›</span>
+        <a href="https://www.convrank.com/all-tools-directory">SEO Software</a><span>›</span>
+        <span>ConvRank Image Studio (WebP AVIF Compression &amp; Alt-Text SEO Optimizer)</span>
+      </nav>
+      <div class="hdr-pills">
+        <span class="pill pill--accent">Live Web App</span>
+        <span class="pill pill--ok">Free Online ($0) • Unlocked</span>
+        <span class="pill pill--warn" data-badge="double-check">Double-Check Before Publishing</span>
+        <a class="pill" href="https://www.convrank.com/all-tools-directory">All Tools</a>
+      </div>
+    </div>
+    <div class="hdr-row">
+      <div class="brand-row">
+        <img class="brand-logo" src="https://www.convrank.com/assets/brand/convrank-logo.webp" alt="ConvRank logo" width="34" height="34">
+        <div>
+          <h1 class="brand-title">ConvRank Image Studio (WebP AVIF Compression &amp; Alt-Text SEO Optimizer)</h1>
+          <div class="brand-meta"><span class="badge">v3.3.0</span> Built by Carlo G. Sebugero • 16+ Years in SEO • Updated 2026-12-24</div>
+        </div>
+      </div>
+      <div class="hdr-ctrl">
+        <select id="theme-sel" class="sel" aria-label="Theme">
+          <option value="slate">Slate</option>
+          <option value="graphite">Graphite</option>
+          <option value="light">Light</option>
+        </select>
+        <button id="cr-share-btn" class="btn" type="button" title="Copy share link">Share</button>
+        <button id="btn-analyze" class="btn btn--primary" type="button">Validate &amp; Sync / Analyze</button>
+        <button id="btn-sample" class="btn" type="button">Load Sample Data</button>
+        <button id="btn-reset" class="btn" type="button">Reset</button>
+        <div class="seg" role="group" aria-label="Workspace view">
+          <button type="button" data-view="analyzer" aria-pressed="true">Analyzer</button>
+          <button type="button" data-view="split" aria-pressed="false">Split View</button>
+          <button type="button" data-view="sheet" aria-pressed="false">Sheet</button>
+        </div>
+        <span class="pill" id="status-pill"><span class="status-dot"></span><span id="status-text">Ready</span></span>
+        <select id="export-fmt" class="sel" aria-label="Export format">
+          <option value="xlsx">Excel (.xls)</option>
+          <option value="csv">Sheets CSV (.csv)</option>
+          <option value="json">JSON (cr_handoff_v1)</option>
+          <option value="docx">Word (.doc)</option>
+          <option value="pdf">Print PDF</option>
+        </select>
+        <button id="btn-download" class="btn" type="button">Download</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="funnel-strip" aria-label="3-step summary">
+    <div class="funnel-step"><strong>1. Problem</strong>Heavy photos slow phones past 2.5s and can expose GPS tags.</div>
+    <div class="funnel-step"><strong>2. Scan</strong>Auto-steps quality down—then dimensions—to hit your KB goal.</div>
+    <div class="funnel-step"><strong>3. Answer</strong>Drag to compare, download lighter files, or export a clean report.</div>
+  </section>
+
+  <section class="intro-row" aria-label="About and Quick Start">
+    <details id="about-app-accordion" class="acc">
+      <summary>ℹ️ About This Web App (Problem, Solution &amp; Output)</summary>
+      <p><strong>Problem:</strong> Heavy PNG/JPEG files slow mobile pages and leak camera metadata. <strong>Solution:</strong> Resizes pictures in your browser, steps down quality to 25% and then scales canvas dimensions if still over your KB goal, removes EXIF tags, and writes clear filenames and alt text. <strong>Output:</strong> Before/after previews, 1-click downloads, spreadsheets, PDFs, and <code>cr_handoff_v1</code> JSON.</p>
+    </details>
+    <details id="quickstart-accordion" class="acc">
+      <summary>📘 Quick Start: How to Run a Free ConvRank Image Studio Audit</summary>
+      <ol>
+        <li><strong>Drop or Load Sample:</strong> Add PNG, JPG, SVG, or WebP files—or keep the sample set.</li>
+        <li><strong>Scan &amp; Compare:</strong> Pick your size limit and enable auto-fit, click <em>Validate &amp; Sync / Analyze</em>, and drag the slider.</li>
+        <li><strong>Save Results:</strong> Download each image or export your audit table.</li>
+      </ol>
+    </details>
+  </section>
+
+  <div id="app-progress-wrap" aria-live="polite">
+    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700">
+      <span id="prog-label">Scanning &amp; compressing locally...</span>
+      <span id="prog-pct" class="tabular">0%</span>
+    </div>
+    <div class="prog-bar"><div id="app-progress"></div></div>
+    <div class="stepper" id="scan-stepper">
+      <span data-step="0">1. Resize</span>
+      <span data-step="1">2. Strip EXIF</span>
+      <span data-step="2">3. Auto-Fit KB &amp; Scale</span>
+      <span data-step="3">4. SEO Alt &amp; Audit</span>
+    </div>
+  </div>
+
+  <div id="scan-complete-popup" class="cr-banner cr-banner--ok" role="status">
+    <span id="banner-msg">Ready. Sample photos loaded locally—nothing was uploaded.</span>
+    <button type="button" class="btn btn--sm" id="banner-close">Dismiss</button>
+  </div>
+
+  <section class="panel" aria-label="Image compression controls">
+    <div class="ctrl-grid">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload image files">
+        <strong style="font-size:15px">Drop Photos Here (PNG, JPG, SVG, WebP)</strong>
+        <span style="font-size:12px;color:var(--cr-muted)">Runs inside your browser • Zero uploads • Privacy metadata removed</span>
+        <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/avif" multiple hidden>
+        <button type="button" class="btn btn--sm btn--primary" id="btn-browse">Choose Images</button>
+      </div>
+      <div class="opts-grid">
+        <label class="field">Save Format
+          <select id="opt-fmt">
+            <option value="image/webp">WebP (Works Almost Everywhere)</option>
+            <option value="image/avif">AVIF (Smallest, Auto-Fallback)</option>
+            <option value="image/jpeg">JPEG (Clean Photo)</option>
+            <option value="image/png">PNG (Sharp Graphics)</option>
+          </select>
+        </label>
+        <label class="field">Max Width (px)
+          <select id="opt-width">
+            <option value="1440">1440px (Desktop Banner)</option>
+            <option value="768">768px (Tablet)</option>
+            <option value="390">390px (Phone Speed)</option>
+            <option value="0">Keep Original Size</option>
+          </select>
+        </label>
+        <label class="field">Start Quality: <strong id="opt-q-val" class="tabular">78%</strong>
+          <input id="opt-q" type="range" min="20" max="98" value="78">
+        </label>
+        <label class="field">Size Goal (KB)
+          <input id="opt-target-kb" type="number" min="10" max="2000" value="100" class="tabular">
+        </label>
+        <label class="field" style="grid-column:1/-1">Page Topic (helps name files &amp; alt text)
+          <input id="opt-kw" type="text" placeholder="e.g., kitchen floor coatings, espresso maker" value="technical seo audit dashboard">
+        </label>
+        <label class="chk-row">
+          <input id="opt-autofit" type="checkbox" checked>
+          <span>Auto-step quality down (25% floor), then scale dimensions down (320px min width) to hit Size Goal</span>
+        </label>
+        <label class="chk-row">
+          <input id="opt-exif" type="checkbox" checked>
+          <span>Remove hidden GPS &amp; camera info on export</span>
+        </label>
+      </div>
+    </div>
+
+    <details class="sitemap-box" id="sitemap-drawer">
+      <summary style="cursor:pointer;font-weight:700;font-size:13px">🗺️ Optional Sitemap Image Audit (Paste XML/URLs • Flags Unverified Inlinks)</summary>
+      <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+        <textarea id="sitemap-input" placeholder="Paste sitemap URLs or <url><loc>...</loc><image:loc>...</image:loc></url> XML snippets..."></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="btn btn--sm btn--primary" id="btn-sitemap-parse">Parse Sitemap Entries</button>
+          <span style="font-size:12px;color:var(--cr-muted)">Sitemap-only imports are tagged <strong>Unverified Inlinks</strong> until crawled.</span>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="cr-kpis" aria-label="Compression KPIs">
+    <div class="kpi"><div class="kpi-label">Items</div><div class="kpi-val tabular" id="kpi-count">0</div><div class="kpi-sub" id="kpi-window">Window: 0 / 0</div></div>
+    <div class="kpi"><div class="kpi-label">Before Size</div><div class="kpi-val tabular" id="kpi-orig">0 KB</div><div class="kpi-sub">Original weight</div></div>
+    <div class="kpi"><div class="kpi-label">After Size</div><div class="kpi-val tabular" id="kpi-opt">0 KB</div><div class="kpi-sub" id="kpi-saved">0% saved</div></div>
+    <div class="kpi"><div class="kpi-label">Fast Enough</div><div class="kpi-val tabular" id="kpi-pass">0</div><div class="kpi-sub" id="kpi-target-lbl">≤ 100 KB goal</div></div>
+    <div class="kpi"><div class="kpi-label">Privacy Clean</div><div class="kpi-val tabular" id="kpi-exif">0</div><div class="kpi-sub">Metadata stripped</div></div>
+  </section>
+
+  <div class="filter-bar">
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="btn btn--sm" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="btn btn--sm" data-filter="pass" aria-pressed="false">Under Goal</button>
+      <button type="button" class="btn btn--sm" data-filter="warn" aria-pressed="false">Over Goal</button>
+      <button type="button" class="btn btn--sm" data-filter="sitemap" aria-pressed="false">Sitemap / Unverified Inlinks</button>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="btn btn--sm" id="btn-undo" disabled>Undo</button>
+      <button type="button" class="btn btn--sm" id="btn-redo" disabled>Redo</button>
+      <button type="button" class="btn btn--sm" id="btn-copy-alt">Copy Image Tags</button>
+    </div>
+  </div>
+
+  <section id="workspace" aria-label="Optimization workspace"></section>
+
+  <h2 class="sec-title">ConvRank vs. Paid SaaS</h2>
+  <div class="tbl-wrap">
+    <table class="cr-table">
+      <thead><tr><th>Feature</th><th>ConvRank Image Studio</th><th>TinyPNG / ShortPixel / Kraken.io</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Price</strong></td><td><span class="badge badge--ok">$0 Free • Unlocked</span></td><td>$0.009/img or $9–$9.99+/mo</td></tr>
+        <tr><td><strong>Privacy / Uploads</strong></td><td>Browser Canvas (No Uploads)</td><td>Cloud API uploads required</td></tr>
+        <tr><td><strong>EXIF GPS Scrubbing</strong></td><td>Built-in automatic purge</td><td>Paid tier or manual toggle</td></tr>
+        <tr><td><strong>SEO Filename &amp; Alt Text</strong></td><td>Included + Bulk Sheet Editor</td><td>Not included</td></tr>
+        <tr><td><strong>Best For</strong></td><td>SEOs, devs &amp; privacy-first publishers</td><td>Background queues of 50,000+ photos</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sec-title">Frequently Asked Questions</h2>
+  <section id="faq-grid" class="faq-grid" aria-label="FAQs"></section>
+
+  <h2 class="sec-title">Related ConvRank SEO Tools</h2>
+  <section id="related-apps" class="rel-grid" aria-label="Related apps">
+    <a class="rel-card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator"><strong>LLM Citation &amp; llms.txt Generator</strong><span>Build AI-ready llms.txt manifests for crawlers.</span></a>
+    <a class="rel-card" href="https://www.convrank.com/product-category-schema-auto-fixer"><strong>Product Category Schema Auto-Fixer</strong><span>Validate and fix JSON-LD structured data.</span></a>
+    <a class="rel-card" href="https://www.convrank.com/convrank-gsc-regex-audit-studio"><strong>GSC Regex Audit Studio</strong><span>Filter Search Console queries with regex.</span></a>
+    <a class="rel-card" href="https://www.convrank.com/screaming-frog-regex-studio"><strong>Screaming Frog Regex Studio</strong><span>Custom extraction &amp; crawl filter patterns.</span></a>
+  </section>
+</main>
+
+<footer id="app-footer">
+  <div class="ftr-inner">
+    <span><strong>Privacy:</strong> Client-side execution. No images or API keys leave your browser.</span>
+    <span>Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> • <a href="https://www.convrank.com/" target="_blank" rel="noopener">ConvRank.com</a></span>
+    <span id="ftr-status" class="tabular">Status: Ready • WEB-095 v3.3.0</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  const STORAGE_KEY = 'cr_web_095_v1';
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const FAQS = [
+    ["Are my images uploaded to any server?","No. All resizing, WebP/AVIF encoding, EXIF stripping, and SEO alt-text generation run locally in your browser using the HTML5 Canvas API."],
+    ["How does WebP/AVIF compression improve LCP?","Modern formats like WebP and AVIF typically reduce file size by 40% to 80% compared to uncompressed PNG/JPEG files, helping hero images load well under the 2.5s Core Web Vitals LCP threshold."],
+    ["Does this tool actually strip EXIF GPS metadata?","Yes. Redrawing an image onto an HTML5 Canvas and re-encoding it drops embedded EXIF camera serials, timestamps, and GPS coordinates."],
+    ["What if my browser does not support AVIF encoding?","Most modern browsers encode WebP natively; if AVIF encoding is unsupported, ConvRank automatically falls back to WebP and flags it."],
+    ["Is ConvRank Image Studio really free with no limits?","Yes. This is the unlocked $0 Free Online edition with zero ads, paywalls, credit limits, or server upload quotas."],
+    ["What file sizes should I target for mobile SEO?","Target under 100KB for hero images and under 50KB for thumbnails sized to 390px mobile, 768px tablet, or 1440px desktop."],
+    ["Can I edit SEO alt text in bulk?","Yes. Switch to Sheet or Split View to edit inline, paste TSV/CSV rows, and use Undo/Redo."],
+    ["How are SEO filenames generated?","The optimizer blends your topic keyword with cleaned image names into lowercase hyphenated slugs."],
+    ["What export formats are supported?","Download compressed images individually or export logs as Excel (.xls/.xlsx-ready), CSV, Word, Print PDF, or cr_handoff_v1 JSON."],
+    ["Can I import XML sitemaps to check image SEO?","Yes. Paste sitemap URLs or XML in the Sitemap Import drawer to bucket entries and flag Unverified Inlinks."]
+  ];
+
+  let state = { items: [], view: 'analyzer', filter: 'all', theme: 'slate' };
+  let undoStack = [], redoStack = [];
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const slugify = s => String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'') || 'optimized-image';
+  const extOf = mime => ({'image/webp':'webp','image/avif':'avif','image/jpeg':'jpg','image/png':'png'}[mime]||'webp');
+  const fmtKB = b => (b/1024).toFixed(1) + ' KB';
+
+  function dataUrlToBlob(dataUrl){
+    const [meta, b64] = dataUrl.split(',');
+    const mime = (meta.match(/data:([^;]+)/)||[])[1] || 'application/octet-stream';
+    const bin = atob(b64||'');
+    const arr = new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], {type:mime});
+  }
+  function pushHistory(){
+    undoStack.push(JSON.stringify(state.items.map(({dataUrl,origDataUrl,...r})=>r)));
+    if(undoStack.length > 20) undoStack.shift();
+    redoStack = []; updateHistoryBtns();
+  }
+  function updateHistoryBtns(){ $('#btn-undo').disabled = !undoStack.length; $('#btn-redo').disabled = !redoStack.length; }
+  function saveState(){ try { localStorage.setItem(STORAGE_KEY, JSON.stringify({theme:state.theme, view:state.view})); } catch(e){} }
+  function loadState(){
+    try {
+      const d = JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+      if(d && d.theme) setTheme(d.theme);
+      if(d && d.view){ state.view = d.view; $$('.seg button').forEach(x=>x.setAttribute('aria-pressed', String(x.dataset.view===d.view))); }
+    } catch(e){}
+  }
+  function setTheme(t){ state.theme = t; document.documentElement.setAttribute('data-theme', t); $('#theme-sel').value = t; saveState(); }
+  function showBanner(msg, type='ok'){ const b = $('#scan-complete-popup'); b.className = 'cr-banner show cr-banner--' + type; $('#banner-msg').textContent = msg; }
+  function setStatus(txt){ $('#status-text').textContent = txt; $('#ftr-status').textContent = `Status: ${txt} • WEB-095 v3.3.0`; }
+  function makeSeoName(origName, kw, mime, idx){
+    const base = slugify(origName.replace(/\.[^.]+$/,''));
+    const k = slugify(kw);
+    const stem = k && !base.includes(k.split('-')[0]) ? `${k}-${base}` : base;
+    return `${stem.slice(0,58)}-${idx+1}.${extOf(mime)}`;
+  }
+  function makeAltText(origName, kw){
+    const clean = origName.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').trim();
+    const k = (kw||'').trim();
+    return (k ? `${k} — ${clean}` : clean).replace(/\s+/g,' ').trim();
+  }
+
+  function encodeCanvas(source, outW, outH, reqMime, startQ, targetBytes, autoFit){
+    const floorQ = 0.25, minW = 320;
+    let curW = Math.max(1, outW), curH = Math.max(1, outH);
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    const draw = (w, h) => { canvas.width = w; canvas.height = h; ctx.clearRect(0, 0, w, h); ctx.drawImage(source, 0, 0, w, h); };
+    draw(curW, curH);
+
+    let q = Math.max(floorQ, Math.min(0.98, startQ));
+    let actualMime = reqMime;
+    let dataUrl = canvas.toDataURL(actualMime, q);
+    if(reqMime === 'image/avif' && !dataUrl.startsWith('data:image/avif')){
+      actualMime = 'image/webp';
+      dataUrl = canvas.toDataURL(actualMime, q);
+    }
+    const estBytes = url => Math.round((url.split(',')[1]||'').length * 0.75);
+    let bytes = estBytes(dataUrl);
+    let qSteps = 0, dimSteps = 0;
+
+    if(autoFit && actualMime !== 'image/png' && targetBytes > 0){
+      while(bytes > targetBytes && q > floorQ && qSteps < 14){
+        q = Math.max(floorQ, +(q - 0.06).toFixed(2));
+        const nextUrl = canvas.toDataURL(actualMime, q);
+        const nextBytes = estBytes(nextUrl);
+        if(nextBytes >= bytes && q === floorQ) break;
+        dataUrl = nextUrl; bytes = nextBytes; qSteps++;
+      }
+      while(bytes > targetBytes && curW > minW && dimSteps < 10){
+        const nextW = Math.max(minW, Math.round(curW * 0.85));
+        if(nextW >= curW) break;
+        const nextH = Math.max(1, Math.round(curH * (nextW / curW)));
+        draw(nextW, nextH);
+        const nextUrl = canvas.toDataURL(actualMime, q);
+        const nextBytes = estBytes(nextUrl);
+        if(nextBytes >= bytes && nextW === minW) break;
+        curW = nextW; curH = nextH; dataUrl = nextUrl; bytes = nextBytes; dimSteps++;
+      }
+    }
+
+    const parts = [];
+    if(reqMime === 'image/avif' && actualMime === 'image/webp') parts.push('AVIF fallback → WebP');
+    if(qSteps > 0) parts.push(`Q ${Math.round(q*100)}% (${qSteps} steps)`);
+    if(dimSteps > 0) parts.push(`scaled ${curW}×${curH} (${dimSteps} dim steps)`);
+    if(actualMime === 'image/png' && autoFit && bytes > targetBytes) parts.push('PNG lossless (no step)');
+    return { dataUrl, actualMime, outW: curW, outH: curH, bytes, usedQ: Math.round(q*100), dimSteps, note: parts.join(' • ') || `OK @ ${Math.round(q*100)}%` };
+  }
+
+  function getOpts(){
+    return {
+      fmt: $('#opt-fmt').value,
+      maxW: Number($('#opt-width').value)||0,
+      q: Number($('#opt-q').value)/100,
+      targetBytes: Math.max(10, Number($('#opt-target-kb').value)||100) * 1024,
+      autoFit: $('#opt-autofit').checked,
+      exif: $('#opt-exif').checked,
+      kw: $('#opt-kw').value
+    };
+  }
+
+  function buildSampleItems(){
+    const o = getOpts();
+    const samples = [
+      { name:'hero-banner-raw.png', w:1920, h:1080, origBytes:640000, label:'Hero Banner', c1:'#0284c7', c2:'#0f172a' },
+      { name:'core-web-vitals-chart.jpg', w:1200, h:800, origBytes:320000, label:'LCP Chart', c1:'#16a34a', c2:'#1e293b' },
+      { name:'product-feature-shot.png', w:1600, h:1000, origBytes:480000, label:'Product Shot', c1:'#7c3aed', c2:'#0f172a' }
+    ];
+    return samples.map((s, idx) => {
+      const c = document.createElement('canvas'); c.width = 640; c.height = 360;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0,0,640,360); g.addColorStop(0, s.c1); g.addColorStop(1, s.c2);
+      ctx.fillStyle = g; ctx.fillRect(0,0,640,360);
+      ctx.fillStyle = 'rgba(255,255,255,.16)'; ctx.fillRect(36,36,568,288);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 34px system-ui,sans-serif'; ctx.fillText(s.label, 64, 165);
+      ctx.font = '18px system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillText(`${s.w}×${s.h}px • Sample`, 64, 210);
+      const origDataUrl = c.toDataURL('image/png');
+      const initW = (o.maxW > 0 && s.w > o.maxW) ? o.maxW : s.w;
+      const initH = Math.round(s.h * (initW / s.w));
+      const enc = encodeCanvas(c, initW, initH, o.fmt, o.q, o.targetBytes, o.autoFit);
+      return {
+        id:'smp-'+(idx+1), source:'sample', linkStatus:'Verified Local', origName:s.name,
+        seoName:makeSeoName(s.name, o.kw, enc.actualMime, idx), alt:makeAltText(s.name, o.kw),
+        origW:s.w, origH:s.h, outW:enc.outW, outH:enc.outH, origBytes:s.origBytes, optBytes:enc.bytes,
+        usedQ:enc.usedQ, mime:enc.actualMime, exifStripped:o.exif, note:enc.note, origDataUrl, dataUrl:enc.dataUrl
+      };
+    });
+  }
+
+  function compressFile(file, idx){
+    const o = getOpts();
+    return new Promise(resolve => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const origDataUrl = reader.result, img = new Image();
+        img.onload = () => {
+          const initW = (o.maxW > 0 && img.width > o.maxW) ? o.maxW : img.width;
+          const initH = Math.round(img.height * (initW / img.width));
+          const enc = encodeCanvas(img, initW, initH, o.fmt, o.q, o.targetBytes, o.autoFit);
+          resolve({
+            id:'img-'+Date.now()+'-'+idx, source:'upload', linkStatus:'Verified Local', origName:file.name,
+            seoName:makeSeoName(file.name, o.kw, enc.actualMime, idx), alt:makeAltText(file.name, o.kw),
+            origW:img.width, origH:img.height, outW:enc.outW, outH:enc.outH, origBytes:file.size, optBytes:enc.bytes,
+            usedQ:enc.usedQ, mime:enc.actualMime, exifStripped:o.exif, note:enc.note, origDataUrl, dataUrl:enc.dataUrl
+          });
+        };
+        img.onerror = () => resolve(null);
+        img.src = origDataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function reEncodeExisting(){
+    const o = getOpts();
+    return Promise.all(state.items.map((it, idx) => {
+      it.seoName = makeSeoName(it.origName, o.kw, o.fmt, idx);
+      it.alt = makeAltText(it.origName, o.kw);
+      it.exifStripped = o.exif;
+      if(!it.origDataUrl) return Promise.resolve();
+      return new Promise(res => {
+        const img = new Image();
+        img.onload = () => {
+          const initW = (o.maxW > 0 && img.width > o.maxW) ? o.maxW : img.width;
+          const initH = Math.round(img.height * (initW / img.width));
+          const enc = encodeCanvas(img, initW, initH, o.fmt, o.q, o.targetBytes, o.autoFit);
+          Object.assign(it, {outW:enc.outW, outH:enc.outH, optBytes:enc.bytes, usedQ:enc.usedQ, mime:enc.actualMime, dataUrl:enc.dataUrl, note:enc.note});
+          res();
+        };
+        img.onerror = res;
+        img.src = it.origDataUrl;
+      });
+    }));
+  }
+
+  function runScan(label, cb){
+    const wrap = $('#app-progress-wrap'), bar = $('#app-progress'), pct = $('#prog-pct'), steps = $$('#scan-stepper span');
+    $('#prog-label').textContent = label || 'Scanning & compressing locally...';
+    wrap.classList.add('show'); setStatus('Scanning...');
+    let p = 0;
+    const t = setInterval(()=>{
+      p = Math.min(100, p + 10);
+      bar.style.width = p + '%'; pct.textContent = p + '%';
+      const activeIdx = Math.min(3, Math.floor((p-1)/25));
+      steps.forEach((s,i)=>s.classList.toggle('active', i <= activeIdx));
+      if(p >= 100){ clearInterval(t); setTimeout(()=>{ wrap.classList.remove('show'); bar.style.width='0%'; if(cb) cb(); }, 100); }
+    }, 95);
+  }
+
+  function getFiltered(){
+    const target = (Number($('#opt-target-kb').value)||100) * 1024;
+    if(state.filter === 'pass') return state.items.filter(i => i.source !== 'sitemap' && i.optBytes <= target);
+    if(state.filter === 'warn') return state.items.filter(i => i.source !== 'sitemap' && i.optBytes > target);
+    if(state.filter === 'sitemap') return state.items.filter(i => i.source === 'sitemap');
+    return state.items;
+  }
+
+  function renderKPIs(filtered){
+    const targetBytes = (Number($('#opt-target-kb').value)||100) * 1024;
+    const media = state.items.filter(i => i.source !== 'sitemap');
+    const orig = media.reduce((a,b)=>a+b.origBytes,0), opt = media.reduce((a,b)=>a+b.optBytes,0);
+    const saved = orig > 0 ? Math.round((1 - opt/orig)*100) : 0;
+    $('#kpi-count').textContent = state.items.length;
+    $('#kpi-window').textContent = `Window: ${filtered.length} / ${state.items.length}`;
+    $('#kpi-orig').textContent = fmtKB(orig);
+    $('#kpi-opt').textContent = fmtKB(opt);
+    $('#kpi-saved').textContent = `${saved}% saved`;
+    $('#kpi-pass').textContent = media.filter(i => i.optBytes <= targetBytes).length;
+    $('#kpi-target-lbl').textContent = `≤ ${$('#opt-target-kb').value} KB goal`;
+    $('#kpi-exif').textContent = media.filter(i => i.exifStripped).length;
+  }
+
+  function renderCards(list){
+    const targetBytes = (Number($('#opt-target-kb').value)||100) * 1024;
+    if(!list.length) return `<div class="panel" style="text-align:center;color:var(--cr-muted)">No items match this filter. Drop photos, paste a sitemap, or click <strong>Load Sample Data</strong>.</div>`;
+    return `<div class="cards-grid">${list.map(i => {
+      const isSitemap = i.source === 'sitemap';
+      const pct = i.origBytes ? Math.round((1 - i.optBytes/i.origBytes)*100) : 0;
+      const ok = !isSitemap && i.optBytes <= targetBytes;
+      const beforeSrc = i.origDataUrl || i.dataUrl || '', afterSrc = i.dataUrl || beforeSrc;
+      return `<article class="img-card" data-id="${esc(i.id)}">
+        ${isSitemap
+          ? `<div class="cmp-wrap" style="height:96px;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center"><span class="badge badge--warn">Unverified Inlinks • Sitemap Entry</span></div>`
+          : `<div class="cmp-wrap" style="--pos:50%">
+              ${afterSrc ? `<img class="cmp-img" src="${afterSrc}" alt="${esc(i.alt)} (After)">` : ''}
+              ${beforeSrc ? `<img class="cmp-img cmp-before" src="${beforeSrc}" alt="${esc(i.alt)} (Before)">` : ''}
+              <span class="cmp-tag cmp-tag--l">Before ${fmtKB(i.origBytes)}</span>
+              <span class="cmp-tag cmp-tag--r">After ${fmtKB(i.optBytes)} • Q${i.usedQ||78}%</span>
+              <div class="cmp-handle" aria-hidden="true"><div class="cmp-knob">⇄</div></div>
+              <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after for ${esc(i.origName)}">
+            </div>`}
+        <div class="img-body">
+          <div class="img-stats">
+            <span class="badge ${isSitemap?'badge--warn':(ok?'badge--ok':'badge--warn')}">${isSitemap?'Unverified Inlinks':(ok?'Under Goal':'Over Goal')}</span>
+            <span class="badge tabular">${isSitemap?'Sitemap Audit':`${fmtKB(i.origBytes)} → ${fmtKB(i.optBytes)} (${pct>0?'-'+pct+'%':pct+'%'})`}</span>
+          </div>
+          <div style="font-size:11px;color:var(--cr-muted)">${esc(i.origName)} • ${isSitemap?'URL Bucket':`${i.outW}×${i.outH}px • ${esc(i.note)}`}</div>
+          <label class="field">Clean File Name <input type="text" data-field="seoName" data-id="${esc(i.id)}" value="${esc(i.seoName)}"></label>
+          <label class="field">Alt Text (Screen Readers &amp; SEO) <input type="text" data-field="alt" data-id="${esc(i.id)}" value="${esc(i.alt)}"></label>
+          <div style="display:flex;gap:6px">
+            ${isSitemap ? '' : `<button type="button" class="btn btn--sm btn--primary" data-dl="${esc(i.id)}" style="flex:1">Download ${extOf(i.mime).toUpperCase()}</button>`}
+            <button type="button" class="btn btn--sm" data-rm="${esc(i.id)}" aria-label="Remove">✕</button>
+          </div>
+        </div>
+      </article>`;
+    }).join('')}</div>`;
+  }
+
+  function renderTable(list){
+    const targetBytes = (Number($('#opt-target-kb').value)||100) * 1024;
+    return `<div class="tbl-wrap"><table class="cr-table" id="data-table">
+      <thead><tr><th>Source</th><th>Clean File Name</th><th>Alt Text</th><th>Size / Quality</th><th>Before</th><th>After</th><th>Status</th></tr></thead>
+      <tbody>${list.length ? list.map(i => {
+        const isSitemap = i.source === 'sitemap', ok = !isSitemap && i.optBytes <= targetBytes;
+        return `<tr>
+          <td>${esc(i.origName)}</td>
+          <td><input type="text" data-field="seoName" data-id="${esc(i.id)}" value="${esc(i.seoName)}"></td>
+          <td><input type="text" data-field="alt" data-id="${esc(i.id)}" value="${esc(i.alt)}"></td>
+          <td class="tabular">${isSitemap?'Unverified Inlinks':`${i.outW}×${i.outH} • Q${i.usedQ||78}%`}</td>
+          <td class="tabular">${isSitemap?'—':fmtKB(i.origBytes)}</td>
+          <td class="tabular">${isSitemap?'—':fmtKB(i.optBytes)}</td>
+          <td><span class="badge ${isSitemap?'badge--warn':(ok?'badge--ok':'badge--warn')}">${isSitemap?'Unverified Inlinks':(ok?'Under Goal':'Over Goal')}</span></td>
+        </tr>`;
+      }).join('') : `<tr><td colspan="7" style="text-align:center;color:var(--cr-muted)">No rows to display.</td></tr>`}</tbody>
+    </table></div>`;
+  }
+
+  function render(){
+    const list = getFiltered(); renderKPIs(list);
+    const ws = $('#workspace');
+    ws.innerHTML = state.view === 'analyzer' ? renderCards(list) : state.view === 'sheet' ? renderTable(list) : `<div class="view-split">${renderCards(list)}${renderTable(list)}</div>`;
+    saveState();
+  }
+
+  function downloadBlob(blob, filename){
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 250);
+  }
+  function csvCell(v){ let s = String(v ?? ''); if(/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g,'""') + '"'; }
+  function exportData(){
+    const fmt = $('#export-fmt').value;
+    if(fmt === 'pdf'){ window.print(); return; }
+    if(!state.items.length){ showBanner('No items to export.','warn'); return; }
+    const headers = ['Source','Clean File Name','Alt Text','Width','Height','Before KB','After KB','Quality %','Link Status','Note'];
+    const rows = state.items.map(i=>[i.origName,i.seoName,i.alt,i.outW||'',i.outH||'',i.source==='sitemap'?'':(i.origBytes/1024).toFixed(1),i.source==='sitemap'?'':(i.optBytes/1024).toFixed(1),i.usedQ||'',i.linkStatus,i.note]);
+    if(fmt === 'csv') downloadBlob(new Blob(['\uFEFF'+[headers.map(csvCell).join(','),...rows.map(r=>r.map(csvCell).join(','))].join('\r\n')],{type:'text/csv;charset=utf-8'}), 'convrank-image-studio-report.csv');
+    else if(fmt === 'json') downloadBlob(new Blob([JSON.stringify({schema:'cr_handoff_v1',tool:'WEB-095',version:'3.3.0',exportedAt:new Date().toISOString(),items:state.items.map(({dataUrl,origDataUrl,...rest})=>rest)},null,2)],{type:'application/json'}), 'convrank-image-studio-handoff.json');
+    else if(fmt === 'xlsx') downloadBlob(new Blob([`<html><head><meta charset="utf-8"><\/head><body><table border="1"><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></body></html>`],{type:'application/vnd.ms-excel'}), 'convrank-image-studio-report.xls');
+    else if(fmt === 'docx') downloadBlob(new Blob([`<html><head><meta charset="utf-8"><\/head><body><h1>ConvRank Image Studio Report</h1><table border="1" cellpadding="6"><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></body></html>`],{type:'application/msword'}), 'convrank-image-studio-report.doc');
+    showBanner(`Exported ${state.items.length} item(s) as ${fmt.toUpperCase()}.`, 'ok');
+  }
+
+  function parseSitemap(){
+    const raw = ($('#sitemap-input').value||'').trim();
+    if(!raw){ showBanner('Paste XML sitemap content or URLs first.','warn'); return; }
+    const locs = Array.from(raw.matchAll(/<(?:image:loc|loc)>([^<]+)<\/(?:image:loc|loc)>/gi)).map(m=>m[1].trim());
+    const urls = locs.length ? locs : raw.split(/\r?\n/).map(s=>s.trim()).filter(u=>/^https?:\/\//i.test(u));
+    if(!urls.length){ showBanner('No valid URLs found in sitemap input.','warn'); return; }
+    pushHistory();
+    const kw = $('#opt-kw').value;
+    const entries = urls.slice(0,50).map((u,i)=>{
+      const tail = u.split('/').pop().split('?')[0] || `page-${i+1}`;
+      return { id:'sm-'+Date.now()+'-'+i, source:'sitemap', linkStatus:'Unverified Inlinks', origName:u, seoName:slugify(tail)+'.webp', alt:makeAltText(tail,kw), origW:0, origH:0, outW:0, outH:0, origBytes:0, optBytes:0, usedQ:0, mime:'image/webp', exifStripped:true, note:'Unverified Inlinks (sitemap import)', origDataUrl:'', dataUrl:'' };
+    });
+    state.items = [...entries, ...state.items]; render();
+    showBanner(`Imported ${entries.length} sitemap entry(s) tagged Unverified Inlinks.`, 'ok');
+  }
+
+  $('#faq-grid').innerHTML = FAQS.map(([q,a])=>`<details class="acc"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  $('#theme-sel').addEventListener('change', e => setTheme(e.target.value));
+  $('#opt-q').addEventListener('input', e => { $('#opt-q-val').textContent = e.target.value + '%'; });
+  $('#banner-close').addEventListener('click', () => $('#scan-complete-popup').classList.remove('show'));
+  $('#btn-browse').addEventListener('click', () => $('#file-input').click());
+  $('#dropzone').addEventListener('click', e => { if(e.target.id === 'dropzone') $('#file-input').click(); });
+  $('#dropzone').addEventListener('dragover', e => { e.preventDefault(); $('#dropzone').classList.add('drag'); });
+  $('#dropzone').addEventListener('dragleave', () => $('#dropzone').classList.remove('drag'));
+  const handleFiles = files => {
+    const valid = Array.from(files||[]).filter(f=>f.type.startsWith('image/'));
+    if(!valid.length){ showBanner('Please select PNG, JPG, SVG, or WebP images.','warn'); return; }
+    pushHistory();
+    runScan(`Auto-fitting ${valid.length} image(s) under ${$('#opt-target-kb').value} KB...`, async ()=>{
+      const res = (await Promise.all(valid.map((f,i)=>compressFile(f, state.items.length+i)))).filter(Boolean);
+      state.items = [...res, ...state.items]; setStatus('Ready'); render();
+      showBanner(`Compressed ${res.length} image(s) with quality + dimension auto-fit.`, 'ok');
+    });
+  };
+  $('#dropzone').addEventListener('drop', e => { e.preventDefault(); $('#dropzone').classList.remove('drag'); handleFiles(e.dataTransfer.files); });
+  $('#file-input').addEventListener('change', e => { handleFiles(e.target.files); e.target.value=''; });
+  $('#btn-sitemap-parse').addEventListener('click', parseSitemap);
+  $('#btn-sample').addEventListener('click', () => {
+    pushHistory();
+    runScan('Loading sample photos...', ()=>{ state.items = buildSampleItems(); setStatus('Ready'); render(); showBanner('Loaded 3 sample photos.','ok'); });
+  });
+  $('#btn-analyze').addEventListener('click', () => {
+    runScan('Auto-stepping quality & dimensions to hit KB goal...', async ()=>{
+      await reEncodeExisting(); setStatus('Ready'); render();
+      showBanner(`Re-encoded ${state.items.length} item(s) against ≤${$('#opt-target-kb').value} KB goal.`, 'ok');
+    });
+  });
+  $('#btn-reset').addEventListener('click', () => { pushHistory(); state.items = []; render(); showBanner('Workspace cleared.','warn'); });
+  $('#btn-download').addEventListener('click', exportData);
+  $('#btn-copy-alt').addEventListener('click', () => {
+    const html = state.items.filter(i=>i.source!=='sitemap').map(i => `<img src="/images/${i.seoName}" alt="${i.alt}" width="${i.outW}" height="${i.outH}" loading="lazy">`).join('\n');
+    if(!html){ showBanner('No image tags to copy.','warn'); return; }
+    navigator.clipboard?.writeText(html).then(()=>showBanner('Copied clean <img> tags.','ok')).catch(()=>showBanner('Copy blocked — use Sheet view.','warn'));
+  });
+  $('#cr-share-btn').addEventListener('click', () => { navigator.clipboard?.writeText(location.href).then(()=>showBanner('Link copied.','ok')).catch(()=>showBanner(location.href,'ok')); });
+  $$('.seg button').forEach(b => b.addEventListener('click', () => { state.view = b.dataset.view; $$('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); render(); }));
+  $$('[data-filter]').forEach(b => b.addEventListener('click', () => { state.filter = b.dataset.filter; $$('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); render(); }));
+  $('#btn-undo').addEventListener('click', () => {
+    if(!undoStack.length) return;
+    redoStack.push(JSON.stringify(state.items.map(({dataUrl,origDataUrl,...r})=>r)));
+    const prev = JSON.parse(undoStack.pop()), map = new Map(state.items.map(i=>[i.id,i]));
+    state.items = prev.map(p=>({...map.get(p.id),...p})); updateHistoryBtns(); render();
+  });
+  $('#btn-redo').addEventListener('click', () => {
+    if(!redoStack.length) return;
+    undoStack.push(JSON.stringify(state.items.map(({dataUrl,origDataUrl,...r})=>r)));
+    const next = JSON.parse(redoStack.pop()), map = new Map(state.items.map(i=>[i.id,i]));
+    state.items = next.map(p=>({...map.get(p.id),...p})); updateHistoryBtns(); render();
+  });
+  $('#workspace').addEventListener('input', e => {
+    if(e.target.classList.contains('cmp-range')){ e.target.closest('.cmp-wrap').style.setProperty('--pos', e.target.value + '%'); return; }
+    const { id, field } = e.target.dataset, item = state.items.find(x => x.id === id);
+    if(item && field) item[field] = e.target.value;
+  });
+  $('#workspace').addEventListener('click', e => {
+    const dl = e.target.dataset.dl, rm = e.target.dataset.rm;
+    if(dl){ const it = state.items.find(x => x.id === dl); if(it?.dataUrl){ downloadBlob(dataUrlToBlob(it.dataUrl), it.seoName); showBanner(`Downloaded ${it.seoName}`,'ok'); } }
+    else if(rm){ pushHistory(); state.items = state.items.filter(x => x.id !== rm); render(); }
+  });
+  document.addEventListener('paste', e => {
+    if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    const txt = (e.clipboardData||window.clipboardData)?.getData('text') || '';
+    if(!txt.includes('\t')) return;
+    pushHistory();
+    txt.trim().split(/\r?\n/).forEach((ln, idx) => { const [seoName, alt] = ln.split('\t'); if(state.items[idx]){ if(seoName) state.items[idx].seoName = seoName.trim(); if(alt) state.items[idx].alt = alt.trim(); } });
+    render(); showBanner('Pasted clipboard rows.','ok');
+  });
+
+  window.addEventListener('message', e => { if(e.data?.type === 'convrank:theme' && ['slate','graphite','light'].includes(e.data.theme)) setTheme(e.data.theme); });
+  try {
+    parent.postMessage({type:'convrank:ready', id:'WEB-095', version:'3.3.0'}, '*');
+    if(window.ResizeObserver) new ResizeObserver(()=>parent.postMessage({type:'convrank:resize', height:Math.max(760, document.documentElement.scrollHeight)}, '*')).observe(document.body);
+  } catch(e){}
+
+  loadState(); state.items = buildSampleItems(); render();
+})();
+</script>
+</body>
+</html>

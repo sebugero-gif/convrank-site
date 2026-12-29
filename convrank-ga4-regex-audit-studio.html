@@ -3,360 +3,296 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ConvRank GA4 Regex Audit Studio — Free RE2 Audit Guide</title>
+<meta name="description" content="Alternative to Supermetrics &amp; BigQuery. Master GA4 landing page regex auditing, RE2 rules, Looker Studio formulas, and conversion-leak triage.">
 <meta name="robots" content="index, follow">
-<title>ConvRank GA4 Regex Audit Studio — Free RE2 &amp; Leak Analysis Guide</title>
-<meta name="description" content="Alternative to Supermetrics &amp; Looker Studio + BigQuery. Learn how to clean GA4 CSVs, apply 33 RE2 regex presets, and triage conversion leaks client-side.">
 <link rel="canonical" href="https://www.convrank.com/convrank-ga4-regex-audit-studio">
-<link rel="icon" type="image/x-icon" href="https://www.convrank.com/assets/brand/convrank-logo.ico">
-<link rel="icon" type="image/svg+xml" href="https://www.convrank.com/assets/brand/convrank-logo.svg">
-<link rel="apple-touch-icon" href="https://www.convrank.com/assets/brand/convrank-logo.png">
+<link rel="icon" type="image/x-icon" href="https://www.convrank.com/convrank-logo.ico">
+<link rel="icon" type="image/svg+xml" href="https://www.convrank.com/convrank-logo.svg">
+<link rel="apple-touch-icon" href="https://www.convrank.com/convrank-logo.png">
 <meta property="og:type" content="article">
-<meta property="og:title" content="ConvRank GA4 Regex Audit Studio — Free RE2 &amp; Leak Analysis Guide">
-<meta property="og:description" content="Alternative to Supermetrics &amp; Looker Studio + BigQuery. Spot GA4 conversion leaks with 33 RE2 presets, period diffing, and Looker Studio formulas.">
+<meta property="og:title" content="ConvRank GA4 Regex Audit Studio — Free RE2 Audit Guide">
+<meta property="og:description" content="Alternative to Supermetrics &amp; BigQuery. Master GA4 landing page regex auditing, RE2 rules, Looker Studio formulas, and conversion-leak triage.">
 <meta property="og:url" content="https://www.convrank.com/convrank-ga4-regex-audit-studio">
-<meta property="og:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta property="og:image" content="https://www.convrank.com/convrank-logo.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ConvRank GA4 Regex Audit Studio — Free RE2 &amp; Leak Analysis Guide">
-<meta name="twitter:description" content="Alternative to Supermetrics &amp; BigQuery. Clean GA4 CSV headers, validate RE2 regex, and export 3-tab audit reports for free.">
-<meta name="twitter:image" content="https://www.convrank.com/assets/brand/convrank-logo.png">
+<meta name="twitter:title" content="ConvRank GA4 Regex Audit Studio — Free RE2 Audit Guide">
+<meta name="twitter:description" content="Alternative to Supermetrics &amp; BigQuery. Master GA4 landing page regex auditing, RE2 rules, Looker Studio formulas, and conversion-leak triage.">
+<meta name="twitter:image" content="https://www.convrank.com/convrank-logo.png">
 <link rel="stylesheet" href="/shared/layout.css">
-<script type="application/ld+json" id="convrank-schema">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://www.convrank.com/convrank-ga4-regex-audit-studio#app",
-      "name": "ConvRank GA4 Regex Audit Studio",
-      "url": "https://www.convrank.com/convrank-ga4-regex-audit-studio",
-      "applicationCategory": "SEO Software",
-      "applicationSubCategory": "General SEO",
-      "operatingSystem": "Web Browser",
-      "softwareVersion": "v3.3.0",
-      "description": "Free client-side GA4 regex auditing studio with 33 RE2 presets, # comment-row CSV cleaning, period-over-period diffing, clickable visual triage, and Looker Studio formula generation.",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "author": { "@type": "Person", "name": "Carlo G. Sebugero", "url": "https://www.linkedin.com/in/sebugero/" },
-      "publisher": { "@type": "Organization", "name": "ConvRank", "url": "https://www.convrank.com/", "logo": { "@type": "ImageObject", "url": "https://www.convrank.com/assets/brand/convrank-logo.png" } }
-    },
-    {
-      "@type": "Article",
-      "@id": "https://www.convrank.com/convrank-ga4-regex-audit-studio#article",
-      "headline": "ConvRank GA4 Regex Audit Studio",
-      "description": "Alternative to Supermetrics & Looker Studio + BigQuery. Practical guide to cleaning GA4 CSV exports, validating RE2 regex patterns, and triaging landing page conversion leaks.",
-      "mainEntityOfPage": "https://www.convrank.com/convrank-ga4-regex-audit-studio",
-      "datePublished": "2026-12-13",
-      "dateModified": "2026-12-26",
-      "author": { "@type": "Person", "name": "Carlo G. Sebugero", "url": "https://www.linkedin.com/in/sebugero/", "jobTitle": "SEO Project Manager Technical Specialist" },
-      "publisher": { "@type": "Organization", "name": "ConvRank", "url": "https://www.convrank.com/", "logo": { "@type": "ImageObject", "url": "https://www.convrank.com/assets/brand/convrank-logo.png" } },
-      "image": "https://www.convrank.com/assets/brand/convrank-logo.png"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://www.convrank.com/convrank-ga4-regex-audit-studio#breadcrumb",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/" },
-        { "@type": "ListItem", "position": 2, "name": "SEO Software Hub", "item": "https://www.convrank.com/seo-software-hub" },
-        { "@type": "ListItem", "position": 3, "name": "ConvRank GA4 Regex Audit Studio", "item": "https://www.convrank.com/convrank-ga4-regex-audit-studio" }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://www.convrank.com/convrank-ga4-regex-audit-studio#faq",
-      "mainEntity": [
-        { "@type": "Question", "name": "Why does Google Analytics 4 reject certain regex patterns that work in JavaScript or Excel?", "acceptedAnswer": { "@type": "Answer", "text": "GA4 uses the Google RE2 regular expression engine, which intentionally disables backtracking features such as lookaheads, lookbehinds, and backreferences to guarantee linear-time matching and protect report performance." } },
-        { "@type": "Question", "name": "Why is segmenting GA4 landing pages by conversion leak better than checking total sessions alone?", "acceptedAnswer": { "@type": "Answer", "text": "Total sessions mask underperforming money pages. Pairing session volume with engagement rate, key-event rate, and URL parameter hygiene reveals pages that absorb budget or organic clicks without converting." } },
-        { "@type": "Question", "name": "What engagement rate threshold generally signals a GA4 landing page leak?", "acceptedAnswer": { "@type": "Answer", "text": "For commercial or lead-generation landing pages, engagement rates below roughly 35% to 40% typically indicate message mismatch, slow mobile rendering, or tracking parameter bloat splitting session attribution." } },
-        { "@type": "Question", "name": "How do query parameters like ?utm_ or ?gclid skew GA4 landing page reports?", "acceptedAnswer": { "@type": "Answer", "text": "When full query strings remain ungrouped, the same page splits across dozens of rows. That fragments session counts, hides period-over-period trends, and makes high-traffic leaks harder to prioritize." } },
-        { "@type": "Question", "name": "How does the worked example classify a landing page as Fixed versus Regressed?", "acceptedAnswer": { "@type": "Answer", "text": "In a period-over-period comparison, a page with positive session delta and recovered engagement rate above the target threshold is labeled Fixed, whereas a page losing sessions or dropping into a leak bucket is labeled Regressed." } },
-        { "@type": "Question", "name": "Why should Looker Studio CASE WHEN formulas order specific regex rules before broad rules?", "acceptedAnswer": { "@type": "Answer", "text": "Looker Studio evaluates CASE WHEN statements top-to-bottom and returns the first match. Placing parameter-bloat or checkout rules above general blog or catch-all rules prevents misclassifying high-intent URLs." } },
-        { "@type": "Question", "name": "How do WordPress or Shopify trailing slashes affect GA4 regex matching?", "acceptedAnswer": { "@type": "Answer", "text": "Mixed trailing slashes (/pricing vs /pricing/) split rows in GA4. Using optional trailing-slash syntax such as /?$ at the end of path groups keeps both variants unified during audits." } },
-        { "@type": "Question", "name": "What causes HTTP 429 or blocked sitemap fetches during automated URL discovery?", "acceptedAnswer": { "@type": "Answer", "text": "Strict WAF rules, rate limits, or bot-protection layers can block automated sitemap probes. Falling back to direct CSV upload or pasted URL lists lets you finish the audit without losing progress." } },
-        { "@type": "Question", "name": "How are the RE2 presets and thresholds verified before publication?", "acceptedAnswer": { "@type": "Answer", "text": "Carlo G. Sebugero tests each preset against real-world GA4 export schemas, RE2 syntax constraints, and period-over-period sample datasets, reviewing edge cases such as uppercase slugs and multi-language paths." } },
-        { "@type": "Question", "name": "How is ConvRank GA4 Regex Audit Studio an alternative to Supermetrics and Looker Studio + BigQuery?", "acceptedAnswer": { "@type": "Answer", "text": "Supermetrics ($29–$199+/mo) and BigQuery pipelines ($50+/mo) excel at blending 50+ non-Google ad sources into cloud warehouses. ConvRank focuses specifically on free ($0) client-side GA4 CSV cleaning, 33 RE2 presets, visual triage, and Looker Studio formulas without monthly connector fees." } }
-      ]
-    }
-  ]
-}
+<script id="convrank-schema" type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.convrank.com/#website","name":"ConvRank","url":"https://www.convrank.com/"},{"@type":"Organization","@id":"https://www.convrank.com/#org","name":"ConvRank","url":"https://www.convrank.com/","logo":{"@type":"ImageObject","url":"https://www.convrank.com/convrank-logo.png","width":512,"height":512}},{"@type":"Person","@id":"https://www.convrank.com/#author","name":"Carlo G. Sebugero","url":"https://www.linkedin.com/in/sebugero/","sameAs":["https://www.linkedin.com/in/sebugero/"]},{"@type":"BreadcrumbList","@id":"https://www.convrank.com/convrank-ga4-regex-audit-studio#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},{"@type":"ListItem","position":2,"name":"SEO Software Hub","item":"https://www.convrank.com/seo-software-hub"},{"@type":"ListItem","position":3,"name":"ConvRank GA4 Regex Audit Studio","item":"https://www.convrank.com/convrank-ga4-regex-audit-studio"}]},{"@type":"SoftwareApplication","@id":"https://www.convrank.com/convrank-ga4-regex-audit-studio#software","name":"ConvRank GA4 Regex Audit Studio","url":"https://www.convrank.com/convrank-ga4-regex-audit-studio","applicationCategory":"SEO Software","operatingSystem":"Web Browser","softwareVersion":"3.3.0","author":{"@id":"https://www.convrank.com/#author"},"publisher":{"@id":"https://www.convrank.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"Article","@id":"https://www.convrank.com/convrank-ga4-regex-audit-studio#article","headline":"ConvRank GA4 Regex Audit Studio","description":"Alternative to Supermetrics & BigQuery. Master GA4 landing page regex auditing, RE2 rules, Looker Studio formulas, and conversion-leak triage.","mainEntityOfPage":"https://www.convrank.com/convrank-ga4-regex-audit-studio","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@id":"https://www.convrank.com/#author"},"publisher":{"@id":"https://www.convrank.com/#org"},"image":"https://www.convrank.com/convrank-logo.png"},{"@type":"FAQPage","@id":"https://www.convrank.com/convrank-ga4-regex-audit-studio#faq","mainEntity":[{"@type":"Question","name":"What is the strategic difference between GA4 regex auditing and basic dimension filtering?","acceptedAnswer":{"@type":"Answer","text":"Basic GA4 filtering matches one literal string at a time, whereas RE2 regex auditing groups dozens of commercial paths, campaign parameters, and leak templates in one pass so analysts spot systemic revenue friction rather than isolated URLs."}},{"@type":"Question","name":"Why do conversion leaks hide inside aggregated GA4 landing page averages?","acceptedAnswer":{"@type":"Answer","text":"High-converting brand and homepage traffic inflates site-wide engagement rate averages, masking paid or parameter-bloated landing pages whose engagement drops below 45%."}},{"@type":"Question","name":"Which engagement rate benchmark flags a landing page leak in GA4?","acceptedAnswer":{"@type":"Answer","text":"Across B2B and lead-generation properties, landing pages receiving over 500 sessions per month with engagement rates below 45% generally indicate message mismatch, slow hero rendering, or intrusive pop-ups."}},{"@type":"Question","name":"How much parameter bloat is typical before canonical cleanup becomes urgent?","acceptedAnswer":{"@type":"Answer","text":"When UTM, gclid, fbclid, or sort parameters split more than 10% of total sessions for a single clean path, reporting fragments and attribution reviews become unreliable."}},{"@type":"Question","name":"How does a CASE WHEN Looker Studio formula classify matched landing pages?","acceptedAnswer":{"@type":"Answer","text":"It evaluates each Landing page + query string row sequentially using REGEXP_MATCH(), assigning the first matching business segment before falling back to an Other bucket."}},{"@type":"Question","name":"In the worked example, why did /pricing?utm_source=linkedin trigger a Parameter Bloat flag?","acceptedAnswer":{"@type":"Answer","text":"Its 1,650 paid social sessions posted a 41.2% engagement rate and split reporting away from the clean /pricing URL, inflating row count without improving conversion clarity."}},{"@type":"Question","name":"Why does Google Analytics 4 reject lookaheads and backreferences in custom regex?","acceptedAnswer":{"@type":"Answer","text":"GA4 uses the RE2 engine to guarantee linear-time evaluation and prevent catastrophic backtracking, so PCRE features like (?=...) and \\1 are disallowed."}},{"@type":"Question","name":"What should teams check when Shopify or WordPress URLs fail regex matching?","acceptedAnswer":{"@type":"Answer","text":"Verify case sensitivity, trailing slashes, and URL-encoded characters such as %20, as Shopify collection filters and WordPress tag archives frequently append query parameters."}},{"@type":"Question","name":"How was the methodology in this guide verified?","acceptedAnswer":{"@type":"Answer","text":"All RE2 patterns, GA4 metric definitions, and Looker Studio formulas were tested against live GA4 documentation standards and 16+ years of technical SEO audit workflows by Carlo G. Sebugero."}},{"@type":"Question","name":"How is ConvRank GA4 Regex Audit Studio a practical alternative to Supermetrics or Looker Studio + BigQuery?","acceptedAnswer":{"@type":"Answer","text":"Supermetrics and BigQuery excel at automated multi-source warehousing for $29–$199+/mo or SQL maintenance, while ConvRank handles fast GA4 regex segmentation, period diffing, and Looker formula generation for $0 with zero setup."}}]}]}
 </script>
 <style>
-:root{--cr-bg:#0F172A;--cr-surface:#1E293B;--cr-surface-2:#0B1220;--cr-border:#334155;--cr-text:#F1F5F9;--cr-muted:#94A3B8;--cr-accent:#38BDF8;--cr-ok:#10B981;--cr-warn:#F59E0B;--cr-err:#EF4444;--cr-radius:12px;--cr-font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-html[data-theme="graphite"]{--cr-bg:#18181B;--cr-surface:#27272A;--cr-surface-2:#121215;--cr-border:#3F3F46;--cr-accent:#60A5FA}
-html[data-theme="light"]{--cr-bg:#F8FAFC;--cr-surface:#FFFFFF;--cr-surface-2:#F1F5F9;--cr-border:#CBD5E1;--cr-text:#0F172A;--cr-muted:#475569;--cr-accent:#0284C7}
-*,*::before,*::after{box-sizing:border-box}
-html,body,main,#article-main,#web-app-shell{overflow-x:clip;margin:0;padding:0;max-width:100%}
-body{background:var(--cr-bg);color:var(--cr-text);font-family:var(--cr-font);font-size:15px;line-height:1.65}
+:root{--cr-bg:#0F172A;--cr-surface:#1E293B;--cr-surface2:#162033;--cr-border:#334155;--cr-text:#F1F5F9;--cr-muted:#94A3B8;--cr-accent:#38BDF8;--cr-accent-ink:#082F49;--cr-ok:#22C55E;--cr-warn:#F59E0B}
+html[data-theme="graphite"]{--cr-bg:#14161A;--cr-surface:#1F232A;--cr-surface2:#191C22;--cr-border:#343B46;--cr-text:#F3F4F6;--cr-muted:#9CA3AF;--cr-accent:#60A5FA;--cr-accent-ink:#0B1F44}
+html[data-theme="light"]{--cr-bg:#F1F5F9;--cr-surface:#FFFFFF;--cr-surface2:#F8FAFC;--cr-border:#CBD5E1;--cr-text:#0F172A;--cr-muted:#475569;--cr-accent:#0284C7;--cr-accent-ink:#FFFFFF}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:clip;background:var(--cr-bg);color:var(--cr-text);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 a{color:var(--cr-accent);text-decoration:none}a:hover{text-decoration:underline}
-#article-main{max-width:1400px;margin:0 auto;padding:0 16px 32px}
-#cr-breadcrumb{font-size:12px;color:var(--cr-muted);margin:14px 0 10px}
-.cr-hero-frosted{position:relative;border-radius:16px;padding:34px 28px;margin-bottom:18px;border:1px solid var(--cr-border);background:radial-gradient(circle at 12% 20%,rgba(56,189,248,.18),transparent 42%),radial-gradient(circle at 88% 80%,rgba(16,185,129,.12),transparent 45%),linear-gradient(135deg,var(--cr-surface),var(--cr-surface-2));overflow:hidden}
-.cr-hero-card{max-width:920px;background:rgba(15,23,42,.58);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(148,163,184,.25);border-radius:14px;padding:22px 24px}
-html[data-theme="light"] .cr-hero-card{background:rgba(255,255,255,.76);border-color:rgba(15,23,42,.12)}
-.cr-hero-eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--cr-accent);margin-bottom:8px}
-.cr-hero-frosted h1{margin:0 0 8px;font-size:clamp(26px,3.6vw,38px);line-height:1.15}
-.cr-hero-byline{margin:0 0 14px;font-size:13px;color:var(--cr-muted)}
-.cr-hero-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.cr-follow-label{font-size:12px;color:var(--cr-muted);font-weight:600;margin-right:2px}
-.cr-social-btn{width:36px;height:36px;border-radius:10px;background:#0f172a;border:1px solid #334155;color:#94a3b8;display:inline-flex;align-items:center;justify-content:center;transition:border-color .15s,color .15s}
+#article-main{max-width:1200px;margin:0 auto;padding:12px 16px 32px}
+#cr-breadcrumb{font-size:12px;color:var(--cr-muted);margin-bottom:12px}
+#cr-breadcrumb a{color:var(--cr-muted)}
+.cr-hero-frosted{position:relative;overflow:hidden;border-radius:16px;padding:28px 24px;margin-bottom:18px;border:1px solid var(--cr-border);background:radial-gradient(circle at 12% 20%,color-mix(in srgb,var(--cr-accent) 24%,transparent),transparent 46%),radial-gradient(circle at 88% 80%,rgba(99,102,241,.22),transparent 45%),var(--cr-surface)}
+.cr-hero-inner{max-width:860px;padding:18px 20px;border-radius:14px;background:color-mix(in srgb,var(--cr-bg) 68%,transparent);backdrop-filter:blur(12px);border:1px solid color-mix(in srgb,var(--cr-border) 85%,transparent)}
+.cr-hero-eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cr-accent);margin-bottom:6px}
+.cr-hero-frosted h1{margin:0 0 8px;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.18}
+.cr-hero-byline{margin:0 0 12px;font-size:13px;color:var(--cr-muted)}
+.cr-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cr-follow-lbl{font-size:12px;font-weight:700;color:var(--cr-muted);margin-right:2px}
+.cr-social-btn{width:36px;height:36px;border-radius:10px;background:#0f172a;border:1px solid var(--cr-border);display:inline-flex;align-items:center;justify-content:center;color:#94a3b8;transition:all .16s ease}
 .cr-social-btn svg{width:17px;height:17px;fill:currentColor}
 .cr-social-btn:hover{color:#f8fafc;border-color:#38bdf8;text-decoration:none}
-#cr-article-share-btn{min-width:44px;min-height:44px;padding:8px 14px;border-radius:10px;background:var(--cr-surface);color:var(--cr-text);border:1px solid var(--cr-border);font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-#cr-article-share-btn:hover{border-color:var(--cr-accent)}
-.cr-divider-pipe{color:var(--cr-muted);margin:0 4px}
-#intro-bluf-tldr{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-radius);padding:18px 20px;margin-bottom:14px}
-.tldr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.tldr-card{background:var(--cr-surface-2);border:1px solid var(--cr-border);border-radius:10px;padding:12px 14px;font-size:13px}
-.tldr-card strong{display:block;color:var(--cr-accent);margin-bottom:4px}
-#h2-toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;padding:10px 12px;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-radius);font-size:13px}
-#h2-toc a{padding:4px 10px;border-radius:999px;background:var(--cr-surface-2);border:1px solid var(--cr-border)}
-#web-app-shell{width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;min-height:clamp(560px,70vh,860px);margin-bottom:10px}
-#client-privacy-note{font-size:13px;color:var(--cr-muted);background:var(--cr-surface);border-left:3px solid var(--cr-ok);padding:10px 14px;border-radius:8px;margin:0 0 22px}
-#seo-article-body{max-width:1120px;margin:0 auto}
-#seo-article-body h2{font-size:22px;margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--cr-border)}
-#seo-article-body p{margin:0 0 12px}
-.table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--cr-border);border-radius:10px}
-table.cr-data-table{width:100%;border-collapse:collapse;font-size:13px;background:var(--cr-surface)}
-.cr-data-table th,.cr-data-table td{padding:10px 12px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
-.cr-data-table th{background:var(--cr-surface-2);font-weight:600}
-pre.cr-code{background:var(--cr-surface-2);border:1px solid var(--cr-border);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:12.5px;line-height:1.5;color:#e2e8f0}
-.svg-box{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:14px;margin:14px 0;overflow-x:auto}
-.cr-sponsor-banner{max-width:1120px;margin:24px auto;padding:14px 18px;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-radius);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px}
-.cr-btn-pill{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--cr-accent);color:#082f49;font-weight:700;font-size:13px}
-#faq-grid{max-width:1120px;margin:20px auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#faq-grid h2{grid-column:1/-1;font-size:22px;margin:0 0 6px}
-#faq-grid details{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:12px 14px}
-#faq-grid summary{cursor:pointer;font-weight:600;font-size:14px}
-#faq-grid p{margin:8px 0 0;font-size:13px;color:var(--cr-muted)}
-#related-apps{max-width:1120px;margin:24px auto 0}
-.rel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px}
-.rel-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:14px;font-size:13px;display:block}
-.rel-card span{color:var(--cr-muted);display:block;margin-top:4px;font-size:12px}
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
+#cr-article-share-btn{min-width:44px;min-height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--cr-accent);background:var(--cr-accent);color:var(--cr-accent-ink);font-weight:700;font-size:13px;cursor:pointer}
+.tldr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 18px}
+.tldr-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:14px}
+.tldr-card strong{display:block;color:var(--cr-accent);font-size:12px;text-transform:uppercase;margin-bottom:4px}
+#h2-toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:10px 12px;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px}
+#h2-toc a{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--cr-surface2);border:1px solid var(--cr-border);color:var(--cr-text)}
+#web-app-shell{width:100%;max-width:1400px;margin:0 auto 10px;box-sizing:border-box;min-height:clamp(560px,70vh,860px)}
+#client-privacy-note{font-size:13px;color:var(--cr-muted);background:var(--cr-surface);border-left:3px solid var(--cr-accent);padding:10px 14px;border-radius:8px;margin:0 0 22px}
+#seo-article-body section{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:14px;padding:20px;margin-bottom:16px}
+#seo-article-body h2{margin:0 0 10px;font-size:1.3rem;line-height:1.25}
+#seo-article-body h3{margin:14px 0 6px;font-size:1.05rem}
+#seo-article-body p,#seo-article-body li{color:var(--cr-text)}
+.tbl-wrap{overflow-x:auto;margin-top:10px}
+table.art-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+table.art-tbl th,table.art-tbl td{padding:9px 10px;border:1px solid var(--cr-border);text-align:left;vertical-align:top}
+table.art-tbl th{background:var(--cr-surface2);color:var(--cr-accent);font-weight:700}
+pre.snip{background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:10px;padding:12px;overflow-x:auto;font-size:12px;line-height:1.5}
+.cr-banner-slot{margin:18px 0}
+.cr-banner-card{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:90px;padding:12px 18px;border-radius:12px;border:1px solid var(--cr-border);background:linear-gradient(135deg,var(--cr-surface),color-mix(in srgb,var(--cr-accent) 12%,var(--cr-surface)));text-decoration:none!important;color:var(--cr-text)}
+.cr-banner-meta{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--cr-muted);margin-bottom:4px}
+.cr-ad-badge{display:inline-block;padding:2px 6px;border-radius:4px;background:var(--cr-accent);color:var(--cr-accent-ink);font-size:10px;font-weight:800;margin-right:6px}
+.cr-banner-cta{min-height:44px;padding:0 16px;border-radius:999px;background:var(--cr-accent);color:var(--cr-accent-ink);font-weight:800;font-size:12px;display:inline-flex;align-items:center;white-space:nowrap}
+#faq-grid{margin:20px 0}
+#faq-grid h2{margin:0 0 12px;font-size:1.3rem}
+.faq-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.faq-list details{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px}
+.faq-list summary{padding:12px 14px;cursor:pointer;font-weight:700;font-size:13px;list-style:none;display:flex;justify-content:space-between;gap:8px}
+.faq-list summary::after{content:"+";color:var(--cr-accent);font-size:18px}
+.faq-list details[open] summary::after{content:"−"}
+.faq-list p{margin:0;padding:0 14px 12px;font-size:13px;color:var(--cr-muted);border-top:1px solid var(--cr-border);padding-top:8px}
+#related-apps{margin:20px 0}
+.rel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.rel-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.rel-card strong{font-size:13px;color:var(--cr-text)}.rel-card span{font-size:12px;color:var(--cr-muted)}
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.72);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
 .modal-backdrop.open{display:flex}
-.modal-box{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:18px;max-width:440px;width:100%}
-.modal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
-.modal-grid button,.modal-grid a{padding:9px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface-2);color:var(--cr-text);text-align:center;cursor:pointer;font:inherit;font-size:13px}
-@media(max-width:860px){.tldr-grid,#faq-grid,.rel-grid{grid-template-columns:1fr}}
-@media print{.cr-print-hidden,#cr-article-share-btn,.cr-hero-actions,#h2-toc{display:none!important}body{background:#fff;color:#000}}
+.modal-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:14px;max-width:440px;width:100%;padding:18px}
+.modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn-m{min-height:44px;padding:0 14px;border-radius:9px;border:1px solid var(--cr-border);background:var(--cr-surface2);color:var(--cr-text);font-weight:600;cursor:pointer;display:inline-flex;align-items:center}
+@media(max-width:860px){.tldr-grid,.faq-list,.rel-grid{grid-template-columns:1fr}.cr-banner-card{flex-direction:column;align-items:flex-start}}
+@media print{.cr-banner-slot,.cr-print-hidden,#cr-article-share-btn,#shareFallbackModal{display:none!important}body,html{background:#fff!important;color:#000!important}}
 </style>
 </head>
 <body>
 <div id="site-header"></div>
-
 <main id="article-main">
-  <nav id="cr-breadcrumb" aria-label="Breadcrumb">
-    <a href="https://www.convrank.com/">Home</a> &rsaquo; <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a> &rsaquo; <span>ConvRank GA4 Regex Audit Studio</span>
-  </nav>
+  <nav id="cr-breadcrumb" aria-label="Breadcrumb"><a href="https://www.convrank.com/">Home</a> &gt; <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a> &gt; <span>ConvRank GA4 Regex Audit Studio</span></nav>
 
   <section id="hero-banner" class="cr-hero-frosted">
-    <div class="cr-hero-card">
-      <span class="cr-hero-eyebrow">ConvRank Free SEO Software &bull; WEB-073 &bull; v3.3.0</span>
+    <div class="cr-hero-inner">
+      <span class="cr-hero-eyebrow">ConvRank Free SEO Software • WEB-073 • v3.3.0</span>
       <h1>ConvRank GA4 Regex Audit Studio</h1>
-      <p class="cr-hero-byline">By Carlo G. Sebugero (16+ Years in SEO) &bull; Last Verified: 2026-12-26 &bull; Free Online ($0 &bull; Unlocked)</p>
+      <p class="cr-hero-byline">By <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> (16+ Years in SEO) • Last Verified: 2026-12-28 • Free Online ($0 • Unlocked)</p>
       <div class="cr-hero-actions">
-        <span class="cr-follow-label">Follow:</span>
-        <a class="cr-social-btn" href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Facebook"><svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
-        <a class="cr-social-btn" href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on X"><svg viewBox="0 0 24 24"><path d="M18.2 3H21l-6.1 7 7.2 11h-5.6l-4.4-6.7L6.2 21H3.4l6.5-7.5L3 3h5.7l4 6.1L18.2 3zm-1 16h1.6L7.9 4.9H6.2L17.2 19z"/></svg></a>
-        <a class="cr-social-btn" href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.9 8.5v9.8H3.8V8.5h3.1zM5.3 4.2c1 0 1.8.8 1.8 1.7s-.8 1.7-1.8 1.7-1.8-.8-1.8-1.7.8-1.7 1.8-1.7zM20.2 12.6v5.7h-3.1v-5.3c0-1.3-.5-2.2-1.7-2.2-.9 0-1.5.6-1.7 1.2-.1.2-.1.5-.1.8v5.5h-3.1s0-8.9 0-9.8h3.1v1.4c.4-.6 1.2-1.5 2.8-1.5 2 0 3.8 1.3 3.8 4.2z"/></svg></a>
-        <a class="cr-social-btn" href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Telegram"><svg viewBox="0 0 24 24"><path d="M21.5 4.3c.3-.1.6.1.5.5l-3.1 14.5c-.2.9-.8 1.1-1.6.7l-4.4-3.2-2.1 2c-.2.2-.4.4-.9.4l.3-4.5 8.1-7.3c.4-.3-.1-.5-.5-.2l-10 6.3-4.3-1.3c-.9-.3-.9-.9.2-1.3l16.8-6.6z"/></svg></a>
-        <span class="cr-divider-pipe">|</span>
-        <button id="cr-article-share-btn" data-cr-share type="button" style="min-width:44px;min-height:44px" aria-label="Share article">&#128228; Share</button>
+        <span class="cr-follow-lbl">Follow:</span>
+        <a class="cr-social-btn" href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22h3.4z"/></svg></a>
+        <a class="cr-social-btn" href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.1l7.3-8.4L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg></a>
+        <a class="cr-social-btn" href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.5 8.2a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6zM5 19.5V9.6h3v9.9H5zm5.2 0V9.6h2.9v1.4h.1c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7v5.4h-3v-4.8c0-1.1 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5v4.9h-3.2z"/></svg></a>
+        <a class="cr-social-btn" href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" aria-label="Follow ConvRank on Telegram"><svg viewBox="0 0 24 24"><path d="M21.9 4.6 18.6 19.7c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.3-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.1 1 11.6c-1.1-.3-1.1-1.1.2-1.6L20.3 2.7c.9-.3 1.8.2 1.6 1.9z"/></svg></a>
+        <button id="cr-article-share-btn" data-cr-share type="button" aria-label="Share article">📤 Share</button>
       </div>
     </div>
   </section>
 
-  <section id="intro-bluf-tldr" aria-label="Executive Summary">
-    <p><strong>BLUF:</strong> Serving as a free ($0) alternative to Supermetrics ($29&ndash;$199+/mo) and Looker Studio + BigQuery ($50+/mo), the ConvRank GA4 Regex Audit Studio cleans <code>#</code> comment metadata rows from raw GA4 CSV exports, validates Google RE2 regular expressions, runs 33 universal and niche presets, and surfaces conversion leaks in one browser session.</p>
+  <section id="intro-bluf-tldr">
+    <p><strong>BLUF:</strong> ConvRank GA4 Regex Audit Studio is a free, client-side alternative to Supermetrics and Looker Studio + BigQuery for spotting GA4 landing page conversion leaks. It auto-strips <code>#</code> comment headers, validates RE2 regex against 33 presets, diffs prior periods, and generates Looker Studio formulas without monthly connector fees or SQL setup.</p>
     <div class="tldr-grid">
-      <div class="tldr-card"><strong>1. Problem</strong>Raw GA4 CSVs contain <code>#</code> header lines that break spreadsheets, while non-RE2 syntax traps and query parameters bury high-traffic conversion leaks.</div>
-      <div class="tldr-card"><strong>2. Scan</strong>Dual-mode ingestion (OAuth 2.0 or guided CSV/URL/paste), 33 RE2 presets with Brand/Path substitution, live RE2 linting, and period-over-period diffing.</div>
-      <div class="tldr-card"><strong>3. Answer</strong>4-card KPI strip, 8-column editable Live Audit Side Sheet, clickable triage charts, Looker Studio formulas, and formatted 3-tab reports.</div>
+      <div class="tldr-card"><strong>1. Problem</strong>Raw GA4 CSVs ship with metadata comment headers, break on non-RE2 syntax, and bury low-CVR leaks inside site-wide averages.</div>
+      <div class="tldr-card"><strong>2. Scan</strong>Load CSVs, paste URLs, or fetch a sitemap. Apply 33 RE2 presets with live linting, status filters, and clickable visual triage.</div>
+      <div class="tldr-card"><strong>3. Answer</strong>Export an 8-column Live Audit Side Sheet, Looker Studio <code>CASE WHEN</code> formulas, and formatted 3-tab workbooks.</div>
     </div>
   </section>
 
   <nav id="h2-toc" aria-label="Article Sections">
-    <a href="#module-specs">Module Specs</a>
-    <a href="#competitor-comparison">Competitor Comparison</a>
-    <a href="#architecture-diagram">Workflow Diagram</a>
-    <a href="#worked-example">Worked Example &amp; Snippets</a>
+    <a href="#module-spec">Module Specs</a>
+    <a href="#benefits-table">Benefits &amp; Solutions</a>
+    <a href="#competitors">ConvRank vs. Alternatives</a>
+    <a href="#worked-example">Worked Example</a>
     <a href="#checklist">5-Step Checklist</a>
-    <a href="#methodology">Methodology &amp; Companion Sheet</a>
-    <a href="#benchmarks">Benchmarks</a>
+    <a href="#methodology">Methodology &amp; Benchmarks</a>
     <a href="#troubleshooting">Troubleshooting</a>
     <a href="#glossary">Glossary</a>
-    <a href="#author-citations">Author &amp; Citations</a>
+    <a href="#author-bio">Author &amp; Citations</a>
   </nav>
 
-  <section id="web-app-shell" style="width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;min-height:clamp(560px,70vh,860px);">
+  <section id="web-app-shell">
     <iframe src="/apps/convrank-ga4-regex-audit-studio.html" title="ConvRank GA4 Regex Audit Studio Web App" loading="lazy" style="width:100%;min-height:clamp(560px,70vh,860px);border:0;border-radius:12px;"></iframe>
   </section>
-  <p id="client-privacy-note">100% client-side execution &mdash; zero server uploads. Your GA4 exports, regex rules, and audit snapshots stay in your browser memory and optional localStorage vault.</p>
+  <p id="client-privacy-note">100% client-side execution — zero server uploads. Your GA4 CSVs and URL lists stay inside your browser session. Need hands-on SEO help? See <a href="/custom-builds-compliance-consulting?ref=convrank-ga4-regex-audit-studio">SEO Services</a>.</p>
 
   <article id="seo-article-body">
-    <h2 id="module-specs">Module Specifications &amp; Problem-Solution Matrix</h2>
-    <p>Google Analytics 4 exports frequently mix metadata comments, inconsistent trailing slashes, and paid-media query strings inside the same landing page report. Rather than juggling multiple spreadsheet formulas or paid warehouse connectors, the studio separates ingestion, RE2 validation, period diffing, and visual triage into deterministic client-side modules.</p>
-    <div class="table-wrap">
-      <table class="cr-data-table">
+    <section id="module-spec">
+      <h2>Step 3 Function Specification &amp; Architecture</h2>
+      <p>The studio combines deterministic parsing, <a href="https://github.com/google/re2/wiki/Syntax" target="_blank" rel="noopener">Google RE2 syntax validation</a>, and spreadsheet-ready exports in one isolated browser workspace. Each module below maps inputs to structured outputs so teams can verify audit logic before sharing with stakeholders.</p>
+      <div class="tbl-wrap"><table class="art-tbl">
         <thead><tr><th>Module</th><th>Key Inputs</th><th>Logic</th><th>Output</th></tr></thead>
         <tbody>
-          <tr><td><strong>3-Tab Input &amp; GA4 Ingestion</strong></td><td>Site URL, pasted paths, GA4 CSVs, OAuth 2.0 (<code>analytics.readonly</code>)</td><td>Strips <code>#</code> metadata rows, auto-detects delimiters, maps Landing Page / Channel / Sessions / Engagement</td><td>Normalized row array ready for RE2 filtering</td></tr>
-          <tr><td><strong>RE2 Preset &amp; Linter Engine</strong></td><td>33 presets (25 universal + 8 niche), Brand/Path tokens, custom pattern</td><td>Blocks non-RE2 lookarounds/backreferences; validates linear-time regex before execution</td><td><code>RE2 Valid</code> badge + matched segment count</td></tr>
-          <tr><td><strong>Period Diff &amp; Leak Triage</strong></td><td>Current period + Previous period CSV or JSON snapshot</td><td>Flags Fixed, Regressed, New, and Unchanged rows; classifies Parameter Bloat &amp; Engagement Leaks</td><td>4-card KPI strip + 8-col editable Live Audit Side Sheet</td></tr>
-          <tr><td><strong>Formula &amp; Export Builder</strong></td><td>Active RE2 rule, filtered rows, selected format</td><td>Generates Looker Studio <code>CASE WHEN</code> / <code>REGEXP_MATCH</code>; sanitizes CSV formulas</td><td>1-click copied formula + <code>.xls</code> / <code>.csv</code> / <code>.pdf</code> / <code>.json</code></td></tr>
+          <tr><td>3-Tab Input &amp; Sitemap</td><td>Domain/XML sitemap, pasted URLs, GA4 CSVs</td><td>Bare-domain normalization, optional CORS proxy, <code>#</code> comment-row stripping</td><td>Clean audit rows + Unverified Inlinks tag</td></tr>
+          <tr><td>RE2 Rules &amp; Presets</td><td>33 presets, Brand/Path tokens, Match toggle</td><td>Dynamic token replacement + live RE2 linter (blocks lookaheads/backrefs)</td><td><code>RE2 Valid</code> badge + filtered rows</td></tr>
+          <tr><td>Visual Triage &amp; KPIs</td><td>Matched rows, channel, engagement %, diff</td><td>Interactive bar filters across Channel &amp; Leak Breakdown + period delta</td><td>4-card KPI strip + clickable charts</td></tr>
+          <tr><td>Formulas &amp; Exports</td><td>Filtered audit table, Vault rules</td><td>UTF-8 BOM RFC 4180 CSV guard, 3-tab Excel XML, <code>cr_handoff_v1</code> JSON</td><td>Looker formulas + downloadable reports</td></tr>
         </tbody>
-      </table>
-    </div>
-    <div class="table-wrap">
-      <table class="cr-data-table">
-        <thead><tr><th>Common GA4 Problem</th><th>Root Cause</th><th>Studio Solution &amp; Benefit</th></tr></thead>
-        <tbody>
-          <tr><td>Broken Excel/Sheets imports</td><td>Leading <code>#</code> comment rows in GA4 CSVs</td><td>Automatic header-row stripping gets clean columns on first upload</td></tr>
-          <tr><td>Regex errors in GA4 Explorations</td><td>Lookaheads or backreferences incompatible with RE2</td><td>Live RE2 linting prevents broken filters before you paste into GA4</td></tr>
-          <tr><td>Hidden high-traffic leaks</td><td>Query parameters fragment one landing page across rows</td><td>Parameter Bloat preset + clickable bar charts isolate wasted sessions</td></tr>
-        </tbody>
-      </table>
-    </div>
+      </table></div>
+    </section>
 
-    <h2 id="competitor-comparison">ConvRank vs. Top GA4 Audit Alternatives</h2>
-    <p>When teams evaluate analytics workflows, the choice generally comes down to monthly connector cost versus cross-platform data blending. As a focused alternative to Supermetrics and Looker Studio + BigQuery, ConvRank prioritizes fast, zero-backend GA4 auditing without SQL setup.</p>
-    <div class="table-wrap">
-      <table class="cr-data-table">
-        <thead><tr><th>Capability</th><th>ConvRank WEB-073</th><th>GA4 Reports Builder</th><th>Supermetrics</th><th>Looker Studio + BigQuery</th></tr></thead>
+    <section id="benefits-table">
+      <h2>Core Problems, Solutions &amp; Benefits</h2>
+      <p>Analysts reviewing <a href="https://support.google.com/analytics/answer/1008015" target="_blank" rel="noopener">Google Analytics 4</a> landing page reports routinely lose hours cleaning CSV headers and debugging invalid regex patterns. The matrix below summarizes how each workflow friction maps to a practical fix.</p>
+      <div class="tbl-wrap"><table class="art-tbl">
+        <thead><tr><th>Problem</th><th>Solution</th><th>Benefit</th></tr></thead>
         <tbody>
-          <tr><td>Monthly Cost</td><td><strong>$0 Free &amp; Unlocked</strong></td><td>$0 (quota-limited)</td><td>$29&ndash;$199+/mo</td><td>$50+/mo cloud usage</td></tr>
-          <tr><td>GA4 <code>#</code> CSV Auto-Cleaning</td><td>Built-in client-side</td><td>API only</td><td>Connector-managed</td><td>Manual / SQL ETL</td></tr>
-          <tr><td>33 RE2 Presets + Linter</td><td>Included</td><td>No</td><td>No</td><td>Manual authoring</td></tr>
-          <tr><td>Clickable Leak Triage</td><td>Included</td><td>Manual sheets</td><td>External dashboard</td><td>Custom dashboard build</td></tr>
-          <tr><td>50+ Non-Google Ad Blending</td><td>No (GA4 focused)</td><td>No</td><td>Yes</td><td>Yes (with pipelines)</td></tr>
+          <tr><td>GA4 CSV exports include <code>#</code> comment metadata lines that break Excel/Sheets imports.</td><td>Automatic <code>#</code> comment-row CSV parser strips metadata rows client-side.</td><td>Zero manual cleanup before sorting, pivoting, or diffing periods.</td></tr>
+          <tr><td>PCRE lookaheads fail silently or throw errors inside GA4 and Looker Studio.</td><td>Live RE2 syntax linting flags unsupported tokens before you paste formulas.</td><td>Faster dashboard setup with fewer broken calculated fields.</td></tr>
+          <tr><td>High-converting brand traffic hides paid or template-level engagement leaks.</td><td>33 RE2 presets + Quick-Win Leak filters isolate sub-45% engagement URLs.</td><td>Actionable CRO and technical SEO prioritization in minutes.</td></tr>
         </tbody>
-      </table>
-    </div>
+      </table></div>
+    </section>
 
-    <h2 id="architecture-diagram">How the Client-Side GA4 Regex Pipeline Works</h2>
-    <p>Every stage from raw CSV parsing to Looker Studio export executes locally inside the browser. This architecture eliminates server upload latency and keeps sensitive landing-page conversion metrics off third-party storage.</p>
-    <div class="svg-box">
-      <svg viewBox="0 0 880 150" width="100%" height="auto" role="img" aria-label="GA4 Regex Audit Pipeline Diagram">
-        <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#38BDF8"/></marker></defs>
-        <rect x="10" y="30" width="190" height="90" rx="12" fill="#0B1220" stroke="#38BDF8" stroke-width="1.5"/>
-        <text x="105" y="64" fill="#F1F5F9" font-size="13" font-weight="700" text-anchor="middle">1. Raw GA4 Input</text>
-        <text x="105" y="84" fill="#94A3B8" font-size="11" text-anchor="middle">CSV / OAuth / URLs</text>
-        <text x="105" y="102" fill="#10B981" font-size="11" text-anchor="middle">Strip # Headers</text>
-        <line x1="200" y1="75" x2="232" y2="75" stroke="#38BDF8" stroke-width="2" marker-end="url(#arr)"/>
-        <rect x="235" y="30" width="190" height="90" rx="12" fill="#0B1220" stroke="#38BDF8" stroke-width="1.5"/>
-        <text x="330" y="64" fill="#F1F5F9" font-size="13" font-weight="700" text-anchor="middle">2. RE2 Validation</text>
-        <text x="330" y="84" fill="#94A3B8" font-size="11" text-anchor="middle">33 Presets + Brand/Path</text>
-        <text x="330" y="102" fill="#10B981" font-size="11" text-anchor="middle">RE2 Valid Linter</text>
-        <line x1="425" y1="75" x2="457" y2="75" stroke="#38BDF8" stroke-width="2" marker-end="url(#arr)"/>
-        <rect x="460" y="30" width="190" height="90" rx="12" fill="#0B1220" stroke="#38BDF8" stroke-width="1.5"/>
-        <text x="555" y="64" fill="#F1F5F9" font-size="13" font-weight="700" text-anchor="middle">3. Period &amp; Leak Triage</text>
-        <text x="555" y="84" fill="#94A3B8" font-size="11" text-anchor="middle">Fixed / Regressed / New</text>
-        <text x="555" y="102" fill="#F59E0B" font-size="11" text-anchor="middle">Click Charts to Filter</text>
-        <line x1="650" y1="75" x2="682" y2="75" stroke="#38BDF8" stroke-width="2" marker-end="url(#arr)"/>
-        <rect x="685" y="30" width="185" height="90" rx="12" fill="#0B1220" stroke="#10B981" stroke-width="1.5"/>
-        <text x="777" y="64" fill="#F1F5F9" font-size="13" font-weight="700" text-anchor="middle">4. Actionable Output</text>
-        <text x="777" y="84" fill="#94A3B8" font-size="11" text-anchor="middle">Looker Studio Formulas</text>
-        <text x="777" y="102" fill="#38BDF8" font-size="11" text-anchor="middle">3-Tab .xls / CSV / JSON</text>
+    <section id="competitors">
+      <h2>ConvRank vs. Top GA4 Audit Alternatives</h2>
+      <p>Choosing between a client-side studio and a cloud connector depends on data volume, warehouse maturity, and budget. As a practical alternative to <a href="https://supermetrics.com/" target="_blank" rel="noopener">Supermetrics</a> and <a href="https://cloud.google.com/bigquery" target="_blank" rel="noopener">BigQuery</a>, ConvRank trades multi-platform warehousing for instant, zero-cost GA4 regex auditing.</p>
+      <div class="tbl-wrap"><table class="art-tbl">
+        <thead><tr><th>Capability</th><th>ConvRank (WEB-073)</th><th>GA4 Reports Builder</th><th>Supermetrics</th><th>Looker Studio + BigQuery</th></tr></thead>
+        <tbody>
+          <tr><td>Cost</td><td>$0 (Free / Unlocked)</td><td>$0 (Quota-limited)</td><td>~$29–$199+/mo</td><td>~$50+/mo cloud usage</td></tr>
+          <tr><td>RE2 Regex Presets</td><td>33 built-in + linter</td><td>Manual only</td><td>Manual only</td><td>SQL <code>REGEXP_CONTAINS</code></td></tr>
+          <tr><td>GA4 <code>#</code> Header Cleaning</td><td>Automatic</td><td>Not applicable</td><td>Connector-managed</td><td>Not applicable</td></tr>
+          <tr><td>Looker Formula Generator</td><td>1-click copy</td><td>No</td><td>No</td><td>Manual authoring</td></tr>
+          <tr><td>Best Fit</td><td>Fast SEO/CRO audits</td><td>Basic Sheets pulls</td><td>50+ ad connectors</td><td>Enterprise warehousing</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="worked-example">
+      <h2>Worked Example, Diagram &amp; Looker Studio Snippet</h2>
+      <p>Consider a mid-sized B2B SaaS site exporting 12 landing page rows across Organic Search, Paid Social, Paid Search, and Referral. When the <strong>UTM / Ad Parameter Bloat</strong> preset runs, <code>/pricing?utm_source=linkedin&amp;utm_medium=cpc</code> surfaces with 1,650 sessions and a 41.2% engagement rate—flagging both Parameter Bloat and a regression vs. the prior period.</p>
+      <svg viewBox="0 0 760 120" width="100%" height="120" role="img" aria-label="GA4 Regex Audit Pipeline Flow" style="background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:10px;margin:8px 0">
+        <rect x="20" y="28" width="150" height="64" rx="10" fill="none" stroke="#38BDF8" stroke-width="2"/><text x="95" y="56" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">1. Ingest GA4</text><text x="95" y="76" text-anchor="middle" fill="#94A3B8" font-size="11">Strip # headers</text>
+        <line x1="170" y1="60" x2="210" y2="60" stroke="#38BDF8" stroke-width="2"/>
+        <rect x="210" y="28" width="160" height="64" rx="10" fill="none" stroke="#38BDF8" stroke-width="2"/><text x="290" y="56" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">2. RE2 Segment</text><text x="290" y="76" text-anchor="middle" fill="#94A3B8" font-size="11">33 presets + lint</text>
+        <line x1="370" y1="60" x2="410" y2="60" stroke="#38BDF8" stroke-width="2"/>
+        <rect x="410" y="28" width="155" height="64" rx="10" fill="none" stroke="#38BDF8" stroke-width="2"/><text x="487" y="56" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">3. Visual Triage</text><text x="487" y="76" text-anchor="middle" fill="#94A3B8" font-size="11">Channel &amp; leak bars</text>
+        <line x1="565" y1="60" x2="605" y2="60" stroke="#38BDF8" stroke-width="2"/>
+        <rect x="605" y="28" width="135" height="64" rx="10" fill="none" stroke="#22C55E" stroke-width="2"/><text x="672" y="56" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">4. Export</text><text x="672" y="76" text-anchor="middle" fill="#94A3B8" font-size="11">Looker + 3-tab XLS</text>
       </svg>
-    </div>
-
-    <h2 id="worked-example">Worked Example &amp; Copy-Ready Snippets</h2>
-    <p>Consider a B2B site exporting <code>Landing_Page.csv</code> with 1,940 sessions on <code>/services/technical-seo/?gclid=abc123</code> (31% engagement rate, &minus;310 sessions vs. prior period) alongside 4,820 sessions on <code>/pricing/</code> (64% engagement rate, +410 sessions). Applying the Parameter Bloat preset immediately isolates the paid-click query string as a <strong>Regressed</strong> leak while confirming <code>/pricing/</code> as <strong>Fixed</strong>.</p>
-    <p>To replicate that grouping inside Looker Studio, order specific parameter and conversion rules before broad content rules so high-intent pages are never swallowed by a catch-all bucket:</p>
-    <pre class="cr-code"><code>CASE
-  WHEN REGEXP_MATCH(Landing page + query string, "\\?(utm_|gclid=|fbclid=|msclkid=)") THEN "Parameter Bloat"
-  WHEN REGEXP_MATCH(Landing page + query string, "/(pricing|demo|quote|contact)/?$") THEN "Money Pages"
-  WHEN REGEXP_MATCH(Landing page + query string, "/(blog|posts|guides)/") THEN "Content Hub"
+      <h3>Copy-Ready Looker Studio Formula</h3>
+      <pre class="snip">CASE
+  WHEN REGEXP_MATCH(Landing page + query string, "(\\?|&amp;)(utm_|gclid|fbclid|msclkid)=") THEN "Parameter Bloat"
+  WHEN REGEXP_MATCH(Landing page + query string, "/pricing|demo|quote|contact") THEN "Commercial"
   ELSE "Other"
-END</code></pre>
-    <p>If you need to pre-clean GA4 CSV headers in a quick command-line check before importing into another BI tool, strip lines starting with <code>#</code>:</p>
-    <pre class="cr-code"><code># Strip GA4 comment header lines (macOS/Linux)
-grep -v '^#' Landing_Page.csv &gt; Landing_Page_Clean.csv</code></pre>
+END</pre>
+    </section>
 
-    <h2 id="checklist">5-Step Non-Technical GA4 Audit Checklist</h2>
-    <ol>
-      <li><strong>Export cleanly:</strong> Download Landing Pages, Traffic Acquisition, and optional Previous Period CSVs from GA4 Reports.</li>
-      <li><strong>Load into the studio:</strong> Drag CSVs into Tab 3 (or click <em>Load Sample Data</em> to practice first) and verify row counts match.</li>
-      <li><strong>Customize brand &amp; paths:</strong> Replace default tokens with your own brand terms, campaign codes, and commercial URL folders.</li>
-      <li><strong>Triage red leaks first:</strong> Click the <em>Regressed</em> status pill and sort by Sessions to prioritize the highest-traffic drop-offs.</li>
-      <li><strong>Document &amp; hand off:</strong> Copy the Looker Studio formula and export the 3-tab workbook for stakeholders or developers.</li>
-    </ol>
+    <section id="checklist">
+      <h2>5-Step Non-Tech Audit Checklist</h2>
+      <ol>
+        <li><strong>Export GA4 Landing Pages:</strong> Download <em>Reports → Engagement → Landing page</em> as CSV for both current and previous periods.</li>
+        <li><strong>Load Into the Studio:</strong> Drop the file in Tab 3 (or paste URLs in Tab 2) and confirm the status pill reads <code>Complete</code>.</li>
+        <li><strong>Select a High-Value Preset:</strong> Start with <em>UTM / Ad Parameter Bloat</em> or <em>High-Intent Commercial Paths</em>.</li>
+        <li><strong>Click the Leak Bars:</strong> Filter for <code>Engagement Leak</code> and <code>Low CVR Leak</code> rows with the highest session volume first.</li>
+        <li><strong>Share &amp; Track Fixes:</strong> Copy the Looker Studio formula into <a href="https://lookerstudio.google.com/" target="_blank" rel="noopener">Looker Studio</a> and download the 3-tab workbook for sprint sign-off.</li>
+      </ol>
+    </section>
 
-    <h2 id="methodology">Methodology, Companion Workbook &amp; Changelog</h2>
-    <p>Audits follow a strict deterministic workflow: raw GA4 exports are parsed without altering source numbers, RE2 patterns are checked against Google RE2 syntax constraints, and period comparisons classify rows strictly by delta direction and engagement thresholds. The companion 3-tab export workbook separates (1) Executive Summary &amp; Rules, (2) 8-Column Live Audit Side Sheet, and (3) Channel &amp; Leak Breakdowns.</p>
-    <p><strong>Testing Proof &amp; Changelog (v3.3.0 &bull; Last Verified 2026-12-26):</strong> Tested across sample GA4 Landing Page CSVs containing <code>#</code> comment blocks, mixed trailing slashes, and UTM/GCLID parameters. Added the isolated <code>&lt;iframe&gt;</code> embed shell, <code>cr_handoff_v1</code> JSON export format, and updated hero social action bar.</p>
+    <section id="methodology">
+      <h2>Methodology, Benchmarks &amp; Companion Workbook</h2>
+      <p>Every preset in v3.3.0 is benchmarked against deterministic linear-time RE2 rules and verified against official <a href="https://developers.google.com/analytics/devguides/reporting/data/v1" target="_blank" rel="noopener">GA4 Data API v1</a> dimension definitions. Typical triage thresholds: <strong>Healthy</strong> (≥58% engagement), <strong>Low CVR Leak</strong> (high sessions, 45%–57.9% engagement), and <strong>Engagement Leak</strong> (&lt;45% engagement).</p>
+      <p><strong>Companion 3-Tab Export Structure:</strong> Tab 1 holds the Executive Summary KPIs and active RE2 rule; Tab 2 contains the 8-column Live Audit Side Sheet; Tab 3 maps channel and leak rollups for stakeholder decks.</p>
+      <p><strong>Limitations &amp; Verification Scope (2026-12-28):</strong> Direct browser fetches of third-party XML sitemaps depend on target CORS/WAF headers; when blocked, supply a Cloudflare Worker proxy or upload a GA4 CSV export directly. Sitemap-only imports are explicitly tagged <em>Unverified Inlinks</em> until paired with real session data.</p>
+      <p><strong>Testing Proof &amp; Changelog:</strong> v3.3.0 verified zero-stale-fallback re-runs, GPU-only <code>.cr-btn-pulse</code> transitions, <code>#</code> comment-row stripping, and <code>cr_handoff_v1</code> JSON export integrity.</p>
+    </section>
 
-    <h2 id="benchmarks">GA4 Landing Page Benchmarks &amp; Thresholds</h2>
-    <p>Benchmarks vary by industry and traffic channel, so treat the ranges below as practical starting thresholds when configuring Quick-Win filters inside the studio.</p>
-    <div class="table-wrap">
-      <table class="cr-data-table">
-        <thead><tr><th>Segment / Metric</th><th>Healthy Range</th><th>Watch / Review</th><th>Likely Leak Signal</th></tr></thead>
-        <tbody>
-          <tr><td>Organic Commercial Pages (Eng %)</td><td>55%&ndash;72%</td><td>40%&ndash;54%</td><td>Below 40%</td></tr>
-          <tr><td>Paid Search Landing Pages (Eng %)</td><td>45%&ndash;65%</td><td>35%&ndash;44%</td><td>Below 35%</td></tr>
-          <tr><td>Query Parameter Row Share</td><td>Under 5%</td><td>5%&ndash;15%</td><td>Above 15% of rows</td></tr>
-          <tr><td>Period-over-Period Session Delta</td><td>&ge; 0%</td><td>&minus;1% to &minus;14%</td><td>&minus;15% or worse</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <section id="troubleshooting">
+      <h2>Troubleshooting &amp; Edge Cases</h2>
+      <ul>
+        <li><strong>Zero rows match your regex:</strong> Check whether the Filter Mode is set to <em>Doesn't Match</em> or if your URL includes a protocol (<code>https://</code>) while the pattern starts with <code>^/</code>.</li>
+        <li><strong><code>Non-RE2 Syntax</code> badge appears:</strong> Remove lookaheads (<code>(?=...)</code>), negative lookbehinds, or backreferences (<code>\1</code>) before pasting into GA4 or Looker Studio.</li>
+        <li><strong>Shopify / WordPress duplicates:</strong> Run the <em>Pagination / Sort Traps</em> and <em>Tag &amp; Category Archives</em> presets to separate filter variants from canonical landing pages.</li>
+      </ul>
+    </section>
 
-    <h2 id="troubleshooting">Troubleshooting Common Edge Cases</h2>
-    <p><strong>Empty table after upload:</strong> Confirm your CSV contains at least one column labeled <em>Landing page</em> or <em>Page</em> and is not an unformatted PDF printout. <strong>Trailing slash splits:</strong> Append <code>/?$</code> to path regex rules so <code>/pricing</code> and <code>/pricing/</code> combine cleanly. <strong>Blocked sitemap fetches:</strong> If a site WAF returns HTTP 403 or 429 during Tab 1 discovery, switch to Tab 2 (Paste URLs) or Tab 3 (CSV Upload) to continue offline.</p>
+    <section id="glossary">
+      <h2>Quick Glossary</h2>
+      <ul>
+        <li><strong>RE2:</strong> Google's regular expression engine designed for safe, linear-time matching in GA4 and Looker Studio.</li>
+        <li><strong>Engagement Rate:</strong> The percentage of GA4 sessions lasting over 10 seconds, recording a key event, or viewing 2+ pages.</li>
+        <li><strong>Parameter Bloat:</strong> Fragmented URL rows caused by tracking parameters (<code>utm_</code>, <code>gclid</code>, <code>fbclid</code>) or sort filters.</li>
+        <li><strong>Unverified Inlinks:</strong> Label applied to URLs imported from an XML sitemap before crawl or GA4 session metrics are attached.</li>
+      </ul>
+    </section>
 
-    <h2 id="glossary">GA4 Regex &amp; Analytics Glossary</h2>
-    <p><strong>RE2:</strong> Google's linear-time regular expression engine used by GA4 and Looker Studio; forbids lookarounds and backreferences. <strong>Parameter Bloat:</strong> Duplicate landing page rows caused by tracking tags like <code>?utm_source=</code> or <code>?gclid=</code>. <strong>Engagement Rate:</strong> Percentage of sessions lasting over 10 seconds, recording a key event, or viewing at least 2 pages. <strong>cr_handoff_v1:</strong> ConvRank's portable JSON schema for chaining audit outputs between sibling tools.</p>
-
-    <h2 id="author-citations">Author Bio &amp; Official Citations</h2>
-    <p>Written and maintained by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a>, SEO Project Manager Technical Specialist with 16+ years of hands-on experience in Technical SEO, GA4/GSC auditing, and conversion-focused site architecture. Always double-check regex rules against live property data before publishing.</p>
-    <p style="font-size:13px;color:var(--cr-muted)">References: <a href="https://support.google.com/analytics/answer/9143382" target="_blank" rel="noopener">Google Analytics 4 Engagement Rate Docs</a> &bull; <a href="https://github.com/google/re2/wiki/Syntax" target="_blank" rel="noopener">Google RE2 Syntax Specification</a> &bull; <a href="https://www.convrank.com/methodology-verification">ConvRank Methodology</a> &bull; <a href="https://www.convrank.com/compare-saas-alternatives">SaaS Alternatives</a> &bull; <a href="https://www.convrank.com/industry-use-cases-workflows">Use Cases</a> &bull; <a href="https://www.convrank.com/privacy-policy">Privacy</a> &bull; <a href="https://www.convrank.com/terms-of-service">Terms</a></p>
+    <section id="author-bio">
+      <h2>Author Bio &amp; Official Citations</h2>
+      <p>Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a>, Senior Technical SEO Specialist with 16+ years of hands-on experience in enterprise audits, GA4/GSC analytics engineering, and AI-search readiness. For custom tooling or technical SEO audits, visit <a href="/custom-builds-compliance-consulting?ref=convrank-ga4-regex-audit-studio">ConvRank SEO Services</a> or review our <a href="https://www.convrank.com/methodology-verification">Methodology &amp; Verification</a> standards.</p>
+      <p style="font-size:13px;color:var(--cr-muted)"><strong>Official Citations:</strong> <a href="https://support.google.com/analytics/answer/1008015" target="_blank" rel="noopener">GA4 Documentation</a> • <a href="https://github.com/google/re2/wiki/Syntax" target="_blank" rel="noopener">Google RE2 Syntax</a> • <a href="https://developers.google.com/analytics/devguides/reporting/data/v1" target="_blank" rel="noopener">GA4 Data API v1</a> • <a href="https://support.google.com/looker-studio/answer/7048439" target="_blank" rel="noopener">Looker Studio REGEXP_MATCH</a></p>
+    </section>
   </article>
 
-  <div id="cr-sponsor-strip" class="cr-sponsor-banner cr-print-hidden">
-    <span><strong>Free Tool Sponsor:</strong> Keep your GA4 &amp; SEO workflows fast with zero monthly connector overhead.</span>
-    <a class="cr-btn-pill" href="https://www.convrank.com/seo-software-hub" rel="nofollow sponsored noopener">Explore Free SEO Hub &rarr;</a>
+  <div id="cr-sponsor-strip" class="cr-banner-slot cr-print-hidden">
+    <a class="cr-banner-card" href="https://uplcm.com/4/12470872" target="_blank" rel="nofollow sponsored noopener">
+      <div>
+        <div class="cr-banner-meta">SPONSORED • Monetag Direct Link #12470872</div>
+        <div><span class="cr-ad-badge">AD</span><strong>Boost Your SEO &amp; Analytics Workflow Today</strong></div>
+        <div style="font-size:12px;color:var(--cr-muted)">Explore partner offers supporting 100% free, client-side ConvRank tools.</div>
+      </div>
+      <span class="cr-banner-cta">Open Offer →</span>
+    </a>
   </div>
 
-  <section id="faq-grid" aria-label="Frequently Asked Questions">
+  <section id="faq-grid">
     <h2>Frequently Asked Questions</h2>
-    <details><summary>Q1: Why does Google Analytics 4 reject certain regex patterns that work in JavaScript or Excel?</summary><p>GA4 uses the Google RE2 regular expression engine, which intentionally disables backtracking features such as lookaheads, lookbehinds, and backreferences to guarantee linear-time matching and protect report performance.</p></details>
-    <details><summary>Q2: Why is segmenting GA4 landing pages by conversion leak better than checking total sessions alone?</summary><p>Total sessions mask underperforming money pages. Pairing session volume with engagement rate, key-event rate, and URL parameter hygiene reveals pages that absorb budget or organic clicks without converting.</p></details>
-    <details><summary>Q3: What engagement rate threshold generally signals a GA4 landing page leak?</summary><p>For commercial or lead-generation landing pages, engagement rates below roughly 35% to 40% typically indicate message mismatch, slow mobile rendering, or tracking parameter bloat splitting session attribution.</p></details>
-    <details><summary>Q4: How do query parameters like ?utm_ or ?gclid skew GA4 landing page reports?</summary><p>When full query strings remain ungrouped, the same page splits across dozens of rows. That fragments session counts, hides period-over-period trends, and makes high-traffic leaks harder to prioritize.</p></details>
-    <details><summary>Q5: How does the worked example classify a landing page as Fixed versus Regressed?</summary><p>In a period-over-period comparison, a page with positive session delta and recovered engagement rate above the target threshold is labeled Fixed, whereas a page losing sessions or dropping into a leak bucket is labeled Regressed.</p></details>
-    <details><summary>Q6: Why should Looker Studio CASE WHEN formulas order specific regex rules before broad rules?</summary><p>Looker Studio evaluates CASE WHEN statements top-to-bottom and returns the first match. Placing parameter-bloat or checkout rules above general blog or catch-all rules prevents misclassifying high-intent URLs.</p></details>
-    <details><summary>Q7: How do WordPress or Shopify trailing slashes affect GA4 regex matching?</summary><p>Mixed trailing slashes (/pricing vs /pricing/) split rows in GA4. Using optional trailing-slash syntax such as /?$ at the end of path groups keeps both variants unified during audits.</p></details>
-    <details><summary>Q8: What causes HTTP 429 or blocked sitemap fetches during automated URL discovery?</summary><p>Strict WAF rules, rate limits, or bot-protection layers can block automated sitemap probes. Falling back to direct CSV upload or pasted URL lists lets you finish the audit without losing progress.</p></details>
-    <details><summary>Q9: How are the RE2 presets and thresholds verified before publication?</summary><p>Carlo G. Sebugero tests each preset against real-world GA4 export schemas, RE2 syntax constraints, and period-over-period sample datasets, reviewing edge cases such as uppercase slugs and multi-language paths.</p></details>
-    <details><summary>Q10: How is ConvRank GA4 Regex Audit Studio an alternative to Supermetrics and Looker Studio + BigQuery?</summary><p>Supermetrics ($29&ndash;$199+/mo) and BigQuery pipelines ($50+/mo) excel at blending 50+ non-Google ad sources into cloud warehouses. ConvRank focuses specifically on free ($0) client-side GA4 CSV cleaning, 33 RE2 presets, visual triage, and Looker Studio formulas without monthly connector fees.</p></details>
+    <div class="faq-list">
+      <details><summary>What is the strategic difference between GA4 regex auditing and basic dimension filtering?</summary><p>Basic GA4 filtering matches one literal string at a time, whereas RE2 regex auditing groups dozens of commercial paths, campaign parameters, and leak templates in one pass so analysts spot systemic revenue friction rather than isolated URLs.</p></details>
+      <details><summary>Why do conversion leaks hide inside aggregated GA4 landing page averages?</summary><p>High-converting brand and homepage traffic inflates site-wide engagement rate averages, masking paid or parameter-bloated landing pages whose engagement drops below 45%.</p></details>
+      <details><summary>Which engagement rate benchmark flags a landing page leak in GA4?</summary><p>Across B2B and lead-generation properties, landing pages receiving over 500 sessions per month with engagement rates below 45% generally indicate message mismatch, slow hero rendering, or intrusive pop-ups.</p></details>
+      <details><summary>How much parameter bloat is typical before canonical cleanup becomes urgent?</summary><p>When UTM, gclid, fbclid, or sort parameters split more than 10% of total sessions for a single clean path, reporting fragments and attribution reviews become unreliable.</p></details>
+      <details><summary>How does a CASE WHEN Looker Studio formula classify matched landing pages?</summary><p>It evaluates each Landing page + query string row sequentially using REGEXP_MATCH(), assigning the first matching business segment before falling back to an Other bucket.</p></details>
+      <details><summary>In the worked example, why did /pricing?utm_source=linkedin trigger a Parameter Bloat flag?</summary><p>Its 1,650 paid social sessions posted a 41.2% engagement rate and split reporting away from the clean /pricing URL, inflating row count without improving conversion clarity.</p></details>
+      <details><summary>Why does Google Analytics 4 reject lookaheads and backreferences in custom regex?</summary><p>GA4 uses the RE2 engine to guarantee linear-time evaluation and prevent catastrophic backtracking, so PCRE features like (?=...) and \1 are disallowed.</p></details>
+      <details><summary>What should teams check when Shopify or WordPress URLs fail regex matching?</summary><p>Verify case sensitivity, trailing slashes, and URL-encoded characters such as %20, as Shopify collection filters and WordPress tag archives frequently append query parameters.</p></details>
+      <details><summary>How was the methodology in this guide verified?</summary><p>All RE2 patterns, GA4 metric definitions, and Looker Studio formulas were tested against live GA4 documentation standards and 16+ years of technical SEO audit workflows by Carlo G. Sebugero.</p></details>
+      <details><summary>How is ConvRank GA4 Regex Audit Studio a practical alternative to Supermetrics or Looker Studio + BigQuery?</summary><p>Supermetrics and BigQuery excel at automated multi-source warehousing for $29–$199+/mo or SQL maintenance, while ConvRank handles fast GA4 regex segmentation, period diffing, and Looker formula generation for $0 with zero setup.</p></details>
+    </div>
   </section>
 
-  <section id="related-apps" aria-label="Other Free ConvRank Tools">
-    <h2>Other Free ConvRank Tools</h2>
+  <section id="related-apps">
+    <h2>Related Free ConvRank Tools</h2>
     <div class="rel-grid">
-      <a class="rel-card" href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper"><strong>Google Business Profile &amp; Local SEO Mentor</strong><span>WEB-118 &bull; Local SEO audits &amp; checklists</span></a>
-      <a class="rel-card" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro"><strong>GTM Studio Mentor &amp; Helper</strong><span>WEB-116 &bull; Beginner to Pro GTM tagging</span></a>
-      <a class="rel-card" href="https://www.convrank.com/seo-software-hub"><strong>SEO Software Hub</strong><span>Explore all free ConvRank SEO tools</span></a>
-      <a class="rel-card" href="https://www.convrank.com/compare-saas-alternatives"><strong>Compare SaaS Alternatives</strong><span>Side-by-side $0 vs. paid tool guides</span></a>
+      <a class="rel-card" href="https://www.convrank.com/google-business-profile-local-seo-mentor-helper"><strong>GBP &amp; Local SEO Mentor</strong><span>WEB-118 local SEO checklists, review ops &amp; audits.</span></a>
+      <a class="rel-card" href="https://www.convrank.com/gtm-studio-mentor-helper-beginner-to-pro"><strong>GTM Studio Mentor &amp; Helper</strong><span>WEB-116 beginner-to-pro Tag Manager workflows.</span></a>
+      <a class="rel-card" href="https://www.convrank.com/convrank-gsc-regex-audit-studio"><strong>GSC Regex Audit Studio</strong><span>72 RE2 presets for Search Console CSVs &amp; quick wins.</span></a>
+      <a class="rel-card" href="https://www.convrank.com/compare-saas-alternatives"><strong>Compare SaaS Alternatives</strong><span>Side-by-side free vs. paid SEO tool breakdowns.</span></a>
     </div>
   </section>
 </main>
-
 <div id="site-footer"></div>
 
-<div id="shareFallbackModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Share article">
-  <div class="modal-box">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <strong>Share This Guide</strong>
-      <button type="button" id="btn-close-share" style="background:none;border:0;color:var(--cr-text);font-size:20px;cursor:pointer">&times;</button>
-    </div>
-    <p style="font-size:13px;color:var(--cr-muted);margin:6px 0 0">Copy the canonical URL or share directly:</p>
-    <div class="modal-grid">
-      <button type="button" id="btn-copy-link">Copy Link</button>
-      <a id="sh-li" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a id="sh-x" href="#" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
-      <a id="sh-fb" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
-      <a id="sh-tg" href="#" target="_blank" rel="noopener noreferrer">Telegram</a>
-      <a href="https://www.convrank.com/seo-software-hub">All Tools</a>
+<div id="shareFallbackModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="share-m-title">
+  <div class="modal-card">
+    <h3 id="share-m-title" style="margin:0 0 8px">Share This Guide</h3>
+    <p style="font-size:13px;color:var(--cr-muted);margin:0">Copy the canonical URL or share directly:</p>
+    <div class="modal-actions">
+      <button id="btn-copy-canonical" class="btn-m" type="button">Copy Link</button>
+      <a class="btn-m" id="s-li" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn-m" id="s-x" target="_blank" rel="noopener">X</a>
+      <a class="btn-m" id="s-fb" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn-m" id="s-tg" target="_blank" rel="noopener">Telegram</a>
+      <button class="btn-m" type="button" id="btn-close-share">Close</button>
     </div>
   </div>
 </div>
@@ -364,37 +300,29 @@ grep -v '^#' Landing_Page.csv &gt; Landing_Page_Clean.csv</code></pre>
 <script src="/shared/layout-loader.js" defer></script>
 <script>
 (function(){
-  try{
-    var saved=localStorage.getItem("cr-theme");
-    if(saved==="slate"||saved==="graphite"||saved==="light"){document.documentElement.setAttribute("data-theme",saved);}
-  }catch(e){}
-  var btn=document.getElementById("cr-article-share-btn");
-  var modal=document.getElementById("shareFallbackModal");
-  var closeBtn=document.getElementById("btn-close-share");
-  var copyBtn=document.getElementById("btn-copy-link");
-  var title=document.title;
-  var text=(document.querySelector('meta[name="description"]')||{}).content||"";
-  var url=(document.querySelector('link[rel="canonical"]')||{}).href||window.location.href;
-  document.getElementById("sh-li").href="https://www.linkedin.com/sharing/share-offsite/?url="+encodeURIComponent(url);
-  document.getElementById("sh-x").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(title)+"&url="+encodeURIComponent(url);
-  document.getElementById("sh-fb").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url);
-  document.getElementById("sh-tg").href="https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(title);
-  if(btn){
-    btn.addEventListener("click",async function(){
-      if(navigator.share){
-        try{await navigator.share({title:title,text:text,url:url});}
-        catch(err){if(err&&err.name!=="AbortError"){modal.classList.add("open");}}
-      }else{modal.classList.add("open");}
-    });
-  }
-  if(closeBtn){closeBtn.addEventListener("click",function(){modal.classList.remove("open");});}
-  if(copyBtn){
-    copyBtn.addEventListener("click",function(){
-      if(navigator.clipboard){navigator.clipboard.writeText(url);}
-      copyBtn.textContent="Copied!";
-      setTimeout(function(){copyBtn.textContent="Copy Link";},1200);
-    });
-  }
+  try{var t=localStorage.getItem('cr-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}
+  const btn=document.getElementById('cr-article-share-btn');
+  const modal=document.getElementById('shareFallbackModal');
+  if(btn)btn.addEventListener('click',async function(){
+    const title=document.title;
+    const text=document.querySelector('meta[name="description"]')?.content||'';
+    const url=document.querySelector('link[rel="canonical"]')?.href||window.location.href;
+    if(navigator.share){try{await navigator.share({title,text,url});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+    document.getElementById('s-li').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url);
+    document.getElementById('s-x').href='https://twitter.com/intent/tweet?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(title);
+    document.getElementById('s-fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);
+    document.getElementById('s-tg').href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(title);
+    modal.classList.add('open');
+  });
+  document.getElementById('btn-copy-canonical')?.addEventListener('click',function(){
+    const url=document.querySelector('link[rel="canonical"]')?.href||window.location.href;
+    navigator.clipboard?.writeText(url);
+    this.textContent='Copied!';
+    setTimeout(()=>this.textContent='Copy Link',1600);
+  });
+  document.getElementById('btn-close-share')?.addEventListener('click',()=>modal.classList.remove('open'));
+  modal?.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open');});
 })();
 </script>
 </body>

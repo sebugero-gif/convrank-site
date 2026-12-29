@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RE2-Safe Regex Studio | GSC 4,096-Char Compliant Tester</title>
+  <meta name="description" content="Build and test RE2-safe regex filters for Google Search Console under 4,096 chars. Try free tool now.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://www.convrank.com/re2-safe-regex-studio">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%2338BDF8'%3ECR%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RE2-Safe Regex Studio | GSC 4,096-Char Compliant Tester">
+  <meta property="og:description" content="Build and test RE2-safe regex filters for Google Search Console under 4,096 chars. Try free tool now.">
+  <meta property="og:url" content="https://www.convrank.com/re2-safe-regex-studio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RE2-Safe Regex Studio | GSC 4,096-Char Compliant Tester">
+  <meta name="twitter:description" content="Build and test RE2-safe regex filters for Google Search Console under 4,096 chars. Try free tool now.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {"@type":"WebSite","@id":"https://www.convrank.com/#website","url":"https://www.convrank.com/","name":"ConvRank"},
+      {"@type":"Organization","@id":"https://www.convrank.com/#organization","name":"ConvRank","url":"https://www.convrank.com/","sameAs":["https://www.linkedin.com/company/convrank/","https://x.com/ConvRank","https://www.facebook.com/convrank","https://t.me/convrank"]},
+      {"@type":"Person","@id":"https://www.convrank.com/#author","name":"Carlo G. Sebugero","jobTitle":"SEO Project Manager Technical Specialist","sameAs":["https://www.linkedin.com/in/sebugero/"]},
+      {"@type":"WebPage","@id":"https://www.convrank.com/re2-safe-regex-studio#webpage","url":"https://www.convrank.com/re2-safe-regex-studio","name":"RE2-Safe Regex Studio | GSC 4,096-Char Compliant Tester","dateModified":"2026-12-23","author":{"@id":"https://www.convrank.com/#author"},"isPartOf":{"@id":"https://www.convrank.com/#website"}},
+      {"@type":"BreadcrumbList","@id":"https://www.convrank.com/re2-safe-regex-studio#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.convrank.com/"},{"@type":"ListItem","position":2,"name":"SEO Software","item":"https://www.convrank.com/all-tools-directory"},{"@type":"ListItem","position":3,"name":"RE2-Safe Regex Studio","item":"https://www.convrank.com/re2-safe-regex-studio"}]},
+      {"@type":"SoftwareApplication","@id":"https://www.convrank.com/re2-safe-regex-studio#app","name":"RE2-Safe Regex Studio (GSC 4,096-char compliant)","applicationCategory":"Analytics Tools","operatingSystem":"Web Browser","url":"https://www.convrank.com/re2-safe-regex-studio","softwareVersion":"2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://www.convrank.com/#author"}}
+    ]
+  }
+  </script>
+  <style>
+    :root, [data-theme="slate"] {
+      --bg:#0F172A; --surface:#1E293B; --surface-2:#0B1220; --border:#334155;
+      --text:#F8FAFC; --muted:#94A3B8; --accent:#38BDF8; --accent-2:#22C55E;
+      --warn:#F59E0B; --danger:#EF4444; --pill-bg:#172554;
+    }
+    [data-theme="graphite"] {
+      --bg:#18181B; --surface:#27272A; --surface-2:#121215; --border:#3F3F46;
+      --text:#FAFAFA; --muted:#A1A1AA; --accent:#60A5FA; --accent-2:#34D399;
+      --warn:#FBBF24; --danger:#F87171; --pill-bg:#1E3A5F;
+    }
+    [data-theme="light"] {
+      --bg:#F8FAFC; --surface:#FFFFFF; --surface-2:#F1F5F9; --border:#CBD5E1;
+      --text:#0F172A; --muted:#475569; --accent:#0284C7; --accent-2:#16A34A;
+      --warn:#D97706; --danger:#DC2626; --pill-bg:#E0F2FE;
+    }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.55; overflow-x:clip; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .no-select { user-select:none; -webkit-user-select:none; }
+    #web-app-shell { min-height:100vh; display:flex; flex-direction:column; }
+    #app-header { position:sticky; top:0; z-index:60; background:var(--surface); border-bottom:1px solid var(--border); }
+    .hdr-tier { max-width:1440px; margin:0 auto; padding:0.45rem 1rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; border-bottom:1px solid var(--border); }
+    .hdr-tier:last-of-type { border-bottom:none; }
+    #cr-breadcrumb { font-size:0.82rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:0.35rem; align-items:center; }
+    .trust-strip { display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; }
+    .pill { display:inline-flex; align-items:center; gap:0.3rem; font-size:0.74rem; font-weight:600; padding:0.25rem 0.55rem; border-radius:999px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); white-space:nowrap; }
+    .pill-live { color:var(--accent-2); border-color:var(--accent-2); }
+    .pill-free { background:var(--pill-bg); color:var(--accent); border-color:var(--accent); }
+    .brand-row { display:flex; align-items:center; gap:0.75rem; min-width:0; }
+    .brand-logo { width:38px; height:38px; border-radius:10px; background:var(--accent); color:#0F172A; font-weight:800; display:grid; place-items:center; flex-shrink:0; }
+    .app-title { margin:0; font-size:clamp(1.1rem,2vw,1.45rem); line-height:1.2; }
+    .byline { font-size:0.78rem; color:var(--muted); }
+    .hdr-controls { display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem; }
+    .btn, select.btn { min-height:44px; min-width:44px; padding:0.45rem 0.85rem; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-size:0.86rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:0.35rem; }
+    .btn:hover { border-color:var(--accent); }
+    .btn-primary { background:var(--accent); color:#0F172A; border-color:var(--accent); }
+    .btn-sm { min-height:38px; min-width:38px; padding:0.3rem 0.65rem; font-size:0.8rem; }
+    .segmented { display:inline-flex; border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+    .segmented button { min-height:44px; padding:0.35rem 0.7rem; border:none; border-right:1px solid var(--border); background:var(--surface-2); color:var(--muted); font-size:0.8rem; font-weight:600; cursor:pointer; }
+    .segmented button:last-child { border-right:none; }
+    .segmented button[aria-pressed="true"] { background:var(--accent); color:#0F172A; }
+    #app-progress { width:100%; height:4px; appearance:none; -webkit-appearance:none; display:block; border:none; background:var(--surface-2); }
+    #app-progress::-webkit-progress-bar { background:var(--surface-2); }
+    #app-progress::-webkit-progress-value { background:linear-gradient(90deg,var(--accent),var(--accent-2)); transition:width 0.2s; }
+    .container { width:100%; max-width:1440px; margin:0 auto; padding:1rem; }
+    .guide-banner { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:0.8rem 1rem; margin-bottom:0.75rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; }
+    .guide-banner strong { display:block; font-size:0.95rem; }
+    .guide-banner span { font-size:0.85rem; color:var(--muted); }
+    .scan-strip { position:relative; overflow:hidden; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:0.65rem 0.9rem; margin-bottom:0.85rem; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0.5rem; }
+    .scan-strip::after { content:""; position:absolute; top:0; bottom:0; width:28%; left:-30%; opacity:0; pointer-events:none; background:linear-gradient(90deg,transparent,rgba(56,189,248,0.22),rgba(34,197,94,0.18),transparent); }
+    .scan-strip.active::after { opacity:1; animation:radarSweep 0.72s linear infinite; }
+    @keyframes radarSweep { 0% { left:-30%; } 100% { left:110%; } }
+    .scan-step { font-size:0.78rem; color:var(--muted); padding:0.35rem 0.55rem; border-radius:8px; border:1px solid transparent; background:var(--surface-2); display:flex; align-items:center; gap:0.4rem; }
+    .scan-step.done { color:var(--accent-2); border-color:rgba(34,197,94,0.45); }
+    .scan-step.running { color:var(--accent); border-color:var(--accent); font-weight:700; }
+    .row-pulse { animation:rowPulse 0.45s ease; }
+    @keyframes rowPulse { 0% { background:rgba(56,189,248,0.32); } 100% { background:transparent; } }
+    .intro-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.85rem; }
+    details.card-acc { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:0.65rem 0.9rem; }
+    details.card-acc summary { cursor:pointer; font-weight:600; font-size:0.9rem; min-height:32px; display:flex; align-items:center; }
+    details.card-acc p, details.card-acc ol { margin:0.55rem 0 0.15rem; font-size:0.86rem; color:var(--muted); }
+    .kpi-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0.75rem; margin-bottom:1rem; }
+    .kpi-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:0.75rem 0.9rem; font-variant-numeric:tabular-nums; }
+    .kpi-label { font-size:0.78rem; color:var(--muted); font-weight:600; }
+    .kpi-val { font-size:1.45rem; font-weight:700; margin-top:0.15rem; }
+    .kpi-help { font-size:0.76rem; color:var(--muted); margin-top:0.15rem; }
+    .workspace { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; align-items:start; }
+    .workspace[data-view="analyzer"] { grid-template-columns:1fr; }
+    .workspace[data-view="analyzer"] #sheet-panel { display:none; }
+    .workspace[data-view="sheet"] { grid-template-columns:1fr; }
+    .workspace[data-view="sheet"] #analyzer-panel { display:none; }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1rem; }
+    .panel h3 { margin:0 0 0.75rem; font-size:1rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; }
+    label.field-label { display:block; font-size:0.84rem; font-weight:600; color:var(--text); margin:0.7rem 0 0.25rem; }
+    .field-hint { font-size:0.78rem; color:var(--muted); margin-bottom:0.35rem; }
+    textarea, input[type="text"], input[type="url"], select.input { width:100%; background:var(--surface-2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:0.6rem 0.75rem; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.86rem; }
+    textarea { min-height:105px; resize:vertical; }
+    .input-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0.4rem; margin:0.5rem 0 0.7rem; }
+    .input-tab { min-height:44px; padding:0.45rem 0.55rem; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--muted); font-size:0.8rem; font-weight:700; cursor:pointer; text-align:center; }
+    .input-tab[aria-selected="true"] { background:var(--accent); color:#0F172A; border-color:var(--accent); }
+    .tab-pane { display:none; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:0.75rem; margin-bottom:0.65rem; }
+    .tab-pane.active { display:block; }
+    .inline-row { display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center; margin-top:0.4rem; }
+    .inline-row input[type="text"], .inline-row input[type="url"] { flex:1 1 180px; }
+    .toggle-row { display:flex; flex-wrap:wrap; gap:0.75rem; margin:0.65rem 0; font-size:0.84rem; }
+    .toggle-row label { display:inline-flex; align-items:center; gap:0.35rem; cursor:pointer; }
+    .meter-bar { height:7px; border-radius:999px; background:var(--surface-2); overflow:hidden; margin-top:0.25rem; }
+    .meter-fill { height:100%; width:0%; background:var(--accent-2); transition:width 0.15s; }
+    .lint-box { margin-top:0.6rem; padding:0.7rem 0.85rem; border-radius:8px; font-size:0.85rem; border:1px solid var(--border); background:var(--surface-2); }
+    .lint-ok { border-color:var(--accent-2); color:var(--accent-2); }
+    .lint-err { border-color:var(--danger); color:var(--danger); }
+    .chunk-box { margin-top:0.55rem; padding:0.65rem; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); font-size:0.8rem; }
+    .drop-zone { border:1px dashed var(--border); border-radius:8px; padding:0.85rem; font-size:0.82rem; color:var(--muted); text-align:center; cursor:pointer; }
+    .sheet-toolbar { display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center; margin-bottom:0.65rem; }
+    .filter-pills { display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.55rem; }
+    .table-wrap { overflow-x:auto; max-height:440px; border:1px solid var(--border); border-radius:8px; }
+    table { width:100%; border-collapse:collapse; font-size:0.84rem; }
+    thead th { position:sticky; top:0; background:var(--surface-2); color:var(--text); text-align:left; padding:0.6rem; border-bottom:1px solid var(--border); z-index:2; }
+    tbody td { padding:0.5rem 0.6rem; border-bottom:1px solid var(--border); vertical-align:middle; }
+    .badge-match { color:var(--accent-2); font-weight:700; }
+    .badge-miss { color:var(--muted); }
+    .related-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0.75rem; }
+    .rel-card { display:block; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:0.8rem; color:var(--text); }
+    .rel-card:hover { border-color:var(--accent); text-decoration:none; }
+    .rel-card strong { display:block; font-size:0.9rem; margin-bottom:0.2rem; }
+    .rel-card span { font-size:0.78rem; color:var(--muted); }
+    #app-footer { margin-top:auto; background:var(--surface); border-top:1px solid var(--border); padding:1rem 1rem 0; font-size:0.8rem; text-align:center; color:var(--muted); }
+    .ftr-line { margin:0.35rem 0; }
+    .diag-bar { margin-top:0.75rem; padding:0.45rem 1rem; border-top:1px solid var(--border); background:var(--surface-2); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; font-size:0.75rem; font-variant-numeric:tabular-nums; }
+    .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:80; display:none; align-items:center; justify-content:center; padding:1rem; }
+    .modal-backdrop.open { display:flex; }
+    .modal-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; width:100%; max-width:440px; padding:1.15rem; position:relative; }
+    .modal-wide { max-width:620px; }
+    .modal-close { position:absolute; top:0.5rem; right:0.5rem; }
+    .gsc-mock { background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:0.9rem; margin:0.75rem 0; }
+    .gsc-bar { display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem; margin-bottom:0.65rem; font-size:0.8rem; }
+    .step-badge { display:inline-grid; place-items:center; width:22px; height:22px; border-radius:999px; background:var(--accent); color:#0F172A; font-size:0.75rem; font-weight:800; flex-shrink:0; }
+    .gsc-chip { border:1px solid var(--accent); background:var(--pill-bg); color:var(--text); padding:0.3rem 0.6rem; border-radius:999px; font-size:0.78rem; font-weight:600; display:inline-flex; align-items:center; gap:0.35rem; }
+    .gsc-input-mock { border:2px solid var(--accent-2); border-radius:8px; padding:0.55rem 0.7rem; background:var(--surface); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.82rem; word-break:break-all; }
+    #scan-complete-popup { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:70; background:var(--surface); border:2px solid var(--accent-2); border-radius:12px; padding:1rem 1.25rem; display:none; min-width:260px; text-align:center; box-shadow:0 20px 45px rgba(0,0,0,0.45); }
+    #scan-complete-popup.open { display:block; }
+    .print-summary { display:none; }
+    .compact #app-header .hdr-tier { padding:0.25rem 0.75rem; }
+    .compact .kpi-card { padding:0.5rem 0.7rem; }
+    @media (prefers-reduced-motion:reduce) { .scan-strip.active::after, .row-pulse { animation:none !important; } }
+    @media (max-width:860px) { .intro-row, .workspace, .input-tabs, .scan-strip { grid-template-columns:1fr; } .kpi-grid, .related-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:600px) { #app-header { position:static; } .kpi-grid, .related-grid { grid-template-columns:1fr; } }
+    @media print {
+      #app-header, .hdr-controls, .sheet-toolbar, .drop-zone, .diag-bar, #scan-complete-popup, .modal-backdrop, .guide-banner, .scan-strip, .input-tabs, .tab-pane { display:none !important; }
+      .print-summary { display:block; border:1px solid #CBD5E1; padding:0.85rem 1rem; margin-bottom:1rem; border-radius:8px; background:#F8FAFC; color:#0F172A; }
+      body, .panel, .kpi-card { background:#FFFFFF !important; color:#0F172A !important; border-color:#CBD5E1 !important; }
+      .workspace { grid-template-columns:1fr !important; }
+      .table-wrap { max-height:none; overflow:visible; }
+    }
+  </style>
+</head>
+<body>
+<section id="web-app-shell">
+  <header id="app-header" role="banner">
+    <div class="hdr-tier">
+      <nav id="cr-breadcrumb" aria-label="Breadcrumb">
+        <a href="https://www.convrank.com/">Home</a> ›
+        <a href="https://www.convrank.com/all-tools-directory">SEO Software</a> ›
+        <span aria-current="page">RE2-Safe Regex Studio</span>
+      </nav>
+      <div class="trust-strip">
+        <span class="pill pill-live">● Live Web App</span>
+        <span class="pill pill-free">100% Unlocked • Free Online ($0)</span>
+        <span class="pill">Double-Check Before Publishing</span>
+        <a class="pill" href="https://www.convrank.com/all-tools-directory">All Tools</a>
+        <button type="button" class="btn btn-sm" id="btn-compact" aria-pressed="false">Compact</button>
+      </div>
+    </div>
+    <div class="hdr-tier">
+      <div class="brand-row">
+        <div class="brand-logo" aria-hidden="true">CR</div>
+        <div>
+          <h2 class="app-title">RE2-Safe Regex Studio <span class="pill">v2.0</span></h2>
+          <div class="byline">Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a> • 16+ Years in SEO • Updated 2026-12-23</div>
+        </div>
+      </div>
+      <div class="hdr-controls">
+        <div class="segmented" role="group" aria-label="Theme Switcher">
+          <button type="button" data-theme-btn="slate" aria-pressed="true">Slate</button>
+          <button type="button" data-theme-btn="graphite" aria-pressed="false">Graphite</button>
+          <button type="button" data-theme-btn="light" aria-pressed="false">Light</button>
+        </div>
+        <button type="button" class="btn" id="cr-share-btn" aria-label="Share RE2-Safe Regex Studio">📤 Share</button>
+      </div>
+    </div>
+    <div class="hdr-tier">
+      <div class="hdr-controls">
+        <button type="button" class="btn btn-primary" id="btn-analyze">Check My Filter</button>
+        <button type="button" class="btn" id="btn-sample">Show Me an Example</button>
+        <button type="button" class="btn" id="btn-handoff-send">Send to GSC Studio</button>
+        <button type="button" class="btn" id="btn-reset">Start Fresh</button>
+        <div class="segmented" role="group" aria-label="Workspace View">
+          <button type="button" data-view-btn="analyzer" aria-pressed="false">Filter Builder</button>
+          <button type="button" data-view-btn="split" aria-pressed="true">Side-by-Side</button>
+          <button type="button" data-view-btn="sheet" aria-pressed="false">Results Table</button>
+        </div>
+        <span class="pill" id="live-status" aria-live="polite">Ready</span>
+      </div>
+      <div class="hdr-controls">
+        <select id="export-select" class="btn" aria-label="Download formatted report">
+          <option value="">Download Report...</option>
+          <option value="xlsx">Excel Workbook (.xlsx)</option>
+          <option value="csv">Formatted CSV (.csv)</option>
+          <option value="pdf">Clean PDF Report (Print)</option>
+          <option value="docx">Word Document (.docx)</option>
+          <option value="json">Backup File (.json)</option>
+        </select>
+      </div>
+    </div>
+    <progress id="app-progress" min="0" max="100" value="0" aria-label="Check progress"></progress>
+  </header>
+
+  <main class="container">
+    <section class="guide-banner" aria-label="Simple guide">
+      <div>
+        <strong>Plain-English Guide: What does this tool do?</strong>
+        <span id="plain-summary">Checks if your Google Search Console filter is safe under 4,096 characters and tests it against sitemap URLs, on-page words, pasted lists, or GSC CSVs.</span>
+      </div>
+      <div class="inline-row" style="margin-top:0;">
+        <button type="button" class="btn btn-sm" id="btn-gsc-guide">❓ How to Paste in GSC</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btn-copy-regex">Copy Filter for GSC</button>
+      </div>
+    </section>
+
+    <section id="scan-stage-strip" class="scan-strip" aria-label="Live scan progress stages">
+      <div class="scan-step done" data-stage="1">1. Reading rows</div>
+      <div class="scan-step done" data-stage="2">2. Checking 4,096 cap</div>
+      <div class="scan-step done" data-stage="3">3. Testing RE2 safety</div>
+      <div class="scan-step done" data-stage="4">4. Formatting report</div>
+    </section>
+
+    <section class="print-summary" id="print-summary"></section>
+
+    <section class="intro-row" aria-label="About and Quick Start">
+      <details id="about-app-accordion" class="card-acc">
+        <summary>ℹ️ About This Web App (No Tech Jargon Needed)</summary>
+        <p>RE2-Safe Regex Studio by Carlo G. Sebugero (ConvRank) validates Google Search Console filters client-side. Fetch public sitemap URLs &amp; page words from a website URL (no private GSC search queries are exposed by public pages), paste raw lists, or upload a GSC CSV.</p>
+      </details>
+      <details id="quickstart-accordion" class="card-acc">
+        <summary>📘 3 Easy Steps to Use This Tool</summary>
+        <ol>
+          <li><strong>Choose input:</strong> Fetch a website's sitemap/page words, paste URLs/keywords, or upload a CSV.</li>
+          <li><strong>Pick &amp; check:</strong> Choose a filter preset and click <em>Check My Filter</em>.</li>
+          <li><strong>Export:</strong> Copy your GSC filter or download formatted Excel, CSV, Word, PDF, or JSON reports.</li>
+        </ol>
+      </details>
+    </section>
+
+    <section class="kpi-grid no-select" aria-label="Summary Cards" style="margin-top:0.9rem;">
+      <div class="kpi-card"><div class="kpi-label">Filter Length</div><div class="kpi-val" id="kpi-chars">0 / 4,096</div><div class="kpi-help">Must stay at or under 4,096</div></div>
+      <div class="kpi-card"><div class="kpi-label">GSC Safety</div><div class="kpi-val" id="kpi-re2">Ready</div><div class="kpi-help" id="kpi-re2-help">Waiting to check</div></div>
+      <div class="kpi-card"><div class="kpi-label">Matching Rows</div><div class="kpi-val" id="kpi-matched">0 / 0</div><div class="kpi-help">Rows that pass your filter</div></div>
+      <div class="kpi-card"><div class="kpi-label">Match Rate</div><div class="kpi-val" id="kpi-rate">0%</div><div class="kpi-help">Share of list matched</div></div>
+    </section>
+
+    <section id="workspace" class="workspace" data-view="split">
+      <div id="analyzer-panel" class="panel">
+        <h3>Step 1 &amp; 2: Build and Check Your Filter</h3>
+
+        <label class="field-label" for="preset-select">Ready-Made Filter Templates</label>
+        <select id="preset-select" class="input">
+          <option value="">-- Pick a ready-made filter --</option>
+          <option value="questions">Question searches (who, what, where, when, why, how)</option>
+          <option value="longtail4">Long searches (4 or more words)</option>
+          <option value="buying">Shopping &amp; pricing searches (buy, price, best, review)</option>
+          <option value="brand">Brand name filter (convrank / convert rank)</option>
+          <option value="regional">Country folders in URLs (US, Canada, Australia, UK, EU)</option>
+        </select>
+
+        <label class="field-label" for="brand-input">Brand Spelling Helper (Optional)</label>
+        <div class="inline-row">
+          <input type="text" id="brand-input" placeholder="Example: ConvRank">
+          <button type="button" class="btn btn-sm" id="btn-gen-typos">+ Add Common Typos</button>
+          <button type="button" class="btn btn-sm" id="btn-wiki-alias">+ Lookup Nicknames</button>
+        </div>
+
+        <label class="field-label" for="regex-input">Your Filter Code (RE2-Safe)</label>
+        <textarea id="regex-input" spellcheck="false" placeholder="Example: ^(who|what|where|when|why|how)\b"></textarea>
+
+        <div class="char-meter" style="margin-top:0.4rem;">
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted);">
+            <span id="char-detail">0 characters • 0 bytes</span>
+            <span>Max allowed: 4,096</span>
+          </div>
+          <div class="meter-bar"><div class="meter-fill" id="char-bar"></div></div>
+        </div>
+
+        <div class="toggle-row">
+          <label><input type="checkbox" id="opt-case" checked> Ignore capital letters</label>
+          <label><input type="checkbox" id="opt-neg"> Exclude matches instead ("Does not match")</label>
+          <label><input type="checkbox" id="opt-escape"> Treat symbols as plain text</label>
+        </div>
+
+        <div id="lint-output" class="lint-box lint-ok" aria-live="polite">Status: Ready to check your filter.</div>
+        <div class="inline-row" style="margin-top:0.5rem;">
+          <button type="button" class="btn btn-sm" id="btn-autofix" style="display:none;">Fix Unsupported Symbols Automatically</button>
+          <button type="button" class="btn btn-sm" id="btn-split-chunks">Split Long Filter into Parts</button>
+        </div>
+        <div id="chunk-output" class="chunk-box" style="display:none;"></div>
+
+        <label class="field-label">Choose How to Load Test Data</label>
+        <div class="input-tabs" role="tablist" aria-label="Test Data Input Source">
+          <button type="button" class="input-tab" role="tab" aria-selected="true" data-tab="url">🌐 Fetch from Website URL</button>
+          <button type="button" class="input-tab" role="tab" aria-selected="false" data-tab="paste">📋 Paste URLs or Keywords</button>
+          <button type="button" class="input-tab" role="tab" aria-selected="false" data-tab="csv">📁 Upload CSV</button>
+        </div>
+
+        <div id="pane-url" class="tab-pane active">
+          <div class="field-hint"><strong>Note:</strong> Public URLs pull sitemap URLs, slug words, titles, H1s, and page topic words via your Cloudflare Worker proxy—they <em>cannot</em> read private Google Search Console search queries.</div>
+          <div class="inline-row">
+            <input type="url" id="site-url-input" placeholder="https://example.com">
+            <button type="button" class="btn btn-sm btn-primary" id="btn-fetch-site">Fetch Sitemap &amp; Page Words</button>
+          </div>
+          <div class="inline-row">
+            <input type="url" id="proxy-url-input" placeholder="Optional Cloudflare Worker CORS proxy (e.g., https://proxy.example.com/?url=)">
+            <select id="extract-mode" class="btn btn-sm" aria-label="Extraction mode">
+              <option value="both">URLs + Title/H1/Slug Words</option>
+              <option value="urls">Sitemap URLs Only</option>
+              <option value="keywords">On-Page &amp; Slug Keywords Only</option>
+            </select>
+          </div>
+          <div id="url-fetch-msg" class="field-hint" style="margin-top:0.45rem;" aria-live="polite">Ready to fetch sitemap.xml and homepage metadata.</div>
+        </div>
+
+        <div id="pane-paste" class="tab-pane">
+          <div class="field-hint">Paste one keyword or page URL per line.</div>
+          <textarea id="test-input" spellcheck="false" placeholder="Paste one keyword or page link per line..."></textarea>
+        </div>
+
+        <div id="pane-csv" class="tab-pane">
+          <div class="field-hint">Best for real Google Search Console Query exports, GA4, or Screaming Frog CSVs.</div>
+          <div id="drop-zone" class="drop-zone" tabindex="0">Drag a CSV, TSV, or TXT file here, or click to choose a file</div>
+          <input type="file" id="file-input" accept=".csv,.txt,.tsv" hidden>
+        </div>
+      </div>
+
+      <div id="sheet-panel" class="panel">
+        <h3>Step 3: Review Your Results <span class="pill" id="window-count">Showing: 0 of 0</span></h3>
+        <div class="sheet-toolbar">
+          <button type="button" class="btn btn-sm" id="btn-add-row">+ Add Row</button>
+          <button type="button" class="btn btn-sm" id="btn-undo">Undo Last Change</button>
+          <input type="text" id="sheet-search" placeholder="Search inside results..." style="max-width:210px;padding:0.35rem 0.55rem;" aria-label="Search inside results">
+        </div>
+        <div class="filter-pills" role="group" aria-label="Filter results">
+          <button type="button" class="btn btn-sm" data-filter="all" aria-pressed="true">All Rows</button>
+          <button type="button" class="btn btn-sm" data-filter="match" aria-pressed="false">Matched Only</button>
+          <button type="button" class="btn btn-sm" data-filter="miss" aria-pressed="false">Not Matched</button>
+        </div>
+        <div class="table-wrap no-select">
+          <table>
+            <thead><tr><th>#</th><th>Keyword or URL</th><th>Result</th><th>What Matched</th></tr></thead>
+            <tbody id="sheet-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:1.25rem;" aria-label="Related Apps">
+      <h3>Other Free ConvRank Tools</h3>
+      <div id="related-apps" class="related-grid">
+        <a class="rel-card" href="https://www.convrank.com/gsc-query-regex-filter-studio"><strong>GSC Query Regex Filter Studio</strong><span>Build intent-grouped filters for Search Console</span></a>
+        <a class="rel-card" href="https://www.convrank.com/llm-citation-readiness-llms-txt-generator"><strong>llms.txt Generator</strong><span>Prepare AI citation files for search crawlers</span></a>
+        <a class="rel-card" href="https://www.convrank.com/product-category-schema-auto-fixer"><strong>Schema Auto-Fixer</strong><span>Validate and repair page structured data</span></a>
+        <a class="rel-card" href="https://www.convrank.com/blog-support-keyword-informational-title-generator"><strong>Blog Title Generator</strong><span>Create helpful article headlines</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="app-footer">
+    <p class="ftr-line">Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Carlo G. Sebugero</a> • Powered by <a href="https://www.convrank.com/" target="_blank" rel="noopener noreferrer">ConvRank</a></p>
+    <p class="ftr-line">
+      <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer">Telegram</a> •
+      <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer">LinkedIn</a> •
+      <a href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer">X (Twitter)</a> •
+      <a href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer">Facebook</a>
+    </p>
+    <p class="ftr-line"><button type="button" class="btn btn-sm" id="btn-support">❤️ Love this App? Support ConvRank (Free Tool)</button></p>
+    <p class="ftr-line">© 2026 ConvRank • 100% Client-Side Processing — Your Queries &amp; Regex Patterns Never Leave Your Browser.</p>
+    <div class="diag-bar">
+      <span id="diag-left">● Engine Healthy | Parsed: 0 | Undo: 0 | Engine: 0ms | Storage: 0 KB | Theme: slate</span>
+      <a href="#web-app-shell">↑ Top</a>
+    </div>
+  </footer>
+</section>
+
+<div id="gscGuideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gsc-guide-title">
+  <div class="modal-card modal-wide">
+    <button type="button" class="btn btn-sm modal-close" data-close-modal="gscGuideModal" aria-label="Close">×</button>
+    <h3 id="gsc-guide-title" style="margin-top:0;">Where to Paste Your Filter in Google Search Console</h3>
+    <div class="gsc-mock">
+      <div class="gsc-bar">
+        <span class="step-badge">1</span><span class="pill">Performance</span><span>›</span>
+        <span class="step-badge">2</span><span class="pill">+ Add filter</span><span>›</span>
+        <span class="step-badge">3</span><span class="gsc-chip" id="gsc-mock-field">Query</span>
+      </div>
+      <div class="gsc-bar">
+        <span class="pill" id="gsc-mock-mode">Custom (regex)</span>
+        <span class="pill" id="gsc-mock-case">Case-insensitive</span>
+      </div>
+      <div class="gsc-input-mock" id="gsc-mock-pattern">^(who|what|where|when|why|how)\b</div>
+    </div>
+    <div class="inline-row" style="justify-content:flex-end;">
+      <button type="button" class="btn btn-sm btn-primary" id="btn-guide-copy">Copy Filter Now</button>
+      <button type="button" class="btn btn-sm" data-close-modal="gscGuideModal">Done</button>
+    </div>
+  </div>
+</div>
+
+<div id="scan-complete-popup" role="status" aria-live="polite">
+  <button type="button" class="btn btn-sm modal-close" id="scan-popup-close" aria-label="Close">×</button>
+  <strong>✅ Check Complete</strong>
+  <p id="scan-popup-msg" style="font-size:0.84rem;color:var(--muted);margin:0.4rem 0 0;"></p>
+</div>
+
+<div id="shareFallbackModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="share-title">
+  <div class="modal-card">
+    <button type="button" class="btn btn-sm modal-close" data-close-modal="shareFallbackModal" aria-label="Close">×</button>
+    <h3 id="share-title" style="margin-top:0;">Share RE2-Safe Regex Studio</h3>
+    <div style="display:flex;gap:0.45rem;margin-bottom:0.75rem;">
+      <input type="text" id="share-url-input" readonly value="https://www.convrank.com/re2-safe-regex-studio">
+      <button type="button" class="btn btn-sm btn-primary" id="btn-copy-share">Copy Link</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+      <a class="btn btn-sm" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.convrank.com%2Fre2-safe-regex-studio" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="btn btn-sm" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.convrank.com%2Fre2-safe-regex-studio" target="_blank" rel="noopener noreferrer">X</a>
+      <a class="btn btn-sm" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.convrank.com%2Fre2-safe-regex-studio" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="btn btn-sm" href="https://t.me/share/url?url=https%3A%2F%2Fwww.convrank.com%2Fre2-safe-regex-studio" target="_blank" rel="noopener noreferrer">Telegram</a>
+    </div>
+  </div>
+</div>
+
+<div id="supportModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="support-title">
+  <div class="modal-card">
+    <button type="button" class="btn btn-sm modal-close" data-close-modal="supportModal" aria-label="Close">×</button>
+    <h3 id="support-title" style="margin-top:0;">Support ConvRank</h3>
+    <p style="font-size:0.86rem;color:var(--muted);">This tool is 100% free and ad-free. If it saved you time, feel free to share it with a teammate.</p>
+    <button type="button" class="btn" id="btn-support-share" style="width:100%;">📤 Share this Tool</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const STORAGE_KEY = "cr_web_new_05_v1";
+  const MAX_GSC_CHARS = 4096;
+  const PRESETS = {
+    questions: "^(who|what|where|when|why|how|which|can|does|is|are)\\b",
+    longtail4: "^(\\S+\\s+){3,}\\S+$",
+    buying: "\\b(buy|price|cost|pricing|best|review|reviews|deal|discount|vs|compare)\\b",
+    brand: "\\b(convrank|convert\\s?rank)\\b",
+    regional: "^https?://[^/]+/(en-us|en-ca|en-au|en-gb|eu)/"
+  };
+  const SAMPLE_QUERIES = [
+    "how to fix gsc regex error", "best technical seo tools", "convrank regex studio",
+    "what is re2 syntax in google search console", "buy seo audit software price",
+    "https://www.convrank.com/en-us/tools/", "https://www.convrank.com/en-au/guides/",
+    "regex tester", "why does lookahead fail in gsc", "free online regex checker"
+  ];
+  const state = { rows: [], undoStack: [], filter: "all", search: "", theme: "slate", lastEngineMs: 0, lastValid: true, timers: [], popupTimer: null };
+  const $ = (id) => document.getElementById(id);
+  const elRegex = $("regex-input"), elTest = $("test-input"), elPreset = $("preset-select");
+  const elCase = $("opt-case"), elNeg = $("opt-neg"), elEscape = $("opt-escape");
+  const elLint = $("lint-output"), elFixBtn = $("btn-autofix"), elChunks = $("chunk-output");
+  const elBody = $("sheet-body"), elStatus = $("live-status"), elProg = $("app-progress");
+  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function clearScanTimers() { state.timers.forEach(clearTimeout); state.timers = []; }
+  function setStatus(msg) { elStatus.textContent = msg; }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ pattern: elRegex.value, test: elTest.value, theme: state.theme, proxy: $("proxy-url-input").value })); } catch (_) {}
+    updateDiag();
+  }
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        if (d.pattern) elRegex.value = d.pattern;
+        if (d.test) elTest.value = d.test;
+        if (d.proxy) $("proxy-url-input").value = d.proxy;
+        if (d.theme) setTheme(d.theme);
+      }
+    } catch (_) {}
+    if (location.hash.startsWith("#handoff=")) {
+      try {
+        const payload = JSON.parse(decodeURIComponent(location.hash.slice(9)));
+        if (payload.pattern) elRegex.value = payload.pattern;
+        if (Array.isArray(payload.queries)) elTest.value = payload.queries.join("\n");
+        history.replaceState(null, "", location.pathname + location.search);
+        setStatus("Shared Data Loaded");
+      } catch (_) {}
+    }
+  }
+  function setTheme(theme) {
+    state.theme = ["slate", "graphite", "light"].includes(theme) ? theme : "slate";
+    document.documentElement.setAttribute("data-theme", state.theme);
+    document.querySelectorAll("[data-theme-btn]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeBtn === state.theme)));
+    saveState();
+  }
+  function escapeRegexLiteral(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function csvSafe(val) { let s = String(val ?? ""); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }
+  function escXml(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function downloadFile(name, content, mime) {
+    const blob = new Blob([content], { type: mime }); const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+  }
+
+  function buildProxiedUrl(targetUrl, proxyBase) {
+    const cleanProxy = (proxyBase || "").trim();
+    if (!cleanProxy) return targetUrl;
+    if (cleanProxy.includes("{url}")) return cleanProxy.replace("{url}", encodeURIComponent(targetUrl));
+    if (cleanProxy.endsWith("=") || cleanProxy.endsWith("/")) return cleanProxy + encodeURIComponent(targetUrl);
+    return cleanProxy + "?url=" + encodeURIComponent(targetUrl);
+  }
+  async function fetchTextSafe(url, proxyBase) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try { const res = await fetch(buildProxiedUrl(url, proxyBase), { signal: controller.signal }); if (!res.ok) throw new Error("HTTP " + res.status); return await res.text(); }
+    finally { clearTimeout(timer); }
+  }
+  function extractFromHtml(html, baseUrl) {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const items = new Set();
+    const title = (doc.querySelector("title")?.textContent || "").trim();
+    if (title) items.add(title);
+    doc.querySelectorAll("h1,h2,h3").forEach((h) => { const t = h.textContent.trim(); if (t) items.add(t); });
+    doc.querySelectorAll("a[href]").forEach((a) => {
+      try { const u = new URL(a.getAttribute("href"), baseUrl); if (u.origin === new URL(baseUrl).origin) { items.add(u.href); const slug = u.pathname.replace(/[-_/]+/g, " ").trim(); if (slug.length > 2) items.add(slug); } } catch (_) {}
+    });
+    const freq = new Map();
+    (doc.body?.textContent || "").toLowerCase().replace(/[^a-z0-9\s]+/g, " ").split(/\s+/).forEach((w) => { if (w.length >= 4) freq.set(w, (freq.get(w) || 0) + 1); });
+    [...freq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 25).forEach(([w]) => items.add(w));
+    return [...items];
+  }
+  async function fetchWebsiteData() {
+    const rawSite = $("site-url-input").value.trim(), proxyBase = $("proxy-url-input").value.trim(), mode = $("extract-mode").value;
+    let originUrl;
+    try { originUrl = new URL(rawSite.startsWith("http") ? rawSite : "https://" + rawSite); }
+    catch (_) { $("url-fetch-msg").textContent = "Please enter a valid website URL (e.g., https://example.com)."; return; }
+    setStatus("Fetching..."); $("url-fetch-msg").textContent = "Checking sitemap.xml and homepage...";
+    const urls = new Set(), keywords = new Set();
+    try {
+      const sitemapXml = await fetchTextSafe(originUrl.origin + "/sitemap.xml", proxyBase);
+      const xmlDoc = new DOMParser().parseFromString(sitemapXml, "application/xml");
+      const locs = [...xmlDoc.querySelectorAll("loc")].map((n) => n.textContent.trim()).filter(Boolean);
+      locs.filter((u) => !u.endsWith(".xml")).slice(0, 200).forEach((u) => { urls.add(u); try { const slug = new URL(u).pathname.replace(/[-_/]+/g, " ").trim(); if (slug) keywords.add(slug); } catch (_) {} });
+    } catch (_) {}
+    try { const html = await fetchTextSafe(originUrl.href, proxyBase); extractFromHtml(html, originUrl.href).forEach((item) => { if (item.startsWith("http")) urls.add(item); else keywords.add(item); }); } catch (_) {}
+    const combined = mode === "urls" ? [...urls] : mode === "keywords" ? [...keywords] : [...urls, ...keywords];
+    if (!combined.length) { $("url-fetch-msg").textContent = "Could not fetch sitemap automatically (CORS or WAF blocked). Paste URLs/keywords or upload a CSV instead."; setStatus("Fallback Needed"); return; }
+    state.undoStack.push(elTest.value); elTest.value = combined.join("\n");
+    $("url-fetch-msg").textContent = "Loaded " + urls.size + " URLs and " + keywords.size + " page/slug terms (no GSC query metrics).";
+    setStatus("Ready"); runMicroScan();
+  }
+
+  function generateBrandTypos(brand) {
+    const clean = brand.trim().toLowerCase(); if (!clean) return [];
+    const set = new Set([clean, clean.replace(/\s+/g, "")]), chars = clean.split("");
+    for (let i = 0; i < chars.length; i++) {
+      if ("aeiou".includes(chars[i]) && chars.length > 3) set.add(clean.slice(0, i) + clean.slice(i + 1));
+      if (i < chars.length - 1 && chars[i] !== chars[i + 1]) set.add(clean.slice(0, i) + chars[i + 1] + chars[i] + clean.slice(i + 2));
+      if (chars[i] === "c") set.add(clean.slice(0, i) + "k" + clean.slice(i + 1));
+      if (chars[i] === "k") set.add(clean.slice(0, i) + "c" + clean.slice(i + 1));
+      if (chars[i] === "s") set.add(clean.slice(0, i) + "z" + clean.slice(i + 1));
+      if (chars[i] === "z") set.add(clean.slice(0, i) + "s" + clean.slice(i + 1));
+    }
+    return [...set].map(escapeRegexLiteral);
+  }
+  function splitIntoGscChunks(pattern) {
+    const parts = []; let cur = "", depth = 0, inClass = false;
+    for (let i = 0; i < pattern.length; i++) {
+      const ch = pattern[i];
+      if (ch === "\\") { cur += ch + (pattern[i + 1] || ""); i++; continue; }
+      if (ch === "[") inClass = true; else if (ch === "]") inClass = false;
+      else if (!inClass && ch === "(") depth++; else if (!inClass && ch === ")") depth = Math.max(0, depth - 1);
+      if (!inClass && depth === 0 && ch === "|") { parts.push(cur); cur = ""; continue; }
+      cur += ch;
+    }
+    if (cur) parts.push(cur);
+    const chunks = []; let buf = "";
+    parts.forEach((p) => { const next = buf ? buf + "|" + p : p; if (next.length > MAX_GSC_CHARS && buf) { chunks.push(buf); buf = p; } else buf = next; });
+    if (buf) chunks.push(buf);
+    return chunks;
+  }
+  function lintRE2(raw) {
+    const errors = [];
+    if (!raw) return { ok: true, errors: [] };
+    if (raw.length > MAX_GSC_CHARS) errors.push("Too long for GSC (" + raw.length + " of 4,096 chars).");
+    let i = 0, inClass = false, parenDepth = 0;
+    while (i < raw.length) {
+      const ch = raw[i];
+      if (ch === "\\") { const next = raw[i + 1] || ""; if (!inClass && /[1-9]/.test(next)) errors.push("Uses back-reference \\" + next + "."); i += 2; continue; }
+      if (ch === "[") { inClass = true; i++; continue; } if (ch === "]") { inClass = false; i++; continue; }
+      if (!inClass) {
+        if (ch === "(") { parenDepth++; const tail = raw.slice(i, i + 4); if (tail.startsWith("(?=") || tail.startsWith("(?!")) errors.push("Uses lookahead."); if (tail.startsWith("(?<=") || tail.startsWith("(?<!")) errors.push("Uses lookbehind."); if (tail.startsWith("(?>")) errors.push("Uses atomic group."); }
+        else if (ch === ")") { parenDepth--; if (parenDepth < 0) errors.push("Extra ')'."); }
+        else if ((ch === "*" || ch === "+" || ch === "?") && raw[i + 1] === "+" && i > 0) errors.push("Uses possessive repeater.");
+      }
+      i++;
+    }
+    if (inClass) errors.push("Missing ']'."); if (parenDepth > 0) errors.push("Missing ')'.");
+    try { new RegExp(raw, elCase.checked ? "i" : ""); } catch (e) { errors.push("Syntax error: " + e.message); }
+    return { ok: errors.length === 0, errors: [...new Set(errors)] };
+  }
+  function buildReportPayload() {
+    const activePattern = elEscape.checked ? escapeRegexLiteral(elRegex.value) : elRegex.value;
+    const matched = state.rows.filter((r) => r.status === "match").length, total = state.rows.length;
+    const rate = total ? Math.round((matched / total) * 100) + "%" : "0%";
+    const chunks = splitIntoGscChunks(activePattern), overLimit = activePattern.length > MAX_GSC_CHARS;
+    const verdict = !activePattern ? "Not Checked" : !state.lastValid ? "Needs Quick Fix" : overLimit ? "Split First" : "Safe to Paste";
+    const nextStep = !state.lastValid ? "Click 'Fix Unsupported Symbols Automatically' before pasting into GSC." : overLimit ? "Copy each part from GSC Filter Chunks and stack them." : "Paste into GSC Performance -> + Add filter -> " + (elNeg.checked ? "Does not match regex" : "Custom (regex)") + ".";
+    return { schemaVersion:"cr_report_v1", title:"RE2-Safe Regex Studio — Plain-English Report", author:"Carlo G. Sebugero (ConvRank)", generatedOn:new Date().toISOString().slice(0,10), verdict, nextStep, filterMode:elNeg.checked?"Does not match regex":"Custom (regex)", caseRule:elCase.checked?"Ignore capital letters":"Match exact case", charCount:activePattern.length, charLimit:MAX_GSC_CHARS, matched, total, rate, activePattern, chunks, rows:state.rows.map((r,i)=>({ row:i+1, queryOrUrl:r.text, result:r.status==="match"?"Matched":"Not Matched", whatMatched:r.seg||"—" })) };
+  }
+  function syncGscGuideMock() {
+    const pattern = elEscape.checked ? escapeRegexLiteral(elRegex.value) : elRegex.value;
+    $("gsc-mock-field").textContent = /^https?:|\/(en-|eu)/i.test(pattern) ? "Page (URL)" : "Query";
+    $("gsc-mock-mode").textContent = elNeg.checked ? "Does not match regex" : "Custom (regex)";
+    $("gsc-mock-case").textContent = elCase.checked ? "Case-insensitive" : "Match case";
+    $("gsc-mock-pattern").textContent = pattern || "(No filter entered yet)";
+  }
+  function evaluateAll() {
+    const t0 = performance.now();
+    const rawPattern = elEscape.checked ? escapeRegexLiteral(elRegex.value) : elRegex.value;
+    const len = rawPattern.length, bytes = new TextEncoder().encode(rawPattern).length;
+    $("kpi-chars").textContent = len.toLocaleString() + " / 4,096";
+    $("char-detail").textContent = len.toLocaleString() + " characters • " + bytes.toLocaleString() + " bytes";
+    const bar = $("char-bar"); bar.style.width = Math.min(100, Math.round((len / MAX_GSC_CHARS) * 100)) + "%";
+    bar.style.background = len > MAX_GSC_CHARS ? "var(--danger)" : len > 3200 ? "var(--warn)" : "var(--accent-2)";
+    const lint = lintRE2(rawPattern); state.lastValid = lint.ok;
+    if (!rawPattern) { elLint.className="lint-box lint-ok"; elLint.textContent="Status: Ready to check your filter."; $("kpi-re2").textContent="Ready"; $("kpi-re2-help").textContent="Waiting to check"; elFixBtn.style.display="none"; }
+    else if (lint.ok) { elLint.className="lint-box lint-ok"; elLint.textContent="✅ Safe for Google Search Console ("+len+" / 4,096 chars)"; $("kpi-re2").textContent="Safe"; $("kpi-re2-help").textContent="Ready to paste in GSC"; elFixBtn.style.display="none"; }
+    else { elLint.className="lint-box lint-err"; elLint.textContent="⚠️ Needs Fix: "+lint.errors.join(" "); $("kpi-re2").textContent="Fix Needed"; $("kpi-re2-help").textContent="Click 'Fix Unsupported Symbols'"; elFixBtn.style.display="inline-flex"; }
+    const lines = elTest.value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    let rx = null; if (rawPattern && lint.ok) { try { rx = new RegExp(rawPattern, elCase.checked ? "i" : ""); } catch (_) {} }
+    let matchedCount = 0;
+    state.rows = lines.map((text, idx) => { const m = rx ? text.match(rx) : null; const isMatch = rx ? (elNeg.checked ? !m : Boolean(m)) : false; if (isMatch) matchedCount++; return { id:idx+1, text, status:isMatch?"match":"miss", seg:m?m[0]:"" }; });
+    $("kpi-matched").textContent = matchedCount + " / " + state.rows.length;
+    $("kpi-rate").textContent = state.rows.length ? Math.round((matchedCount / state.rows.length) * 100) + "%" : "0%";
+    const rep = buildReportPayload();
+    $("plain-summary").textContent = rep.verdict + ": Matched " + rep.matched + " of " + rep.total + " rows (" + rep.rate + "). " + rep.nextStep;
+    $("print-summary").innerHTML = "<strong>" + escXml(rep.title) + "</strong><br>Date: " + escXml(rep.generatedOn) + " | Verdict: <strong>" + escXml(rep.verdict) + "</strong> | Match Rate: " + escXml(rep.rate) + "<br><strong>Next Step:</strong> " + escXml(rep.nextStep) + "<br><strong>Filter:</strong> <code>" + escXml(rep.activePattern) + "</code>";
+    syncGscGuideMock(); renderSheet();
+    state.lastEngineMs = Math.max(0, Math.round(performance.now() - t0)); updateDiag(); saveState();
+  }
+  function renderSheet(pulseRows) {
+    elBody.textContent = ""; const q = state.search.toLowerCase();
+    const filtered = state.rows.filter((r) => (state.filter === "all" || r.status === state.filter) && (!q || r.text.toLowerCase().includes(q)));
+    $("window-count").textContent = "Showing: " + filtered.length + " of " + state.rows.length;
+    filtered.forEach((r, i) => {
+      const tr = document.createElement("tr"); if (pulseRows && i < 12) tr.className = "row-pulse";
+      const td1 = document.createElement("td"); td1.textContent = String(i + 1);
+      const td2 = document.createElement("td"); td2.textContent = r.text;
+      const td3 = document.createElement("td"); td3.className = r.status === "match" ? "badge-match" : "badge-miss"; td3.textContent = r.status === "match" ? "Matched" : "Not Matched";
+      const td4 = document.createElement("td"); td4.textContent = r.seg || "—";
+      tr.append(td1, td2, td3, td4); elBody.appendChild(tr);
+    });
+  }
+  function updateDiag() {
+    let kb = 0; try { kb = ((localStorage.getItem(STORAGE_KEY) || "").length / 1024).toFixed(1); } catch (_) {}
+    $("diag-left").textContent = "● Engine Healthy | Parsed: " + state.rows.length + " | Undo: " + state.undoStack.length + " | Engine: " + state.lastEngineMs + "ms | Storage: " + kb + " KB | Theme: " + state.theme;
+  }
+  function setStage(activeStage) {
+    document.querySelectorAll("#scan-stage-strip .scan-step").forEach((el) => { const n = Number(el.dataset.stage); el.classList.remove("running","done"); if (n < activeStage) el.classList.add("done"); else if (n === activeStage) el.classList.add("running"); });
+  }
+  function showCompletePopup() {
+    clearTimeout(state.popupTimer);
+    $("scan-popup-msg").textContent = "Checked " + state.rows.length + " rows • " + $("kpi-re2-help").textContent;
+    const p = $("scan-complete-popup"); p.classList.add("open");
+    state.popupTimer = setTimeout(() => p.classList.remove("open"), 2600);
+  }
+  function runMicroScan() {
+    clearScanTimers(); evaluateAll();
+    if (prefersReduced) { elProg.value = 100; setStage(5); showCompletePopup(); return; }
+    const strip = $("scan-stage-strip"); strip.classList.add("active"); setStatus("Scanning..."); elProg.value = 18; setStage(1);
+    [{ ms:170,val:46,stage:2,label:"Checking 4,096 limit..." },{ ms:360,val:76,stage:3,label:"Checking RE2 safety..." },{ ms:580,val:100,stage:4,label:"Building report..." },{ ms:740,val:100,stage:5,label:"Ready" }]
+      .forEach((s) => state.timers.push(setTimeout(() => { elProg.value=s.val; setStage(s.stage); setStatus(s.label); if (s.stage===4) renderSheet(true); if (s.stage===5) { strip.classList.remove("active"); showCompletePopup(); } }, s.ms)));
+  }
+  function copyActiveFilter() { const val = elEscape.checked ? escapeRegexLiteral(elRegex.value) : elRegex.value; navigator.clipboard?.writeText(val || "").then(() => { setStatus("Copied!"); setTimeout(() => setStatus("Ready"), 1400); }); }
+
+  document.querySelectorAll(".input-tab").forEach((tab) => tab.addEventListener("click", () => { const t = tab.dataset.tab; document.querySelectorAll(".input-tab").forEach((x) => x.setAttribute("aria-selected", String(x === tab))); document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("active", p.id === "pane-" + t)); }));
+  $("btn-fetch-site").addEventListener("click", fetchWebsiteData);
+  $("proxy-url-input").addEventListener("change", saveState);
+  elPreset.addEventListener("change", () => { if (!PRESETS[elPreset.value]) return; state.undoStack.push(elRegex.value); elRegex.value = PRESETS[elPreset.value]; runMicroScan(); });
+  [elRegex, elTest].forEach((el) => el.addEventListener("input", evaluateAll));
+  [elCase, elNeg, elEscape].forEach((el) => el.addEventListener("change", evaluateAll));
+  $("btn-analyze").addEventListener("click", runMicroScan);
+  $("btn-sample").addEventListener("click", () => { state.undoStack.push(elRegex.value); elRegex.value = PRESETS.questions; elTest.value = SAMPLE_QUERIES.join("\n"); runMicroScan(); });
+  $("btn-reset").addEventListener("click", () => { clearScanTimers(); state.undoStack.push(elRegex.value); elRegex.value=""; elTest.value=""; elPreset.value=""; $("site-url-input").value=""; $("url-fetch-msg").textContent="Ready to fetch sitemap.xml and homepage metadata."; elChunks.style.display="none"; elProg.value=0; evaluateAll(); setStatus("Reset"); });
+  $("btn-undo").addEventListener("click", () => { if (!state.undoStack.length) return; elRegex.value = state.undoStack.pop(); evaluateAll(); setStatus("Undone"); });
+  $("btn-add-row").addEventListener("click", () => { elTest.value = (elTest.value ? elTest.value.trimEnd() + "\n" : "") + "new search term " + (state.rows.length + 1); evaluateAll(); });
+  $("sheet-search").addEventListener("input", (e) => { state.search = e.target.value; renderSheet(); });
+  document.querySelectorAll("[data-filter]").forEach((btn) => btn.addEventListener("click", () => { state.filter = btn.dataset.filter; document.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn))); renderSheet(); }));
+  document.querySelectorAll("[data-view-btn]").forEach((btn) => btn.addEventListener("click", () => { $("workspace").dataset.view = btn.dataset.viewBtn; document.querySelectorAll("[data-view-btn]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn))); }));
+  document.querySelectorAll("[data-theme-btn]").forEach((btn) => btn.addEventListener("click", () => setTheme(btn.dataset.themeBtn)));
+  $("btn-compact").addEventListener("click", (e) => { const on = document.body.classList.toggle("compact"); e.currentTarget.setAttribute("aria-pressed", String(on)); });
+  $("btn-copy-regex").addEventListener("click", copyActiveFilter); $("btn-guide-copy").addEventListener("click", copyActiveFilter);
+  $("btn-gsc-guide").addEventListener("click", () => { syncGscGuideMock(); $("gscGuideModal").classList.add("open"); });
+  $("btn-autofix").addEventListener("click", () => { state.undoStack.push(elRegex.value); elRegex.value = elRegex.value.replace(/\(\?<?[=!][^)]*\)/g,"").replace(/\\[1-9]/g,"").slice(0,MAX_GSC_CHARS); runMicroScan(); });
+  $("btn-gen-typos").addEventListener("click", () => { const v = $("brand-input").value.trim(); if (!v) { setStatus("Type a brand name first"); return; } state.undoStack.push(elRegex.value); const typos = generateBrandTypos(v).slice(0,40).join("|"); elRegex.value = elRegex.value ? elRegex.value+"|"+typos : typos; runMicroScan(); });
+  $("btn-wiki-alias").addEventListener("click", async () => { const q = $("brand-input").value.trim(); if (!q) { setStatus("Type a name first"); return; } setStatus("Looking up..."); try { const res = await fetch("https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&language=en&limit=5&search="+encodeURIComponent(q)); const data = await res.json(); const terms = [...new Set((data.search||[]).map((x)=>escapeRegexLiteral(x.label)).filter(Boolean))]; if (!terms.length) throw new Error(); state.undoStack.push(elRegex.value); elRegex.value = elRegex.value ? elRegex.value+"|"+terms.join("|") : terms.join("|"); runMicroScan(); } catch (_) { setStatus("Offline — skipped lookup"); } });
+  $("btn-split-chunks").addEventListener("click", () => { const chunks = splitIntoGscChunks(elRegex.value); elChunks.textContent=""; elChunks.style.display="block"; chunks.forEach((c,i)=>{ const d=document.createElement("div"); d.style.marginBottom="0.35rem"; d.textContent="Part "+(i+1)+" ("+c.length+" chars): "+c.slice(0,120)+(c.length>120?"...":""); elChunks.appendChild(d); }); });
+  $("btn-handoff-send").addEventListener("click", () => { const payload = encodeURIComponent(JSON.stringify({ schema:"cr_handoff_v1", from:"WEB-NEW-05", pattern:elRegex.value, queries:state.rows.slice(0,100).map((r)=>r.text) })); window.open("https://www.convrank.com/gsc-query-regex-filter-studio#handoff="+payload,"_blank","noopener,noreferrer"); setStatus("Sent to GSC Studio"); });
+
+  $("export-select").addEventListener("change", (e) => {
+    const fmt = e.target.value; e.target.value = ""; if (!fmt) return;
+    const rep = buildReportPayload();
+    if (fmt === "pdf") { window.print(); return; }
+    if (fmt === "csv") {
+      const lines = [["Report Title",rep.title],["Generated On",rep.generatedOn],["Plain-English Verdict",rep.verdict],["What to Do Next",rep.nextStep],["GSC Filter Mode",rep.filterMode],["Match Rate",rep.rate+" ("+rep.matched+" of "+rep.total+")"],["Filter Length",rep.charCount+" / "+rep.charLimit+" chars"],["Filter Pattern",rep.activePattern],[],["Row #","Keyword or URL","Result","What Matched"]].map((r)=>r.map(csvSafe).join(","));
+      rep.rows.forEach((r)=>lines.push([r.row,r.queryOrUrl,r.result,r.whatMatched].map(csvSafe).join(",")));
+      if (rep.chunks.length > 1) { lines.push([],["GSC Filter Part #","Characters","Filter Chunk"].map(csvSafe).join(",")); rep.chunks.forEach((c,i)=>lines.push([i+1,c.length,c].map(csvSafe).join(","))); }
+      downloadFile("re2-regex-executive-report.csv","\uFEFF"+lines.join("\n"),"text/csv;charset=utf-8");
+    } else if (fmt === "json") {
+      downloadFile("re2-regex-executive-report.json",JSON.stringify({schema:"cr_handoff_v1",report:rep},null,2),"application/json");
+    } else if (fmt === "docx") {
+      const rowsHtml = rep.rows.map((r)=>"<tr><td>"+r.row+"</td><td>"+escXml(r.queryOrUrl)+"</td><td><strong>"+escXml(r.result)+"</strong></td><td>"+escXml(r.whatMatched)+"</td></tr>").join("");
+      downloadFile("re2-regex-executive-report.docx","<html><head><meta charset='utf-8'><style>body{font-family:Arial,sans-serif;color:#0F172A;max-width:860px;margin:24px auto;} .box{background:#F1F5F9;border-left:4px solid #0284C7;padding:12px 16px;margin:12px 0;} table{width:100%;border-collapse:collapse;} th,td{border:1px solid #CBD5E1;padding:7px 9px;text-align:left;} th{background:#E2E8F0;}</style></head><body><h1>"+escXml(rep.title)+"</h1><div class='box'><strong>Verdict:</strong> "+escXml(rep.verdict)+" ("+escXml(rep.rate)+")<br><strong>Next Step:</strong> "+escXml(rep.nextStep)+"</div><table><thead><tr><th>#</th><th>Keyword or URL</th><th>Result</th><th>What Matched</th></tr></thead><tbody>"+rowsHtml+"</tbody></table></body></html>","application/msword");
+    } else if (fmt === "xlsx") {
+      const buildWorkbook = () => {
+        if (window.XLSX) {
+          const wb = window.XLSX.utils.book_new();
+          const wsSummary = window.XLSX.utils.aoa_to_sheet([["RE2-Safe Regex Studio — Executive Summary",""],["Generated On",rep.generatedOn],["Verdict",rep.verdict],["What to Do Next",rep.nextStep],["GSC Filter Mode",rep.filterMode],["Match Rate",rep.rate+" ("+rep.matched+" of "+rep.total+")"],["Filter Pattern",rep.activePattern]]);
+          wsSummary["!cols"] = [{wch:24},{wch:76}];
+          const wsChunks = window.XLSX.utils.aoa_to_sheet([["Part #","Characters","GSC Filter Chunk"]].concat(rep.chunks.map((c,i)=>[i+1,c.length,c])));
+          const wsResults = window.XLSX.utils.json_to_sheet(rep.rows.map((r)=>({"Row #":r.row,"Keyword or URL":r.queryOrUrl,"Result":r.result,"What Matched":r.whatMatched})));
+          window.XLSX.utils.book_append_sheet(wb,wsSummary,"Executive Summary"); window.XLSX.utils.book_append_sheet(wb,wsChunks,"GSC Filter Chunks"); window.XLSX.utils.book_append_sheet(wb,wsResults,"Query Results");
+          window.XLSX.writeFile(wb,"re2-regex-executive-report.xlsx"); return;
+        }
+        const resRows = rep.rows.map((r)=>"<Row><Cell><Data ss:Type=\"Number\">"+r.row+"</Data></Cell><Cell><Data ss:Type=\"String\">"+escXml(r.queryOrUrl)+"</Data></Cell><Cell><Data ss:Type=\"String\">"+escXml(r.result)+"</Data></Cell><Cell><Data ss:Type=\"String\">"+escXml(r.whatMatched)+"</Data></Cell></Row>").join("");
+        downloadFile("re2-regex-executive-report.xlsx","<?xml version=\"1.0\"?><Workbook xmlns=\"urn:schemas-microsoft-com:office:spreadsheet\" xmlns:ss=\"urn:schemas-microsoft-com:office:spreadsheet\"><Worksheet ss:Name=\"Query Results\"><Table>"+resRows+"</Table></Worksheet></Workbook>","application/vnd.ms-excel");
+      };
+      if (window.XLSX) buildWorkbook();
+      else { const s=document.createElement("script"); s.src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"; s.onload=buildWorkbook; s.onerror=buildWorkbook; document.head.appendChild(s); }
+    }
+    setStatus("Exported " + fmt.toUpperCase());
+  });
+
+  const dz = $("drop-zone"), fi = $("file-input");
+  dz.addEventListener("click", () => fi.click()); dz.addEventListener("dragover", (e) => e.preventDefault());
+  dz.addEventListener("drop", (e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) f.text().then((t) => { elTest.value = t; runMicroScan(); }); });
+  fi.addEventListener("change", () => { const f = fi.files[0]; if (f) f.text().then((t) => { elTest.value = t; runMicroScan(); }); });
+  function openShare() { if (navigator.share) navigator.share({ title:"RE2-Safe Regex Studio", url:"https://www.convrank.com/re2-safe-regex-studio" }).catch(() => {}); else $("shareFallbackModal").classList.add("open"); }
+  $("cr-share-btn").addEventListener("click", openShare); $("btn-support").addEventListener("click", () => $("supportModal").classList.add("open"));
+  $("btn-support-share").addEventListener("click", () => { $("supportModal").classList.remove("open"); openShare(); });
+  $("btn-copy-share").addEventListener("click", () => navigator.clipboard?.writeText($("share-url-input").value));
+  $("scan-popup-close").addEventListener("click", () => $("scan-complete-popup").classList.remove("open"));
+  document.querySelectorAll("[data-close-modal]").forEach((b) => b.addEventListener("click", () => $(b.dataset.closeModal).classList.remove("open")));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open")); $("scan-complete-popup").classList.remove("open"); } if (e.key === "F12" || ((e.ctrlKey || e.metaKey) && e.shiftKey && ["I","J","C","K"].includes(e.key.toUpperCase()))) e.preventDefault(); });
+  document.addEventListener("contextmenu", (e) => { if (!["INPUT","TEXTAREA"].includes(e.target.tagName) && !e.target.isContentEditable) e.preventDefault(); });
+
+  loadState();
+  if (!elRegex.value && !elTest.value) { elRegex.value = PRESETS.questions; elTest.value = SAMPLE_QUERIES.join("\n"); }
+  evaluateAll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+name: ConvRank SEO Compliance & Sitemap Audit
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "**.html"
+      - "sitemap.xml"
+      - "robots.txt"
+      - "llms.txt"
+      - "shared/**"
+      - "apps/**"
+      - "src/**"
+      - "scripts/**"
+      - "**.py"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seo-audit:
+    name: Run Sitemap & Compliance Checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          else
+            pip install requests beautifulsoup4 lxml
+          fi
+
+      - name: Verify core root files exist
+        run: |
+          for file in sitemap.xml robots.txt llms.txt shared/search-index.json; do
+            if [ ! -f "$file" ]; then
+              echo "::error::Missing required P0 file: $file"
+              exit 1
+            fi
+          done
+
+      - name: Run sitemap orphan audit
+        id: sitemap_audit
+        run: |
+          if [ -f "audit_sitemap_orphans.py" ]; then
+            python audit_sitemap_orphans.py
+          elif [ -f "scripts/audit_sitemap_orphans.py" ]; then
+            python scripts/audit_sitemap_orphans.py
+          else
+            echo "::warning::audit_sitemap_orphans.py not found in root or scripts/. Skipping."
+          fi
+
+      - name: Run SEO agent compliance audit
+        id: seo_agent
+        run: |
+          if [ -f "seo_agent_audit.py" ]; then
+            python seo_agent_audit.py
+          elif [ -f "scripts/seo_agent_audit.py" ]; then
+            python scripts/seo_agent_audit.py
+          else
+            echo "::warning::seo_agent_audit.py not found in root or scripts/. Skipping."
+          fi
+
+      - name: Check audit reports for FAIL status
+        run: |
+          python - <<'EOF'
+          import os, sys
+
+          reports = [
+              "sitemap-diff.json",
+              "compliance-findings.json",
+              "media-qa.json",
+          ]
+          failed = False
+
+          for report in reports:
+              if os.path.exists(report):
+                  with open(report, "r", encoding="utf-8") as f:
+                      content = f.read()
+                  if '"status": "FAIL"' in content or '"FAIL"' in content:
+                      print(f"::error file={report}::Critical FAIL detected in {report}")
+                      failed = True
+                  else:
+                      print(f"OK: {report} passed.")
+
+          if failed:
+              sys.exit(1)
+          EOF
+
+      - name: Upload audit artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-audit-reports-${{ github.run_number }}
+          path: |
+            sitemap-diff.json
+            compliance-findings.json
+            media-qa.json
+            *.csv
+          if-no-files-found: ignore
+          retention-days: 14
