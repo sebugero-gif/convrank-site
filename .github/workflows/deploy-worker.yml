@@ -1,0 +1,53 @@
+name: Deploy ConvRank Worker (Gated)
+
+on:
+  workflow_run:
+    workflows:
+      - "ConvRank SEO Compliance & Sitemap Audit"
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-worker:
+    name: Stamp SHA & Deploy Worker
+    runs-on: ubuntu-latest
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main'
+
+    steps:
+      - name: Checkout audited commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Stamp commit SHA into AGENT_MANIFEST.version
+        id: stamp
+        run: |
+          SHORT_SHA=$(git rev-parse --short=12 HEAD)
+          echo "sha=$SHORT_SHA" >> "$GITHUB_OUTPUT"
+          SHORT_SHA="$SHORT_SHA" node -e '
+            const fs = require("fs");
+            const file = "src/index.js";
+            const src = fs.readFileSync(file, "utf8");
+            const updated = src.replace(
+              /version:\s*"[^"]*"/,
+              `version: "${process.env.SHORT_SHA}"`
+            );
+            if (updated === src) {
+              throw new Error("Could not find AGENT_MANIFEST version field in src/index.js");
+            }
+            fs.writeFileSync(file, updated, "utf8");
+          '
+
+      - name: Deploy Cloudflare Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config wrangler.toml
