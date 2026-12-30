@@ -111,7 +111,7 @@
         '<div class="cr-v2-actions">' +
           '<input class="cr-v2-search" id="cr-v2-search" type="search" placeholder="Search tools..." autocomplete="off">' +
           '<div class="cr-v2-social" aria-label="Follow ConvRank">' + SOCIAL_LINKS.map(([label, href, glyph]) => '<a href="' + href + '" target="_blank" rel="noopener noreferrer" aria-label="' + label + '" title="' + label + '">' + glyph + '</a>').join("") + '</div>' + 
-          '<button class="cr-v2-btn cr-v2-share-btn" id="cr-v2-share" type="button" aria-label="Share this page" data-state="idle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3"/></svg><span class="cr-v2-share-label">Share</span></button>' +
+          '<button class="cr-v2-btn cr-v2-share-btn" id="cr-v2-share" type="button" aria-label="Share this page" data-state="idle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span class="cr-v2-share-label">Share</span></button>' +
           '<a class="cr-v2-cta" href="/contact-support.html">Contact Us</a>' +
           '<button class="cr-v2-btn cr-v2-mobile-toggle" id="cr-v2-menu-btn" type="button" aria-expanded="false" aria-controls="cr-v2-drawer">Menu</button>' +
         '</div>' +
