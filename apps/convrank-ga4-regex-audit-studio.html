@@ -143,6 +143,10 @@ button,select,input,textarea{font:inherit;color:var(--cr-text)}
 @media (max-width:600px){.cr-banner-card{flex-direction:column;align-items:flex-start;min-height:50px}.cr-btn-services{width:100%}.cr-footer-top,.cr-footer-bottom{flex-direction:column;align-items:flex-start}}
 @media print{.cr-banner-slot,#cr-footer-share-btn,#open-support-modal,#app-feedback-bar,#supportPopupModal,#shareFallbackModal,#app-header .hdr-controls,#scan-complete-popup{display:none!important}body,html{background:#fff!important;color:#000!important}}
 </style>
+  <link rel="stylesheet" href="/shared/shell-v2.css">
+<style id="cr-iframe-guard">/* CR_IFRAME_CHROME_GUARD_V1 */
+html.cr-in-iframe #site-header,html.cr-in-iframe #site-footer,body.cr-in-iframe #site-header,body.cr-in-iframe #site-footer{display:none!important}</style>
+<script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add("cr-in-iframe");var f=function(){document.body&&document.body.classList.add("cr-in-iframe");["site-header","site-footer"].forEach(function(id){var el=document.getElementById(id);if(el){el.style.setProperty("display","none","important");el.setAttribute("aria-hidden","true");}});};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",f,{once:true});}else{f();}}}catch(_){}})();</script>
 </head>
 <body>
 <div id="cr-click-pulse-bar" aria-hidden="true"></div>
@@ -589,7 +593,11 @@ function doExport(){
     const md=`# ConvRank GA4 Regex Audit Summary\n- Rows: ${rows.length}\n- Sessions: ${rows.reduce((s,r)=>s+r.sessions,0)}\n- Pattern: \`${resolvedPattern()}\`\n\n|Landing Page|Channel|Sessions|Eng %|Leak|\n|---|---|---|---|---|\n`+rows.slice(0,50).map(r=>`|${r.page}|${r.channel}|${r.sessions}|${r.eng}%|${r.leak}|`).join('\n');
     download(md,'convrank-ga4-summary.md','text/markdown');
   }else{
-    const xls=`<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><table><tr><th>Landing Page</th><th>Channel</th><th>Sessions</th><th>Delta</th><th>Eng %</th><th>Leak</th><th>Diff</th><th>Fix</th></tr>`+rows.map(r=>`<tr><td>${esc(r.page)}</td><td>${esc(r.channel)}</td><td>${r.sessions}</td><td>${r.delta}</td><td>${r.eng}</td><td>${esc(r.leak)}</td><td>${esc(r.diff)}</td><td>${esc(r.fix)}</td></tr>`).join('')+`</table></body></html>`;
+    const xls=`<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style id="cr-iframe-guard">/* CR_IFRAME_CHROME_GUARD_V1 */
+html.cr-in-iframe #site-header,html.cr-in-iframe #site-footer,body.cr-in-iframe #site-header,body.cr-in-iframe #site-footer{display:none!important}</style>
+<script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add("cr-in-iframe");var f=function(){document.body&&document.body.classList.add("cr-in-iframe");["site-header","site-footer"].forEach(function(id){var el=document.getElementById(id);if(el){el.style.setProperty("display","none","important");el.setAttribute("aria-hidden","true");}});};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",f,{once:true});}else{f();}}}catch(_){}})();</script>
+</head><body><table><tr><th>Landing Page</th><th>Channel</th><th>Sessions</th><th>Delta</th><th>Eng %</th><th>Leak</th><th>Diff</th><th>Fix</th></tr>`+rows.map(r=>`<tr><td>${esc(r.page)}</td><td>${esc(r.channel)}</td><td>${r.sessions}</td><td>${r.delta}</td><td>${r.eng}</td><td>${esc(r.leak)}</td><td>${esc(r.diff)}</td><td>${esc(r.fix)}</td></tr>`).join('')+`</table>  <script src="/shared/shell-v2.js" defer></script>
+</body></html>`;
     download(xls,'convrank-ga4-audit-3tab.xls','application/vnd.ms-excel');
   }
   toast('Export generated: '+fmt.toUpperCase(),'ok');

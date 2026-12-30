@@ -719,7 +719,7 @@
     }
     .cr-toast.show { display: block; }
   </style>
-  <link rel="stylesheet" href="/shared/layout.css">
+  <link rel="stylesheet" href="/shared/shell-v2.css">
   <link rel="icon" type="image/jpeg" href="/assets/convrank-favicon.jpeg?v=2">
   <link rel="apple-touch-icon" href="/assets/convrank-icon.jpeg?v=2">
 </head>
@@ -1297,7 +1297,7 @@
 
   <div id="crToast" class="cr-toast" role="status" aria-live="polite"></div>
 
-  <script src="/shared/layout-loader.js" defer></script>
+  
   <script>
     (function() {
       "use strict";
@@ -1795,7 +1795,8 @@
               rows.map(function(r) {
                 return "<li><strong>" + r.id + " [" + r.status + "]</strong>: " + r.techFinding + "</li>";
               }).join("") +
-              "</ul></body></html>";
+              "</ul>  <script src="/shared/shell-v2.js" defer></script>
+</body></html>";
             downloadArtifact("convrank-verification-report.doc", "application/msword", htmlDoc);
             showToast("Exported DOC report");
           });

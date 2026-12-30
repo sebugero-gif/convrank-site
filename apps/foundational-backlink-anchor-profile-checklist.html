@@ -106,6 +106,10 @@ details.cr-acc p,details.cr-acc ol{color:var(--cr-muted);margin:8px 0 2px;font-s
 #site-footer{border-top:1px solid var(--cr-border);margin-top:20px;padding:14px 0;color:var(--cr-muted);font-size:12px;text-align:center}
 @media print{.sponsor-box,#app-header .pills,#app-header .hdr-actions,.tabs,#shareFallbackModal,.toast{display:none!important}body,#cr-app-core{background:#fff;color:#000;border:0;box-shadow:none}}
 </style>
+  <link rel="stylesheet" href="/shared/shell-v2.css">
+<style id="cr-iframe-guard">/* CR_IFRAME_CHROME_GUARD_V1 */
+html.cr-in-iframe #site-header,html.cr-in-iframe #site-footer,body.cr-in-iframe #site-header,body.cr-in-iframe #site-footer{display:none!important}</style>
+<script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add("cr-in-iframe");var f=function(){document.body&&document.body.classList.add("cr-in-iframe");["site-header","site-footer"].forEach(function(id){var el=document.getElementById(id);if(el){el.style.setProperty("display","none","important");el.setAttribute("aria-hidden","true");}});};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",f,{once:true});}else{f();}}}catch(_){}})();</script>
 </head>
 <body>
 <header id="site-header">
@@ -477,7 +481,8 @@ details.cr-acc p,details.cr-acc ol{color:var(--cr-muted);margin:8px 0 2px;font-s
       dlBlob(JSON.stringify({schema:'cr_handoff_v1',tool:'WEB-004',updated:'2026-12-27',rows:state.parsed},null,2),'anchor-audit-handoff.json','application/json');return;
     }
     if(fmt==='docx'){
-      const html='<html><body><h1>Foundational Backlink Anchor Profile Audit</h1><table border="1"><tr><th>Domain</th><th>Anchor</th><th>DR</th><th>Bucket</th><th>Risk</th><th>Action</th></tr>'+state.parsed.map(r=>'<tr><td>'+esc(r.domain)+'</td><td>'+esc(r.anchor)+'</td><td>'+r.dr+'</td><td>'+esc(r.bucket)+'</td><td>'+esc(r.risk)+'</td><td>'+esc(r.action)+'</td></tr>').join('')+'</table></body></html>';
+      const html='<html><body><h1>Foundational Backlink Anchor Profile Audit</h1><table border="1"><tr><th>Domain</th><th>Anchor</th><th>DR</th><th>Bucket</th><th>Risk</th><th>Action</th></tr>'+state.parsed.map(r=>'<tr><td>'+esc(r.domain)+'</td><td>'+esc(r.anchor)+'</td><td>'+r.dr+'</td><td>'+esc(r.bucket)+'</td><td>'+esc(r.risk)+'</td><td>'+esc(r.action)+'</td></tr>').join('')+'</table>  <script src="/shared/shell-v2.js" defer></script>
+</body></html>';
       dlBlob(html,'anchor-audit-report.doc','application/msword');return;
     }
     const csv='\uFEFFDomain,Anchor Text,DR,Bucket,Risk,Action,ICE\n'+state.parsed.map(r=>[r.domain,r.anchor,r.dr,r.bucket,r.risk,r.action,r.ice].map(safeCSV).join(',')).join('\n');

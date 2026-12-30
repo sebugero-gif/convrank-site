@@ -16,8 +16,8 @@
   <meta name="twitter:title" content="Stop Blog Posts Competing With Sales Pages Organize Folders">
   <meta name="twitter:description" content="Sort your URLs into clean sales pages vs. /posts/ folders and stop your own pages from cannibalizing rankings!">
   <meta name="twitter:image" content="/shared/convrank-logo.jpg">
-  <link rel="stylesheet" href="/shared/layout.css">
-  <script src="/shared/layout-loader.js" defer></script>
+  <link rel="stylesheet" href="/shared/shell-v2.css">
+  
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZXFHNFLN9X');</script>
   <script id="convrank-schema" type="application/ld+json">
@@ -567,7 +567,8 @@
         downloadBlob('url-routing-matrix.csv', csv, 'text/csv;charset=utf-8');
       } else if (fmt === 'doc') {
         const html = `<html><body><h1>Money Page vs Blog /posts/ Routing Matrix</h1><table border="1"><tr><th>URL</th><th>Class</th><th>Recommended Path</th><th>Schema</th><th>Leak</th></tr>` +
-          state.rows.map(r => `<tr><td>${esc(r.url)}</td><td>${r.cls}</td><td>${esc(r.rec)}</td><td>${r.schema}</td><td>${r.leak ? 'Yes' : 'No'}</td></tr>`).join('') + '</table></body></html>';
+          state.rows.map(r => `<tr><td>${esc(r.url)}</td><td>${r.cls}</td><td>${esc(r.rec)}</td><td>${r.schema}</td><td>${r.leak ? 'Yes' : 'No'}</td></tr>`).join('') + '</table>  <script src="/shared/shell-v2.js" defer></script>
+</body></html>';
         downloadBlob('url-routing-matrix.doc', html, 'application/msword');
       } else if (fmt === 'xlsx') {
         toast('Loading SheetJS...');

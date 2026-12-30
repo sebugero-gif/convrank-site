@@ -150,6 +150,10 @@ details.cr-acc p,details.cr-acc ol{margin:8px 0 4px;color:var(--cr-muted);font-s
   #cr-app-core .cr-demo-blur td{filter:none!important}
 }
 </style>
+  <link rel="stylesheet" href="/shared/shell-v2.css">
+<style id="cr-iframe-guard">/* CR_IFRAME_CHROME_GUARD_V1 */
+html.cr-in-iframe #site-header,html.cr-in-iframe #site-footer,body.cr-in-iframe #site-header,body.cr-in-iframe #site-footer{display:none!important}</style>
+<script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add("cr-in-iframe");var f=function(){document.body&&document.body.classList.add("cr-in-iframe");["site-header","site-footer"].forEach(function(id){var el=document.getElementById(id);if(el){el.style.setProperty("display","none","important");el.setAttribute("aria-hidden","true");}});};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",f,{once:true});}else{f();}}}catch(_){}})();</script>
 </head>
 <body>
 <header id="site-header">
@@ -344,15 +348,22 @@ details.cr-acc p,details.cr-acc ol{margin:8px 0 4px;color:var(--cr-muted);font-s
         </aside>
       </div>
 
-      <footer id="app-footer">
-        <div>Built by <a href="https://www.linkedin.com/in/sebugero/" rel="noopener">Carlo G. Sebugero</a> • Powered by <a href="https://www.convrank.com/">ConvRank</a></div>
-        <div>Telegram • <a href="https://www.linkedin.com/company/convrank/" rel="noopener">LinkedIn</a> • <a href="https://x.com/ConvRank" rel="noopener">X (Twitter)</a> • <a href="https://www.facebook.com/convrank" rel="noopener">Facebook</a></div>
-        <div>© 2026 ConvRank • 100% Client-Side Processing — Your Data Never Leaves Your Browser.</div>
-        <div class="status-bar">
-          <span id="status-line">● Engine Healthy | Parsed: 0 | Undo: 0 | Engine: 0ms | Storage: 0.0 KB | Theme: slate</span>
-          <span>✅ Scan Complete • 100% · <a href="#cr-breadcrumb">[↑ Top]</a></span>
+            <footer id="app-footer" style="display:block;">
+        <div class="cr-footer-social-bar">
+          <div class="cr-social-links">
+            <span style="font-weight:700;color:var(--cr-muted)">Follow ConvRank:</span>
+            <a href="https://www.facebook.com/convrank" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://t.me/convrank" target="_blank" rel="noopener">Telegram</a>
+            <a href="https://x.com/ConvRank" target="_blank" rel="noopener">X</a>
+            <a href="https://www.convrank.com/contact-support" target="_blank" rel="noopener">Send Feedback</a>
+          </div>
+          <button type="button" class="cr-share-rect" data-cr-share aria-label="Share ConvRank App">Share</button>
         </div>
-        <div>Support ConvRank — This tool is built for fast, privacy-first SEO workflows. <a href="https://wise.com/pay/me/eileenoxaless" rel="nofollow noopener">Support via Wise</a> · <a href="https://www.paypal.me/convrank" rel="nofollow noopener">Support via PayPal</a></div>
+        <div class="cr-footer-bottom">
+          <div>&copy; 2026 <a href="https://www.convrank.com/">ConvRank</a> &bull; Client-Side Processing. Your Data Never Leaves Your Browser. <a href="https://www.convrank.com/contact-support">Report it</a> &bull; <a href="https://www.linkedin.com/in/sebugero/">SEO Services</a></div>
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener" style="text-decoration:none">Work With Carlo</a>
+        </div>
       </footer>
       <div id="scan-complete-popup" role="status">✅ Scan Complete — Rules compiled client-side.</div>
     </div>
@@ -611,5 +622,6 @@ details.cr-acc p,details.cr-acc ol{margin:8px 0 4px;color:var(--cr-muted);font-s
   else window.initConvRankApp();
 })();
 </script>
+  <script src="/shared/shell-v2.js" defer></script>
 </body>
 </html>

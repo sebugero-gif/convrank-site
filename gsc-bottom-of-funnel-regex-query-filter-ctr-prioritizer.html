@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Shared Shell CSS -->
-  <link rel="stylesheet" href="/shared/layout.css">
+  <link rel="stylesheet" href="/shared/shell-v2.css">
 
   <!-- Google Analytics 4 with Consent Mode v2 Default -->
   <script>
@@ -1280,7 +1280,7 @@
     </a>
   </div>
 
-  <script defer src="/shared/layout-loader.js"></script>
+  
 
   <script>
     (function () {
@@ -1840,7 +1840,8 @@ how to write a meta description,290,19500,1.49%,3.8`;
             <td>+${r.clickLift}</td>
           </tr>`).join('');
 
-        const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>GSC BOFU CTR Report</title></head><body style="font-family:Arial,sans-serif;"><h1>GSC Bottom-of-Funnel Regex &amp; CTR Prioritization Report</h1><p><strong>Active RE2 Filter:</strong> <code>${escapeHtml(state.generatedRegex)}</code></p><table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"><thead><tr><th>Query</th><th>Intent</th><th>Impressions</th><th>Clicks</th><th>Position</th><th>Est. Click Lift</th></tr></thead><tbody>${rowsHtml}</tbody></table></body></html>`;
+        const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>GSC BOFU CTR Report</title></head><body style="font-family:Arial,sans-serif;"><h1>GSC Bottom-of-Funnel Regex &amp; CTR Prioritization Report</h1><p><strong>Active RE2 Filter:</strong> <code>${escapeHtml(state.generatedRegex)}</code></p><table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;"><thead><tr><th>Query</th><th>Intent</th><th>Impressions</th><th>Clicks</th><th>Position</th><th>Est. Click Lift</th></tr></thead><tbody>${rowsHtml}</tbody></table>  <script src="/shared/shell-v2.js" defer></script>
+</body></html>`;
         downloadBlob(new Blob(['\ufeff', docHtml], { type: 'application/msword' }), 'WEB-078-GSC-BOFU-Report.doc');
       }
 

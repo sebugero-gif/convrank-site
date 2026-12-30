@@ -108,6 +108,10 @@ dialog#shareFallbackModal::backdrop{background:rgba(0,0,0,.6)}
 @media print{.sponsor-banner,#app-header .seg,#app-header .btn,#cr-share-btn{display:none!important}body{background:#fff;color:#000}#cr-app-core{border:0}}
 @media(max-width:600px){#cr-app-core #app-header{padding:8px 10px}#cr-app-core .brand-block h2{font-size:15px}}
 </style>
+  <link rel="stylesheet" href="/shared/shell-v2.css">
+<style id="cr-iframe-guard">/* CR_IFRAME_CHROME_GUARD_V1 */
+html.cr-in-iframe #site-header,html.cr-in-iframe #site-footer,body.cr-in-iframe #site-header,body.cr-in-iframe #site-footer{display:none!important}</style>
+<script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add("cr-in-iframe");var f=function(){document.body&&document.body.classList.add("cr-in-iframe");["site-header","site-footer"].forEach(function(id){var el=document.getElementById(id);if(el){el.style.setProperty("display","none","important");el.setAttribute("aria-hidden","true");}});};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",f,{once:true});}else{f();}}}catch(_){}})();</script>
 </head>
 <body>
 <header id="site-header">
@@ -609,7 +613,8 @@ window.initConvRankApp = function () {
       return;
     }
     if (fmt === 'docx') {
-      const html = '<html><body><h1>GSC Query Regex Filter Studio</h1><p><strong>RE2:</strong> ' + $('#out-re2').textContent + '</p><pre>' + $('#out-looker').textContent + '</pre></body></html>';
+      const html = '<html><body><h1>GSC Query Regex Filter Studio</h1><p><strong>RE2:</strong> ' + $('#out-re2').textContent + '</p><pre>' + $('#out-looker').textContent + '</pre>  <script src="/shared/shell-v2.js" defer></script>
+</body></html>';
       downloadBlob(html, 'gsc-regex-filter-studio.doc', 'application/msword');
       return;
     }

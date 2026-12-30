@@ -135,6 +135,10 @@ html[data-theme="light"] #cr-app-core .kpi-card .kpi-val{color:var(--cr-text)}
 @media(prefers-reduced-motion:reduce){#cr-app-core *,#cr-app-core *::before,#cr-app-core *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{#cr-footer-share-btn,#open-support-modal,#app-feedback-bar,#supportPopupModal,.cr-banner-slot,.no-print{display:none!important}}
 </style>
+  <link rel="stylesheet" href="/shared/shell-v2.css">
+<style id="cr-iframe-guard">/* CR_IFRAME_CHROME_GUARD_V1 */
+html.cr-in-iframe #site-header,html.cr-in-iframe #site-footer,body.cr-in-iframe #site-header,body.cr-in-iframe #site-footer{display:none!important}</style>
+<script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add("cr-in-iframe");var f=function(){document.body&&document.body.classList.add("cr-in-iframe");["site-header","site-footer"].forEach(function(id){var el=document.getElementById(id);if(el){el.style.setProperty("display","none","important");el.setAttribute("aria-hidden","true");}});};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",f,{once:true});}else{f();}}}catch(_){}})();</script>
 </head>
 <body>
 <div id="site-header"></div>
@@ -883,5 +887,6 @@ window.initConvRankApp=initConvRankApp;
 document.addEventListener("DOMContentLoaded",initConvRankApp);
 })();
 </script>
+  <script src="/shared/shell-v2.js" defer></script>
 </body>
 </html>

@@ -16,8 +16,8 @@
   <meta name="twitter:title" content="Are Bundle Discounts Wiping Out Margins? Test Profits Now">
   <meta name="twitter:description" content="Model bundle discounts and add-on rates to lift average order size while protecting your minimum profit margin!">
   <meta name="twitter:image" content="/shared/convrank-logo.jpg">
-  <link rel="stylesheet" href="/shared/layout.css">
-  <script src="/shared/layout-loader.js" defer></script>
+  <link rel="stylesheet" href="/shared/shell-v2.css">
+  
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZXFHNFLN9X');</script>
   <script id="convrank-schema" type="application/ld+json">
@@ -502,7 +502,8 @@
         downloadBlob('bundle-margin-tiers.csv', csv, 'text/csv;charset=utf-8');
       } else if (fmt === 'doc') {
         const html = `<html><body><h1>Bundle Discount Margin Report</h1><table border="1"><tr><th>Discount</th><th>Bundle Price</th><th>Cost</th><th>Profit</th><th>Margin %</th></tr>` +
-          state.tiers.map(t => `<tr><td>-${t.disc}%</td><td>${fmtUSD(t.bp)}</td><td>${fmtUSD(t.totalCost)}</td><td>${fmtUSD(t.prof)}</td><td>${t.marginPct.toFixed(1)}%</td></tr>`).join('') + '</table></body></html>';
+          state.tiers.map(t => `<tr><td>-${t.disc}%</td><td>${fmtUSD(t.bp)}</td><td>${fmtUSD(t.totalCost)}</td><td>${fmtUSD(t.prof)}</td><td>${t.marginPct.toFixed(1)}%</td></tr>`).join('') + '</table>  <script src="/shared/shell-v2.js" defer></script>
+</body></html>';
         downloadBlob('bundle-margin-report.doc', html, 'application/msword');
       } else if (fmt === 'xlsx') {
         toast('Loading SheetJS...');

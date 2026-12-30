@@ -18,8 +18,8 @@
 <meta name="twitter:title" content="Broken FAQ and HowTo Code Build Validated Google Schema">
 <meta name="twitter:description" content="Use a simple visual form to generate clean, error-free FAQ and How-To structured data for Google rich results!">
 <meta name="twitter:image" content="https://scontent.fmnl8-5.fna.fbcdn.net/v/t39.30808-6/935781956_1111612171880344_4580076792806758257_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s2048x2048&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=5LpqWMVOvoYQ7kNvwFrbXgF&_nc_oc=AdojVYnYExhqX-GHZ0YyJkU1WmGKxM5BkeZ-Pjs7liNYTw6ri7yyVfNb_qF-DxuRv94&_nc_zt=23&_nc_ht=scontent.fmnl8-5.fna&_nc_gid=xu-tHpQeEyle-F6o0WsfRw&_nc_ss=7b389&oh=00_AQWJmg92Gm-Yu0tcf_VPW5h5QDJSNtzY5G1KRVAH786Qbw&oe=6B28EBD2">
-<link rel="stylesheet" href="/shared/layout.css">
-<script src="/shared/layout-loader.js" defer></script>
+<link rel="stylesheet" href="/shared/shell-v2.css">
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZXFHNFLN9X');</script>
 <script type="application/ld+json" id="convrank-schema">
@@ -1292,7 +1292,8 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#exp-docx').addEventListener('click', () => {
       const d = get5TabData();
       const rowsHtml = d.tab4.slice(1).map(r => `<tr>${r.map(c => `<td>${String(c).replace(/</g, '&lt;')}</td>`).join('')}</tr>`).join('');
-      const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>FAQPage &amp; HowTo Schema Report</title></head><body><h1>FAQPage &amp; HowTo JSON-LD Schema Report</h1><p><strong>Score:</strong> ${state.score}/100 | <strong>Mode:</strong> ${state.mode}</p><h2>Rich Results Lint Table</h2><table border="1" cellpadding="6" cellspacing="0"><tr>${d.tab4[0].map(h => `<th>${h}</th>`).join('')}</tr>${rowsHtml}</table><h2>Validated JSON-LD Script</h2><pre>${($('#schema-output')?.textContent || '').replace(/</g, '&lt;')}</pre></body></html>`;
+      const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>FAQPage &amp; HowTo Schema Report</title></head><body><h1>FAQPage &amp; HowTo JSON-LD Schema Report</h1><p><strong>Score:</strong> ${state.score}/100 | <strong>Mode:</strong> ${state.mode}</p><h2>Rich Results Lint Table</h2><table border="1" cellpadding="6" cellspacing="0"><tr>${d.tab4[0].map(h => `<th>${h}</th>`).join('')}</tr>${rowsHtml}</table><h2>Validated JSON-LD Script</h2><pre>${($('#schema-output')?.textContent || '').replace(/</g, '&lt;')}</pre>  <script src="/shared/shell-v2.js" defer></script>
+</body></html>`;
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([docHtml], { type: 'application/msword' }));
       a.download = 'ConvRank-FAQ-HowTo-Schema-Report.docx';

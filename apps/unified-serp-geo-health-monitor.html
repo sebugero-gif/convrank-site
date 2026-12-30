@@ -126,6 +126,10 @@ a{color:var(--cr-accent);text-decoration:none}a:hover{text-decoration:underline}
 @media(max-width:600px){#cr-app-core #app-header{padding:8px 10px}#cr-app-core .cr-kpis,#related-apps{grid-template-columns:1fr}}
 @media print{.sponsor-banner,#app-header,#app-footer,#cr-share-btn,.filter-bar,.tabs{display:none!important}html,body{background:#fff;color:#000}#cr-app-core .card,#cr-app-core .kpi{border:1px solid #999;background:#fff;color:#000}}
 </style>
+  <link rel="stylesheet" href="/shared/shell-v2.css">
+<style id="cr-iframe-guard">/* CR_IFRAME_CHROME_GUARD_V1 */
+html.cr-in-iframe #site-header,html.cr-in-iframe #site-footer,body.cr-in-iframe #site-header,body.cr-in-iframe #site-footer{display:none!important}</style>
+<script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add("cr-in-iframe");var f=function(){document.body&&document.body.classList.add("cr-in-iframe");["site-header","site-footer"].forEach(function(id){var el=document.getElementById(id);if(el){el.style.setProperty("display","none","important");el.setAttribute("aria-hidden","true");}});};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",f,{once:true});}else{f();}}}catch(_){}})();</script>
 </head>
 <body>
 <div id="web-app-shell">
@@ -447,10 +451,17 @@ a{color:var(--cr-accent);text-decoration:none}a:hover{text-decoration:underline}
       downloadBlob("\uFEFF"+lines.join("\n"),"text/csv;charset=utf-8","unified-serp-geo-audit.csv");return;
     }
     if(fmt==="doc"){
-      downloadBlob(`<html><head><meta charset="UTF-8"></head><body><h1>Unified SERP + GEO Audit</h1><pre>${esc($("remediation-box").textContent)}</pre></body></html>`,"application/msword","unified-serp-geo-audit.doc");return;
+      downloadBlob(`<html><head><meta charset="UTF-8"><style id="cr-iframe-guard">/* CR_IFRAME_CHROME_GUARD_V1 */
+html.cr-in-iframe #site-header,html.cr-in-iframe #site-footer,body.cr-in-iframe #site-header,body.cr-in-iframe #site-footer{display:none!important}</style>
+<script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add("cr-in-iframe");var f=function(){document.body&&document.body.classList.add("cr-in-iframe");["site-header","site-footer"].forEach(function(id){var el=document.getElementById(id);if(el){el.style.setProperty("display","none","important");el.setAttribute("aria-hidden","true");}});};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",f,{once:true});}else{f();}}}catch(_){}})();</script>
+</head><body><h1>Unified SERP + GEO Audit</h1><pre>${esc($("remediation-box").textContent)}</pre>  <script src="/shared/shell-v2.js" defer></script>
+</body></html>`,"application/msword","unified-serp-geo-audit.doc");return;
     }
     const tr=rows.map(r=>`<tr><td>${esc(r.url)}</td><td>${esc(r.gb)}</td><td>${esc(r.ai)}</td><td>${esc(r.lcp)}</td><td>${esc(r.inp)}</td><td>${esc(r.cls)}</td><td>${r.geo}</td><td>${esc(r.status)}</td><td>${esc(r.fix)}</td></tr>`).join("");
-    downloadBlob(`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><table border="1"><tr><th>URL</th><th>Googlebot</th><th>AI Bots</th><th>LCP</th><th>INP</th><th>CLS</th><th>GEO</th><th>Status</th><th>Fix</th></tr>${tr}</table></body></html>`,"application/vnd.ms-excel","unified-serp-geo-audit.xls");
+    downloadBlob(`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style id="cr-iframe-guard">/* CR_IFRAME_CHROME_GUARD_V1 */
+html.cr-in-iframe #site-header,html.cr-in-iframe #site-footer,body.cr-in-iframe #site-header,body.cr-in-iframe #site-footer{display:none!important}</style>
+<script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add("cr-in-iframe");var f=function(){document.body&&document.body.classList.add("cr-in-iframe");["site-header","site-footer"].forEach(function(id){var el=document.getElementById(id);if(el){el.style.setProperty("display","none","important");el.setAttribute("aria-hidden","true");}});};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",f,{once:true});}else{f();}}}catch(_){}})();</script>
+</head><body><table border="1"><tr><th>URL</th><th>Googlebot</th><th>AI Bots</th><th>LCP</th><th>INP</th><th>CLS</th><th>GEO</th><th>Status</th><th>Fix</th></tr>${tr}</table></body></html>`,"application/vnd.ms-excel","unified-serp-geo-audit.xls");
   }
   function initShare(){
     const title=document.title,text=document.querySelector('meta[name="description"]')?.content||"",url=document.querySelector('link[rel="canonical"]')?.href||window.location.href;

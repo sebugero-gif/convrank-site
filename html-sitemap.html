@@ -96,7 +96,7 @@
     gtag('js', new Date());
     gtag('config', 'G-ZXFHNFLN9X');
   </script>
-  <script src="/shared/layout-loader.js" defer></script>
+  
   <style id="cr-shell-styles">
     :root {
       --bg: #0F172A;
@@ -393,7 +393,7 @@
     article#content-guide h2 { margin-top: 0; font-size: 1.25rem; }
     article#content-guide h3 { font-size: 1.05rem; margin-bottom: 6px; }
   </style>
-  <link rel="stylesheet" href="/shared/layout.css">
+  <link rel="stylesheet" href="/shared/shell-v2.css">
   <link rel="icon" type="image/jpeg" href="/assets/convrank-favicon.jpeg?v=2">
   <link rel="apple-touch-icon" href="/assets/convrank-icon.jpeg?v=2">
 </head>
@@ -1271,7 +1271,8 @@
           const itemsHtml = getCurrentEntries().map(function(e) {
             return "<p><strong>" + e.title + "</strong> - " + e.url + " (" + e.category + ", " + e.status + ")</p>";
           }).join("");
-          downloadFile("convrank-html-sitemap.doc", "application/msword", "<html><body><h1>ConvRank HTML Sitemap</h1>" + itemsHtml + "</body></html>");
+          downloadFile("convrank-html-sitemap.doc", "application/msword", "<html><body><h1>ConvRank HTML Sitemap</h1>" + itemsHtml + "  <script src="/shared/shell-v2.js" defer></script>
+</body></html>");
         });
       }
 

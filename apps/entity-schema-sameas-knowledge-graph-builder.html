@@ -199,6 +199,10 @@ summary::-webkit-details-marker{display:none}
 .share-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
 @media print{.cr-ad-banner,#app-header,#site-header,#site-footer,.modal{display:none!important}body{background:#fff;color:#000}}
 </style>
+  <link rel="stylesheet" href="/shared/shell-v2.css">
+<style id="cr-iframe-guard">/* CR_IFRAME_CHROME_GUARD_V1 */
+html.cr-in-iframe #site-header,html.cr-in-iframe #site-footer,body.cr-in-iframe #site-header,body.cr-in-iframe #site-footer{display:none!important}</style>
+<script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add("cr-in-iframe");var f=function(){document.body&&document.body.classList.add("cr-in-iframe");["site-header","site-footer"].forEach(function(id){var el=document.getElementById(id);if(el){el.style.setProperty("display","none","important");el.setAttribute("aria-hidden","true");}});};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",f,{once:true});}else{f();}}}catch(_){}})();</script>
 </head>
 <body>
 <div id="web-app-shell">
@@ -569,7 +573,8 @@ summary::-webkit-details-marker{display:none}
       sc.onerror=()=>{showBanner('SheetJS CDN unavailable — downloaded CSV fallback instead.','warn');downloadFile('entity-schema-graph.csv','\uFEFF'+[['Scope','URI']].concat(state.links.map(l=>[l.scope,l.url])).map(r=>r.map(escCsv).join(',')).join('\r\n'),'text/csv;charset=utf-8');};
       document.head.appendChild(sc);
     }else if(fmt==='docx'){
-      downloadFile('entity-schema-graph.doc','<html><body><h1>Entity Schema Graph</h1><pre>'+json.replace(/</g,'&lt;')+'</pre></body></html>','application/msword');
+      downloadFile('entity-schema-graph.doc','<html><body><h1>Entity Schema Graph</h1><pre>'+json.replace(/</g,'&lt;')+'</pre>  <script src="/shared/shell-v2.js" defer></script>
+</body></html>','application/msword');
     }else{window.print();}
   }
   function setTheme(t){

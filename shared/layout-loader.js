@@ -1,93 +1,82 @@
-// /shared/layout-loader.js - Auto-connect ConvRank SEO agents on app load
-(function () {
-  const MANIFEST_URL = "/api/agents/manifest";
-  const TIMEOUT_MS = 2500;
-  const ALLOWED_THEMES = new Set(["slate", "graphite", "light"]);
+(() => {
+  const doc = document;
+  const win = window;
+  const isIframe = (() => {
+    try { return win.self !== win.top; } catch (_) { return true; }
+  })();
 
-  function applyTheme(theme) {
-    const next = ALLOWED_THEMES.has(theme) ? theme : "slate";
-    document.documentElement.setAttribute("data-theme", next);
-    if (next === "slate") {
-      document.documentElement.style.setProperty("--bg-default", "#0F172A");
+  const isAppOnlyRoute = () => {
+    const path = (win.location && win.location.pathname) || '';
+    const appCore = doc.getElementById('cr-app-core');
+    const shell = doc.getElementById('web-app-shell');
+    return (
+      isIframe ||
+      path.startsWith('/apps/') ||
+      doc.body?.dataset?.layout === 'app-only' ||
+      appCore?.dataset?.appOnly === 'true' ||
+      shell?.dataset?.appOnly === 'true' ||
+      doc.querySelector('meta[name="cr-shell"][content="app-only"]') !== null
+    );
+  };
+
+  function suppressMount(id, reason) {
+    const el = doc.getElementById(id);
+    if (!el) return;
+    el.dataset.crSuppressed = reason;
+    el.setAttribute('aria-hidden', 'true');
+    el.style.setProperty('display', 'none', 'important');
+    el.replaceChildren();
+  }
+
+  async function mountPartial(targetId, url, guardFn) {
+    const el = doc.getElementById(targetId);
+    if (!el) return;
+    if (guardFn && guardFn()) {
+      suppressMount(targetId, 'app-only-or-iframe');
+      return;
     }
-  }
-
-  function fetchWithTimeout(url, timeoutMs) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    return fetch(url, {
-      cache: "no-cache",
-      credentials: "same-origin",
-      signal: controller.signal,
-    }).finally(() => clearTimeout(timer));
-  }
-
-  function loadScript(src, version) {
-    return new Promise((resolve, reject) => {
-      const separator = src.includes("?") ? "&" : "?";
-      const script = document.createElement("script");
-      script.src = version ? `${src}${separator}v=${encodeURIComponent(version)}` : src;
-      script.async = true;
-      script.onload = () => resolve(script);
-      script.onerror = () => reject(new Error(`Failed to load ${script.src}`));
-      (document.head || document.documentElement).appendChild(script);
-    });
-  }
-
-  function postIframeHeight() {
-    if (window.parent && window.parent !== window) {
-      const height = Math.max(
-        document.documentElement.scrollHeight,
-        document.body ? document.body.scrollHeight : 0
-      );
-      window.parent.postMessage({ type: "convrank:resize", height }, "*");
-    }
-  }
-
-  async function initAgents() {
-    const params = new URLSearchParams(window.location.search);
-    applyTheme(params.get("theme") || document.documentElement.getAttribute("data-theme") || "slate");
-
+    if (el.dataset.crMounted === '1') return;
     try {
-      const res = await fetchWithTimeout(MANIFEST_URL, TIMEOUT_MS);
+      const res = await fetch(url, { credentials: 'same-origin' });
       if (!res.ok) return;
+      const html = await res.text();
+      if (guardFn && guardFn()) {
+        suppressMount(targetId, 'race-guard');
+        return;
+      }
+      el.innerHTML = html;
+      el.dataset.crMounted = '1';
+    } catch (_) {}
+  }
 
-      const manifest = await res.json();
-      const version = manifest.version || "";
-      const agents = manifest.agents || {};
+  function syncTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem('cr_theme'); } catch (_) {}
+    const theme = saved || doc.documentElement.getAttribute('data-theme') || 'slate';
+    doc.documentElement.setAttribute('data-theme', theme);
+  }
 
-      const tasks = Object.entries(agents)
-        .filter(([, cfg]) => Array.isArray(cfg.modes) && cfg.modes.includes("runtime"))
-        .map(([name, cfg]) => {
-          const scriptUrl = cfg.script && cfg.script.endsWith(".js")
-            ? `/api/agents/${encodeURIComponent(name)}/script`
-            : null;
-          return scriptUrl ? loadScript(scriptUrl, version) : Promise.resolve();
-        });
-
-      await Promise.allSettled(tasks);
-    } catch (_) {
-      // Fail open so single-file, offline, or sandboxed embeds never stall
-    } finally {
-      postIframeHeight();
+  function initLayoutLoader() {
+    syncTheme();
+    const appOnly = isAppOnlyRoute();
+    mountPartial('site-header', '/shared/header.html', () => isAppOnlyRoute());
+    mountPartial('site-footer', '/shared/footer.html', () => isAppOnlyRoute());
+    if (appOnly) {
+      suppressMount('site-header', 'init');
+      suppressMount('site-footer', 'init');
+      const observer = new MutationObserver(() => {
+        if (isAppOnlyRoute()) {
+          suppressMount('site-header', 'observer');
+          suppressMount('site-footer', 'observer');
+        }
+      });
+      observer.observe(doc.body || doc.documentElement, { childList: true, subtree: false });
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initAgents, { once: true });
+  if (doc.readyState === 'loading') {
+    doc.addEventListener('DOMContentLoaded', initLayoutLoader, { once: true });
   } else {
-    initAgents();
-  }
-
-  window.addEventListener("message", (event) => {
-    const data = event.data;
-    if (data && data.type === "convrank:theme") {
-      applyTheme(data.theme);
-    }
-  });
-
-  if (typeof ResizeObserver !== "undefined") {
-    const ro = new ResizeObserver(() => postIframeHeight());
-    ro.observe(document.documentElement);
+    initLayoutLoader();
   }
 })();
