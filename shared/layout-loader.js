@@ -19,20 +19,20 @@
     );
   };
 
-  function suppressSiteFooter(reason) {
-    const footer = doc.getElementById('site-footer');
-    if (!footer) return;
-    footer.dataset.crSuppressed = reason;
-    footer.setAttribute('aria-hidden', 'true');
-    footer.style.setProperty('display', 'none', 'important');
-    footer.replaceChildren();
+  function suppressMount(id, reason) {
+    const el = doc.getElementById(id);
+    if (!el) return;
+    el.dataset.crSuppressed = reason;
+    el.setAttribute('aria-hidden', 'true');
+    el.style.setProperty('display', 'none', 'important');
+    el.replaceChildren();
   }
 
   async function mountPartial(targetId, url, guardFn) {
     const el = doc.getElementById(targetId);
     if (!el) return;
     if (guardFn && guardFn()) {
-      if (targetId === 'site-footer') suppressSiteFooter('app-only-or-iframe');
+      suppressMount(targetId, 'app-only-or-iframe');
       return;
     }
     if (el.dataset.crMounted === '1') return;
@@ -41,7 +41,7 @@
       if (!res.ok) return;
       const html = await res.text();
       if (guardFn && guardFn()) {
-        if (targetId === 'site-footer') suppressSiteFooter('race-guard');
+        suppressMount(targetId, 'race-guard');
         return;
       }
       el.innerHTML = html;
@@ -59,12 +59,16 @@
   function initLayoutLoader() {
     syncTheme();
     const appOnly = isAppOnlyRoute();
-    mountPartial('site-header', '/shared/header.html', () => false);
+    mountPartial('site-header', '/shared/header.html', () => isAppOnlyRoute());
     mountPartial('site-footer', '/shared/footer.html', () => isAppOnlyRoute());
     if (appOnly) {
-      suppressSiteFooter('init');
+      suppressMount('site-header', 'init');
+      suppressMount('site-footer', 'init');
       const observer = new MutationObserver(() => {
-        if (isAppOnlyRoute()) suppressSiteFooter('observer');
+        if (isAppOnlyRoute()) {
+          suppressMount('site-header', 'observer');
+          suppressMount('site-footer', 'observer');
+        }
       });
       observer.observe(doc.body || doc.documentElement, { childList: true, subtree: false });
     }

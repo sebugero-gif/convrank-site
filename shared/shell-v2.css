@@ -411,3 +411,20 @@ body[data-cr-embed="1"] #site-footer,
 }
 #app-footer { display: block; position: relative; z-index: 10; }
 #site-footer { position: relative; z-index: 1; margin-top: 32px; }
+/* CR_HEADER_GUARD_V1 */
+:is(
+  [data-layout="app-only"] #site-header,
+  [data-app-only="true"] #site-header,
+  #web-app-shell[data-app-only="true"] ~ #site-header,
+  #cr-app-core[data-app-only="true"] ~ #site-header,
+  body:has(#cr-app-core):not(:has(article#content-guide)) #site-header,
+  body[data-cr-embed="1"] #site-header,
+  #site-header[data-cr-suppressed]
+) {
+  display: none !important;
+}
+#cr-app-core #app-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
