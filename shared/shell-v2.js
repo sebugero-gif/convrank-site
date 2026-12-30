@@ -39,10 +39,26 @@
   ];
 
   const SOCIAL_LINKS = [
-    ["Facebook", "https://www.facebook.com/convrank", "f"],
-    ["X", "https://x.com/ConvRank", "X"],
-    ["LinkedIn", "https://www.linkedin.com/company/convrank/", "in"],
-    ["Telegram", "https://t.me/convrank", "TG"]
+    [
+      "Facebook",
+      "https://www.facebook.com/convrank",
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg>'
+    ],
+    [
+      "X",
+      "https://x.com/ConvRank",
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 4H21l-4.6 5.3L21.8 20h-4.3l-3.4-4.5L10.2 20H8.1l4.9-5.6L2.2 4h4.4l3.1 4.1L13.3 4h5.6zm-.8 14.3h1.2L6.9 5.6H5.6l12.5 12.7z"/></svg>'
+    ],
+    [
+      "LinkedIn",
+      "https://www.linkedin.com/company/convrank/",
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.9 8.6H3.8V20h3.1V8.6zM5.3 4a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM20.2 13.5c0-3.3-1.8-4.9-4.1-4.9-1.9 0-2.7 1-3.2 1.8V8.6H9.8V20h3.1v-6.1c0-1.6.3-3.1 2.2-3.1s1.9 1.8 1.9 3.2V20h3.1l.1-6.5z"/></svg>'
+    ],
+    [
+      "Telegram",
+      "https://t.me/convrank",
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 4.6 3.5 11.4c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 10.5-6.6c.5-.3.9-.1.6.2l-8.5 7.7-.3 4.6c.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.5-1.8-1.7-1.4z"/></svg>'
+    ]
   ];
 
   const CORE_LINKS = [
