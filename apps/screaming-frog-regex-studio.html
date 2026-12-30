@@ -114,6 +114,7 @@ table.cr-table tr:hover td{background:rgba(56,189,248,.08);cursor:pointer}
 #scan-complete-popup.show{opacity:1;transform:translateY(0)}
 @media print{.cr-banner-slot,#cr-footer-share-btn,#open-support-modal,#app-feedback-bar,#supportPopupModal,#shareFallbackModal,#cr-click-pulse-bar{display:none!important}}
 </style>
+  <link rel="stylesheet" href="/shared/shell-v2.css">
 </head>
 <body>
 <div id="cr-click-pulse-bar" aria-hidden="true"></div>
@@ -524,7 +525,8 @@ table.cr-table tr:hover td{background:rgba(56,189,248,.08);cursor:pointer}
       dl(blob,'screaming-frog-regex-audit.json');return;
     }
     if(fmt==='docx'){
-      const html=`<html><body><h1>Screaming Frog Regex Audit</h1><p>Pattern: ${$('#inp-regex').value}</p><p>Rows: ${rows.length}</p></body></html>`;
+      const html=`<html><body><h1>Screaming Frog Regex Audit</h1><p>Pattern: ${$('#inp-regex').value}</p><p>Rows: ${rows.length}</p>  <script src="/shared/shell-v2.js" defer></script>
+</body></html>`;
       dl(new Blob([html],{type:'application/msword'}),'screaming-frog-regex-audit.docx');return;
     }
     const header='ID,Input,Matched,Capture1,Source,EngineNote';

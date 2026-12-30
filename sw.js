@@ -1,5 +1,5 @@
 "// ConvRank Offline PWA Service Worker: /sw.js
-const CACHE_NAME = 'convrank-pwa-v1';
+const CACHE_NAME = 'convrank-shell-v2';
 const PRECACHE_URLS = [
   '/',
   '/site-shell.js',

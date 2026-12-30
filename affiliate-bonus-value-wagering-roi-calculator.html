@@ -22,7 +22,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag("js",new Date());
 gtag("config","G-ZXFHNFLN9X");
 </script>
-<script src="/shared/layout-loader.js" defer></script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -243,7 +243,7 @@ body.cr-handover .cr-handover-only{display:block}
   .cr-panel,#web-app-shell,#content-guide{border-color:#ccc;background:#fff;color:#000}
 }
 </style>
-  <link rel="stylesheet" href="/shared/layout.css">
+  <link rel="stylesheet" href="/shared/shell-v2.css">
   <link rel="icon" type="image/jpeg" href="/assets/convrank-favicon.jpeg?v=2">
   <link rel="apple-touch-icon" href="/assets/convrank-icon.jpeg?v=2">
 </head>
@@ -1446,7 +1446,8 @@ Video transcript: Claim instant risk-free bonus now with zero downside.</textare
       expDoc.addEventListener("click", function(){
         var calc = readAndValidate();
         if (!calc) return;
-        var htmlDoc = "<html><body><h1>Affiliate Bonus Value Wagering ROI Report</h1><p>" + (el.reportPreview ? el.reportPreview.textContent : "") + "</p><p>Required Turnover: " + fmtMoney(calc.effectiveTurnover) + " | Net EV: " + fmtMoney(calc.netEv) + " | Fairness: " + calc.fairness + "/100</p></body></html>";
+        var htmlDoc = "<html><body><h1>Affiliate Bonus Value Wagering ROI Report</h1><p>" + (el.reportPreview ? el.reportPreview.textContent : "") + "</p><p>Required Turnover: " + fmtMoney(calc.effectiveTurnover) + " | Net EV: " + fmtMoney(calc.netEv) + " | Fairness: " + calc.fairness + "/100</p>  <script src="/shared/shell-v2.js" defer></script>
+</body></html>";
         downloadFile("TPL-IGM-02-report.doc", htmlDoc, "application/msword");
       });
     }

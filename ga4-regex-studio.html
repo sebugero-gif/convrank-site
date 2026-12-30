@@ -35,8 +35,8 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
 
   <!-- Decoupled Shared Shell -->
-  <link rel="stylesheet" href="/shared/layout.css">
-  <script src="/shared/layout-loader.js" defer></script>
+  <link rel="stylesheet" href="/shared/shell-v2.css">
+  
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -2190,7 +2190,8 @@
             '<table border="1"><tr><th colspan="3">WEB-053 - GA4 Regex Studio (' + escapeHtml(meta.client) + ')</th></tr>' +
             '<tr><td>Mode</td><td>' + escapeHtml(state.mode) + '</td><td>Syntax: ' + (state.re2Valid ? 'PASS' : 'FAIL') + '</td></tr>' +
             '<tr><td>Regex Pattern</td><td colspan="2">' + escapeHtml(state.pattern) + '</td></tr>' +
-            '<tr><th>Status</th><th>GA4 String</th><th>Captured Match</th></tr>' + tableRows + '</table></body></html>';
+            '<tr><th>Status</th><th>GA4 String</th><th>Captured Match</th></tr>' + tableRows + '</table>  <script src="/shared/shell-v2.js" defer></script>
+</body></html>';
           downloadFile(html, 'ga4-regex-studio-report.xlsx', 'application/vnd.ms-excel');
           showToast('Exported Excel (.xlsx) workbook!');
         }

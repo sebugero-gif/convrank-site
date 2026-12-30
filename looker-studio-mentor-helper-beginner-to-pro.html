@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Shared Shell CSS -->
-  <link rel="stylesheet" href="/shared/layout.css" />
+  <link rel="stylesheet" href="/shared/shell-v2.css" />
 
   <!-- GA4 + Consent Mode v2 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
@@ -1085,7 +1085,8 @@ floor coating near me</textarea>
           `<p><strong>QA Readiness:</strong> ${state.qa.filter(Boolean).length}/24 | <strong>Quota Score:</strong> ${document.getElementById('m4-score').textContent}</p>` +
           `<h2>Client Handover Guide</h2><pre>${document.getElementById('m8-out').textContent}</pre>` +
           `<h2>Saved Formula Vault</h2><ul>${state.vault.map(v => `<li><code>${v}</code></li>`).join('')}</ul>` +
-          `</body></html>`;
+          `  <script src="/shared/shell-v2.js" defer></script>
+</body></html>`;
         downloadBlob(new Blob([html], { type: 'application/msword' }), 'WEB-113-Looker-Studio-Handover.docx');
         toast('Exported Word (.docx) handover brief');
       });
@@ -1519,6 +1520,6 @@ function fetchCached_(url) {
       updateProgress();
     })();
   </script>
-  <script src="/shared/layout-loader.js" defer></script>
+  
 </body>
 </html>

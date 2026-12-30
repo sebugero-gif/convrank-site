@@ -17,8 +17,8 @@
   <meta name="twitter:description" content="Interactive WhatsApp & SMS marketing playbook, compliance & TCPA/GDPR checker, stage toolkits, and copy generator.">
 
   <!-- ConvRank Universal Shared Shell CSS & Loader -->
-  <link rel="stylesheet" href="/shared/layout.css">
-  <script src="/shared/layout-loader.js" defer></script>
+  <link rel="stylesheet" href="/shared/shell-v2.css">
+  
 
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
@@ -2420,7 +2420,8 @@
         expDocx.addEventListener('click', function() {
           var htmlDoc = '<html><head><meta charset="utf-8"><title>Playbook</title></head><body><pre style="font-family:Arial,sans-serif;white-space:pre-wrap;">' +
             buildPlaybookText().replace(/[<>&]/g, function(c) { return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]; }) +
-            '</pre></body></html>';
+            '</pre>  <script src="/shared/shell-v2.js" defer></script>
+</body></html>';
           triggerDownload('whatsapp-sms-playbook.docx', htmlDoc, 'application/msword');
           showToast('Downloaded formatted Word playbook.');
         });
