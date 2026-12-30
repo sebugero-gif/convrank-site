@@ -87,7 +87,7 @@
         '</a>' +
         '<div class="cr-v2-actions">' +
           '<input class="cr-v2-search" id="cr-v2-search" type="search" placeholder="Search tools..." autocomplete="off">' +
-          '<button class="cr-v2-btn" id="cr-v2-share" type="button">Share</button>' +
+          '<button class="cr-v2-btn cr-v2-share-btn" id="cr-v2-share" type="button" aria-label="Share this page" data-state="idle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M20 16v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3"/></svg><span class="cr-v2-share-label">Share</span></button>' +
           '<a class="cr-v2-cta" href="/contact-support.html">Contact Us</a>' +
           '<button class="cr-v2-btn cr-v2-mobile-toggle" id="cr-v2-menu-btn" type="button" aria-expanded="false" aria-controls="cr-v2-drawer">Menu</button>' +
         '</div>' +
@@ -145,13 +145,38 @@
 
     const shareBtn = target.querySelector("#cr-v2-share");
     if (shareBtn) {
+      const labelEl = shareBtn.querySelector(".cr-v2-share-label");
+      const setShareState = (state, text) => {
+        shareBtn.setAttribute("data-state", state);
+        if (labelEl) labelEl.textContent = text;
+        clearTimeout(shareBtn._crTimer);
+        shareBtn._crTimer = setTimeout(() => {
+          shareBtn.setAttribute("data-state", "idle");
+          if (labelEl) labelEl.textContent = "Share";
+        }, 1800);
+      };
+
       shareBtn.addEventListener("click", async () => {
-        const url = window.location.href;
+        const shareData = {
+          title: document.title || "ConvRank",
+          text: "Check out this ConvRank tool: " + (document.title || "ConvRank"),
+          url: window.location.href
+        };
+
+        if (typeof navigator.share === "function") {
+          try {
+            await navigator.share(shareData);
+            setShareState("shared", "Shared");
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(url);
-            shareBtn.textContent = "Copied";
-            setTimeout(() => { shareBtn.textContent = "Share"; }, 1600);
+            await navigator.clipboard.writeText(shareData.url);
+            setShareState("copied", "Copied");
           }
         } catch (_) {}
       });
