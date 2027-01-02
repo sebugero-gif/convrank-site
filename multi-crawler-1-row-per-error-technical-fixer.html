@@ -1,417 +1,1032 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="slate">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Drowning in Messy GSC and Crawl Error CSVs? Combine Them | ConvRank</title>
-<meta name="description" content="Merge duplicate GSC, Screaming Frog, Ahrefs, and Semrush crawl CSVs into a clean 1-row-per-error log, redirect map, and .htaccess/NGINX/Cloudflare rules directly in your browser.">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer">
-<link rel="icon" type="image/x-icon" href="https://www.convrank.com/convrank-logo.ico">
-<link rel="icon" type="image/svg+xml" href="https://www.convrank.com/convrank-logo.svg">
-<link rel="apple-touch-icon" href="https://www.convrank.com/convrank-logo.png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Multi Crawler 1 Row Per Error Technical Fixer | ConvRank">
-<meta property="og:description" content="Free client-side tool that merges messy GSC, Screaming Frog, Ahrefs, and Semrush CSVs into a 1-row-per-error fix sheet with redirect loop checks.">
-<meta property="og:url" content="https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer">
-<meta property="og:image" content="https://www.convrank.com/convrank-logo.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Multi Crawler 1 Row Per Error Technical Fixer | ConvRank">
-<meta name="twitter:description" content="Merge multi-crawler SEO exports into 1-row-per-error logs, redirect maps, and server-ready rules in your browser.">
-<meta name="twitter:image" content="https://www.convrank.com/convrank-logo.png">
-
-<link rel="stylesheet" href="/shared/shell-v2.css">
-<script src="/shared/shell-v2.js" defer></script>
-
-<!-- Single GA4 on Root Canonical Page (iframe suppresses duplicate page_view) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-ZXFHNFLN9X');
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://www.convrank.com/#website",
-      "url": "https://www.convrank.com/",
-      "name": "ConvRank",
-      "publisher": {"@id": "https://www.convrank.com/#organization"}
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://www.convrank.com/#organization",
-      "name": "ConvRank",
-      "url": "https://www.convrank.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.convrank.com/convrank-logo.png"
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi Crawler 1 Row Per Error Technical Fixer (WEB-002 v2.1) | ConvRank</title>
+  <meta name="description" content="Normalize Screaming Frog, Semrush, Ahrefs, and Google Search Console CSV exports into a 1-row-per-error audit log with redirect loop checks and .htaccess, NGINX, and Cloudflare rules. Free, 100% client-side.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Carlo G. Sebugero">
+  <link rel="canonical" href="https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer">
+  <link rel="icon" type="image/svg+xml" href="https://www.convrank.com/convrank-logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://www.convrank.com/favicon-32x32.png">
+  <link rel="shortcut icon" href="https://www.convrank.com/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://www.convrank.com/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Multi Crawler 1 Row Per Error Technical Fixer | ConvRank">
+  <meta property="og:description" content="Merge multi-crawler CSV exports into a deduplicated 1-row-per-error fix queue with deterministic redirect loop validation and server-ready rewrite rules.">
+  <meta property="og:url" content="https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer">
+  <meta property="og:site_name" content="ConvRank">
+  <meta property="og:image" content="https://www.convrank.com/convrank-logo.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ConvRank">
+  <meta name="twitter:title" content="Multi Crawler 1 Row Per Error Technical Fixer | ConvRank">
+  <meta name="twitter:description" content="Free client-side tool to turn Screaming Frog, GSC, and Semrush/Ahrefs exports into a clean 1-row-per-error technical SEO fix sheet.">
+  <link rel="stylesheet" href="/shared/shell-v2.css">
+  <script src="/shared/shell-v2.js" defer></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZXFHNFLN9X"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZXFHNFLN9X');
+  </script>
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('cr-theme');
+        if (saved === 'slate' || saved === 'graphite' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.convrank.com/#website",
+        "url": "https://www.convrank.com/",
+        "name": "ConvRank",
+        "description": "Free client-side technical SEO, GEO, and AEO browser utilities built by Carlo G. Sebugero.",
+        "publisher": { "@id": "https://www.convrank.com/#organization" }
       },
-      "sameAs": [
-        "https://www.facebook.com/convrank",
-        "https://www.linkedin.com/company/convrank/",
-        "https://t.me/convrank",
-        "https://x.com/ConvRank"
-      ]
-    },
-    {
-      "@type": "Person",
-      "@id": "https://www.linkedin.com/in/sebugero/#person",
-      "name": "Carlo G. Sebugero",
-      "jobTitle": "SEO Project Manager & Technical Specialist",
-      "url": "https://www.linkedin.com/in/sebugero/",
-      "worksFor": {"@id": "https://www.convrank.com/#organization"}
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer#breadcrumb",
-      "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/"},
-        {"@type": "ListItem", "position": 2, "name": "SEO Software Hub", "item": "https://www.convrank.com/seo-software-hub"},
-        {"@type": "ListItem", "position": 3, "name": "Multi Crawler 1 Row Per Error Technical Fixer", "item": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer"}
-      ]
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer#app",
-      "name": "Multi Crawler 1 Row Per Error Technical Fixer",
-      "url": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer",
-      "applicationCategory": "SEO Software",
-      "operatingSystem": "Web Browser",
-      "dateModified": "2027-01-02",
-      "author": {"@id": "https://www.linkedin.com/in/sebugero/#person"},
-      "publisher": {"@id": "https://www.convrank.com/#organization"},
-      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-      "description": "Client-side tool that expands multi-crawler CSV exports from GSC, Screaming Frog, Ahrefs, and Semrush into a 1-row-per-error remediation sheet with redirect loop and chain validation."
-    },
-    {
-      "@type": "Article",
-      "@id": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer#article",
-      "headline": "Multi Crawler 1 Row Per Error Technical Fixer",
-      "datePublished": "2026-12-22",
-      "dateModified": "2027-01-02",
-      "author": {"@id": "https://www.linkedin.com/in/sebugero/#person"},
-      "publisher": {"@id": "https://www.convrank.com/#organization"},
-      "mainEntityOfPage": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer",
-      "speakable": {
-        "@type": "SpeakableSpecification",
-        "cssSelector": ["#hero-banner h1", "#intro-bluf-tldr .bluf-summary"]
+      {
+        "@type": "Organization",
+        "@id": "https://www.convrank.com/#organization",
+        "name": "ConvRank",
+        "url": "https://www.convrank.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.convrank.com/convrank-logo.svg",
+          "width": 64,
+          "height": 64
+        },
+        "sameAs": [
+          "https://www.facebook.com/convrank",
+          "https://www.linkedin.com/company/convrank/",
+          "https://t.me/convrank",
+          "https://x.com/ConvRank"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.convrank.com/#author",
+        "name": "Carlo G. Sebugero",
+        "url": "https://www.linkedin.com/in/sebugero/",
+        "jobTitle": "Senior Technical SEO Specialist & Founder",
+        "worksFor": { "@id": "https://www.convrank.com/#organization" },
+        "sameAs": ["https://www.linkedin.com/in/sebugero/"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.convrank.com/" },
+          { "@type": "ListItem", "position": 2, "name": "SEO Software Hub", "item": "https://www.convrank.com/seo-software-hub" },
+          { "@type": "ListItem", "position": 3, "name": "Multi Crawler 1 Row Per Error Technical Fixer", "item": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer" }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer#app",
+        "name": "Multi Crawler 1 Row Per Error Technical Fixer",
+        "alternateName": "ConvRank WEB-002",
+        "url": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "softwareVersion": "2.1",
+        "browserRequirements": "Requires JavaScript enabled in a modern browser.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@id": "https://www.convrank.com/#author" },
+        "publisher": { "@id": "https://www.convrank.com/#organization" }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer#article",
+        "headline": "Multi Crawler 1 Row Per Error Technical Fixer",
+        "description": "How to merge Screaming Frog, Google Search Console, and Semrush/Ahrefs exports into a single deduplicated 1-row-per-error remediation log with server-ready redirect rules.",
+        "datePublished": "2026-12-22",
+        "dateModified": "2027-01-02",
+        "author": { "@id": "https://www.convrank.com/#author" },
+        "publisher": { "@id": "https://www.convrank.com/#organization" },
+        "mainEntityOfPage": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["#hero-banner h1", ".bluf-summary", "#faq-grid summary"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does 1 row per error actually mean for a technical SEO audit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Instead of cramming five problems for one URL into a single messy spreadsheet cell, each separate issue gets its own row. That way your developer or SEO teammate can mark a redirect fixed without accidentally closing a missing title or canonical mismatch on the same page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which crawler and search exports can I combine inside this tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can upload Google Search Console Coverage CSVs, Screaming Frog crawl exports, and Semrush or Ahrefs issue sheets together. You can also paste raw URLs directly, upload an XML sitemap or robots.txt file, or load a previous JSON scan to compare what changed since your last crawl."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my site data or client CSV ever get uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All file parsing, URL deduplication, redirect loop checking, and Excel export generation happen strictly inside your own browser tab. Your private Search Console metrics, crawl exports, and client URLs never touch a ConvRank server or cloud database."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the tool catch redirect loops and multi-hop chains?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It traces every source URL to its final 301 target step by step in memory. If URL A points to B and B points back to A, it flags a loop. If a link bounces through two or more hops, it collapses the path straight to the final destination."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I generate ready-to-paste server redirect rules for WordPress or Cloudflare?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Once your redirect map is clean, the tool outputs copy-ready Apache .htaccess rules, NGINX rewrite blocks, and Cloudflare Bulk Redirect JSON files. You can also export a 7-tab Excel workbook so developers and managers each get the exact view they need."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Money vs. Blog split help prioritize fixes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not every broken URL costs the same amount of revenue. The tool separates high-intent product, service, and pricing pages from editorial blog posts. Fixing a P0 redirect loop on a money page moves ahead of a minor meta description warning on an older article."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I re-upload a new crawl after making fixes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Attach your previous scan JSON in the optional Rescan Diff slot. The tool compares each row against your baseline and marks it Fixed, Regressed, New, or Unchanged. If a page score stays identical to the previous scan, it stays marked Unchanged rather than falsely claiming it is fixed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the tool avoid naive comma splitting when reading CSV files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Page titles, meta descriptions, and URL query strings often contain commas inside quotation marks. Using an RFC 4180 parser with UTF-8 BOM stripping keeps quoted fields intact so columns never shift sideways or break your Excel export on Windows and Mac spreadsheets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a website blocks live URL fetching with a firewall?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If a site uses strict bot protection or a firewall that blocks the live sitemap fetch, the tool shows a clear error instead of guessing or loading fake numbers. You can switch immediately to Tab 2 to paste URLs or Tab 3 to upload your local CSV export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I send this cleaned error list straight into another ConvRank tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use the 1-click handoff button to export a lightweight cr_handoff_v1 JSON file or URL hash payload. That passes your cleaned URL list directly into sibling tools like Screaming Frog Regex Studio or GSC Regex Audit Studio without re-uploading from scratch."
+            }
+          }
+        ]
       }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer#faq",
-      "mainEntity": [
-        {"@type": "Question", "name": "What does a 1-row-per-error SEO sheet actually do?", "acceptedAnswer": {"@type": "Answer", "text": "It breaks down messy summary counts into individual, assignable tasks where every single row pairs one URL with one specific issue. Instead of telling a developer a page has four vague errors, you hand over four clear rows with exact before-and-after fixes."}},
-        {"@type": "Question", "name": "Do my GSC or Screaming Frog CSV files leave my computer?", "acceptedAnswer": {"@type": "Answer", "text": "No. Parsing, deduplication, redirect loop checking, and file exports run strictly inside your web browser. Your search metrics, URLs, and crawl reports are not uploaded to a ConvRank server or saved in a remote database."}},
-        {"@type": "Question", "name": "Which crawler exports can I combine at the same time?", "acceptedAnswer": {"@type": "Answer", "text": "You can drop in Google Search Console Coverage CSVs, Screaming Frog crawl exports, and Semrush or Ahrefs issue sheets together. The tool also accepts raw pasted URL lists and optional previous-scan JSON files for rescan comparisons."}},
-        {"@type": "Question", "name": "Can I use this tool without uploading a CSV?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the Fetch URL tab with your Cloudflare Worker CORS proxy to load sitemaps and robots.txt, paste raw URLs directly into the Paste tab, or click Load Sample Data to test the workflow before using live exports."}},
-        {"@type": "Question", "name": "How does the tool handle redirect chains and loops?", "acceptedAnswer": {"@type": "Answer", "text": "It follows source-to-target links up to 12 hops using a cycle check. Loops are flagged as P0 Critical so you do not deploy infinite redirects, while multi-hop chains are collapsed to their final destination URL with the hop count logged."}},
-        {"@type": "Question", "name": "Why does it split Important Pages from Blog Pages?", "acceptedAnswer": {"@type": "Answer", "text": "Not every broken URL costs the same amount of revenue. Separating service, product, and pricing pages from editorial blog posts lets developers fix high-value pages first instead of getting buried in old archive notices."}},
-        {"@type": "Question", "name": "What server redirect formats can I export?", "acceptedAnswer": {"@type": "Answer", "text": "You can copy or export Apache .htaccess rules, NGINX permanent rewrite directives, and Cloudflare Bulk Redirect JSON files ready for upload. Redirect loops are automatically excluded from generated rule blocks to prevent site outages."}},
-        {"@type": "Question", "name": "How much does ConvRank WEB-002 cost to use?", "acceptedAnswer": {"@type": "Answer", "text": "It is free to use online with no paywall, account signup, or artificial row cap on the tool itself. The root article displays one print-hidden sponsor banner below the guide to keep the utility free."}},
-        {"@type": "Question", "name": "How do rescan diffs work between monthly audits?", "acceptedAnswer": {"@type": "Answer", "text": "Export a handoff JSON file after your first audit. Next month, drop that file into the optional Previous Scan JSON slot alongside your new crawl CSVs to spot persisting issues versus brand-new errors quickly."}},
-        {"@type": "Question", "name": "Can I share the results or send them to another ConvRank tool?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every export includes a 7-tab Excel workbook, UTF-8 BOM CSV for clean Excel opening, printable PDF view, and a cr_handoff_v1 JSON file designed to carry your cleaned URL list into sibling ConvRank SEO apps."}}
-      ]
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --cr-bg: #0F172A;
+      --cr-card: #182234;
+      --cr-surface: #1E293B;
+      --cr-surface2: #243247;
+      --cr-border: #334155;
+      --cr-text: #F8FAFC;
+      --cr-muted: #94A3B8;
+      --cr-accent: #38BDF8;
+      --cr-ok: #22C55E;
+      --cr-warn: #F59E0B;
+      --cr-err: #EF4444;
+      --cr-radius: 12px;
+      --cr-font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --cr-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
-  ]
-}
-</script>
-
-<style>
-:root,[data-theme="slate"]{
-  --cr-bg:#0F172A;--cr-card:#182234;--cr-surface:#1E293B;--cr-surface2:#162032;
-  --cr-border:#334155;--cr-text:#F8FAFC;--cr-muted:#94A3B8;--cr-accent:#38BDF8;
-  --cr-ok:#22C55E;--cr-warn:#F59E0B;--cr-err:#EF4444;--cr-radius:12px
-}
-[data-theme="graphite"]{
-  --cr-bg:#111318;--cr-card:#171B24;--cr-surface:#1C2029;--cr-surface2:#161A22;
-  --cr-border:#2E3544;--cr-text:#F3F4F6;--cr-muted:#9CA3AF;--cr-accent:#60A5FA;
-  --cr-ok:#34D399;--cr-warn:#FBBF24;--cr-err:#F87171
-}
-[data-theme="light"]{
-  --cr-bg:#F8FAFC;--cr-card:#FFFFFF;--cr-surface:#FFFFFF;--cr-surface2:#F1F5F9;
-  --cr-border:#CBD5E1;--cr-text:#0F172A;--cr-muted:#475569;--cr-accent:#0284C7;
-  --cr-ok:#15803D;--cr-warn:#B45309;--cr-err:#B91C1C
-}
-html,body{margin:0;padding:0;background:var(--cr-bg);color:var(--cr-text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;overflow-x:clip}
-#article-main{max-width:1400px;margin:0 auto;padding:14px 12px 28px;box-sizing:border-box;overflow-x:clip}
-#article-main a{color:var(--cr-accent)}
-#article-main :focus-visible{outline:2px solid var(--cr-accent);outline-offset:2px}
-
-.cr-breadcrumb{display:flex;flex-wrap:wrap;gap:6px;font-size:.82rem;color:var(--cr-muted);margin:6px 0 12px}
-.cr-hero-frosted{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:14px;padding:20px;margin-bottom:14px}
-.cr-hero-eyebrow{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--cr-accent);margin-bottom:6px}
-.cr-hero-frosted h1{margin:0 0 8px;font-size:clamp(1.6rem,3vw,2.35rem);line-height:1.18}
-.cr-hero-byline{margin:0 0 12px;font-size:.88rem;color:var(--cr-muted)}
-.hero-action-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.cr-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--cr-border);background:var(--cr-surface2);color:var(--cr-text);font-size:.86rem;font-weight:600;cursor:pointer;text-decoration:none}
-.cr-btn:hover{border-color:var(--cr-accent)}
-
-#intro-bluf-tldr{background:var(--cr-card);border:1px solid var(--cr-border);border-radius:12px;padding:16px;margin-bottom:14px}
-.bluf-summary{margin:0 0 12px;font-size:.98rem}
-.tldr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.tldr-card{background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:10px;padding:12px;font-size:.86rem;color:var(--cr-muted)}
-.tldr-card strong{display:block;color:var(--cr-text);margin-bottom:4px}
-
-#h2-toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-#h2-toc a{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:999px;background:var(--cr-surface);border:1px solid var(--cr-border);color:var(--cr-text);font-size:.82rem;font-weight:600;text-decoration:none}
-#h2-toc a:hover{border-color:var(--cr-accent);color:var(--cr-accent)}
-
-#web-app-shell{width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;min-height:0;border:1px solid var(--cr-border);border-radius:14px;background:var(--cr-card);padding:6px;overflow-x:clip}
-#web-app-shell iframe{display:block;width:100%;min-height:0;border:0;border-radius:10px;background:var(--cr-bg)}
-
-#client-privacy-note{margin:10px 0 20px;padding:10px 14px;border-radius:10px;background:var(--cr-surface2);border:1px solid var(--cr-border);font-size:.86rem;color:var(--cr-muted)}
-
-#seo-article-body{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:14px;padding:22px;margin-bottom:18px}
-#seo-article-body h2{margin:24px 0 10px;font-size:1.35rem;border-bottom:1px solid var(--cr-border);padding-bottom:6px}
-#seo-article-body h2:first-child{margin-top:0}
-#seo-article-body h3{margin:16px 0 6px;font-size:1.05rem}
-#seo-article-body p,#seo-article-body li{font-size:.94rem;color:var(--cr-text)}
-.cr-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--cr-border);border-radius:10px;margin:12px 0;background:var(--cr-bg)}
-.cr-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:600px}
-.cr-table th,.cr-table td{padding:10px 12px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
-.cr-table th{background:var(--cr-surface2);font-weight:700}
-.cr-svg-wrap{background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:12px;padding:12px;margin:14px 0;overflow-x:auto}
-.cr-author-box{background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:12px;padding:14px;margin-top:16px}
-
-.cr-banner-slot{max-width:1400px;margin:16px auto;padding:0}
-.cr-ad-card{display:flex;flex-direction:column;gap:6px;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:12px 16px;min-height:90px;justify-content:center;text-decoration:none;color:var(--cr-text)}
-.cr-ad-meta{font-size:.68rem;letter-spacing:.04em;color:var(--cr-muted);text-transform:uppercase;display:flex;gap:8px;align-items:center}
-.cr-ad-badge{background:var(--cr-accent);color:#0F172A;font-weight:800;padding:1px 6px;border-radius:4px}
-.cr-ad-body{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.cr-ad-cta{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--cr-accent);color:#0F172A;font-weight:700;font-size:.84rem}
-
-#faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 20px}
-#faq-grid details{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:8px 12px}
-#faq-grid summary{cursor:pointer;font-weight:600;font-size:.9rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px}
-#faq-grid summary::after{content:"+";color:var(--cr-accent);font-size:1.1rem;flex-shrink:0}
-#faq-grid details[open] summary::after{content:"-"}
-#faq-grid p{margin:4px 0 8px;color:var(--cr-muted);font-size:.86rem}
-
-.related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
-.related-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px;min-height:44px;text-decoration:none;color:var(--cr-text)}
-.related-card span{font-size:.8rem;color:var(--cr-muted)}
-.related-card:hover{border-color:var(--cr-accent)}
-
-@media (max-width:860px){.tldr-grid,#faq-grid{grid-template-columns:1fr}.related-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.related-grid{grid-template-columns:1fr}.cr-ad-card{min-height:50px;padding:10px 12px}}
-@media print{.cr-print-hidden,#cr-sponsor-strip,#h2-toc,.hero-action-bar{display:none!important}}
-</style>
+    html[data-theme="graphite"] {
+      --cr-bg: #141417;
+      --cr-card: #1C1C21;
+      --cr-surface: #25252C;
+      --cr-surface2: #2E2E37;
+      --cr-border: #3A3A46;
+      --cr-text: #F4F4F5;
+      --cr-muted: #A1A1AA;
+      --cr-accent: #60A5FA;
+    }
+    html[data-theme="light"] {
+      --cr-bg: #F8FAFC;
+      --cr-card: #FFFFFF;
+      --cr-surface: #F1F5F9;
+      --cr-surface2: #E2E8F0;
+      --cr-border: #CBD5E1;
+      --cr-text: #0F172A;
+      --cr-muted: #475569;
+      --cr-accent: #0284C7;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--cr-bg);
+      color: var(--cr-text);
+      font-family: var(--cr-font);
+      line-height: 1.65;
+      overflow-x: clip;
+    }
+    a { color: var(--cr-accent); text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--cr-accent); outline-offset: 2px; }
+    #article-main {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+    }
+    #cr-breadcrumb {
+      font-size: 0.84rem;
+      color: var(--cr-muted);
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .cr-hero-frosted {
+      background: linear-gradient(135deg, var(--cr-surface), var(--cr-card));
+      border: 1px solid var(--cr-border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .cr-hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cr-accent);
+      margin-bottom: 8px;
+    }
+    #hero-banner h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      line-height: 1.2;
+    }
+    .cr-hero-byline {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--cr-muted);
+    }
+    .hero-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .hero-action-bar button {
+      background: var(--cr-surface2);
+      color: var(--cr-text);
+      border: 1px solid var(--cr-border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      min-width: 44px;
+    }
+    .bluf-summary {
+      background: var(--cr-surface);
+      border-left: 4px solid var(--cr-accent);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      margin: 0 0 14px;
+      font-size: 0.98rem;
+    }
+    .tldr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .tldr-card {
+      background: var(--cr-card);
+      border: 1px solid var(--cr-border);
+      border-radius: var(--cr-radius);
+      padding: 14px 16px;
+    }
+    .tldr-card strong {
+      display: block;
+      color: var(--cr-accent);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .tldr-card p { margin: 0; font-size: 0.9rem; color: var(--cr-muted); }
+    #h2-toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    #h2-toc a {
+      background: var(--cr-surface);
+      border: 1px solid var(--cr-border);
+      color: var(--cr-text);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+    #web-app-shell {
+      width: 100%;
+      max-width: 1400px;
+      margin-inline: auto;
+      box-sizing: border-box;
+      min-height: 760px;
+      border: 1px solid var(--cr-border);
+      border-radius: 14px;
+      background: var(--cr-card);
+      padding: 6px;
+      overflow-x: clip;
+    }
+    #cr-app-iframe {
+      width: 100%;
+      min-height: 760px;
+      border: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      display: block;
+      background: var(--cr-card);
+    }
+    #client-privacy-note {
+      font-size: 0.85rem;
+      color: var(--cr-muted);
+      margin: 10px 0 28px;
+      text-align: center;
+    }
+    #seo-article-body {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    #seo-article-body h2 {
+      font-size: 1.45rem;
+      margin: 34px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--cr-border);
+    }
+    #seo-article-body h3 {
+      font-size: 1.12rem;
+      margin: 22px 0 8px;
+    }
+    .cr-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      border: 1px solid var(--cr-border);
+      border-radius: var(--cr-radius);
+      background: var(--cr-card);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--cr-border);
+    }
+    th { background: var(--cr-surface); font-weight: 700; }
+    tr:last-child td { border-bottom: 0; }
+    .cr-svg-card {
+      background: var(--cr-card);
+      border: 1px solid var(--cr-border);
+      border-radius: var(--cr-radius);
+      padding: 16px;
+      margin: 16px 0;
+      overflow-x: auto;
+    }
+    .cr-callout {
+      background: var(--cr-surface);
+      border: 1px solid var(--cr-border);
+      border-left: 4px solid var(--cr-warn);
+      border-radius: var(--cr-radius);
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 0.92rem;
+    }
+    .cr-author-box {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--cr-surface);
+      border: 1px solid var(--cr-border);
+      border-radius: var(--cr-radius);
+      padding: 18px;
+      margin: 24px 0;
+    }
+    .cr-author-box img {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      background: #0B1120;
+      flex-shrink: 0;
+    }
+    #cr-sponsor-strip {
+      max-width: 1120px;
+      margin: 24px auto;
+    }
+    .cr-ad-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--cr-surface);
+      border: 1px solid var(--cr-border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      min-height: 90px;
+      justify-content: center;
+      color: var(--cr-text);
+    }
+    .cr-ad-meta {
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      color: var(--cr-muted);
+      text-transform: uppercase;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .cr-ad-badge {
+      background: var(--cr-accent);
+      color: #0F172A;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .cr-ad-body {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .cr-ad-cta {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--cr-accent);
+      color: #0F172A;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    #faq-grid, #related-apps {
+      max-width: 1120px;
+      margin: 28px auto;
+    }
+    .faq-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    #faq-grid details {
+      background: var(--cr-surface);
+      border: 1px solid var(--cr-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    #faq-grid summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+    }
+    #faq-grid summary::after { content: "+"; color: var(--cr-accent); font-size: 1.1rem; flex-shrink: 0; }
+    #faq-grid details[open] summary::after { content: "-"; }
+    #faq-grid p { margin: 4px 0 8px; color: var(--cr-muted); font-size: 0.88rem; }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .related-card {
+      background: var(--cr-surface);
+      border: 1px solid var(--cr-border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 44px;
+    }
+    .related-card span { font-size: 0.8rem; color: var(--cr-muted); }
+    #cr-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--cr-surface2);
+      color: var(--cr-text);
+      border: 1px solid var(--cr-accent);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      display: none;
+      z-index: 9999;
+    }
+    @media (max-width: 860px) {
+      .tldr-grid { grid-template-columns: 1fr; }
+      .faq-columns { grid-template-columns: 1fr; }
+      .related-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      #web-app-shell, #cr-app-iframe { min-height: 640px; }
+      .related-grid { grid-template-columns: 1fr; }
+      .cr-author-box img { width: 44px; height: 44px; }
+      .cr-ad-card { min-height: 50px; padding: 10px 12px; }
+    }
+    @media print {
+      .cr-print-hidden, #cr-sponsor-strip, #cr-article-share-btn, #h2-toc { display: none !important; }
+    }
+  </style>
 </head>
 <body>
-<div id="site-header"></div>
+  <div id="site-header"></div>
 
-<main id="article-main">
-  <nav id="cr-breadcrumb" class="cr-breadcrumb" aria-label="Breadcrumb">
-    <a href="https://www.convrank.com/">Home</a><span>/</span>
-    <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a><span>/</span>
-    <span aria-current="page">Multi Crawler 1 Row Per Error Technical Fixer</span>
-  </nav>
+  <main id="article-main">
+    <nav id="cr-breadcrumb" aria-label="Breadcrumb">
+      <a href="https://www.convrank.com/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="https://www.convrank.com/seo-software-hub">SEO Software Hub</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Multi Crawler 1 Row Per Error Technical Fixer</span>
+    </nav>
 
-  <section id="hero-banner" class="cr-hero-frosted">
-    <span class="cr-hero-eyebrow">ConvRank Free SEO Software &bull; WEB-002 &bull; v2.1</span>
-    <h1>Multi Crawler 1 Row Per Error Technical Fixer</h1>
-    <p class="cr-hero-byline">By <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> (16+ Years in SEO) &bull; Last Verified: 2027-01-02 &bull; Free Online ($0 &bull; Unlocked)</p>
-    <div class="hero-action-bar">
-      <button id="cr-article-share-btn" data-cr-share type="button" class="cr-btn" style="min-width:44px;min-height:44px" aria-label="Share article">&#x1F4E4; Share</button>
-      <a href="#web-app-shell" class="cr-btn">Jump to Live Tool</a>
-    </div>
-  </section>
-
-  <section id="intro-bluf-tldr" aria-label="Quick Summary">
-    <p class="bluf-summary">Stop wasting developer sprints decoding duplicate exports from Google Search Console, Screaming Frog, Ahrefs, and Semrush. ConvRank WEB-002 runs directly inside your browser to flatten multi-crawler CSVs into a clean 1-row-per-error action sheet, collapse redirect chains, flag loops, and generate server-ready rules for Apache, NGINX, and Cloudflare.</p>
-    <div class="tldr-grid">
-      <div class="tldr-card"><strong>1. Problem</strong>Multiple crawl tools report the same URLs with different column names and vague summary counts, hiding which exact fix comes first.</div>
-      <div class="tldr-card"><strong>2. Scan</strong>Drop your CSVs, paste raw URLs, or fetch a sitemap via CORS proxy. The tool expands each issue into its own row and checks redirect hops locally.</div>
-      <div class="tldr-card"><strong>3. Answer</strong>Export a 7-tab Excel workbook, UTF-8 BOM CSV, Cloudflare Bulk Redirect JSON, .htaccess/NGINX rules, and a rescan diff file.</div>
-    </div>
-  </section>
-
-  <nav id="h2-toc" aria-label="Article Sections">
-    <a href="#module-specs">Module Specs</a>
-    <a href="#competitor-matrix">Comparison</a>
-    <a href="#pipeline-visual">3-Stage Pipeline</a>
-    <a href="#worked-example">Worked Example</a>
-    <a href="#checklist">5-Step Checklist</a>
-    <a href="#methodology">Methodology &amp; Limits</a>
-    <a href="#troubleshooting">Troubleshooting</a>
-    <a href="#glossary">Glossary</a>
-    <a href="#faq-section">FAQs</a>
-  </nav>
-
-  <section id="web-app-shell" style="width:100%;max-width:1400px;margin-inline:auto;box-sizing:border-box;min-height:0;border:1px solid var(--cr-border);border-radius:14px;background:var(--cr-card);padding:6px;">
-    <iframe id="cr-app-iframe" src="/apps/multi-crawler-1-row-per-error-technical-fixer.html" title="Multi Crawler 1 Row Per Error Technical Fixer" loading="eager" style="width:100%;min-height:0;border:0;border-radius:10px;"></iframe>
-  </section>
-
-  <p id="client-privacy-note">100% client-side execution &mdash; your CSVs and crawl data stay in your browser with zero server uploads. Need hands-on SEO help? See <a href="https://www.convrank.com/custom-builds-compliance-consulting">SEO Services</a>.</p>
-
-  <article id="seo-article-body">
-    <h2 id="module-specs">Module Specs, Inputs, and Exports</h2>
-    <p>WEB-002 accepts Google Search Console Coverage CSVs, Screaming Frog exports, Semrush/Ahrefs issue CSVs, and optional Previous Scan JSON files for month-over-month diffing. You can switch between Split View, Analyzer, and Sheet modes inside the embedded tool, filter by severity (P0 Critical, P1 High, P2 Medium), and separate Money Pages from Blog Pages.</p>
-    <ul>
-      <li><strong>3-Tab Input Module:</strong> Fetch URL (robots.txt + sitemap.xml via optional Cloudflare Worker CORS proxy), Paste URLs/CSV/TSV, or Upload CSV/TSV/XML/JSON.</li>
-      <li><strong>Deterministic Validation:</strong> Redirect chain hop collapse (up to 12 hops), cycle/loop detection flagged as P0, canonical mismatch indicators, and automatic CMS detection with manual override.</li>
-      <li><strong>Output Formats:</strong> 7-tab Excel (.xlsx), UTF-8 BOM CSV, Cloudflare Bulk Redirect JSON, Apache <code>.htaccess</code> and NGINX rules, printable Executive Report, and <code>cr_handoff_v1</code> JSON for sibling ConvRank apps.</li>
-    </ul>
-
-    <h2 id="competitor-matrix">ConvRank WEB-002 vs. Paid SaaS Error Combiners</h2>
-    <div class="cr-table-wrap">
-      <table class="cr-table">
-        <thead>
-          <tr><th>Capability</th><th>ConvRank WEB-002 ($0 Free)</th><th>Typical Paid SaaS</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>1-URL-to-N-Rows Expansion</td><td>Instant client-side expansion with no forced account signup</td><td>Manual spreadsheet formulas or plan-based row caps</td></tr>
-          <tr><td>Data Privacy</td><td>Runs in browser memory with zero remote CSV uploads</td><td>Requires uploading client crawl data to third-party servers</td></tr>
-          <tr><td>Server Redirect Exports</td><td>Built-in .htaccess, NGINX, and Cloudflare Bulk JSON outputs</td><td>Often requires separate scripts or enterprise add-ons</td></tr>
-          <tr><td>Rescan Diffing</td><td>Optional Previous Scan JSON upload to highlight new vs. persisting rows</td><td>Locked behind recurring monthly subscription tiers</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h2 id="pipeline-visual">3-Stage Technical Fix Pipeline</h2>
-    <div class="cr-svg-wrap">
-      <svg viewBox="0 0 840 160" width="100%" height="160" role="img" aria-label="3-stage pipeline: Ingest CSVs, Expand and Validate Loops, Export Server Rules">
-        <rect x="10" y="20" width="240" height="120" rx="12" fill="var(--cr-surface)" stroke="var(--cr-accent)" stroke-width="2"/>
-        <text x="130" y="58" text-anchor="middle" fill="var(--cr-accent)" font-size="14" font-weight="700">STAGE 1: INGEST</text>
-        <text x="130" y="84" text-anchor="middle" fill="var(--cr-text)" font-size="13">GSC + Screaming Frog</text>
-        <text x="130" y="106" text-anchor="middle" fill="var(--cr-muted)" font-size="12">Semrush / Ahrefs / Sitemap</text>
-
-        <line x1="250" y1="80" x2="296" y2="80" stroke="var(--cr-accent)" stroke-width="3"/>
-        <polygon points="296,74 308,80 296,86" fill="var(--cr-accent)"/>
-
-        <rect x="308" y="20" width="240" height="120" rx="12" fill="var(--cr-surface)" stroke="var(--cr-accent)" stroke-width="2"/>
-        <text x="428" y="58" text-anchor="middle" fill="var(--cr-accent)" font-size="14" font-weight="700">STAGE 2: EXPAND</text>
-        <text x="428" y="84" text-anchor="middle" fill="var(--cr-text)" font-size="13">1 Row Per Error + Loops</text>
-        <text x="428" y="106" text-anchor="middle" fill="var(--cr-muted)" font-size="12">Money/Blog Split &amp; P0-P2</text>
-
-        <line x1="548" y1="80" x2="594" y2="80" stroke="var(--cr-accent)" stroke-width="3"/>
-        <polygon points="594,74 606,80 594,86" fill="var(--cr-accent)"/>
-
-        <rect x="606" y="20" width="224" height="120" rx="12" fill="var(--cr-surface)" stroke="var(--cr-ok)" stroke-width="2"/>
-        <text x="718" y="58" text-anchor="middle" fill="var(--cr-ok)" font-size="14" font-weight="700">STAGE 3: EXPORT</text>
-        <text x="718" y="84" text-anchor="middle" fill="var(--cr-text)" font-size="13">7-Tab .xlsx &amp; UTF-8 CSV</text>
-        <text x="718" y="106" text-anchor="middle" fill="var(--cr-muted)" font-size="12">.htaccess / NGINX / CF JSON</text>
-      </svg>
-    </div>
-
-    <h2 id="worked-example">Worked Example: Flattening a Redirect Chain</h2>
-    <p>Suppose your Screaming Frog export shows <code>/pricing-old</code> redirecting to <code>/pricing-v2</code>, which then redirects to <code>/pricing</code>. At the same time, GSC reports a canonical mismatch on <code>/pricing-old</code>. Instead of burying both issues in one cramped cell, WEB-002 expands them into separate actionable rows, collapses the 2-hop chain directly to <code>/pricing</code>, and writes a single clean 301 rule for your server or Cloudflare Bulk Redirects list.</p>
-
-    <h2 id="checklist">5-Step Remediation Checklist</h2>
-    <ol>
-      <li><strong>Stage exports:</strong> Upload your GSC Coverage, Screaming Frog, and Semrush/Ahrefs CSVs together so duplicate URLs normalize in one pass.</li>
-      <li><strong>Clear P0 loops first:</strong> Click the red P0 bar in the Severity Distribution chart to isolate redirect loops, 404s, and 5xx pages before touching minor metadata notices.</li>
-      <li><strong>Prioritize Money Pages:</strong> Switch to the Important Pages tab so revenue-driving service and product pages ship ahead of older blog archives.</li>
-      <li><strong>Deploy collapsed redirects:</strong> Copy the generated <code>.htaccess</code>, NGINX, or Cloudflare Bulk JSON rules and test a sample batch on staging.</li>
-      <li><strong>Save your baseline JSON:</strong> Export the <code>cr_handoff_v1</code> JSON file so next month's audit automatically highlights new versus persisting issues.</li>
-    </ol>
-
-    <h2 id="methodology">Methodology &amp; Honest Trade-Offs</h2>
-    <p>WEB-002 uses deterministic string normalization and cycle detection inside your browser rather than sending data to a cloud scraper. The trade-off is that direct live fetches to external websites from a browser can be blocked by CORS or WAF firewalls—when that happens, the tool reports the exact error instead of silently loading fake sample data, and recommends either a lightweight Cloudflare Worker proxy or uploading your crawler CSV directly.</p>
-
-    <h2 id="troubleshooting">Troubleshooting Common Issues</h2>
-    <ul>
-      <li><strong>CORS / WAF Fetch Error:</strong> Paste your optional Cloudflare Worker proxy URL in the Fetch tab, or export your URLs from Screaming Frog and drop them into the Upload CSV tab.</li>
-      <li><strong>Garbled Characters in Excel:</strong> Use the <em>Export UTF-8 CSV</em> button instead of copying plain text; the included BOM header forces Excel to read special characters properly.</li>
-      <li><strong>Loop Excluded from Rules:</strong> Any URL flagged as a redirect cycle is intentionally omitted from generated <code>.htaccess</code>, NGINX, and Cloudflare exports so you do not ship an infinite loop.</li>
-    </ul>
-
-    <h2 id="glossary">Plain-Language Glossary</h2>
-    <ul>
-      <li><strong>1-Row-Per-Error:</strong> A spreadsheet layout where every row tracks one URL and one specific issue, making it easy to assign owners and mark fixes done.</li>
-      <li><strong>Redirect Chain:</strong> A URL that bounces through two or more redirects before reaching the final page, slowing down both users and search crawlers.</li>
-      <li><strong>Redirect Loop:</strong> Two or more URLs that point back to each other in a circle, causing browsers to show a "too many redirects" error.</li>
-      <li><strong>UTF-8 BOM CSV:</strong> A standard CSV file with a small hidden marker at the start so Microsoft Excel opens international characters cleanly.</li>
-    </ul>
-
-    <div class="cr-author-box">
-      <h3>About the Author</h3>
-      <p>Built solely by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a>, an SEO Project Manager and Technical Specialist with 16+ years of hands-on experience building technical audits, structured data systems, and zero-backend web tools for <a href="https://www.convrank.com/">ConvRank</a>.</p>
-      <p style="font-size:.82rem;color:var(--cr-muted);margin:6px 0 0">Official References: <a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects" target="_blank" rel="noopener">Google Redirects Documentation</a> &bull; <a href="https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/" target="_blank" rel="noopener">Cloudflare Bulk Redirects Docs</a> &bull; <a href="https://www.convrank.com/methodology-verification">ConvRank Methodology</a></p>
-    </div>
-  </article>
-
-  <div id="cr-sponsor-strip" class="cr-banner-slot cr-print-hidden">
-    <a class="cr-ad-card" href="https://uplcm.com/4/12470872" target="_blank" rel="nofollow sponsored noopener">
-      <div class="cr-ad-meta"><span class="cr-ad-badge">AD</span><span>SPONSORED &bull; Partner Direct Link</span></div>
-      <div class="cr-ad-body">
-        <div><strong>Keep ConvRank Free &amp; Unlocked</strong><div style="font-size:.82rem;color:var(--cr-muted)">Support zero-paywall client-side SEO tools by checking out our partner link.</div></div>
-        <span class="cr-ad-cta">Open Offer &rarr;</span>
+    <section id="hero-banner" class="cr-hero-frosted">
+      <span class="cr-hero-eyebrow">ConvRank Free SEO Software &bull; WEB-002 &bull; v2.1</span>
+      <h1>Multi Crawler 1 Row Per Error Technical Fixer</h1>
+      <p class="cr-hero-byline">By <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> (16+ Years in SEO) &bull; Last Verified: 2027-01-02 &bull; Free Online ($0 &bull; Unlocked)</p>
+      <div class="hero-action-bar">
+        <button id="cr-article-share-btn" data-cr-share type="button" aria-label="Share article">📤 Share</button>
       </div>
-    </a>
-  </div>
+    </section>
 
-  <section id="faq-section">
-    <h2>Frequently Asked Questions</h2>
-    <div id="faq-grid">
-      <details><summary>What does a 1-row-per-error SEO sheet actually do?</summary><p>It breaks down messy summary counts into individual, assignable tasks where every single row pairs one URL with one specific issue. Instead of telling a developer a page has four vague errors, you hand over four clear rows with exact before-and-after fixes.</p></details>
-      <details><summary>Do my GSC or Screaming Frog CSV files leave my computer?</summary><p>No. Parsing, deduplication, redirect loop checking, and file exports run strictly inside your web browser. Your search metrics, URLs, and crawl reports are not uploaded to a ConvRank server or saved in a remote database.</p></details>
-      <details><summary>Which crawler exports can I combine at the same time?</summary><p>You can drop in Google Search Console Coverage CSVs, Screaming Frog crawl exports, and Semrush or Ahrefs issue sheets together. The tool also accepts raw pasted URL lists and optional previous-scan JSON files for rescan comparisons.</p></details>
-      <details><summary>Can I use this tool without uploading a CSV?</summary><p>Yes. Use the Fetch URL tab with your Cloudflare Worker CORS proxy to load sitemaps and robots.txt, paste raw URLs directly into the Paste tab, or click Load Sample Data to test the workflow before using live exports.</p></details>
-      <details><summary>How does the tool handle redirect chains and loops?</summary><p>It follows source-to-target links up to 12 hops using a cycle check. Loops are flagged as P0 Critical so you do not deploy infinite redirects, while multi-hop chains are collapsed to their final destination URL with the hop count logged.</p></details>
-      <details><summary>Why does it split Important Pages from Blog Pages?</summary><p>Not every broken URL costs the same amount of revenue. Separating service, product, and pricing pages from editorial blog posts lets developers fix high-value pages first instead of getting buried in old archive notices.</p></details>
-      <details><summary>What server redirect formats can I export?</summary><p>You can copy or export Apache .htaccess rules, NGINX permanent rewrite directives, and Cloudflare Bulk Redirect JSON files ready for upload. Redirect loops are automatically excluded from generated rule blocks to prevent site outages.</p></details>
-      <details><summary>How much does ConvRank WEB-002 cost to use?</summary><p>It is free to use online with no paywall, account signup, or artificial row cap on the tool itself. The root article displays one print-hidden sponsor banner below the guide to keep the utility free.</p></details>
-      <details><summary>How do rescan diffs work between monthly audits?</summary><p>Export a handoff JSON file after your first audit. Next month, drop that file into the optional Previous Scan JSON slot alongside your new crawl CSVs to spot persisting issues versus brand-new errors quickly.</p></details>
-      <details><summary>Can I share the results or send them to another ConvRank tool?</summary><p>Yes. Every export includes a 7-tab Excel workbook, UTF-8 BOM CSV for clean Excel opening, printable PDF view, and a cr_handoff_v1 JSON file designed to carry your cleaned URL list into sibling ConvRank SEO apps.</p></details>
+    <section id="intro-bluf-tldr" aria-label="Quick Summary">
+      <p class="bluf-summary">Combine Google Search Console Coverage CSVs, Screaming Frog crawls, and Semrush or Ahrefs exports into one clean 1-row-per-error action log. This free browser-based tool deduplicates URLs, flags redirect loops and multi-hop chains, splits money pages from blog posts, and exports server-ready <code>.htaccess</code>, NGINX, and Cloudflare Bulk Redirect JSON rules without uploading your data.</p>
+      <div class="tldr-grid">
+        <div class="tldr-card">
+          <strong>1. Problem</strong>
+          <p>Separate crawler exports overlap, repeat the same URL across multiple tabs, and hide redirect loops inside messy spreadsheet cells.</p>
+        </div>
+        <div class="tldr-card">
+          <strong>2. Scan</strong>
+          <p>Load a live sitemap, paste URLs, or drop up to three crawler CSVs plus an optional previous JSON scan to track what actually changed.</p>
+        </div>
+        <div class="tldr-card">
+          <strong>3. Answer</strong>
+          <p>Export a 7-tab Excel workbook, UTF-8 BOM CSV, and copy-ready redirect rules sorted by P0, P1, and P2 severity.</p>
+        </div>
+      </div>
+    </section>
+
+    <nav id="h2-toc" aria-label="Article Sections">
+      <a href="#module-specs">Module Specs</a>
+      <a href="#benefits-solutions">Why 1-Row-Per-Error</a>
+      <a href="#competitor-matrix">Tool Comparison</a>
+      <a href="#pipeline-diagram">3-Stage Pipeline</a>
+      <a href="#worked-example">Worked Example</a>
+      <a href="#checklist">5-Step Checklist</a>
+      <a href="#methodology">Methodology &amp; Limits</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+      <a href="#glossary">Glossary</a>
+      <a href="#faq-grid">FAQs</a>
+    </nav>
+
+    <section id="web-app-shell" aria-label="Interactive Multi Crawler Technical Fixer">
+      <iframe id="cr-app-iframe" src="/apps/multi-crawler-1-row-per-error-technical-fixer.html" title="Multi Crawler 1 Row Per Error Technical Fixer" loading="eager"></iframe>
+    </section>
+
+    <p id="client-privacy-note">100% client-side execution - zero server uploads. Need hands-on SEO help? See <a href="/custom-builds-compliance-consulting">SEO Services</a>.</p>
+
+    <article id="seo-article-body">
+      <section id="module-specs">
+        <h2>Module Specs &amp; Supported Inputs</h2>
+        <p>WEB-002 (v2.1) runs inside a single browser tab with zero paid API keys, zero cloud storage, and no row-count paywalls. It supports three input paths so you can start an audit even if you do not have a CSV ready.</p>
+        <div class="cr-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>What It Accepts</th>
+                <th>Key Output</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tab 1: Fetch from Website URL</strong></td>
+                <td>Root domain (<code>https://domain.com</code>) via CORS proxy</td>
+                <td><code>robots.txt</code>, nested XML sitemaps, titles, H1-H3, meta tags</td>
+              </tr>
+              <tr>
+                <td><strong>Tab 2: Paste URLs or Keywords</strong></td>
+                <td>Plain-text URL lists, Ctrl/Cmd+V TSV/CSV rows</td>
+                <td>Immediate deduplicated queue with P0-P2 severity tags</td>
+              </tr>
+              <tr>
+                <td><strong>Tab 3: Upload CSV</strong></td>
+                <td>GSC Coverage, Screaming Frog, Semrush/Ahrefs CSVs, optional prior JSON</td>
+                <td>12-column virtualized sheet with Rescan Diff tracking</td>
+              </tr>
+              <tr>
+                <td><strong>Redirect &amp; Loop Validator</strong></td>
+                <td>Source URL and Final 301 Target columns</td>
+                <td>Hops Collapsed count, loop warnings, canonical mismatch flags</td>
+              </tr>
+              <tr>
+                <td><strong>Export Suite</strong></td>
+                <td>Cleaned audit queue in memory</td>
+                <td>7-tab <code>.xlsx</code>, UTF-8 BOM CSV, <code>.htaccess</code>, NGINX, Cloudflare Bulk JSON</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="benefits-solutions">
+        <h2>Why a 1-Row-Per-Error Log Beats Standard Crawler Exports</h2>
+        <p>When you open three separate audit files, developers lose time figuring out which issue owns which URL. Splitting every problem onto its own row keeps tickets small, testable, and easy to verify during your next crawl.</p>
+        <ul>
+          <li><strong>No hidden fixes inside bundled cells:</strong> Each issue gets its own Status (Open, In Progress, Fixed) and Owner column so fixing a 301 redirect does not close an unrelated canonical error.</li>
+          <li><strong>Revenue-first triage:</strong> The Money vs. Blog split pushes commercial product, service, and pricing pages to the top of your remediation queue ahead of lower-impact editorial updates.</li>
+          <li><strong>Deterministic rescan comparisons:</strong> Uploading your previous JSON baseline labels every unchanged score as <em>Unchanged</em> rather than falsely marking it fixed.</li>
+          <li><strong>Chained ConvRank workflow:</strong> Export a <code>cr_handoff_v1</code> JSON payload or URL hash to pass cleaned URLs straight into sibling tools without re-uploading.</li>
+        </ul>
+      </section>
+
+      <section id="competitor-matrix">
+        <h2>Tool Comparison: Multi-Crawler Fixer vs. Manual Spreadsheets</h2>
+        <div class="cr-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>ConvRank WEB-002 (Free)</th>
+                <th>Manual Excel / VLOOKUP</th>
+                <th>Single-Crawler Export</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Merges GSC + SF + Semrush/Ahrefs</strong></td>
+                <td>Built-in 3-slot upload</td>
+                <td>Manual column renaming</td>
+                <td>Locked to one crawler</td>
+              </tr>
+              <tr>
+                <td><strong>1-Row-Per-Error Normalization</strong></td>
+                <td>Automatic</td>
+                <td>Requires custom scripts</td>
+                <td>Often grouped by URL</td>
+              </tr>
+              <tr>
+                <td><strong>Redirect Loop &amp; Chain Collapse</strong></td>
+                <td>Deterministic hop tracer</td>
+                <td>Slow or error-prone</td>
+                <td>Separate report tab</td>
+              </tr>
+              <tr>
+                <td><strong>Server Rule Exports (.htaccess / NGINX / CF)</strong></td>
+                <td>Included in 7-tab XLSX</td>
+                <td>Write by hand</td>
+                <td>Not included</td>
+              </tr>
+              <tr>
+                <td><strong>Data Privacy</strong></td>
+                <td>Client-side browser only</td>
+                <td>Local file</td>
+                <td>Often cloud-stored</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="pipeline-diagram">
+        <h2>How the 3-Stage Processing Pipeline Works</h2>
+        <div class="cr-svg-card">
+          <svg viewBox="0 0 900 180" width="100%" height="180" role="img" aria-label="3-Stage Pipeline: Ingest and Parse, Normalize and Validate, Export Rules and Reports">
+            <rect x="10" y="25" width="250" height="130" rx="12" fill="var(--cr-surface)" stroke="var(--cr-border)" stroke-width="2"/>
+            <text x="135" y="60" text-anchor="middle" fill="var(--cr-accent)" font-size="14" font-weight="700">STAGE 1: INGEST &amp; PARSE</text>
+            <text x="135" y="88" text-anchor="middle" fill="var(--cr-text)" font-size="13">GSC + Screaming Frog +</text>
+            <text x="135" y="108" text-anchor="middle" fill="var(--cr-text)" font-size="13">Semrush/Ahrefs CSVs</text>
+            <text x="135" y="132" text-anchor="middle" fill="var(--cr-muted)" font-size="11">RFC 4180 + UTF-8 BOM Strip</text>
+
+            <line x1="260" y1="90" x2="315" y2="90" stroke="var(--cr-accent)" stroke-width="3"/>
+            <polygon points="315,82 328,90 315,98" fill="var(--cr-accent)"/>
+
+            <rect x="328" y="25" width="244" height="130" rx="12" fill="var(--cr-surface)" stroke="var(--cr-border)" stroke-width="2"/>
+            <text x="450" y="60" text-anchor="middle" fill="var(--cr-accent)" font-size="14" font-weight="700">STAGE 2: NORMALIZE</text>
+            <text x="450" y="88" text-anchor="middle" fill="var(--cr-text)" font-size="13">1-Row-Per-Error Split</text>
+            <text x="450" y="108" text-anchor="middle" fill="var(--cr-text)" font-size="13">Loop &amp; Chain Hop Check</text>
+            <text x="450" y="132" text-anchor="middle" fill="var(--cr-muted)" font-size="11">P0-P2 + Money vs. Blog</text>
+
+            <line x1="572" y1="90" x2="627" y2="90" stroke="var(--cr-accent)" stroke-width="3"/>
+            <polygon points="627,82 640,90 627,98" fill="var(--cr-accent)"/>
+
+            <rect x="640" y="25" width="250" height="130" rx="12" fill="var(--cr-surface)" stroke="var(--cr-border)" stroke-width="2"/>
+            <text x="765" y="60" text-anchor="middle" fill="var(--cr-accent)" font-size="14" font-weight="700">STAGE 3: EXPORT</text>
+            <text x="765" y="88" text-anchor="middle" fill="var(--cr-text)" font-size="13">7-Tab .xlsx &amp; BOM CSV</text>
+            <text x="765" y="108" text-anchor="middle" fill="var(--cr-text)" font-size="13">.htaccess / NGINX / CF JSON</text>
+            <text x="765" y="132" text-anchor="middle" fill="var(--cr-muted)" font-size="11">Rescan Diff Baseline (.json)</text>
+          </svg>
+        </div>
+      </section>
+
+      <section id="worked-example">
+        <h2>Worked Example: Collapsing a 3-Hop Redirect Chain</h2>
+        <p>Suppose your crawler finds an older service URL hopping twice before reaching the live page, while Search Console still lists the original URL as indexed.</p>
+        <div class="cr-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Page URL</th>
+                <th>Error Type</th>
+                <th>Severity</th>
+                <th>Source URL</th>
+                <th>Final 301 Target</th>
+                <th>Hops Collapsed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>/old-floor-quote</code></td>
+                <td>Redirect Chain</td>
+                <td>P0 Critical</td>
+                <td><code>/old-floor-quote</code></td>
+                <td><code>/epoxy-garage-floors</code></td>
+                <td>2</td>
+              </tr>
+              <tr>
+                <td><code>/floor-quote-2024</code></td>
+                <td>Redirect Hop</td>
+                <td>P1 High</td>
+                <td><code>/floor-quote-2024</code></td>
+                <td><code>/epoxy-garage-floors</code></td>
+                <td>1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="checklist">
+        <h2>5-Step Technical Remediation Checklist</h2>
+        <ol>
+          <li><strong>Gather your exports:</strong> Pull GSC Coverage, Screaming Frog internal HTML/redirect sheets, and Semrush or Ahrefs issue CSVs from the same week so timestamps match.</li>
+          <li><strong>Upload and stage:</strong> Drop each file into its matching slot in Tab 3 (or paste URLs in Tab 2). Attach your previous scan JSON if this is a follow-up audit.</li>
+          <li><strong>Clear P0 loops first:</strong> Filter the 12-column sheet by <em>P0 Critical</em> and focus on money pages with redirect loops, 5xx errors, or broken canonicals.</li>
+          <li><strong>Deploy clean rewrite rules:</strong> Copy the generated <code>.htaccess</code>, NGINX, or Cloudflare Bulk Redirect JSON rules into staging and verify HTTP 301 status codes before pushing live.</li>
+          <li><strong>Save your baseline JSON:</strong> Export the Rescan Diff JSON file right after launching fixes so your next crawl shows exact progress without manual spreadsheet diffing.</li>
+        </ol>
+      </section>
+
+      <section id="methodology">
+        <h2>Methodology, Honest Trade-Offs &amp; Limitations</h2>
+        <div class="cr-callout">
+          <strong>Client-side trade-off:</strong> Because every calculation runs inside your browser without a remote database, extremely large crawls (hundreds of thousands of rows) depend on your laptop RAM. For enterprise-scale crawls over 100k URLs, filter Screaming Frog exports down to error and redirect status codes before uploading.
+        </div>
+        <p>Live URL fetching in Tab 1 uses a lightweight CORS proxy solely to read public <code>robots.txt</code>, XML sitemaps, and HTML metadata. If a target domain enforces strict WAF or bot protection, the tool reports the fetch block clearly instead of substituting fake placeholder data. All private GSC, GA4, and crawler metrics remain strictly local inside your browser session.</p>
+      </section>
+
+      <section id="troubleshooting">
+        <h2>Common Troubleshooting Tips</h2>
+        <ul>
+          <li><strong>Garbled characters in Excel:</strong> Always use the tool's UTF-8 BOM CSV export rather than saving raw UTF-8 without a byte-order mark.</li>
+          <li><strong>Shifted columns from commas in page titles:</strong> Re-export your source sheet as standard quoted CSV or TSV. WEB-002 uses an RFC 4180 parser specifically to prevent naive comma-split corruption.</li>
+          <li><strong>Iframe looks short on slow connections:</strong> The parent container reserves a 760px desktop floor (640px on mobile) and automatically resizes as soon as the app posts its measured height.</li>
+        </ul>
+      </section>
+
+      <section id="glossary">
+        <h2>Plain-English Glossary</h2>
+        <ul>
+          <li><strong>1-Row-Per-Error:</strong> A spreadsheet structure where each unique problem on a page gets its own row, making ownership and QA sign-off unambiguous.</li>
+          <li><strong>Redirect Loop:</strong> Two or more URLs that redirect back to each other in a circle, preventing users and search bots from ever reaching a real page.</li>
+          <li><strong>Hops Collapsed:</strong> The number of unnecessary intermediate redirects removed by pointing the original URL directly to its final destination.</li>
+          <li><strong>UTF-8 BOM:</strong> A tiny header marker at the start of a CSV file that tells Microsoft Excel to read accented characters and symbols correctly.</li>
+        </ul>
+      </section>
+
+      <section id="author-citations">
+        <h2>Author &amp; Official Citations</h2>
+        <div class="cr-author-box">
+          <img src="https://www.convrank.com/convrank-logo.svg" alt="ConvRank Logo" width="64" height="64">
+          <div>
+            <strong>Carlo G. Sebugero</strong> — Senior Technical SEO Specialist &amp; Founder of <a href="https://www.convrank.com/">ConvRank</a><br>
+            <span>16+ years executing technical site audits, multi-crawler consolidations, GA4/GSC migrations, and compliance frameworks. Connect on <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">LinkedIn</a>.</span>
+          </div>
+        </div>
+        <ul>
+          <li><a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects" target="_blank" rel="noopener">Google Search Central: Redirects and Google Search</a></li>
+          <li><a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls" target="_blank" rel="noopener">Google Search Central: Consolidate Duplicate URLs (Canonicals)</a></li>
+          <li><a href="https://datatracker.ietf.org/doc/html/rfc4180" target="_blank" rel="noopener">IETF RFC 4180: Common Format and MIME Type for CSV Files</a></li>
+          <li><a href="https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/" target="_blank" rel="noopener">Cloudflare Docs: Bulk Redirects Overview</a></li>
+        </ul>
+      </section>
+    </article>
+
+    <div id="cr-sponsor-strip" class="cr-print-hidden">
+      <a class="cr-ad-card" href="https://www.convrank.com/custom-builds-compliance-consulting" target="_blank" rel="nofollow sponsored noopener" data-monetag-zone="12470872">
+        <div class="cr-ad-meta"><span class="cr-ad-badge">AD</span><span>SPONSORED &bull; Partner Direct Link (#12470872)</span></div>
+        <div class="cr-ad-body">
+          <div>
+            <strong>Need a custom technical SEO audit or bulk redirect cleanup?</strong>
+            <div style="font-size:0.82rem;color:var(--cr-muted)">Work directly with Carlo G. Sebugero on complex migrations and multi-crawler consolidations.</div>
+          </div>
+          <span class="cr-ad-cta">Open Offer &rarr;</span>
+        </div>
+      </a>
     </div>
-  </section>
 
-  <section id="related-apps">
-    <h2>Related Free ConvRank Tools</h2>
-    <div class="related-grid">
-      <a class="related-card" href="https://www.convrank.com/screaming-frog-regex-studio"><strong>Screaming Frog Regex Studio</strong><span>Generate tested crawl extraction and exclusion regex patterns.</span></a>
-      <a class="related-card" href="https://www.convrank.com/convrank-gsc-regex-audit-studio"><strong>GSC Regex Audit Studio</strong><span>Build RE2 filters for Google Search Console query and page audits.</span></a>
-      <a class="related-card" href="https://www.convrank.com/niches/general-seo"><strong>General SEO Hub</strong><span>Browse all technical audit, redirect, and on-page utilities.</span></a>
-      <a class="related-card" href="https://www.convrank.com/all-tools-directory"><strong>All ConvRank Tools</strong><span>Explore the full directory of free browser-based SEO software.</span></a>
-    </div>
-  </section>
-</main>
+    <section id="faq-grid" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-columns">
+        <details>
+          <summary>What does 1 row per error actually mean for a technical SEO audit?</summary>
+          <p>Instead of cramming five problems for one URL into a single messy spreadsheet cell, each separate issue gets its own row. That way your developer or SEO teammate can mark a redirect fixed without accidentally closing a missing title or canonical mismatch on the same page.</p>
+        </details>
+        <details>
+          <summary>Which crawler and search exports can I combine inside this tool?</summary>
+          <p>You can upload Google Search Console Coverage CSVs, Screaming Frog crawl exports, and Semrush or Ahrefs issue sheets together. You can also paste raw URLs directly, upload an XML sitemap or robots.txt file, or load a previous JSON scan to compare what changed since your last crawl.</p>
+        </details>
+        <details>
+          <summary>Does my site data or client CSV ever get uploaded to a server?</summary>
+          <p>No. All file parsing, URL deduplication, redirect loop checking, and Excel export generation happen strictly inside your own browser tab. Your private Search Console metrics, crawl exports, and client URLs never touch a ConvRank server or cloud database.</p>
+        </details>
+        <details>
+          <summary>How does the tool catch redirect loops and multi-hop chains?</summary>
+          <p>It traces every source URL to its final 301 target step by step in memory. If URL A points to B and B points back to A, it flags a loop. If a link bounces through two or more hops, it collapses the path straight to the final destination.</p>
+        </details>
+        <details>
+          <summary>Can I generate ready-to-paste server redirect rules for WordPress or Cloudflare?</summary>
+          <p>Yes. Once your redirect map is clean, the tool outputs copy-ready Apache .htaccess rules, NGINX rewrite blocks, and Cloudflare Bulk Redirect JSON files. You can also export a 7-tab Excel workbook so developers and managers each get the exact view they need.</p>
+        </details>
+        <details>
+          <summary>How does the Money vs. Blog split help prioritize fixes?</summary>
+          <p>Not every broken URL costs the same amount of revenue. The tool separates high-intent product, service, and pricing pages from editorial blog posts. Fixing a P0 redirect loop on a money page moves ahead of a minor meta description warning on an older article.</p>
+        </details>
+        <details>
+          <summary>What happens when I re-upload a new crawl after making fixes?</summary>
+          <p>Attach your previous scan JSON in the optional Rescan Diff slot. The tool compares each row against your baseline and marks it Fixed, Regressed, New, or Unchanged. If a page score stays identical to the previous scan, it stays marked Unchanged rather than falsely claiming it is fixed.</p>
+        </details>
+        <details>
+          <summary>Why does the tool avoid naive comma splitting when reading CSV files?</summary>
+          <p>Page titles, meta descriptions, and URL query strings often contain commas inside quotation marks. Using an RFC 4180 parser with UTF-8 BOM stripping keeps quoted fields intact so columns never shift sideways or break your Excel export on Windows and Mac spreadsheets.</p>
+        </details>
+        <details>
+          <summary>What if a website blocks live URL fetching with a firewall?</summary>
+          <p>If a site uses strict bot protection or a firewall that blocks the live sitemap fetch, the tool shows a clear error instead of guessing or loading fake numbers. You can switch immediately to Tab 2 to paste URLs or Tab 3 to upload your local CSV export.</p>
+        </details>
+        <details>
+          <summary>Can I send this cleaned error list straight into another ConvRank tool?</summary>
+          <p>Yes. Use the 1-click handoff button to export a lightweight cr_handoff_v1 JSON file or URL hash payload. That passes your cleaned URL list directly into sibling tools like Screaming Frog Regex Studio or GSC Regex Audit Studio without re-uploading from scratch.</p>
+        </details>
+      </div>
+    </section>
 
-<div id="site-footer"></div>
+    <section id="related-apps" aria-label="Related Free ConvRank Tools">
+      <h2>Related Free ConvRank Tools</h2>
+      <div class="related-grid">
+        <a class="related-card" href="https://www.convrank.com/screaming-frog-regex-studio">
+          <strong>Screaming Frog Regex Studio</strong>
+          <span>Build and validate RE2-safe custom extraction and filter regex rules.</span>
+        </a>
+        <a class="related-card" href="https://www.convrank.com/convrank-gsc-regex-audit-studio">
+          <strong>GSC Regex Audit Studio</strong>
+          <span>Filter Search Console queries and URLs with ready-to-paste regex patterns.</span>
+        </a>
+        <a class="related-card" href="https://www.convrank.com/seo-software-hub">
+          <strong>SEO Software Hub</strong>
+          <span>Browse all free client-side technical SEO, GEO, and AEO tools.</span>
+        </a>
+        <a class="related-card" href="https://www.convrank.com/niches/general-seo">
+          <strong>General SEO Toolkits</strong>
+          <span>Explore workflows for redirects, canonicals, sitemaps, and audits.</span>
+        </a>
+      </div>
+    </section>
+  </main>
 
-<script>
-(function(){
-  "use strict";
-  const CANONICAL = "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer";
-  const ALLOWED = ["https://www.convrank.com","https://convrank.com",location.origin];
-  const iframe = document.getElementById("cr-app-iframe");
-  const shareBtn = document.getElementById("cr-article-share-btn");
+  <div id="site-footer"></div>
+  <div id="cr-toast" role="status" aria-live="polite"></div>
 
-  function syncThemeFromStorage(){
-    try {
-      const t = localStorage.getItem("cr-theme");
-      if (t) document.documentElement.setAttribute("data-theme", t);
-    } catch(_){}
-  }
+  <script>
+    (function(){
+      var EXACT_ORIGINS = [
+        'https://www.convrank.com',
+        'https://convrank.com',
+        'https://convrank-site.pages.dev'
+      ];
+      var PREVIEW_HOST_RE = /^(?:[a-z0-9-]+\.)+convrank-site\.pages\.dev$/;
+      var iframe = document.getElementById('cr-app-iframe');
+      var lastHeight = 0;
+      var rafId = null;
 
-  window.addEventListener("message", function(e){
-    if (!ALLOWED.includes(e.origin) || !e.data || e.data.source !== "convrank-web-002") return;
-    if (e.data.type === "cr-resize" && typeof e.data.height === "number" && e.data.height > 200) {
-      iframe.style.height = Math.ceil(e.data.height) + "px";
-    } else if (e.data.type === "cr-theme" && ["slate","graphite","light"].includes(e.data.theme)) {
-      document.documentElement.setAttribute("data-theme", e.data.theme);
-      try { localStorage.setItem("cr-theme", e.data.theme); } catch(_){}
-    }
-  });
+      function isAllowedOrigin(origin) {
+        if (!origin || typeof origin !== 'string') return false;
+        try {
+          var u = new URL(origin);
+          if (u.protocol !== 'https:') return false;
+          if (EXACT_ORIGINS.indexOf(u.origin) !== -1) return true;
+          return PREVIEW_HOST_RE.test(u.hostname);
+        } catch (err) {
+          return false;
+        }
+      }
 
-  if (shareBtn) {
-    shareBtn.addEventListener("click", function(){
-      const data = { title: document.title, url: CANONICAL };
-      if (navigator.share) navigator.share(data).catch(function(){});
-      else if (navigator.clipboard) navigator.clipboard.writeText(CANONICAL);
-    });
-  }
+      window.addEventListener('message', function(e) {
+        if (!iframe || e.source !== iframe.contentWindow) return;
+        if (!isAllowedOrigin(e.origin)) return;
+        var data = e.data;
+        if (!data || typeof data !== 'object') return;
 
-  syncThemeFromStorage();
-})();
-</script>
+        if (data.type === 'cr-resize' && typeof data.height === 'number' && isFinite(data.height)) {
+          var minFloor = window.innerWidth <= 600 ? 640 : 760;
+          var targetH = Math.max(minFloor, Math.ceil(data.height));
+          if (Math.abs(targetH - lastHeight) <= 4) return;
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(function() {
+            iframe.style.height = targetH + 'px';
+            lastHeight = targetH;
+            rafId = null;
+          });
+        }
+
+        if (data.type === 'cr-theme' && (data.theme === 'slate' || data.theme === 'graphite' || data.theme === 'light')) {
+          document.documentElement.setAttribute('data-theme', data.theme);
+          try { localStorage.setItem('cr-theme', data.theme); } catch (err) {}
+        }
+      });
+
+      function showToast(msg) {
+        var toast = document.getElementById('cr-toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.style.display = 'block';
+        setTimeout(function() { toast.style.display = 'none'; }, 2400);
+      }
+
+      var shareBtn = document.getElementById('cr-article-share-btn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function() {
+          var shareUrl = 'https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer';
+          var shareTitle = 'Multi Crawler 1 Row Per Error Technical Fixer | ConvRank';
+          if (navigator.share) {
+            navigator.share({ title: shareTitle, url: shareUrl }).catch(function(){});
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(function() {
+              showToast('Link copied to clipboard');
+            }).catch(function() {
+              showToast('Share URL: ' + shareUrl);
+            });
+          } else {
+            showToast('Share URL: ' + shareUrl);
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
