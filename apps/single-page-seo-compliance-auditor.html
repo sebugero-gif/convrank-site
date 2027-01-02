@@ -510,7 +510,16 @@ function exportJson(){
 }
 
 function getTargetOrigin(){const o=window.location.origin;return (o&&o!=="null")?o:PARENT_ORIGIN;}
-function syncHeight(){if(window.self!==window.top)window.parent.postMessage({type:"cr-resize",height:document.documentElement.scrollHeight},getTargetOrigin());}
+let lastPostedH=0;
+function getTargetOrigin(){const o=window.location.origin;return (o&&o!=="null")?o:"https://www.convrank.com";}
+function syncHeight(){
+  if(window.self===window.top)return;
+  const core=document.getElementById("cr-app-core")||document.body;
+  const h=Math.ceil(core.getBoundingClientRect().height)+20;
+  if(Math.abs(h-lastPostedH)<=2)return;
+  lastPostedH=h;
+  window.parent.postMessage({type:"cr-resize",height:h},getTargetOrigin());
+},getTargetOrigin());}
 function applyTheme(t){document.documentElement.setAttribute("data-theme",t);$("theme-select").value=t;try{localStorage.setItem("cr-theme",t);}catch(_){}if(window.self!==window.top)window.parent.postMessage({type:"cr-theme",theme:t},getTargetOrigin());}
 function shareCanonical(){if(navigator.share)navigator.share({title:"ConvRank Single-Page SEO & Google Compliance Auditor",url:CANONICAL}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(CANONICAL).then(()=>setProgress(1,"Canonical link copied"));}
 
@@ -579,7 +588,7 @@ function initConvRankApp(){
     if(!allowed.has(e.origin))return;
     if(e.data&&e.data.type==="cr-theme"&&e.data.theme)applyTheme(e.data.theme);
   });
-  window.addEventListener("resize",syncHeight);
+  window.addEventListener("resize",syncHeight);document.addEventListener("toggle",function(){requestAnimationFrame(syncHeight);},true);if(window.ResizeObserver){new ResizeObserver(function(){requestAnimationFrame(syncHeight);}).observe(document.getElementById("cr-app-core")||document.body);}
   syncHeight();
 }
 

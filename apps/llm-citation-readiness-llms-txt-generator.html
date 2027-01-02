@@ -284,10 +284,16 @@ table.cr-tbl td[contenteditable="true"]:focus{outline:1px solid var(--cr-accent)
     t._tm = setTimeout(() => { t.style.display = "none"; }, 2200);
   }
 
-  function syncHeight() {
-    if (window.self === window.top) return;
-    const h = document.documentElement.scrollHeight;
-    try { window.parent.postMessage({ type: "cr-resize", slug: "llm-citation-readiness-llms-txt-generator", height: h }, window.location.origin); } catch (e) {}
+  let lastPostedH=0;
+function getTargetOrigin(){const o=window.location.origin;return (o&&o!=="null")?o:"https://www.convrank.com";}
+function syncHeight(){
+  if(window.self===window.top)return;
+  const core=document.getElementById("cr-app-core")||document.body;
+  const h=Math.ceil(core.getBoundingClientRect().height)+20;
+  if(Math.abs(h-lastPostedH)<=2)return;
+  lastPostedH=h;
+  window.parent.postMessage({type:"cr-resize",height:h},getTargetOrigin());
+}, window.location.origin); } catch (e) {}
   }
 
   function applyTheme(t) {
