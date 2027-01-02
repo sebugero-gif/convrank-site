@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/x-icon" href="https://www.convrank.com/assets/brand/convrank-logo.ico">
+<link rel="icon" type="image/png" href="https://www.convrank.com/assets/brand/convrank-logo.png">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+if(window.self===window.top){gtag('config','G-ZXFHNFLN9X');}else{gtag('config','G-ZXFHNFLN9X',{send_page_view:false});}
+</script>
+<style>
+:root{--cr-bg:#0F172A;--cr-card:#182234;--cr-surface:#1E293B;--cr-surface2:#263449;--cr-border:#334155;--cr-text:#F8FAFC;--cr-muted:#94A3B8;--cr-accent:#38BDF8;--cr-ok:#22C55E;--cr-warn:#F59E0B;--cr-crit:#EF4444;--cr-radius:12px;--cr-font:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+html[data-theme="graphite"]{--cr-bg:#111315;--cr-card:#181B20;--cr-surface:#1A1D21;--cr-surface2:#23272E;--cr-border:#323842;--cr-text:#F3F4F6;--cr-muted:#9CA3AF;--cr-accent:#60A5FA}
+html[data-theme="light"]{--cr-bg:#F8FAFC;--cr-card:#FFFFFF;--cr-surface:#FFFFFF;--cr-surface2:#F1F5F9;--cr-border:#CBD5E1;--cr-text:#0F172A;--cr-muted:#475569;--cr-accent:#0284C7}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--cr-bg);color:var(--cr-text);font-family:var(--cr-font);overflow-x:clip;line-height:1.45}
+a{color:var(--cr-accent)}
+button,input,select,textarea{font:inherit;color:var(--cr-text)}
+:focus-visible{outline:2px solid var(--cr-accent);outline-offset:2px}
+#cr-app-core{max-width:1400px;margin:0 auto;padding:10px 12px;container-type:inline-size;container-name:cr-core}
+#app-header{position:sticky;top:0;z-index:60;overflow:visible;scroll-padding-top:148px;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-radius);padding:10px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+#cr-app-core .brand-row{display:flex;align-items:center;gap:12px;min-width:0}
+#cr-app-core .brand-row img{width:64px;height:64px;flex-shrink:0;border-radius:10px;background:#0B1120;object-fit:contain}
+#cr-app-core .brand-meta h2{margin:0;font-size:clamp(15px,1.6vw,19px);line-height:1.2}
+#cr-app-core .brand-sub{font-size:11px;color:var(--cr-muted);display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+#cr-app-core .hdr-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#cr-app-core .seg{display:inline-flex;background:var(--cr-bg);border:1px solid var(--cr-border);padding:3px;gap:2px;border-radius:10px}
+#cr-app-core .seg button{background:transparent;border:0;padding:8px 12px;min-height:44px;border-radius:7px;font-size:12px;font-weight:600;color:var(--cr-muted);cursor:pointer;white-space:nowrap}
+#cr-app-core .seg button[aria-pressed="true"]{background:var(--cr-accent);color:#0F172A}
+#cr-app-core .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface2);color:var(--cr-text);font-size:.82rem;font-weight:600;cursor:pointer;transition:transform .12s ease,opacity .12s ease}
+#cr-app-core .btn:hover{border-color:var(--cr-accent)}
+#cr-app-core .btn-primary{background:var(--cr-accent);color:#0F172A;border-color:var(--cr-accent);font-weight:700}
+#cr-app-core .btn-sm{min-height:36px;padding:6px 10px;font-size:.76rem}
+#theme-select,.cr-select,.cr-input,.cr-textarea{background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:8px;padding:8px 10px;min-height:44px;width:100%;font-size:.84rem}
+.cr-textarea{min-height:110px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem}
+.intro-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px;padding:0;max-width:1400px;margin-inline:auto}
+.intro-row details{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:10px 14px}
+.intro-row summary{cursor:pointer;font-weight:700;font-size:.9rem;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.intro-row summary::after{content:"+";font-size:1.1rem;color:var(--cr-accent)}
+.intro-row details[open] summary::after{content:"-"}
+.intro-row .bluf-summary{font-size:.82rem;color:var(--cr-muted);margin:6px 0 0}
+#app-progress{height:6px;background:var(--cr-surface2);border-radius:999px;overflow:hidden;margin-bottom:4px;border:1px solid var(--cr-border)}
+#app-progress-fill{height:100%;width:100%;background:var(--cr-accent);transform:scaleX(0);transform-origin:left center;transition:transform .25s ease}
+#app-progress-label{font-size:.74rem;color:var(--cr-muted);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#workspace{display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:12px;align-items:start;margin-bottom:14px}
+#workspace[data-mode="analyzer"]{grid-template-columns:1fr}
+#workspace[data-mode="analyzer"] #report-module{display:none}
+#workspace[data-mode="sheet"]{grid-template-columns:1fr}
+#workspace[data-mode="sheet"] #input-module{display:none}
+.cr-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-radius);padding:12px;min-width:0}
+.cr-card h3{margin:0 0 8px;font-size:.94rem;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cr-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px;border-bottom:1px solid var(--cr-border);padding-bottom:6px}
+.cr-tab{background:transparent;border:1px solid transparent;border-radius:8px;padding:7px 10px;min-height:44px;font-size:.8rem;font-weight:600;color:var(--cr-muted);cursor:pointer}
+.cr-tab[aria-selected="true"]{background:var(--cr-surface2);border-color:var(--cr-accent);color:var(--cr-text)}
+.cr-tab.tab-active-blue[aria-selected="true"]{background:var(--cr-accent);color:#0F172A}
+.cr-panel{display:none}.cr-panel.active{display:block}
+.cr-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cr-field{margin-bottom:8px}
+.cr-field label{display:block;font-size:.76rem;color:var(--cr-muted);margin-bottom:4px;font-weight:600}
+.cr-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cr-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:700;background:var(--cr-surface2);border:1px solid var(--cr-border);color:var(--cr-text)}
+.cr-pill.ok{color:var(--cr-ok);border-color:var(--cr-ok)}
+.cr-pill.warn{color:var(--cr-warn);border-color:var(--cr-warn)}
+.cr-pill.crit{color:var(--cr-crit);border-color:var(--cr-crit)}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.kpi-card{background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:10px;padding:10px}
+.kpi-label{font-size:.72rem;color:var(--cr-muted);font-weight:600}
+.kpi-val{font-size:1.25rem;font-weight:800;margin-top:2px;color:var(--cr-text);font-variant-numeric:tabular-nums}
+.kpi-sub{font-size:.7rem;color:var(--cr-muted);margin-top:2px}
+.sev-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;border:1px solid var(--cr-border);background:var(--cr-bg);margin:6px 0}
+.sev-seg{height:100%;transition:width .3s ease;cursor:pointer}
+.sev-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.74rem;color:var(--cr-muted);margin-bottom:8px}
+.sev-legend button{background:none;border:0;color:var(--cr-muted);cursor:pointer;padding:2px 4px;font-size:.74rem}
+.cr-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--cr-border);border-radius:10px;background:var(--cr-bg)}
+.cr-table{width:100%;border-collapse:collapse;font-size:.78rem;min-width:740px}
+.cr-table th,.cr-table td{padding:8px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
+.cr-table th{background:var(--cr-surface2);font-weight:700;color:var(--cr-text);white-space:nowrap}
+.cr-table tr.diff-hi{animation:crDiffFlash 1.2s ease}
+@keyframes crDiffFlash{0%{background:rgba(34,197,94,.28)}100%{background:transparent}}
+.cr-status{font-size:.78rem;padding:8px 10px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-bg);color:var(--cr-muted);margin-top:8px}
+.cr-status.err{border-color:var(--cr-crit);color:var(--cr-crit)}
+.cr-status.ok{border-color:var(--cr-ok);color:var(--cr-ok)}
+.cr-codebox{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:8px;padding:10px;white-space:pre-wrap;word-break:break-all;color:var(--cr-accent)}
+.cr-drop{border:1.5px dashed var(--cr-border);border-radius:10px;padding:10px;text-align:center;cursor:pointer;background:var(--cr-bg)}
+.cr-drop:hover,.cr-drop.drag-over{border-color:var(--cr-accent)}
+#scan-complete-popup{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);opacity:0;pointer-events:none;z-index:70;background:var(--cr-surface);border:1px solid var(--cr-accent);border-radius:12px;padding:16px 20px;box-shadow:0 16px 40px rgba(0,0,0,.45);transition:opacity .2s ease,transform .2s ease;max-width:340px;width:90%;text-align:center}
+#scan-complete-popup.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+#app-footer{display:block;border-top:1px solid var(--cr-border);padding-top:14px;padding-bottom:24px;max-width:1400px;margin:18px auto 0}
+.cr-footer-top{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:12px 14px}
+.cr-footer-social-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cr-footer-social-bar a,.cr-footer-social-bar button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface2);font-size:.8rem;font-weight:600;color:var(--cr-text);text-decoration:none;cursor:pointer}
+.cr-footer-bottom{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:10px;font-size:.8rem;color:var(--cr-muted)}
+#cr-app-core #app-footer .cr-btn-services,#cr-app-core #app-footer a.cr-btn-services{background:var(--cr-accent);color:#0F172A;text-decoration:none;font-weight:700;border:1px solid var(--cr-accent);opacity:1;text-shadow:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:999px}
+#cr-app-core #app-footer a.cr-btn-services:hover,#cr-app-core #app-footer a.cr-btn-services:focus-visible{background:var(--cr-accent);color:#0F172A;filter:brightness(1.06);text-decoration:none}
+@container cr-core (max-width:960px){#workspace{grid-template-columns:1fr}.kpi-strip{grid-template-columns:1fr 1fr}.intro-row{grid-template-columns:1fr}}
+@media (max-width:860px){.cr-footer-top,.cr-footer-bottom{grid-template-columns:1fr}}
+@media (max-width:600px){#app-header{position:static}.kpi-strip{grid-template-columns:1fr 1fr}.cr-grid-2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{#app-header,.intro-row,#input-module,#scan-complete-popup,#app-footer,#cr-footer-share-btn,#app-feedback-bar{display:none!important}body,#cr-app-core{background:#fff;color:#000}.cr-card{border:1px solid #ccc;background:#fff}}
+</style>
+</head>
+<body>
+<div id="cr-app-core">
+<header id="app-header">
+  <div class="brand-row">
+    <img src="https://www.convrank.com/convrank-logo.svg" alt="ConvRank Logo" width="64" height="64">
+    <div class="brand-meta">
+      <h2>ConvRank Website Migration &amp; 301 Redirect Mapper</h2>
+      <div class="brand-sub"><span>WEB-GEN-20 | v2.1</span><span>Free / $0 Unlocked</span><span>100% Client-Side</span><span data-badge="double-check">Double-Check Before Publishing</span></div>
+    </div>
+  </div>
+  <div class="hdr-actions">
+    <div class="seg" role="group" aria-label="View mode">
+      <button type="button" data-mode="analyzer" aria-pressed="false" class="cr-btn-pulse">Analyzer</button>
+      <button type="button" data-mode="split" aria-pressed="true" class="cr-btn-pulse">Split View</button>
+      <button type="button" data-mode="sheet" aria-pressed="false" class="cr-btn-pulse">Sheet</button>
+    </div>
+    <select id="theme-select" aria-label="Theme" style="width:auto;min-height:44px">
+      <option value="slate">Slate</option>
+      <option value="graphite">Graphite</option>
+      <option value="light">Light</option>
+    </select>
+    <button id="cr-share-btn" data-cr-share type="button" class="btn cr-btn-pulse">&#x1F4E4; Share</button>
+  </div>
+</header>
+
+<section class="intro-row" aria-label="About and Quick Start">
+  <details id="about-app-accordion">
+    <summary>ℹ️ About This Web App (Problem, Solution &amp; Output)</summary>
+    <p class="bluf-summary">Built by Carlo G. Sebugero for ConvRank (100% client-side). Solves 404 traffic drops and redirect chains during migrations for ConvRank Website Migration &amp; 301 Redirect Mapper. 1. Paste or upload old URLs + new URLs (CSV/sitemap) -&gt; 2. Auto-match 1:1 redirects by slug, path &amp; similarity with confidence scoring &amp; loop checks -&gt; 3. Export .htaccess, Cloudflare _redirects &amp; Nginx rules.</p>
+    <p style="font-size:.82rem;color:var(--cr-muted);margin:6px 0 0">Inputs: Old URLs/CSV/Sitemap + New URLs/CSV/Sitemap | Exports: CSV (UTF-8 BOM), XLSX (.xls), Cloudflare _redirects, .htaccess, Nginx, JSON (baseline) | Tabs: Website Summary, Important Pages, Blog Pages.</p>
+  </details>
+  <details id="quickstart-accordion">
+    <summary>📘 Quick Start: How to Run a 100% Free ConvRank Website Migration &amp; 301 Redirect Mapper Audit</summary>
+    <ol style="font-size:.84rem;color:var(--cr-muted);margin:6px 0 0;padding-left:18px"><li><strong>Load URLs:</strong> Paste or upload old and new URL lists (CSV/XML) or click Load Sample Data.</li><li><strong>Auto-Match:</strong> Run slug-similarity matching with loop checks and confidence scoring locally.</li><li><strong>Export Rules:</strong> Download Cloudflare <code>_redirects</code>, Apache <code>.htaccess</code>, Nginx, CSV, XLS, or JSON.</li></ol>
+  </details>
+</section>
+
+<div id="app-progress" aria-live="polite"><div class="fill" id="app-progress-fill"></div></div>
+<div id="app-progress-label"><span id="prog-text">Ready</span><span id="source-mode-pill" class="cr-pill">Source: None</span></div>
+
+<main id="workspace" data-mode="split">
+  <section id="input-module" class="cr-card" aria-label="Old and New URL Inputs">
+    <h3><span>1. Data Inputs</span><button type="button" class="btn btn-sm" id="btn-sample">Load Sample Data</button></h3>
+    <div class="cr-tabs" role="tablist" aria-label="Input methods">
+      <button type="button" class="cr-tab" role="tab" aria-selected="true" data-in-tab="tab-paste">Paste URLs</button>
+      <button type="button" class="cr-tab" role="tab" aria-selected="false" data-in-tab="tab-csv">Upload CSV/XML</button>
+    </div>
+
+    <div id="tab-paste" class="cr-panel active" role="tabpanel">
+      <div class="cr-field">
+        <label for="old-urls">Old URLs (1 per line)</label>
+        <textarea id="old-urls" class="cr-textarea" placeholder="https://oldsite.com/services/seo-audit&#10;https://oldsite.com/blog/301-guide"></textarea>
+      </div>
+      <div class="cr-field">
+        <label for="new-urls">New URLs (1 per line)</label>
+        <textarea id="new-urls" class="cr-textarea" placeholder="https://newsite.com/technical-seo-audit&#10;https://newsite.com/guides/301-redirect-guide"></textarea>
+      </div>
+    </div>
+
+    <div id="tab-csv" class="cr-panel" role="tabpanel">
+      <div class="cr-field">
+        <div class="cr-drop" id="old-drop" tabindex="0" role="button">
+          <strong>Old URLs CSV / XML Sitemap</strong>
+          <input type="file" id="old-file" accept=".csv,.tsv,.xml,.txt" aria-label="Upload old URLs file">
+        </div>
+      </div>
+      <div class="cr-field">
+        <div class="cr-drop" id="new-drop" tabindex="0" role="button">
+          <strong>New URLs CSV / XML Sitemap</strong>
+          <input type="file" id="new-file" accept=".csv,.tsv,.xml,.txt" aria-label="Upload new URLs file">
+        </div>
+      </div>
+      <div id="upload-status" class="cr-status">Drop or choose CSV, TSV, or XML sitemap files.</div>
+    </div>
+
+    <div class="cr-grid-2" style="margin-top:8px">
+      <div class="cr-field">
+        <label for="fallback-url">Fallback Target (unmapped URLs)</label>
+        <input id="fallback-url" class="cr-input" type="url" placeholder="https://newsite.com/">
+      </div>
+      <div class="cr-field">
+        <label for="min-conf">Min Confidence %</label>
+        <input id="min-conf" class="cr-input" type="number" min="10" max="100" value="40">
+      </div>
+    </div>
+    <div class="cr-row" style="margin-top:6px">
+      <button type="button" class="btn btn-primary" id="btn-map">Auto-Match 301 Rules</button>
+      <button type="button" class="btn btn-sm" id="btn-reset">Reset</button>
+    </div>
+    <div id="input-status" class="cr-status">Load old and new URLs, then click <strong>Auto-Match 301 Rules</strong>.</div>
+  </section>
+
+  <section id="report-module" class="cr-card" aria-label="Redirect Map &amp; Server Rules">
+    <h3>
+      <span>Report Preview</span>
+      <span class="cr-pill" id="showing-pill">Showing: 0 / 0</span>
+    </h3>
+
+    <div class="kpi-strip">
+      <div class="kpi-card"><div class="kpi-label">Important Pages</div><div class="kpi-val" id="kpi-imp">0</div><div class="kpi-sub">Core / Service URLs</div></div>
+      <div class="kpi-card"><div class="kpi-label">Blog Pages</div><div class="kpi-val" id="kpi-blog">0</div><div class="kpi-sub">Articles / Guides</div></div>
+      <div class="kpi-card"><div class="kpi-label">Critical Conflicts</div><div class="kpi-val" id="kpi-crit" style="color:var(--cr-crit)">0</div><div class="kpi-sub">404 / Loop Risks</div></div>
+      <div class="kpi-card"><div class="kpi-label">Avg Match Score</div><div class="kpi-val" id="kpi-score">--</div><div class="kpi-sub" id="diff-label">Rescan Diff: Ready</div></div>
+    </div>
+
+    <div style="font-size:.74rem;color:var(--cr-muted);display:flex;justify-content:space-between">
+      <span>Severity Distribution Cross-Filter</span>
+      <span id="sev-summary">Healthy 0 &bull; Warn 0 &bull; Critical 0</span>
+    </div>
+    <div class="sev-bar">
+      <div class="sev-seg" id="bar-crit" style="width:0%;background:var(--cr-crit)"></div>
+      <div class="sev-seg" id="bar-warn" style="width:0%;background:var(--cr-warn)"></div>
+      <div class="sev-seg" id="bar-ok" style="width:0%;background:var(--cr-ok)"></div>
+    </div>
+    <div class="sev-legend">
+      <button type="button" data-sev="All">All</button>
+      <button type="button" data-sev="Critical" style="color:var(--cr-crit)">&#9679; Critical (Unmapped/Loop)</button>
+      <button type="button" data-sev="Warning" style="color:var(--cr-warn)">&#9679; Warning (Low Match)</button>
+      <button type="button" data-sev="Healthy" style="color:var(--cr-ok)">&#9679; Healthy (Strong 1:1)</button>
+    </div>
+
+    <div class="cr-tabs" role="tablist" aria-label="Report views">
+      <button type="button" class="cr-tab tab-active-blue" role="tab" aria-selected="true" data-rep-tab="summary">Website Summary</button>
+      <button type="button" class="cr-tab" role="tab" aria-selected="false" data-rep-tab="important">Important Pages</button>
+      <button type="button" class="cr-tab" role="tab" aria-selected="false" data-rep-tab="blog">Blog Pages</button>
+      <button type="button" class="cr-tab" role="tab" aria-selected="false" data-rep-tab="rules">Server Rules</button>
+    </div>
+
+    <div class="cr-row" style="margin-bottom:8px">
+      <select id="sev-select" class="cr-select" style="width:auto;min-width:140px" aria-label="Filter severity">
+        <option value="All">All Severities</option>
+        <option value="Critical">Critical</option>
+        <option value="Warning">Warning</option>
+        <option value="Healthy">Healthy</option>
+      </select>
+      <input id="search-input" class="cr-input" type="search" placeholder="Search URL / target..." style="flex:1;min-width:150px">
+      <button type="button" class="btn btn-sm" id="btn-exp-csv">.csv</button>
+      <button type="button" class="btn btn-sm" id="btn-exp-xls">.xls</button>
+      <button type="button" class="btn btn-sm" id="btn-exp-cf">_redirects</button>
+      <button type="button" class="btn btn-sm" id="btn-exp-ht">.htaccess</button>
+      <button type="button" class="btn btn-sm" id="btn-exp-ng">nginx.conf</button>
+      <button type="button" class="btn btn-sm" id="btn-exp-json">.json</button>
+    </div>
+
+    <div id="rep-table-wrap" class="cr-table-wrap">
+      <table class="cr-table">
+        <thead>
+          <tr><th>#</th><th>Type</th><th>Old URL</th><th>Cluster</th><th>Confidence</th><th>Score</th><th>Severity</th><th>Diff</th><th>Target 301 / Fix</th></tr>
+        </thead>
+        <tbody id="audit-tbody"><tr><td colspan="9" style="color:var(--cr-muted);text-align:center;padding:18px">No URLs mapped yet. Paste old/new lists, upload CSV/XML, or click <strong>Load Sample Data</strong>.</td></tr></tbody>
+      </table>
+    </div>
+    <div id="rep-rules-wrap" style="display:none">
+      <div class="cr-field"><label>Cloudflare Pages (_redirects)</label><div id="out-cf" class="cr-codebox"></div></div>
+      <div class="cr-field"><label>Apache (.htaccess)</label><div id="out-ht" class="cr-codebox"></div></div>
+      <div class="cr-field"><label>Nginx</label><div id="out-ng" class="cr-codebox"></div></div>
+    </div>
+  </section>
+</main>
+
+<div id="scan-complete-popup" role="dialog" aria-live="polite" aria-label="Redirect Map Complete">
+  <strong style="font-size:.96rem">301 Mapping Complete</strong>
+  <p id="popup-summary" style="font-size:.82rem;color:var(--cr-muted);margin:6px 0 12px">Matched URLs locally.</p>
+  <button type="button" class="btn btn-primary btn-sm" id="popup-close">View Map</button>
+</div>
+
+<footer id="app-footer" class="cr-footer-compact" style="display:block;">
+  <div class="cr-footer-top">
+    <div>Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> &bull; Powered by <a href="https://www.convrank.com/">ConvRank</a></div>
+    <div class="cr-footer-social-bar">
+      <span style="font-size:.78rem;color:var(--cr-muted)">Follow ConvRank:</span>
+      <a href="https://www.facebook.com/convrank" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://t.me/convrank" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://x.com/ConvRank" target="_blank" rel="noopener">X</a>
+      <button id="cr-footer-share-btn" data-cr-share type="button">&#x1F4E4; Share</button>
+      <a href="https://www.convrank.com/contact-support">Send Feedback</a>
+    </div>
+  </div>
+  <div id="app-feedback-bar" class="cr-footer-bottom">
+    <div>&copy; 2026 ConvRank &bull; Client-Side Processing — Your Data Never Leaves Your Browser.<br>Spotted a bug or have an enhancement idea? <a href="https://www.convrank.com/contact-support">Report it</a> &bull; Need technical SEO, GEO, or custom tooling? <a href="https://www.convrank.com/custom-builds-compliance-consulting?ref=website-migration-301-mapper">SEO Services</a></div>
+    <a class="cr-btn-services" href="https://www.convrank.com/custom-builds-compliance-consulting?ref=website-migration-301-mapper">Work With Carlo</a>
+  </div>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+const CANONICAL="https://www.convrank.com/website-migration-301-mapper";
+const PARENT_ORIGIN="https://www.convrank.com";
+const $=id=>document.getElementById(id);
+let rows=[],filtered=[],sevFilter="All",repTab="summary";
+
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function csvSafe(s){const str=String(s??"");return /^[=+\-@\t\r]/.test(str)?"'"+str:str;}
+function setProgress(p,msg){$("app-progress-fill").style.transform=`scaleX(${Math.max(0,Math.min(1,p))})`;$("prog-text").textContent=msg;}
+
+function tokenizePath(u){
+  try{
+    const p=new URL(u.startsWith("http")?u:"https://x.com/"+(u.replace(/^\/+/,""))).pathname;
+    return p.toLowerCase().split(/[^a-z0-9]+/).filter(t=>t.length>1);
+  }catch(_){return String(u).toLowerCase().split(/[^a-z0-9]+/).filter(t=>t.length>1);}
+}
+
+function getPathOnly(u){
+  try{return new URL(u).pathname||"/";}catch(_){return u.startsWith("/")?u:"/"+u;}
+}
+
+function jaccard(a,b){
+  if(!a.length&&!b.length)return 100;
+  const sa=new Set(a),sb=new Set(b);
+  let inter=0;sa.forEach(x=>{if(sb.has(x))inter++;});
+  const uni=new Set([...sa,...sb]).size;
+  return uni?Math.round((inter/uni)*100):0;
+}
+
+function parseListInput(txt){
+  const clean=String(txt||"").replace(/^\uFEFF/,"");
+  if(/<loc>/i.test(clean))return [...new Set([...clean.matchAll(/<loc>(.*?)<\/loc>/gi)].map(m=>m[1].trim()))];
+  return [...new Set(clean.split(/\r?\n/).map(l=>l.split(/[\t,]/)[0].replace(/^"|"$/g,"").trim()).filter(l=>l&&!/^(address|url|old url|new url)$/i.test(l)))];
+}
+
+function runMapper(){
+  const olds=parseListInput($("old-urls").value);
+  const news=parseListInput($("new-urls").value);
+  const minConf=Math.max(10,Math.min(100,parseInt($("min-conf").value,10)||40));
+  const fallback=$("fallback-url").value.trim()||(news[0]||"https://newsite.com/");
+  if(!olds.length||!news.length){
+    $("input-status").className="cr-status err";
+    $("input-status").textContent="Provide at least 1 Old URL and 1 New URL (or click Load Sample Data).";
+    setProgress(1,"Missing URLs");return;
+  }
+
+  setProgress(.4,"Matching old & new URLs by slug similarity...");
+  const newTokens=news.map(u=>({url:u,tokens:tokenizePath(u),path:getPathOnly(u).toLowerCase()}));
+  const oldPaths=new Set(olds.map(u=>getPathOnly(u).toLowerCase()));
+
+  rows=olds.map(o=>{
+    const ot=tokenizePath(o);
+    const op=getPathOnly(o).toLowerCase();
+    let best=null,bestScore=-1;
+    for(const nt of newTokens){
+      let sc=jaccard(ot,nt.tokens);
+      if(op===nt.path)sc=100;
+      if(sc>bestScore){bestScore=sc;best=nt;}
+    }
+    const isBlog=/\/(blog|article|guide|news|post)\b/i.test(o);
+    const type=isBlog?"Blog":"Important";
+    let target=best&&bestScore>=minConf?best.url:fallback;
+    let sev="Healthy",diff="1:1 Matched";
+    if(target===o||getPathOnly(target).toLowerCase()===op&&o.toLowerCase()===target.toLowerCase()){
+      sev="Critical";diff="Loop Risk";
+    }else if(bestScore<minConf){
+      sev="Critical";diff="Unmapped -> Fallback";
+    }else if(bestScore<65){
+      sev="Warning";diff="Review Match";
+    }else if(oldPaths.has(getPathOnly(target).toLowerCase())&&target!==o){
+      sev="Warning";diff="Check Chain";
+    }
+    return{
+      type,oldUrl:o,cluster:isBlog?"Editorial":"Commercial",
+      conf:bestScore+"%",score:bestScore,sev,diff,target
+    };
+  });
+
+  $("source-mode-pill").textContent=`Source: ${olds.length} old -> ${news.length} new`;
+  $("input-status").className="cr-status ok";
+  $("input-status").textContent=`Mapped ${rows.length} URLs locally with loop and chain checks.`;
+  renderReport();
+  setTimeout(()=>{
+    setProgress(1,"Ready — "+rows.length+" redirect rules");
+    $("popup-summary").textContent=`Generated ${rows.length} 1:1 301 redirect mappings locally.`;
+    $("scan-complete-popup").classList.add("show");
+    syncHeight();
+  },160);
+}
+
+function buildRules(){
+  const cf=[],ht=[],ng=[];
+  filtered.forEach(r=>{
+    const p=getPathOnly(r.oldUrl);
+    const escP=p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    cf.push(`${p} ${r.target} 301`);
+    ht.push(`RewriteRule ^${escP.replace(/^\//,"")}$ ${r.target} [R=301,L]`);
+    ng.push(`location = ${p} { return 301 ${r.target}; }`);
+  });
+  return{cf:cf.join("\n"),ht:"RewriteEngine On\n"+ht.join("\n"),ng:ng.join("\n")};
+}
+
+function renderReport(){
+  const imp=rows.filter(r=>r.type==="Important").length;
+  const blog=rows.filter(r=>r.type==="Blog").length;
+  const crit=rows.filter(r=>r.sev==="Critical").length;
+  const warn=rows.filter(r=>r.sev==="Warning").length;
+  const ok=rows.filter(r=>r.sev==="Healthy").length;
+  const avgScore=rows.length?Math.round(rows.reduce((a,r)=>a+r.score,0)/rows.length):null;
+
+  $("kpi-imp").textContent=String(imp);
+  $("kpi-blog").textContent=String(blog);
+  $("kpi-crit").textContent=String(crit);
+  $("kpi-score").textContent=avgScore===null?"--":avgScore+"/100";
+  $("sev-summary").textContent=`Healthy ${ok} • Warn ${warn} • Critical ${crit}`;
+  const tot=rows.length||1;
+  $("bar-crit").style.width=((crit/tot)*100).toFixed(1)+"%";
+  $("bar-warn").style.width=((warn/tot)*100).toFixed(1)+"%";
+  $("bar-ok").style.width=((ok/tot)*100).toFixed(1)+"%";
+
+  const q=($("search-input").value||"").trim().toLowerCase();
+  filtered=rows.filter(r=>{
+    if(repTab==="important"&&r.type!=="Important")return false;
+    if(repTab==="blog"&&r.type!=="Blog")return false;
+    if(sevFilter!=="All"&&r.sev!==sevFilter)return false;
+    if(q&&!(r.oldUrl.toLowerCase().includes(q)||r.target.toLowerCase().includes(q)||r.cluster.toLowerCase().includes(q)))return false;
+    return true;
+  });
+
+  $("showing-pill").textContent=`Showing: ${filtered.length} / ${rows.length}`;
+  const tb=$("audit-tbody"),frag=document.createDocumentFragment();
+  if(!filtered.length){
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td colspan="9" style="color:var(--cr-muted);text-align:center;padding:18px">No redirect rows match the current filter.</td>`;
+    frag.appendChild(tr);
+  }else{
+    filtered.forEach((r,i)=>{
+      const tr=document.createElement("tr");
+      const cls=r.sev==="Critical"?"crit":(r.sev==="Warning"?"warn":"ok");
+      tr.innerHTML=`<td>${i+1}</td><td>${r.type}</td><td style="word-break:break-all">${esc(r.oldUrl)}</td><td>${r.cluster}</td><td>${r.conf}</td><td>${r.score}</td><td><span class="cr-pill ${cls}">${r.sev}</span></td><td>${r.diff}</td><td style="word-break:break-all">${esc(r.target)}</td>`;
+      frag.appendChild(tr);
+    });
+  }
+  tb.innerHTML="";tb.appendChild(frag);
+  const rules=buildRules();
+  $("out-cf").textContent=rules.cf||"# No rows";
+  $("out-ht").textContent=rules.ht||"# No rows";
+  $("out-ng").textContent=rules.ng||"# No rows";
+  syncHeight();
+}
+
+function downloadBlob(name,content,type){
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+function wireDrop(dropId,fileId,targetTextareaId){
+  const drop=$(dropId),fi=$(fileId);
+  drop.addEventListener("click",e=>{if(e.target!==fi)fi.click();});
+  ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();drop.classList.add("drag-over");}));
+  ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();drop.classList.remove("drag-over");}));
+  const readF=f=>{
+    if(!f)return;const r=new FileReader();
+    r.onerror=()=>{$("upload-status").className="cr-status err";$("upload-status").textContent="Failed reading "+f.name;};
+    r.onload=()=>{
+      const list=parseListInput(String(r.result||""));
+      $(targetTextareaId).value=list.join("\n");
+      $("upload-status").className="cr-status ok";
+      $("upload-status").textContent=`Loaded ${list.length} URLs from ${f.name}.`;
+    };
+    r.readAsText(f);
+  };
+  drop.addEventListener("drop",e=>readF(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]));
+  fi.addEventListener("change",e=>readF(e.target.files&&e.target.files[0]));
+}
+
+function getTargetOrigin(){const o=window.location.origin;return (o&&o!=="null")?o:PARENT_ORIGIN;}
+function syncHeight(){if(window.self!==window.top)window.parent.postMessage({type:"cr-resize",height:document.documentElement.scrollHeight},getTargetOrigin());}
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);$("theme-select").value=t;try{localStorage.setItem("cr-theme",t);}catch(_){}if(window.self!==window.top)window.parent.postMessage({type:"cr-theme",theme:t},getTargetOrigin());}
+function shareCanonical(){if(navigator.share)navigator.share({title:"ConvRank Website Migration & 301 Redirect Mapper",url:CANONICAL}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(CANONICAL).then(()=>setProgress(1,"Canonical link copied"));}
+
+function initConvRankApp(){
+  try{const saved=localStorage.getItem("cr-theme");if(saved)applyTheme(saved);}catch(_){}
+  document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+    $("workspace").setAttribute("data-mode",b.dataset.mode);syncHeight();
+  }));
+  $("theme-select").addEventListener("change",e=>applyTheme(e.target.value));
+  document.querySelectorAll("[data-cr-share]").forEach(b=>b.addEventListener("click",shareCanonical));
+  document.querySelectorAll("[data-in-tab]").forEach(t=>t.addEventListener("click",()=>{
+    document.querySelectorAll("[data-in-tab]").forEach(x=>x.setAttribute("aria-selected",x===t?"true":"false"));
+    document.querySelectorAll("#input-module .cr-panel").forEach(p=>p.classList.toggle("active",p.id===t.dataset.inTab));syncHeight();
+  }));
+  document.querySelectorAll("[data-rep-tab]").forEach(t=>t.addEventListener("click",()=>{
+    document.querySelectorAll("[data-rep-tab]").forEach(x=>{x.setAttribute("aria-selected",x===t?"true":"false");x.classList.toggle("tab-active-blue",x===t);});
+    repTab=t.dataset.repTab;
+    $("rep-table-wrap").style.display=repTab==="rules"?"none":"block";
+    $("rep-rules-wrap").style.display=repTab==="rules"?"block":"none";
+    renderReport();
+  }));
+
+  wireDrop("old-drop","old-file","old-urls");
+  wireDrop("new-drop","new-file","new-urls");
+
+  $("btn-map").addEventListener("click",runMapper);
+  $("btn-reset").addEventListener("click",()=>{$("old-urls").value="";$("new-urls").value="";rows=[];filtered=[];$("source-mode-pill").textContent="Source: None";renderReport();setProgress(0,"Ready");});
+  $("btn-sample").addEventListener("click",()=>{
+    $("old-urls").value="https://oldsite.com/services/seo-audit\nhttps://oldsite.com/services/local-seo\nhttps://oldsite.com/blog/301-redirect-guide\nhttps://oldsite.com/blog/technical-seo-checklist\nhttps://oldsite.com/old-promo-page";
+    $("new-urls").value="https://newsite.com/technical-seo-audit\nhttps://newsite.com/local-seo-services\nhttps://newsite.com/guides/301-redirect-guide\nhttps://newsite.com/blog/technical-seo-checklist\nhttps://newsite.com/pricing";
+    $("fallback-url").value="https://newsite.com/";
+    runMapper();
+  });
+
+  $("sev-select").addEventListener("change",e=>{sevFilter=e.target.value;renderReport();});
+  document.querySelectorAll("[data-sev]").forEach(b=>b.addEventListener("click",()=>{sevFilter=b.dataset.sev;$("sev-select").value=sevFilter;renderReport();}));
+  $("bar-crit").addEventListener("click",()=>{sevFilter="Critical";$("sev-select").value="Critical";renderReport();});
+  $("bar-warn").addEventListener("click",()=>{sevFilter="Warning";$("sev-select").value="Warning";renderReport();});
+  $("bar-ok").addEventListener("click",()=>{sevFilter="Healthy";$("sev-select").value="Healthy";renderReport();});
+  $("search-input").addEventListener("input",()=>{clearTimeout(window._crSt);window._crSt=setTimeout(renderReport,150);});
+  $("popup-close").addEventListener("click",()=>$("scan-complete-popup").classList.remove("show"));
+
+  $("btn-exp-csv").addEventListener("click",()=>{
+    const hdr=["#","Type","Old URL","Cluster","Confidence","Score","Severity","Diff","Target 301"];
+    const lines=[hdr.join(",")].concat(filtered.map((r,i)=>[i+1,r.type,`"${csvSafe(r.oldUrl)}"`,r.cluster,r.conf,r.score,r.sev,r.diff,`"${csvSafe(r.target)}"`].join(",")));
+    downloadBlob("301-redirect-map.csv","\uFEFF"+lines.join("\n"),"text/csv;charset=utf-8");
+  });
+  $("btn-exp-xls").addEventListener("click",()=>{
+    const tr=filtered.map((r,i)=>`<tr><td>${i+1}</td><td>${r.type}</td><td>${esc(csvSafe(r.oldUrl))}</td><td>${r.cluster}</td><td>${r.conf}</td><td>${r.score}</td><td>${r.sev}</td><td>${r.diff}</td><td>${esc(csvSafe(r.target))}</td></tr>`).join("");
+    downloadBlob("301-redirect-map.xls",`<html><head><meta charset="UTF-8"></head><body><table><tr><th>#</th><th>Type</th><th>Old URL</th><th>Cluster</th><th>Confidence</th><th>Score</th><th>Severity</th><th>Diff</th><th>Target</th></tr>${tr}</table></body></html>`,"application/vnd.ms-excel");
+  });
+  $("btn-exp-cf").addEventListener("click",()=>downloadBlob("_redirects",buildRules().cf,"text/plain;charset=utf-8"));
+  $("btn-exp-ht").addEventListener("click",()=>downloadBlob(".htaccess",buildRules().ht,"text/plain;charset=utf-8"));
+  $("btn-exp-ng").addEventListener("click",()=>downloadBlob("nginx-redirects.conf",buildRules().ng,"text/plain;charset=utf-8"));
+  $("btn-exp-json").addEventListener("click",()=>downloadBlob("301-redirect-map.json",JSON.stringify({schema:"cr_handoff_v1",app:"WEB-GEN-20",version:"2.1",exportedAt:new Date().toISOString(),rows:filtered},null,2),"application/json"));
+
+  window.addEventListener("message",e=>{
+    const allowed=new Set([window.location.origin,PARENT_ORIGIN]);
+    if(!allowed.has(e.origin))return;
+    if(e.data&&e.data.type==="cr-theme"&&e.data.theme)applyTheme(e.data.theme);
+  });
+  window.addEventListener("resize",syncHeight);
+  syncHeight();
+}
+
+window.initConvRankApp=initConvRankApp;
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initConvRankApp);
+else initConvRankApp();
+})();
+</script>
+</body>
+</html>

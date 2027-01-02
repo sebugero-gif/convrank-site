@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/x-icon" href="https://www.convrank.com/assets/brand/convrank-logo.ico">
+<link rel="icon" type="image/png" href="https://www.convrank.com/assets/brand/convrank-logo.png">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+if(window.self===window.top){gtag('config','G-ZXFHNFLN9X');}else{gtag('config','G-ZXFHNFLN9X',{send_page_view:false});}
+</script>
+<style>
+:root{--cr-bg:#0F172A;--cr-card:#182234;--cr-surface:#1E293B;--cr-surface2:#263449;--cr-border:#334155;--cr-text:#F8FAFC;--cr-muted:#94A3B8;--cr-accent:#38BDF8;--cr-ok:#22C55E;--cr-warn:#F59E0B;--cr-crit:#EF4444;--cr-radius:12px;--cr-font:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+html[data-theme="graphite"]{--cr-bg:#111315;--cr-card:#181B20;--cr-surface:#1A1D21;--cr-surface2:#23272E;--cr-border:#323842;--cr-text:#F3F4F6;--cr-muted:#9CA3AF;--cr-accent:#60A5FA}
+html[data-theme="light"]{--cr-bg:#F8FAFC;--cr-card:#FFFFFF;--cr-surface:#FFFFFF;--cr-surface2:#F1F5F9;--cr-border:#CBD5E1;--cr-text:#0F172A;--cr-muted:#475569;--cr-accent:#0284C7}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--cr-bg);color:var(--cr-text);font-family:var(--cr-font);overflow-x:clip;line-height:1.45}
+a{color:var(--cr-accent)}
+button,input,select,textarea{font:inherit;color:var(--cr-text)}
+:focus-visible{outline:2px solid var(--cr-accent);outline-offset:2px}
+#cr-app-core{max-width:1400px;margin:0 auto;padding:10px 12px;container-type:inline-size;container-name:cr-core}
+#app-header{position:sticky;top:0;z-index:60;overflow:visible;scroll-padding-top:148px;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-radius);padding:10px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+#cr-app-core .brand-row{display:flex;align-items:center;gap:12px;min-width:0}
+#cr-app-core .brand-row img{width:64px;height:64px;flex-shrink:0;border-radius:10px;background:#0B1120;object-fit:contain}
+#cr-app-core .brand-meta h2{margin:0;font-size:clamp(15px,1.6vw,19px);line-height:1.2}
+#cr-app-core .brand-sub{font-size:11px;color:var(--cr-muted);display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+#cr-app-core .hdr-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#cr-app-core .seg{display:inline-flex;background:var(--cr-bg);border:1px solid var(--cr-border);padding:3px;gap:2px;border-radius:10px}
+#cr-app-core .seg button{background:transparent;border:0;padding:8px 12px;min-height:44px;border-radius:7px;font-size:12px;font-weight:600;color:var(--cr-muted);cursor:pointer;white-space:nowrap}
+#cr-app-core .seg button[aria-pressed="true"]{background:var(--cr-accent);color:#0F172A}
+#cr-app-core .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface2);color:var(--cr-text);font-size:.82rem;font-weight:600;cursor:pointer;transition:transform .12s ease,opacity .12s ease}
+#cr-app-core .btn:hover{border-color:var(--cr-accent)}
+#cr-app-core .btn-primary{background:var(--cr-accent);color:#0F172A;border-color:var(--cr-accent);font-weight:700}
+#cr-app-core .btn-sm{min-height:36px;padding:6px 10px;font-size:.76rem}
+#theme-select,.cr-select,.cr-input,.cr-textarea{background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:8px;padding:8px 10px;min-height:44px;width:100%;font-size:.84rem}
+.cr-textarea{min-height:84px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem}
+.intro-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px;padding:0;max-width:1400px;margin-inline:auto}
+.intro-row details{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:10px 14px}
+.intro-row summary{cursor:pointer;font-weight:700;font-size:.9rem;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.intro-row summary::after{content:"+";font-size:1.1rem;color:var(--cr-accent)}
+.intro-row details[open] summary::after{content:"-"}
+.intro-row .bluf-summary{font-size:.82rem;color:var(--cr-muted);margin:6px 0 0}
+#app-progress{height:6px;background:var(--cr-surface2);border-radius:999px;overflow:hidden;margin-bottom:4px;border:1px solid var(--cr-border)}
+#app-progress-fill{height:100%;width:100%;background:var(--cr-accent);transform:scaleX(0);transform-origin:left center;transition:transform .25s ease}
+#app-progress-label{font-size:.74rem;color:var(--cr-muted);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#workspace{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:12px;align-items:start;margin-bottom:14px}
+#workspace[data-mode="analyzer"]{grid-template-columns:1fr}
+#workspace[data-mode="analyzer"] #report-module{display:none}
+#workspace[data-mode="sheet"]{grid-template-columns:1fr}
+#workspace[data-mode="sheet"] #input-module{display:none}
+.cr-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-radius);padding:12px;min-width:0}
+.cr-card h3{margin:0 0 8px;font-size:.94rem;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cr-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px;border-bottom:1px solid var(--cr-border);padding-bottom:6px}
+.cr-tab{background:transparent;border:1px solid transparent;border-radius:8px;padding:7px 10px;min-height:44px;font-size:.8rem;font-weight:600;color:var(--cr-muted);cursor:pointer}
+.cr-tab[aria-selected="true"]{background:var(--cr-surface2);border-color:var(--cr-accent);color:var(--cr-text)}
+.cr-tab.tab-active-blue[aria-selected="true"]{background:var(--cr-accent);color:#0F172A}
+.cr-panel{display:none}.cr-panel.active{display:block}
+.cr-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cr-field{margin-bottom:8px}
+.cr-field label{display:block;font-size:.76rem;color:var(--cr-muted);margin-bottom:4px;font-weight:600}
+.cr-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cr-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:700;background:var(--cr-surface2);border:1px solid var(--cr-border);color:var(--cr-text)}
+.cr-pill.ok{color:var(--cr-ok);border-color:var(--cr-ok)}
+.cr-pill.warn{color:var(--cr-warn);border-color:var(--cr-warn)}
+.cr-pill.crit{color:var(--cr-crit);border-color:var(--cr-crit)}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.kpi-card{background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:10px;padding:10px}
+.kpi-label{font-size:.72rem;color:var(--cr-muted);font-weight:600}
+.kpi-val{font-size:1.25rem;font-weight:800;margin-top:2px;color:var(--cr-text);font-variant-numeric:tabular-nums}
+.kpi-sub{font-size:.7rem;color:var(--cr-muted);margin-top:2px}
+.sev-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;border:1px solid var(--cr-border);background:var(--cr-bg);margin:6px 0}
+.sev-seg{height:100%;transition:width .3s ease;cursor:pointer}
+.sev-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.74rem;color:var(--cr-muted);margin-bottom:8px}
+.sev-legend button{background:none;border:0;color:var(--cr-muted);cursor:pointer;padding:2px 4px;font-size:.74rem}
+.cr-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--cr-border);border-radius:10px;background:var(--cr-bg)}
+.cr-table{width:100%;border-collapse:collapse;font-size:.78rem;min-width:740px}
+.cr-table th,.cr-table td{padding:8px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
+.cr-table th{background:var(--cr-surface2);font-weight:700;color:var(--cr-text);white-space:nowrap}
+.cr-chk{display:flex;align-items:flex-start;gap:8px;padding:7px 8px;border:1px solid var(--cr-border);border-radius:8px;background:var(--cr-bg);margin-bottom:6px;font-size:.8rem;cursor:pointer}
+.cr-chk input{width:18px;height:18px;margin-top:1px;accent-color:var(--cr-accent);flex-shrink:0}
+.cr-status{font-size:.78rem;padding:8px 10px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-bg);color:var(--cr-muted);margin-top:8px}
+.cr-status.err{border-color:var(--cr-crit);color:var(--cr-crit)}
+.cr-status.ok{border-color:var(--cr-ok);color:var(--cr-ok)}
+.cr-codebox{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75rem;background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:8px;padding:10px;white-space:pre-wrap;word-break:break-word;color:var(--cr-accent)}
+.cr-drop{border:1.5px dashed var(--cr-border);border-radius:10px;padding:10px;text-align:center;cursor:pointer;background:var(--cr-bg)}
+.cr-drop:hover,.cr-drop.drag-over{border-color:var(--cr-accent)}
+#scan-complete-popup{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);opacity:0;pointer-events:none;z-index:70;background:var(--cr-surface);border:1px solid var(--cr-accent);border-radius:12px;padding:16px 20px;box-shadow:0 16px 40px rgba(0,0,0,.45);transition:opacity .2s ease,transform .2s ease;max-width:340px;width:90%;text-align:center}
+#scan-complete-popup.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+#app-footer{display:block;border-top:1px solid var(--cr-border);padding-top:14px;padding-bottom:24px;max-width:1400px;margin:18px auto 0}
+.cr-footer-top{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:12px 14px}
+.cr-footer-social-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cr-footer-social-bar a,.cr-footer-social-bar button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface2);font-size:.8rem;font-weight:600;color:var(--cr-text);text-decoration:none;cursor:pointer}
+.cr-footer-bottom{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:10px;font-size:.8rem;color:var(--cr-muted)}
+#cr-app-core #app-footer .cr-btn-services,#cr-app-core #app-footer a.cr-btn-services{background:var(--cr-accent);color:#0F172A;text-decoration:none;font-weight:700;border:1px solid var(--cr-accent);opacity:1;text-shadow:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:999px}
+#cr-app-core #app-footer a.cr-btn-services:hover,#cr-app-core #app-footer a.cr-btn-services:focus-visible{background:var(--cr-accent);color:#0F172A;filter:brightness(1.06);text-decoration:none}
+@container cr-core (max-width:960px){#workspace{grid-template-columns:1fr}.kpi-strip{grid-template-columns:1fr 1fr}.intro-row{grid-template-columns:1fr}}
+@media (max-width:860px){.cr-footer-top,.cr-footer-bottom{grid-template-columns:1fr}}
+@media (max-width:600px){#app-header{position:static}.kpi-strip{grid-template-columns:1fr 1fr}.cr-grid-2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{#app-header,.intro-row,#input-module,#scan-complete-popup,#app-footer,#cr-footer-share-btn,#app-feedback-bar{display:none!important}body,#cr-app-core{background:#fff;color:#000}.cr-card{border:1px solid #ccc;background:#fff}}
+</style>
+</head>
+<body>
+<div id="cr-app-core">
+<header id="app-header">
+  <div class="brand-row">
+    <img src="https://www.convrank.com/convrank-logo.svg" alt="ConvRank Logo" width="64" height="64">
+    <div class="brand-meta">
+      <h2>ConvRank Google Business Profile (GBP) Optimization Playbook</h2>
+      <div class="brand-sub"><span>WEB-GEN-21 | v2.1</span><span>Free / $0 Unlocked</span><span>100% Client-Side</span><span data-badge="double-check">Double-Check Before Publishing</span></div>
+    </div>
+  </div>
+  <div class="hdr-actions">
+    <div class="seg" role="group" aria-label="View mode">
+      <button type="button" data-mode="analyzer" aria-pressed="false" class="cr-btn-pulse">Analyzer</button>
+      <button type="button" data-mode="split" aria-pressed="true" class="cr-btn-pulse">Split View</button>
+      <button type="button" data-mode="sheet" aria-pressed="false" class="cr-btn-pulse">Sheet</button>
+    </div>
+    <select id="theme-select" aria-label="Theme" style="width:auto;min-height:44px">
+      <option value="slate">Slate</option>
+      <option value="graphite">Graphite</option>
+      <option value="light">Light</option>
+    </select>
+    <button id="cr-share-btn" data-cr-share type="button" class="btn cr-btn-pulse">&#x1F4E4; Share</button>
+  </div>
+</header>
+
+<section class="intro-row" aria-label="About and Quick Start">
+  <details id="about-app-accordion">
+    <summary>ℹ️ About This Web App (Problem, Solution &amp; Output)</summary>
+    <p class="bluf-summary">Built by Carlo G. Sebugero for ConvRank (client-side). Helps catch GBP suspension triggers and NAP inconsistencies before updating a profile. Enter business info, toggle the local SEO checklist, and export a 30-day execution plan plus LocalBusiness JSON-LD schema.</p>
+    <p style="font-size:.82rem;color:var(--cr-muted);margin:6px 0 0">Inputs: Business NAP form, checklist toggles, or branch CSV | Exports: PDF (Print), CSV (UTF-8 BOM), XLS, LocalBusiness JSON-LD, JSON snapshot | Tabs: Website Summary, Important Pages, Blog Pages, 30-Day Plan, Schema.</p>
+  </details>
+  <details id="quickstart-accordion">
+    <summary>📘 Quick Start: How to Run a 100% Free GBP Optimization Playbook Audit</summary>
+    <ol style="font-size:.84rem;color:var(--cr-muted);margin:6px 0 0;padding-left:18px"><li><strong>Enter Business Info:</strong> Fill out Name, Address, Phone, Category, and Website (or click Load Sample Data).</li><li><strong>Audit Checklist:</strong> Toggle categories, services, Q&amp;A, reviews, and NAP parity items locally.</li><li><strong>Export Plan:</strong> Download your 30-day CSV/XLS plan, LocalBusiness JSON-LD, or Print/PDF checklist.</li></ol>
+  </details>
+</section>
+
+<div id="app-progress" aria-live="polite"><div class="fill" id="app-progress-fill"></div></div>
+<div id="app-progress-label"><span id="prog-text">Ready</span><span id="source-mode-pill" class="cr-pill">Source: None</span></div>
+
+<main id="workspace" data-mode="split">
+  <section id="input-module" class="cr-card" aria-label="GBP Profile Inputs and Checklist">
+    <h3><span>1. Data Inputs</span><button type="button" class="btn btn-sm" id="btn-sample">Load Sample Data</button></h3>
+    <div class="cr-tabs" role="tablist" aria-label="Input methods">
+      <button type="button" class="cr-tab" role="tab" aria-selected="true" data-in-tab="tab-biz">Business NAP</button>
+      <button type="button" class="cr-tab" role="tab" aria-selected="false" data-in-tab="tab-chk">GBP Checklist</button>
+      <button type="button" class="cr-tab" role="tab" aria-selected="false" data-in-tab="tab-csv">Branch CSV</button>
+    </div>
+
+    <div id="tab-biz" class="cr-panel active" role="tabpanel">
+      <div class="cr-field">
+        <label for="biz-name">GBP Business Name (exact legal/signage name)</label>
+        <input id="biz-name" class="cr-input" type="text" placeholder="e.g., Summit Plumbing &amp; Heating">
+      </div>
+      <div class="cr-grid-2">
+        <div class="cr-field">
+          <label for="biz-cat">Primary Category</label>
+          <input id="biz-cat" class="cr-input" type="text" placeholder="e.g., Plumber">
+        </div>
+        <div class="cr-field">
+          <label for="biz-phone">Phone (NAP Parity)</label>
+          <input id="biz-phone" class="cr-input" type="tel" placeholder="+1-555-019-2834">
+        </div>
+      </div>
+      <div class="cr-field">
+        <label for="biz-addr">Street Address / Service Area</label>
+        <input id="biz-addr" class="cr-input" type="text" placeholder="123 Main St, Austin, TX 78701">
+      </div>
+      <div class="cr-field">
+        <label for="biz-url">Homepage URL (for schema &amp; NAP reference)</label>
+        <input id="biz-url" class="cr-input" type="url" placeholder="https://example.com/">
+      </div>
+    </div>
+
+    <div id="tab-chk" class="cr-panel" role="tabpanel">
+      <div id="chk-list"></div>
+    </div>
+
+    <div id="tab-csv" class="cr-panel" role="tabpanel">
+      <div class="cr-drop" id="csv-drop" tabindex="0" role="button">
+        <strong>Drop Multi-Location Branch CSV</strong>
+        <div style="font-size:.76rem;color:var(--cr-muted);margin:4px 0 8px">Columns: Name, Category, Address, Phone, URL</div>
+        <input type="file" id="csv-file" accept=".csv,.tsv,.txt" aria-label="Upload branch CSV">
+      </div>
+      <div id="upload-status" class="cr-status">Drop or choose a branch CSV file.</div>
+    </div>
+
+    <div class="cr-row" style="margin-top:8px">
+      <button type="button" class="btn btn-primary" id="btn-audit">Run GBP Audit</button>
+      <button type="button" class="btn btn-sm" id="btn-reset">Reset</button>
+    </div>
+    <div id="input-status" class="cr-status">Enter business details and run the audit to check suspension risks and generate LocalBusiness schema.</div>
+  </section>
+
+  <section id="report-module" class="cr-card" aria-label="GBP Audit Report">
+    <h3>
+      <span>Report Preview</span>
+      <span class="cr-pill" id="showing-pill">Showing: 0 / 0</span>
+    </h3>
+
+    <div class="kpi-strip">
+      <div class="kpi-card"><div class="kpi-label">Important Pages</div><div class="kpi-val" id="kpi-imp">0</div><div class="kpi-sub">GBP / NAP / Core</div></div>
+      <div class="kpi-card"><div class="kpi-label">Blog Pages</div><div class="kpi-val" id="kpi-blog">0</div><div class="kpi-sub">Local Content Ideas</div></div>
+      <div class="kpi-card"><div class="kpi-label">Critical Conflicts</div><div class="kpi-val" id="kpi-crit" style="color:var(--cr-crit)">0</div><div class="kpi-sub">Suspension / P0</div></div>
+      <div class="kpi-card"><div class="kpi-label">GBP Health Score</div><div class="kpi-val" id="kpi-score">--</div><div class="kpi-sub" id="diff-label">Rescan Diff: Ready</div></div>
+    </div>
+
+    <div style="font-size:.74rem;color:var(--cr-muted);display:flex;justify-content:space-between">
+      <span>Severity Distribution Cross-Filter</span>
+      <span id="sev-summary">Healthy 0 &bull; Warn 0 &bull; Critical 0</span>
+    </div>
+    <div class="sev-bar">
+      <div class="sev-seg" id="bar-crit" style="width:0%;background:var(--cr-crit)"></div>
+      <div class="sev-seg" id="bar-warn" style="width:0%;background:var(--cr-warn)"></div>
+      <div class="sev-seg" id="bar-ok" style="width:0%;background:var(--cr-ok)"></div>
+    </div>
+    <div class="sev-legend">
+      <button type="button" data-sev="All">All</button>
+      <button type="button" data-sev="Critical" style="color:var(--cr-crit)">&#9679; Critical (P0)</button>
+      <button type="button" data-sev="Warning" style="color:var(--cr-warn)">&#9679; Warning (P1)</button>
+      <button type="button" data-sev="Healthy" style="color:var(--cr-ok)">&#9679; Healthy</button>
+    </div>
+
+    <div class="cr-tabs" role="tablist" aria-label="Report views">
+      <button type="button" class="cr-tab tab-active-blue" role="tab" aria-selected="true" data-rep-tab="summary">Website Summary</button>
+      <button type="button" class="cr-tab" role="tab" aria-selected="false" data-rep-tab="important">Important Pages</button>
+      <button type="button" class="cr-tab" role="tab" aria-selected="false" data-rep-tab="blog">Blog Pages</button>
+      <button type="button" class="cr-tab" role="tab" aria-selected="false" data-rep-tab="plan">30-Day Plan</button>
+      <button type="button" class="cr-tab" role="tab" aria-selected="false" data-rep-tab="schema">LocalBusiness JSON-LD</button>
+    </div>
+
+    <div class="cr-row" style="margin-bottom:8px">
+      <select id="sev-select" class="cr-select" style="width:auto;min-width:140px" aria-label="Filter severity">
+        <option value="All">All Severities</option>
+        <option value="Critical">Critical</option>
+        <option value="Warning">Warning</option>
+        <option value="Healthy">Healthy</option>
+      </select>
+      <input id="search-input" class="cr-input" type="search" placeholder="Search URL / cluster / fix..." style="flex:1;min-width:150px">
+      <button type="button" class="btn btn-sm" id="btn-exp-csv">.csv</button>
+      <button type="button" class="btn btn-sm" id="btn-exp-xls">.xls</button>
+      <button type="button" class="btn btn-sm" id="btn-exp-json">.json</button>
+      <button type="button" class="btn btn-sm" id="btn-print">Print / PDF</button>
+    </div>
+
+    <div id="rep-table-wrap" class="cr-table-wrap">
+      <table class="cr-table">
+        <thead>
+          <tr><th>#</th><th>Type</th><th>URL / Field</th><th>Cluster</th><th>AI Split</th><th>Score</th><th>Severity</th><th>Diff</th><th>Fix / Action</th></tr>
+        </thead>
+        <tbody id="audit-tbody"><tr><td colspan="9" style="color:var(--cr-muted);text-align:center;padding:18px">Enter business details or click <strong>Load Sample Data</strong> to run your GBP audit.</td></tr></tbody>
+      </table>
+    </div>
+    <div id="rep-plan-wrap" style="display:none"><div id="out-plan" class="cr-codebox"></div></div>
+    <div id="rep-schema-wrap" style="display:none">
+      <div class="cr-row" style="margin-bottom:6px"><button type="button" class="btn btn-sm" id="btn-copy-schema">Copy JSON-LD</button></div>
+      <div id="out-schema" class="cr-codebox"></div>
+    </div>
+  </section>
+</main>
+
+<div id="scan-complete-popup" role="dialog" aria-live="polite" aria-label="GBP Audit Complete">
+  <strong style="font-size:.96rem">GBP Audit Complete</strong>
+  <p id="popup-summary" style="font-size:.82rem;color:var(--cr-muted);margin:6px 0 12px">Playbook updated locally.</p>
+  <button type="button" class="btn btn-primary btn-sm" id="popup-close">View Report</button>
+</div>
+
+<footer id="app-footer" class="cr-footer-compact" style="display:block;">
+  <div class="cr-footer-top">
+    <div>Built by <a href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener">Carlo G. Sebugero</a> &bull; Powered by <a href="https://www.convrank.com/">ConvRank</a></div>
+    <div class="cr-footer-social-bar">
+      <span style="font-size:.78rem;color:var(--cr-muted)">Follow ConvRank:</span>
+      <a href="https://www.facebook.com/convrank" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://t.me/convrank" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://x.com/ConvRank" target="_blank" rel="noopener">X</a>
+      <button id="cr-footer-share-btn" data-cr-share type="button">&#x1F4E4; Share</button>
+      <a href="https://www.convrank.com/contact-support">Send Feedback</a>
+    </div>
+  </div>
+  <div id="app-feedback-bar" class="cr-footer-bottom">
+    <div>&copy; 2026 ConvRank &bull; Client-Side Processing — Your Data Never Leaves Your Browser.<br>Spotted a bug or have an enhancement idea? <a href="https://www.convrank.com/contact-support">Report it</a> &bull; Need technical SEO, GEO, or custom tooling? <a href="https://www.convrank.com/custom-builds-compliance-consulting?ref=gbp-optimization-playbook">SEO Services</a></div>
+    <a class="cr-btn-services" href="https://www.convrank.com/custom-builds-compliance-consulting?ref=gbp-optimization-playbook">Work With Carlo</a>
+  </div>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+const CANONICAL="https://www.convrank.com/gbp-optimization-playbook";
+const PARENT_ORIGIN="https://www.convrank.com";
+const $=id=>document.getElementById(id);
+
+const CHECKS=[
+  {id:"cat_primary",type:"Important",cluster:"Categories",label:"Primary category matches core revenue service",sev:"Critical",fix:"Set the single most accurate GBP primary category."},
+  {id:"cat_sec",type:"Important",cluster:"Categories",label:"3–5 relevant secondary categories added (no unrelated spam)",sev:"Warning",fix:"Add secondary categories only for services actively offered."},
+  {id:"nap_match",type:"Important",cluster:"NAP Parity",label:"Name, Address & Phone match website footer & citations verbatim",sev:"Critical",fix:"Align exact NAP formatting across GBP, site footer, and directories."},
+  {id:"tel_link",type:"Important",cluster:"NAP Parity",label:"Website header/footer uses clickable tel: phone link",sev:"Warning",fix:"Wrap the business phone in <a href='tel:...'>."},
+  {id:"services_list",type:"Important",cluster:"Services",label:"All core services listed with plain-English descriptions",sev:"Warning",fix:"Fill out GBP Services with short, non-stuffed descriptions."},
+  {id:"hours_set",type:"Important",cluster:"Operations",label:"Regular and holiday hours verified accurately",sev:"Warning",fix:"Update business hours before holidays to avoid bad reviews."},
+  {id:"photos_real",type:"Important",cluster:"Media",label:"Real storefront, team, and work photos uploaded (no stock)",sev:"Warning",fix:"Add 5+ real geo-relevant photos taken by staff."},
+  {id:"qa_seeded",type:"Blog",cluster:"Q&A",label:"Top 5 common customer questions seeded and answered",sev:"Warning",fix:"Post and answer real pre-sales questions in GBP Q&A."},
+  {id:"reviews_reply",type:"Blog",cluster:"Reviews",label:"Owner replies to recent positive & negative reviews within 48h",sev:"Warning",fix:"Reply calmly to all reviews without keyword stuffing."},
+  {id:"posts_weekly",type:"Blog",cluster:"Local Content",label:"Weekly GBP Update / Offer post published with local CTA",sev:"Warning",fix:"Schedule 1 concise post per week linking to a service page."}
+];
+
+let rows=[],filtered=[],sevFilter="All",repTab="summary",schemaJson="",planText="";
+
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function csvSafe(s){const str=String(s??"");return /^[=+\-@\t\r]/.test(str)?"'"+str:str;}
+function setProgress(p,msg){$("app-progress-fill").style.transform=`scaleX(${Math.max(0,Math.min(1,p))})`;$("prog-text").textContent=msg;}
+
+function renderCheckboxes(){
+  const box=$("chk-list");box.innerHTML="";
+  CHECKS.forEach(c=>{
+    const lbl=document.createElement("label");lbl.className="cr-chk";
+    lbl.innerHTML=`<input type="checkbox" id="chk-${c.id}" checked><span><strong>${esc(c.cluster)}:</strong> ${esc(c.label)}</span>`;
+    box.appendChild(lbl);
+  });
+}
+
+function buildSchema(name,cat,addr,phone,url){
+  return JSON.stringify({
+    "@context":"https://schema.org",
+    "@type":"LocalBusiness",
+    "name":name||"Your Business Name",
+    "description":cat?`${cat} services`:"Local business services",
+    "url":url||"https://example.com/",
+    "telephone":phone||"+1-555-010-0000",
+    "address":{"@type":"PostalAddress","streetAddress":addr||"123 Main St"}
+  },null,2);
+}
+
+function runAudit(){
+  const name=$("biz-name").value.trim();
+  const cat=$("biz-cat").value.trim();
+  const phone=$("biz-phone").value.trim();
+  const addr=$("biz-addr").value.trim();
+  const url=$("biz-url").value.trim()||"https://example.com/";
+  if(!name){
+    $("input-status").className="cr-status err";
+    $("input-status").textContent="Enter a GBP Business Name first (or click Load Sample Data).";
+    setProgress(1,"Missing business name");return;
+  }
+
+  setProgress(.4,"Auditing GBP compliance, NAP & schema...");
+  const stuffed=/\b(best|cheap|top|#1|24\/7|near me)\b|\|/i.test(name);
+  const badAddr=/po box|virtual office/i.test(addr);
+
+  rows=[];
+  rows.push({
+    type:"Important",url:"GBP Name: "+name,cluster:"Policy / Suspension",aiSplit:"N/A",
+    score:stuffed?35:100,sev:stuffed?"Critical":"Healthy",diff:stuffed?"P0 Risk":"OK",
+    fix:stuffed?"Remove keyword-stuffing terms or pipe separators from GBP name to avoid suspension.":"Name appears clean of obvious stuffing terms."
+  });
+  rows.push({
+    type:"Important",url:"GBP Address: "+(addr||"Missing"),cluster:"Policy / Suspension",aiSplit:"N/A",
+    score:(!addr||badAddr)?45:95,sev:(!addr||badAddr)?"Critical":"Healthy",diff:(!addr||badAddr)?"P0 Risk":"OK",
+    fix:(!addr||badAddr)?"Verify physical staffed address or hide address as Service-Area Business (no PO Box).":"Address format ready for NAP consistency."
+  });
+
+  CHECKS.forEach(c=>{
+    const checked=!!$("chk-"+c.id)?.checked;
+    rows.push({
+      type:c.type,url:url,cluster:c.cluster,aiSplit:c.type==="Blog"?"55% AI / 45% Click":"25% AI / 75% Click",
+      score:checked?95:(c.sev==="Critical"?40:70),
+      sev:checked?"Healthy":c.sev,
+      diff:checked?"Done":"Open",
+      fix:checked?"Verified complete — maintain monthly.":c.fix
+    });
+  });
+
+  schemaJson=buildSchema(name,cat,addr,phone,url);
+  planText=[
+    `30-DAY GBP OPTIMIZATION PLAN — ${name}`,
+    `Category: ${cat||"Not set"} | Phone: ${phone||"Not set"}`,
+    ``,
+    `WEEK 1 (Compliance & NAP):`,
+    `- Remove any keyword-stuffing terms from GBP business name.`,
+    `- Verify exact NAP match on ${url} footer and clickable tel: link.`,
+    `- Deploy LocalBusiness JSON-LD schema on homepage/contact page.`,
+    ``,
+    `WEEK 2 (Categories & Services):`,
+    `- Lock primary category (${cat||"core service"}) + 3-5 relevant secondary categories.`,
+    `- Populate Services with plain-English descriptions and transparent pricing hints.`,
+    ``,
+    `WEEK 3 (Trust & Media):`,
+    `- Upload 5+ real storefront, team, or completed-job photos.`,
+    `- Seed 5 common pre-sales questions & answers in GBP Q&A.`,
+    ``,
+    `WEEK 4 (Reviews & Cadence):`,
+    `- Reply to every recent review within 48 hours.`,
+    `- Publish 1 concise GBP Update post linking back to a core service page.`
+  ].join("\n");
+
+  $("source-mode-pill").textContent=`Source: ${name}`;
+  $("input-status").className="cr-status ok";
+  $("input-status").textContent=`Audited ${rows.length} GBP checks and built LocalBusiness JSON-LD.`;
+  renderReport();
+  setTimeout(()=>{
+    setProgress(1,"Ready — "+rows.length+" checks");
+    $("popup-summary").textContent=`GBP Health Score: ${$("kpi-score").textContent} • Critical: ${$("kpi-crit").textContent}`;
+    $("scan-complete-popup").classList.add("show");
+    syncHeight();
+  },160);
+}
+
+function renderReport(){
+  const imp=rows.filter(r=>r.type==="Important").length;
+  const blog=rows.filter(r=>r.type==="Blog").length;
+  const crit=rows.filter(r=>r.sev==="Critical").length;
+  const warn=rows.filter(r=>r.sev==="Warning").length;
+  const ok=rows.filter(r=>r.sev==="Healthy").length;
+  const health=rows.length?Math.max(0,Math.min(100,100-(crit*15)-(warn*5))):null;
+
+  $("kpi-imp").textContent=String(imp);
+  $("kpi-blog").textContent=String(blog);
+  $("kpi-crit").textContent=String(crit);
+  $("kpi-score").textContent=health===null?"--":health+"/100";
+  $("sev-summary").textContent=`Healthy ${ok} • Warn ${warn} • Critical ${crit}`;
+  const tot=rows.length||1;
+  $("bar-crit").style.width=((crit/tot)*100).toFixed(1)+"%";
+  $("bar-warn").style.width=((warn/tot)*100).toFixed(1)+"%";
+  $("bar-ok").style.width=((ok/tot)*100).toFixed(1)+"%";
+
+  const q=($("search-input").value||"").trim().toLowerCase();
+  filtered=rows.filter(r=>{
+    if(repTab==="important"&&r.type!=="Important")return false;
+    if(repTab==="blog"&&r.type!=="Blog")return false;
+    if(sevFilter!=="All"&&r.sev!==sevFilter)return false;
+    if(q&&!(r.url.toLowerCase().includes(q)||r.cluster.toLowerCase().includes(q)||r.fix.toLowerCase().includes(q)))return false;
+    return true;
+  });
+
+  $("showing-pill").textContent=`Showing: ${filtered.length} / ${rows.length}`;
+  const tb=$("audit-tbody"),frag=document.createDocumentFragment();
+  if(!filtered.length){
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td colspan="9" style="color:var(--cr-muted);text-align:center;padding:18px">No checks match the current filter.</td>`;
+    frag.appendChild(tr);
+  }else{
+    filtered.forEach((r,i)=>{
+      const tr=document.createElement("tr");
+      const cls=r.sev==="Critical"?"crit":(r.sev==="Warning"?"warn":"ok");
+      tr.innerHTML=`<td>${i+1}</td><td>${r.type}</td><td style="word-break:break-word">${esc(r.url)}</td><td>${esc(r.cluster)}</td><td>${r.aiSplit}</td><td>${r.score}</td><td><span class="cr-pill ${cls}">${r.sev}</span></td><td>${r.diff}</td><td>${esc(r.fix)}</td>`;
+      frag.appendChild(tr);
+    });
+  }
+  tb.innerHTML="";tb.appendChild(frag);
+  $("out-plan").textContent=planText||"Run the GBP audit to generate your 30-day plan.";
+  $("out-schema").textContent=schemaJson||"Run the GBP audit to generate LocalBusiness JSON-LD.";
+  syncHeight();
+}
+
+function downloadBlob(name,content,type){
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+function getTargetOrigin(){const o=window.location.origin;return (o&&o!=="null")?o:PARENT_ORIGIN;}
+function syncHeight(){if(window.self!==window.top)window.parent.postMessage({type:"cr-resize",height:document.documentElement.scrollHeight},getTargetOrigin());}
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);$("theme-select").value=t;try{localStorage.setItem("cr-theme",t);}catch(_){}if(window.self!==window.top)window.parent.postMessage({type:"cr-theme",theme:t},getTargetOrigin());}
+function shareCanonical(){if(navigator.share)navigator.share({title:"ConvRank Google Business Profile Optimization Playbook",url:CANONICAL}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(CANONICAL).then(()=>setProgress(1,"Canonical link copied"));}
+
+function initConvRankApp(){
+  renderCheckboxes();
+  try{const saved=localStorage.getItem("cr-theme");if(saved)applyTheme(saved);}catch(_){}
+  document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+    $("workspace").setAttribute("data-mode",b.dataset.mode);syncHeight();
+  }));
+  $("theme-select").addEventListener("change",e=>applyTheme(e.target.value));
+  document.querySelectorAll("[data-cr-share]").forEach(b=>b.addEventListener("click",shareCanonical));
+  document.querySelectorAll("[data-in-tab]").forEach(t=>t.addEventListener("click",()=>{
+    document.querySelectorAll("[data-in-tab]").forEach(x=>x.setAttribute("aria-selected",x===t?"true":"false"));
+    document.querySelectorAll("#input-module .cr-panel").forEach(p=>p.classList.toggle("active",p.id===t.dataset.inTab));syncHeight();
+  }));
+  document.querySelectorAll("[data-rep-tab]").forEach(t=>t.addEventListener("click",()=>{
+    document.querySelectorAll("[data-rep-tab]").forEach(x=>{x.setAttribute("aria-selected",x===t?"true":"false");x.classList.toggle("tab-active-blue",x===t);});
+    repTab=t.dataset.repTab;
+    $("rep-table-wrap").style.display=(repTab==="plan"||repTab==="schema")?"none":"block";
+    $("rep-plan-wrap").style.display=repTab==="plan"?"block":"none";
+    $("rep-schema-wrap").style.display=repTab==="schema"?"block":"none";
+    renderReport();
+  }));
+
+  const drop=$("csv-drop"),fi=$("csv-file");
+  drop.addEventListener("click",e=>{if(e.target!==fi)fi.click();});
+  ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();drop.classList.add("drag-over");}));
+  ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();drop.classList.remove("drag-over");}));
+  const loadCsv=f=>{
+    if(!f)return;const r=new FileReader();
+    r.onerror=()=>{$("upload-status").className="cr-status err";$("upload-status").textContent="Could not read "+f.name;};
+    r.onload=()=>{
+      const lines=String(r.result||"").replace(/^\uFEFF/,"").split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+      const row=lines.find((l,i)=>i>0||!/^(name|business)/i.test(l));
+      if(row){
+        const p=row.split(",").map(s=>s.replace(/^"|"$/g,"").trim());
+        $("biz-name").value=p[0]||"";$("biz-cat").value=p[1]||"";$("biz-addr").value=p[2]||"";$("biz-phone").value=p[3]||"";$("biz-url").value=p[4]||"";
+        $("upload-status").className="cr-status ok";$("upload-status").textContent=`Loaded branch "${p[0]||"Row 1"}" from ${f.name}.`;
+        runAudit();
+      }
+    };
+    r.readAsText(f);
+  };
+  drop.addEventListener("drop",e=>loadCsv(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]));
+  fi.addEventListener("change",e=>loadCsv(e.target.files&&e.target.files[0]));
+
+  $("btn-audit").addEventListener("click",runAudit);
+  $("btn-reset").addEventListener("click",()=>{$("biz-name").value="";$("biz-cat").value="";$("biz-addr").value="";$("biz-phone").value="";$("biz-url").value="";rows=[];filtered=[];planText="";schemaJson="";$("source-mode-pill").textContent="Source: None";renderReport();setProgress(0,"Ready");});
+  $("btn-sample").addEventListener("click",()=>{
+    $("biz-name").value="Summit Epoxy & Concrete Coatings";
+    $("biz-cat").value="Concrete Contractor";
+    $("biz-addr").value="410 Commerce Blvd, Austin, TX 78704";
+    $("biz-phone").value="+1-512-555-0198";
+    $("biz-url").value="https://example-coatings.com/";
+    $("chk-qa_seeded").checked=false;
+    $("chk-posts_weekly").checked=false;
+    runAudit();
+  });
+
+  $("sev-select").addEventListener("change",e=>{sevFilter=e.target.value;renderReport();});
+  document.querySelectorAll("[data-sev]").forEach(b=>b.addEventListener("click",()=>{sevFilter=b.dataset.sev;$("sev-select").value=sevFilter;renderReport();}));
+  $("bar-crit").addEventListener("click",()=>{sevFilter="Critical";$("sev-select").value="Critical";renderReport();});
+  $("bar-warn").addEventListener("click",()=>{sevFilter="Warning";$("sev-select").value="Warning";renderReport();});
+  $("bar-ok").addEventListener("click",()=>{sevFilter="Healthy";$("sev-select").value="Healthy";renderReport();});
+  $("search-input").addEventListener("input",()=>{clearTimeout(window._crSt);window._crSt=setTimeout(renderReport,150);});
+  $("popup-close").addEventListener("click",()=>$("scan-complete-popup").classList.remove("show"));
+  $("btn-copy-schema").addEventListener("click",()=>{if(navigator.clipboard)navigator.clipboard.writeText(schemaJson);setProgress(1,"LocalBusiness JSON-LD copied");});
+  $("btn-exp-csv").addEventListener("click",()=>{
+    const hdr=["#","Type","URL / Field","Cluster","AI Split","Score","Severity","Diff","Fix / Action"];
+    const lines=[hdr.join(",")].concat(filtered.map((r,i)=>[i+1,r.type,`"${csvSafe(r.url)}"`,`"${csvSafe(r.cluster)}"`,`"${r.aiSplit}"`,r.score,r.sev,r.diff,`"${csvSafe(r.fix)}"`].join(",")));
+    downloadBlob("gbp-optimization-playbook.csv","\uFEFF"+lines.join("\n"),"text/csv;charset=utf-8");
+  });
+  $("btn-exp-xls").addEventListener("click",()=>{
+    const tr=filtered.map((r,i)=>`<tr><td>${i+1}</td><td>${r.type}</td><td>${esc(csvSafe(r.url))}</td><td>${esc(csvSafe(r.cluster))}</td><td>${r.aiSplit}</td><td>${r.score}</td><td>${r.sev}</td><td>${r.diff}</td><td>${esc(csvSafe(r.fix))}</td></tr>`).join("");
+    downloadBlob("gbp-optimization-playbook.xls",`<html><head><meta charset="UTF-8"></head><body><table><tr><th>#</th><th>Type</th><th>URL / Field</th><th>Cluster</th><th>AI Split</th><th>Score</th><th>Severity</th><th>Diff</th><th>Fix</th></tr>${tr}</table></body></html>`,"application/vnd.ms-excel");
+  });
+  $("btn-exp-json").addEventListener("click",()=>downloadBlob("gbp-optimization-playbook.json",JSON.stringify({schema:"cr_handoff_v1",app:"WEB-GEN-21",version:"2.1",exportedAt:new Date().toISOString(),schemaLd:schemaJson?JSON.parse(schemaJson):null,rows:filtered},null,2),"application/json"));
+  $("btn-print").addEventListener("click",()=>window.print());
+
+  window.addEventListener("message",e=>{
+    const allowed=new Set([window.location.origin,PARENT_ORIGIN]);
+    if(!allowed.has(e.origin))return;
+    if(e.data&&e.data.type==="cr-theme"&&e.data.theme)applyTheme(e.data.theme);
+  });
+  window.addEventListener("resize",syncHeight);
+  syncHeight();
+}
+
+window.initConvRankApp=initConvRankApp;
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initConvRankApp);
+else initConvRankApp();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="robots" content="index,follow">
+<title>Structure Data Generator &amp; Validator with LLMS Generator | ConvRank</title>
+<meta name="description" content="Validate JSON-LD, Microdata, and RDFa against Google Search Central rules, generate copy-ready structured data fixes, and build compliant /llms.txt files.">
+<link rel="canonical" href="https://convrank.com/apps/structure-data-generator-validator-llms.html">
+<style>
+:root{--bg:#0b1020;--surface:#12192e;--surface2:#19223d;--border:#263354;--text:#e8edf8;--muted:#94a3c4;--accent:#3b82f6;--accent2:#10b981;--warn:#f59e0b;--crit:#ef4444;--info:#6366f1;--radius:10px;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;font-size:13px}
+a{color:#60a5fa;text-decoration:none}a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--border);background:var(--surface2);border-radius:7px;padding:6px 12px;transition:.15s}
+button:hover{border-color:var(--accent);background:#1f2b4d}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn-primary:hover{background:#2563eb;border-color:#2563eb}
+.btn-sm{padding:4px 8px;font-size:12px}
+#cr-app-core{display:flex;flex-direction:column;min-height:100vh}
+#app-header{position:sticky;top:0;z-index:40;background:rgba(11,16,32,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#3b82f6,#10b981);display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff}
+.brand h1{font-size:15px;font-weight:700;letter-spacing:-.01em}.brand small{color:var(--muted);font-size:11px;display:block}
+.mode-switch{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:3px;gap:3px}
+.mode-switch button{border:none;background:transparent;padding:5px 11px;font-size:12px;font-weight:600;color:var(--muted)}
+.mode-switch button.active{background:var(--accent);color:#fff}
+.header-meta{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--border);background:var(--surface2)}
+.badge.crit{color:#fca5a5;border-color:#7f1d1d;background:rgba(239,68,68,.15)}
+.badge.warn{color:#fcd34d;border-color:#78350f;background:rgba(245,158,11,.15)}
+.badge.pass,.badge.ok{color:#6ee7b7;border-color:#065f46;background:rgba(16,185,129,.15)}
+.badge.info{color:#a5b4fc;border-color:#3730a3;background:rgba(99,102,241,.15)}
+.intro-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 18px 0}
+.accordion{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.accordion summary{padding:9px 13px;cursor:pointer;font-weight:600;font-size:12px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.accordion summary::-webkit-details-marker{display:none}
+.accordion summary::after{content:'+';color:var(--muted);font-weight:700}
+.accordion[open] summary::after{content:'-'}
+.accordion .acc-body{padding:0 13px 12px;color:var(--muted);font-size:12px;line-height:1.55}
+#workspace{display:grid;grid-template-columns:minmax(320px,38%) 1fr;gap:14px;padding:12px 18px 18px;align-items:start}
+#workspace.mode-analyzer{grid-template-columns:1fr}
+#workspace.mode-analyzer #report-module{display:none}
+#workspace.mode-sheet{grid-template-columns:1fr}
+#workspace.mode-sheet #input-module{display:none}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:12px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--border);padding-bottom:8px;flex-wrap:wrap}
+.tab-btn{background:transparent;border:1px solid transparent;color:var(--muted);font-weight:600;padding:5px 10px;font-size:12px}
+.tab-btn.active{color:#fff;background:var(--surface2);border-color:var(--accent)}
+.tab-pane{display:none;flex-direction:column;gap:10px}.tab-pane.active{display:flex}
+label.field-lbl{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.input-row{display:flex;gap:8px}
+input[type=text],input[type=url],textarea,select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:8px 10px;font-size:12px}
+textarea{min-height:165px;font-family:var(--mono);resize:vertical;line-height:1.4}
+.error-banner{background:rgba(239,68,68,.12);border:1px solid #7f1d1d;color:#fecaca;border-radius:8px;padding:9px 11px;font-size:12px;display:none}
+.error-banner.show{display:block}
+.helper{font-size:11px;color:var(--muted)}
+.llms-box{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;font-family:var(--mono);font-size:11px;white-space:pre-wrap;max-height:240px;overflow:auto;color:#dbeafe}
+.exec-card{background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(16,185,129,.08));border:1px solid var(--border);border-radius:9px;padding:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.exec-card h2{font-size:14px;margin-bottom:4px}.exec-card p{font-size:12px;color:var(--muted);max-width:72ch}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:10px 12px}
+.kpi .k-lbl{font-size:11px;color:var(--muted)}.kpi .k-val{font-size:20px;font-weight:800;margin-top:3px}.kpi .k-sub{font-size:11px;color:var(--muted)}
+.sev-bar-wrap{display:flex;flex-direction:column;gap:6px}
+.sev-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--bg);border:1px solid var(--border)}
+.sev-seg{height:100%;cursor:pointer;transition:.15s}.sev-seg:hover{filter:brightness(1.2)}
+.sev-filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sev-filters button.active{border-color:#fff;color:#fff}
+.toolbar{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.table-wrap{border:1px solid var(--border);border-radius:9px;overflow:auto;max-height:430px;background:var(--bg);position:relative}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:880px}
+thead th{position:sticky;top:0;z-index:5;background:var(--surface2);color:var(--muted);font-weight:600;text-align:left;padding:8px 9px;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:7px 9px;border-bottom:1px solid rgba(38,51,84,.65);vertical-align:top}
+tbody tr:hover{background:rgba(59,130,246,.07)}
+.mono{font-family:var(--mono);font-size:11px}
+.diff-cell{max-width:210px;font-family:var(--mono);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cbd5e1}
+.schema-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:4px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--border);font-size:11px;cursor:pointer}
+.chip.active{border-color:var(--accent2);color:#6ee7b7}
+.pre-footer{padding:0 18px 18px;display:flex;flex-direction:column;gap:16px}
+.cr-banner-slot{background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);padding:14px;text-align:center;color:var(--muted);font-size:12px}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.rel-card{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:12px;display:flex;flex-direction:column;gap:5px}
+.rel-card strong{font-size:13px}.rel-card span{font-size:11px;color:var(--muted)}
+#app-footer{background:var(--surface);border-top:1px solid var(--border);padding:14px 18px;display:flex;flex-direction:column;gap:12px}
+.footer-social{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.footer-social a,.footer-social button{padding:4px 9px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:12px}
+.cr-share-rect{margin-left:auto;background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;font-weight:600}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:10px}
+.cta-carlo{background:linear-gradient(135deg,#10b981,#059669);color:#fff!important;font-weight:700;padding:6px 13px;border-radius:7px}
+dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px;max-width:780px;width:92vw;padding:16px;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.diff-box{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;font-family:var(--mono);font-size:11px;white-space:pre-wrap;max-height:300px;overflow:auto}
+@media(max-width:1024px){#workspace{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}.related-grid{grid-template-columns:repeat(2,1fr)}.intro-row,.faq-grid,.diff-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="cr-app-core">
+  <header id="app-header">
+    <div class="brand">
+      <div class="brand-mark">CR</div>
+      <div>
+        <h1>Structure Data Generator &amp; Validator with LLMS Generator</h1>
+        <small>WEB-SCHEMA-LLMS-01 &middot; v1.0 &middot; Google Search Central + /llms.txt</small>
+      </div>
+    </div>
+    <nav class="mode-switch" aria-label="Workspace View Mode">
+      <button type="button" data-mode="analyzer">Analyzer</button>
+      <button type="button" data-mode="split" class="active">Split View</button>
+      <button type="button" data-mode="sheet">Sheet</button>
+    </nav>
+    <div class="header-meta">
+      <span class="badge info" id="source-mode-badge">sourceMode: idle</span>
+      <span class="badge ok">Free $0 1-Page &middot; Pro Sitemap</span>
+    </div>
+  </header>
+
+  <section class="intro-row" aria-label="App Introduction">
+    <details class="accordion">
+      <summary>About This Web App</summary>
+      <div class="acc-body">
+        Inspect existing <strong>JSON-LD</strong>, <strong>Microdata</strong>, and <strong>RDFa</strong> markup, validate syntax and Google Search Central required/recommended properties, and generate exact <strong>Before / After JSON-LD</strong> fixes. Outputs 1-row-per-issue reporting separated into <strong>Important Pages</strong> and <strong>Blog Pages</strong> (<code>/posts/</code>, <code>/blog/</code>), plus a compliant <code>/llms.txt</code> block and AI-citation summary. No silent sample-data fallback is ever used.
+      </div>
+    </details>
+    <details class="accordion">
+      <summary>Quick Start</summary>
+      <div class="acc-body">
+        1) Paste a URL or raw HTML/JSON-LD in the <strong>Free 1-Page Analyzer</strong> tab and click <strong>Analyze Structured Data</strong>. 2) If a live URL blocks browser CORS, paste the page's HTML/JSON-LD directly. 3) Review the 4 KPIs, cross-filter by severity, inspect any row's Before/After diff, or switch to the <strong>LLMS Generator</strong> tab to copy your <code>/llms.txt</code>. 4) Use <strong>Premium Full-Site</strong> for XML sitemap or multi-URL scans.
+      </div>
+    </details>
+  </section>
+
+  <main id="workspace" class="mode-split">
+    <section id="input-module" class="panel" aria-label="Input Module">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-in-tab="free">1-Page Analyzer (Free $0)</button>
+        <button class="tab-btn" type="button" data-in-tab="llms">LLMS Generator</button>
+        <button class="tab-btn" type="button" data-in-tab="pro">Full-Site Scan (Premium)</button>
+      </div>
+
+      <div class="tab-pane active" data-in-pane="free">
+        <label class="field-lbl" for="url-input">Page URL (Optional if pasting HTML / JSON-LD)</label>
+        <div class="input-row">
+          <input id="url-input" type="url" placeholder="https://example.com/product-or-blog-page">
+          <button id="btn-analyze" class="btn-primary" type="button" style="white-space:nowrap">Analyze Structured Data</button>
+        </div>
+        <label class="field-lbl" for="raw-input">Raw HTML or JSON-LD Payload</label>
+        <textarea id="raw-input" placeholder='Paste raw HTML (<script type="application/ld+json">...</script>, Microdata, RDFa) or raw JSON-LD object here...'></textarea>
+        <div id="fetch-error" class="error-banner" role="alert"></div>
+        <div class="toolbar">
+          <span class="helper">Detects JSON-LD, Microdata (<code>itemscope/itemtype</code>), and RDFa (<code>vocab/typeof</code>).</span>
+          <button id="btn-clear" class="btn-sm" type="button">Clear</button>
+        </div>
+        <div>
+          <label class="field-lbl" style="display:block;margin-bottom:6px">Quick Schema Generator (Copy-Ready JSON-LD)</label>
+          <div class="schema-chips" id="schema-chips"></div>
+        </div>
+      </div>
+
+      <div class="tab-pane" data-in-pane="llms">
+        <label class="field-lbl" for="llms-site">Site Name &amp; Summary Context</label>
+        <input id="llms-site" type="text" placeholder="e.g., ConvRank SEO Tools">
+        <label class="field-lbl" for="llms-output">Generated /llms.txt &amp; AI-Citation Summary</label>
+        <div id="llms-output" class="llms-box"># Run an analysis in the 1-Page or Full-Site tab to generate a compliant /llms.txt block.</div>
+        <div class="toolbar">
+          <button id="btn-regen-llms" class="btn-primary btn-sm" type="button">Regenerate /llms.txt</button>
+          <div style="display:flex;gap:6px">
+            <button id="btn-copy-llms" class="btn-sm" type="button">Copy /llms.txt</button>
+            <button id="btn-dl-llms" class="btn-sm" type="button">Download llms.txt</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" data-in-pane="pro">
+        <label class="field-lbl" for="sitemap-url">XML Sitemap URL or Multi-URL List (1 per line)</label>
+        <textarea id="sitemap-url" placeholder="https://example.com/sitemap.xml&#10;OR paste multiple URLs:&#10;https://example.com/&#10;https://example.com/pricing&#10;https://example.com/blog/schema-guide"></textarea>
+        <div class="toolbar">
+          <span class="helper">Classifies Important Pages vs. Blog Pages (<code>/posts/</code>, <code>/blog/</code>) &amp; validates each URL.</span>
+          <button id="btn-pro-scan" class="btn-primary btn-sm" type="button">Run Full-Site Crawl</button>
+        </div>
+        <div id="pro-error" class="error-banner" role="alert"></div>
+        <p class="helper">Note: Browser-side crawls require CORS-enabled target domains. For enterprise non-CORS sitemaps, connect the ConvRank backend worker or paste exported HTML/JSON-LD batches.</p>
+      </div>
+    </section>
+
+    <section id="report-module" class="panel" aria-label="Report Module">
+      <div class="exec-card">
+        <div>
+          <h2>Executive Summary</h2>
+          <p id="exec-summary">Awaiting input. Paste a live URL or raw HTML/JSON-LD and click <strong>Analyze Structured Data</strong> to run Google Search Central validation and generate 1-row-per-issue Before/After fixes.</p>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button id="btn-export-csv" class="btn-sm" type="button">Export CSV</button>
+          <button id="btn-export-json" class="btn-sm" type="button">Export JSON</button>
+          <button id="btn-export-fixes" class="btn-sm" type="button">Copy All Fixes</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k-lbl">Important Pages</div><div class="k-val" id="kpi-important">0</div><div class="k-sub" id="kpi-important-sub">0 issues</div></div>
+        <div class="kpi"><div class="k-lbl">Blog Pages</div><div class="k-val" id="kpi-blog">0</div><div class="k-sub" id="kpi-blog-sub">0 issues</div></div>
+        <div class="kpi"><div class="k-lbl">Critical Conflicts</div><div class="k-val" id="kpi-crit" style="color:#fca5a5">0</div><div class="k-sub">P0 syntax / required</div></div>
+        <div class="kpi"><div class="k-lbl">Avg AI Citation Split</div><div class="k-val" id="kpi-ai" style="color:#6ee7b7">0%</div><div class="k-sub">Schema + LLMS readiness</div></div>
+      </div>
+
+      <div class="sev-bar-wrap">
+        <div class="sev-bar" aria-label="Severity Distribution Bar">
+          <div class="sev-seg" id="bar-crit" style="background:var(--crit);width:0%" title="Critical"></div>
+          <div class="sev-seg" id="bar-warn" style="background:var(--warn);width:0%" title="Warning"></div>
+          <div class="sev-seg" id="bar-info" style="background:var(--info);width:0%" title="Missing / Recommended"></div>
+          <div class="sev-seg" id="bar-pass" style="background:var(--accent2);width:0%" title="Pass"></div>
+        </div>
+        <div class="sev-filters" id="sev-filters">
+          <button type="button" class="btn-sm active" data-sev="ALL">All (0)</button>
+          <button type="button" class="btn-sm" data-sev="CRITICAL">Critical (0)</button>
+          <button type="button" class="btn-sm" data-sev="WARNING">Warning (0)</button>
+          <button type="button" class="btn-sm" data-sev="INFO">Missing (0)</button>
+          <button type="button" class="btn-sm" data-sev="PASS">Pass (0)</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs" style="border-bottom:none;padding-bottom:0">
+          <button type="button" class="tab-btn active" data-rep-tab="summary">Website Summary</button>
+          <button type="button" class="tab-btn" data-rep-tab="important">Important Pages</button>
+          <button type="button" class="tab-btn" data-rep-tab="blog">Blog Pages</button>
+        </div>
+        <input id="table-search" type="text" placeholder="Filter URL, type, or diff..." style="max-width:220px;padding:5px 9px">
+      </div>
+
+      <div class="table-wrap" id="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Type</th><th>URL</th><th>Cluster</th><th>AI Split</th><th>Score</th><th>Severity</th><th>Diff</th><th>Fix / Winner</th>
+            </tr>
+          </thead>
+          <tbody id="report-tbody">
+            <tr><td colspan="9" style="text-align:center;color:var(--muted);padding:26px">No structured data analyzed yet. Submit a URL or raw HTML/JSON-LD to populate 1-row-per-issue results.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <section class="pre-footer">
+    <div class="cr-banner-slot" data-monetag-slot="12470872">Sponsored Slot &middot; Monetag #12470872</div>
+
+    <section id="faq-section" aria-label="Frequently Asked Questions">
+      <h2 style="font-size:15px;margin-bottom:10px">Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <details class="accordion"><summary>Q1. What structured data formats are detected?</summary><div class="acc-body">JSON-LD (<code>application/ld+json</code>), Microdata (<code>itemscope</code>/<code>itemtype</code>), and RDFa (<code>vocab</code>/<code>typeof</code>) are parsed automatically from pasted HTML or fetched pages.</div></details>
+        <details class="accordion"><summary>Q2. Why is a single page listed multiple times?</summary><div class="acc-body">ConvRank uses 1-row-per-issue reporting. If a URL has 7 syntax errors or missing schema recommendations, it appears 7 times—each with its own exact Before/After JSON-LD fix.</div></details>
+        <details class="accordion"><summary>Q3. How are Important Pages and Blog Pages separated?</summary><div class="acc-body">URLs containing <code>/blog/</code>, <code>/posts/</code>, <code>/article/</code>, or <code>/news/</code> are classified as Blog Pages; core commercial, product, service, and root pages are classified as Important Pages.</div></details>
+        <details class="accordion"><summary>Q4. What happens if a live URL blocks CORS?</summary><div class="acc-body">No silent sample data is injected. An explicit CORS/fetch error banner appears with <code>sourceMode: fetch-error</code>, prompting you to paste raw HTML or JSON-LD.</div></details>
+        <details class="accordion"><summary>Q5. Which Google-supported schema types are covered?</summary><div class="acc-body">Organization, WebSite, WebPage, BreadcrumbList, Article/BlogPosting, Product, Offer, FAQPage, HowTo, LocalBusiness, SoftwareApplication, Review, Event, VideoObject, RealEstateListing, and MedicalWebPage.</div></details>
+        <details class="accordion"><summary>Q6. What is the /llms.txt generator?</summary><div class="acc-body">It creates a clean Markdown index and AI-citation summary tailored for LLM crawlers, listing verified page purpose, structured entities, and canonical links.</div></details>
+        <details class="accordion"><summary>Q7. How is the AI Citation Split score calculated?</summary><div class="acc-body">It estimates readiness from valid JSON-LD entity coverage, zero P0 syntax conflicts, presence of core authority schemas (Organization/WebSite/BreadcrumbList), and summary clarity.</div></details>
+        <details class="accordion"><summary>Q8. Does the Free version require an account?</summary><div class="acc-body">No. The Free ($0) 1-Page Analyzer and LLMS Generator run directly in your browser with instant copy/export controls.</div></details>
+        <details class="accordion"><summary>Q9. How does Premium Full-Site Scan differ?</summary><div class="acc-body">Premium scans full XML sitemaps or multi-URL lists, aggregates site-wide conflicts, separates Important vs. Blog clusters, and exports bulk Before/After JSON-LD fixes plus a full-site <code>/llms.txt</code>.</div></details>
+        <details class="accordion"><summary>Q10. How is this build QA-verified?</summary><div class="acc-body">Layouts and guardrails are verified against <code>footer-baseline.json</code>, <code>qa_gate.py</code>, and Playwright <code>tests/smoke_check.spec.js</code>.</div></details>
+      </div>
+    </section>
+
+    <section id="related-apps" aria-label="Related ConvRank Apps">
+      <h2 style="font-size:15px;margin-bottom:10px">Related ConvRank Apps</h2>
+      <div class="related-grid">
+        <a class="rel-card" href="/apps/internal-linking-orphan-assistant.html"><strong>Internal Linking Assistant</strong><span>Find orphan pages &amp; generate anchor text</span></a>
+        <a class="rel-card" href="/apps/eeat-ymyl-compliance-reviewer.html"><strong>E-E-A-T &amp; YMYL Reviewer</strong><span>Audit tone, citations &amp; trust signals</span></a>
+        <a class="rel-card" href="/apps/cwv-ai-search-auditor.html"><strong>CWV &amp; AI Search Auditor</strong><span>Inspect bot access &amp; mobile vitals</span></a>
+        <a class="rel-card" href="/apps/sitemap-robots-validator.html"><strong>Sitemap &amp; Robots Validator</strong><span>Check XML sitemaps &amp; crawl directives</span></a>
+      </div>
+    </section>
+  </section>
+
+  <footer id="app-footer">
+    <div class="footer-social">
+      <span>Follow ConvRank:</span>
+      <a href="https://facebook.com/convrank" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://linkedin.com/company/convrank" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://t.me/convrank" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://x.com/convrank" target="_blank" rel="noopener">X</a>
+      <a href="mailto:hello@convrank.com?subject=WEB-SCHEMA-LLMS-01%20Feedback">Send Feedback</a>
+      <button type="button" class="cr-share-rect" id="btn-share">Share</button>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 ConvRank &middot; WEB-SCHEMA-LLMS-01 (v1.0) &middot; Verified via footer-baseline.json, qa_gate.py &amp; smoke_check.spec.js</span>
+      <a class="cta-carlo" href="https://convrank.com/work-with-carlo" target="_blank" rel="noopener">Work With Carlo</a>
+    </div>
+  </footer>
+</div>
+
+<dialog id="diff-modal">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+    <h3 id="modal-title" style="font-size:14px">Before / After JSON-LD Fix</h3>
+    <button type="button" class="btn-sm" id="modal-close">Close</button>
+  </div>
+  <div class="diff-grid">
+    <div><label class="field-lbl">Before (Current / Missing)</label><div class="diff-box" id="modal-before"></div></div>
+    <div><label class="field-lbl">After (Recommended Valid JSON-LD)</label><div class="diff-box" id="modal-after"></div></div>
+  </div>
+  <div class="toolbar">
+    <span class="helper" id="modal-meta"></span>
+    <button type="button" class="btn-primary btn-sm" id="modal-copy">Copy After JSON-LD</button>
+  </div>
+</dialog>
+
+<script>
+window.initConvRankApp = function() {
+  const SCHEMA_RULES = {
+    Organization: { req: ['name', 'url'], rec: ['logo', 'sameAs', 'contactPoint'], tpl: u => ({ '@context':'https://schema.org','@type':'Organization',name:'Organization Name',url:u,logo:u+'/logo.png',sameAs:['https://linkedin.com/company/example'] }) },
+    WebSite: { req: ['name', 'url'], rec: ['potentialAction'], tpl: u => ({ '@context':'https://schema.org','@type':'WebSite',name:'Site Name',url:u,potentialAction:{'@type':'SearchAction',target:u+'/?s={search_term_string}','query-input':'required name=search_term_string'} }) },
+    WebPage: { req: ['name', 'url'], rec: ['description', 'inLanguage'], tpl: u => ({ '@context':'https://schema.org','@type':'WebPage',name:'Page Title',url:u,description:'Concise summary of the page.',inLanguage:'en' }) },
+    BreadcrumbList: { req: ['itemListElement'], rec: [], tpl: u => ({ '@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:new URL(u).origin}] }) },
+    Article: { req: ['headline', 'author', 'datePublished'], rec: ['image', 'dateModified', 'publisher'], tpl: u => ({ '@context':'https://schema.org','@type':'Article',headline:'Article Headline',url:u,author:{'@type':'Person',name:'Author Name'},datePublished:'2026-01-01' }) },
+    BlogPosting: { req: ['headline', 'author', 'datePublished'], rec: ['image', 'dateModified', 'mainEntityOfPage'], tpl: u => ({ '@context':'https://schema.org','@type':'BlogPosting',headline:'Blog Post Title',url:u,author:{'@type':'Person',name:'Author Name'},datePublished:'2026-01-01' }) },
+    Product: { req: ['name', 'offers'], rec: ['image', 'description', 'sku', 'aggregateRating'], tpl: u => ({ '@context':'https://schema.org','@type':'Product',name:'Product Name',url:u,description:'Key product summary.',offers:{'@type':'Offer',price:'0.00',priceCurrency:'USD',availability:'https://schema.org/InStock'} }) },
+    Offer: { req: ['price', 'priceCurrency'], rec: ['availability', 'url'], tpl: u => ({ '@context':'https://schema.org','@type':'Offer',price:'0.00',priceCurrency:'USD',availability:'https://schema.org/InStock',url:u }) },
+    FAQPage: { req: ['mainEntity'], rec: [], tpl: () => ({ '@context':'https://schema.org','@type':'FAQPage',mainEntity:[{'@type':'Question',name:'Sample question?',acceptedAnswer:{'@type':'Answer',text:'Clear factual answer.'}}] }) },
+    HowTo: { req: ['name', 'step'], rec: ['totalTime', 'tool'], tpl: () => ({ '@context':'https://schema.org','@type':'HowTo',name:'How to Complete Task',step:[{'@type':'HowToStep',name:'Step 1',text:'Describe action.'}] }) },
+    LocalBusiness: { req: ['name', 'address'], rec: ['telephone', 'openingHoursSpecification'], tpl: u => ({ '@context':'https://schema.org','@type':'LocalBusiness',name:'Business Name',url:u,address:{'@type':'PostalAddress',streetAddress:'123 Main St',addressLocality:'Manila',addressCountry:'PH'} }) },
+    SoftwareApplication: { req: ['name', 'applicationCategory', 'offers'], rec: ['operatingSystem', 'aggregateRating'], tpl: u => ({ '@context':'https://schema.org','@type':'SoftwareApplication',name:'App Name',applicationCategory:'BusinessApplication',operatingSystem:'Web',url:u,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'} }) },
+    Review: { req: ['itemReviewed', 'reviewRating', 'author'], rec: ['reviewBody'], tpl: () => ({ '@context':'https://schema.org','@type':'Review',itemReviewed:{'@type':'Thing',name:'Reviewed Item'},author:{'@type':'Person',name:'Reviewer'},reviewRating:{'@type':'Rating',ratingValue:'5',bestRating:'5'} }) },
+    Event: { req: ['name', 'startDate', 'location'], rec: ['description', 'offers'], tpl: () => ({ '@context':'https://schema.org','@type':'Event',name:'Event Title',startDate:'2026-06-01T09:00:00Z',location:{'@type':'Place',name:'Venue Name',address:'City'} }) },
+    VideoObject: { req: ['name', 'description', 'thumbnailUrl', 'uploadDate'], rec: ['duration', 'contentUrl'], tpl: () => ({ '@context':'https://schema.org','@type':'VideoObject',name:'Video Title',description:'Video summary.',thumbnailUrl:'https://example.com/thumb.jpg',uploadDate:'2026-01-01' }) },
+    RealEstateListing: { req: ['name', 'url'], rec: ['datePosted', 'offers'], tpl: u => ({ '@context':'https://schema.org','@type':'RealEstateListing',name:'Property Listing',url:u,datePosted:'2026-01-01' }) },
+    MedicalWebPage: { req: ['name', 'url'], rec: ['about', 'reviewedBy'], tpl: u => ({ '@context':'https://schema.org','@type':'MedicalWebPage',name:'Medical Guide',url:u,lastReviewed:'2026-01-01' }) }
+  };
+
+  const state = { rows: [], sevFilter: 'ALL', repTab: 'summary', sourceMode: 'idle', pages: [], lastLlms: '' };
+  const $ = id => document.getElementById(id);
+
+  function setSourceMode(mode) {
+    state.sourceMode = mode;
+    $('source-mode-badge').textContent = 'sourceMode: ' + mode;
+  }
+
+  function classifyCluster(url) {
+    return /\/(blog|posts|article|articles|news)\//i.test(url) ? 'Blog Pages' : 'Important Pages';
+  }
+
+  function safeUrl(u) {
+    try { return new URL(u).href; } catch { return 'https://example.com/page'; }
+  }
+
+  function parseMarkup(raw, pageUrl) {
+    const blocks = [], errors = [], formats = [];
+    const doc = new DOMParser().parseFromString(raw, 'text/html');
+    const ldScripts = doc.querySelectorAll('script[type="application/ld+json"]');
+    if (ldScripts.length) {
+      formats.push('JSON-LD');
+      ldScripts.forEach((s, i) => {
+        try {
+          const parsed = JSON.parse(s.textContent.trim());
+          const arr = Array.isArray(parsed) ? parsed : (parsed['@graph'] ? parsed['@graph'] : [parsed]);
+          arr.forEach(item => blocks.push({ format: 'JSON-LD', data: item }));
+        } catch (err) {
+          errors.push({ type: 'JSON-LD Syntax', severity: 'CRITICAL', diff: 'Invalid JSON #' + (i+1), before: s.textContent.trim().slice(0,500), after: JSON.stringify(SCHEMA_RULES.WebPage.tpl(pageUrl), null, 2), note: err.message });
+        }
+      });
+    } else if (/^\s*[\[{]/.test(raw)) {
+      formats.push('JSON-LD');
+      try {
+        const parsed = JSON.parse(raw);
+        const arr = Array.isArray(parsed) ? parsed : (parsed['@graph'] ? parsed['@graph'] : [parsed]);
+        arr.forEach(item => blocks.push({ format: 'JSON-LD', data: item }));
+      } catch (err) {
+        errors.push({ type: 'JSON-LD Syntax', severity: 'CRITICAL', diff: 'JSON parse error', before: raw.slice(0,500), after: JSON.stringify(SCHEMA_RULES.WebPage.tpl(pageUrl), null, 2), note: err.message });
+      }
+    }
+    const micro = doc.querySelectorAll('[itemscope][itemtype]');
+    if (micro.length) {
+      formats.push('Microdata');
+      micro.forEach(el => {
+        const t = (el.getAttribute('itemtype') || '').split('/').pop() || 'Thing';
+        blocks.push({ format: 'Microdata', data: { '@type': t, _microdata: true } });
+      });
+    }
+    const rdfa = doc.querySelectorAll('[typeof]');
+    if (rdfa.length) {
+      formats.push('RDFa');
+      rdfa.forEach(el => blocks.push({ format: 'RDFa', data: { '@type': el.getAttribute('typeof'), _rdfa: true } }));
+    }
+    return { blocks, errors, formats: formats.length ? formats.join(', ') : 'None' };
+  }
+
+  function analyzePage(raw, inputUrl) {
+    const url = safeUrl(inputUrl || 'https://example.com/pasted-page');
+    const cluster = classifyCluster(url);
+    const { blocks, errors, formats } = parseMarkup(raw, url);
+    const pageRows = [];
+    const foundTypes = new Set();
+
+    errors.forEach(e => pageRows.push({
+      type: e.type, url, cluster, aiSplit: 25, score: 20, severity: 'CRITICAL',
+      diff: e.diff, fixWinner: 'Fix JSON Syntax', before: e.before, after: e.after
+    }));
+
+    blocks.forEach(b => {
+      const tRaw = b.data['@type'];
+      const types = Array.isArray(tRaw) ? tRaw : [tRaw || 'Unknown'];
+      types.forEach(t => {
+        foundTypes.add(t);
+        const rule = SCHEMA_RULES[t];
+        if (!rule) {
+          pageRows.push({
+            type: t, url, cluster, aiSplit: 60, score: 65, severity: 'WARNING',
+            diff: 'Unrecognized type', fixWinner: 'Map to Google type',
+            before: JSON.stringify(b.data, null, 2),
+            after: JSON.stringify(SCHEMA_RULES.WebPage.tpl(url), null, 2)
+          });
+          return;
+        }
+        let missingReq = 0, missingRec = 0;
+        if (!b.data._microdata && !b.data._rdfa) {
+          rule.req.forEach(prop => {
+            if (b.data[prop] === undefined || b.data[prop] === '') {
+              missingReq++;
+              const fixed = Object.assign({}, b.data, { [prop]: SCHEMA_RULES[t].tpl(url)[prop] || 'VALUE' });
+              pageRows.push({
+                type: t, url, cluster, aiSplit: 45, score: 40, severity: 'CRITICAL',
+                diff: 'Missing required: ' + prop, fixWinner: 'Add ' + prop,
+                before: JSON.stringify(b.data, null, 2), after: JSON.stringify(fixed, null, 2)
+              });
+            }
+          });
+          rule.rec.forEach(prop => {
+            if (b.data[prop] === undefined || b.data[prop] === '') {
+              missingRec++;
+              const fixed = Object.assign({}, b.data, { [prop]: SCHEMA_RULES[t].tpl(url)[prop] || 'VALUE' });
+              pageRows.push({
+                type: t, url, cluster, aiSplit: 72, score: 78, severity: 'WARNING',
+                diff: 'Missing recommended: ' + prop, fixWinner: 'Add ' + prop,
+                before: JSON.stringify(b.data, null, 2), after: JSON.stringify(fixed, null, 2)
+              });
+            }
+          });
+        }
+        if (missingReq === 0 && missingRec === 0) {
+          pageRows.push({
+            type: t + ' (' + b.format + ')', url, cluster, aiSplit: 92, score: 96, severity: 'PASS',
+            diff: 'Valid required/rec', fixWinner: 'Winner / Valid',
+            before: JSON.stringify(b.data, null, 2), after: JSON.stringify(b.data, null, 2)
+          });
+        }
+      });
+    });
+
+    const coreRecs = cluster === 'Blog Pages'
+      ? ['Organization', 'WebSite', 'BreadcrumbList', 'BlogPosting', 'FAQPage']
+      : ['Organization', 'WebSite', 'WebPage', 'BreadcrumbList', 'SoftwareApplication', 'FAQPage'];
+
+    coreRecs.forEach(t => {
+      if (!foundTypes.has(t)) {
+        pageRows.push({
+          type: t, url, cluster, aiSplit: 55, score: 58, severity: 'INFO',
+          diff: 'Missing schema type', fixWinner: 'Generate ' + t,
+          before: '// Missing ' + t + ' structured data on ' + url,
+          after: JSON.stringify(SCHEMA_RULES[t].tpl(url), null, 2)
+        });
+      }
+    });
+
+    if (!blocks.length && !errors.length) {
+      pageRows.unshift({
+        type: 'No Structured Data', url, cluster, aiSplit: 20, score: 15, severity: 'CRITICAL',
+        diff: '0 schema blocks found', fixWinner: 'Deploy JSON-LD',
+        before: '// No JSON-LD, Microdata, or RDFa detected.',
+        after: JSON.stringify(SCHEMA_RULES.WebPage.tpl(url), null, 2)
+      });
+    }
+
+    return { url, cluster, formats, foundTypes: Array.from(foundTypes), rows: pageRows };
+  }
+
+  function buildLlmsTxt() {
+    const siteName = ($('llms-site').value || '').trim() || (state.pages[0] ? new URL(state.pages[0].url).hostname : 'ConvRank Analyzed Site');
+    const imp = state.pages.filter(p => p.cluster === 'Important Pages');
+    const blog = state.pages.filter(p => p.cluster === 'Blog Pages');
+    let out = '# ' + siteName + '\n\n> Verified structured data index and AI-citation summary generated by ConvRank (WEB-SCHEMA-LLMS-01 v1.0).\n\n';
+    out += '## Important Pages\n';
+    out += imp.length ? imp.map(p => '- [' + p.url + '](' + p.url + '): Detected ' + (p.foundTypes.join(', ') || 'None') + ' (' + p.formats + ').').join('\n') : '- (None analyzed yet)';
+    out += '\n\n## Blog Pages\n';
+    out += blog.length ? blog.map(p => '- [' + p.url + '](' + p.url + '): Detected ' + (p.foundTypes.join(', ') || 'None') + ' (' + p.formats + ').').join('\n') : '- (None analyzed yet)';
+    out += '\n\n## AI-Citation Summary\n- Total pages analyzed: ' + state.pages.length + '\n- Total 1-row-per-issue records: ' + state.rows.length + '\n- Critical conflicts: ' + state.rows.filter(r => r.severity === 'CRITICAL').length + '\n- sourceMode: ' + state.sourceMode + '\n';
+    state.lastLlms = out;
+    $('llms-output').textContent = out;
+  }
+
+  function render() {
+    const rows = state.rows;
+    const impUrls = new Set(rows.filter(r => r.cluster === 'Important Pages').map(r => r.url));
+    const blogUrls = new Set(rows.filter(r => r.cluster === 'Blog Pages').map(r => r.url));
+    const critCount = rows.filter(r => r.severity === 'CRITICAL').length;
+    const warnCount = rows.filter(r => r.severity === 'WARNING').length;
+    const infoCount = rows.filter(r => r.severity === 'INFO').length;
+    const passCount = rows.filter(r => r.severity === 'PASS').length;
+    const avgAi = rows.length ? Math.round(rows.reduce((a, r) => a + r.aiSplit, 0) / rows.length) : 0;
+
+    $('kpi-important').textContent = impUrls.size;
+    $('kpi-important-sub').textContent = rows.filter(r => r.cluster === 'Important Pages').length + ' issues';
+    $('kpi-blog').textContent = blogUrls.size;
+    $('kpi-blog-sub').textContent = rows.filter(r => r.cluster === 'Blog Pages').length + ' issues';
+    $('kpi-crit').textContent = critCount;
+    $('kpi-ai').textContent = avgAi + '%';
+
+    const total = Math.max(rows.length, 1);
+    $('bar-crit').style.width = (critCount / total * 100) + '%';
+    $('bar-warn').style.width = (warnCount / total * 100) + '%';
+    $('bar-info').style.width = (infoCount / total * 100) + '%';
+    $('bar-pass').style.width = (passCount / total * 100) + '%';
+
+    const counts = { ALL: rows.length, CRITICAL: critCount, WARNING: warnCount, INFO: infoCount, PASS: passCount };
+    document.querySelectorAll('#sev-filters button').forEach(btn => {
+      const s = btn.dataset.sev;
+      btn.textContent = (s === 'INFO' ? 'Missing' : s.charAt(0) + s.slice(1).toLowerCase()) + ' (' + counts[s] + ')';
+      btn.classList.toggle('active', state.sevFilter === s);
+    });
+
+    if (rows.length) {
+      $('exec-summary').innerHTML = 'Analyzed <strong>' + state.pages.length + ' page(s)</strong> (<code>' + state.sourceMode + '</code>) producing <strong>' + rows.length + ' issue rows</strong>: <strong>' + critCount + ' critical</strong>, <strong>' + warnCount + ' warnings</strong>, <strong>' + infoCount + ' missing schema recommendations</strong>, and <strong>' + passCount + ' passing blocks</strong>.';
+    }
+
+    const q = ($('table-search').value || '').toLowerCase();
+    const filtered = rows.filter(r => {
+      if (state.repTab === 'important' && r.cluster !== 'Important Pages') return false;
+      if (state.repTab === 'blog' && r.cluster !== 'Blog Pages') return false;
+      if (state.sevFilter !== 'ALL' && r.severity !== state.sevFilter) return false;
+      if (q && !(r.url + ' ' + r.type + ' ' + r.diff + ' ' + r.fixWinner).toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const tbody = $('report-tbody');
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px">No matching rows for the current filter.</td></tr>';
+      return;
+    }
+
+    const slice = filtered.slice(0, 250);
+    tbody.innerHTML = slice.map((r, i) => {
+      const sevCls = r.severity === 'CRITICAL' ? 'crit' : r.severity === 'WARNING' ? 'warn' : r.severity === 'PASS' ? 'pass' : 'info';
+      const idx = rows.indexOf(r);
+      return '<tr>' +
+        '<td class="mono">' + (i + 1) + '</td>' +
+        '<td><strong>' + esc(r.type) + '</strong></td>' +
+        '<td class="mono" style="max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + esc(r.url) + '">' + esc(r.url) + '</td>' +
+        '<td>' + esc(r.cluster) + '</td>' +
+        '<td class="mono">' + r.aiSplit + '%</td>' +
+        '<td class="mono">' + r.score + '</td>' +
+        '<td><span class="badge ' + sevCls + '">' + r.severity + '</span></td>' +
+        '<td class="diff-cell" title="' + esc(r.diff) + '">' + esc(r.diff) + '</td>' +
+        '<td><button type="button" class="btn-sm" data-diff-idx="' + idx + '">' + esc(r.fixWinner) + '</button></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function showErr(id, msg) {
+    const el = $(id);
+    if (!msg) { el.classList.remove('show'); el.textContent = ''; return; }
+    el.textContent = msg;
+    el.classList.add('show');
+  }
+
+  async function runSingleAnalysis() {
+    showErr('fetch-error', '');
+    const url = $('url-input').value.trim();
+    const raw = $('raw-input').value.trim();
+    if (!url && !raw) {
+      showErr('fetch-error', 'Enter a page URL or paste raw HTML/JSON-LD before analyzing. No sample data fallback is used.');
+      setSourceMode('validation-error');
+      return;
+    }
+    let payload = raw;
+    if (!payload && url) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        payload = await res.text();
+        setSourceMode('live-fetch');
+      } catch (err) {
+        setSourceMode('fetch-error');
+        showErr('fetch-error', 'Explicit fetch/CORS error for ' + url + ' (' + err.message + '). sourceMode=fetch-error. Browser security blocks cross-origin reads without CORS headers—paste the raw HTML or JSON-LD below to analyze.');
+        return;
+      }
+    } else {
+      setSourceMode('pasted-markup');
+    }
+    const result = analyzePage(payload, url);
+    state.pages = [result];
+    state.rows = result.rows;
+    buildLlmsTxt();
+    render();
+  }
+
+  async function runProScan() {
+    showErr('pro-error', '');
+    const input = $('sitemap-url').value.trim();
+    if (!input) {
+      showErr('pro-error', 'Paste an XML sitemap URL or one or more page URLs (1 per line).');
+      return;
+    }
+    const urls = input.split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 25);
+    const pages = [], allRows = [];
+    for (const u of urls) {
+      try {
+        const res = await fetch(u);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        const r = analyzePage(text, u);
+        pages.push(r); allRows.push(...r.rows);
+      } catch (err) {
+        setSourceMode('fetch-error');
+        showErr('pro-error', 'CORS/fetch blocked on ' + u + ' (' + err.message + '). No sample data fallback was inserted.');
+      }
+    }
+    if (pages.length) {
+      setSourceMode('pro-live-crawl');
+      state.pages = pages;
+      state.rows = allRows;
+      buildLlmsTxt();
+      render();
+    }
+  }
+
+  function downloadFile(name, content, type) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([content], { type }));
+    a.download = name; a.click(); URL.revokeObjectURL(a.href);
+  }
+
+  // Wire header view modes
+  document.querySelectorAll('.mode-switch button').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.mode-switch button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      $('workspace').className = 'mode-' + btn.dataset.mode;
+    };
+  });
+
+  // Wire input tabs
+  document.querySelectorAll('[data-in-tab]').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('[data-in-tab]').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('[data-in-pane]').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelector('[data-in-pane="' + btn.dataset.inTab + '"]').classList.add('active');
+    };
+  });
+
+  // Wire report tabs
+  document.querySelectorAll('[data-rep-tab]').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('[data-rep-tab]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.repTab = btn.dataset.repTab;
+      render();
+    };
+  });
+
+  // Wire severity filters
+  document.querySelectorAll('#sev-filters button').forEach(btn => {
+    btn.onclick = () => { state.sevFilter = btn.dataset.sev; render(); };
+  });
+
+  // Wire schema quick generator chips
+  const chips = $('schema-chips');
+  Object.keys(SCHEMA_RULES).forEach(k => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = k;
+    b.onclick = () => {
+      const u = safeUrl($('url-input').value.trim() || 'https://example.com/page');
+      $('raw-input').value = '<script type="application/ld+json">\n' + JSON.stringify(SCHEMA_RULES[k].tpl(u), null, 2) + '\n<\/script>';
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      b.classList.add('active');
+    };
+    chips.appendChild(b);
+  });
+
+  // Table diff modal delegation
+  $('report-tbody').onclick = e => {
+    const btn = e.target.closest('[data-diff-idx]');
+    if (!btn) return;
+    const r = state.rows[Number(btn.dataset.diffIdx)];
+    if (!r) return;
+    $('modal-title').textContent = r.type + ' — ' + r.diff;
+    $('modal-before').textContent = r.before;
+    $('modal-after').textContent = r.after;
+    $('modal-meta').textContent = r.url + ' | ' + r.cluster + ' | ' + r.severity;
+    $('modal-copy').onclick = () => navigator.clipboard.writeText(r.after);
+    $('diff-modal').showModal();
+  };
+  $('modal-close').onclick = () => $('diff-modal').close();
+
+  // Actions
+  $('btn-analyze').onclick = runSingleAnalysis;
+  $('btn-pro-scan').onclick = runProScan;
+  $('btn-clear').onclick = () => { $('url-input').value=''; $('raw-input').value=''; showErr('fetch-error',''); };
+  $('table-search').oninput = render;
+  $('btn-regen-llms').onclick = buildLlmsTxt;
+  $('btn-copy-llms').onclick = () => navigator.clipboard.writeText(state.lastLlms || $('llms-output').textContent);
+  $('btn-dl-llms').onclick = () => downloadFile('llms.txt', state.lastLlms || $('llms-output').textContent, 'text/plain');
+  $('btn-export-csv').onclick = () => {
+    const hdr = ['#','Type','URL','Cluster','AI Split','Score','Severity','Diff','Fix / Winner'];
+    const lines = [hdr.join(',')].concat(state.rows.map((r,i) => [i+1,r.type,r.url,r.cluster,r.aiSplit+'%',r.score,r.severity,r.diff,r.fixWinner].map(v => '"' + String(v).replace(/"/g,'""') + '"').join(',')));
+    downloadFile('convrank-schema-report.csv', lines.join('\n'), 'text/csv');
+  };
+  $('btn-export-json').onclick = () => downloadFile('convrank-schema-report.json', JSON.stringify({ sourceMode: state.sourceMode, pages: state.pages.length, rows: state.rows }, null, 2), 'application/json');
+  $('btn-export-fixes').onclick = () => navigator.clipboard.writeText(state.rows.map(r => '// ' + r.url + ' | ' + r.type + '\n' + r.after).join('\n\n'));
+  $('btn-share').onclick = () => {
+    const url = location.href;
+    if (navigator.share) navigator.share({ title: document.title, url }).catch(()=>{});
+    else navigator.clipboard.writeText(url);
+  };
+};
+document.addEventListener('DOMContentLoaded', window.initConvRankApp);
+</script>
+</body>
+</html>

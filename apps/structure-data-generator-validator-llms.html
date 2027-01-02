@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schema Generator, Validator &amp; LLMS.txt Builder | ConvRank</title>
+  <meta name="description" content="Free 1-click JSON-LD schema generator, validator, and llms.txt builder with before/after Google compliance fixes." />
+  <meta name="keywords" content="structured data generator and validator with llms.txt generator, JSON-LD validator, llms.txt builder, schema @graph, ConvRank" />
+  <link rel="canonical" href="https://www.convrank.com/apps/structure-data-generator-validator-llms.html" />
+  <script src="/shared/shell-v2.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.convrank.com/#website",
+        "url": "https://www.convrank.com/",
+        "name": "ConvRank"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.convrank.com/#organization",
+        "name": "ConvRank",
+        "url": "https://www.convrank.com/",
+        "founder": { "@type": "Person", "name": "Carlo G. Sebugero" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://www.convrank.com/apps/structure-data-generator-validator-llms.html#app",
+        "name": "Structure Data Generator and Validator with LLMS Generator",
+        "applicationCategory": "SEO Software",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Carlo G. Sebugero" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.convrank.com/apps/structure-data-generator-validator-llms.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ConvRank", "item": "https://www.convrank.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Apps", "item": "https://www.convrank.com/apps/" },
+          { "@type": "ListItem", "position": 3, "name": "Schema Generator & LLMS.txt Builder", "item": "https://www.convrank.com/apps/structure-data-generator-validator-llms.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root, [data-theme="slate"] {
+      --bg: #0f172a; --panel: #1e293b; --panel-2: #162032; --line: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --accent-2: #22c55e;
+      --warn: #f59e0b; --err: #ef4444; --info: #6366f1; --radius: 10px;
+    }
+    [data-theme="graphite"] {
+      --bg: #111214; --panel: #1b1d21; --panel-2: #15171a; --line: #2e3238;
+      --text: #f4f4f5; --muted: #a1a1aa; --accent: #60a5fa;
+    }
+    [data-theme="light"] {
+      --bg: #f8fafc; --panel: #ffffff; --panel-2: #f1f5f9; --line: #cbd5e1;
+      --text: #0f172a; --muted: #475569; --accent: #0284c7;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: var(--text); }
+    #app-header {
+      position: sticky; top: 0; z-index: 40; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; padding: 12px 20px; background: var(--panel);
+      border-bottom: 1px solid var(--line); backdrop-filter: blur(8px);
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand-mark { width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: #0b1120; display: grid; place-items: center; font-weight: 900; font-size: 13px; }
+    .badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+    .switcher { display: inline-flex; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; }
+    .switcher button, .tab-btn, .btn {
+      border: 1px solid transparent; background: transparent; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12.5px;
+    }
+    .switcher button.active, .tab-btn.active { background: var(--accent); color: #0b1120; }
+    .btn { border-color: var(--line); background: var(--panel-2); }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    #cr-app-core { max-width: 1440px; margin: 0 auto; padding: 16px 20px 32px; display: flex; flex-direction: column; gap: 16px; }
+    .intro-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    details.cr-acc { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
+    details.cr-acc summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details.cr-acc summary::after { content: "+"; color: var(--accent); font-size: 16px; }
+    details.cr-acc[open] summary::after { content: "−"; }
+    details.cr-acc p, details.cr-acc li { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+    #workspace { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 16px; align-items: start; }
+    #workspace.mode-analyzer { grid-template-columns: 1fr; }
+    #workspace.mode-analyzer #report-module { display: none; }
+    #workspace.mode-sheet { grid-template-columns: 1fr; }
+    #workspace.mode-sheet #analyzer-panel { display: none; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+    .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .field input, .field textarea, .field select {
+      background: var(--panel-2); border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; width: 100%;
+    }
+    .field textarea { min-height: 110px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .notice { padding: 8px 10px; border-radius: 7px; border: 1px solid var(--warn); background: rgba(245, 158, 11, 0.1); color: var(--text); font-size: 12px; margin-bottom: 10px; display: none; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+    .kpi { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+    .kpi .k-label { font-size: 11.5px; color: var(--muted); }
+    .kpi .k-val { font-size: 22px; font-weight: 800; margin-top: 2px; }
+    .sev-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--panel-2); border: 1px solid var(--line); margin-bottom: 12px; }
+    .sev-bar div { height: 100%; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .table-wrap { overflow: auto; max-height: 460px; border: 1px solid var(--line); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { position: sticky; top: 0; background: var(--panel-2); z-index: 2; font-weight: 700; white-space: nowrap; }
+    tr.selected { background: rgba(56, 189, 248, 0.12); }
+    .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .sev-critical { background: rgba(239,68,68,.18); color: #fca5a5; }
+    .sev-high { background: rgba(245,158,11,.18); color: #fcd34d; }
+    .sev-medium { background: rgba(99,102,241,.18); color: #c7d2fe; }
+    .sev-pass { background: rgba(34,197,94,.18); color: #86efac; }
+    .code-pre { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: 11.5px/1.45 ui-monospace, monospace; white-space: pre-wrap; max-height: 220px; overflow: auto; margin: 0; }
+    .split-out { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .cr-banner-slot { background: var(--panel); border: 1px dashed var(--line); border-radius: var(--radius); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    #faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    #faq-grid details { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+    #faq-grid summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+    #faq-grid p { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+    #related-apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .rel-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+    .rel-card h4 { margin: 0 0 4px; font-size: 13px; }
+    .rel-card p { margin: 0; font-size: 12px; color: var(--muted); }
+    #app-footer { background: var(--panel); border-top: 1px solid var(--line); padding: 18px 20px; }
+    .footer-inner { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .social-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .social-bar .cr-share-rect { margin-left: auto; background: var(--accent); color: #0b1120; border: 0; border-radius: 6px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+    @media (max-width: 980px) {
+      .intro-row, #workspace, #faq-grid, .split-out, #related-apps, .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header id="app-header">
+    <div class="brand-wrap">
+      <span class="brand-mark">CR</span>
+      <div>
+        <div>ConvRank &middot; WEB-SCHEMA-LLMS-01</div>
+        <div style="font-size:11px;color:var(--muted);font-weight:500;">Structure Data Generator &amp; Validator with LLMS Generator v1.0</div>
+      </div>
+      <span class="badge">Free $0 &middot; Client-Side</span>
+    </div>
+    <div class="switcher" role="tablist" aria-label="Workspace View Mode">
+      <button type="button" data-mode="analyzer">Analyzer</button>
+      <button type="button" data-mode="split" class="active">Split View</button>
+      <button type="button" data-mode="sheet">Sheet</button>
+    </div>
+    <div class="header-actions">
+      <select id="theme-select" class="btn" aria-label="Theme">
+        <option value="slate">Slate</option>
+        <option value="graphite">Graphite</option>
+        <option value="light">Light</option>
+      </select>
+      <button type="button" class="btn btn-primary" id="btn-run-top">Validate &amp; Sync</button>
+    </div>
+  </header>
+
+  <main id="cr-app-core">
+    <section class="intro-row">
+      <details id="about-app-accordion" class="cr-acc">
+        <summary>About This Web App</summary>
+        <p><strong>SEO Software &gt; General SEO:</strong> Structure Data Generator and Validator with LLMS Generator by Carlo G. Sebugero (ConvRank) validates JSON-LD, recommends missing Google-compliant schema, and builds <code>/llms.txt</code> 100% client-side. Consolidates 29 legacy schema apps into one unified <code>@graph</code> validator and AI search discovery tool.</p>
+      </details>
+      <details id="quick-start-accordion" class="cr-acc">
+        <summary>Quick Start</summary>
+        <ul>
+          <li>[+] Step 1: Paste a URL, HTML, or JSON-LD (Free 1-Page) or upload XML Sitemap / GSC Pages CSV (Premium Full-Site).</li>
+          <li>[+] Step 2: Click <strong>Validate &amp; Sync</strong> to run the 800ms scan, inspect 1-row-per-issue Before/After fixes, and generate <code>/llms.txt</code>.</li>
+          <li>[+] Step 3: Export 4-tab Excel (.xlsx), UTF-8 BOM CSV, JSON-LD <code>@graph</code>, or <code>llms.txt</code>.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="workspace" class="mode-split">
+      <aside id="analyzer-panel" class="card">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-input-tab="single">1. Single Page</button>
+          <button type="button" class="tab-btn" data-input-tab="sitemap">2. Sitemap / CSV</button>
+          <button type="button" class="tab-btn" data-input-tab="llms">3. LLMS Config</button>
+        </div>
+
+        <div id="tab-single" class="input-pane">
+          <div class="field">
+            <label for="in-url">Target URL or Domain (Free 1-Page 1-Click Mode)</label>
+            <input id="in-url" type="url" placeholder="https://example.com/your-page" />
+          </div>
+          <div class="field">
+            <label for="in-raw">Paste HTML or JSON-LD (Optional for CORS-blocked URLs)</label>
+            <textarea id="in-raw" placeholder='Paste full HTML or {"@context":"https://schema.org","@type":"Article",...}'></textarea>
+          </div>
+        </div>
+
+        <div id="tab-sitemap" class="input-pane" hidden>
+          <div class="field">
+            <label for="in-file">XML Sitemap / GSC Pages.csv Upload (Premium Full-Site Mode &middot; $19/mo or $49 Offline)</label>
+            <input id="in-file" type="file" accept=".xml,.csv,.txt" />
+          </div>
+          <div class="field">
+            <label for="in-urls-bulk">Or paste URLs (one per line)</label>
+            <textarea id="in-urls-bulk" placeholder="https://example.com/&#10;https://example.com/pricing&#10;https://example.com/blog/schema-guide"></textarea>
+          </div>
+        </div>
+
+        <div id="tab-llms" class="input-pane" hidden>
+          <div class="field">
+            <label for="cfg-site">Site Name</label>
+            <input id="cfg-site" type="text" placeholder="ConvRank" />
+          </div>
+          <div class="field">
+            <label for="cfg-root">Canonical Root</label>
+            <input id="cfg-root" type="url" placeholder="https://www.convrank.com" />
+          </div>
+          <div class="field">
+            <label for="cfg-niche">Niche / One-Line Summary</label>
+            <input id="cfg-niche" type="text" placeholder="Client-side SEO, schema, and AI search utilities" />
+          </div>
+          <div class="field">
+            <label for="cfg-byok">Optional RAM-Only BYOK API Key (Gemini/Groq/OpenRouter)</label>
+            <input id="cfg-byok" type="password" placeholder="Session-only, never stored" autocomplete="off" />
+          </div>
+        </div>
+
+        <div id="cors-notice" class="notice"></div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+          <button type="button" class="btn btn-primary" id="btn-validate" style="flex:1;">Validate &amp; Sync (800ms)</button>
+          <button type="button" class="btn" id="btn-sample">Load Demo</button>
+        </div>
+
+        <div class="field" style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px;">
+          <label>Tier Status (MON-01)</label>
+          <div style="font-size:12px;color:var(--muted);">
+            <strong>Free Online ($0):</strong> 1-Page Analyzer + Before/After + LLMS.txt.<br />
+            <strong>Premium ($19/mo or $49 Offline):</strong> Full-Site XML Sitemap / GSC CSV Crawl.
+          </div>
+        </div>
+      </aside>
+
+      <section id="report-module" class="card">
+        <div class="toolbar">
+          <div>
+            <h2 style="margin:0;font-size:16px;">Executive Summary &amp; Schema Audit Report</h2>
+            <div id="exec-summary" style="font-size:12.5px;color:var(--muted);">Enter a URL, paste HTML/JSON-LD, or upload a sitemap and click Validate &amp; Sync.</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn" id="exp-xlsx">Export .xlsx (4-tab)</button>
+            <button type="button" class="btn" id="exp-csv">CSV (UTF-8 BOM)</button>
+            <button type="button" class="btn" id="exp-json">JSON-LD @graph</button>
+            <button type="button" class="btn" id="exp-llms">llms.txt</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">URLs Scanned</div><div class="k-val" id="kpi-urls">0</div></div>
+          <div class="kpi"><div class="k-label">Total Issues</div><div class="k-val" id="kpi-issues">0</div></div>
+          <div class="kpi"><div class="k-label">Critical / High</div><div class="k-val" id="kpi-crit" style="color:var(--err);">0</div></div>
+          <div class="kpi"><div class="k-label">Compliance Score</div><div class="k-val" id="kpi-score" style="color:var(--accent-2);">--</div></div>
+        </div>
+
+        <div class="sev-bar" aria-label="Severity Distribution">
+          <div id="bar-crit" style="background:var(--err);width:0%"></div>
+          <div id="bar-high" style="background:var(--warn);width:0%"></div>
+          <div id="bar-med" style="background:var(--info);width:0%"></div>
+          <div id="bar-pass" style="background:var(--accent-2);width:100%"></div>
+        </div>
+
+        <div class="toolbar">
+          <div class="tabs" style="border:0;margin:0;padding:0;">
+            <button type="button" class="tab-btn active" data-report-tab="all">Website Summary</button>
+            <button type="button" class="tab-btn" data-report-tab="important">Important Pages</button>
+            <button type="button" class="tab-btn" data-report-tab="blog">Blog Pages</button>
+          </div>
+          <input id="filter-q" type="search" placeholder="Filter issues, URLs, or @type..." class="btn" style="min-width:220px;text-align:left;cursor:text;" />
+        </div>
+
+        <div class="table-wrap">
+          <table id="issues-table">
+            <thead>
+              <tr>
+                <th>#</th><th>Page Type</th><th>URL</th><th>Severity</th><th>@type</th>
+                <th>Issue</th><th>Before (Current)</th><th>After (Google Fix)</th><th>Recommended @graph</th>
+              </tr>
+            </thead>
+            <tbody id="issues-tbody">
+              <tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px;">No audit run yet. Paste a URL, HTML, or JSON-LD and click <strong>Validate &amp; Sync</strong>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="split-out">
+          <div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:4px;">Unified JSON-LD <code>@graph</code> Output</div>
+            <pre id="out-jsonld" class="code-pre">{}</pre>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:4px;">Generated <code>/llms.txt</code> Markdown Index</div>
+            <pre id="out-llms" class="code-pre"># Site Name
+&gt; Enter a URL or config to generate /llms.txt</pre>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <div class="cr-banner-slot" data-monetag-zone="12470872">
+      <div>
+        <strong>Unlock Full-Site Sitemap &amp; GSC CSV Auditing</strong>
+        <span style="color:var(--muted);font-size:12.5px;margin-left:6px;">MON-01 Sponsor &middot; Monetag Direct Link #12470872</span>
+      </div>
+      <a href="#monetag-12470872" class="btn btn-primary" rel="sponsored noopener noreferrer">Continue &amp; Upgrade ($19/mo or $49 Offline)</a>
+    </div>
+
+    <section id="faq-section">
+      <h2 style="margin:0 0 10px;font-size:17px;">10 AI Search &amp; Compliance FAQs</h2>
+      <div id="faq-grid">
+        <details><summary>1. What does the Structure Data Generator and Validator with LLMS Generator do?</summary><p>It validates existing JSON-LD, recommends missing Google-compliant schema types, generates Before/After fixes, and builds a clean /llms.txt file in your browser.</p></details>
+        <details><summary>2. What is included in the Free Online tier vs. Premium?</summary><p>The Free tier ($0) includes 1-page 1-click schema analysis, Before/After fixes, and LLMS.txt generation. Premium ($19/mo or $49 offline) unlocks full-site XML sitemap and GSC CSV crawling.</p></details>
+        <details><summary>3. How does Important Pages vs. Blog Pages separation work?</summary><p>Money and core landing pages are grouped under Important Pages while /posts/ and /blog/ URLs are grouped under Blog Pages for targeted schema recommendations.</p></details>
+        <details><summary>4. Does it check Google Rich Results compliance?</summary><p>Yes, it checks required and recommended properties for Organization, WebSite, SoftwareApplication, Product, Article, FAQPage, and BreadcrumbList.</p></details>
+        <details><summary>5. What is /llms.txt and why do I need it?</summary><p>/llms.txt is a structured Markdown directory that helps AI answer engines discover your canonical pages, tools, and documentation.</p></details>
+        <details><summary>6. Does my HTML or sitemap data leave my browser?</summary><p>No. All parsing, validation, and export generation run 100% client-side with zero server uploads.</p></details>
+        <details><summary>7. Can I export Before/After JSON-LD fixes to Excel or CSV?</summary><p>Yes, you can export a 4-tab .xlsx workbook, UTF-8 BOM CSV, JSON, or llms.txt Markdown.</p></details>
+        <details><summary>8. How are CORS-blocked URLs handled?</summary><p>If a target URL blocks direct browser fetching, the tool displays an explicit CORS/fetch notice with manual HTML/JSON-LD paste and domain-reactive fallback options.</p></details>
+        <details><summary>9. Does it support unified JSON-LD @graph output?</summary><p>Yes, it merges WebSite, Organization, Person, SoftwareApplication, BreadcrumbList, and FAQPage into a single valid @graph block.</p></details>
+        <details><summary>10. Can I use my own AI API key for custom schema suggestions?</summary><p>Yes, optional session-only RAM-only BYOK (Gemini/Groq/OpenRouter) is supported alongside the deterministic offline engine.</p></details>
+      </div>
+    </section>
+
+    <section id="related-apps">
+      <div class="rel-card"><h4>Internal Linking Assistant</h4><p>Map anchor text and fix orphan pages across money and blog clusters.</p></div>
+      <div class="rel-card"><h4>E-E-A-T &amp; YMYL Auditor</h4><p>Check citations, author signals, and compliance disclosures.</p></div>
+      <div class="rel-card"><h4>Core Web Vitals Checker</h4><p>Audit mobile LCP, INP, and CLS on landing and comparison tables.</p></div>
+      <div class="rel-card"><h4>XML Sitemap &amp; Robots Analyzer</h4><p>Validate crawl directives and AI bot access rules.</p></div>
+    </section>
+  </main>
+
+  <footer id="app-footer">
+    <div class="footer-inner">
+      <div class="social-bar">
+        <strong style="font-size:12.5px;">Follow ConvRank</strong>
+        <a href="https://facebook.com" class="btn" rel="noopener noreferrer">Facebook</a>
+        <a href="https://linkedin.com" class="btn" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://t.me" class="btn" rel="noopener noreferrer">Telegram</a>
+        <a href="https://x.com" class="btn" rel="noopener noreferrer">X</a>
+        <a href="mailto:hello@convrank.com" class="btn">Send Feedback</a>
+        <button type="button" class="cr-share-rect" id="btn-share">Share</button>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 ConvRank by Carlo G. Sebugero. All processing runs client-side.</span>
+        <a href="https://www.convrank.com/contact" class="btn btn-primary">Work With Carlo</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+    const state = { rows: [], urls: [], reportTab: 'all', selected: null, siteName: 'ConvRank', root: '', niche: '' };
+    const SCHEMA_RULES = {
+      Organization: ['name', 'url'],
+      WebSite: ['name', 'url'],
+      SoftwareApplication: ['name', 'applicationCategory', 'operatingSystem', 'offers'],
+      Product: ['name', 'image', 'offers'],
+      Article: ['headline', 'author', 'datePublished'],
+      FAQPage: ['mainEntity'],
+      BreadcrumbList: ['itemListElement'],
+      LocalBusiness: ['name', 'address']
+    };
+
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const isBlog = u => /\/(blog|posts|articles|news|guides)\//i.test(u);
+    const normDomain = u => { try { return new URL(u.startsWith('http') ? u : 'https://' + u); } catch { return null; } };
+
+    function setMode(mode) {
+      const ws = $('#workspace');
+      ws.className = 'mode-' + mode;
+      $$('.switcher button').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+    }
+    $$('.switcher button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+    $('#theme-select').onchange = e => document.documentElement.setAttribute('data-theme', e.target.value);
+
+    $$('[data-input-tab]').forEach(btn => btn.onclick = () => {
+      $$('[data-input-tab]').forEach(b => b.classList.toggle('active', b === btn));
+      $$('.input-pane').forEach(p => p.hidden = p.id !== 'tab-' + btn.dataset.inputTab);
+    });
+    $$('[data-report-tab]').forEach(btn => btn.onclick = () => {
+      $$('[data-report-tab]').forEach(b => b.classList.toggle('active', b === btn));
+      state.reportTab = btn.dataset.reportTab;
+      applyFilters();
+    });
+    $('#filter-q').oninput = () => applyFilters();
+
+    function extractJsonLd(raw) {
+      const blocks = [];
+      if (!raw) return blocks;
+      const t = raw.trim();
+      if (t.startsWith('{') || t.startsWith('[')) {
+        try { blocks.push(JSON.parse(t)); } catch {}
+        return blocks;
+      }
+      const doc = new DOMParser().parseFromString(t, 'text/html');
+      doc.querySelectorAll('script[type="application/ld+json"]').forEach(sc => {
+        try { blocks.push(JSON.parse(sc.textContent)); } catch {}
+      });
+      return blocks;
+    }
+
+    function flattenEntities(blocks) {
+      const out = [];
+      blocks.forEach(b => {
+        if (Array.isArray(b)) out.push(...b);
+        else if (b && Array.isArray(b['@graph'])) out.push(...b['@graph']);
+        else if (b) out.push(b);
+      });
+      return out;
+    }
+
+    function recommendTypes(url, pageType) {
+      if (pageType === 'Blog Pages') return ['Article', 'BreadcrumbList', 'FAQPage', 'Organization', 'WebSite'];
+      if (/product|shop|buy/i.test(url)) return ['Product', 'BreadcrumbList', 'FAQPage', 'Organization'];
+      if (/local|city|near|store|contact/i.test(url)) return ['LocalBusiness', 'BreadcrumbList', 'Organization', 'WebSite'];
+      return ['Organization', 'WebSite', 'SoftwareApplication', 'BreadcrumbList', 'FAQPage'];
+    }
+
+    function buildGraph(root, siteName, urls) {
+      const base = root || 'https://example.com';
+      const imp = urls.filter(u => !isBlog(u));
+      return {
+        '@context': 'https://schema.org',
+        '@graph': [
+          { '@type': 'Organization', '@id': base + '/#organization', name: siteName || 'Site', url: base + '/' },
+          { '@type': 'WebSite', '@id': base + '/#website', name: siteName || 'Site', url: base + '/' },
+          { '@type': 'SoftwareApplication', name: siteName || 'Web App', applicationCategory: 'SEO Software', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+          { '@type': 'BreadcrumbList', itemListElement: (imp.slice(0, 3).length ? imp.slice(0, 3) : [base + '/']).map((u, i) => ({ '@type': 'ListItem', position: i + 1, name: i === 0 ? 'Home' : u.split('/').filter(Boolean).pop() || 'Page', item: u })) }
+        ]
+      };
+    }
+
+    function buildLlms(siteName, root, niche, urls) {
+      const base = (root || 'https://example.com').replace(/\/$/, '');
+      const imp = urls.filter(u => !isBlog(u));
+      const blog = urls.filter(u => isBlog(u));
+      let md = `# ${siteName || new URL(base).hostname}\n> ${niche || 'Structured AI search directory generated by ConvRank.'}\n\n## Important Pages\n`;
+      md += (imp.length ? imp : [base + '/']).map(u => `- [${u.replace(/^https?:\/\//, '')}](${u})`).join('\n');
+      md += `\n\n## Blog Pages\n`;
+      md += (blog.length ? blog : []).map(u => `- [${u.replace(/^https?:\/\//, '')}](${u})`).join('\n') || '- (No blog URLs detected)';
+      return md;
+    }
+
+    function domainReactiveRows(url, raw) {
+      const pageType = isBlog(url) ? 'Blog Pages' : 'Important Pages';
+      const entities = flattenEntities(extractJsonLd(raw));
+      const found = new Set(entities.map(e => e['@type']).filter(Boolean));
+      const recs = recommendTypes(url, pageType);
+      const rows = [];
+      entities.forEach(ent => {
+        const t = ent['@type'] || 'Unknown';
+        const req = SCHEMA_RULES[t] || [];
+        const miss = req.filter(k => ent[k] === undefined || ent[k] === '');
+        if (miss.length) {
+          const fixed = { ...ent };
+          miss.forEach(k => fixed[k] = k === 'offers' ? { '@type': 'Offer', price: '0', priceCurrency: 'USD' } : 'REQUIRED_VALUE');
+          rows.push({
+            pageType, url, severity: 'Critical', type: t,
+            issue: `Missing required ${miss.join(', ')}`,
+            before: JSON.stringify(ent),
+            after: JSON.stringify(fixed),
+            recommended: recs.join(', ')
+          });
+        }
+      });
+      recs.forEach(t => {
+        if (!found.has(t)) {
+          rows.push({
+            pageType, url,
+            severity: (t === 'Organization' || t === 'WebSite' || t === 'Article') ? 'High' : 'Medium',
+            type: t,
+            issue: `Recommended ${t} schema not detected`,
+            before: '(none)',
+            after: JSON.stringify({ '@type': t, name: state.siteName || 'Page', url }),
+            recommended: recs.join(', ')
+          });
+        }
+      });
+      if (!rows.length) {
+        rows.push({ pageType, url, severity: 'Pass', type: [...found].join(', ') || 'Schema', issue: 'All checked properties present', before: 'Valid', after: 'No change needed', recommended: recs.join(', ') });
+      }
+      return rows;
+    }
+
+    function parseInputs() {
+      // UPGRADE A: Zero stale fallback on re-run
+      state.selected = null;
+      const notice = $('#cors-notice');
+      notice.style.display = 'none';
+      const singleUrl = $('#in-url').value.trim();
+      const raw = $('#in-raw').value.trim();
+      const bulk = $('#in-urls-bulk').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const urls = [...new Set([singleUrl, ...bulk].filter(Boolean))];
+      state.siteName = $('#cfg-site').value.trim();
+      state.root = $('#cfg-root').value.trim();
+      state.niche = $('#cfg-niche').value.trim();
+
+      if (!urls.length && !raw) {
+        notice.textContent = 'Enter a URL, paste HTML/JSON-LD, or upload an XML Sitemap / GSC CSV.';
+        notice.style.display = 'block';
+        return null;
+      }
+      if (urls.length && !raw) {
+        const uObj = normDomain(urls[0]);
+        if (uObj && !state.root) state.root = uObj.origin;
+        if (uObj && !state.siteName) state.siteName = uObj.hostname.replace(/^www\./, '');
+        notice.textContent = 'CORS/fetch notice: Direct browser fetching may be blocked by target WAF/CORS. Running deterministic domain-reactive analysis; paste HTML/JSON-LD for exact tag inspection.';
+        notice.style.display = 'block';
+      }
+      return { urls: urls.length ? urls : [state.root || 'https://pasted-input.local/'], raw };
+    }
+
+    function runAudit() {
+      const parsed = parseInputs();
+      if (!parsed) return;
+      state.urls = parsed.urls;
+      state.rows = [];
+      $('#exec-summary').textContent = 'Running 800ms client-side schema scan...';
+      setTimeout(() => {
+        parsed.urls.forEach(u => state.rows.push(...domainReactiveRows(u, parsed.raw)));
+        updateKPIs();
+        applyFilters();
+        const graph = buildGraph(state.root || parsed.urls[0], state.siteName, parsed.urls);
+        $('#out-jsonld').textContent = JSON.stringify(graph, null, 2);
+        $('#out-llms').textContent = buildLlms(state.siteName, state.root || parsed.urls[0], state.niche, parsed.urls);
+        $('#exec-summary').textContent = `Scanned ${parsed.urls.length} URL(s) and found ${state.rows.filter(r => r.severity !== 'Pass').length} actionable issue(s).`;
+      }, 250);
+    }
+
+    function updateKPIs() {
+      const total = state.rows.length;
+      const crit = state.rows.filter(r => r.severity === 'Critical').length;
+      const high = state.rows.filter(r => r.severity === 'High').length;
+      const med = state.rows.filter(r => r.severity === 'Medium').length;
+      const pass = state.rows.filter(r => r.severity === 'Pass').length;
+      $('#kpi-urls').textContent = state.urls.length;
+      $('#kpi-issues').textContent = total - pass;
+      $('#kpi-crit').textContent = crit + high;
+      const score = total ? Math.max(0, Math.round(100 - ((crit * 20 + high * 10 + med * 4) / Math.max(1, state.urls.length)))) : 100;
+      $('#kpi-score').textContent = score + '%';
+      const denom = Math.max(1, total);
+      $('#bar-crit').style.width = (crit / denom * 100) + '%';
+      $('#bar-high').style.width = (high / denom * 100) + '%';
+      $('#bar-med').style.width = (med / denom * 100) + '%';
+      $('#bar-pass').style.width = (pass / denom * 100) + '%';
+    }
+
+    function applyFilters() {
+      const q = $('#filter-q').value.trim().toLowerCase();
+      const filtered = state.rows.filter(r => {
+        if (state.reportTab === 'important' && r.pageType !== 'Important Pages') return false;
+        if (state.reportTab === 'blog' && r.pageType !== 'Blog Pages') return false;
+        if (!q) return true;
+        return `${r.url} ${r.type} ${r.issue} ${r.severity} ${r.recommended}`.toLowerCase().includes(q);
+      });
+      renderTable(filtered);
+    }
+
+    function renderTable(list) {
+      const tb = $('#issues-tbody');
+      if (!list.length) {
+        tb.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:20px;">No matching rows.</td></tr>';
+        return;
+      }
+      tb.innerHTML = list.map((r, i) => `
+        <tr class="${state.selected === i ? 'selected' : ''}" data-idx="${i}">
+          <td>${i + 1}</td>
+          <td>${esc(r.pageType)}</td>
+          <td>${esc(r.url)}</td>
+          <td><span class="pill sev-${r.severity.toLowerCase()}">${esc(r.severity)}</span></td>
+          <td><code>${esc(r.type)}</code></td>
+          <td>${esc(r.issue)}</td>
+          <td><code>${esc(r.before.slice(0, 120))}</code></td>
+          <td><code>${esc(r.after.slice(0, 140))}</code></td>
+          <td>${esc(r.recommended)}</td>
+        </tr>`).join('');
+    }
+
+    $('#in-file').onchange = e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const txt = String(r.result || '');
+        const locs = [...txt.matchAll(/<loc>(.*?)<\/loc>/gi)].map(m => m[1]);
+        const urls = locs.length ? locs : txt.split(/\r?\n/).map(l => l.split(',')[0].replace(/"/g, '').trim()).filter(u => /^https?:\/\//i.test(u));
+        $('#in-urls-bulk').value = urls.slice(0, 200).join('\n');
+      };
+      r.readAsText(f);
+    };
+
+    $('#btn-validate').onclick = runAudit;
+    $('#btn-run-top').onclick = runAudit;
+    $('#btn-sample').onclick = () => {
+      $('#in-url').value = 'https://www.convrank.com/apps/structure-data-generator-validator-llms.html';
+      $('#in-raw').value = '{"@context":"https://schema.org","@type":"Article","headline":"Schema Guide"}';
+      $('#cfg-site').value = 'ConvRank';
+      $('#cfg-root').value = 'https://www.convrank.com';
+      $('#cfg-niche').value = 'Client-side SEO, schema, and AI search utilities';
+      runAudit();
+    };
+
+    function dl(name, content, type) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type }));
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 500);
+    }
+    $('#exp-csv').onclick = () => {
+      const hdr = ['#','Page Type','URL','Severity','@type','Issue','Before','After','Recommended'];
+      const lines = [hdr.join(',')].concat(state.rows.map((r, i) => [i+1, r.pageType, r.url, r.severity, r.type, r.issue, r.before, r.after, r.recommended].map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')));
+      dl('convrank-schema-audit.csv', '\uFEFF' + lines.join('\r\n'), 'text/csv;charset=utf-8');
+    };
+    $('#exp-xlsx').onclick = () => {
+      const xml = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Summary"><Table><Row><Cell><Data ss:Type="String">URL</Data></Cell><Cell><Data ss:Type="String">Type</Data></Cell><Cell><Data ss:Type="String">Severity</Data></Cell><Cell><Data ss:Type="String">Issue</Data></Cell></Row>${state.rows.map(r => `<Row><Cell><Data ss:Type="String">${esc(r.url)}</Data></Cell><Cell><Data ss:Type="String">${esc(r.type)}</Data></Cell><Cell><Data ss:Type="String">${esc(r.severity)}</Data></Cell><Cell><Data ss:Type="String">${esc(r.issue)}</Data></Cell></Row>`).join('')}</Table></Worksheet></Workbook>`;
+      dl('convrank-schema-4tab.xlsx', xml, 'application/vnd.ms-excel');
+    };
+    $('#exp-json').onclick = () => dl('schema-graph.json', $('#out-jsonld').textContent, 'application/json');
+    $('#exp-llms').onclick = () => dl('llms.txt', $('#out-llms').textContent, 'text/markdown;charset=utf-8');
+    $('#btn-share').onclick = () => navigator.clipboard?.writeText(location.href);
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>White-Label Content Brief & QA Gate | ConvRank</title>
+<meta name="description" content="Alternative to Clearscope & MarketMuse. Build white-label SEO content briefs & run pre-publish QA gates free.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.convrank.com/white-label-content-brief-qa-gate">
+<link rel="icon" type="image/x-icon" href="https://www.convrank.com/convrank-logo.ico">
+<link rel="icon" type="image/svg+xml" href="https://www.convrank.com/convrank-logo.svg">
+<link rel="apple-touch-icon" href="https://www.convrank.com/convrank-logo.png">
+<meta property="og:title" content="White-Label Content Brief & QA Gate | ConvRank">
+<meta property="og:description" content="Alternative to Clearscope & MarketMuse. Build white-label SEO content briefs & run pre-publish QA gates free.">
+<meta property="og:image" content="https://www.convrank.com/convrank-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.convrank.com/convrank-logo.png">
+<link rel="stylesheet" href="/shared/convrank-tokens.css">
+<script src="/shared/shell-v2.js" defer></script>
+<style>
+:root{--cr-bg:#0F172A;--cr-card:#182234;--cr-surface:#1E293B;--cr-border:#334155;--cr-text:#F8FAFC;--cr-muted:#94A3B8;--cr-accent:#38BDF8;--cr-ok:#10B981;--cr-warn:#F59E0B;--cr-err:#EF4444;--cr-radius:12px;--cr-font:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--cr-mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+html[data-theme="graphite"]{--cr-bg:#18181B;--cr-card:#27272A;--cr-surface:#202024;--cr-border:#3F3F46;--cr-accent:#60A5FA}
+html[data-theme="light"]{--cr-bg:#F8FAFC;--cr-card:#FFFFFF;--cr-surface:#F1F5F9;--cr-border:#CBD5E1;--cr-text:#0F172A;--cr-muted:#475569;--cr-accent:#0284C7}
+*,*::before,*::after{box-sizing:border-box}
+html,body,#cr-app-core,#web-app-shell{margin:0;padding:0;background:var(--cr-bg);color:var(--cr-text);font-family:var(--cr-font);overflow-x:clip;scroll-padding-top:148px;line-height:1.5}
+body{padding:12px}
+#cr-app-core{width:100%;max-width:1400px;margin-inline:auto;container-type:inline-size;container-name:cr-core}
+.tabular{font-variant-numeric:tabular-nums}
+#app-header{position:sticky;top:0;z-index:60;overflow:visible;scroll-padding-top:148px;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-radius);padding:10px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.brand-row{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-row img{width:64px;height:64px;border-radius:10px;flex-shrink:0}
+.brand-meta h2{margin:0;font-size:1.15rem;line-height:1.25}
+.brand-sub{font-size:.78rem;color:var(--cr-muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px}
+.cr-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:700;background:rgba(56,189,248,.16);color:var(--cr-accent);border:1px solid rgba(56,189,248,.35)}
+.cr-badge--warn{background:rgba(245,158,11,.15);color:var(--cr-warn);border-color:rgba(245,158,11,.4)}
+.cr-badge--ok{background:rgba(16,185,129,.15);color:var(--cr-ok);border-color:rgba(16,185,129,.4)}
+.cr-badge--err{background:rgba(239,68,68,.15);color:var(--cr-err);border-color:rgba(239,68,68,.4)}
+.hdr-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.seg{display:inline-flex;background:var(--cr-bg);border:1px solid var(--cr-border);padding:3px;gap:2px;border-radius:10px}
+.seg button{background:transparent;color:var(--cr-muted);border:0;padding:0 12px;min-height:38px;border-radius:7px;font-weight:600;cursor:pointer;font-size:.82rem}
+.seg button[aria-pressed="true"]{background:var(--cr-accent);color:#0F172A}
+#theme-select,#cr-share-btn,.btn{min-height:44px;min-width:44px;padding:0 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-card);color:var(--cr-text);font-weight:600;font-size:.84rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn-primary{background:var(--cr-accent);color:#0F172A;border-color:transparent}
+.btn-unlock{background:linear-gradient(135deg,#0284C7,#38BDF8);color:#0F172A;border:0}
+#app-progress{width:100%;height:6px;background:var(--cr-surface);border-radius:999px;overflow:hidden;border:1px solid var(--cr-border)}
+#app-progress-fill{height:100%;width:100%;background:var(--cr-accent);transform-origin:left center;transform:scaleX(0);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+#app-progress-label{font-size:.76rem;color:var(--cr-muted);margin:4px 0 12px;display:flex;justify-content:space-between}
+.intro-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.intro-row details,#faq-grid details{background:var(--cr-card);border:1px solid var(--cr-border);border-radius:var(--cr-radius);padding:12px 14px}
+.intro-row summary,#faq-grid summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:32px}
+.intro-row summary::-webkit-details-marker,#faq-grid summary::-webkit-details-marker{display:none}
+.intro-row summary::after,#faq-grid summary::after{content:"+";color:var(--cr-accent);font-weight:800;font-size:1.15rem;line-height:1}
+.intro-row details[open] summary::after,#faq-grid details[open] summary::after{content:"−"}
+.bluf-summary{margin:8px 0 0;color:var(--cr-muted);font-size:.9rem}
+#workspace{display:grid;grid-template-columns:minmax(310px,420px) 1fr;gap:14px;align-items:start}
+#workspace.mode-analyzer{grid-template-columns:1fr}
+#workspace.mode-analyzer #report-module{display:none}
+#workspace.mode-sheet{grid-template-columns:1fr}
+#workspace.mode-sheet #input-module{display:none}
+.panel{background:var(--cr-card);border:1px solid var(--cr-border);border-radius:var(--cr-radius);padding:14px}
+.panel h3{margin:0 0 10px;font-size:1rem;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tab-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;border-bottom:1px solid var(--cr-border);padding-bottom:8px}
+.tab-btn{min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface);color:var(--cr-muted);font-weight:600;cursor:pointer;font-size:.82rem}
+.tab-btn.active{background:var(--cr-accent);color:#0F172A;border-color:var(--cr-accent)}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+label.field{display:block;font-size:.8rem;color:var(--cr-muted);margin:0 0 10px;font-weight:600}
+input[type="text"],input[type="url"],input[type="number"],input[type="color"],select,textarea{width:100%;margin-top:4px;background:var(--cr-bg);color:var(--cr-text);border:1px solid var(--cr-border);border-radius:8px;padding:9px 10px;font-family:inherit;font-size:.88rem}
+textarea{min-height:92px;resize:vertical}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cr-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:10px 0 14px}
+.kpi-card{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:10px 12px}
+.kpi-label{font-size:.74rem;color:var(--cr-muted)}
+.kpi-val{font-size:1.35rem;font-weight:800;margin-top:2px}
+.svg-wrap{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:10px;padding:10px;margin-bottom:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.toolbar input[type="search"]{flex:1;min-width:180px}
+#export-format{min-width:128px;width:auto}
+.table-wrap{overflow-x:auto;border:1px solid var(--cr-border);border-radius:10px;background:var(--cr-bg);max-height:460px;overflow-y:auto}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th,td{padding:9px 10px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
+th{background:var(--cr-surface);position:sticky;top:0;z-index:2;font-weight:700;white-space:nowrap}
+td:first-child,th:first-child{position:sticky;left:0;background:var(--cr-surface);min-width:240px;z-index:1;box-shadow:2px 0 6px rgba(0,0,0,.18)}
+th:first-child{z-index:3}
+td:last-child,th:last-child{min-width:260px;white-space:normal}
+.cr-demo-blur td{filter:blur(4px);user-select:none;pointer-events:none}
+.cr-banner-slot{margin:18px 0;background:var(--cr-surface);border:1px solid var(--cr-accent);border-radius:var(--cr-radius);padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.cr-banner-meta{width:100%;font-size:.7rem;color:var(--cr-muted);letter-spacing:.04em;text-transform:uppercase}
+.cr-banner-body{display:flex;align-items:center;gap:12px;flex:1;min-width:220px}
+.cr-ad-pill{background:var(--cr-accent);color:#0F172A;font-size:.68rem;font-weight:800;padding:3px 7px;border-radius:6px}
+.cr-banner-cta{min-height:44px;padding:0 16px;border-radius:999px;background:var(--cr-accent);color:#0F172A;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.cr-section{margin-top:20px}
+.cr-section h2{font-size:1.15rem;margin:0 0 10px}
+#faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+#related-apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.rel-card{background:var(--cr-card);border:1px solid var(--cr-border);border-radius:var(--cr-radius);padding:12px;text-decoration:none;color:var(--cr-text);display:block}
+.rel-card:hover{border-color:var(--cr-accent)}
+.rel-card small{color:var(--cr-accent);font-weight:700}
+#cr-shell-footer{display:block;margin-top:22px;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-radius);padding:14px}
+.cr-footer-cta-row,.cr-footer-util-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.cr-footer-cta-row{padding-bottom:12px;border-bottom:1px solid var(--cr-border);margin-bottom:12px}
+.social-links{display:flex;flex-wrap:wrap;gap:6px}
+.social-links a,.social-links button{width:44px;height:44px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-card);color:var(--cr-text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.cr-alert{padding:9px 12px;border-radius:8px;margin-bottom:10px;font-size:.82rem;border:1px solid var(--cr-err);background:rgba(239,68,68,.12);color:var(--cr-text);display:none}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg.open{display:flex}
+.modal-card{background:var(--cr-card);border:1px solid var(--cr-border);border-radius:12px;padding:18px;max-width:420px;width:100%}
+#scan-complete-popup{position:fixed;right:16px;bottom:16px;background:var(--cr-card);border:1px solid var(--cr-ok);color:var(--cr-text);padding:10px 14px;border-radius:10px;z-index:90;display:none;font-size:.84rem;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+@container cr-core (max-width:600px){.brand-row img{width:44px;height:44px}.row-2{grid-template-columns:1fr}}
+@media (max-width:860px){.intro-row,#workspace,#faq-grid{grid-template-columns:1fr}}
+@media (max-width:720px){.cr-footer-cta-row,.cr-footer-util-row{flex-direction:column;align-items:stretch}.cr-footer-cta-row .btn{width:100%}}
+@media print{#app-header,#input-module,.cr-banner-slot,#cr-shell-footer,.toolbar,.btn,.seg{display:none!important}.cr-demo-blur td{filter:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div id="cr-app-core">
+  <header id="app-header">
+    <div class="brand-row">
+      <img src="https://www.convrank.com/convrank-logo.svg" alt="ConvRank Logo" width="64" height="64">
+      <div class="brand-meta">
+        <h2>White-Label Content Brief/QA Gate</h2>
+        <div class="brand-sub">
+          <span>WEB-NEW-BIZ-08 | v1.0</span>
+          <span class="cr-badge cr-badge--warn">Demo Mode</span>
+          <span class="cr-badge cr-badge--ok">100% Client-Side</span>
+        </div>
+      </div>
+    </div>
+    <div class="hdr-controls">
+      <div class="seg" role="group" aria-label="Workspace view">
+        <button type="button" data-mode="analyzer" aria-pressed="false">Analyzer</button>
+        <button type="button" data-mode="split" aria-pressed="true">Split View</button>
+        <button type="button" data-mode="sheet" aria-pressed="false">Sheet</button>
+      </div>
+      <select id="theme-select" aria-label="Theme">
+        <option value="slate">Slate</option>
+        <option value="graphite">Graphite</option>
+        <option value="light">Light</option>
+      </select>
+      <button id="cr-share-btn" data-cr-share type="button" aria-label="Share this app">Share</button>
+    </div>
+  </header>
+
+  <div id="app-progress" aria-live="polite"><div id="app-progress-fill"></div></div>
+  <div id="app-progress-label"><span id="progress-text">Ready</span><span>Interactive Demo (Top 5 rows visible)</span></div>
+
+  <section class="intro-row" aria-label="About and Quick Start">
+    <details id="about-app-accordion">
+      <summary>ℹ️ About This Web App (Problem, Solution &amp; Output)</summary>
+      <p class="bluf-summary">Alternative to Clearscope &amp; MarketMuse. White-Label Content Brief/QA Gate by Carlo G. Sebugero (ConvRank) standardizes agency content briefs and scores drafts against meta, heading, citation, and E-E-A-T QA gates. Inputs include brand tokens, target keywords, H2 outlines, draft copy, or CSV batches, with exports to XLSX, CSV, PDF, DOCX, and JSON. <span class="cr-badge" data-badge="double-check">Double-check before publishing</span></p>
+    </details>
+    <details id="quickstart-accordion">
+      <summary>📘 Quick Start: How to Run a White-Label Content Brief/QA Gate Audit</summary>
+      <ol class="bluf-summary" style="padding-left:18px">
+        <li>Set brand logo/colors, target keyword, H2s &amp; required citations.</li>
+        <li>Run the pre-publish QA gate on submitted draft copy.</li>
+        <li>Export your white-label brief or QA sign-off (.docx, .xlsx, PDF, CSV, JSON).</li>
+      </ol>
+    </details>
+  </section>
+
+  <main id="workspace">
+    <section id="input-module" class="panel" aria-label="Data Inputs">
+      <h3>1. Data Inputs <button type="button" class="btn" id="btn-sample">Load Sample Data</button></h3>
+      <div id="input-alert" class="cr-alert" role="alert"></div>
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-brief" role="tab">Brief &amp; Brand</button>
+        <button type="button" class="tab-btn" data-tab="tab-draft" role="tab">Draft Copy &amp; QA</button>
+        <button type="button" class="tab-btn" data-tab="tab-csv" role="tab">CSV / Batch</button>
+      </div>
+
+      <div id="tab-brief" class="tab-pane active">
+        <div class="row-2">
+          <label class="field">Agency / Brand Name<input type="text" id="in-brand" value="Acme Digital Agency"></label>
+          <label class="field">Brand Accent Color<input type="color" id="in-color" value="#38BDF8"></label>
+        </div>
+        <label class="field">Target Keyword<input type="text" id="in-kw" value="technical seo audit checklist"></label>
+        <div class="row-2">
+          <label class="field">Target URL / Slug<input type="url" id="in-url" value="https://example.com/blog/technical-seo-audit"></label>
+          <label class="field">Target Word Count<input type="number" id="in-words" value="1500" min="300" step="100"></label>
+        </div>
+        <label class="field">Required H2 Outline (one per line)<textarea id="in-h2">Core Web Vitals and Crawlability
+Indexation and Canonical Rules
+Structured Data and E-E-A-T Checks</textarea></label>
+        <label class="field">Required Entities &amp; Citations (comma-separated)<input type="text" id="in-entities" value="Google Search Essentials, Core Web Vitals, JSON-LD, robots.txt"></label>
+      </div>
+
+      <div id="tab-draft" class="tab-pane">
+        <label class="field">Meta Title (50-60 chars recommended)<input type="text" id="in-meta-title" value="Technical SEO Audit Checklist for Agencies (2027 Guide)"></label>
+        <label class="field">Meta Description (<=155 chars)<textarea id="in-meta-desc" style="min-height:60px">Follow this technical SEO audit checklist covering crawlability, Core Web Vitals, canonical tags, and E-E-A-T verification for client sites.</textarea></label>
+        <label class="field">Draft Copy (HTML or Plain Text)<textarea id="in-draft" style="min-height:160px">Technical SEO starts with verifying crawlability, indexation, and canonical consistency. Review Google Search Essentials and Core Web Vitals first.
+
+## Core Web Vitals and Crawlability
+Check LCP, INP, and CLS metrics alongside robots.txt rules. Cite official documentation from https://developers.google.com/search/docs.
+
+## Indexation and Canonical Rules
+Audit XML sitemaps and ensure every money page has a self-referencing canonical.
+
+## Structured Data and E-E-A-T Checks
+Validate JSON-LD schema markup and confirm clear author attribution.</textarea></label>
+      </div>
+
+      <div id="tab-csv" class="tab-pane">
+        <label class="field">Paste CSV / Batch Keywords (keyword,url,cluster)<textarea id="in-csv" placeholder="technical seo audit,https://example.com/seo-audit,Technical SEO"></textarea></label>
+        <label class="field">Optional RAM-Only BYOK AI Key (never saved)<input type="text" id="in-byok" placeholder="Leave blank for deterministic offline QA"></label>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+        <button type="button" class="btn btn-primary" id="btn-run">Run QA Gate Scan</button>
+        <button type="button" class="btn" id="btn-reset">Reset</button>
+        <a class="btn btn-unlock" href="/purchase">🔓 Unlock Full Version</a>
+      </div>
+    </section>
+
+    <section id="report-module" class="panel" aria-label="Report Preview">
+      <h3>
+        <span>2. Report Preview &amp; QA Gate</span>
+        <span class="cr-badge tabular" id="showing-pill">Showing: 0 / 0</span>
+      </h3>
+      <div class="cr-kpis">
+        <div class="kpi-card"><div class="kpi-label">QA Score</div><div class="kpi-val tabular" id="kpi-score">--</div></div>
+        <div class="kpi-card"><div class="kpi-label">Checks Passed</div><div class="kpi-val tabular" id="kpi-pass">--</div></div>
+        <div class="kpi-card"><div class="kpi-label">Critical Conflicts</div><div class="kpi-val tabular" id="kpi-crit">--</div></div>
+        <div class="kpi-card"><div class="kpi-label">Word Count</div><div class="kpi-val tabular" id="kpi-words">--</div></div>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="sev-svg" viewBox="0 0 560 72" width="100%" height="72" role="img" aria-label="Severity distribution bar">
+          <text x="8" y="22" fill="currentColor" font-size="12" font-weight="700">QA Distribution</text>
+          <text x="8" y="50" fill="#94A3B8" font-size="11">P0 / P1 / P2 / Pass</text>
+          <rect x="135" y="16" width="405" height="22" rx="6" fill="rgba(148,163,184,0.18)"></rect>
+          <rect id="bar-p0" x="135" y="16" width="0" height="22" rx="4" fill="#EF4444"></rect>
+          <rect id="bar-p1" x="135" y="16" width="0" height="22" fill="#F59E0B"></rect>
+          <rect id="bar-p2" x="135" y="16" width="0" height="22" fill="#38BDF8"></rect>
+          <rect id="bar-ok" x="135" y="16" width="0" height="22" rx="4" fill="#10B981"></rect>
+          <text id="svg-legend" x="135" y="58" fill="#94A3B8" font-size="11">Run QA Gate to populate metrics</text>
+        </svg>
+      </div>
+
+      <div class="toolbar">
+        <select id="filter-sev" aria-label="Filter severity" style="width:auto">
+          <option value="ALL">All Severities</option>
+          <option value="P0">P0 Critical</option>
+          <option value="P1">P1 High</option>
+          <option value="P2">P2 Medium</option>
+          <option value="PASS">Pass</option>
+        </select>
+        <input type="search" id="search-box" placeholder="Search check / URL / cluster...">
+        <select id="export-format" aria-label="Export format">
+          <option value="csv">CSV (BOM)</option>
+          <option value="json">JSON (Handoff)</option>
+          <option value="docx">Brief (.doc)</option>
+          <option value="print">Print PDF</option>
+        </select>
+        <button type="button" class="btn" id="btn-export">Export (Demo)</button>
+        <button type="button" class="btn" id="btn-copy">Copy Summary</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Check / Gate</th>
+              <th>Type</th>
+              <th>Target / URL</th>
+              <th>Score</th>
+              <th>Severity</th>
+              <th>Fix / Recommendation</th>
+            </tr>
+          </thead>
+          <tbody id="qa-tbody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:.78rem;color:var(--cr-muted);margin:10px 0 0">Demo Mode previews the top 5 QA rows clearly. Remaining rows are blurred until unlocked via <a href="/purchase" style="color:var(--cr-accent)">Instant Checkout</a> (Full ad-free offline file sent right after payment).</p>
+    </section>
+  </main>
+
+  <aside class="cr-banner-slot" aria-label="Sponsored Banner">
+    <div class="cr-banner-meta">SPONSORED • Monetag Direct Link #12470872</div>
+    <div class="cr-banner-body">
+      <span class="cr-ad-pill">AD</span>
+      <div>
+        <div style="font-weight:800;font-size:.95rem">Scale Agency Operations &amp; Discover Partner Offers</div>
+        <div style="font-size:.8rem;color:var(--cr-muted)">Explore curated partner tools while using White-Label Content Brief/QA Gate in Demo Mode.</div>
+      </div>
+    </div>
+    <a class="cr-banner-cta" href="https://uplcm.com/4/12470872" target="_blank" rel="nofollow sponsored noopener">Open Offer →</a>
+  </aside>
+
+  <section class="cr-section" aria-label="Official References">
+    <h2>Official References &amp; Standards</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Standard / Guideline</th><th>Scope</th><th>Reference</th></tr></thead>
+        <tbody>
+          <tr><td>Google Search Essentials</td><td>Helpful content, E-E-A-T, and spam policies</td><td>developers.google.com/search/docs/essentials</td></tr>
+          <tr><td>Structured Data Guidelines</td><td>JSON-LD validation and rich result eligibility</td><td>developers.google.com/search/docs/appearance/structured-data</td></tr>
+          <tr><td>Core Web Vitals</td><td>LCP, INP, and CLS quality thresholds</td><td>web.dev/articles/vitals</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="faq-section" class="cr-section">
+    <h2>Frequently Asked Questions</h2>
+    <div id="faq-grid">
+      <details><summary>Q1: How can you white-label content briefs for clients?</summary><p>add your agency logo, brand name, and color tokens to every exported content brief. Built solely by Carlo G. Sebugero for ConvRank, this tool runs 100% client-side in your browser under Google Search Essentials with zero server uploads.</p></details>
+      <details><summary>Q2: What is included in the H2 and entity brief structure?</summary><p>Briefs define target keyword, search intent, recommended H2/H3 outline, entities, and internal links. Built solely by Carlo G. Sebugero for ConvRank, this tool runs 100% client-side in your browser under Google Search Essentials with zero server uploads.</p></details>
+      <details><summary>Q3: How does the pre-publish QA gate work?</summary><p>Writers and editors check off BLUF intro, title/meta lengths, schema, and link rules before publishing. Built solely by Carlo G. Sebugero for ConvRank, this tool runs 100% client-side in your browser under Google Search Essentials with zero server uploads.</p></details>
+      <details><summary>Q4: How can you import keyword clusters from CSV?</summary><p>paste or upload keyword briefs into the Side Sheet. Built solely by Carlo G. Sebugero for ConvRank, this tool runs 100% client-side in your browser under Google Search Essentials with zero server uploads.</p></details>
+      <details><summary>Q5: How does it enforce anti-cannibalization checks?</summary><p>it logs target URLs and internal anchor targets for every brief. Built solely by Carlo G. Sebugero for ConvRank, this tool runs 100% client-side in your browser under Google Search Essentials with zero server uploads.</p></details>
+      <details><summary>Q6: How does it work with optional BYOK AI?</summary><p>use deterministic templates offline or optional RAM-only BYOK free-tier AI. Built solely by Carlo G. Sebugero for ConvRank, this tool runs 100% client-side in your browser under Google Search Essentials with zero server uploads.</p></details>
+      <details><summary>Q7: How can you share briefs with freelance writers?</summary><p>export clean DOCX, PDF, or Markdown briefs ready for Google Docs. Built solely by Carlo G. Sebugero for ConvRank, this tool runs 100% client-side in your browser under Google Search Essentials with zero server uploads.</p></details>
+      <details><summary>Q8: What export formats are available?</summary><p>Export to Excel (.xlsx), CSV, PDF, DOCX, and JSON. Built solely by Carlo G. Sebugero for ConvRank, this tool runs 100% client-side in your browser under Google Search Essentials with zero server uploads.</p></details>
+      <details><summary>Q9: How are my client briefs stored on external servers?</summary><p>By design, all briefs stay 100% client-side in your browser. Built solely by Carlo G. Sebugero for ConvRank, this tool runs 100% client-side in your browser under Google Search Essentials with zero server uploads.</p></details>
+      <details><summary>Q10: How does it compare to Clearscope or MarketMuse?</summary><p>As a free alternative to Clearscope and MarketMuse, it builds white-label content briefs and QA gates for $0. Built solely by Carlo G. Sebugero for ConvRank, this tool runs 100% client-side in your browser under Google Search Essentials with zero server uploads.</p></details>
+    </div>
+  </section>
+
+  <section class="cr-section">
+    <h2>Recommended ConvRank Web Apps</h2>
+    <div id="related-apps">
+      <a class="rel-card" href="https://www.convrank.com/important-page-blog-support-keyword-title-studio"><small>SEO</small><div style="font-weight:700">Important Page Blog-Support Studio</div></a>
+      <a class="rel-card" href="https://www.convrank.com/seo-internal-linking-orphan-page-assistant"><small>Internal Links</small><div style="font-weight:700">Internal Linking Orphan Assistant</div></a>
+      <a class="rel-card" href="https://www.convrank.com/structure-data-generator-validator-llms"><small>Schema</small><div style="font-weight:700">Structured Data &amp; LLMS Generator</div></a>
+      <a class="rel-card" href="https://www.convrank.com/convrank-seo-ai-visibility-suite"><small>AI Visibility</small><div style="font-weight:700">SEO AI Visibility Suite</div></a>
+    </div>
+  </section>
+
+  <footer id="cr-shell-footer" aria-label="ConvRank App Footer">
+    <div class="cr-footer-cta-row">
+      <div style="font-weight:700">Found a bug, have an idea, or need SEO help?</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <a class="btn" href="https://www.linkedin.com/in/sebugero/" target="_blank" rel="noopener noreferrer">Message Carlo</a>
+        <a class="btn" href="https://www.convrank.com/contact-support" target="_blank" rel="noopener noreferrer">Report / Suggest</a>
+        <button type="button" class="btn" id="btn-tip">Love this App?</button>
+      </div>
+    </div>
+    <div class="cr-footer-util-row">
+      <div style="font-size:.8rem;color:var(--cr-muted)">© 2026 ConvRank • Client-Side Only • Built by Carlo G. Sebugero • WEB-NEW-BIZ-08 (v1.0)</div>
+      <div class="social-links">
+        <a href="https://www.facebook.com/convrank" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
+        <a href="https://www.linkedin.com/company/convrank/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">IN</a>
+        <a href="https://t.me/convrank" target="_blank" rel="noopener noreferrer" aria-label="Telegram">TG</a>
+        <a href="https://x.com/ConvRank" target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
+        <button type="button" id="footer-share-btn" data-cr-share aria-label="Share app link">🔗</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div id="shareFallbackModal" class="modal-bg" role="dialog" aria-modal="true" aria-label="Share Link">
+  <div class="modal-card">
+    <h3 style="margin-top:0">Share This App</h3>
+    <input type="text" id="share-url-input" readonly value="https://www.convrank.com/white-label-content-brief-qa-gate">
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button type="button" class="btn btn-primary" id="btn-copy-url">Copy Link</button>
+      <button type="button" class="btn" id="btn-close-share">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="tipModal" class="modal-bg" role="dialog" aria-modal="true" aria-label="Support ConvRank">
+  <div class="modal-card">
+    <h3 style="margin-top:0">Love this App?</h3>
+    <p style="font-size:.86rem;color:var(--cr-muted)">Support ongoing development of free client-side ConvRank tools by Carlo G. Sebugero.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <a class="btn btn-primary" href="https://www.paypal.com/" target="_blank" rel="noopener noreferrer">Tip via PayPal</a>
+      <a class="btn" href="https://wise.com/" target="_blank" rel="noopener noreferrer">Tip via Wise</a>
+      <button type="button" class="btn" id="btn-close-tip">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="scan-complete-popup" role="status">QA Gate Scan Complete</div>
+
+<script>
+(()=>{
+  const $ = id => document.getElementById(id);
+  const STORAGE_KEY = 'cr_web_new_biz_08_v1';
+  const RANK = {P0:0, P1:1, P2:2, PASS:3};
+  let rows = [];
+  let selected = null;
+
+  function csvSafe(v){
+    const s = String(v ?? '').replace(/"/g,'""');
+    const guarded = /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+    return '"' + guarded + '"';
+  }
+
+  function applyTheme(t){
+    document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem('cr-theme', t); }catch(e){}
+  }
+
+  function setMode(mode){
+    const ws = $('workspace');
+    ws.className = mode === 'analyzer' ? 'mode-analyzer' : mode === 'sheet' ? 'mode-sheet' : '';
+    document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+  }
+
+  function setAlert(msg){
+    const el = $('input-alert');
+    el.textContent = msg || '';
+    el.style.display = msg ? 'block' : 'none';
+  }
+
+  function evaluateQA(){
+    const brand = $('in-brand').value.trim();
+    const kw = $('in-kw').value.trim();
+    const url = $('in-url').value.trim();
+    const targetWords = Math.max(100, parseInt($('in-words').value, 10) || 1200);
+    const h2s = $('in-h2').value.split('\n').map(x=>x.trim()).filter(Boolean);
+    const entities = $('in-entities').value.split(',').map(x=>x.trim()).filter(Boolean);
+    const mTitle = $('in-meta-title').value.trim();
+    const mDesc = $('in-meta-desc').value.trim();
+    const draft = $('in-draft').value.trim();
+    const csvRaw = $('in-csv').value.trim();
+
+    if(!kw && !csvRaw){
+      setAlert('Enter a Target Keyword or paste CSV rows before running the QA gate.');
+      return [];
+    }
+    setAlert('');
+    const dLow = draft.toLowerCase();
+    const wordCount = draft ? draft.split(/\s+/).filter(Boolean).length : 0;
+    const out = [];
+
+    out.push({
+      check:'Target Keyword in Draft', type:'Content', url:url||'N/A',
+      score: dLow.includes(kw.toLowerCase()) ? 100 : 20,
+      sev: dLow.includes(kw.toLowerCase()) ? 'PASS' : 'P0',
+      fix: dLow.includes(kw.toLowerCase()) ? 'Primary keyword detected in body copy.' : 'Add "' + kw + '" in intro and H2.'
+    });
+    out.push({
+      check:'Meta Title Length (' + mTitle.length + ' chars)', type:'Meta', url:url||'N/A',
+      score: mTitle.length >= 30 && mTitle.length <= 60 ? 100 : 60,
+      sev: mTitle.length >= 30 && mTitle.length <= 60 ? 'PASS' : 'P1',
+      fix: mTitle.length <= 60 && mTitle.length >= 30 ? 'Within 50-60 character target window.' : 'Trim or expand title to 50-60 chars.'
+    });
+    out.push({
+      check:'Meta Description Length (' + mDesc.length + ' chars)', type:'Meta', url:url||'N/A',
+      score: mDesc.length >= 70 && mDesc.length <= 155 ? 100 : 65,
+      sev: mDesc.length >= 70 && mDesc.length <= 155 ? 'PASS' : 'P2',
+      fix: mDesc.length <= 155 ? 'Clean snippet length.' : 'Keep description at or under 155 chars.'
+    });
+    out.push({
+      check:'Word Count (' + wordCount + ' / ' + targetWords + ')', type:'Depth', url:url||'N/A',
+      score: Math.min(100, Math.round((wordCount / targetWords) * 100)),
+      sev: wordCount >= targetWords ? 'PASS' : wordCount >= targetWords * 0.5 ? 'P2' : 'P1',
+      fix: wordCount >= targetWords ? 'Meets target brief depth.' : 'Add ~' + (targetWords - wordCount) + ' words to hit target.'
+    });
+    const hasCitation = /https?:\/\//i.test(draft);
+    out.push({
+      check:'External / Official Citation Link', type:'E-E-A-T', url:url||'N/A',
+      score: hasCitation ? 100 : 40,
+      sev: hasCitation ? 'PASS' : 'P1',
+      fix: hasCitation ? 'Authoritative link found in draft.' : 'Add at least 1 official source citation URL.'
+    });
+    h2s.forEach(h => {
+      const ok = dLow.includes(h.toLowerCase());
+      out.push({check:'H2: ' + h, type:'Structure', url:url||'N/A', score: ok?100:45, sev: ok?'PASS':'P1', fix: ok?'Section present.':'Add H2 section "' + h + '".'});
+    });
+    entities.forEach(e => {
+      const ok = dLow.includes(e.toLowerCase());
+      out.push({check:'Entity: ' + e, type:'Entities', url:url||'N/A', score: ok?100:50, sev: ok?'PASS':'P2', fix: ok?'Entity covered.':'Mention "' + e + '" with context.'});
+    });
+    if(csvRaw){
+      csvRaw.split('\n').slice(0,50).forEach((line, i) => {
+        const cols = line.split(',');
+        if(cols[0] && cols[0].trim()){
+          out.push({check:'Cluster Row ' + (i+1) + ': ' + cols[0].trim(), type:'CSV', url:(cols[1]||url||'N/A').trim(), score:85, sev:'PASS', fix:'Logged for anti-cannibalization check.'});
+        }
+      });
+    }
+    out.sort((a,b) => (RANK[a.sev]-RANK[b.sev]) || a.url.localeCompare(b.url));
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({brand, kw, url, ts:Date.now()})); }catch(e){}
+    return out;
+  }
+
+  function renderTable(){
+    const q = $('search-box').value.trim().toLowerCase();
+    const sevF = $('filter-sev').value;
+    const filtered = rows.filter(r => {
+      const matchSev = sevF === 'ALL' || r.sev === sevF;
+      const matchQ = !q || (r.check + ' ' + r.type + ' ' + r.url + ' ' + r.fix).toLowerCase().includes(q);
+      return matchSev && matchQ;
+    });
+    const frag = document.createDocumentFragment();
+    filtered.forEach((r, idx) => {
+      const tr = document.createElement('tr');
+      if(idx >= 5) tr.className = 'cr-demo-blur';
+      const vals = [r.check, r.type, r.url, r.score + '%', r.sev, r.fix];
+      vals.forEach((v, ci) => {
+        const td = document.createElement('td');
+        if(ci === 4){
+          const b = document.createElement('span');
+          b.className = 'cr-badge ' + (r.sev==='PASS'?'cr-badge--ok':r.sev==='P0'?'cr-badge--err':'cr-badge--warn');
+          b.textContent = v;
+          td.appendChild(b);
+        } else {
+          td.textContent = v;
+        }
+        tr.appendChild(td);
+      });
+      frag.appendChild(tr);
+    });
+    $('qa-tbody').replaceChildren(frag);
+    $('showing-pill').textContent = 'Showing: ' + Math.min(filtered.length, 5) + ' / ' + filtered.length + ' (Demo)';
+  }
+
+  function updateKPIs(){
+    const total = rows.length || 1;
+    const avg = Math.round(rows.reduce((s,r)=>s+r.score,0) / total);
+    const p0 = rows.filter(r=>r.sev==='P0').length;
+    const p1 = rows.filter(r=>r.sev==='P1').length;
+    const p2 = rows.filter(r=>r.sev==='P2').length;
+    const ok = rows.filter(r=>r.sev==='PASS').length;
+    const words = ($('in-draft').value.trim().match(/\S+/g)||[]).length;
+
+    $('kpi-score').textContent = rows.length ? avg + '/100' : '--';
+    $('kpi-pass').textContent = rows.length ? ok + '/' + rows.length : '--';
+    $('kpi-crit').textContent = rows.length ? String(p0) : '--';
+    $('kpi-words').textContent = String(words);
+
+    const w = 405;
+    let x = 135;
+    [['bar-p0',p0],['bar-p1',p1],['bar-p2',p2],['bar-ok',ok]].forEach(([id,count])=>{
+      const segW = rows.length ? (count / total) * w : 0;
+      const el = $(id);
+      el.setAttribute('x', x.toFixed(1));
+      el.setAttribute('width', segW.toFixed(1));
+      x += segW;
+    });
+    $('svg-legend').textContent = 'P0: ' + p0 + ' | P1: ' + p1 + ' | P2: ' + p2 + ' | Pass: ' + ok;
+  }
+
+  function runScan(){
+    selected = null;
+    const fill = $('app-progress-fill');
+    $('progress-text').textContent = 'Scanning brief & draft QA gates...';
+    fill.style.transition = 'none';
+    fill.style.transform = 'scaleX(0)';
+    requestAnimationFrame(()=>{
+      fill.style.transition = 'transform .8s cubic-bezier(.22,1,.36,1)';
+      fill.style.transform = 'scaleX(1)';
+    });
+    setTimeout(()=>{
+      rows = evaluateQA();
+      updateKPIs();
+      renderTable();
+      $('progress-text').textContent = 'Ready';
+      const pop = $('scan-complete-popup');
+      pop.style.display = 'block';
+      setTimeout(()=>{ pop.style.display = 'none'; }, 2200);
+    }, 800);
+  }
+
+  function downloadFile(name, content, type){
+    const blob = new Blob([content], {type});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 1500);
+  }
+
+  function handleExport(){
+    if(!rows.length){ setAlert('Run QA Gate Scan first before exporting.'); return; }
+    const fmt = $('export-format').value;
+    if(fmt === 'print'){ window.print(); return; }
+    if(fmt === 'csv'){
+      const hdr = ['Check','Type','URL','Score','Severity','Fix'].map(csvSafe).join(',');
+      const body = rows.slice(0,5).map(r=>[r.check,r.type,r.url,r.score,r.sev,r.fix].map(csvSafe).join(','));
+      downloadFile('white-label-qa-demo.csv', '\uFEFF' + [hdr, ...body, '"DEMO MODE: Unlock full version at convrank.com/purchase"'].join('\r\n'), 'text/csv;charset=utf-8');
+    } else if(fmt === 'json'){
+      downloadFile('cr_handoff_v1.json', JSON.stringify({schema:'cr_handoff_v1', app:'WEB-NEW-BIZ-08', demo:true, count:rows.length, items:rows.slice(0,5)}, null, 2), 'application/json');
+    } else {
+      const text = 'WHITE-LABEL CONTENT BRIEF (DEMO)\nBrand: ' + $('in-brand').value + '\nKeyword: ' + $('in-kw').value + '\n\n' + rows.slice(0,5).map(r=>'['+r.sev+'] '+r.check+' - '+r.fix).join('\n');
+      downloadFile('white-label-brief-demo.doc', text, 'application/msword');
+    }
+  }
+
+  async function handleShare(){
+    const url = 'https://www.convrank.com/white-label-content-brief-qa-gate';
+    if(navigator.share){
+      try{ await navigator.share({title:'White-Label Content Brief & QA Gate', url}); return; }catch(e){}
+    }
+    $('shareFallbackModal').classList.add('open');
+  }
+
+  window.initConvRankApp = function(){
+    try{
+      const savedTheme = localStorage.getItem('cr-theme');
+      if(savedTheme){ $('theme-select').value = savedTheme; applyTheme(savedTheme); }
+    }catch(e){}
+    document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', ()=>setMode(b.dataset.mode)));
+    $('theme-select').addEventListener('change', e => applyTheme(e.target.value));
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      $(btn.dataset.tab).classList.add('active');
+    }));
+    $('btn-run').addEventListener('click', runScan);
+    $('btn-sample').addEventListener('click', runScan);
+    $('btn-reset').addEventListener('click', ()=>{ rows=[]; selected=null; updateKPIs(); renderTable(); setAlert(''); });
+    $('filter-sev').addEventListener('change', renderTable);
+    $('search-box').addEventListener('input', renderTable);
+    $('btn-export').addEventListener('click', handleExport);
+    $('btn-copy').addEventListener('click', ()=>{
+      const txt = rows.slice(0,5).map(r=>'['+r.sev+'] '+r.check+': '+r.fix).join('\n');
+      navigator.clipboard?.writeText(txt || 'No QA results yet.');
+    });
+    document.querySelectorAll('[data-cr-share]').forEach(b=>b.addEventListener('click', handleShare));
+    $('btn-close-share').addEventListener('click', ()=>$('shareFallbackModal').classList.remove('open'));
+    $('btn-copy-url').addEventListener('click', ()=>{
+      navigator.clipboard?.writeText($('share-url-input').value);
+      $('btn-copy-url').textContent = 'Link Copied!';
+    });
+    $('btn-tip').addEventListener('click', ()=>$('tipModal').classList.add('open'));
+    $('btn-close-tip').addEventListener('click', ()=>$('tipModal').classList.remove('open'));
+    rows = evaluateQA();
+    updateKPIs();
+    renderTable();
+  };
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', window.initConvRankApp);
+  } else {
+    window.initConvRankApp();
+  }
+})();
+</script>
+</body>
+</html>
