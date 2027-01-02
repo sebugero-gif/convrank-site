@@ -1,19 +1,32 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-theme="slate">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <meta name="robots" content="noindex, follow">
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+if(window.self===window.top){gtag('js',new Date());gtag('config','G-ZXFHNFLN9X');}
+</script>
 <style>
-:root,[data-theme="slate"]{--cr-bg:#0B1120;--cr-surface:#0F172A;--cr-surface2:#1E293B;--cr-border:#334155;--cr-text:#F1F5F9;--cr-muted:#94A3B8;--cr-accent:#38BDF8;--cr-p0:#F87171;--cr-p1:#FBBF24;--cr-p2:#34D399;--cr-radius:12px}
-[data-theme="graphite"]{--cr-bg:#141417;--cr-surface:#1C1C21;--cr-surface2:#27272E;--cr-border:#3A3A44;--cr-text:#F4F4F5;--cr-muted:#A1A1AA;--cr-accent:#60A5FA;--cr-p0:#FB7185;--cr-p1:#FBBF24;--cr-p2:#4ADE80}
-[data-theme="light"]{--cr-bg:#F1F5F9;--cr-surface:#FFFFFF;--cr-surface2:#F8FAFC;--cr-border:#CBD5E1;--cr-text:#0F172A;--cr-muted:#475569;--cr-accent:#0284C7;--cr-p0:#DC2626;--cr-p1:#D97706;--cr-p2:#059669}
-html,body{margin:0;padding:0;background:var(--cr-bg);color:var(--cr-text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45;overflow-x:clip}
-#cr-app-core{max-width:1400px;margin:0 auto;padding:12px;box-sizing:border-box;container-type:inline-size;container-name:cr-core}
-#cr-app-core a{color:var(--cr-accent);text-decoration:none}
-#cr-app-core a:hover{text-decoration:underline}
-#cr-app-core :focus-visible{outline:2px solid var(--cr-accent);outline-offset:2px}
-#app-header{position:sticky;top:0;z-index:60;overflow:visible;scroll-padding-top:148px;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-radius);padding:10px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+:root,[data-theme="slate"]{
+  --cr-bg:#0F172A;--cr-surface:#1E293B;--cr-surface2:#0B1120;--cr-border:#334155;
+  --cr-text:#F1F5F9;--cr-muted:#94A3B8;--cr-accent:#38BDF8;--cr-ok:#22C55E;
+  --cr-warn:#F59E0B;--cr-err:#EF4444;--cr-radius:12px;--cr-font:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+[data-theme="graphite"]{
+  --cr-bg:#18181B;--cr-surface:#27272A;--cr-surface2:#121215;--cr-border:#3F3F46;
+  --cr-text:#F4F4F5;--cr-muted:#A1A1AA;--cr-accent:#60A5FA;
+}
+[data-theme="light"]{
+  --cr-bg:#F8FAFC;--cr-surface:#FFFFFF;--cr-surface2:#F1F5F9;--cr-border:#CBD5E1;
+  --cr-text:#0F172A;--cr-muted:#475569;--cr-accent:#0284C7;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--cr-bg);color:var(--cr-text);font-family:var(--cr-font);line-height:1.45;overflow-x:clip}
+#cr-app-core{container-type:inline-size;container-name:cr-core;max-width:1400px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:12px}
+#app-header{position:sticky;top:0;z-index:60;overflow:visible;scroll-padding-top:148px;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-radius);padding:10px 14px;margin-bottom:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 #cr-app-core .brand-row{display:flex;align-items:center;gap:12px;min-width:0}
 #cr-app-core .brand-row img{width:64px;height:64px;flex-shrink:0;border-radius:10px;background:#0B1120;object-fit:contain}
 #cr-app-core .brand-meta h2{margin:0;font-size:clamp(15px,1.6vw,19px);line-height:1.2}
@@ -22,73 +35,108 @@ html,body{margin:0;padding:0;background:var(--cr-bg);color:var(--cr-text);font-f
 #cr-app-core .seg{display:inline-flex;background:var(--cr-bg);border:1px solid var(--cr-border);padding:3px;gap:2px;border-radius:10px}
 #cr-app-core .seg button{background:transparent;border:0;padding:8px 12px;min-height:44px;border-radius:7px;font-size:12px;font-weight:600;color:var(--cr-muted);cursor:pointer;white-space:nowrap}
 #cr-app-core .seg button[aria-pressed="true"]{background:var(--cr-accent);color:#0F172A}
-#cr-app-core .btn,#cr-app-core select,#cr-app-core input[type="text"],#cr-app-core input[type="url"],#cr-app-core textarea{font:inherit;color:var(--cr-text);background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:8px;min-height:44px;padding:8px 12px;box-sizing:border-box}
-#cr-app-core .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}
+#cr-app-core .btn,select,input,textarea{font-family:inherit;font-size:.86rem;color:var(--cr-text);background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:8px;padding:8px 12px;min-height:44px}
+#cr-app-core .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-weight:600;white-space:nowrap;transition:transform .12s ease,opacity .12s ease}
+#cr-app-core .btn:hover{filter:brightness(1.08)}
+#cr-app-core .btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--cr-accent);outline-offset:2px}
 #cr-app-core .btn-primary{background:var(--cr-accent);color:#0F172A;border-color:var(--cr-accent)}
-#cr-app-core .cr-btn-pulse{transition:transform .12s ease,opacity .12s ease}
-#cr-app-core .cr-btn-pulse:active{transform:scale(.97);opacity:.88}
-.intro-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px;padding:0;max-width:1400px;margin-inline:auto}
+#cr-app-core .btn-sm{min-height:36px;padding:6px 10px;font-size:.78rem}
+.badge-dc{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--cr-warn);color:var(--cr-warn);font-weight:700}
+
+.intro-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:0;max-width:1400px;width:100%}
 .intro-row details{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-radius);padding:10px 14px}
-.intro-row summary{cursor:pointer;font-weight:700;font-size:.88rem;min-height:44px;display:flex;align-items:center;list-style:none}
-.intro-row .bluf-summary{font-size:.84rem;color:var(--cr-text);margin:6px 0}
-#workspace{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:14px;align-items:start}
-#workspace[data-mode="analyzer"]{grid-template-columns:1fr}
-#workspace[data-mode="analyzer"] #report-module{display:none}
-#workspace[data-mode="sheet"]{grid-template-columns:1fr}
-#workspace[data-mode="sheet"] #input-module{display:none}
-.cr-panel{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-radius);padding:14px;box-sizing:border-box;min-width:0}
-.cr-panel h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.cr-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.cr-tab{min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface2);color:var(--cr-muted);font-weight:600;font-size:12px;cursor:pointer}
-.cr-tab[aria-selected="true"]{background:var(--cr-accent);color:#0F172A;border-color:var(--cr-accent)}
-.cr-field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
-.cr-field label{font-size:12px;color:var(--cr-muted);font-weight:600}
-.cr-field input,.cr-field textarea,.cr-field select{width:100%}
-.cr-field textarea{min-height:110px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}
-.cr-drop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px dashed var(--cr-border);border-radius:8px;background:var(--cr-bg);margin-bottom:8px;font-size:12px}
-.cr-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid var(--cr-border);background:var(--cr-surface2);color:var(--cr-muted)}
-.cr-badge.ok{color:var(--cr-p2);border-color:var(--cr-p2)}
-.cr-badge.p0{color:var(--cr-p0);border-color:var(--cr-p0)}
-.cr-badge.p1{color:var(--cr-p1);border-color:var(--cr-p1)}
-.cr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-#app-progress{height:8px;background:var(--cr-bg);border:1px solid var(--cr-border);border-radius:999px;overflow:hidden;margin:10px 0 4px}
-#app-progress-fill{height:100%;width:100%;background:var(--cr-accent);transform-origin:left center;transform:scaleX(0);transition:transform .2s linear}
-#app-progress-label{font-size:12px;color:var(--cr-muted)}
-.cr-error-box{margin-top:8px;padding:8px 10px;border-radius:8px;border:1px solid var(--cr-p0);color:var(--cr-p0);font-size:12px;background:rgba(248,113,113,.08);display:none}
-.cr-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
-.cr-kpi{background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:10px;padding:10px}
-.cr-kpi .lbl{font-size:11px;color:var(--cr-muted)}
-.cr-kpi .val{font-size:20px;font-weight:800;margin-top:2px}
-.cr-dist{display:flex;height:14px;border-radius:999px;overflow:hidden;border:1px solid var(--cr-border);background:var(--cr-bg);margin:8px 0}
-.cr-dist button{border:0;padding:0;cursor:pointer;height:100%;transform-origin:left}
-.cr-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:10px 0}
-.cr-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--cr-border);border-radius:10px;background:var(--cr-bg)}
-.cr-table{width:100%;border-collapse:collapse;font-size:12px;min-width:860px}
-.cr-table th,.cr-table td{padding:8px 10px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
-.cr-table th{background:var(--cr-surface2);font-weight:700;position:sticky;top:0}
-.cr-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px;color:var(--cr-muted)}
-.cr-export-bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--cr-border)}
-#scan-complete-popup{position:fixed;inset:auto 16px 16px auto;z-index:70;background:var(--cr-surface);border:1px solid var(--cr-accent);border-radius:12px;padding:12px 16px;box-shadow:0 12px 30px rgba(0,0,0,.35);display:none;max-width:320px;font-size:13px}
-#app-footer{display:block;border-top:1px solid var(--cr-border);padding-top:14px;padding-bottom:24px;max-width:1400px;margin:18px auto 0}
+.intro-row summary{cursor:pointer;font-weight:700;font-size:.88rem;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.intro-row summary::after{content:"+";color:var(--cr-accent);font-size:1.1rem}
+.intro-row details[open] summary::after{content:"-"}
+.bluf-summary{font-size:.84rem;color:var(--cr-text);margin:6px 0}
+
+#workspace{display:grid;grid-template-columns:390px 1fr;gap:12px;align-items:start}
+#workspace.mode-analyzer{grid-template-columns:1fr}
+#workspace.mode-analyzer #report-module{display:none}
+#workspace.mode-sheet{grid-template-columns:1fr}
+#workspace.mode-sheet #input-module{display:none}
+
+.panel{background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:var(--cr-radius);padding:14px;display:flex;flex-direction:column;gap:12px}
+.panel h3{margin:0;font-size:1rem;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--cr-border);padding-bottom:8px}
+.tab-btn{background:transparent;border:1px solid var(--cr-border);color:var(--cr-muted);padding:8px 12px;min-height:44px;border-radius:8px;font-weight:600;font-size:.82rem;cursor:pointer}
+.tab-btn[aria-selected="true"]{background:var(--cr-accent);color:#0F172A;border-color:var(--cr-accent)}
+.tab-pane{display:none;flex-direction:column;gap:10px}
+.tab-pane.active{display:flex}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:.8rem;color:var(--cr-muted);font-weight:600}
+textarea{width:100%;min-height:110px;resize:vertical;font-family:ui-monospace,Consolas,monospace;font-size:.78rem}
+
+.slot-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.slot{border:1px dashed var(--cr-border);border-radius:8px;padding:8px 10px;background:var(--cr-surface2);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.slot-meta{min-width:0}
+.slot-name{font-size:.82rem;font-weight:700}
+.slot-status{font-size:.74rem;color:var(--cr-muted)}
+.slot-status.staged{color:var(--cr-ok);font-weight:700}
+.drop-zone{border:2px dashed var(--cr-border);border-radius:10px;padding:12px;text-align:center;font-size:.82rem;color:var(--cr-muted);cursor:pointer}
+.drop-zone.drag{border-color:var(--cr-accent);color:var(--cr-accent)}
+
+#app-progress{width:100%;height:8px;background:var(--cr-surface2);border-radius:999px;overflow:hidden;border:1px solid var(--cr-border)}
+#app-progress-fill{height:100%;width:0%;background:var(--cr-accent);transform-origin:left;transition:width .2s ease}
+#app-progress-label{font-size:.78rem;color:var(--cr-muted);display:flex;justify-content:space-between}
+
+.exec-hdr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.pill{font-size:.76rem;padding:4px 10px;border-radius:999px;background:var(--cr-surface2);border:1px solid var(--cr-border);font-weight:700}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kpi{background:var(--cr-surface2);border:1px solid var(--cr-border);border-radius:10px;padding:10px}
+.kpi-lbl{font-size:.72rem;color:var(--cr-muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi-val{font-size:1.35rem;font-weight:800;margin-top:2px}
+.kpi-val.err{color:var(--cr-err)}.kpi-val.warn{color:var(--cr-warn)}.kpi-val.ok{color:var(--cr-ok)}
+
+.dist-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--cr-surface2);border:1px solid var(--cr-border)}
+.dist-seg{height:100%;cursor:pointer;transition:transform .2s ease}
+.dist-p0{background:var(--cr-err)}.dist-p1{background:var(--cr-warn)}.dist-p2{background:var(--cr-accent)}
+.dist-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--cr-muted);align-items:center;justify-content:space-between}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.filter-grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.table-wrap{width:100%;overflow-x:auto;border:1px solid var(--cr-border);border-radius:10px;background:var(--cr-surface2)}
+table{width:100%;border-collapse:collapse;font-size:.78rem;min-width:980px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--cr-border);text-align:left;vertical-align:top}
+th{background:var(--cr-surface);font-weight:700;color:var(--cr-muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.diff-new{animation:diffFlash 1.2s ease}
+@keyframes diffFlash{0%{background:rgba(34,197,94,.28)}100%{background:transparent}}
+.sev{display:inline-block;padding:2px 7px;border-radius:999px;font-size:.7rem;font-weight:800}
+.sev-P0{background:rgba(239,68,68,.18);color:var(--cr-err);border:1px solid var(--cr-err)}
+.sev-P1{background:rgba(245,158,11,.18);color:var(--cr-warn);border:1px solid var(--cr-warn)}
+.sev-P2{background:rgba(56,189,248,.18);color:var(--cr-accent);border:1px solid var(--cr-accent)}
+.export-bar{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px;border-top:1px solid var(--cr-border)}
+.pager{display:flex;align-items:center;justify-content:space-between;font-size:.78rem;color:var(--cr-muted);gap:8px}
+.alert{padding:8px 12px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface2);font-size:.8rem;color:var(--cr-muted)}
+.alert.err{border-color:var(--cr-err);color:var(--cr-err)}
+.alert.ok{border-color:var(--cr-ok);color:var(--cr-ok)}
+#scan-complete-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:70;background:var(--cr-surface);border:2px solid var(--cr-ok);border-radius:12px;padding:16px 22px;box-shadow:0 16px 40px rgba(0,0,0,.45);display:none;max-width:340px;text-align:center}
+#cr-toast{position:fixed;bottom:18px;right:18px;z-index:80;background:var(--cr-surface);border:1px solid var(--cr-accent);color:var(--cr-text);padding:10px 14px;border-radius:10px;font-size:.82rem;display:none}
+
+#app-footer{display:block;border-top:1px solid var(--cr-border);padding-top:14px;padding-bottom:24px;max-width:1400px;width:100%;margin:6px auto 0}
 .cr-footer-top{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--cr-surface);border:1px solid var(--cr-border);border-radius:12px;padding:12px 14px}
 .cr-footer-social-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.cr-footer-social-bar a,.cr-footer-social-bar button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface2);font-size:.8rem;font-weight:600;color:var(--cr-text);cursor:pointer}
+.cr-footer-social-bar a,.cr-footer-social-bar button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--cr-border);background:var(--cr-surface2);font-size:.8rem;font-weight:600;color:var(--cr-text);text-decoration:none;cursor:pointer}
 .cr-footer-bottom{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:10px;font-size:.8rem;color:var(--cr-muted)}
-.cr-btn-services{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:8px;background:var(--cr-accent);color:#0F172A;font-weight:700}
-@media (max-width:960px){#workspace{grid-template-columns:1fr}.cr-kpis{grid-template-columns:repeat(2,1fr)}}
+#cr-app-core #app-footer .cr-btn-services,#cr-app-core #app-footer a.cr-btn-services{background:var(--cr-accent);color:#0F172A;text-decoration:none;font-weight:700;border:1px solid var(--cr-accent);opacity:1;text-shadow:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:8px}
+#cr-app-core #app-footer a.cr-btn-services:hover,#cr-app-core #app-footer a.cr-btn-services:focus-visible{background:var(--cr-accent);color:#0F172A;filter:brightness(1.06);text-decoration:none}
+
+@media (max-width:980px){#workspace{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){.intro-row,.cr-footer-top,.cr-footer-bottom{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){#app-progress-fill,.cr-btn-pulse{transition:none}}
-@media print{#scan-complete-popup,.cr-actions,.cr-export-bar,.hdr-actions{display:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{#scan-complete-popup,#cr-toast,.export-bar,#input-module{display:none!important}#workspace{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
 <div id="cr-app-core">
+
 <header id="app-header">
   <div class="brand-row">
     <img src="https://www.convrank.com/convrank-logo.svg" alt="ConvRank Logo" width="64" height="64">
     <div class="brand-meta">
       <h2>Multi Crawler 1 Row Per Error Technical Fixer</h2>
-      <div class="brand-sub"><span>WEB-002 | v2.1</span><span>Free / $0 Unlocked</span><span>100% Client-Side</span><span data-badge="double-check">Double-Check Before Publishing</span></div>
+      <div class="brand-sub"><span>WEB-002 | v2.1</span><span>Free / $0 Unlocked</span><span>100% Client-Side</span><span class="badge-dc" data-badge="double-check">Double-Check Before Publishing</span></div>
     </div>
   </div>
   <div class="hdr-actions">
@@ -109,151 +157,165 @@ html,body{margin:0;padding:0;background:var(--cr-bg);color:var(--cr-text);font-f
 <section class="intro-row" aria-label="About and Quick Start">
   <details id="about-app-accordion">
     <summary>ℹ️ About This Web App (Problem, Solution &amp; Output)</summary>
-    <p class="bluf-summary">Built by Carlo G. Sebugero for ConvRank (100% client-side). Duplicate GSC, Screaming Frog, Ahrefs, and Semrush CSVs hide concrete fixes. Messy multi-crawler exports &amp; vague "7 issues" summaries slow down dev sprints. Built by Carlo G. Sebugero for ConvRank, WEB-002 expands every issue 100% client-side into a 1-row-per-error log with Money/Blog split, CMS detection, and deterministic loop/chain validation.</p>
-    <p style="font-size:.82rem;color:var(--cr-muted);margin:6px 0 0">Inputs: GSC Coverage CSV (Upload Slot #1), Screaming Frog / Crawl CSV (Upload Slot #2), Semrush / Ahrefs CSV (Upload Slot #3), Previous Scan JSON (Rescan Diff, Optional), Sitemap / Robots Quick Check | Exports: .xlsx, .csv, .pdf, .docx, .json</p>
+    <p class="bluf-summary">Built by Carlo G. Sebugero for ConvRank (100% client-side). Duplicate GSC, Screaming Frog, Ahrefs, and Semrush CSVs hide concrete fixes. Messy multi-crawler exports &amp; vague "7 issues" summaries slow down dev sprints. WEB-002 expands every issue 100% client-side into a 1-row-per-error log with Money/Blog split, CMS detection, and deterministic loop/chain validation.</p>
+    <p style="font-size:.82rem;color:var(--cr-muted);margin:6px 0 0">Inputs: GSC Coverage CSV (Slot #1), Screaming Frog / Crawl CSV (Slot #2), Semrush / Ahrefs CSV (Slot #3), Previous Scan JSON (Rescan Diff), Sitemap / Robots Quick Check | Exports: .xlsx, .csv, .json, .htaccess, NGINX</p>
   </details>
   <details id="quickstart-accordion">
     <summary>📘 Quick Start: How to Run a 100% Free Multi Crawler 1 Row Per Error Technical Fixer Audit</summary>
-    <ol style="font-size:.84rem;color:var(--cr-muted);margin:6px 0 0;padding-left:18px"><li><strong>Load Data:</strong> Paste URLs, load sample, or upload CSV.</li><li><strong>Analyze:</strong> Run Multi Crawler 1 Row Per Error Technical Fixer locally in-browser.</li><li><strong>Export:</strong> Download .xlsx, .csv, .pdf, or .json.</li></ol>
+    <ol style="font-size:.84rem;color:var(--cr-muted);margin:6px 0 0;padding-left:18px"><li><strong>Load Data:</strong> Paste URLs, load sample, or upload CSV.</li><li><strong>Analyze:</strong> Run Multi Crawler 1 Row Per Error Technical Fixer locally in-browser.</li><li><strong>Export:</strong> Download .xlsx, .csv, .htaccess, NGINX, or Cloudflare Bulk JSON.</li></ol>
   </details>
 </section>
 
-<main id="workspace" data-mode="split">
-  <section id="input-module" class="cr-panel" aria-label="Data Inputs">
-    <h3><span>1. Data Inputs</span><span class="cr-badge" id="cms-badge">CMS: Auto</span></h3>
-    <div class="cr-tabs" role="tablist" aria-label="Input source">
-      <button type="button" class="cr-tab" role="tab" aria-selected="true" data-in-tab="fetch">🌐 Fetch URL</button>
-      <button type="button" class="cr-tab" role="tab" aria-selected="false" data-in-tab="paste">📋 Paste URLs / CSV</button>
-      <button type="button" class="cr-tab" role="tab" aria-selected="false" data-in-tab="upload">📁 Upload CSV</button>
+<main id="workspace">
+  <section id="input-module" class="panel" aria-label="1. Data Inputs">
+    <h3><span>1. Data Inputs</span><span class="pill" id="cms-pill">CMS: Auto</span></h3>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="tab-fetch">🌐 Fetch URL</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-paste">📋 Paste URLs / CSV</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-upload">📁 Upload CSV</button>
     </div>
 
-    <div data-in-pane="fetch">
-      <div class="cr-field">
-        <label for="inp-domain">Website URL (robots.txt &amp; sitemap.xml Quick Check)</label>
-        <input id="inp-domain" type="url" placeholder="https://example.com">
+    <div id="tab-fetch" class="tab-pane active" role="tabpanel">
+      <div class="field">
+        <label for="inp-domain">Website Domain (fetches robots.txt &amp; sitemap.xml)</label>
+        <input id="inp-domain" type="url" placeholder="https://example.com" autocomplete="off">
       </div>
-      <div class="cr-field">
-        <label for="inp-proxy">Cloudflare Worker CORS Proxy (optional)</label>
-        <input id="inp-proxy" type="url" placeholder="https://your-worker.workers.dev/?url=">
+      <div class="field">
+        <label for="inp-proxy">Cloudflare Worker CORS Proxy (Optional)</label>
+        <input id="inp-proxy" type="url" placeholder="https://your-worker.workers.dev/?url=" autocomplete="off">
       </div>
-      <div class="cr-actions">
-        <button type="button" class="btn cr-btn-pulse" id="btn-fetch-site">Fetch Sitemap &amp; Robots</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary" id="btn-fetch-sitemap">Fetch Sitemap &amp; Robots</button>
+        <button type="button" class="btn" id="btn-copy-urls">Copy URLs</button>
+      </div>
+      <div id="fetch-status" class="alert">No silent sample fallback. Enter a live domain with CORS proxy or use Paste / Upload / Load Sample Data.</div>
+    </div>
+
+    <div id="tab-paste" class="tab-pane" role="tabpanel">
+      <div class="field">
+        <label for="inp-paste">Paste raw URLs, Redirect pairs (source,target), or CSV/TSV rows</label>
+        <textarea id="inp-paste" placeholder="https://example.com/old-page,https://example.com/new-page,301 chain|canonical mismatch&#10;https://example.com/blog/post-1,,orphan|soft 404"></textarea>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-parse-paste">Parse Pasted Data</button>
+    </div>
+
+    <div id="tab-upload" class="tab-pane" role="tabpanel">
+      <div id="drop-zone" class="drop-zone" tabindex="0">Drop GSC, Screaming Frog, Semrush/Ahrefs CSV or Previous Scan JSON here</div>
+      <div class="slot-grid">
+        <div class="slot"><div class="slot-meta"><div class="slot-name">Slot #1: GSC Coverage CSV</div><div class="slot-status" id="st-gsc">Missing</div></div><input type="file" id="file-gsc" accept=".csv,.tsv,.txt" aria-label="Upload GSC Coverage CSV" style="max-width:170px"></div>
+        <div class="slot"><div class="slot-meta"><div class="slot-name">Slot #2: Screaming Frog / Crawl CSV</div><div class="slot-status" id="st-sf">Missing</div></div><input type="file" id="file-sf" accept=".csv,.tsv,.txt" aria-label="Upload Screaming Frog CSV" style="max-width:170px"></div>
+        <div class="slot"><div class="slot-meta"><div class="slot-name">Slot #3: Semrush / Ahrefs CSV</div><div class="slot-status" id="st-sem">Missing</div></div><input type="file" id="file-sem" accept=".csv,.tsv,.txt" aria-label="Upload Semrush or Ahrefs CSV" style="max-width:170px"></div>
+        <div class="slot"><div class="slot-meta"><div class="slot-name">Optional: Previous Scan JSON (Diff)</div><div class="slot-status" id="st-prev">Optional</div></div><input type="file" id="file-prev" accept=".json" aria-label="Upload Previous Scan JSON" style="max-width:170px"></div>
       </div>
     </div>
 
-    <div data-in-pane="paste" hidden>
-      <div class="cr-field">
-        <label for="inp-paste">Paste URLs or TSV/CSV rows (Ctrl/Cmd+V supported)</label>
-        <textarea id="inp-paste" placeholder="url,error_type,status_code,target_url,canonical,source&#10;https://example.com/old-page,Redirect Chain,301,https://example.com/mid-page,,Screaming Frog"></textarea>
-      </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:4px;border-top:1px solid var(--cr-border)">
+      <button type="button" class="btn btn-primary" id="btn-analyze" style="flex:1">Run 1-Row-Per-Error Audit</button>
+      <button type="button" class="btn" id="btn-sample">Load Sample</button>
+      <button type="button" class="btn" id="btn-qa-loops">QA Loops</button>
+      <button type="button" class="btn btn-sm" id="btn-clear">Reset</button>
     </div>
 
-    <div data-in-pane="upload" hidden>
-      <div class="cr-drop"><span>#1 GSC Coverage CSV</span><input id="file-gsc" type="file" accept=".csv,.tsv" aria-label="GSC Coverage CSV"><span class="cr-badge" id="st-gsc">Missing</span></div>
-      <div class="cr-drop"><span>#2 Screaming Frog CSV</span><input id="file-sf" type="file" accept=".csv,.tsv" aria-label="Screaming Frog CSV"><span class="cr-badge" id="st-sf">Missing</span></div>
-      <div class="cr-drop"><span>#3 Semrush / Ahrefs CSV</span><input id="file-sa" type="file" accept=".csv,.tsv" aria-label="Semrush or Ahrefs CSV"><span class="cr-badge" id="st-sa">Missing</span></div>
-      <div class="cr-drop"><span>Previous Scan JSON (Diff)</span><input id="file-prev" type="file" accept=".json" aria-label="Previous Scan JSON"><span class="cr-badge" id="st-prev">Optional</span></div>
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <div id="app-progress" aria-live="polite"><div class="fill" id="app-progress-fill"></div></div>
+      <div id="app-progress-label"><span>Ready</span><span id="source-mode">Mode: Idle</span></div>
     </div>
 
-    <div class="cr-field" style="margin-top:8px">
-      <label for="cms-override">CMS Override (Auto-Detected on Run)</label>
-      <select id="cms-override">
-        <option value="auto">Auto-Detect</option>
+    <div class="field" style="flex-direction:row;align-items:center;gap:8px">
+      <label for="cms-override" style="white-space:nowrap">CMS Override:</label>
+      <select id="cms-override" style="flex:1">
+        <option value="Auto">Auto-Detect</option>
         <option value="WordPress">WordPress</option>
         <option value="Shopify">Shopify</option>
-        <option value="Drupal">Drupal</option>
-        <option value="Custom/Static">Custom / Static</option>
+        <option value="Next.js">Next.js / Static</option>
+        <option value="Webflow">Webflow</option>
       </select>
     </div>
-
-    <div class="cr-actions">
-      <button type="button" class="btn btn-primary cr-btn-pulse" id="btn-run">Run Technical Fixer</button>
-      <button type="button" class="btn cr-btn-pulse" id="btn-sample">Load Sample Data</button>
-      <button type="button" class="btn cr-btn-pulse" id="btn-qa-loops">QA Loops/Chains</button>
-      <button type="button" class="btn cr-btn-pulse" id="btn-undo">Undo</button>
-    </div>
-
-    <div id="app-progress" aria-live="polite"><div class="fill" id="app-progress-fill"></div></div>
-    <div id="app-progress-label">Ready</div>
-    <div id="cr-error-box" class="cr-error-box" role="alert"></div>
   </section>
 
-  <section id="report-module" class="cr-panel" aria-label="Report Preview">
-    <h3><span>Executive Summary</span><span class="cr-badge" id="showing-pill">Showing: 0 / 0</span></h3>
-    <div class="cr-kpis">
-      <div class="cr-kpi"><div class="lbl">Important Pages</div><div class="val" id="kpi-money">0</div></div>
-      <div class="cr-kpi"><div class="lbl">Blog Pages</div><div class="val" id="kpi-blog">0</div></div>
-      <div class="cr-kpi"><div class="lbl">Critical Conflicts</div><div class="val" id="kpi-p0" style="color:var(--cr-p0)">0</div></div>
-      <div class="cr-kpi"><div class="lbl">Avg AI Citation Split</div><div class="val" id="kpi-ai">0%</div></div>
-    </div>
-
-    <div class="cr-dist" aria-label="Severity distribution filter">
-      <button type="button" id="bar-p0" style="background:var(--cr-p0);width:0%" title="Filter P0 Critical"></button>
-      <button type="button" id="bar-p1" style="background:var(--cr-p1);width:0%" title="Filter P1 High"></button>
-      <button type="button" id="bar-p2" style="background:var(--cr-p2);width:0%" title="Filter P2 Medium"></button>
-    </div>
-    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--cr-muted);margin-bottom:8px">
-      <span id="dist-label">P0: 0 • P1: 0 • P2: 0</span>
-      <span id="diff-label">Rescan Diff: Ready</span>
-    </div>
-
-    <div class="cr-toolbar">
-      <div class="cr-tabs" role="tablist" style="margin:0">
-        <button type="button" class="cr-tab" role="tab" aria-selected="true" data-seg="summary">Website Summary</button>
-        <button type="button" class="cr-tab" role="tab" aria-selected="false" data-seg="money">Important Pages</button>
-        <button type="button" class="cr-tab" role="tab" aria-selected="false" data-seg="blog">Blog Pages</button>
+  <section id="report-module" class="panel" aria-label="Report Preview">
+    <div class="exec-hdr">
+      <h3>Executive Summary</h3>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <span class="pill" id="rescan-pill">Rescan Diff: Ready</span>
+        <span class="pill" id="showing-pill">Showing: 0 / 0</span>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <select id="flt-sev" aria-label="Filter severity" style="width:auto">
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-lbl">Important (Money)</div><div class="kpi-val" id="kpi-money">0</div></div>
+      <div class="kpi"><div class="kpi-lbl">Blog Pages</div><div class="kpi-val" id="kpi-blog">0</div></div>
+      <div class="kpi"><div class="kpi-lbl">Critical (P0)</div><div class="kpi-val err" id="kpi-p0">0</div></div>
+      <div class="kpi"><div class="kpi-lbl">1-Row Errors</div><div class="kpi-val warn" id="kpi-total">0</div></div>
+    </div>
+
+    <div>
+      <div class="dist-bar" aria-label="Severity Distribution cross-filter">
+        <div class="dist-seg dist-p0" id="bar-p0" style="width:0%" title="Filter P0 Critical"></div>
+        <div class="dist-seg dist-p1" id="bar-p1" style="width:0%" title="Filter P1 High"></div>
+        <div class="dist-seg dist-p2" id="bar-p2" style="width:0%" title="Filter P2 Medium"></div>
+      </div>
+      <div class="dist-legend">
+        <span><strong style="color:var(--cr-err)">P0:</strong> <span id="cnt-p0">0</span> &bull; <strong style="color:var(--cr-warn)">P1:</strong> <span id="cnt-p1">0</span> &bull; <strong style="color:var(--cr-accent)">P2:</strong> <span id="cnt-p2">0</span></span>
+        <span>Resolved: <strong id="kpi-res">0%</strong> | Loops/Chains: <strong id="kpi-loops">0</strong></span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="seg" role="tablist" aria-label="Audit Segments">
+        <button type="button" class="seg-tab" data-seg="summary" aria-pressed="true">Website Summary</button>
+        <button type="button" class="seg-tab" data-seg="money" aria-pressed="false">Important Pages</button>
+        <button type="button" class="seg-tab" data-seg="blog" aria-pressed="false">Blog Pages</button>
+      </div>
+      <div class="filter-grp">
+        <select id="flt-sev" aria-label="Filter Severity">
           <option value="ALL">All Severities</option>
           <option value="P0">P0 Critical</option>
           <option value="P1">P1 High</option>
           <option value="P2">P2 Medium</option>
         </select>
-        <select id="flt-status" aria-label="Filter status" style="width:auto">
+        <select id="flt-status" aria-label="Filter Status">
           <option value="ALL">All Statuses</option>
           <option value="Open">Open</option>
           <option value="In Progress">In Progress</option>
           <option value="Fixed">Fixed</option>
         </select>
-        <input id="flt-search" type="text" placeholder="Search URL / cluster..." aria-label="Search rows" style="width:180px">
+        <input id="flt-search" type="search" placeholder="Search URL / error..." aria-label="Search URL or error" style="width:190px">
       </div>
     </div>
 
-    <div class="cr-table-wrap">
-      <table class="cr-table">
+    <div class="table-wrap">
+      <table>
         <thead>
           <tr>
-            <th>#</th><th>Type</th><th>Page URL</th><th>Error Type</th><th>Severity</th><th>Hops</th><th>AI Split</th><th>Status</th><th>Before</th><th>After / Target</th><th>Diff</th><th>Fix / Reason</th>
+            <th>#</th><th>Type</th><th>Page URL</th><th>Error Type</th><th>Severity</th><th>Status</th><th>Before</th><th>After</th><th>Source URL</th><th>Final 301 Target</th><th>Match Reason</th><th>Hops</th>
           </tr>
         </thead>
-        <tbody id="report-tbody">
-          <tr><td colspan="12" style="text-align:center;color:var(--cr-muted);padding:20px">No audit data loaded yet. Fetch a URL, paste rows, upload CSVs, or click Load Sample Data.</td></tr>
+        <tbody id="grid-body">
+          <tr><td colspan="12" style="text-align:center;color:var(--cr-muted);padding:20px">No rows yet. Upload CSVs, paste URLs, or click <strong>Load Sample</strong>.</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="cr-pager">
-      <span id="pager-info">Page 1 of 1</span>
+
+    <div class="pager">
+      <span id="page-info">Page 1 of 1</span>
       <div style="display:flex;gap:6px">
-        <button type="button" class="btn" id="btn-prev">Prev</button>
-        <button type="button" class="btn" id="btn-next">Next</button>
+        <button type="button" class="btn btn-sm" id="btn-prev">Prev</button>
+        <button type="button" class="btn btn-sm" id="btn-next">Next</button>
       </div>
     </div>
 
-    <div class="cr-export-bar" aria-label="Exports and handoff">
-      <button type="button" class="btn cr-btn-pulse" data-exp="xlsx">Export 7-Tab .xlsx</button>
-      <button type="button" class="btn cr-btn-pulse" data-exp="csv">Export BOM .csv</button>
-      <button type="button" class="btn cr-btn-pulse" data-exp="cf">Cloudflare JSON</button>
-      <button type="button" class="btn cr-btn-pulse" data-exp="htaccess">.htaccess</button>
-      <button type="button" class="btn cr-btn-pulse" data-exp="nginx">NGINX</button>
-      <button type="button" class="btn cr-btn-pulse" data-exp="json">Session .json</button>
-      <button type="button" class="btn cr-btn-pulse" data-exp="md">Report .md</button>
-      <button type="button" class="btn cr-btn-pulse" data-exp="handoff">Handoff (cr_handoff_v1)</button>
+    <div class="export-bar">
+      <button type="button" class="btn btn-sm btn-primary" id="exp-csv">UTF-8 BOM CSV</button>
+      <button type="button" class="btn btn-sm" id="exp-xlsx">Excel (.xls/.xlsx)</button>
+      <button type="button" class="btn btn-sm" id="exp-cf">Cloudflare Bulk JSON</button>
+      <button type="button" class="btn btn-sm" id="exp-htaccess">.htaccess Rules</button>
+      <button type="button" class="btn btn-sm" id="exp-nginx">NGINX Rules</button>
+      <button type="button" class="btn btn-sm" id="exp-json">Scan / Handoff JSON</button>
+      <button type="button" class="btn btn-sm" id="exp-md">Diff Report (.md)</button>
     </div>
   </section>
 </main>
-
-<div id="scan-complete-popup" role="status" aria-live="polite"></div>
 
 <footer id="app-footer" class="cr-footer-compact" style="display:block;">
   <div class="cr-footer-top">
@@ -273,375 +335,397 @@ html,body{margin:0;padding:0;background:var(--cr-bg);color:var(--cr-text);font-f
     <a class="cr-btn-services" href="https://www.convrank.com/custom-builds-compliance-consulting?ref=multi-crawler-1-row-per-error-technical-fixer">Work With Carlo</a>
   </div>
 </footer>
+
 </div>
+<div id="scan-complete-popup" role="dialog" aria-live="polite">
+  <strong style="color:var(--cr-ok);font-size:1rem">Audit Complete</strong>
+  <p id="popup-msg" style="font-size:.82rem;color:var(--cr-muted);margin:6px 0 12px"></p>
+  <button type="button" class="btn btn-sm btn-primary" id="popup-close">View Sheet</button>
+</div>
+<div id="cr-toast" role="status" aria-live="polite"></div>
 
 <script>
-(function(){
-  const CANONICAL = "https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer";
-  const ALLOWED_ORIGINS = ["https://www.convrank.com", "https://convrank.com", location.origin];
-  const PAGE_SIZE = 25;
-  const state = {
-    rows: [], filtered: [], prevMap: new Map(), undoStack: [],
-    staged: { gsc: [], sf: [], sa: [] },
-    seg: "summary", page: 1, cms: "Auto", sourceMode: "none"
-  };
-  const $ = id => document.getElementById(id);
-  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+(()=>{
+const CANON='https://www.convrank.com/multi-crawler-1-row-per-error-technical-fixer';
+const PARENT_ORIGIN=document.referrer?new URL(document.referrer).origin:'*';
+const PAGE_SIZE=50;
+let state={raw:[],rows:[],prevKeys:new Set(),seg:'summary',page:1,sourceMode:'Idle',cms:'Auto'};
 
-  function postHeight(){
-    if(window.self === window.top) return;
-    const h = document.documentElement.scrollHeight;
-    window.parent.postMessage({ type: "cr-resize", slug: "multi-crawler-1-row-per-error-technical-fixer", height: h }, "*");
-  }
-  function applyTheme(t, broadcast){
-    const valid = ["slate","graphite","light"].includes(t) ? t : "slate";
-    document.documentElement.setAttribute("data-theme", valid);
-    $("theme-select").value = valid;
-    try{ localStorage.setItem("cr-theme", valid); }catch{}
-    if(broadcast && window.self !== window.top){
-      window.parent.postMessage({ type: "cr-theme", theme: valid }, "*");
-    }
-  }
-  window.addEventListener("message", e => {
-    if(!ALLOWED_ORIGINS.includes(e.origin)) return;
-    if(e.data && e.data.type === "cr-theme" && e.data.theme) applyTheme(e.data.theme, false);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=msg=>{const t=$('cr-toast');t.textContent=msg;t.style.display='block';clearTimeout(t._tm);t._tm=setTimeout(()=>t.style.display='none',2600);};
+
+let rAF=null;
+function syncHeight(){
+  if(window.self===window.top)return;
+  if(rAF)cancelAnimationFrame(rAF);
+  rAF=requestAnimationFrame(()=>{
+    const h=Math.ceil(document.documentElement.scrollHeight);
+    window.parent.postMessage({type:'cr-resize',height:h},PARENT_ORIGIN);
   });
-  try{
-    const saved = localStorage.getItem("cr-theme");
-    if(saved) applyTheme(saved, false);
-  }catch{}
-  if(window.self !== window.top && typeof window.gtag === "function"){
-    window.gtag("config", "G-ZXFHNFLN9X", { send_page_view: false });
-  }
+}
+function applyTheme(th){
+  if(!['slate','graphite','light'].includes(th))th='slate';
+  document.documentElement.setAttribute('data-theme',th);
+  $('theme-select').value=th;
+  try{localStorage.setItem('cr-theme',th);}catch(e){}
+  if(window.self!==window.top)window.parent.postMessage({type:'cr-theme',theme:th},PARENT_ORIGIN);
+}
+window.addEventListener('message',e=>{
+  if(e.origin!==PARENT_ORIGIN&&PARENT_ORIGIN!=='*')return;
+  if(e.data&&e.data.type==='cr-theme')applyTheme(e.data.theme);
+});
+try{const saved=localStorage.getItem('cr-theme');if(saved)applyTheme(saved);}catch(e){}
+$('theme-select').addEventListener('change',e=>applyTheme(e.target.value));
 
-  function toast(msg){
-    const p = $("scan-complete-popup");
-    p.textContent = msg;
-    p.style.display = "block";
-    clearTimeout(toast._t);
-    toast._t = setTimeout(()=>{ p.style.display = "none"; postHeight(); }, 3200);
-  }
-  function setErr(msg){
-    const b = $("cr-error-box");
-    b.textContent = msg || "";
-    b.style.display = msg ? "block" : "none";
-    postHeight();
-  }
-  function setProgress(pct, label){
-    $("app-progress-fill").style.transform = `scaleX(${Math.max(0,Math.min(1,pct/100))})`;
-    $("app-progress-label").textContent = label;
-  }
+document.querySelectorAll('.seg [data-mode]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.seg [data-mode]').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+  $('workspace').className=b.dataset.mode==='split'?'':'mode-'+b.dataset.mode;
+  syncHeight();
+}));
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab-btn').forEach(x=>x.setAttribute('aria-selected','false'));
+  document.querySelectorAll('.tab-pane').forEach(x=>x.classList.remove('active'));
+  b.setAttribute('aria-selected','true');
+  $(b.dataset.tab).classList.add('active');
+  syncHeight();
+}));
+document.querySelectorAll('.seg-tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.seg-tab').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+  state.seg=b.dataset.seg;state.page=1;render();
+}));
+document.querySelectorAll('[data-cr-share]').forEach(b=>b.addEventListener('click',async()=>{
+  const data={title:'Multi Crawler 1 Row Per Error Technical Fixer',text:'Free 100% client-side crawl error combiner & redirect validator by ConvRank.',url:CANON};
+  if(navigator.share){try{await navigator.share(data);}catch(e){}}
+  else{try{await navigator.clipboard.writeText(CANON);toast('Canonical link copied');}catch(e){toast(CANON);}}
+}));
 
-  function parseCSV(text){
-    const lines = String(text || "").replace(/\r\n/g,"\n").split("\n").filter(l => l.trim());
-    if(!lines.length) return [];
-    const delim = lines[0].includes("\t") ? "\t" : ",";
-    const split = line => {
-      const out = []; let cur = "", q = false;
-      for(let i=0;i<line.length;i++){
-        const ch = line[i];
-        if(ch === '"'){ if(q && line[i+1] === '"'){ cur += '"'; i++; } else q = !q; }
-        else if(ch === delim && !q){ out.push(cur.trim()); cur = ""; }
-        else cur += ch;
+function setProgress(pct,lbl){
+  $('app-progress-fill').style.width=pct+'%';
+  $('app-progress-label').firstElementChild.textContent=lbl;
+  $('source-mode').textContent='Mode: '+state.sourceMode;
+}
+function classifyType(url){
+  const u=String(url||'').toLowerCase();
+  if(/\/(blog|news|article|guide|post|learn|resources)\//.test(u))return 'Blog';
+  return 'Money';
+}
+function detectCMS(urls){
+  const s=urls.join(' ').toLowerCase();
+  if(s.includes('/wp-content/')||s.includes('/wp-json/'))return 'WordPress';
+  if(s.includes('/collections/')||s.includes('/products/'))return 'Shopify';
+  if(s.includes('/_next/'))return 'Next.js';
+  return 'Auto';
+}
+function sevOf(err){
+  const e=err.toLowerCase();
+  if(/loop|5xx|404|canonical mismatch|noindex|soft 404/.test(e))return 'P0';
+  if(/chain|301|302|duplicate|orphan|redirect/.test(e))return 'P1';
+  return 'P2';
+}
+function parseDelim(text){
+  const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  if(!lines.length)return [];
+  const sep=lines[0].includes('\t')?'\t':',';
+  return lines.map(line=>line.split(sep).map(c=>c.replace(/^"|"$/g,'').trim()));
+}
+function addRawFromTable(rows,srcName){
+  if(!rows.length)return 0;
+  const hdr=rows[0].map(h=>h.toLowerCase());
+  const isHdr=hdr.some(h=>/url|address|page|issue|error|target|redirect/.test(h));
+  const data=isHdr?rows.slice(1):rows;
+  const iUrl=isHdr?Math.max(0,hdr.findIndex(h=>/url|address|page/.test(h))):0;
+  const iTgt=isHdr?hdr.findIndex(h=>/target|redirect|final|new/.test(h)):1;
+  const iErr=isHdr?hdr.findIndex(h=>/error|issue|status|reason/.test(h)):2;
+  let added=0;
+  data.forEach(r=>{
+    const url=r[iUrl]||'';if(!/^https?:\/\//i.test(url)&&!url.startsWith('/'))return;
+    const target=iTgt>=0?(r[iTgt]||''):'';
+    const errs=iErr>=0&&r[iErr]?r[iErr]:(target?'301 redirect chain':'Needs technical review');
+    state.raw.push({url,target,errors:errs,src:srcName});
+    added++;
+  });
+  return added;
+}
+
+function buildRows(){
+  const redirMap=new Map();
+  state.raw.forEach(r=>{if(r.target&&r.target!==r.url)redirMap.set(r.url,r.target);});
+  const expanded=[];
+  state.raw.forEach(item=>{
+    const issues=String(item.errors).split(/[|;,]/).map(s=>s.trim()).filter(Boolean);
+    const list=issues.length?issues:['Technical Check'];
+    let finalTarget=item.target||'';
+    let hops=0,isLoop=false;
+    if(finalTarget){
+      const seen=new Set([item.url]);
+      let cur=finalTarget;
+      while(cur&&redirMap.has(cur)){
+        hops++;
+        if(seen.has(cur)){isLoop=true;break;}
+        seen.add(cur);cur=redirMap.get(cur);
+        if(hops>10){isLoop=true;break;}
       }
-      out.push(cur.trim()); return out;
-    };
-    const hdr = split(lines[0]).map(h => h.toLowerCase());
-    if(lines.length === 1 || !hdr.some(h => /url|address|page|issue|error/.test(h))){
-      return lines.map(l => ({ url: l.trim(), error_type: "URL Inspection", status_code: "", target_url: "", canonical: "", source: "Paste" }));
+      finalTarget=cur||finalTarget;
     }
-    return lines.slice(1).map(l => {
-      const cols = split(l), obj = {};
-      hdr.forEach((h,i) => obj[h] = cols[i] || "");
-      return {
-        url: obj.url || obj.address || obj["page url"] || obj.page || cols[0] || "",
-        error_type: obj.error_type || obj["error type"] || obj.issue || obj.status || "Crawl Issue",
-        status_code: obj.status_code || obj["status code"] || "",
-        target_url: obj.target_url || obj["redirect url"] || obj.target || "",
-        canonical: obj.canonical || obj["canonical link element 1"] || "",
-        source: obj.source || "CSV"
-      };
-    }).filter(r => r.url);
-  }
-
-  function detectCMS(urls){
-    const ov = $("cms-override").value;
-    if(ov !== "auto") return ov;
-    const joined = urls.join(" ").toLowerCase();
-    if(/wp-content|wp-json|wp-includes/.test(joined)) return "WordPress";
-    if(/\/products\/|\/collections\/|myshopify/.test(joined)) return "Shopify";
-    if(/\/node\/|\/sites\/default\//.test(joined)) return "Drupal";
-    return "Custom/Static";
-  }
-  function classifyType(url){
-    return /\/(blog|news|article|guide|posts?)\//i.test(url) ? "Blog" : "Money";
-  }
-  function resolveChains(raw){
-    const redir = new Map();
-    raw.forEach(r => { if(r.target_url && r.target_url !== r.url) redir.set(r.url, r.target_url); });
-    return raw.map((r, i) => {
-      let cur = r.url, hops = 0, loop = false;
-      const seen = new Set([cur]);
-      while(redir.has(cur) && hops < 10){
-        const next = redir.get(cur); hops++;
-        if(seen.has(next)){ loop = true; cur = next; break; }
-        seen.add(next); cur = next;
-      }
-      const issues = [];
-      if(loop) issues.push({ err: "Redirect Loop", sev: "P0", reason: `Cycle detected (${hops} hops)` });
-      else if(hops >= 2) issues.push({ err: "Redirect Chain", sev: "P1", reason: `Collapse ${hops} hops to final 301` });
-      if(r.canonical && r.canonical !== r.url) issues.push({ err: "Canonical Mismatch", sev: "P1", reason: "Canonical differs from URL" });
-      if(/404|5\d\d/.test(r.status_code) || /404|error|broken/i.test(r.error_type)) issues.push({ err: r.error_type || "HTTP Error", sev: "P0", reason: `Status ${r.status_code || "Error"}` });
-      if(!issues.length) issues.push({ err: r.error_type || "Index Check", sev: "P2", reason: "Verify status & internal links" });
-      return issues.map(is => {
-        const type = classifyType(r.url);
-        const key = `${r.url}|${is.err}`;
-        const prev = state.prevMap.get(key);
-        const diff = state.prevMap.size ? (prev ? "Persisting" : "New") : "Ready";
-        return {
-          id: `${i}-${is.err}`,
-          type, url: r.url, error: is.err, sev: is.sev,
-          hops: loop ? `${hops} (LOOP)` : String(hops),
-          aiSplit: type === "Money" ? 82 : 64,
-          status: "Open",
-          before: r.status_code || r.url,
-          after: r.target_url || cur,
-          diff, reason: is.reason
-        };
+    list.forEach(err=>{
+      const eName=isLoop?'Redirect Loop Detected':err;
+      const sev=isLoop?'P0':sevOf(eName);
+      const key=item.url+'::'+eName;
+      expanded.push({
+        type:classifyType(item.url),url:item.url,error:eName,sev,status:'Open',
+        before:item.url,after:finalTarget||'Fix on-page',source:item.src,
+        target:finalTarget,reason:isLoop?'Cycle detected':(hops>0?'Chain collapsed':'Rule match'),
+        hops,isNew:state.prevKeys.size>0&&!state.prevKeys.has(key),key
       });
-    }).flat();
-  }
-
-  function render(){
-    const q = $("flt-search").value.trim().toLowerCase();
-    const sev = $("flt-sev").value, st = $("flt-status").value;
-    state.filtered = state.rows.filter(r => {
-      if(state.seg === "money" && r.type !== "Money") return false;
-      if(state.seg === "blog" && r.type !== "Blog") return false;
-      if(sev !== "ALL" && r.sev !== sev) return false;
-      if(st !== "ALL" && r.status !== st) return false;
-      if(q && !`${r.url} ${r.error} ${r.reason}`.toLowerCase().includes(q)) return false;
-      return true;
     });
-    const total = state.rows.length;
-    const p0 = state.rows.filter(r => r.sev === "P0").length;
-    const p1 = state.rows.filter(r => r.sev === "P1").length;
-    const p2 = state.rows.filter(r => r.sev === "P2").length;
-    const money = new Set(state.rows.filter(r => r.type === "Money").map(r => r.url)).size;
-    const blog = new Set(state.rows.filter(r => r.type === "Blog").map(r => r.url)).size;
-    const avgAi = total ? Math.round(state.rows.reduce((a,b)=>a+b.aiSplit,0)/total) : 0;
+  });
+  const ov=$('cms-override').value;
+  state.cms=ov!=='Auto'?ov:detectCMS(state.raw.map(r=>r.url));
+  $('cms-pill').textContent='CMS: '+state.cms;
+  state.rows=expanded;
+}
 
-    $("kpi-money").textContent = money;
-    $("kpi-blog").textContent = blog;
-    $("kpi-p0").textContent = p0;
-    $("kpi-ai").textContent = `${avgAi}%`;
-    $("showing-pill").textContent = `Showing: ${state.filtered.length} / ${total}`;
-    $("dist-label").textContent = `P0: ${p0} • P1: ${p1} • P2: ${p2}`;
-    $("bar-p0").style.width = total ? `${(p0/total)*100}%` : "0%";
-    $("bar-p1").style.width = total ? `${(p1/total)*100}%` : "0%";
-    $("bar-p2").style.width = total ? `${(p2/total)*100}%` : "0%";
-    $("cms-badge").textContent = `CMS: ${state.cms}`;
-    $("diff-label").textContent = state.prevMap.size ? `Rescan Diff: ${state.prevMap.size} baseline` : "Rescan Diff: Ready";
+function getFiltered(){
+  const sev=$('flt-sev').value,st=$('flt-status').value,q=$('flt-search').value.trim().toLowerCase();
+  return state.rows.filter(r=>{
+    if(state.seg==='money'&&r.type!=='Money')return false;
+    if(state.seg==='blog'&&r.type!=='Blog')return false;
+    if(sev!=='ALL'&&r.sev!==sev)return false;
+    if(st!=='ALL'&&r.status!==st)return false;
+    if(q&&!(r.url.toLowerCase().includes(q)||r.error.toLowerCase().includes(q)||r.reason.toLowerCase().includes(q)))return false;
+    return true;
+  });
+}
 
-    const pages = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
-    state.page = Math.min(state.page, pages);
-    const slice = state.filtered.slice((state.page-1)*PAGE_SIZE, state.page*PAGE_SIZE);
-    $("pager-info").textContent = `Page ${state.page} of ${pages}`;
-    const tb = $("report-tbody");
-    if(!slice.length){
-      tb.innerHTML = `<tr><td colspan="12" style="text-align:center;color:var(--cr-muted);padding:18px">No matching rows.</td></tr>`;
-    } else {
-      tb.innerHTML = slice.map((r,idx) => {
-        const bc = r.sev === "P0" ? "p0" : r.sev === "P1" ? "p1" : "ok";
-        return `<tr>
-          <td>${(state.page-1)*PAGE_SIZE+idx+1}</td>
-          <td>${esc(r.type)}</td>
-          <td style="word-break:break-all">${esc(r.url)}</td>
-          <td>${esc(r.error)}</td>
-          <td><span class="cr-badge ${bc}">${esc(r.sev)}</span></td>
-          <td>${esc(r.hops)}</td>
-          <td>${r.aiSplit}%</td>
-          <td><select data-row-status="${esc(r.id)}" aria-label="Status" style="min-height:36px;padding:4px 6px"><option${r.status==="Open"?" selected":""}>Open</option><option${r.status==="In Progress"?" selected":""}>In Progress</option><option${r.status==="Fixed"?" selected":""}>Fixed</option></select></td>
-          <td>${esc(r.before)}</td>
-          <td style="word-break:break-all">${esc(r.after)}</td>
-          <td>${esc(r.diff)}</td>
-          <td>${esc(r.reason)}</td>
-        </tr>`;
-      }).join("");
-    }
-    postHeight();
+function render(){
+  const all=state.rows;
+  const p0=all.filter(r=>r.sev==='P0').length;
+  const p1=all.filter(r=>r.sev==='P1').length;
+  const p2=all.filter(r=>r.sev==='P2').length;
+  const money=new Set(all.filter(r=>r.type==='Money').map(r=>r.url)).size;
+  const blog=new Set(all.filter(r=>r.type==='Blog').map(r=>r.url)).size;
+  const fixed=all.filter(r=>r.status==='Fixed').length;
+  const loops=all.filter(r=>r.error.toLowerCase().includes('loop')||r.hops>0).length;
+
+  $('kpi-money').textContent=money;
+  $('kpi-blog').textContent=blog;
+  $('kpi-p0').textContent=p0;
+  $('kpi-total').textContent=all.length;
+  $('cnt-p0').textContent=p0;$('cnt-p1').textContent=p1;$('cnt-p2').textContent=p2;
+  $('kpi-res').textContent=all.length?Math.round((fixed/all.length)*100)+'%':'0%';
+  $('kpi-loops').textContent=loops;
+  const tot=Math.max(1,all.length);
+  $('bar-p0').style.width=(p0/tot*100)+'%';
+  $('bar-p1').style.width=(p1/tot*100)+'%';
+  $('bar-p2').style.width=(p2/tot*100)+'%';
+
+  const flt=getFiltered();
+  $('showing-pill').textContent=`Showing: ${flt.length} / ${all.length}`;
+  const pages=Math.max(1,Math.ceil(flt.length/PAGE_SIZE));
+  state.page=Math.min(Math.max(1,state.page),pages);
+  $('page-info').textContent=`Page ${state.page} of ${pages}`;
+  const slice=flt.slice((state.page-1)*PAGE_SIZE,state.page*PAGE_SIZE);
+  const tb=$('grid-body');
+  if(!slice.length){
+    tb.innerHTML='<tr><td colspan="12" style="text-align:center;color:var(--cr-muted);padding:18px">No matching rows.</td></tr>';
+  }else{
+    tb.innerHTML=slice.map((r,idx)=>`<tr class="${r.isNew?'diff-new':''}">
+      <td>${(state.page-1)*PAGE_SIZE+idx+1}</td>
+      <td>${esc(r.type)}</td>
+      <td style="max-width:220px;word-break:break-all">${esc(r.url)}</td>
+      <td>${esc(r.error)}</td>
+      <td><span class="sev sev-${r.sev}">${r.sev}</span></td>
+      <td><select data-key="${esc(r.key)}" class="row-st" style="min-height:32px;padding:2px 6px;font-size:.74rem">
+        <option ${r.status==='Open'?'selected':''}>Open</option>
+        <option ${r.status==='In Progress'?'selected':''}>In Progress</option>
+        <option ${r.status==='Fixed'?'selected':''}>Fixed</option>
+      </select></td>
+      <td style="max-width:150px;word-break:break-all">${esc(r.before)}</td>
+      <td style="max-width:150px;word-break:break-all">${esc(r.after)}</td>
+      <td>${esc(r.source)}</td>
+      <td style="max-width:150px;word-break:break-all">${esc(r.target||'-')}</td>
+      <td>${esc(r.reason)}</td>
+      <td>${r.hops}</td>
+    </tr>`).join('');
+    tb.querySelectorAll('.row-st').forEach(sel=>sel.addEventListener('change',e=>{
+      const row=state.rows.find(x=>x.key===e.target.dataset.key);
+      if(row){row.status=e.target.value;render();}
+    }));
   }
+  syncHeight();
+}
 
-  function runAudit(raw, mode){
-    setErr("");
-    if(!raw.length){
-      setErr("No input rows detected. Fetch a website, paste URLs/CSV, upload a file, or click Load Sample Data.");
-      setProgress(0, "Ready");
-      return;
-    }
-    state.undoStack.push(JSON.stringify(state.rows));
-    if(state.undoStack.length > 10) state.undoStack.shift();
-    setProgress(25, "Normalizing multi-crawler rows...");
-    const start = performance.now();
-    const expanded = resolveChains(raw);
-    state.cms = detectCMS(raw.map(r=>r.url));
-    state.sourceMode = mode;
-    state.rows = expanded;
-    state.page = 1;
-    setProgress(100, `Complete (${expanded.length} 1-row errors, ${Math.round(performance.now()-start)}ms)`);
+function runAudit(label){
+  setProgress(35,'Expanding 1-row-per-error...');
+  setTimeout(()=>{
+    buildRows();
+    setProgress(100,'Done ('+state.rows.length+' rows)');
     render();
-    toast(`Audit complete: ${expanded.length} errors expanded (${state.cms}).`);
-  }
+    $('popup-msg').textContent=`${label}: ${state.rows.length} error rows processed across ${state.raw.length} records.`;
+    $('scan-complete-popup').style.display='block';
+  },220);
+}
+$('popup-close').addEventListener('click',()=>$('scan-complete-popup').style.display='none');
 
-  function download(name, content, mime){
-    const blob = new Blob([content], { type: mime });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = name;
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href), 1500);
-  }
-  function exportData(kind){
-    if(!state.rows.length){ setErr("Run an audit first before exporting."); return; }
-    if(kind === "csv"){
-      const hdr = ["Type","URL","Error Type","Severity","Hops","AI Split","Status","Before","After","Diff","Reason"];
-      const lines = [hdr.join(",")].concat(state.rows.map(r => [r.type,r.url,r.error,r.sev,r.hops,r.aiSplit,r.status,r.before,r.after,r.diff,r.reason].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")));
-      download("convrank-web002-1row-errors.csv", "\uFEFF"+lines.join("\n"), "text/csv;charset=utf-8");
-    } else if(kind === "cf"){
-      const rules = state.rows.filter(r=>r.after && r.after !== r.url).map(r=>({ source_url: r.url, target_url: r.after, status_code: 301, preserve_query_string: true }));
-      download("cloudflare-bulk-redirects.json", JSON.stringify(rules, null, 2), "application/json");
-    } else if(kind === "htaccess"){
-      const rules = state.rows.filter(r=>r.after && r.after !== r.url).map(r=>{
-        try{ return `Redirect 301 ${new URL(r.url).pathname} ${r.after}`; }catch{ return `# Invalid URL: ${r.url}`; }
-      });
-      download("convrank-redirects.htaccess", rules.join("\n"), "text/plain");
-    } else if(kind === "nginx"){
-      const rules = state.rows.filter(r=>r.after && r.after !== r.url).map(r=>{
-        try{ return `rewrite ^${new URL(r.url).pathname}$ ${r.after} permanent;`; }catch{ return `# Invalid URL: ${r.url}`; }
-      });
-      download("convrank-redirects.nginx.conf", rules.join("\n"), "text/plain");
-    } else if(kind === "xlsx"){
-      const xml = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="1-Row-Per-Error"><Table>${state.rows.map(r=>`<Row><Cell><Data ss:Type="String">${esc(r.type)}</Data></Cell><Cell><Data ss:Type="String">${esc(r.url)}</Data></Cell><Cell><Data ss:Type="String">${esc(r.error)}</Data></Cell><Cell><Data ss:Type="String">${esc(r.sev)}</Data></Cell><Cell><Data ss:Type="String">${esc(r.after)}</Data></Cell></Row>`).join("")}</Table></Worksheet><Worksheet ss:Name="Error KPIs"><Table><Row><Cell><Data ss:Type="String">Total Rows</Data></Cell><Cell><Data ss:Type="Number">${state.rows.length}</Data></Cell></Row></Table></Worksheet><Worksheet ss:Name="301 Redirect Map"><Table></Table></Worksheet><Worksheet ss:Name="Warnings and Loops"><Table></Table></Worksheet><Worksheet ss:Name="htaccess and NGINX"><Table></Table></Worksheet><Worksheet ss:Name="Cloudflare Bulk JSON"><Table></Table></Worksheet><Worksheet ss:Name="Remediation Queue"><Table></Table></Worksheet></Workbook>`;
-      download("convrank-web002-7tab.xls", xml, "application/vnd.ms-excel");
-    } else if(kind === "json" || kind === "handoff"){
-      const payload = kind === "handoff"
-        ? { schema: "cr_handoff_v1", app: "WEB-002", canonical: CANONICAL, cms: state.cms, rows: state.rows }
-        : { generatedAt: new Date().toISOString(), cms: state.cms, rows: state.rows };
-      download(kind === "handoff" ? "convrank-handoff-v1.json" : "convrank-web002-session.json", JSON.stringify(payload, null, 2), "application/json");
-    } else if(kind === "md"){
-      const md = `# ConvRank WEB-002 Executive Report\n- CMS: ${state.cms}\n- Total 1-Row Errors: ${state.rows.length}\n- P0 Critical: ${state.rows.filter(r=>r.sev==="P0").length}\n\n` + state.rows.slice(0,50).map(r=>`- [${r.sev}] ${r.url} — ${r.error} (${r.reason})`).join("\n");
-      download("convrank-web002-report.md", md, "text/markdown");
-    }
-    toast(`Exported ${kind.toUpperCase()}.`);
-  }
+['bar-p0','bar-p1','bar-p2'].forEach((id,i)=>{
+  $(id).addEventListener('click',()=>{$('flt-sev').value=['P0','P1','P2'][i];state.page=1;render();});
+});
+['flt-sev','flt-status','flt-search'].forEach(id=>$(id).addEventListener('input',()=>{state.page=1;render();}));
+$('cms-override').addEventListener('change',()=>{if(state.raw.length){buildRows();render();}});
+$('btn-prev').addEventListener('click',()=>{state.page--;render();});
+$('btn-next').addEventListener('click',()=>{state.page++;render();});
 
-  document.querySelectorAll(".seg button[data-mode]").forEach(b=>b.addEventListener("click",()=>{
-    document.querySelectorAll(".seg button[data-mode]").forEach(x=>x.setAttribute("aria-pressed", String(x===b)));
-    $("workspace").setAttribute("data-mode", b.dataset.mode);
-    postHeight();
-  }));
-  $("theme-select").addEventListener("change", e => applyTheme(e.target.value, true));
-  document.querySelectorAll("[data-in-tab]").forEach(b=>b.addEventListener("click",()=>{
-    document.querySelectorAll("[data-in-tab]").forEach(x=>x.setAttribute("aria-selected", String(x===b)));
-    document.querySelectorAll("[data-in-pane]").forEach(p=>p.hidden = p.dataset.inPane !== b.dataset.inTab);
-    postHeight();
-  }));
-  document.querySelectorAll("[data-seg]").forEach(b=>b.addEventListener("click",()=>{
-    document.querySelectorAll("[data-seg]").forEach(x=>x.setAttribute("aria-selected", String(x===b)));
-    state.seg = b.dataset.seg; state.page = 1; render();
-  }));
-  ["flt-sev","flt-status","flt-search"].forEach(id=>$(id).addEventListener("input",()=>{ state.page=1; render(); }));
-  $("bar-p0").addEventListener("click",()=>{ $("flt-sev").value="P0"; render(); });
-  $("bar-p1").addEventListener("click",()=>{ $("flt-sev").value="P1"; render(); });
-  $("bar-p2").addEventListener("click",()=>{ $("flt-sev").value="P2"; render(); });
-  $("btn-prev").addEventListener("click",()=>{ if(state.page>1){ state.page--; render(); } });
-  $("btn-next").addEventListener("click",()=>{ state.page++; render(); });
-  $("report-tbody").addEventListener("change", e => {
-    const id = e.target.getAttribute("data-row-status");
-    if(!id) return;
-    const row = state.rows.find(r=>r.id===id);
-    if(row) row.status = e.target.value;
-  });
-  document.querySelectorAll("[data-exp]").forEach(b=>b.addEventListener("click",()=>exportData(b.dataset.exp)));
-  $("btn-undo").addEventListener("click",()=>{
-    if(!state.undoStack.length) return;
-    state.rows = JSON.parse(state.undoStack.pop());
-    render(); toast("Undid last scan change.");
-  });
-  $("btn-sample").addEventListener("click",()=>{
-    const sample = [
-      { url:"https://example.com/services/seo-audit", error_type:"Redirect Chain", status_code:"301", target_url:"https://example.com/seo-audit-old", canonical:"", source:"Screaming Frog" },
-      { url:"https://example.com/seo-audit-old", error_type:"Redirect Chain", status_code:"301", target_url:"https://example.com/services/technical-seo", canonical:"", source:"Screaming Frog" },
-      { url:"https://example.com/blog/wp-content-guide", error_type:"Canonical Mismatch", status_code:"200", target_url:"", canonical:"https://example.com/blog/seo-guide", source:"GSC" },
-      { url:"https://example.com/pricing-old", error_type:"404 Not Found", status_code:"404", target_url:"", canonical:"", source:"Semrush" },
-      { url:"https://example.com/loop-a", error_type:"Redirect Loop", status_code:"301", target_url:"https://example.com/loop-b", canonical:"", source:"Screaming Frog" },
-      { url:"https://example.com/loop-b", error_type:"Redirect Loop", status_code:"301", target_url:"https://example.com/loop-a", canonical:"", source:"Screaming Frog" }
-    ];
-    runAudit(sample, "sample");
-  });
-  $("btn-qa-loops").addEventListener("click",()=>{
-    const qa = [
-      { url:"https://example.com/qa-1", error_type:"Redirect Loop", status_code:"301", target_url:"https://example.com/qa-2", canonical:"", source:"QA" },
-      { url:"https://example.com/qa-2", error_type:"Redirect Loop", status_code:"301", target_url:"https://example.com/qa-1", canonical:"", source:"QA" }
-    ];
-    runAudit(qa, "qa-loops");
-  });
-  $("btn-run").addEventListener("click",()=>{
-    const stagedAll = [...state.staged.gsc, ...state.staged.sf, ...state.staged.sa];
-    const pasted = parseCSV($("inp-paste").value);
-    runAudit(stagedAll.length ? stagedAll.concat(pasted) : pasted, stagedAll.length ? "upload" : "paste");
-  });
-  $("btn-fetch-site").addEventListener("click", async ()=>{
-    setErr("");
-    const raw = $("inp-domain").value.trim();
-    if(!raw){ setErr("Enter a valid https:// domain URL first."); return; }
-    const base = raw.replace(/\/+$/,"");
-    const proxy = $("inp-proxy").value.trim();
-    const target = (proxy ? proxy + encodeURIComponent(base + "/sitemap.xml") : base + "/sitemap.xml");
-    setProgress(35, "Fetching sitemap.xml...");
-    try{
-      const res = await fetch(target);
-      if(!res.ok) throw new Error(`HTTP ${res.status}`);
-      const xml = await res.text();
-      const doc = new DOMParser().parseFromString(xml, "text/xml");
-      const locs = Array.from(doc.querySelectorAll("loc")).map(n=>n.textContent.trim()).filter(Boolean).slice(0,200);
-      if(!locs.length) throw new Error("No <loc> URLs found in sitemap.xml.");
-      runAudit(locs.map(u=>({ url:u, error_type:"Sitemap Quick Check", status_code:"200", target_url:"", canonical:"", source:"Sitemap" })), "fetch");
-    }catch(err){
-      setProgress(0, "Fetch failed");
-      setErr(`Fetch blocked or failed (${err.message}). Configure a Cloudflare Worker CORS proxy, or use Paste URLs / Upload CSV.`);
-    }
-  });
-  [["file-gsc","gsc","st-gsc"],["file-sf","sf","st-sf"],["file-sa","sa","st-sa"]].forEach(([id,k,bid])=>{
-    $(id).addEventListener("change", async e => {
-      const f = e.target.files[0]; if(!f) return;
-      state.staged[k] = parseCSV(await f.text());
-      $(bid).textContent = `Staged (${state.staged[k].length})`;
-      $(bid).classList.add("ok");
-    });
-  });
-  $("file-prev").addEventListener("change", async e => {
-    const f = e.target.files[0]; if(!f) return;
-    try{
-      const d = JSON.parse(await f.text());
-      state.prevMap.clear();
-      (d.rows || []).forEach(r => state.prevMap.set(`${r.url}|${r.error}`, true));
-      $("st-prev").textContent = `Loaded (${state.prevMap.size})`;
-      $("st-prev").classList.add("ok");
-      render();
-    }catch{ setErr("Invalid Previous Scan JSON file."); }
-  });
-  document.querySelectorAll("[data-cr-share]").forEach(btn=>btn.addEventListener("click", async ()=>{
-    if(navigator.share){
-      try{ await navigator.share({ title: "Multi Crawler 1 Row Per Error Technical Fixer", url: CANONICAL }); return; }catch{}
-    }
-    try{ await navigator.clipboard.writeText(CANONICAL); toast("Canonical URL copied to clipboard."); }
-    catch{ toast(CANONICAL); }
-  }));
+$('btn-parse-paste').addEventListener('click',()=>{
+  const n=addRawFromTable(parseDelim($('inp-paste').value),'Paste');
+  if(!n){toast('No valid URLs found in pasted text');return;}
+  state.sourceMode='Paste';runAudit('Paste Parsed');
+});
+$('btn-analyze').addEventListener('click',()=>{
+  if(!state.raw.length){toast('Load data first via Fetch, Paste, Upload, or Load Sample');return;}
+  runAudit('Audit Complete');
+});
+$('btn-clear').addEventListener('click',()=>{
+  state.raw=[];state.rows=[];state.prevKeys.clear();state.sourceMode='Idle';
+  ['st-gsc','st-sf','st-sem'].forEach(id=>{$(id).textContent='Missing';$(id).className='slot-status';});
+  $('st-prev').textContent='Optional';$('rescan-pill').textContent='Rescan Diff: Ready';
+  setProgress(0,'Ready');render();
+});
 
-  window.initConvRankApp = function(){ render(); postHeight(); };
-  window.addEventListener("load", window.initConvRankApp);
-  window.addEventListener("resize", postHeight);
+$('btn-sample').addEventListener('click',()=>{
+  state.raw=[
+    {url:'https://example.com/services/epoxy',target:'https://example.com/epoxy-flooring',errors:'301 redirect chain|Canonical mismatch',src:'GSC'},
+    {url:'https://example.com/epoxy-flooring',target:'https://example.com/floors',errors:'Redirect chain hop',src:'Screaming Frog'},
+    {url:'https://example.com/blog/old-guide',target:'https://example.com/blog/old-guide-v2',errors:'301 chain|Duplicate title',src:'Ahrefs'},
+    {url:'https://example.com/blog/old-guide-v2',target:'https://example.com/blog/old-guide',errors:'Redirect loop risk',src:'Screaming Frog'},
+    {url:'https://example.com/wp-content/uploads/spec.pdf',target:'',errors:'404 Not Found|Orphan URL',src:'Semrush'}
+  ];
+  state.sourceMode='Sample Data';
+  runAudit('Sample Loaded');
+});
+$('btn-qa-loops').addEventListener('click',()=>{
+  state.raw=[
+    {url:'https://qa.example.com/a',target:'https://qa.example.com/b',errors:'QA Chain A',src:'QA Tester'},
+    {url:'https://qa.example.com/b',target:'https://qa.example.com/c',errors:'QA Chain B',src:'QA Tester'},
+    {url:'https://qa.example.com/c',target:'https://qa.example.com/a',errors:'QA Loop C',src:'QA Tester'}
+  ];
+  state.sourceMode='QA Loops';
+  runAudit('QA Loop Test');
+});
+
+$('btn-fetch-sitemap').addEventListener('click',async()=>{
+  const dom=$('inp-domain').value.trim().replace(/\/+$/,'');
+  if(!/^https?:\/\//i.test(dom)){$('fetch-status').className='alert err';$('fetch-status').textContent='Enter a valid https:// domain.';return;}
+  const proxy=$('inp-proxy').value.trim();
+  const target=proxy?proxy+encodeURIComponent(dom+'/sitemap.xml'):dom+'/sitemap.xml';
+  $('fetch-status').className='alert';$('fetch-status').textContent='Fetching sitemap.xml...';
+  try{
+    const res=await fetch(target);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const xml=await res.text();
+    const doc=new DOMParser().parseFromString(xml,'text/xml');
+    const locs=[...doc.querySelectorAll('loc')].map(el=>el.textContent.trim()).slice(0,500);
+    if(!locs.length)throw new Error('No <loc> entries found');
+    locs.forEach(u=>state.raw.push({url:u,target:'',errors:'Sitemap URL check',src:'Sitemap'}));
+    state.sourceMode='Live Sitemap';
+    $('fetch-status').className='alert ok';$('fetch-status').textContent=`Loaded ${locs.length} URLs from sitemap.xml.`;
+    runAudit('Sitemap Loaded');
+  }catch(err){
+    $('fetch-status').className='alert err';
+    $('fetch-status').textContent=`Fetch blocked/failed (${err.message}). Add a Cloudflare Worker CORS proxy, or paste/upload CSV.`;
+  }
+});
+$('btn-copy-urls').addEventListener('click',async()=>{
+  const txt=[...new Set(state.raw.map(r=>r.url))].join('\n');
+  if(!txt){toast('No URLs to copy');return;}
+  try{await navigator.clipboard.writeText(txt);toast('Copied URLs');}catch(e){toast('Copy failed');}
+});
+
+function bindFile(id,statusId,srcName,isJson){
+  $(id).addEventListener('change',e=>{
+    const f=e.target.files[0];if(!f)return;
+    const rd=new FileReader();
+    rd.onload=()=>{
+      if(isJson){
+        try{
+          const j=JSON.parse(rd.result);
+          const keys=(j.rows||[]).map(r=>r.key||`${r.url}::${r.error}`);
+          state.prevKeys=new Set(keys);
+          $(statusId).textContent=`Staged (${keys.length} prev)`;$(statusId).className='slot-status staged';
+          $('rescan-pill').textContent='Rescan Diff: Active';
+        }catch(err){toast('Invalid JSON file');}
+      }else{
+        const n=addRawFromTable(parseDelim(rd.result),srcName);
+        $(statusId).textContent=`Staged (${n} rows)`;$(statusId).className='slot-status staged';
+        state.sourceMode='CSV Upload';
+      }
+      if(state.raw.length)runAudit(srcName+' Staged');
+    };
+    rd.readAsText(f);
+  });
+}
+bindFile('file-gsc','st-gsc','GSC',false);
+bindFile('file-sf','st-sf','Screaming Frog',false);
+bindFile('file-sem','st-sem','Semrush/Ahrefs',false);
+bindFile('file-prev','st-prev','Prev JSON',true);
+
+const dz=$('drop-zone');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag');});
+dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));
+dz.addEventListener('drop',e=>{
+  e.preventDefault();dz.classList.remove('drag');
+  [...e.dataTransfer.files].forEach(f=>{
+    const rd=new FileReader();
+    rd.onload=()=>{
+      if(f.name.endsWith('.json')){
+        try{const j=JSON.parse(rd.result);state.prevKeys=new Set((j.rows||[]).map(r=>r.key||`${r.url}::${r.error}`));$('st-prev').textContent='Staged';$('st-prev').className='slot-status staged';$('rescan-pill').textContent='Rescan Diff: Active';}catch(err){}
+      }else{addRawFromTable(parseDelim(rd.result),f.name);state.sourceMode='Drop Upload';runAudit(f.name);}
+    };
+    rd.readAsText(f);
+  });
+});
+
+function dl(name,content,mime){
+  const blob=new Blob([content],{type:mime});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+$('exp-csv').addEventListener('click',()=>{
+  const h=['Type','Page URL','Error Type','Severity','Status','Before','After','Source URL','Final 301 Target','Match Reason','Hops Collapsed'];
+  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const lines=[h.join(','),...state.rows.map(r=>[r.type,r.url,r.error,r.sev,r.status,r.before,r.after,r.source,r.target,r.reason,r.hops].map(q).join(','))];
+  dl('convrank-web002-1row-errors.csv','\uFEFF'+lines.join('\r\n'),'text/csv;charset=utf-8');
+});
+$('exp-xlsx').addEventListener('click',()=>{
+  const rows=state.rows.map(r=>`<tr><td>${esc(r.type)}</td><td>${esc(r.url)}</td><td>${esc(r.error)}</td><td>${r.sev}</td><td>${r.status}</td><td>${esc(r.target)}</td><td>${r.hops}</td></tr>`).join('');
+  dl('convrank-web002-audit.xls',`<table><tr><th>Type</th><th>URL</th><th>Error</th><th>Severity</th><th>Status</th><th>Target</th><th>Hops</th></tr>${rows}</table>`,'application/vnd.ms-excel');
+});
+$('exp-cf').addEventListener('click',()=>{
+  const rules=state.rows.filter(r=>r.target&&r.target!==r.url).map(r=>({redirect:{source_url:r.url,target_url:r.target,status_code:301}}));
+  dl('cloudflare-bulk-redirects.json',JSON.stringify(rules,null,2),'application/json');
+});
+$('exp-htaccess').addEventListener('click',()=>{
+  const rules=state.rows.filter(r=>r.target&&r.target!==r.url).map(r=>{try{const p=new URL(r.url).pathname;return `Redirect 301 ${p} ${r.target}`;}catch(e){return `Redirect 301 ${r.url} ${r.target}`;}});
+  dl('.htaccess.redirects.txt','# ConvRank WEB-002 Redirects\n'+rules.join('\n'),'text/plain');
+});
+$('exp-nginx').addEventListener('click',()=>{
+  const rules=state.rows.filter(r=>r.target&&r.target!==r.url).map(r=>{try{const p=new URL(r.url).pathname;return `rewrite ^${p}$ ${r.target} permanent;`;}catch(e){return `# invalid ${r.url}`;}});
+  dl('nginx-redirects.conf','# ConvRank WEB-002 NGINX\n'+rules.join('\n'),'text/plain');
+});
+$('exp-json').addEventListener('click',()=>{
+  dl('convrank-web002-handoff.json',JSON.stringify({schema:'cr_handoff_v1',tool:'WEB-002',cms:state.cms,generated:new Date().toISOString(),rows:state.rows},null,2),'application/json');
+});
+$('exp-md').addEventListener('click',()=>{
+  const md=`# ConvRank WEB-002 Audit Report\n\n- CMS: ${state.cms}\n- Total 1-Row Errors: ${state.rows.length}\n- P0 Critical: ${state.rows.filter(r=>r.sev==='P0').length}\n- Generated: ${new Date().toISOString()}\n`;
+  dl('convrank-web002-report.md',md,'text/markdown');
+});
+
+window.initConvRankApp=()=>syncHeight();
+window.addEventListener('load',syncHeight);
+window.addEventListener('resize',syncHeight);
+render();
 })();
 </script>
 </body>
